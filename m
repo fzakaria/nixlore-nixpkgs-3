@@ -1,81 +1,125 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python.pkgs.tensorflow-probability: init at 0.6.0
-Date: Fri, 12 Apr 2019 16:31:49 +0000
-Message-ID: <59363.patch.1d00bb137598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python.pkgs.dm-sonnet: init at 1.30
+Date: Fri, 12 Apr 2019 16:31:50 +0000
+Message-ID: <59363.patch.11801a4d4784@nixpkgs.nixlore.dev>
 In-Reply-To: <59363@nixpkgs.nixlore.dev>
 References: <59363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59363/commits/1d00bb137598b3bc99ff473b139f1f7878c8c43f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59363/commits/11801a4d4784bcc1e730c599659814860cc0287e
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed as a dependency for dm-sonnet.
+Needed as a dependency of graph_nets.
 ---
- .../tensorflow-probability/default.nix        | 41 +++++++++++++++++++
+ .../python-modules/dm-sonnet/default.nix      | 85 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/tensorflow-probability/default.nix
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dm-sonnet/default.nix
 
-diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+diff --git a/pkgs/development/python-modules/dm-sonnet/default.nix b/pkgs/development/python-modules/dm-sonnet/default.nix
 new file mode 100644
-index 000000000000..aa32904b8d33
+index 000000000000..718084364179
 --- /dev/null
-+++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/dm-sonnet/default.nix
+@@ -0,0 +1,85 @@
 +{ lib
 +, fetchFromGitHub
++, buildBazelPackage
 +, buildPythonPackage
++, git
++, python
++, six
++, absl-py
++, semantic-version
++, contextlib2
++, wrapt
 +, tensorflow
-+, pytest
++, tensorflow-probability
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "tensorflow-probability";
-+  version = "0.6.0";
++let
++  version = "1.30";
 +
-+  src = fetchFromGitHub {
-+    owner = "tensorflow";
-+    repo = "probability";
-+    rev = "v${version}";
-+    sha256 = "1y210n4asv8j39pk68bdfrz01gddflvzhxbcvj5jw6rjgaagnhvx";
++  # first build all binaries and generate setup.py using bazel
++  bazel-build = buildBazelPackage rec {
++    name = "dm-sonnet-bazel-${version}";
++
++    src = fetchFromGitHub {
++      owner = "deepmind";
++      repo = "sonnet";
++      rev = "v${version}";
++      sha256 = "1dli4a4arx2gmb4p676pfibvnpag9f13znisrk9381g7xpqqmaw6";
++    };
++
++    nativeBuildInputs = [
++      git # needed to fetch the bazel deps (protobuf in particular)
++    ];
++
++    # see https://github.com/deepmind/sonnet/blob/master/docs/INSTALL.md
++    bazelTarget = ":install";
++
++    fetchAttrs = {
++      sha256 = "1qwq6xp6gdmy8f0k96q3nsgqs56adrbgq39g5smwik6griwfx9mr";
++    };
++
++    buildAttrs = {
++      preBuild = ''
++        patchShebangs .
++      '';
++
++      installPhase = ''
++        # do not generate a wheel, instead just copy the generated files to $out to be installed by buildPythonPackage
++        sed -i 's,.*bdist_wheel.*,cp -rL . "$out"; exit 0,' bazel-bin/install
++
++        # the target directory "dist" does not actually matter since we're not generating a wheel
++        bazel-bin/install dist
++      '';
++    };
 +  };
 +
++# now use pip to install the package prepared by bazel
++in buildPythonPackage rec {
++  pname = "dm-sonnet";
++  inherit version;
++
++  src = bazel-build;
++
 +  propagatedBuildInputs = [
++    six
++    absl-py
++    semantic-version
++    contextlib2
++    wrapt
 +    tensorflow
++    tensorflow-probability
 +  ];
 +
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  # Tests have an invalid import (`tensorflow_probability.opensource`), should
-+  # be resolved in the next version with
-+  # https://github.com/tensorflow/probability/commit/77d5957f2f0bdddcb46582799cd9c5c5167a1a40
-+  doCheck = false;
++  # not sure how to properly run the real test suite -- through bazel?
 +  checkPhase = ''
-+    py.test
++    ${python.interpreter} -c "import sonnet"
 +  '';
 +
 +  meta = with lib; {
-+    description = "Library for probabilistic reasoning and statistical analysis";
-+    homepage = https://www.tensorflow.org/probability/;
++    description = "TensorFlow-based neural network library";
++    homepage = https://sonnet.dev;
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ timokau ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0bf2158243c0..1de7388833e9 100644
+index 1de7388833e9..37a3b376cf15 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5143,6 +5143,8 @@ in {
+@@ -4927,6 +4927,8 @@ in {
  
-   tensorflow-estimator = callPackage ../development/python-modules/tensorflow-estimator { };
+   snapperGUI = callPackage ../development/python-modules/snappergui { };
  
-+  tensorflow-probability = callPackage ../development/python-modules/tensorflow-probability { };
++  dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
 +
-   tensorflow-tensorboard = callPackage ../development/python-modules/tensorflow-tensorboard { };
+   uncertainties = callPackage ../development/python-modules/uncertainties { };
  
-   tensorflow =
+   funcy = callPackage ../development/python-modules/funcy { };
