@@ -1,90 +1,53 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.lektor: 2.3 -> 3.1.3
-Date: Fri, 12 Apr 2019 13:55:53 +0000
-Message-ID: <59353.patch.dec2bae7e850@nixpkgs.nixlore.dev>
-In-Reply-To: <59353@nixpkgs.nixlore.dev>
-References: <59353@nixpkgs.nixlore.dev>
+Subject: nvidiaLegacy304: dead link (again)
+Date: Fri, 12 Apr 2019 13:57:46 +0000
+Message-ID: <59354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59353/commits/dec2bae7e8501ef04aea7ba15ee3dad3f278e514
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59354
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lektor/default.nix         | 38 ++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/lektor/default.nix b/pkgs/development/python-modules/lektor/default.nix
-index 6eb84043d784..0fe3a11ae261 100644
---- a/pkgs/development/python-modules/lektor/default.nix
-+++ b/pkgs/development/python-modules/lektor/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv
-+{ lib
- , buildPythonPackage
--, fetchgit
-+, fetchFromGitHub
- , click
- , watchdog
- , exifread
-@@ -12,35 +12,47 @@
- , flask
- , pyopenssl
- , ndg-httpsclient
--, pkgs
-+, pytest
-+, pytestcov
-+, pytest-mock
-+, pytest-pylint
-+, pytest-click
-+, isPy27
-+, functools32
- }:
- 
- buildPythonPackage rec {
-   pname = "lektor";
--  version = "2.3";
-+  version = "3.1.3";
- 
--  src = fetchgit {
--    url = "https://github.com/lektor/lektor";
--    rev = "refs/tags/${version}";
--    sha256 = "1n0ylh1sbpvi9li3g6a7j7m28njfibn10y6s2gayjxwm6fpphqxy";
-+  src = fetchFromGitHub {
-+    owner = "lektor";
-+    repo = "lektor";
-+    rev = version;
-+    sha256 = "16qw68rz5q77w84lwyhjpfd3bm4mfrhcjrnxwwnz3vmi610h68hx";
-   };
- 
--  buildInputs = [ pkgs.glibcLocales ];
-   propagatedBuildInputs = [
-     click watchdog exifread requests mistune inifile Babel jinja2
-     flask pyopenssl ndg-httpsclient
-+  ] ++ lib.optionals isPy27 [ functools32 ];
-+
-+  checkInputs = [
-+    pytest pytestcov pytest-mock pytest-pylint pytest-click
-   ];
- 
--  LC_ALL="en_US.UTF-8";
-+  checkPhase = ''
-+    pytest
-+  '';
- 
--  # No tests included in archive
-+  # many errors -- tests assume inside of git repo, linting errors 13/317 fail
-   doCheck = false;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A static content management system";
-     homepage    = "https://www.getlektor.com/";
-     license     = licenses.bsd0;
--    maintainers = with maintainers; [ vozz ];
-+    maintainers = with maintainers; [ vozz costrouc ];
-   };
- 
- }
+The Debian archive containing the patches for the nvidiaLegacy304 package doesn't exist anymore.
+
+```
+trying http://httpredir.debian.org/debian/pool/non-free/n/nvidia-graphics-drivers-legacy-304xx/nvidia
+-graphics-drivers-legacy-304xx_304.137-5.debian.tar.xz                                              
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current                     
+                                 Dload  Upload   Total   Spent    Left  Speed                       
+100   407  100   407    0     0   8659      0 --:--:-- --:--:-- --:--:--  8847                      
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0                      
+curl: (22) The requested URL returned error: 404 Not Found
+```
+
+https://github.com/NixOS/nixpkgs/blob/928d51a9cbb3fee296da23fe297737147eb9bb05/pkgs/os-specific/linux/nvidia-x11/default.nix#L65-L66
+
+The closest matching files are either `nvidia-graphics-drivers-legacy-304xx_304.137-5~bpo9+1.debian.tar.xz` or `nvidia-graphics-drivers-legacy-304xx_304.137-5~deb9u1.debian.tar.xz`.
+
+I'm unable to compute the hashes for those file as the `nix-prefetch-url` command line tool returns an error:
+
+```
+nix-prefetch-url 'http://cdn-fastly.deb.debian.org/debian/pool/non-free/n/nvidia-graphics-drivers-legacy-304xx/nvidia-graphics-drivers-legacy-304xx_304.137-5~deb9u1.debian.tar.xz'
+error: invalid character '~' in name 'nvidia-graphics-drivers-legacy-304xx_304.137-5~deb9u1.debian.tar.xz'
+```
+
+### Steps to reproduce
+
+```
+  services.xserver.videoDrivers = [ "nvidiaLegacy304" ];
+  nixpkgs.config.allowBroken = true;
+```
+
+on NixOS 19.03.
+
+
+## Technical details
+
+NixOS 18.09 being upgraded to 19.03.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59354
