@@ -1,37 +1,40 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tautulli: 2.1.26 -> 2.1.28
-Date: Fri, 12 Apr 2019 12:14:08 +0000
-Message-ID: <59351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tautulli: 2.1.26 -> 2.1.28
+Date: Fri, 12 Apr 2019 12:14:09 +0000
+Message-ID: <59351.patch.8344d2bc2b51@nixpkgs.nixlore.dev>
+In-Reply-To: <59351@nixpkgs.nixlore.dev>
+References: <59351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59351/commits/8344d2bc2b51b92c3d2e084de1dcef6d888548cf
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version: https://github.com/Tautulli/Tautulli/releases
-
-Sucessfully running alongside Plex 1.15.3.876
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/tautulli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59351
-base-commit: 08b277e0da6c4578036a9a27f76dfaf85dd68a08
+diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
+index 5dcd958b799f..63882766b3bc 100644
+--- a/pkgs/servers/tautulli/default.nix
++++ b/pkgs/servers/tautulli/default.nix
+@@ -1,7 +1,7 @@
+ {stdenv, fetchFromGitHub, python }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.1.26";
++  version = "2.1.28";
+   pname = "Tautulli";
+   name = "${pname}-${version}";
+ 
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     owner = "Tautulli";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1gq13dazbqbzdb0wfw87maprr9nva357zdj8x0lfrbasi3h5522q";
++    sha256 = "0yq2dqljfc7ci1n8c8szpylxcimhbfjr46m24hnsqp623w2gvm46";
+   };
+ 
+   buildPhase = ":";
