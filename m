@@ -1,21 +1,30 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fped: init at unstable-2017-05-11
-Date: Fri, 12 Apr 2019 22:22:23 +0000
-Message-ID: <51285.c482740965@nixpkgs.nixlore.dev>
-In-Reply-To: <51285@nixpkgs.nixlore.dev>
-References: <51285@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2019 22:30:14 +0000
+Message-ID: <51285.rc275082186@nixpkgs.nixlore.dev>
+In-Reply-To: <51285.rc238277548@nixpkgs.nixlore.dev>
+References: <51285@nixpkgs.nixlore.dev> <51285.rc238277548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51285#issuecomment-482740965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51285#discussion_r275082186
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yay, that's what we just removed.
-> […](#)
-> On Fri, 12 Apr 2019, 20:48 worldofpeace, ***@***.***> wrote: Build failed with ppmcolormask: can't open color names dictionary file from the path '/usr/local/netpbm/rgb.txt:/usr/share/netpbm/rgb.txt:/etc/X11/rgb.txt:/usr/lib/X11/rgb.txt:/usr/share/X11/rgb.txt:/usr/X11R6/lib/X11/rgb.txt' and Environment variable RGBDEF not set. Set RGBDEF to the pathname of your rgb.txt file or don't use color names. make: *** [Makefile:116: icons/point.xpm] Error 1 So I guess another environment variable to set? — You are receiving this because you commented. Reply to this email directly, view it on GitHub <[#51285 (comment)](https://github.com/NixOS/nixpkgs/pull/51285#issuecomment-482683277)>, or mute the thread <https://github.com/notifications/unsubscribe-auth/AArCY9pme2k4erB7nnE4S-kry_x6W5cgks5vgNTmgaJpZM4Y746g> .
+> diff --git a/pkgs/applications/science/electronics/fped/default.nix b/pkgs/applications/science/electronics/fped/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchgit {
+> +    url = "git://projects.qi-hardware.com/fped.git";
+> +    rev = "fa98e58157b6f68396d302c32421e882ac87f45b";
+> +    sha256 = "0xv364a00zwxhd9kg1z9sch5y0cxnrhk546asspyb9bh58sdzfy7";
+> +  };
+> +
+> +  LEX="flex";
+> +  RGBDEF="${netpbm}/share/netpbm/misc/rgb.txt";
 
-Yep it was https://github.com/NixOS/nixpkgs/pull/51285#discussion_r238277498
+@expipiplus1 This is needed https://github.com/NixOS/nixpkgs/pull/51285#issuecomment-482683277.
+Things still built because it was on a different linux distro and without sandboxing.
 
-##### Yay?
+Corrected in https://github.com/NixOS/nixpkgs/pull/51285/commits/d571ec0df025dfcc17196065e08c157b3b284ee9
