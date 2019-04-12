@@ -1,13 +1,13 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.lektor: 2.3 -> 3.1.3
-Date: Fri, 12 Apr 2019 15:12:05 +0000
-Message-ID: <59353.rc274950409@nixpkgs.nixlore.dev>
-In-Reply-To: <59353.patch.dec2bae7e850@nixpkgs.nixlore.dev>
-References: <59353@nixpkgs.nixlore.dev> <59353.patch.dec2bae7e850@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2019 15:16:25 +0000
+Message-ID: <59353.rc274952344@nixpkgs.nixlore.dev>
+In-Reply-To: <59353.rc274950409@nixpkgs.nixlore.dev>
+References: <59353@nixpkgs.nixlore.dev> <59353.rc274950409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59353#discussion_r274950409
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59353#discussion_r274952344
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  LC_ALL="en_US.UTF-8";
 > +  checkPhase = ''
 
-Is this really necessary given that there is a `doCheck = false` lower down?
-
-I think it could be removed since it is unused.
+Yes it could. I've always debated with myself on this. I have the reasoning in comments "# many errors -- tests assume inside of git repo, linting errors 13/317 fail". I am thinking it will make others work easier when the tests don't fail ... and its non trivial to disable those specific tests
