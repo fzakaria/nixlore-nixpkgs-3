@@ -1,17 +1,23 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: kernel: Add kernels with rt patchset
-Date: Fri, 12 Apr 2019 16:09:22 +0000
-Message-ID: <59268.c482632210@nixpkgs.nixlore.dev>
-In-Reply-To: <59268@nixpkgs.nixlore.dev>
-References: <59268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ympd service: Allow webPort to be int
+Date: Fri, 12 Apr 2019 16:09:32 +0000
+Message-ID: <59362.rc274972731@nixpkgs.nixlore.dev>
+In-Reply-To: <59362.rc274970062@nixpkgs.nixlore.dev>
+References: <59362@nixpkgs.nixlore.dev> <59362.rc274970062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59268#issuecomment-482632210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59362#discussion_r274972731
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus Yes this can definitively be broken by updating the original kernels. That's why I would not even build this on hydra and only make it available in nixpkgs as an expression.
+> diff --git a/nixos/modules/services/audio/ympd.nix b/nixos/modules/services/audio/ympd.nix
+> @@ -15,7 +15,7 @@ in {
+>        enable = mkEnableOption "ympd, the MPD Web GUI";
+>  
+>        webPort = mkOption {
+> -        type = types.string;
+> +        type = types.either types.string types.int;
 
-If there's a possibility to opt out on hydra for these attributes.
+uuuh, nice!
