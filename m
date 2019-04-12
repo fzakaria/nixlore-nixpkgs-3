@@ -1,28 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-screenshot: init at 4.1.8
-Date: Fri, 12 Apr 2019 19:04:13 +0000
-Message-ID: <59242.rc275029157@nixpkgs.nixlore.dev>
-In-Reply-To: <59242.rc274494868@nixpkgs.nixlore.dev>
-References: <59242@nixpkgs.nixlore.dev> <59242.rc274494868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hostapd: escape interface names for hostapd
+Date: Fri, 12 Apr 2019 19:11:34 +0000
+Message-ID: <59367.r226245207@nixpkgs.nixlore.dev>
+In-Reply-To: <59367@nixpkgs.nixlore.dev>
+References: <59367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59242#discussion_r275029157
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59367#pullrequestreview-226245207
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-screenshot/default.nix b/pkgs/desktops/deepin/deepin-screenshot/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    cmake
-> +    pkgconfig
-> +    qttools
-> +    deepin.setupHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    # dde-file-manager
+Approved.
 
-* patch here https://github.com/NixOS/nixpkgs/pull/59242/commits/f3c5992644a0704408a193d517a51aa989cbea5e
-* deepin pr https://github.com/linuxdeepin/deepin-screenshot/pull/52
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
