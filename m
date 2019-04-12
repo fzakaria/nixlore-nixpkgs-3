@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: 5.6.0 -> 5.6.1
-Date: Fri, 12 Apr 2019 10:26:24 +0000
-Message-ID: <59320.c482524058@nixpkgs.nixlore.dev>
-In-Reply-To: <59320@nixpkgs.nixlore.dev>
-References: <59320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] taffybar: unbreak package by default
+Date: Fri, 12 Apr 2019 10:26:56 +0000
+Message-ID: <59305.c482524206@nixpkgs.nixlore.dev>
+In-Reply-To: <59305@nixpkgs.nixlore.dev>
+References: <59305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59320#issuecomment-482524058
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59305#issuecomment-482524206
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this is a only a patch release and seems to fix some issues, I guess that backporting should be fine :+1:
+Merged in e910657c1135ec9e7d2bccf1caff7a839155671f.
