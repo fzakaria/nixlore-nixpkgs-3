@@ -1,23 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ympd service: Allow webPort to be int
-Date: Fri, 12 Apr 2019 16:09:32 +0000
-Message-ID: <59362.rc274972731@nixpkgs.nixlore.dev>
-In-Reply-To: <59362.rc274970062@nixpkgs.nixlore.dev>
-References: <59362@nixpkgs.nixlore.dev> <59362.rc274970062@nixpkgs.nixlore.dev>
+Subject: Re: Environment variables and ~/.xsession regression on 19.03
+Date: Fri, 12 Apr 2019 16:11:05 +0000
+Message-ID: <59360.c482632789@nixpkgs.nixlore.dev>
+In-Reply-To: <59360@nixpkgs.nixlore.dev>
+References: <59360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59362#discussion_r274972731
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59360#issuecomment-482632789
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/ympd.nix b/nixos/modules/services/audio/ympd.nix
-> @@ -15,7 +15,7 @@ in {
->        enable = mkEnableOption "ympd, the MPD Web GUI";
->  
->        webPort = mkOption {
-> -        type = types.string;
-> +        type = types.either types.string types.int;
-
-uuuh, nice!
+Alright, I backported the PR to 19.03 in https://github.com/NixOS/nixpkgs/commit/8bb9a8addaddf8d090e530cc31b28f2efd73f667 :)
