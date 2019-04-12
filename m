@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmctrl: upd upstream links, clean-up, adopt package
-Date: Fri, 12 Apr 2019 10:26:00 +0000
-Message-ID: <59321.merged.1555064760@nixpkgs.nixlore.dev>
-In-Reply-To: <59321@nixpkgs.nixlore.dev>
-References: <59321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: 5.6.0 -> 5.6.1
+Date: Fri, 12 Apr 2019 10:26:24 +0000
+Message-ID: <59320.c482524058@nixpkgs.nixlore.dev>
+In-Reply-To: <59320@nixpkgs.nixlore.dev>
+References: <59320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59321
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59320#issuecomment-482524058
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 728c6b75829ec1bbb45a33db128973768feb3046.
+As this is a only a patch release and seems to fix some issues, I guess that backporting should be fine :+1:
