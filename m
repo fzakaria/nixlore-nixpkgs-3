@@ -1,39 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] xmrig-proxy: 2.11.0 -> 2.14.0
-Date: Fri, 12 Apr 2019 12:43:34 +0000
-Message-ID: <59352.patch.06521178d6e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] matrix-synapse: 0.99.1.1 -> 0.99.2
+Date: Fri, 12 Apr 2019 12:43:35 +0000
+Message-ID: <59352.patch.cce652cf82e5@nixpkgs.nixlore.dev>
 In-Reply-To: <59352@nixpkgs.nixlore.dev>
 References: <59352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59352/commits/06521178d6e77e98812a9843fc1fe57e2acb29bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59352/commits/cce652cf82e54ecd0ad05dcb2d105a2b0fc7843a
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40be34b3f99a3376f04da95466ecdf095555d4f7)
+(cherry picked from commit 9620a0cf9d41658ae4e3b3bfd92d09bb54968365)
 ---
- pkgs/applications/misc/xmrig/proxy.nix | 4 ++--
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/xmrig/proxy.nix b/pkgs/applications/misc/xmrig/proxy.nix
-index 2df0cdafdc4b..6040b60707a2 100644
---- a/pkgs/applications/misc/xmrig/proxy.nix
-+++ b/pkgs/applications/misc/xmrig/proxy.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index c1d598d6609f..783c0b5bde82 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
  
- stdenv.mkDerivation rec {
-   name = "xmrig-proxy-${version}";
--  version = "2.11.0";
-+  version = "2.14.0";
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "0.99.1.1";
++  version = "0.99.2";
  
-   src = fetchFromGitHub {
-     owner = "xmrig";
-     repo = "xmrig-proxy";
-     rev = "v${version}";
--    sha256 = "1jjcgnpkxdafsdsxndsvzd84i6mwk7ix4vvgs3k1dla9ll9nwq5j";
-+    sha256 = "0yw9g18blrwncy1ya9iwbfx8l7bs0v6nmnkk71bxz4zj9d8dkal3";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1ych13x3c2cam7af4q2ariwvzwvr65g3j2x8ajjn33ydwxxbqbg6";
++    sha256 = "0y6vic0fjx9k8178vsns0ab4ngqx8qhiyampqnil0b1biqcd68bw";
    };
  
-   nativeBuildInputs = [ cmake ];
+   patches = [
