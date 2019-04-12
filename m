@@ -1,15 +1,16 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: add tls_config
-Date: Fri, 12 Apr 2019 10:57:55 +0000
-Message-ID: <56017.merged.1555066675@nixpkgs.nixlore.dev>
-In-Reply-To: <56017@nixpkgs.nixlore.dev>
-References: <56017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyo3-pack: 0.3.8 -> 0.5.0
+Date: Fri, 12 Apr 2019 16:22:27 +0000
+Message-ID: <56032.c482636537@nixpkgs.nixlore.dev>
+In-Reply-To: <56032@nixpkgs.nixlore.dev>
+References: <56032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56017
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56032#issuecomment-482636537
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08b277e0da6c4578036a9a27f76dfaf85dd68a08.
+Let's give it another spin:
+@GrahamcOfBorg build pyo3-pack
