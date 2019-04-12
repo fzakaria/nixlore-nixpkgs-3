@@ -1,52 +1,35 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Environment variables and ~/.xsession regression on 19.03
-Date: Fri, 12 Apr 2019 15:26:35 +0000
-Message-ID: <59360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tomb: add sudo to buildInputs
+Date: Fri, 12 Apr 2019 15:33:45 +0000
+Message-ID: <59361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59360
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59361
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After upgrading to 19.03, Emacs can't find `SSH_AUTH_SOCK` set by gpg-agent if started from `~/.xsession`.
+###### Motivation for this change
+This fix the evaluation of tomb package as reported here: https://github.com/NixOS/nixpkgs/pull/57946#issuecomment-482501071.
+In `installCheckPhase` stderr is not masked anymore, that way it's easier to understand why it fail.
 
-In Emacs, M-x `getenv SSH_AUTH_SOCK` returns no match. However, in M-x shell, `printenv SSH_AUTH_SOCK` finds it. It's set properly in non-graphical shells too. However, processes started by Emacs (e.g. git) can't find the ssh agent.
+###### Things done
 
-This is a change/regression from 18.09.
-
-
-### Steps to reproduce
-```
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
-  services.xserver.enable = true;
-```
-
-~/.xsession:
-```
-exec emacs -q
-M-x getenv SSH_AUTH_SOCK (no match)
-M-x shell printenv SSH_AUTH_SOCK
-```
-
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.172138.5c52b25283a (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03.172138.5c52b25283a"`
- - channels(alex): `"unstable-19.09pre174426.acbdaa569f4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59360
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59361
+base-commit: 3277aedf255cdace187a8e16eb31a407669d488b
