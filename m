@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: add the linkWithGold function to link packages with ld.gold
-Date: Wed, 10 Apr 2019 13:55:19 +0000
-Message-ID: <24692.c481701120@nixpkgs.nixlore.dev>
-In-Reply-To: <24692@nixpkgs.nixlore.dev>
-References: <24692@nixpkgs.nixlore.dev>
+Subject: Re: Overlays breaks `nix-env -qa` (error in `callPackageWith`)
+Date: Fri, 12 Apr 2019 22:34:58 +0000
+Message-ID: <24820.c482743357@nixpkgs.nixlore.dev>
+In-Reply-To: <24820@nixpkgs.nixlore.dev>
+References: <24820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24692#issuecomment-481701120
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24820#issuecomment-482743357
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar No, I don't know. I know why we aren't using `lld` as default: #24744
+Not sure if this is still an issue but it doesn't bother me anymore so I will close this.
