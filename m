@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 65: libseccomp-2.3.3: 1 advisory
-Date: Fri, 12 Apr 2019 11:36:18 +0000
-Message-ID: <59163.c482541889@nixpkgs.nixlore.dev>
-In-Reply-To: <59163@nixpkgs.nixlore.dev>
-References: <59163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.13 -> 0.9.14
+Date: Fri, 12 Apr 2019 11:55:20 +0000
+Message-ID: <59347.c482546691@nixpkgs.nixlore.dev>
+In-Reply-To: <59347@nixpkgs.nixlore.dev>
+References: <59347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59163#issuecomment-482541889
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59347#issuecomment-482546691
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in unstable and 19.03.
+@GrahamcOfBorg build rapid-photo-downloader
