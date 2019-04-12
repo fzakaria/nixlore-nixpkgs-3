@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (backport) nixos/manual: update 17.03 -> 19.03 in upgrading section
-Date: Fri, 12 Apr 2019 16:40:17 +0000
-Message-ID: <59365.merged.1555087217@nixpkgs.nixlore.dev>
-In-Reply-To: <59365@nixpkgs.nixlore.dev>
-References: <59365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.{tensorflow-probability,dm-sonnet,graph_nets}: init
+Date: Fri, 12 Apr 2019 16:44:49 +0000
+Message-ID: <59363.c482643553@nixpkgs.nixlore.dev>
+In-Reply-To: <59363@nixpkgs.nixlore.dev>
+References: <59363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59365
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59363#issuecomment-482643553
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as aa3e6bfe59e6f243ea76d4a4cd2c793aeb27cb14.
+@GrahamcOfBorg build python2.pkgs.graph_nets python3.pkgs.graph_nets
+ 
+CC @jyp who contributed to the tensorflow package a couple of times and may or may not be interested in reviewing this :)
