@@ -1,15 +1,16 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "BilalReffas" <BilalReffas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex: EasyAudioEncoder binary has the wrong linker
-Date: Fri, 22 Mar 2019 04:52:45 +0000
-Message-ID: <25502.c475493558@nixpkgs.nixlore.dev>
-In-Reply-To: <25502@nixpkgs.nixlore.dev>
-References: <25502@nixpkgs.nixlore.dev>
+Subject: Re: GHC generates link-time warnings on Darwin with LLVM/clang 4.0.0
+Date: Sat, 13 Apr 2019 19:15:11 +0000
+Message-ID: <25139.c482868706@nixpkgs.nixlore.dev>
+In-Reply-To: <25139@nixpkgs.nixlore.dev>
+References: <25139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25502#issuecomment-475493558
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25139#issuecomment-482868706
+X-GitHub-Login: BilalReffas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still a problem (and running patchself manually still fixes it).
+If you are using macOS then just uninstall the old ghc version and update ghc. 
+You can use `uninstall-hs` for removing old versions.
