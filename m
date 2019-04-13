@@ -1,36 +1,45 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.cryptography: 2.5 -> 2.6.1
-Date: Sat, 13 Apr 2019 22:30:05 +0000
-Message-ID: <59426.patch.e81d17a5c598@nixpkgs.nixlore.dev>
-In-Reply-To: <59426@nixpkgs.nixlore.dev>
-References: <59426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: fix Darwin support
+Date: Sat, 13 Apr 2019 22:42:27 +0000
+Message-ID: <59385.rc275134908@nixpkgs.nixlore.dev>
+In-Reply-To: <59385.rc275124328@nixpkgs.nixlore.dev>
+References: <59385@nixpkgs.nixlore.dev> <59385.rc275124328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59426/commits/e81d17a5c59844d3f16fc778598061de0a4065a8
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59385#discussion_r275134908
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+> @@ -15,15 +15,17 @@ rustPlatform.buildRustPackage rec {
+>  
+>    buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+>  
+> +  # FIXME: Use impure version of CoreFoundation because of missing symbols.
+> +  #   Undefined symbols for architecture x86_64: "_CFURLResourceIsReachable"
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index dfbb14eb7e65..ee528316b6b5 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -22,11 +22,11 @@
- buildPythonPackage rec {
-   # also bump cryptography_vectors
-   pname = "cryptography";
--  version = "2.5";
-+  version = "2.6.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "00c4d7gvsymlaw0r13zrm32dcnarmpayjyrh65yymlmr6mrbcij9";
-+    sha256 = "19iwz5avym5zl6jrrrkym1rdaa9h61j20ph4cswsqgv8xg5j3j16";
-   };
- 
-   outputs = [ "out" "dev" ];
+I just dug into this and the store path for `darwin.cf-private` actually contains a Nix-built copy of CoreFoundation instead of a symlink to the system CoreFoundation.
+
+```
+> exa --tree (nix path-info nixpkgs.darwin.cf-private)
+/nix/store/28j21gvjwmsrwyh7xn60h4fmwqs5b5fi-swift-corefoundation-private/
+├── Library/
+│  └── Frameworks/
+│     └── CoreFoundation.framework/
+│        ├── CoreFoundation -> Versions/Current/CoreFoundation
+│        ├── Headers -> Versions/Current/Headers
+│        ├── Modules -> Versions/Current/Modules
+│        └── Versions/
+│           ├── A/
+│           │  ├── CoreFoundation*
+│           │  ├── Headers/
+│           │  │  ├── …
+│           │  ├── Modules/
+│           │  │  └── module.modulemap
+│           │  └── PrivateHeaders/
+│           └── Current -> A
+└── nix-support/
+   └── setup-hook
+```
