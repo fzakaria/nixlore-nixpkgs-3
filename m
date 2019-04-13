@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sage: 8.6 -> 8.7
-Date: Sat, 13 Apr 2019 20:03:09 +0000
-Message-ID: <54690.rc275130593@nixpkgs.nixlore.dev>
-In-Reply-To: <54690.patch.1f643b9c4915@nixpkgs.nixlore.dev>
-References: <54690@nixpkgs.nixlore.dev> <54690.patch.1f643b9c4915@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2019 21:17:13 +0000
+Message-ID: <54690.rc275132710@nixpkgs.nixlore.dev>
+In-Reply-To: <54690.rc275130593@nixpkgs.nixlore.dev>
+References: <54690@nixpkgs.nixlore.dev> <54690.rc275130593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54690#discussion_r275130593
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54690#discussion_r275132710
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    });
 
-This is no longer needed.
+Right, thanks for noticing.
