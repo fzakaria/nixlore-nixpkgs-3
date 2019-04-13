@@ -1,43 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl: 1.1.21 -> 1.1.22
-Date: Sat, 13 Apr 2019 18:29:01 +0000
-Message-ID: <59417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: 1.1.21 -> 1.1.22
+Date: Sat, 13 Apr 2019 18:29:02 +0000
+Message-ID: <59417.patch.9c085078f70a@nixpkgs.nixlore.dev>
+In-Reply-To: <59417@nixpkgs.nixlore.dev>
+References: <59417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59417/commits/9c085078f70af47f7aed43d476e0a048138af3bb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.openwall.com/lists/musl/2019/04/10/1
-
-###### Motivation for this change
-
-cc @nh2 and folks following previous musl+nixpkgs updates:
-
-* https://github.com/NixOS/rfcs/pull/23
-
-* https://github.com/NixOS/nixpkgs/pull/54440 1.1.21
-* https://github.com/NixOS/nixpkgs/pull/46064 1.1.20
-* https://github.com/NixOS/nixpkgs/pull/35360 1.1.19
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/musl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59417
-base-commit: 6cc43add3f023abf0d32fe968503683e005c7ff9
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 9835a0c96db8..91e1ae36f709 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -29,11 +29,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "musl";
+-  version = "1.1.21";
++  version = "1.1.22";
+ 
+   src = fetchurl {
+     url    = "https://www.musl-libc.org/releases/${pname}-${version}.tar.gz";
+-    sha256 = "0i2z52zgc86af1n1gjiz43hgd85mxjgvgn345zsybja9dxpvchn7";
++    sha256 = "1qr9xqdzziy5bsyyqlh6k8yz056ll55d5yvc0gbhz61ginj422cb";
+   };
+ 
+   enableParallelBuilding = true;
