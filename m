@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jadx: init at 0.9.0
-Date: Sat, 13 Apr 2019 02:19:46 +0000
-Message-ID: <58232.c482768389@nixpkgs.nixlore.dev>
-In-Reply-To: <58232@nixpkgs.nixlore.dev>
-References: <58232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: init at 8.0.0
+Date: Sat, 13 Apr 2019 03:23:58 +0000
+Message-ID: <58512.c482772039@nixpkgs.nixlore.dev>
+In-Reply-To: <58512@nixpkgs.nixlore.dev>
+References: <58512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58232#issuecomment-482768389
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58512#issuecomment-482772039
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jadx
+@srhb ping whenever you have a chance :smile:
