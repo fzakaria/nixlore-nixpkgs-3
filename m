@@ -1,22 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tinycss2: 0.6.1 -> 1.0.2
-Date: Sat, 13 Apr 2019 22:58:36 +0000
-Message-ID: <59425.r226372251@nixpkgs.nixlore.dev>
-In-Reply-To: <59425@nixpkgs.nixlore.dev>
-References: <59425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: fix Darwin support
+Date: Sat, 13 Apr 2019 22:59:12 +0000
+Message-ID: <59385.rc275135253@nixpkgs.nixlore.dev>
+In-Reply-To: <59385.rc275124328@nixpkgs.nixlore.dev>
+References: <59385@nixpkgs.nixlore.dev> <59385.rc275124328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59425#pullrequestreview-226372251
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59385#discussion_r275135253
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+> @@ -15,15 +15,17 @@ rustPlatform.buildRustPackage rec {
+>  
+>    buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+>  
+> +  # FIXME: Use impure version of CoreFoundation because of missing symbols.
+> +  #   Undefined symbols for architecture x86_64: "_CFURLResourceIsReachable"
 
-> * Drop Python 2.7, 3.3 and 3.4 support.
+Looks like `cf-private` is supposed to contain that, but adds a setup hook that stuffs the real Foundation into `NIX_LDFLAGS`.
 
-We should use the `disabled` parameter of `buildPython*` to respect this.
-I'm seeing the expression set `LC_ALL = "en_US.UTF-8";` and that shouldn't be needed anymore.
+Given that, I tried actually building the derivation with `cf-private`, and it worked! I can't figure out how to get this to work in `nix-shell`, I guess setup hooks aren't being executed that way? But if it works in the derivation, that's good enough.
 
-Lastly this has `pytestrunner ` as a `setup_requires`. I'm partial to patching that away since it's only needed for testing. See [this patch](https://github.com/NixOS/nixpkgs/blob/5476f592c5674fafdf34f125eac63d0090e4df53/pkgs/development/python-modules/grandalf/no-setup-requires-pytestrunner.patch). Then it can be a `checkInputs` properly.
+I'll update this PR, and also update `watchexec` to match.
