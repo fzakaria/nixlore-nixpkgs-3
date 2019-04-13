@@ -1,45 +1,37 @@
-From: "jD91mZM2" <me@krake.one>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xidlehook: 0.6.2 -> 0.7.0
-Date: Sat, 13 Apr 2019 12:55:54 +0000
-Message-ID: <59399.patch.751e89f31ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <59399@nixpkgs.nixlore.dev>
-References: <59399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: 1.46 -> 1.47.0 using buildGoModule
+Date: Sat, 13 Apr 2019 12:58:09 +0000
+Message-ID: <59400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59399/commits/751e89f31ee879218fc40128e2b6517a28a1ffb4
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59400
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xidlehook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
-index 4dfc06aa4366..e9cd04ecd1c3 100644
---- a/pkgs/tools/X11/xidlehook/default.nix
-+++ b/pkgs/tools/X11/xidlehook/default.nix
-@@ -3,7 +3,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "xidlehook-${version}";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   doCheck = false;
- 
-@@ -12,11 +12,11 @@ rustPlatform.buildRustPackage rec {
-     repo = "xidlehook";
-     rev = version;
- 
--    sha256 = "1ca29rw1w2ldahp9f1v9kfrjycbjwx3mab3m25lr82084kaa6lsh";
-+    sha256 = "0dl4rnh4l3rhga5pfxmkc9syn6vx05zxdf8xcv0gw9h60y1smp6v";
-   };
- 
-   cargoBuildFlags = lib.optionals (!stdenv.isLinux) ["--no-default-features" "--features" "pulse"];
--  cargoSha256 = "1sy7q875gg6as98lp6m15x9b3lhdikm9326lmqcs5fv3hhzvdlvy";
-+  cargoSha256 = "148p7r9xmc0nc0d4qyxhh29xqcb5axwqwcxcrkgd41f32c3g44dc";
- 
-   buildInputs = [ xlibsWrapper xorg.libXScrnSaver libpulseaudio ] ++ lib.optional stdenv.isDarwin Security;
-   nativeBuildInputs = [ pkgconfig patchelf ];
+[v1.47.0 - 2019-04-13](https://rclone.org/changelog/#v1-47-0-2019-04-13)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @danielfullmer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59400
+base-commit: 84715fb3cfd14c36181b5619c7b77199472a1888
