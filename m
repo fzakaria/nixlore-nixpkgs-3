@@ -1,15 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fped: init at unstable-2017-05-11
-Date: Sat, 13 Apr 2019 05:37:26 +0000
-Message-ID: <51285.c482778561@nixpkgs.nixlore.dev>
-In-Reply-To: <51285@nixpkgs.nixlore.dev>
-References: <51285@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of manually setting --enable/disable-static/shared flags
+Date: Sat, 13 Apr 2019 22:41:10 +0000
+Message-ID: <51540.c482895546@nixpkgs.nixlore.dev>
+In-Reply-To: <51540@nixpkgs.nixlore.dev>
+References: <51540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51285#issuecomment-482778561
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51540#issuecomment-482895546
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace done, thanks!
+This sounds like a good idea to me.
+
+Are there any drawbacks?
+
+Otherwise let's do it.
