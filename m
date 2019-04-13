@@ -1,35 +1,47 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmd, gtk: Remove dontStrip because with binutils 2.31 everything is working again
-Date: Sat, 13 Apr 2019 11:12:49 +0000
-Message-ID: <59390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmd, gtk: Remove dontStrip because with binutils 2.31 everything is working again
+Date: Sat, 13 Apr 2019 11:12:50 +0000
+Message-ID: <59390.patch.9cae5a835f25@nixpkgs.nixlore.dev>
+In-Reply-To: <59390@nixpkgs.nixlore.dev>
+References: <59390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59390/commits/9cae5a835f2578cc617f03ba2118704affb7bac1
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because binutils 2.31 is merged now https://github.com/NixOS/nixpkgs/issues/40397 is fixed and the workaround (dontStrip=true) can be removed.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/dmd/default.nix  | 2 --
+ pkgs/development/libraries/gtkd/default.nix | 4 ----
+ 2 files changed, 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59390
-base-commit: c287e8a03fc082bf8a7a6b8ab2215590889bb518
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+index a9f0e3ec0a51..78b3f29ca0ab 100644
+--- a/pkgs/development/compilers/dmd/default.nix
++++ b/pkgs/development/compilers/dmd/default.nix
+@@ -120,8 +120,6 @@ stdenv.mkDerivation rec {
+     cd ..
+   '';
+ 
+-  dontStrip = true;
+-
+   installPhase = ''
+       cd dmd
+       mkdir $out
+diff --git a/pkgs/development/libraries/gtkd/default.nix b/pkgs/development/libraries/gtkd/default.nix
+index d1ba18739e93..b69e99e0fb8a 100644
+--- a/pkgs/development/libraries/gtkd/default.nix
++++ b/pkgs/development/libraries/gtkd/default.nix
+@@ -84,10 +84,6 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = "prefix=$(out)";
+ 
+-  # Workaround for https://github.com/NixOS/nixpkgs/issues/40397
+-  # Remove after update to binutils 2.31
+-  dontStrip = true;
+-
+   inherit atk cairo gdk_pixbuf librsvg pango;
+   inherit (gnome3) glib gtk3 gtksourceview libgda libpeas;
+   inherit (gst_all_1) gstreamer;
