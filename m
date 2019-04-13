@@ -1,38 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add libirecovery and idevicerestore
-Date: Sat, 13 Apr 2019 22:53:41 +0000
-Message-ID: <59427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libimobiledevice: Remove unnecessary `--disable-static`.
+Date: Sat, 13 Apr 2019 22:53:42 +0000
+Message-ID: <59427.patch.3c2c3f0ddabf@nixpkgs.nixlore.dev>
+In-Reply-To: <59427@nixpkgs.nixlore.dev>
+References: <59427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59427/commits/3c2c3f0ddabf315f7199b11723208ec6b7464a70
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+That's already controlled by `dontDisableStatic`, see:
 
-I want to restore an old iPad to factory settings.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] not all but I tested that `idevicerestore -l -e` successfully erased an `iPad3,3` I tried it on to firmware `9.3.5 (build 13G36)` on Ubuntu 16.04 with the built binary
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* https://nixos.org/nixpkgs/manual/#ssec-configure-phase
+* #51540
 ---
+ pkgs/development/libraries/libimobiledevice/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-This PR also removes one unnecessary `--disable-static` configure flag from a dependency.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59427
-base-commit: 47fa2f133dec6842c7fea867ef948c8f8c614117
+diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
+index 83a500c13802..6464e4e58201 100644
+--- a/pkgs/development/libraries/libimobiledevice/default.nix
++++ b/pkgs/development/libraries/libimobiledevice/default.nix
+@@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
+   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
+ 
+   configureFlags = [
+-    "--disable-static"
+     "--disable-openssl"
+     "--without-cython"
+   ];
