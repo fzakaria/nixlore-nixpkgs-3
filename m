@@ -1,27 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add libirecovery and idevicerestore
-Date: Sat, 13 Apr 2019 23:06:30 +0000
-Message-ID: <59427.rc275135391@nixpkgs.nixlore.dev>
-In-Reply-To: <59427.patch.0f206b3e73f7@nixpkgs.nixlore.dev>
-References: <59427@nixpkgs.nixlore.dev> <59427.patch.0f206b3e73f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watchexec: remove Darwin hack in favor of cf-private
+Date: Sat, 13 Apr 2019 23:08:17 +0000
+Message-ID: <59428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59427#discussion_r275135391
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59428
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/idevicerestore/default.nix b/pkgs/tools/misc/idevicerestore/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    pkgconfig
-> +
-> +    curl
-> +    libimobiledevice
-> +    libirecovery
-> +    libzip
-> +    libusbmuxd
-> +    # Inhereting other dependencies from `libimobiledevice`
+###### Motivation for this change
 
-Not really related: libimobiledevice has a [.pc](https://github.com/libimobiledevice/libimobiledevice/blob/92c5462adef87b1e577b8557b6b9c64d5a089544/src/libimobiledevice-1.0.pc.in) but it's not in the output
+This removes the hack for Darwin and just uses `cf-private` instead, which does effectively the same thing but in a more standardized way.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @michalrus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59428
+base-commit: 05a53ecd827c5910e34171e7681c56913b29add1
