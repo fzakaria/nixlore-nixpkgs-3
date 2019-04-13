@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.2.10 -> 2.2.11
-Date: Sat, 13 Apr 2019 21:11:47 +0000
-Message-ID: <58660.merged.1555189907@nixpkgs.nixlore.dev>
-In-Reply-To: <58660@nixpkgs.nixlore.dev>
-References: <58660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.8.3 -> 0.8.12
+Date: Sat, 13 Apr 2019 21:16:25 +0000
+Message-ID: <58824.c482888726@nixpkgs.nixlore.dev>
+In-Reply-To: <58824@nixpkgs.nixlore.dev>
+References: <58824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58660
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58824#issuecomment-482888726
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 69178b949d9d5c65839db8d3ebb995f76f05cb0f.
+That makes sense, yes :+1: 
+
+This should be backported as well then, IIRC the package is broken on `release-19.03` as well.
