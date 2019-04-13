@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME keyboard shortcuts settings incomplete
-Date: Tue, 02 Apr 2019 15:41:05 +0000
-Message-ID: <19590.c479058003@nixpkgs.nixlore.dev>
-In-Reply-To: <19590@nixpkgs.nixlore.dev>
-References: <19590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bareos: add service module for bareos
+Date: Sat, 13 Apr 2019 22:06:25 +0000
+Message-ID: <19607.c482893731@nixpkgs.nixlore.dev>
+In-Reply-To: <19607@nixpkgs.nixlore.dev>
+References: <19607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19590#issuecomment-479058003
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19607#issuecomment-482893731
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think adding it to dependencies of g-c-c is more in line with Nix. We can do it after we merge 3.32.
+This PR is quite old with no activity. Is there motivation to bring this PR up-to-date?
