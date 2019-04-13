@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fixup bcf54ce
-Date: Sat, 13 Apr 2019 06:05:59 +0000
-Message-ID: <56923.c482779991@nixpkgs.nixlore.dev>
-In-Reply-To: <56923@nixpkgs.nixlore.dev>
-References: <56923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/70] Update macOS to 10.12
+Date: Sat, 13 Apr 2019 07:48:14 +0000
+Message-ID: <56744.c482786229@nixpkgs.nixlore.dev>
+In-Reply-To: <56744@nixpkgs.nixlore.dev>
+References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56923#issuecomment-482779991
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744#issuecomment-482786229
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Answered my own question :smile: 
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Backported in
-* 19.03 https://github.com/NixOS/nixpkgs/commit/6eb444de7f15e5118cbbd34350d2799f2d33fd09
+https://discourse.nixos.org/t/help-with-rust-linker-error-on-darwin-cfurlresourceisreachable/2657/3
