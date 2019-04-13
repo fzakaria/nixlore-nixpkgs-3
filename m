@@ -1,17 +1,17 @@
-From: "DerSaidin" <DerSaidin@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Preserve generation inputs
-Date: Mon, 11 Mar 2019 08:02:55 +0000
-Message-ID: <3646.c471439801@nixpkgs.nixlore.dev>
-In-Reply-To: <3646@nixpkgs.nixlore.dev>
-References: <3646@nixpkgs.nixlore.dev>
+Subject: Re: setting root's shell throws an error
+Date: Sat, 13 Apr 2019 12:01:41 +0000
+Message-ID: <3688.c482803098@nixpkgs.nixlore.dev>
+In-Reply-To: <3688@nixpkgs.nixlore.dev>
+References: <3688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3646#issuecomment-471439801
-X-GitHub-Login: DerSaidin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3688#issuecomment-482803098
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want this feature too!
+I had a the same issue but that was because I was setting the home of root: Don't set the home of root. you can set `users.extraUsers.root.openssh.authorizedKeys.keys` however.
 
-Looking around a bit, I guessed this would be implemented in one of the files touched by [this commit](https://github.com/NixOS/nixpkgs/commit/dc700e09255592bc41c91401476c94feea4a0b19), but I don't yet understand how this works well enough to get further.
+Commented because this is showing up in google.
