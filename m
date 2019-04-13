@@ -1,13 +1,13 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nfdump: 1.6.16 -> 1.6.17
-Date: Sat, 13 Apr 2019 21:41:51 +0000
-Message-ID: <57306.rc275133471@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2019 21:54:19 +0000
+Message-ID: <57306.rc275133797@nixpkgs.nixlore.dev>
 In-Reply-To: <57306.rc275133208@nixpkgs.nixlore.dev>
 References: <57306@nixpkgs.nixlore.dev> <57306.rc275133208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57306#discussion_r275133471
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57306#discussion_r275133797
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patchShebangs autogen.sh
 > +    LIBTOOLIZE=libtoolize ./autogen.sh
 
-This is just a workaround for darwin. See https://github.com/phaag/nfdump/blob/master/autogen.sh#L5-L7. I can add a condition around it if you wish.
+I don't think we need a condition in that case but you could add the comment here stating why it is necessary.
