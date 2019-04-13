@@ -1,15 +1,29 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: 3.24.7 -> 3.24.8
-Date: Sat, 13 Apr 2019 20:36:42 +0000
-Message-ID: <59415.closed.1555187802@nixpkgs.nixlore.dev>
-In-Reply-To: <59415@nixpkgs.nixlore.dev>
-References: <59415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.13 -> 0.9.14
+Date: Sat, 13 Apr 2019 20:37:10 +0000
+Message-ID: <59347.rc275131690@nixpkgs.nixlore.dev>
+In-Reply-To: <59347.rc275129270@nixpkgs.nixlore.dev>
+References: <59347@nixpkgs.nixlore.dev> <59347.rc275129270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59415
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59347#discussion_r275131690
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+> @@ -19,24 +19,31 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> -      --replace "import problemnotification" "import raphodo.problemnotification"
+>    '';
+>  
+> -  nativeBuildInputs = [ file intltool gobject-introspection ];
+> +  nativeBuildInputs = [
+> +    exiftool
+> +    file
+> +    intltool
+
+`intltool` and `file` are both invoked during the normal build process, even with `doCheck = false;`
+
+But you're right, `exiftool` can be moved to `checkInputs`
