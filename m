@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg-turbo: 2.0.1 -> 2.0.2, cleanup
-Date: Sat, 13 Apr 2019 15:27:40 +0000
-Message-ID: <58374.c482821595@nixpkgs.nixlore.dev>
-In-Reply-To: <58374@nixpkgs.nixlore.dev>
-References: <58374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Static proot, wafHook cross compilation
+Date: Sat, 13 Apr 2019 16:04:32 +0000
+Message-ID: <58504.merged.1555171472@nixpkgs.nixlore.dev>
+In-Reply-To: <58504@nixpkgs.nixlore.dev>
+References: <58504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58374#issuecomment-482821595
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58504
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, not sure why borg didn't tag it.  But there's a reason sent to staging :).
+Merged into master as 59c81160e7df5d5d1b143b1d2e46385debc6bfea.
