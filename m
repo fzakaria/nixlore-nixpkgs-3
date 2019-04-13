@@ -1,16 +1,20 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation on Docker image (derived from ubuntu:18.04) does not set NIX_PATH
-Date: Sat, 13 Apr 2019 17:39:01 +0000
-Message-ID: <59370.c482848640@nixpkgs.nixlore.dev>
-In-Reply-To: <59370@nixpkgs.nixlore.dev>
-References: <59370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maxx: 1.1.0 -> 2.0.1
+Date: Sat, 13 Apr 2019 17:41:29 +0000
+Message-ID: <59188.c482849262@nixpkgs.nixlore.dev>
+In-Reply-To: <59188@nixpkgs.nixlore.dev>
+References: <59188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59370#issuecomment-482848640
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59188#issuecomment-482849262
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But you would need to do `. nix-profile` anyway. But it would say so to you.
-Because I just improved the quality of the installer more and more until it become a rewrite. I not added very much functionality there beyond improving mush of it's robustness, for the purpose to be drop-in mergeable.
+It seems to work so far. Here are a couple of things:
+
+* `hinv` requires `dmidecode`, `pciutils`, and `usbutils`
+* The symbols in the iconbox look broken  
+![](https://user-images.githubusercontent.com/26470037/56083292-36564300-5e23-11e9-95f4-88f4af0570a9.png) (might be my Virtualbox graphics)
+* Most entries in the tools chest menu do not work. For example "System Info", "Desktop Manager", "Search for Files"
