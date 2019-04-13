@@ -1,17 +1,21 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eggnog-mapper: init at 1.0.3
-Date: Sat, 13 Apr 2019 01:13:27 +0000
-Message-ID: <58905.c482763702@nixpkgs.nixlore.dev>
-In-Reply-To: <58905@nixpkgs.nixlore.dev>
-References: <58905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellScriptBin: use build-time shell in check phase
+Date: Sat, 13 Apr 2019 02:59:59 +0000
+Message-ID: <58977.c482770726@nixpkgs.nixlore.dev>
+In-Reply-To: <58977@nixpkgs.nixlore.dev>
+References: <58977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58905#issuecomment-482763702
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58977#issuecomment-482770726
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback. For the moment, I think it's better to make both of them dependencies for the user's convenience.
+Backported.
 
-I added `makeWrapper` arguments to ensure `eggnog-mapper` finds the right binaries.
+[release-19.03 53980bc3f27] writeShellScriptBin: use build-time shell in check phase
+ Date: Thu Apr 4 13:31:51 2019 -0400
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Thanks for the fix @illegalprime I just about tracked the same issue in the 19.03 relase branch.
