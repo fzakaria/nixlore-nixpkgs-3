@@ -1,39 +1,37 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] gnome3.gvfs: 1.40.0 -> 1.40.1
-Date: Sat, 13 Apr 2019 19:39:50 +0000
-Message-ID: <59419.patch.c3d46bb9eb4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] vte: 0.56.0 -> 0.56.1
+Date: Sat, 13 Apr 2019 19:39:51 +0000
+Message-ID: <59419.patch.860c2dcb2fa4@nixpkgs.nixlore.dev>
 In-Reply-To: <59419@nixpkgs.nixlore.dev>
 References: <59419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59419/commits/c3d46bb9eb4fbc175b1d2c2b72d7241939a4daf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59419/commits/860c2dcb2fa42fb5fed7124572e1b8bcd8b72fc1
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.gnome.org/sources/gvfs/1.40/gvfs-1.40.1.news
+https://download.gnome.org/sources/vte/0.56/vte-0.56.1.changes
 ---
- pkgs/development/libraries/gvfs/default.nix | 4 ++--
+ pkgs/development/libraries/vte/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
-index c1d465240938..d9163c97cb79 100644
---- a/pkgs/development/libraries/gvfs/default.nix
-+++ b/pkgs/development/libraries/gvfs/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 38e96570f270..7089da984a97 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -5,11 +5,11 @@
  
- let
-   pname = "gvfs";
--  version = "1.40.0";
-+  version = "1.40.1";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+   pname = "vte";
+-  version = "0.56.0";
++  version = "0.56.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1wp266dx3v2nwrf46cb4vpmv5d4qaag5yb5gkw7rynn9g55xcf9p";
-+    sha256 = "1cfnzamr4mvgpf6yhm28lh9cafy9z6842s8jpbqnfizfxybg8ylj";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1w5p26p7gadvh49g28m2yiihpmhhxlsc7ad1qvgvfnwxdgk51asz";
++    sha256 = "0z6w4vrz51bjnvk773j4pnrqfmkvaaa58yc6yi3jwcx90b68xyh2";
    };
  
-   postPatch = ''
+   passthru = {
