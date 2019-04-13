@@ -1,35 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: 3.24.7 -> 3.24.8
-Date: Sat, 13 Apr 2019 18:19:17 +0000
-Message-ID: <59415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: 3.24.7 -> 3.24.8
+Date: Sat, 13 Apr 2019 18:19:18 +0000
+Message-ID: <59415.patch.343aa280dc41@nixpkgs.nixlore.dev>
+In-Reply-To: <59415@nixpkgs.nixlore.dev>
+References: <59415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59415/commits/343aa280dc414491f1ca0fd6b39c7ed44f562724
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 http://ftp.acc.umu.se/pub/gnome/sources/gtk+/3.24/gtk+-3.24.8.news
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59415
-base-commit: c287e8a03fc082bf8a7a6b8ab2215590889bb518
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 1a01c28aeb4b..27c638d8a87f 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -13,14 +13,14 @@ assert cupsSupport -> cups != null;
+ with stdenv.lib;
+ 
+ let
+-  version = "3.24.7";
++  version = "3.24.8";
+ in
+ stdenv.mkDerivation rec {
+   name = "gtk+3-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "080m925dyhiidlhsxqzx040l4iha2gg38pzbfpnsnjyzl92124jj";
++    sha256 = "16f71bbkhwhndcsrpyhjia3b77cb5ksf5c45lyfgws4pkgg64sb6";
+   };
+ 
+   outputs = [ "out" "dev" ];
