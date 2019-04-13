@@ -1,15 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: 5.6.0 -> 5.6.1
-Date: Sat, 13 Apr 2019 07:48:18 +0000
-Message-ID: <59320.c482786232@nixpkgs.nixlore.dev>
-In-Reply-To: <59320@nixpkgs.nixlore.dev>
-References: <59320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tox-node: init
+Date: Sat, 13 Apr 2019 07:55:06 +0000
+Message-ID: <59368.rc275108819@nixpkgs.nixlore.dev>
+In-Reply-To: <59368.rc275081671@nixpkgs.nixlore.dev>
+References: <59368@nixpkgs.nixlore.dev> <59368.rc275081671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59320#issuecomment-482786232
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275108819
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My suggested course of action would be to use these packages on 19.03 otherwise — perhaps by putting them into a NUR repository. The main reason I could imagine to backport it after all would be a long, expensive build, meaning that the cost of using it would be brought down significantly by having it in the official binary cache.
+> diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  pkg = pkgs.tox-node;
+> +  cfg = config.services.tox-node;
+> +  homeDir = "/var/lib/tox-node";
+> +
+> +  bootstrapNodes = [
+
+From here: https://github.com/tox-rs/tox-node/blob/master/dpkg/config.yml
+
+>  Is it possible to pull it from the tox-node package?
+
+It is easier to add them into the module.
