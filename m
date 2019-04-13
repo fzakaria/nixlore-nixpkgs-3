@@ -1,34 +1,30 @@
 From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Significant number of Haskell packages unnecessarily marked as broken in 19.03
-Date: Sat, 13 Apr 2019 17:16:38 +0000
-Message-ID: <59409@nixpkgs.nixlore.dev>
+Subject: Re: Significant number of Haskell packages unnecessarily marked as broken in 19.03
+Date: Sat, 13 Apr 2019 17:18:49 +0000
+Message-ID: <59409.c482844349@nixpkgs.nixlore.dev>
+In-Reply-To: <59409@nixpkgs.nixlore.dev>
+References: <59409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59409#issuecomment-482844349
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-For some reason https://github.com/NixOS/nixpkgs/commit/9e7acf8b255fb4aa36d4539f49ecd5d3cca17c7b added `broken=true` to many packages in the default `haskellPackages` package set. `haskellPackages.threadscope` is one example, although there are many others.
-
-### Steps to reproduce
-
-`nix run nixpkgs.haskellPackages.threadscope`
-
-## Technical details
+In the case of threadscope this may be due to unsolvable version constraints:
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.172138.5c52b25283a (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03.172138.5c52b25283a, nixpkgs-19.03"`
- - channels(ben): `"nixpkgs-19.03.172138.5c52b25283a, nixpkgs-unstable-19.09pre174594.0c0954781e2"`
- - nixpkgs: `/home/ben/.nix-defexpr/channels/nixpkgs`
-```
+$ nix run '(with (import <nixpkgs> {}); haskellPackages.callHackage "threadscope" "0.2.11.1" {})'
+error: build of '/nix/store/z33jk3ddk150fvlblnfggys56c92w146-threadscope-0.2.11.1.drv' on 'ssh://ben@ben-server.local' failed: builder for '/nix/store/z33jk3ddk150fvlblnfggys56c92w146-threadscope-0.2.11.1.drv' failed with exit code 1
+builder for '/nix/store/z33jk3ddk150fvlblnfggys56c92w146-threadscope-0.2.11.1.drv' failed with exit code 1; last 10 log lines:
+    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:460:12 in Cabal-2.4.0.1:Distribution.Simple.Configure
+    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.4.0.1:Distribution.Simple
+    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.4.0.1:Distribution.Simple.UserHooks
+    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.4.0.1:Distribution.Simple
+    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.4.0.1:Distribution.Simple
+    defaultMain, called at Setup.hs:2:8 in main:Main
+  Setup: Encountered missing dependencies:
+  gtk >=0.12 && <0.15, template-haskell <2.14
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59409
+```
+However, I don't recall such cases being marked as broken in the past. In any event, `doJailbreak`ing `threadscope` works fine so marking it as broken seems rather harsh.
