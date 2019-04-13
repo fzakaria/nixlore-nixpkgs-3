@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDicts.uk-ua: init at 4.2.5
-Date: Sat, 13 Apr 2019 07:08:46 +0000
-Message-ID: <59063.merged.1555139326@nixpkgs.nixlore.dev>
-In-Reply-To: <59063@nixpkgs.nixlore.dev>
-References: <59063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: add throw for font-droid
+Date: Sat, 13 Apr 2019 07:40:02 +0000
+Message-ID: <59375.r226343297@nixpkgs.nixlore.dev>
+In-Reply-To: <59375@nixpkgs.nixlore.dev>
+References: <59375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59063
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59375#pullrequestreview-226343297
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf598c4b77c03216c65ff493595c3d49f8228a41.
+Approved.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
