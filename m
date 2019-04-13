@@ -1,39 +1,37 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/27] evolution-data-server: 3.32.0 -> 3.32.1
-Date: Sat, 13 Apr 2019 19:39:40 +0000
-Message-ID: <59419.patch.6f69b60a6b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] gnome3.gnome-calculator: 3.32.0 -> 3.32.1
+Date: Sat, 13 Apr 2019 19:39:41 +0000
+Message-ID: <59419.patch.9737ffdc2fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <59419@nixpkgs.nixlore.dev>
 References: <59419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59419/commits/6f69b60a6b083e938932c607694a4c0166540ccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59419/commits/9737ffdc2fa2085ce9744147e674f0ef50a8ec24
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.gnome.org/sources/evolution-data-server/3.32/evolution-data-server-3.32.1.news
+https://download.gnome.org/sources/gnome-calculator/3.32/gnome-calculator-3.32.1.news
 ---
- pkgs/desktops/gnome-3/core/evolution-data-server/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-calculator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-index 81252c9e5046..da99fb68b858 100644
---- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
+index e316f627da99..38613bae2e9a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   name = "evolution-data-server-${version}";
+   name = "gnome-calculator-${version}";
 -  version = "3.32.0";
 +  version = "3.32.1";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1pnxf0jcbmh86ahkjgn3l2521yvgypgmfz590wp350z4fi4vh44f";
-+    sha256 = "0jb8d2a4kzz7an7d3db8mfpvhb6r1wrp8dk11vpa3jby60cxbbyd";
+     url = "mirror://gnome/sources/gnome-calculator/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0m4g7ml6ch9cc4wdchlyspakz3a9ak1rka26j08nvhhvllkdkqlw";
++    sha256 = "121fyhrzdf7zf3iis0rlpag7hfg8jsan2zy83x5l00rq7abdpn8d";
    };
  
-   patches = [
+   nativeBuildInputs = [
