@@ -1,15 +1,17 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python package set: normalize all attribute names
-Date: Fri, 12 Apr 2019 14:19:31 +0000
-Message-ID: <49691.c482592159@nixpkgs.nixlore.dev>
-In-Reply-To: <49691@nixpkgs.nixlore.dev>
-References: <49691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
+Date: Sat, 13 Apr 2019 14:36:18 +0000
+Message-ID: <49595.c482814436@nixpkgs.nixlore.dev>
+In-Reply-To: <49595@nixpkgs.nixlore.dev>
+References: <49595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49691#issuecomment-482592159
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-482814436
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I will work on this in the coming weeks. With a goal of making it as automated as possible. I don't want to manually create 500+ commits again :smile:
+The principle of removing duplication is good, but the go-specific heuristic should be moved inside of buildGoPackage so that it doesn't complicate all of nixpkgs.
+
+Is that something you would agree to pursue @Synthetica9 ? Otherwise this PR should be closed.
