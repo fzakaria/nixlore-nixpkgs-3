@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install NixOS with systemd-boot
-Date: Tue, 09 Apr 2019 18:16:46 +0000
-Message-ID: <45032.c481371188@nixpkgs.nixlore.dev>
-In-Reply-To: <45032@nixpkgs.nixlore.dev>
-References: <45032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.multiprocess: 0.70.4 -> 0.70.6.1
+Date: Sat, 13 Apr 2019 15:12:15 +0000
+Message-ID: <45047.c482819196@nixpkgs.nixlore.dev>
+In-Reply-To: <45047@nixpkgs.nixlore.dev>
+References: <45047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45032#issuecomment-481371188
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45047#issuecomment-482819196
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We run [installer tests, also with systemd-boot](https://hydra.nixos.org/job/nixos/release-19.03/nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux) - so in general I'd say this should work - we also didn't receive a ton of bug reports either.
-
-Can you test whether this is still the case on 19.03?
+@teh I haven't been looking at it recently, by all means please do!
