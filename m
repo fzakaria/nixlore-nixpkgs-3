@@ -1,33 +1,95 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "linarcx" <linarcx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lalezar-fonts: init at unstable-2017-02-28
-Date: Sat, 13 Apr 2019 14:21:14 +0000
-Message-ID: <59402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lalezar-fonts: init at unstable-2017-02-28
+Date: Sat, 13 Apr 2019 14:21:15 +0000
+Message-ID: <59402.patch.ab960dd75fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <59402@nixpkgs.nixlore.dev>
+References: <59402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59402/commits/ab960dd75fd065acb81a00f08e67e64498ed3c44
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+lalezar-fonts: init at unstable-2017-02-28
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+lalezar-fonts: init at unstable-2017-02-28
 ---
+ pkgs/data/fonts/lalezar-fonts/default.nix | 26 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  8 +++----
+ 2 files changed, 30 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/data/fonts/lalezar-fonts/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59402
-base-commit: 8ab8ef89720a1b6be437167000d032732301bc68
+diff --git a/pkgs/data/fonts/lalezar-fonts/default.nix b/pkgs/data/fonts/lalezar-fonts/default.nix
+new file mode 100644
+index 000000000000..c9915d7a3e63
+--- /dev/null
++++ b/pkgs/data/fonts/lalezar-fonts/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "lalezar-fonts";
++  version = "unstable-2017-02-28";
++
++  src = fetchFromGitHub {
++    owner = "BornaIz";
++    repo = "Lalezar";
++    rev = "238701c4241f207e92515f845a199be9131c1109";
++    sha256 = "1j3zg9qw4ahw52i0i2c69gv5gjc1f4zsdla58kd9visk03qgk77p";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/lalezar-fonts
++    cp -v $( find . -name '*.ttf') $out/share/fonts/lalezar-fonts
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/BornaIz/Lalezar;
++    description = "A multi-script display typeface for popular culture";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = [ maintainers.linarcx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 28665941d61a..f00e35d783ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10,6 +10,7 @@ res: pkgs: super:
+ 
+ with pkgs;
+ 
++
+ let
+   self =
+     builtins.trace ''
+@@ -3783,6 +3784,8 @@ in
+ 
+   k6 = callPackage ../development/tools/k6 { };
+ 
++  lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
++
+   ldc = callPackage ../development/compilers/ldc { };
+ 
+   lbreakout2 = callPackage ../games/lbreakout2 { };
+@@ -6552,9 +6555,6 @@ in
+   yaft = callPackage ../applications/misc/yaft { };
+ 
+   yarn = callPackage ../development/tools/yarn  { };
+-  
+-  yarn2nix = throw "Use upstream https://github.com/moretea/yarn2nix";
+-  mkYarnPackage = yarn2nix;
+ 
+   yasr = callPackage ../applications/audio/yasr { };
+ 
+@@ -21658,7 +21658,7 @@ in
+   igv = callPackage ../applications/science/biology/igv { };
+ 
+   inormalize = callPackage ../applications/science/biology/inormalize { };
+-  
++
+   itsx = callPackage ../applications/science/biology/itsx { };
+ 
+   iv = callPackage ../applications/science/biology/iv {
