@@ -1,18 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tinybeachthor" <tinybeachthor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] replace deprecated usage of PermissionsStartOnly (part 1)
-Date: Sat, 13 Apr 2019 19:23:42 +0000
-Message-ID: <59389.c482870452@nixpkgs.nixlore.dev>
-In-Reply-To: <59389@nixpkgs.nixlore.dev>
-References: <59389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] simplenote: 1.1.3 -> 1.5.0
+Date: Sat, 13 Apr 2019 19:30:32 +0000
+Message-ID: <59418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389#issuecomment-482870452
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59418
+X-GitHub-Login: tinybeachthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test clickhouse codicmd etcd ipfs
-@GrahamcOfBorg test jackett lidarr mxisd mysql-backup
-@GrahamcOfBorg test peerflix radarr smokeping sonarr
-@GrahamcOfBorg test vault zookeeper couchdb influxdb
+###### Motivation for this change
+
+Old version was opening a pop-up, offering an upgrade on each open.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59418
+base-commit: f5a7cf79411eec74135f759edc64ef8ad16eb797
