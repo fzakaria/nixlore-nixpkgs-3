@@ -1,15 +1,15 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.git-remote-hg: 0.2 -> 1.0.0
-Date: Sat, 13 Apr 2019 10:21:37 +0000
-Message-ID: <59332.c482796699@nixpkgs.nixlore.dev>
-In-Reply-To: <59332@nixpkgs.nixlore.dev>
-References: <59332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox, firefox-bin: 66.0.2 -> 66.0.3
+Date: Sat, 13 Apr 2019 10:26:39 +0000
+Message-ID: <59380.merged.1555151199@nixpkgs.nixlore.dev>
+In-Reply-To: <59380@nixpkgs.nixlore.dev>
+References: <59380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59332#issuecomment-482796699
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59380
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refectored to use `buildPythonApplication`.
+Merged into master as 78329e37aa8387540c021ab4ef4532315ac4cffc.
