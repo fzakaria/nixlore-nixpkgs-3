@@ -1,27 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python.pkgs.{tensorflow-probability,dm-sonnet,graph_nets}: init
-Date: Sat, 13 Apr 2019 18:43:31 +0000
-Message-ID: <59363.rc275128165@nixpkgs.nixlore.dev>
-In-Reply-To: <59363.rc275122632@nixpkgs.nixlore.dev>
-References: <59363@nixpkgs.nixlore.dev> <59363.rc275122632@nixpkgs.nixlore.dev>
+Subject: Re: Significant number of Haskell packages unnecessarily marked as broken in 19.03
+Date: Sat, 13 Apr 2019 19:03:03 +0000
+Message-ID: <59409.c482866911@nixpkgs.nixlore.dev>
+In-Reply-To: <59409@nixpkgs.nixlore.dev>
+References: <59409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59363#discussion_r275128165
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59409#issuecomment-482866911
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  # https://github.com/tensorflow/probability/commit/77d5957f2f0bdddcb46582799cd9c5c5167a1a40
-> +  doCheck = false;
-> +  checkPhase = ''
-> +    py.test
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "a library for probabilistic reasoning and statistical analysis";
-
-Applied in rebase, thanks!
+It would be good to get these resolved on hackage first before we add doJailbreak arbitrarily. Hackage trustees can make these changes IIRC.
