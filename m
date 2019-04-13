@@ -1,45 +1,35 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/31] nixos/zookeeper: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 13 Apr 2019 11:08:52 +0000
-Message-ID: <59389.patch.55ddb04a8ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <59389@nixpkgs.nixlore.dev>
-References: <59389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmd, gtk: Remove dontStrip because with binutils 2.31 everything is working again
+Date: Sat, 13 Apr 2019 11:12:49 +0000
+Message-ID: <59390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389/commits/55ddb04a8ae3030fc6363874b65845ec7d2a507b
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59390
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/zookeeper.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Because binutils 2.31 is merged now https://github.com/NixOS/nixpkgs/issues/40397 is fixed and the workaround (dontStrip=true) can be removed.
 
-diff --git a/nixos/modules/services/misc/zookeeper.nix b/nixos/modules/services/misc/zookeeper.nix
-index cb7cc97d5a5c..50c84e3c6b80 100644
---- a/nixos/modules/services/misc/zookeeper.nix
-+++ b/nixos/modules/services/misc/zookeeper.nix
-@@ -119,6 +119,10 @@ in {
-   config = mkIf cfg.enable {
-     environment.systemPackages = [cfg.package];
- 
-+    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' 0700 zookeeper - - -"
-+    ];
-+
-     systemd.services.zookeeper = {
-       description = "Zookeeper Daemon";
-       wantedBy = [ "multi-user.target" ];
-@@ -135,11 +139,8 @@ in {
-             ${configDir}/zoo.cfg
-         '';
-         User = "zookeeper";
--        PermissionsStartOnly = true;
-       };
-       preStart = ''
--        mkdir -m 0700 -p ${cfg.dataDir}
--        if [ "$(id -u)" = 0 ]; then chown zookeeper ${cfg.dataDir}; fi
-         echo "${toString cfg.id}" > ${cfg.dataDir}/myid
-       '';
-     };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59390
+base-commit: c287e8a03fc082bf8a7a6b8ab2215590889bb518
