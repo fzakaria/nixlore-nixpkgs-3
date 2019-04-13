@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rednotebook: 2.8 -> 2.10
-Date: Sat, 13 Apr 2019 10:51:51 +0000
-Message-ID: <58869.c482798583@nixpkgs.nixlore.dev>
-In-Reply-To: <58869@nixpkgs.nixlore.dev>
-References: <58869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomobile: init at 20190319-167ebed
+Date: Sat, 13 Apr 2019 11:02:28 +0000
+Message-ID: <59018.r226348846@nixpkgs.nixlore.dev>
+In-Reply-To: <59018@nixpkgs.nixlore.dev>
+References: <59018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58869#issuecomment-482798583
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59018#pullrequestreview-226348846
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW the existing 2.8 package seems to have the same problem as identified by @markuskowa - seems to be already broken.
+Changes requested.
+
+Please fix build failure, see logs. Apparently a patch fails to apply.
