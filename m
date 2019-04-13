@@ -1,31 +1,33 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-1: "find-libs" shell script is for the host
-Date: Sat, 13 Apr 2019 12:41:07 +0000
-Message-ID: <59398.patch.c52f50ddb904@nixpkgs.nixlore.dev>
-In-Reply-To: <59398@nixpkgs.nixlore.dev>
-References: <59398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xidlehook: 0.6.2 -> 0.7.0
+Date: Sat, 13 Apr 2019 12:55:53 +0000
+Message-ID: <59399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59398/commits/c52f50ddb904c7c3fad1c8c5357612eabdf117a7
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59399
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stage-1.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 9984a97bbdd2..41e2634cd693 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -30,7 +30,7 @@ let
-   fileSystems = filter utils.fsNeededForBoot config.system.build.fileSystems;
- 
-   # A utility for enumerating the shared-library dependencies of a program
--  findLibs = pkgs.writeShellScriptBin "find-libs" ''
-+  findLibs = pkgs.buildPackages.writeShellScriptBin "find-libs" ''
-     set -euo pipefail
- 
-     declare -A seen
+This version adds an `xidlehook-client` to communicate with a socket instance.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59399
+base-commit: 84715fb3cfd14c36181b5619c7b77199472a1888
