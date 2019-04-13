@@ -1,50 +1,48 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] wafHook: ignore --disable-static and such options
-Date: Sat, 13 Apr 2019 16:32:18 +0000
-Message-ID: <59407.patch.17fb45d9c6b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] wafHook: ignore configurePlatforms
+Date: Sat, 13 Apr 2019 16:32:19 +0000
+Message-ID: <59407.patch.c5bfc4810274@nixpkgs.nixlore.dev>
 In-Reply-To: <59407@nixpkgs.nixlore.dev>
 References: <59407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59407/commits/17fb45d9c6b5ece7740df467e80676797686af60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59407/commits/c5bfc4810274b658a2677fe580cd8f9f025107ef
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These options are forcefully added by pkgsStatic but are not understood
-by waf.
+waf does support --build and --host, but the only effect of these
+options is an error message telling to use --cross-compile instead.
+So we ignore these flags.
 
-(cherry picked from commit f23a21514c99974307aff74946ce1150d5aa3653)
+(cherry picked from commit 1001d0034c5fb815fffa66bc25d88ad6761a9d00)
 ---
- .../tools/build-managers/waf/setup-hook.sh      | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ .../development/tools/build-managers/waf/setup-hook.sh | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-index c1ff160982a0..01392c9a3423 100644
+index 01392c9a3423..a837bfd17f29 100644
 --- a/pkgs/development/tools/build-managers/waf/setup-hook.sh
 +++ b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-@@ -10,8 +10,21 @@ wafConfigurePhase() {
-         configureFlags="${prefixKey:---prefix=}$prefix $configureFlags"
-     fi
- 
--    local flagsArray=(
--        $configureFlags ${configureFlagsArray[@]}
-+    local flagsArray=();
-+    for flag in $configureFlags "${configureFlagsArray[@]}";
-+    do
-+        # waf does not support these flags, but they are "blindly" added by the
-+        # pkgsStatic overlay, for example.
-+        if [[ $flag != "--enable-static"
-+           && $flag != "--disable-static"
-+           && $flag != "--enable-shared"
-+           && $flag != "--disable-shared" ]];
-+        then
-+            flagsArray=("${flagsArray[@]}" "$flag");
-+        fi;
-+    done
-+    flagsArray=(
-+        "${flagsArray[@]}"
-         ${configureTargets:-configure}
-     )
-     echoCmd 'configure flags' "${flagsArray[@]}"
+@@ -13,12 +13,18 @@ wafConfigurePhase() {
+     local flagsArray=();
+     for flag in $configureFlags "${configureFlagsArray[@]}";
+     do
++        if [[
+         # waf does not support these flags, but they are "blindly" added by the
+         # pkgsStatic overlay, for example.
+-        if [[ $flag != "--enable-static"
++              $flag != "--enable-static"
+            && $flag != "--disable-static"
+            && $flag != "--enable-shared"
+-           && $flag != "--disable-shared" ]];
++           && $flag != "--disable-shared"
++        # these flags are added by configurePlatforms but waf just uses them
++        # to bail out in cross compilation cases
++           && $flag != --build=* 
++           && $flag != --host=* 
++           ]];
+         then
+             flagsArray=("${flagsArray[@]}" "$flag");
+         fi;
