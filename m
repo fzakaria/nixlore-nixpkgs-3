@@ -1,33 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guitarix: 0.37.3 ->0.38.1
-Date: Sat, 13 Apr 2019 20:00:36 +0000
-Message-ID: <59420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guitarix: 0.37.3 ->0.38.1
+Date: Sat, 13 Apr 2019 20:00:37 +0000
+Message-ID: <59420.patch.27840f2f23d0@nixpkgs.nixlore.dev>
+In-Reply-To: <59420@nixpkgs.nixlore.dev>
+References: <59420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59420/commits/27840f2f23d01383c314ee3e3a77a09a7f9cb446
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/guitarix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59420
-base-commit: bc14eedcb1766b91ca29ba6adbd62dca2102d17c
+diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
+index 465544e7c6ac..9df4308131eb 100644
+--- a/pkgs/applications/audio/guitarix/default.nix
++++ b/pkgs/applications/audio/guitarix/default.nix
+@@ -12,11 +12,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "guitarix-${version}";
+-  version = "0.37.3";
++  version = "0.38.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/guitarix/guitarix2-${version}.tar.xz";
+-    sha256 = "1wfm8wrwrnqpb4ihy75n7l9i6vml536jlq9pdx2pblbc4ba3paac";
++    sha256 = "0bw7xnrx062nwb1bfj9x660h7069ncmz77szcs8icpqxrvhs7z80";
+   };
+ 
+   nativeBuildInputs = [ gettext intltool wrapGAppsHook pkgconfig python2 wafHook ];
