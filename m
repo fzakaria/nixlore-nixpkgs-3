@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maintainers/scripts/update.nix: Add support for auto-commiting changes
-Date: Sat, 13 Apr 2019 14:31:20 +0000
-Message-ID: <59372.rc275120083@nixpkgs.nixlore.dev>
-In-Reply-To: <59372.patch.b411325e7336@nixpkgs.nixlore.dev>
-References: <59372@nixpkgs.nixlore.dev> <59372.patch.b411325e7336@nixpkgs.nixlore.dev>
+Subject: Re: Installation on Docker image (derived from ubuntu:18.04) does not set NIX_PATH
+Date: Sat, 13 Apr 2019 14:56:08 +0000
+Message-ID: <59370.c482816204@nixpkgs.nixlore.dev>
+In-Reply-To: <59370@nixpkgs.nixlore.dev>
+References: <59370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59372#discussion_r275120083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59370#issuecomment-482816204
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -31,15 +40,35 @@ def main(max_workers, keep_going, packages):
-> [...]
->                  try:
-> -                    future.result()
-> +                    p = future.result()
-> +                    if commit and 'commit' in package['supportedFeatures']:
-> +                        thread_name = package['thread']
-> +                        worktree, lock = temp_dirs[thread_name]
-> +                        changes = json.loads(p.stdout)
-> +                        for change in changes:
-
-too much nesting. Consider a small separate function for the following lines
+For issues with or questions about Nix, please go to the Nix issue tracker. This tracker is for the Nixpkgs package set.
