@@ -1,48 +1,45 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/31] nixos/vault: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 13 Apr 2019 11:08:51 +0000
-Message-ID: <59389.patch.a1c48c3f6308@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/31] nixos/zookeeper: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 13 Apr 2019 11:08:52 +0000
+Message-ID: <59389.patch.55ddb04a8ae3@nixpkgs.nixlore.dev>
 In-Reply-To: <59389@nixpkgs.nixlore.dev>
 References: <59389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389/commits/a1c48c3f630813046bc022493bf60d5bb9097d10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389/commits/55ddb04a8ae3030fc6363874b65845ec7d2a507b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/vault.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/zookeeper.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
-index 0b28bc894458..8176c168ca94 100644
---- a/nixos/modules/services/security/vault.nix
-+++ b/nixos/modules/services/security/vault.nix
-@@ -119,6 +119,10 @@ in
-     };
-     users.groups.vault.gid = config.ids.gids.vault;
+diff --git a/nixos/modules/services/misc/zookeeper.nix b/nixos/modules/services/misc/zookeeper.nix
+index cb7cc97d5a5c..50c84e3c6b80 100644
+--- a/nixos/modules/services/misc/zookeeper.nix
++++ b/nixos/modules/services/misc/zookeeper.nix
+@@ -119,6 +119,10 @@ in {
+   config = mkIf cfg.enable {
+     environment.systemPackages = [cfg.package];
  
-+    systemd.tmpfiles.rules = optional (cfg.storagePath != null) [
-+      "d '${cfg.storagePath}' 0700 vault vault - -"
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' 0700 zookeeper - - -"
 +    ];
 +
-     systemd.services.vault = {
-       description = "Vault server daemon";
- 
-@@ -128,14 +132,9 @@ in
- 
-       restartIfChanged = false; # do not restart on "nixos-rebuild switch". It would seal the storage and disrupt the clients.
- 
--      preStart = optionalString (cfg.storagePath != null) ''
--        install -d -m0700 -o vault -g vault "${cfg.storagePath}"
--      '';
--
-       serviceConfig = {
-         User = "vault";
-         Group = "vault";
+     systemd.services.zookeeper = {
+       description = "Zookeeper Daemon";
+       wantedBy = [ "multi-user.target" ];
+@@ -135,11 +139,8 @@ in {
+             ${configDir}/zoo.cfg
+         '';
+         User = "zookeeper";
 -        PermissionsStartOnly = true;
-         ExecStart = "${cfg.package}/bin/vault server -config ${configFile}";
-         PrivateDevices = true;
-         PrivateTmp = true;
+       };
+       preStart = ''
+-        mkdir -m 0700 -p ${cfg.dataDir}
+-        if [ "$(id -u)" = 0 ]; then chown zookeeper ${cfg.dataDir}; fi
+         echo "${toString cfg.id}" > ${cfg.dataDir}/myid
+       '';
+     };
