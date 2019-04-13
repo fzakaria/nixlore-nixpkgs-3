@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox, firefox-bin: 66.0.2 -> 66.0.3
-Date: Sat, 13 Apr 2019 10:47:52 +0000
-Message-ID: <59380.c482798340@nixpkgs.nixlore.dev>
-In-Reply-To: <59380@nixpkgs.nixlore.dev>
-References: <59380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tox-node: init
+Date: Sat, 13 Apr 2019 10:48:14 +0000
+Message-ID: <59368.rc275113755@nixpkgs.nixlore.dev>
+In-Reply-To: <59368.rc275103243@nixpkgs.nixlore.dev>
+References: <59368@nixpkgs.nixlore.dev> <59368.rc275103243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59380#issuecomment-482798340
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275113755
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on the backports. They are bot compiling right now.
+> diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +      description = "Tox Node";
+> +
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        ExecStart = "${pkg}/bin/tox-node config ${configFile}";
+> +        User = "tox-node";
+
+The user may want to backup the tox keyfile.
