@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] makeInitrd main derivation name
-Date: Sat, 13 Apr 2019 21:23:55 +0000
-Message-ID: <55523.c482889851@nixpkgs.nixlore.dev>
-In-Reply-To: <55523@nixpkgs.nixlore.dev>
-References: <55523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-build-vms: pass `--option` to `nix-build`
+Date: Sat, 13 Apr 2019 23:57:09 +0000
+Message-ID: <55121.c482900919@nixpkgs.nixlore.dev>
+In-Reply-To: <55121@nixpkgs.nixlore.dev>
+References: <55121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55523#issuecomment-482889851
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55121#issuecomment-482900919
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds like a sane idea to me.
+@Ma27 I waited for some other eyes to look through this. But if you insist...
