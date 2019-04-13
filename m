@@ -1,33 +1,71 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tinycss2: 0.6.1 -> 1.0.2
-Date: Sat, 13 Apr 2019 22:29:30 +0000
-Message-ID: <59425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tinycss2: 0.6.1 -> 1.0.2
+Date: Sat, 13 Apr 2019 22:29:31 +0000
+Message-ID: <59425.patch.08ba4b4cb64b@nixpkgs.nixlore.dev>
+In-Reply-To: <59425@nixpkgs.nixlore.dev>
+References: <59425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59425/commits/08ba4b4cb64b86da172858a495a9c8081dd7759d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tinycss2/default.nix           | 15 +++++++++------
+ .../tinycss2/remove-redundant-dependency.patch    | 12 ++++++++++++
+ 2 files changed, 21 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tinycss2/remove-redundant-dependency.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59425
-base-commit: 96b2ddf0df581c8665da12b686fa26eced3d3106
+diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
+index 21f89e31f376..894d4f737fb6 100644
+--- a/pkgs/development/python-modules/tinycss2/default.nix
++++ b/pkgs/development/python-modules/tinycss2/default.nix
+@@ -1,19 +1,22 @@
+-{ lib, buildPythonPackage, fetchPypi, webencodings, pytest, pytestrunner, pytestcov, pytest-flake8, pytest-isort, glibcLocales }:
++{ lib, buildPythonPackage, pythonOlder, fetchPypi
++, webencodings
++, pytest, pytestrunner, pytestcov, pytest-flake8, pytest-isort }:
+ 
+ buildPythonPackage rec {
+   pname = "tinycss2";
+-  version = "0.6.1";
++  version = "1.0.2";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7c53c2c0e914c7711c295b3101bcc78e0b7eda23ff20228a936efe11cdcc7136";
++    sha256 = "1kw84y09lggji4krkc58jyhsfj31w8npwhznr7lf19d0zbix09v4";
+   };
+ 
+-  propagatedBuildInputs = [ webencodings ];
++  patches = [ ./remove-redundant-dependency.patch ];
+ 
+-  checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort glibcLocales ];
++  propagatedBuildInputs = [ webencodings ];
+ 
+-  LC_ALL = "en_US.UTF-8";
++  checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort ];
+ 
+   meta = with lib; {
+     description = "Low-level CSS parser for Python";
+diff --git a/pkgs/development/python-modules/tinycss2/remove-redundant-dependency.patch b/pkgs/development/python-modules/tinycss2/remove-redundant-dependency.patch
+new file mode 100644
+index 000000000000..27ec511c55f6
+--- /dev/null
++++ b/pkgs/development/python-modules/tinycss2/remove-redundant-dependency.patch
+@@ -0,0 +1,12 @@
++diff --git a/setup.cfg b/setup.cfg
++index b3b3c2d..480f3e6 100644
++--- a/setup.cfg
+++++ b/setup.cfg
++@@ -33,7 +33,6 @@ project_urls =
++ 
++ [options]
++ packages = find:
++-setup_requires = pytest-runner
++ install_requires = 
++ 	setuptools >= 39.2.0
++ 	webencodings >= 0.4
