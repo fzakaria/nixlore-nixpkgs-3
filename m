@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-screenshot: init at 4.1.8
-Date: Sat, 13 Apr 2019 18:04:52 +0000
-Message-ID: <59242.merged.1555178692@nixpkgs.nixlore.dev>
-In-Reply-To: <59242@nixpkgs.nixlore.dev>
-References: <59242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.46 -> 1.47.0 using buildGoModule
+Date: Sat, 13 Apr 2019 18:07:55 +0000
+Message-ID: <59400.r226363429@nixpkgs.nixlore.dev>
+In-Reply-To: <59400@nixpkgs.nixlore.dev>
+References: <59400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59242
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59400#pullrequestreview-226363429
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d9b51d67b0e74ef2e9d2d0f15bf6f559d64d5de.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
