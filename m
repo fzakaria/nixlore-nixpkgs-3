@@ -1,39 +1,15 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gitea: 1.7.1 -> 1.7.3
-Date: Sat, 13 Apr 2019 11:13:21 +0000
-Message-ID: <59392.patch.20590e25aaa6@nixpkgs.nixlore.dev>
-In-Reply-To: <59392@nixpkgs.nixlore.dev>
-References: <59392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd, gtk: Remove dontStrip because with binutils 2.31 everything is working again
+Date: Sat, 13 Apr 2019 11:13:22 +0000
+Message-ID: <59390.c482800052@nixpkgs.nixlore.dev>
+In-Reply-To: <59390@nixpkgs.nixlore.dev>
+References: <59390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59392/commits/20590e25aaa68c7d4d51b19d25388829ea45b432
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59390#issuecomment-482800052
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1246a736b16816d4a323443adc0095e90b08fad6)
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 366314490966..54b7272b0d43 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.7.1";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "1r13l7h4146729lwif45bkzn36sgg6an0qbhgvj8w3zp035c00k3";
-+    sha256 = "0q33xn2l2ii8vd3hxr0f6ipk8mv2ahb3p8fzdzylhgg9w15snvsr";
-     # Required to generate the same checksum on MacOS due to unicode encoding differences
-     # More information: https://github.com/NixOS/nixpkgs/pull/48128
-     extraPostFetch = ''
+@GrahamcOfBorg build dmd gtkd
