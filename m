@@ -1,15 +1,36 @@
-From: "montag451" <montag451@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.annexremote: init at 1.3.1
-Date: Sun, 14 Apr 2019 12:54:39 +0000
-Message-ID: <59463.c482969392@nixpkgs.nixlore.dev>
-In-Reply-To: <59463@nixpkgs.nixlore.dev>
-References: <59463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3easyfocus: 20180622 -> 20190411
+Date: Sun, 14 Apr 2019 12:55:13 +0000
+Message-ID: <59472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59463#issuecomment-482969392
-X-GitHub-Login: montag451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59472
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure fixed. See 7a7ec744d7fbd7c29b61978c0ad760b7935d6505
+introduced a new scheme to annotate windows.
+https://github.com/cornerman/i3-easyfocus
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59472
+base-commit: 90d166dc7d715ca4c14aa2292e37e9bb00a714cb
