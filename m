@@ -1,30 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dde-daemon: init
-Date: Sun, 14 Apr 2019 23:25:24 +0000
-Message-ID: <59520.r226418737@nixpkgs.nixlore.dev>
-In-Reply-To: <59520@nixpkgs.nixlore.dev>
-References: <59520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleachbit: 2.0 -> 2.2
+Date: Sun, 14 Apr 2019 23:26:11 +0000
+Message-ID: <59453.r226418849@nixpkgs.nixlore.dev>
+In-Reply-To: <59453@nixpkgs.nixlore.dev>
+References: <59453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520#pullrequestreview-226418737
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59453#pullrequestreview-226418849
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the output of `dde-daemon` they're some other things
-we need to care for.
+Changes requested.
 
-* `.png` at `/var/cache/thumbnail`
-Don't think we can get those file to an installed
-system. Perhaps hardcode them in the source.
-
-* `share/pam-configs` `etc/pam.d`
-  This is configuration for some sort of
-  pam module `dde-authority-pam`
-
-* `/var/lib/polkit-1/localauthority/10-vendor.d/`
-  See: https://www.freedesktop.org/software/polkit/docs/0.105/pklocalauthority.8.html
-  I don't see anywhere in NixOS how this would be handled.
-  Perhaps we can install them to `etc/polkit-1/localauthority`
-  and use `environment.etc`.
+Builds, but does not run.
+```
+[nix-shell:~/.cache/nix-review/pr-59453]$ ./results/bleachbit/bin/bleachbit --list
+./results/bleachbit/bin/bleachbit: /nix/store/g8pgf3qmlh4889a60bvsdscjxyjrf32d-bleachbit-2.2/bin/.bleachbit-wrapped: /nix/store/q7zdxnlwwyj4f79w1jb0i6lpivs4fjw6-python-2.7.16/bin/python2.72: bad interpreter: No such file or directory
+./results/bleachbit/bin/bleachbit: line 4: /nix/store/g8pgf3qmlh4889a60bvsdscjxyjrf32d-bleachbit-2.2/bin/.bleachbit-wrapped: Success
+```
