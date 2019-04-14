@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exonerate: init at 2.4.0
-Date: Sun, 14 Apr 2019 01:36:13 +0000
-Message-ID: <58377.r226375079@nixpkgs.nixlore.dev>
-In-Reply-To: <58377@nixpkgs.nixlore.dev>
-References: <58377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.aeon: 0.12.8.0 -> 0.12.9.0
+Date: Sun, 14 Apr 2019 01:47:23 +0000
+Message-ID: <58444.c482911066@nixpkgs.nixlore.dev>
+In-Reply-To: <58444@nixpkgs.nixlore.dev>
+References: <58444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58377#pullrequestreview-226375079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58444#issuecomment-482911066
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg build altcoins.aeon
