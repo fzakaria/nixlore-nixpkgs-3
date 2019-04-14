@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins: add vim-sneak, unicode.vim, nvim-hs.vim, far.vim, vim-rsi
-Date: Sun, 14 Apr 2019 10:06:32 +0000
-Message-ID: <56503.merged.1555236392@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2019 10:07:29 +0000
+Message-ID: <56503.c482940367@nixpkgs.nixlore.dev>
 In-Reply-To: <56503@nixpkgs.nixlore.dev>
 References: <56503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56503
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56503#issuecomment-482940367
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f901ea7a44883a98d7c3442efc6fc89adb94f0f.
+that's a super cool merge thanks.
