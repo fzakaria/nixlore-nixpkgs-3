@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tedicross: init at 0.8.7
-Date: Sun, 14 Apr 2019 11:48:20 +0000
-Message-ID: <58096.c482956398@nixpkgs.nixlore.dev>
-In-Reply-To: <58096@nixpkgs.nixlore.dev>
-References: <58096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
+Date: Sun, 14 Apr 2019 12:24:29 +0000
+Message-ID: <58173.rc275154533@nixpkgs.nixlore.dev>
+In-Reply-To: <58173.patch.277909caba95@nixpkgs.nixlore.dev>
+References: <58173@nixpkgs.nixlore.dev> <58173.patch.277909caba95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096#issuecomment-482956398
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r275154533
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module LGTM :+1: 
+> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "0sadsqjxwvmq2jrvq8skvix3jg936k1qsv1x2hw8v9w6craghm99";
+> +  };
+> +  makeFlags = [ "PREFIX=$(out)" "AADIR=$(out)/etc/apparmor.d"];
+> +  nativeBuildInputs = [ go-md2man which ];
+> +  buildFlags = [ "dist" ];
+> +  installTargets = "install-dist";
+> +  patches = [
+> +  (substituteAll {
 
-I'm not familiar with node packaging so i'll defer to someone else on that.
+The indentation, order of attributes and their spacing is somewhat less idiomatic but the code itself looks fine to me.
