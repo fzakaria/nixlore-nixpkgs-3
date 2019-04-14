@@ -1,19 +1,26 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nextcloud module: changing config doesn't propagate to the module
-Date: Sun, 14 Apr 2019 01:37:10 +0000
-Message-ID: <49783.c482910506@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2019 22:30:31 +0000
+Message-ID: <49783.c483063922@nixpkgs.nixlore.dev>
 In-Reply-To: <49783@nixpkgs.nixlore.dev>
 References: <49783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-482910506
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-483063922
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that the log statement is the minimum we can do, and would at least give a hint about the way in which things are broken.
+> Now urhm, I'm investigating the module a bit deeper, and… is there any reason we can't put the database configuration etc. in override.config.php? We could then refresh override.config.php on each activation, and it should be enough? If we have a way to couple it with something that automatically runs install iff the database is not ready yet then the setup would actually be… almost perfect?
 
-Now, I guess the reason we're kind of disagreeing on the path forward is that you're much more hopeful than me that nextcloud will ever fix its stuff -- I'm assuming it'll get fixed in years at best (and even then…) -- and if it's in years then I'd much rather live with `initialConfig` for years then spend a year deprecating it by making it conflict with new `config` options than try to live with `config` from now on and have users fail to understand what is going on.
+After having a deeper look at the sources (`nextcloud/server` at github, d3332f516ff2b773b75d7269aac8adecb16ea512 (6 commits ahead of v16.0.0RC1)) I guess that this *should* be possible (I didn't test it yet though).
 
-Now urhm, I'm investigating the module a bit deeper, and… is there any reason we can't put the database configuration etc. in `override.config.php`? We could then refresh `override.config.php` on each activation, and it should be enough? If we have a way to couple it with something that automatically runs `install` iff the database is not ready yet then the setup would actually be… almost perfect?
+Configs will be loaded from `/var/lib/nextcloud/config` using PHP's [glob](https://www.php.net/manual/en/function.glob.php) function[1] while *all* files ending with `config.php` will be taken into account. Hence `override.config.php` works as all config arrays will be merged together. This config will be loaded at `lib/base.php`[2] and is available as `OC::$config` which is then used in the DI container[3].
+
+If I understand the code correctly, I assume that it should be possible to render all config options in `/var/lib/nextcloud/config/override.config.php` as config files found by glob will override values from `config.php`[4].
+
+[1] [`Config::readData`](https://github.com/nextcloud/server/blob/d3332f516ff2b773b75d7269aac8adecb16ea512/lib/private/Config.php#L191)
+[2] [`OC::initPaths`](https://github.com/nextcloud/server/blob/d3332f516ff2b773b75d7269aac8adecb16ea512/lib/base.php#L140)
+[3] [`OC\Server`](https://github.com/nextcloud/server/blob/d3332f516ff2b773b75d7269aac8adecb16ea512/lib/private/Server.php#L180)
+[4] https://github.com/nextcloud/server/blob/d3332f516ff2b773b75d7269aac8adecb16ea512/lib/private/Config.php#L194
