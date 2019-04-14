@@ -1,31 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tinycss2: 0.6.1 -> 1.0.2
-Date: Sun, 14 Apr 2019 01:37:42 +0000
-Message-ID: <59425.rc275137607@nixpkgs.nixlore.dev>
-In-Reply-To: <59425.patch.08ba4b4cb64b@nixpkgs.nixlore.dev>
-References: <59425@nixpkgs.nixlore.dev> <59425.patch.08ba4b4cb64b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epeg 0.9.2
+Date: Sun, 14 Apr 2019 01:39:52 +0000
+Message-ID: <59432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59425#discussion_r275137607
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59432
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
-> @@ -1,20 +1,23 @@
-> [...]
-> +    sha256 = "1kw84y09lggji4krkc58jyhsfj31w8npwhznr7lf19d0zbix09v4";
->    };
->  
-> +  patches = [ ./remove-redundant-dependency.patch ];
-> +
->    propagatedBuildInputs = [ webencodings ];
->  
->    checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort glibcLocales ];
+New release
 
-```suggestion
-  checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort ];
-```
+###### Things done
 
-And above too.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59432
+base-commit: eddb31be9901ce3d959e9e42c263e196dc0e89e1
