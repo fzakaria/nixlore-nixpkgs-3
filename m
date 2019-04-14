@@ -1,19 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gawk: 4.2.1 -> 5.0.1
-Date: Sun, 14 Apr 2019 21:18:02 +0000
-Message-ID: <59503.r226413688@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2019 21:18:23 +0000
+Message-ID: <59503.c483059061@nixpkgs.nixlore.dev>
 In-Reply-To: <59503@nixpkgs.nixlore.dev>
 References: <59503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59503#pullrequestreview-226413688
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59503#issuecomment-483059061
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Ran this through my AdventOfCode solutions in awk, no problems found, but this is not a conclusive test due to the sheer number of reverese dependencies and being a system-level dependency. There are some breaking changes, so recommend some NixOS tests.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/12
