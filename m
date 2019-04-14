@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] aws-xray-daemon-V3.0.0 | awx-xray-daemon: init at V3.0.0
-Date: Fri, 12 Apr 2019 00:47:48 +0000
-Message-ID: <53565.rc274727885@nixpkgs.nixlore.dev>
-In-Reply-To: <53565.rc253309876@nixpkgs.nixlore.dev>
-References: <53565@nixpkgs.nixlore.dev> <53565.rc253309876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 0.84.6 -> 0.85.0
+Date: Sun, 14 Apr 2019 17:15:55 +0000
+Message-ID: <53741.c483020543@nixpkgs.nixlore.dev>
+In-Reply-To: <53741@nixpkgs.nixlore.dev>
+References: <53741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53565#discussion_r274727885
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53741#issuecomment-483020543
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/aws-xray-daemon.nix b/nixos/modules/services/monitoring/aws-xray-daemon.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +      description = "Whether to enable aws-xray-daemon service";
-> +      default = false;
-> +      type = types.bool;
-> +    };
-> +
-> +    package = mkOption {
-> +      description = "Which aws-xray-daemon package to use";
-> +      default = pkgs.aws-xray-daemon;
-
-Nah that line should stay, otherwise there's no value set by default.
+this pr removed pytado dependencies. was there anything wrong with that component?
