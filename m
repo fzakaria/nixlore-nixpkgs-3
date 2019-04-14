@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.annexremote: init at 1.3.1
-Date: Sun, 14 Apr 2019 12:21:54 +0000
-Message-ID: <59463.rc275154353@nixpkgs.nixlore.dev>
-In-Reply-To: <59463.patch.7a7ec744d7fb@nixpkgs.nixlore.dev>
-References: <59463@nixpkgs.nixlore.dev> <59463.patch.7a7ec744d7fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/deepin-menu: init
+Date: Sun, 14 Apr 2019 12:22:39 +0000
+Message-ID: <59433.rc275154384@nixpkgs.nixlore.dev>
+In-Reply-To: <59433.rc275152863@nixpkgs.nixlore.dev>
+References: <59433@nixpkgs.nixlore.dev> <59433.rc275152863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59463#discussion_r275154353
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59433#discussion_r275154384
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/annexremote/default.nix b/pkgs/development/python-modules/annexremote/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/modules/services/desktops/deepin/deepin-menu.nix b/nixos/modules/services/desktops/deepin/deepin-menu.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +, nose
-> +}:
+> +  ###### interface
 > +
-> +buildPythonPackage rec {
-> +  pname = "annexremote";
-> +  version = "1.3.1";
+> +  options = {
 > +
-> +  src = fetchFromGitHub {
+> +    services.deepin.deepin-menu = {
+> +
+> +      enable = lib.mkEnableOption
+> +        "Dbus service for the unified menu service for Deepin Desktop Environment";
 
-Please add a comment with the reason for not using `fetchPypi`.
+Done.
