@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "OpenSourceAnarchist" <OpenSourceAnarchist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mariadb: 10.2.17 -> 10.3.15
-Date: Sun, 14 Apr 2019 05:37:28 +0000
-Message-ID: <44343.c482921489@nixpkgs.nixlore.dev>
-In-Reply-To: <44343@nixpkgs.nixlore.dev>
-References: <44343@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SVP
+Date: Sun, 14 Apr 2019 23:46:37 +0000
+Message-ID: <44333.c483069006@nixpkgs.nixlore.dev>
+In-Reply-To: <44333@nixpkgs.nixlore.dev>
+References: <44333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44343#issuecomment-482921489
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44333#issuecomment-483069006
+X-GitHub-Login: OpenSourceAnarchist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current variant - https://github.com/Izorkin/nur-packages/blob/master/pkgs/servers/mariadb/default.nix
+This is the package I really want to see made available in NixOS. It's a large part of my desktop usage and I don't think it will work out of the box on NixOS. I will test when I get a working installation, but I'd love to see this get included in the main channels!
