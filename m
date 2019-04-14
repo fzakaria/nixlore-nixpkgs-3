@@ -1,38 +1,27 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otter-browser: fix broken build
-Date: Sun, 14 Apr 2019 15:02:55 +0000
-Message-ID: <59485.patch.a52504df9311@nixpkgs.nixlore.dev>
-In-Reply-To: <59485@nixpkgs.nixlore.dev>
-References: <59485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.git-remote-hg: 0.2 -> 1.0.0
+Date: Sun, 14 Apr 2019 15:11:29 +0000
+Message-ID: <59332.rc275161350@nixpkgs.nixlore.dev>
+In-Reply-To: <59332.rc275156555@nixpkgs.nixlore.dev>
+References: <59332@nixpkgs.nixlore.dev> <59332.rc275156555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59485/commits/a52504df93119f90609a2870a8d4ff44162e0b22
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59332#discussion_r275161350
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/otter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
+> @@ -1,34 +1,37 @@
+> [...]
+> -  installFlags = "HOME=\${out} install-doc";
+> +  preConfigure = ''
+> +    substituteInPlace setup.py \
+> +      --replace "process = subprocess.Popen(cmd, stdout=subprocess.PIPE)" "" \
+> +      --replace "version = process.communicate()[0].strip()" 'version = "v${version}"'
+> +  '';
+>  
+>    postInstall = ''
 
-diff --git a/pkgs/applications/networking/browsers/otter/default.nix b/pkgs/applications/networking/browsers/otter/default.nix
-index 9a47e18fad12..b7118b49dae6 100644
---- a/pkgs/applications/networking/browsers/otter/default.nix
-+++ b/pkgs/applications/networking/browsers/otter/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, cmake, fetchFromGitHub
--, qtbase, qtmultimedia, qtwebengine
-+, qtbase, qtmultimedia, qtwebengine, qtxmlpatterns
- , version ? "1.0.01"
- , sourceSha ? "1jw8bj3lcqngr0mqwvz1gf47qjxbwiyda7x4sm96a6ckga7pcwyb"
- }:
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ qtbase qtmultimedia qtwebengine ];
-+  buildInputs = [ qtbase qtmultimedia qtwebengine qtxmlpatterns ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://otter-browser.org;
+Oops, you can ignore this comment because it wasn't meant to be posted :innocent:
