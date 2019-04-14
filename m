@@ -1,27 +1,35 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.4.0 -> 2.4.1
-Date: Sun, 14 Apr 2019 20:33:34 +0000
-Message-ID: <59511.rc275173042@nixpkgs.nixlore.dev>
-In-Reply-To: <59511.rc275171891@nixpkgs.nixlore.dev>
-References: <59511@nixpkgs.nixlore.dev> <59511.rc275171891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dde-daemon: init
+Date: Sun, 14 Apr 2019 20:35:19 +0000
+Message-ID: <59520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59511#discussion_r275173042
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-> @@ -52,17 +54,21 @@ stdenv.mkDerivation rec {
-> [...]
->      "-DWITH_XC_AUTOTYPE=ON"
-> +    "-DWITH_XC_UPDATECHECK=OFF"
->      "-DWITH_XC_YUBIKEY=ON"
-> -    "-DWITH_XC_KEESHARE=ON"
->    ]
->    ++ (optional withKeePassBrowser "-DWITH_XC_BROWSER=ON")
-> -  ++ (optional withKeePassHTTP "-DWITH_XC_HTTP=ON")
-> +  ++ (optional withKeePassKeeShare "-DWITH_XC_KEESHARE=ON")
+###### Motivation for this change
 
-Updated this below with `withKeePassShareSecure` where it should have been originally.
+Add a NixOS service for [deepin-daemon](https://github.com/linuxdeepin/dde-daemon).
+
+About packaging deepin for NixOS: #59023
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59520
+base-commit: ef54604ce473400f866ec5d415271226706f113b
