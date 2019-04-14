@@ -1,41 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kservice: fix patch, regen
-Date: Sun, 14 Apr 2019 18:29:22 +0000
-Message-ID: <59504.patch.f2afcf370ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <59504@nixpkgs.nixlore.dev>
-References: <59504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tox-node: init
+Date: Sun, 14 Apr 2019 18:32:26 +0000
+Message-ID: <59368.rc275168600@nixpkgs.nixlore.dev>
+In-Reply-To: <59368.rc275081671@nixpkgs.nixlore.dev>
+References: <59368@nixpkgs.nixlore.dev> <59368.rc275081671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59504/commits/f2afcf370ae7f6e4989950225ec1cb40881605d7
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275168600
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../kservice/qdiriterator-follow-symlinks.patch    | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  pkg = pkgs.tox-node;
+> +  cfg = config.services.tox-node;
+> +  homeDir = "/var/lib/tox-node";
+> +
+> +  bootstrapNodes = [
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kservice/qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks/kservice/qdiriterator-follow-symlinks.patch
-index cbe13b709508..fdd8b4d81a18 100644
---- a/pkgs/development/libraries/kde-frameworks/kservice/qdiriterator-follow-symlinks.patch
-+++ b/pkgs/development/libraries/kde-frameworks/kservice/qdiriterator-follow-symlinks.patch
-@@ -1,11 +1,11 @@
--Index: kservice-5.21.0/src/sycoca/kbuildsycoca.cpp
--===================================================================
----- kservice-5.21.0.orig/src/sycoca/kbuildsycoca.cpp
--+++ kservice-5.21.0/src/sycoca/kbuildsycoca.cpp
--@@ -203,7 +203,7 @@ bool KBuildSycoca::build()
--         QSet<QString> relFiles;
-+diff --git a/src/sycoca/kbuildsycoca.cpp b/src/sycoca/kbuildsycoca.cpp
-+index b125299..0682b90 100644
-+--- a/src/sycoca/kbuildsycoca.cpp
-++++ b/src/sycoca/kbuildsycoca.cpp
-+@@ -207,7 +207,7 @@ bool KBuildSycoca::build()
-          const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, m_resourceSubdir, QStandardPaths::LocateDirectory);
--         Q_FOREACH (const QString &dir, dirs) {
-+         qCDebug(SYCOCA) << "Looking for subdir" << m_resourceSubdir << "=>" << dirs;
-+         for (const QString &dir : dirs) {
- -            QDirIterator it(dir, QDirIterator::Subdirectories);
- +            QDirIterator it(dir, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-              while (it.hasNext()) {
+> but does it make sense to have this as an option so the user can override
+
+I believe so.
