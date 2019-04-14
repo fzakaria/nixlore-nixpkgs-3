@@ -1,31 +1,30 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dde-daemon: init
-Date: Sun, 14 Apr 2019 23:24:01 +0000
-Message-ID: <59520.rc275179175@nixpkgs.nixlore.dev>
-In-Reply-To: <59520.patch.46a4e92d928f@nixpkgs.nixlore.dev>
-References: <59520@nixpkgs.nixlore.dev> <59520.patch.46a4e92d928f@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2019 23:25:24 +0000
+Message-ID: <59520.r226418737@nixpkgs.nixlore.dev>
+In-Reply-To: <59520@nixpkgs.nixlore.dev>
+References: <59520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520#discussion_r275179175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520#pullrequestreview-226418737
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/deepin/dde-daemon.nix b/nixos/modules/services/desktops/deepin/dde-daemon.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  ###### interface
-> +
-> +  options = {
-> +
-> +    services.deepin.dde-daemon = {
-> +
-> +      enable = lib.mkEnableOption
-> +        "User, group, and systemd and dbus services for the Deepin Desktop Environment daemon";
+Looking at the output of `dde-daemon` they're some other things
+we need to care for.
 
-```suggestion
-        "A daemon for handling Deepin Desktop Environment session settings";
-```
+* `.png` at `/var/cache/thumbnail`
+Don't think we can get those file to an installed
+system. Perhaps hardcode them in the source.
 
-Or anything that's less specific on implementation details.
+* `share/pam-configs` `etc/pam.d`
+  This is configuration for some sort of
+  pam module `dde-authority-pam`
+
+* `/var/lib/polkit-1/localauthority/10-vendor.d/`
+  See: https://www.freedesktop.org/software/polkit/docs/0.105/pklocalauthority.8.html
+  I don't see anywhere in NixOS how this would be handled.
+  Perhaps we can install them to `etc/polkit-1/localauthority`
+  and use `environment.etc`.
