@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.cleanSourceFilter: Filter all .git, not just directories
-Date: Sun, 14 Apr 2019 15:36:42 +0000
-Message-ID: <58815.merged.1555256202@nixpkgs.nixlore.dev>
-In-Reply-To: <58815@nixpkgs.nixlore.dev>
-References: <58815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crumbs: init at version 0.0.3
+Date: Sun, 14 Apr 2019 16:25:38 +0000
+Message-ID: <58960.c483010621@nixpkgs.nixlore.dev>
+In-Reply-To: <58960@nixpkgs.nixlore.dev>
+References: <58960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58815
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#issuecomment-483010621
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c3de4b154618d8e8d2c37bae1b50de4874b8aef.
+> Any motivation to add this to your package?
+
+Would adding it into `$out/share/bash-completion/completions` work?
