@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicon: init at unstable-2018-08-10
-Date: Sun, 14 Apr 2019 19:13:20 +0000
-Message-ID: <58128.merged.1555269200@nixpkgs.nixlore.dev>
-In-Reply-To: <58128@nixpkgs.nixlore.dev>
-References: <58128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
+Date: Sun, 14 Apr 2019 19:22:32 +0000
+Message-ID: <58173.rc275170300@nixpkgs.nixlore.dev>
+In-Reply-To: <58173.rc275154533@nixpkgs.nixlore.dev>
+References: <58173@nixpkgs.nixlore.dev> <58173.rc275154533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58128
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r275170300
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75b781f5a636099d3ba686241a81c29fa8482c1f.
+> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "0sadsqjxwvmq2jrvq8skvix3jg936k1qsv1x2hw8v9w6craghm99";
+> +  };
+> +  makeFlags = [ "PREFIX=$(out)" "AADIR=$(out)/etc/apparmor.d"];
+> +  nativeBuildInputs = [ go-md2man which ];
+> +  buildFlags = [ "dist" ];
+> +  installTargets = "install-dist";
+> +  patches = [
+> +  (substituteAll {
+
+@alexarice you accidentally added a third space right before `meta`. Other than that I think it looks great!
