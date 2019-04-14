@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tox-node: init
-Date: Sun, 14 Apr 2019 17:46:52 +0000
-Message-ID: <59368.rc275167060@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2019 17:51:11 +0000
+Message-ID: <59368.rc275167217@nixpkgs.nixlore.dev>
 In-Reply-To: <59368.rc275081671@nixpkgs.nixlore.dev>
 References: <59368@nixpkgs.nixlore.dev> <59368.rc275081671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275167060
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275167217
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  bootstrapNodes = [
 
-@adisbladis I think we'd need IFD to do this though, because we'd need to build the package first, then use its result in a Nix evaluation. And I don't think we allow IFD in nixpkgs, even in NixOS modules.
+A compromise is a separate helper that writes the upstream bootstrap list to a file that can be `readFile`'d.
 
-But yeah, having this list hardcoded here is non-optimal, and I don't think IFD is a big problem in modules anyways, so not sure..
+fwiw, per the tox-node readme the list can be recovered by
+
+```sh
+curl 'https://nodes.tox.chat/json' -s | jq -r '.nodes[] | .public_key + " " + .ipv4 + ":" + (.port | tostring)' | \
+while read pk addr; do echo "  - pk: $pk"; echo "    addr: $addr"; done
+```
