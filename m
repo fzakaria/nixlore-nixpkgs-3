@@ -1,75 +1,40 @@
-From: "ivanbrennan" <ivan.brennan@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/less: add configuration assertions
-Date: Sun, 14 Apr 2019 20:19:49 +0000
-Message-ID: <59517.patch.f599eb2e967a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/less: document newly introduced assertion errors in release notes
+Date: Sun, 14 Apr 2019 20:19:50 +0000
+Message-ID: <59517.patch.5bda94cef6c5@nixpkgs.nixlore.dev>
 In-Reply-To: <59517@nixpkgs.nixlore.dev>
 References: <59517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59517/commits/f599eb2e967aa306c71a02999fae747a1f695724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59517/commits/5bda94cef6c55332cf5de093543720b470a22839
 X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of silently overriding values the user has configured for
-commands, clearDefaultCommands, lineEditingKeys, or envVariables,
-prevent the system from building a conflicted configuration and tell the
-user what's causing the conflict.
 ---
- nixos/modules/programs/less.nix | 35 +++++++++++++++++++++++++++++----
- 1 file changed, 31 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
-index 9fdf99e9c694..189850e0f684 100644
---- a/nixos/modules/programs/less.nix
-+++ b/nixos/modules/programs/less.nix
-@@ -43,10 +43,6 @@ in
-         example = literalExample "$${pkgs.my-configs}/lesskey";
-         description = ''
-           Path to lesskey configuration file.
--
--          <option>configFile</option> takes precedence over <option>commands</option>,
--          <option>clearDefaultCommands</option>, <option>lineEditingKeys</option>, and
--          <option>envVariables</option>.
-         '';
-       };
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 3bdfc5c17631..af304c9b3dd8 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -117,6 +117,17 @@
+       The same applies to ModemManager where modem-manager.service is now called ModemManager.service again.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     If <xref linkend="opt-programs.less.configFile" /> is not <literal>null</literal>, and at
++     least one of <xref linkend="opt-programs.less.commands" />,
++     <xref linkend="opt-programs.less.clearDefaultCommands" />,
++     <xref linkend="opt-programs.less.lineEditingKeys" /> or
++     <xref linkend="opt-programs.less.envVariables" />
++     is set, an assertion error will be thrown. Previously
++     <xref linkend="opt-programs.less.configFile" /> took silently precedence over the four options.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
-@@ -108,6 +104,37 @@ in
- 
-   config = mkIf cfg.enable {
- 
-+    assertions = [
-+      { assertion = cfg.configFile != null -> cfg.commands == {};
-+        message = ''
-+          config.programs.less.configFile is assigned and
-+          config.programs.less.commands is not empty.
-+          Only one of these options should be configured.
-+        '';
-+      }
-+      { assertion = cfg.configFile != null -> !cfg.clearDefaultCommands;
-+        message = ''
-+          config.programs.less.configFile is assigned and
-+          config.programs.less.clearDefaultCommands is true.
-+          Only one of these options should be configured.
-+        '';
-+      }
-+      { assertion = cfg.configFile != null -> cfg.lineEditingKeys == {};
-+        message = ''
-+          config.programs.less.configFile is assigned and
-+          config.programs.less.lineEditingKeys is not empty.
-+          Only one of these options should be configured.
-+        '';
-+      }
-+      { assertion = cfg.configFile != null -> cfg.envVariables == {};
-+        message = ''
-+          config.programs.less.configFile is assigned and
-+          config.programs.less.envVariables is not empty.
-+          Only one of these options should be configured.
-+        '';
-+      }
-+    ];
-+
-     environment.systemPackages = [ pkgs.less ];
- 
-     environment.variables = {
