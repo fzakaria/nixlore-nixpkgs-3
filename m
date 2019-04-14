@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkcert: init at 1.3.0
-Date: Sun, 14 Apr 2019 02:09:09 +0000
-Message-ID: <59410.merged.1555207749@nixpkgs.nixlore.dev>
-In-Reply-To: <59410@nixpkgs.nixlore.dev>
-References: <59410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin.deepin-anything: init at 0.0.7
+Date: Sun, 14 Apr 2019 02:27:47 +0000
+Message-ID: <59378.c482913257@nixpkgs.nixlore.dev>
+In-Reply-To: <59378@nixpkgs.nixlore.dev>
+References: <59378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59410
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59378#issuecomment-482913257
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45e8b236fc653a7c1a9d899128d1dd0dc56d2b6f.
+@GrahamcOfBorg eval
