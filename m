@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvm-7.0.1 fails tests on armv7
-Date: Sun, 14 Apr 2019 10:30:54 +0000
-Message-ID: <57472.c482943855@nixpkgs.nixlore.dev>
-In-Reply-To: <57472@nixpkgs.nixlore.dev>
-References: <57472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protobuf: 3.6 -> 3.7
+Date: Sun, 14 Apr 2019 11:24:35 +0000
+Message-ID: <57181.c482952219@nixpkgs.nixlore.dev>
+In-Reply-To: <57181@nixpkgs.nixlore.dev>
+References: <57181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57472#issuecomment-482943855
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57181#issuecomment-482952219
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the helpful workaround, @IreneKnapp!
+Now we can also build `python3.pkgs.protobuf.override { protobuf = protobuf3_5; }`.
