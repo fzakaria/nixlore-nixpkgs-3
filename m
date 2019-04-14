@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No manpage for weechat
-Date: Sun, 14 Apr 2019 00:02:10 +0000
-Message-ID: <59300.c482901783@nixpkgs.nixlore.dev>
-In-Reply-To: <59300@nixpkgs.nixlore.dev>
-References: <59300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgrouting: init at 2.6.2
+Date: Sun, 14 Apr 2019 00:30:56 +0000
+Message-ID: <59292.rc275136642@nixpkgs.nixlore.dev>
+In-Reply-To: <59292.rc274762792@nixpkgs.nixlore.dev>
+References: <59292@nixpkgs.nixlore.dev> <59292.rc274762792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59300#issuecomment-482901783
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59292#discussion_r275136642
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `weechat` expression itself contains a `man` output, however `pkgs.weechat` is a wrapper which doesn't load this. I'm not sure yet how to add the output to `buildEnv` (I assume we want segregated outputs here as well), but I'll probably provide a fix for this tomorrow.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake perl ];
+> +  buildInputs = [ postgresql boost gmp cgal mpfr ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner  = "pgRouting";
+> +    repo   = pname;
+> +    rev    = "refs/tags/v${version}";
 
-A possible workaround for this is to install `weechat-unwrapped.man`.
+Done!
