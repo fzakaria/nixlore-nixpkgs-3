@@ -1,30 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.annexremote: init at 1.3.1
-Date: Sun, 14 Apr 2019 11:34:17 +0000
-Message-ID: <59463.rc275152388@nixpkgs.nixlore.dev>
-In-Reply-To: <59463.patch.7a7ec744d7fb@nixpkgs.nixlore.dev>
-References: <59463@nixpkgs.nixlore.dev> <59463.patch.7a7ec744d7fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.humanfriendly: init at 4.18
+Date: Sun, 14 Apr 2019 11:35:04 +0000
+Message-ID: <59466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59463#discussion_r275152388
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59466
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/annexremote/default.nix b/pkgs/development/python-modules/annexremote/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "058d39fd59db165f0014601da1ba9ecde7614de87eef3061e9ea0b1dd096a9cd";
-> +  };
-> +
-> +  propagatedBuildInputs = [ future ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "git annex special remotes made easy";
+###### Motivation for this change
 
-```suggestion
-    description = "Helper module to easily develop git-annex remotes";
-```
-seems like a better description and is capitalized as required.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59466
+base-commit: 2e9e63195bf7e371112e95b743c1263759db6e8b
