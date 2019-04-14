@@ -1,16 +1,15 @@
-From: "BilalReffas" <BilalReffas@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC generates link-time warnings on Darwin with LLVM/clang 4.0.0
-Date: Sat, 13 Apr 2019 19:15:11 +0000
-Message-ID: <25139.c482868706@nixpkgs.nixlore.dev>
-In-Reply-To: <25139@nixpkgs.nixlore.dev>
-References: <25139@nixpkgs.nixlore.dev>
+Subject: Re: Set CMAKE_CROSSCOMPILING and CMAKE_SYSTEM_NAME when cross compiling with cmake
+Date: Sun, 14 Apr 2019 11:45:54 +0000
+Message-ID: <25477.c482955981@nixpkgs.nixlore.dev>
+In-Reply-To: <25477@nixpkgs.nixlore.dev>
+References: <25477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25139#issuecomment-482868706
-X-GitHub-Login: BilalReffas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25477#issuecomment-482955981
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are using macOS then just uninstall the old ghc version and update ghc. 
-You can use `uninstall-hs` for removing old versions.
+Thanks!
