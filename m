@@ -1,19 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix typing-induced bugs
-Date: Sun, 14 Apr 2019 01:17:09 +0000
-Message-ID: <58702.r226374783@nixpkgs.nixlore.dev>
-In-Reply-To: <58702@nixpkgs.nixlore.dev>
-References: <58702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eggnog-mapper: init at 1.0.3
+Date: Sun, 14 Apr 2019 01:49:43 +0000
+Message-ID: <58905.c482911175@nixpkgs.nixlore.dev>
+In-Reply-To: <58905@nixpkgs.nixlore.dev>
+References: <58905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58702#pullrequestreview-226374783
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58905#issuecomment-482911175
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I slightly wonder whether it would be "nicer" to reformat the names of the installed executables to
+> something cleaner like download-eggnog-data rather than download_eggnog_data.py, but it's probably
+> not important.
 
-https://github.com/NixOS/nixpkgs/blob/14571f5ed02fea504d131b130327f845715a7714/nixos/modules/services/databases/mysql.nix#L366-L375
-
-Can you please provide some documentation explaining how the user can make use of line 373? Seems like a useful feature that most people wouldn't even know exists.
+Even if those are nicer, the current names are mentioned in the eggnog-mapper docs, so it would be confusing for the user.
