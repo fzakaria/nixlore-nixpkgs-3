@@ -1,30 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tox-node: init
-Date: Sun, 14 Apr 2019 16:39:52 +0000
-Message-ID: <59368.rc275164766@nixpkgs.nixlore.dev>
-In-Reply-To: <59368.rc275081671@nixpkgs.nixlore.dev>
-References: <59368@nixpkgs.nixlore.dev> <59368.rc275081671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.humanfriendly: init at 4.18
+Date: Sun, 14 Apr 2019 16:44:56 +0000
+Message-ID: <59466.rc275164947@nixpkgs.nixlore.dev>
+In-Reply-To: <59466.rc275163730@nixpkgs.nixlore.dev>
+References: <59466@nixpkgs.nixlore.dev> <59466.rc275163730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275164766
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59466#discussion_r275164947
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
-> @@ -0,0 +1,150 @@
+> diff --git a/pkgs/development/python-modules/humanfriendly/default.nix b/pkgs/development/python-modules/humanfriendly/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +with lib;
+> +  # humanfriendly tests depends on coloredlogs which itself depends on
+> +  # humanfriendly. This lead to infinite recursion when trying to
+> +  # build this package so we have to disable the test suite :(
+> +  doCheck = false;
 > +
-> +let
-> +  pkg = pkgs.tox-node;
-> +  cfg = config.services.tox-node;
-> +  homeDir = "/var/lib/tox-node";
-> +
-> +  bootstrapNodes = [
+> +  meta = with stdenv.lib; {
+> +    description = "Human friendly output for text interfaces using Python";
+> +    homepage = https://pypi.org/project/humanfriendly/;
 
-I'm reluctant to merge this PR as-is. I don't like the additional maintenance burden put on maintainers while updating the package.
-A lot of our users are not on NixOS and will possibly miss updating the service.
-
-It's not a lot of extra lines of code to pull this data from the package.
+See 767ddae15df11f266b69412ee45ff398cce5d24f
