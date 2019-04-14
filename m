@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marisa: 0.2.4 -> 0.2.5
-Date: Sun, 14 Apr 2019 21:01:23 +0000
-Message-ID: <59486.merged.1555275683@nixpkgs.nixlore.dev>
-In-Reply-To: <59486@nixpkgs.nixlore.dev>
-References: <59486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numatop: init at 2.1
+Date: Sun, 14 Apr 2019 21:04:05 +0000
+Message-ID: <59501.rc275174180@nixpkgs.nixlore.dev>
+In-Reply-To: <59501.rc275169303@nixpkgs.nixlore.dev>
+References: <59501@nixpkgs.nixlore.dev> <59501.rc275169303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59486
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59501#discussion_r275174180
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3cad1e03e79281aac4638f1d1baea7105e3620b.
+> diff --git a/pkgs/os-specific/linux/numatop/default.nix b/pkgs/os-specific/linux/numatop/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [ numactl ncurses ];
+> +  checkInputs = [ check ];
+> +
+> +  doCheck  = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "observation tool for runtime memory locality characterization and analysis of processes and threads running on a NUMA system";
+
+thank you, was blanking on my attempts to make more concise.
