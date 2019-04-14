@@ -1,27 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Sun, 14 Apr 2019 19:22:32 +0000
-Message-ID: <58173.rc275170300@nixpkgs.nixlore.dev>
-In-Reply-To: <58173.rc275154533@nixpkgs.nixlore.dev>
-References: <58173@nixpkgs.nixlore.dev> <58173.rc275154533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
+Date: Sun, 14 Apr 2019 21:29:00 +0000
+Message-ID: <58464.c483059797@nixpkgs.nixlore.dev>
+In-Reply-To: <58464@nixpkgs.nixlore.dev>
+References: <58464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r275170300
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#issuecomment-483059797
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "0sadsqjxwvmq2jrvq8skvix3jg936k1qsv1x2hw8v9w6craghm99";
-> +  };
-> +  makeFlags = [ "PREFIX=$(out)" "AADIR=$(out)/etc/apparmor.d"];
-> +  nativeBuildInputs = [ go-md2man which ];
-> +  buildFlags = [ "dist" ];
-> +  installTargets = "install-dist";
-> +  patches = [
-> +  (substituteAll {
+I was able to successfully boot an image, set up ssh, and hostname, with this config:
+https://github.com/arianvp/nixos-stuff/blob/master/modules/digitalocean/config.nix
 
-@alexarice you accidentally added a third space right before `meta`. Other than that I think it looks great!
+Feel free to take inspiration from it, or else I'm also happy to provide a patchset myself on top of this PR
