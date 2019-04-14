@@ -1,17 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin stdenv is broken
-Date: Sun, 14 Apr 2019 22:02:59 +0000
-Message-ID: <59450.c483062147@nixpkgs.nixlore.dev>
-In-Reply-To: <59450@nixpkgs.nixlore.dev>
-References: <59450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 2.6.1 -> 2.6.2
+Date: Sun, 14 Apr 2019 22:06:09 +0000
+Message-ID: <59474.r226415597@nixpkgs.nixlore.dev>
+In-Reply-To: <59474@nixpkgs.nixlore.dev>
+References: <59474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59450#issuecomment-483062147
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59474#pullrequestreview-226415597
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert on staging-18.09 before it lands on release-18.09: #59525
+Approved.
 
-*edit:* this never got applied for 19.03
+non-NixOS: Builds, runs, no reverse dependencies.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
