@@ -1,33 +1,65 @@
-From: "montag451" <montag451@users.noreply.github.com>
+From: "montag451" <montag451@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.humanfriendly: init at 4.18
-Date: Sun, 14 Apr 2019 11:35:04 +0000
-Message-ID: <59466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] humanfriendly: init at 4.18
+Date: Sun, 14 Apr 2019 11:35:05 +0000
+Message-ID: <59466.patch.20c2405934ae@nixpkgs.nixlore.dev>
+In-Reply-To: <59466@nixpkgs.nixlore.dev>
+References: <59466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59466/commits/20c2405934ae3d1810dd27fea5189cb399332971
 X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/humanfriendly/default.nix  | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/humanfriendly/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59466
-base-commit: 2e9e63195bf7e371112e95b743c1263759db6e8b
+diff --git a/pkgs/development/python-modules/humanfriendly/default.nix b/pkgs/development/python-modules/humanfriendly/default.nix
+new file mode 100644
+index 000000000000..0c4e72e4adc8
+--- /dev/null
++++ b/pkgs/development/python-modules/humanfriendly/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "humanfriendly";
++  version = "4.18";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "33ee8ceb63f1db61cce8b5c800c531e1a61023ac5488ccde2ba574a85be00a85";
++  };
++
++  # humanfriendly tests depends on coloredlogs which itself depends on
++  # humanfriendly. This lead to infinite recursion when trying to
++  # build this package so we have to disable the test suite :(
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Human friendly output for text interfaces using Python";
++    homepage = https://pypi.org/project/humanfriendly/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ montag451 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0bf2158243c0..342b13ffbef6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1975,6 +1975,8 @@ in {
+ 
+   humanize = callPackage ../development/python-modules/humanize { };
+ 
++  humanfriendly = callPackage ../development/python-modules/humanfriendly { };
++
+   hupper = callPackage ../development/python-modules/hupper {};
+ 
+   hsaudiotag = callPackage ../development/python-modules/hsaudiotag { };
