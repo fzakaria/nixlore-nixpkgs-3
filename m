@@ -1,37 +1,63 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Cvxpy
-Date: Sun, 14 Apr 2019 20:23:36 +0000
-Message-ID: <59518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.ecos: init at 2.0.7.post1
+Date: Sun, 14 Apr 2019 20:23:37 +0000
+Message-ID: <59518.patch.a95ad69ae1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <59518@nixpkgs.nixlore.dev>
+References: <59518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518/commits/a95ad69ae1e6ceacedfe658261c6179e497a6431
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add cvxpy + dependencies
-
-Finishing off the cvxpy packaging mentioned in https://github.com/NixOS/nixpkgs/pull/45047
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ecos/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ecos/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59518
-base-commit: 383556b5e706411ad8d72168905faa56543afbd6
+diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
+new file mode 100644
+index 000000000000..1fb62d49ccb7
+--- /dev/null
++++ b/pkgs/development/python-modules/ecos/default.nix
+@@ -0,0 +1,24 @@
++{ buildPythonPackage, fetchPypi, lib, numpy, scipy, nose }:
++
++buildPythonPackage rec {
++  pname = "ecos";
++  version = "2.0.7.post1";
++
++  propagatedBuildInputs = [
++    numpy
++    scipy
++  ];
++  checkInputs = [ nose ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0n67plhclbsxqi23is8rj62vv3d75nnwzhsmya9jlbpknd10zsc3";
++  };
++
++  meta = {
++    description = "This is the Python package for ECOS: Embedded Cone Solver";
++    homepage = https://github.com/embotech/ecos;
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.teh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a610ef51d8c6..25b8d1d64742 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -535,6 +535,8 @@ in {
+ 
+   ewmh = callPackage ../development/python-modules/ewmh { };
+ 
++  ecos = callPackage ../development/python-modules/ecos { };
++
+   exchangelib = callPackage ../development/python-modules/exchangelib { };
+ 
+   dbus-python = callPackage ../development/python-modules/dbus {
