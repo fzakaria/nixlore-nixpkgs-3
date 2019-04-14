@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-build-vms: pass `--option` to `nix-build`
-Date: Sat, 13 Apr 2019 23:57:58 +0000
-Message-ID: <55121.merged.1555199878@nixpkgs.nixlore.dev>
-In-Reply-To: <55121@nixpkgs.nixlore.dev>
-References: <55121@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] makeInitrd main derivation name
+Date: Sun, 14 Apr 2019 10:10:26 +0000
+Message-ID: <55523.closed.1555236626@nixpkgs.nixlore.dev>
+In-Reply-To: <55523@nixpkgs.nixlore.dev>
+References: <55523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55121
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55523
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eddb31be9901ce3d959e9e42c263e196dc0e89e1.
+Closed.
