@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 1.6.4 -> 1.6.6
-Date: Sun, 14 Apr 2019 12:15:14 +0000
-Message-ID: <59439.merged.1555244114@nixpkgs.nixlore.dev>
-In-Reply-To: <59439@nixpkgs.nixlore.dev>
-References: <59439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/deepin-menu: init
+Date: Sun, 14 Apr 2019 12:21:09 +0000
+Message-ID: <59433.rc275154318@nixpkgs.nixlore.dev>
+In-Reply-To: <59433.rc275152932@nixpkgs.nixlore.dev>
+References: <59433@nixpkgs.nixlore.dev> <59433.rc275152932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59439
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59433#discussion_r275154318
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b2ddf0df581c8665da12b686fa26eced3d3106.
+> diff --git a/nixos/modules/services/desktops/deepin/deepin-menu.nix b/nixos/modules/services/desktops/deepin/deepin-menu.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +
+> +  ###### implementation
+> +
+> +  config = lib.mkIf config.services.deepin.deepin-menu.enable {
+> +
+> +    environment.systemPackages = [ pkgs.deepin.deepin-menu ];
+
+I am not sure. `deepin-menu` installs `$out/bin/deepin-menu`, which is used by the dbus service.
