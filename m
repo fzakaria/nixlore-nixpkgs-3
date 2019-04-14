@@ -1,27 +1,19 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cvxpy
-Date: Sun, 14 Apr 2019 23:52:58 +0000
-Message-ID: <59518.rc275180459@nixpkgs.nixlore.dev>
-In-Reply-To: <59518.patch.53c109ceaf8a@nixpkgs.nixlore.dev>
-References: <59518@nixpkgs.nixlore.dev> <59518.patch.53c109ceaf8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.3.2 -> 1.4.0
+Date: Sun, 14 Apr 2019 23:54:17 +0000
+Message-ID: <59530.r226420229@nixpkgs.nixlore.dev>
+In-Reply-To: <59530@nixpkgs.nixlore.dev>
+References: <59530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518#discussion_r275180459
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59530#pullrequestreview-226420229
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, fastcache
-> +, six
-> +, numpy
-> +, scipy
-> +, nose
-> +, lib
-> +}:
-> +buildPythonPackage rec {
+Approved.
 
-newline
+Looks good to me. Tested using `terminology` as a terminal emulator. At a cursory glance, everything seems to work.
+
+Reviewed-by: jonafato <jonafato@users.noreply.github.com>
