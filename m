@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi: add Wayland support
-Date: Sun, 14 Apr 2019 08:38:55 +0000
-Message-ID: <58400.c482932840@nixpkgs.nixlore.dev>
-In-Reply-To: <58400@nixpkgs.nixlore.dev>
-References: <58400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tedicross: init at 0.8.7
+Date: Sun, 14 Apr 2019 09:08:30 +0000
+Message-ID: <58096.c482936401@nixpkgs.nixlore.dev>
+In-Reply-To: <58096@nixpkgs.nixlore.dev>
+References: <58096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58400#issuecomment-482932840
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096#issuecomment-482936401
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+@aanderse Thank you for your review. The PR has been amended accordingly.
