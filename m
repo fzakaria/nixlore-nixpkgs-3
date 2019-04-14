@@ -1,15 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: 1.5.0 -> 1.5.1, tested on nixos x86_64
-Date: Sun, 14 Apr 2019 22:41:46 +0000
-Message-ID: <58675.c483064609@nixpkgs.nixlore.dev>
-In-Reply-To: <58675@nixpkgs.nixlore.dev>
-References: <58675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eggnog-mapper: init at 1.0.3
+Date: Sun, 14 Apr 2019 23:26:16 +0000
+Message-ID: <58905.rc275179274@nixpkgs.nixlore.dev>
+In-Reply-To: <58905.patch.77f7ff824d08@nixpkgs.nixlore.dev>
+References: <58905@nixpkgs.nixlore.dev> <58905.patch.77f7ff824d08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58675#issuecomment-483064609
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58905#discussion_r275179274
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should drop `sb-concurrency` on `aarch64`…
+> diff --git a/pkgs/applications/science/biology/eggnog-mapper/default.nix b/pkgs/applications/science/biology/eggnog-mapper/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    owner = "eggnogdb";
+> +    repo = "eggnog-mapper";
+> +    rev = "${version}";
+> +    sha256 = "1aaaflppy84bhkh2hb5gnzm4xgrz0rz0cgfpadr9w8cva8p0sqdv";
+> +  };
+> +
+> +
+> +
+
+```suggestion
+```
