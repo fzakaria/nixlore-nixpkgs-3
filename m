@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Sun, 14 Apr 2019 10:08:46 +0000
-Message-ID: <58173.rc275149348@nixpkgs.nixlore.dev>
-In-Reply-To: <58173.rc275149301@nixpkgs.nixlore.dev>
-References: <58173@nixpkgs.nixlore.dev> <58173.rc275149301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.aeon: 0.12.8.0 -> 0.12.9.0
+Date: Sun, 14 Apr 2019 10:42:12 +0000
+Message-ID: <58444.c482945857@nixpkgs.nixlore.dev>
+In-Reply-To: <58444@nixpkgs.nixlore.dev>
+References: <58444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r275149348
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58444#issuecomment-482945857
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  version = "1.4.4";
-> +  pname = "brillo";
-> +  src = fetchFromGitLab {
-> +    owner= "cameronnemo";
-> +    repo= "brillo";
-> +    rev= "v${version}";
-> +    sha256 = "0sadsqjxwvmq2jrvq8skvix3jg936k1qsv1x2hw8v9w6craghm99
-
-Sorry about that, must have crept in while rebasing
+@aanderse what needs to be done to backport? This crypto will likely hard fork soon, to a different POW. Backporting will likely not be worth it :D
