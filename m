@@ -1,63 +1,65 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.ecos: init at 2.0.7.post1
-Date: Sun, 14 Apr 2019 20:23:37 +0000
-Message-ID: <59518.patch.a95ad69ae1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.osqp: init at 2.0a1
+Date: Sun, 14 Apr 2019 20:23:38 +0000
+Message-ID: <59518.patch.fdeb5cbdbe0d@nixpkgs.nixlore.dev>
 In-Reply-To: <59518@nixpkgs.nixlore.dev>
 References: <59518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518/commits/a95ad69ae1e6ceacedfe658261c6179e497a6431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518/commits/fdeb5cbdbe0d3a83eb2baab77217e42d20f3db62
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ecos/default.nix           | 24 +++++++++++++++++++
+ .../python-modules/osqp/default.nix           | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/ecos/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/osqp/default.nix
 
-diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
+diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
 new file mode 100644
-index 000000000000..1fb62d49ccb7
+index 000000000000..60021bf93645
 --- /dev/null
-+++ b/pkgs/development/python-modules/ecos/default.nix
-@@ -0,0 +1,24 @@
-+{ buildPythonPackage, fetchPypi, lib, numpy, scipy, nose }:
++++ b/pkgs/development/python-modules/osqp/default.nix
+@@ -0,0 +1,26 @@
++{ buildPythonPackage, fetchFromGitHub, lib, numpy, scipy, future, cmake }:
 +
 +buildPythonPackage rec {
-+  pname = "ecos";
-+  version = "2.0.7.post1";
++  pname = "osqp-python";
++  version = "2.0a1";
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+  ];
-+  checkInputs = [ nose ];
++  nativeBuildInputs = [ cmake ];
++  dontUseCmakeConfigure = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0n67plhclbsxqi23is8rj62vv3d75nnwzhsmya9jlbpknd10zsc3";
++  propagatedBuildInputs = [ numpy future scipy ];
++
++  src = fetchFromGitHub {
++    owner = "oxfordcontrol";
++    repo = "osqp-python";
++    rev = "v0.5.0";
++    fetchSubmodules = true;
++    sha256 = "1x65mmm9sq189ncgm1fha245krk2y7aq0gw3g1fld0z36zrs9ynz";
 +  };
 +
 +  meta = {
-+    description = "This is the Python package for ECOS: Embedded Cone Solver";
-+    homepage = https://github.com/embotech/ecos;
-+    license = lib.licenses.gpl3;
++    description = "Python interface for OSQP";
++    homepage = https://osqp.org;
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.teh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a610ef51d8c6..25b8d1d64742 100644
+index 25b8d1d64742..3f6e1cb0662b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -535,6 +535,8 @@ in {
+@@ -805,6 +805,8 @@ in {
  
-   ewmh = callPackage ../development/python-modules/ewmh { };
+   osmnx = callPackage ../development/python-modules/osmnx { };
  
-+  ecos = callPackage ../development/python-modules/ecos { };
++  osqp = callPackage ../development/python-modules/osqp { };
 +
-   exchangelib = callPackage ../development/python-modules/exchangelib { };
+   outcome = callPackage ../development/python-modules/outcome {};
  
-   dbus-python = callPackage ../development/python-modules/dbus {
+   ovito = toPythonModule (pkgs.libsForQt5.callPackage ../development/python-modules/ovito {
