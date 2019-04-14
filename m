@@ -1,52 +1,51 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-review: refactor
-Date: Sun, 14 Apr 2019 19:45:24 +0000
-Message-ID: <59513.patch.4c7460e20fee@nixpkgs.nixlore.dev>
-In-Reply-To: <59513@nixpkgs.nixlore.dev>
-References: <59513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elk7: init at 7.0.0
+Date: Sun, 14 Apr 2019 19:49:18 +0000
+Message-ID: <59514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59513/commits/4c7460e20feecbde918476552d297b5d908dcc0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59514
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- do not use fetchurl on mutable GitHub archives
-- postPatch is unneeded as argparse has been removed from requirements.txt upstream
----
- .../version-management/git-review/default.nix    | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-review/default.nix b/pkgs/applications/version-management/git-review/default.nix
-index b2eeb5ee4801..ecc054df47e7 100644
---- a/pkgs/applications/version-management/git-review/default.nix
-+++ b/pkgs/applications/version-management/git-review/default.nix
-@@ -1,20 +1,18 @@
--{ stdenv, fetchurl, pythonPackages} :
-+{ stdenv, fetchFromGitHub, pythonPackages} :
- 
- pythonPackages.buildPythonApplication rec {
--  name = "git-review-${version}";
-+  pname = "git-review";
-   version = "1.28.0";
- 
-   # Manually set version because prb wants to get it from the git
-   # upstream repository (and we are installing from tarball instead)
-   PBR_VERSION = "${version}";
- 
--  postPatch = ''
--    sed -i -e '/argparse/d' requirements.txt
--  '';
--
--  src = fetchurl rec {
--    url = "https://github.com/openstack-infra/git-review/archive/${version}.tar.gz";
--    sha256 = "14k003n8n0rb56qqs9a5jl02kg9x9ziapviw1hn8cql5y6mxysv3";
-+  src = fetchFromGitHub rec {
-+    owner = "openstack-infra";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1hgw1dkl94m3idv4izc7wf2j7al2c7nnsqywy7g53nzkv9pfv47s";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [ pbr requests setuptools ];
+https://www.elastic.co/blog/elastic-stack-7-0-0-released
+
+###### Things done
+
+This adds the following new packages:
+
++ `elasticsearch7`
++ `elasticsearch7-oss`
++ `logstash7`
++ `logstash7-oss`
++ `kibana7`
++ `kibana7-oss`
++ `filebeat7`
++ `heartbeat7`
++ `metricbeat7`
++ `packetbeat7`
++ `journalbeat7`
+
+The default major version of the ELK stack stays at 6. We should probably set it to 7 in a next commit.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59514
+base-commit: 1dc70f969b9c022f5ce3fa2e7b742ed79f2fa39f
