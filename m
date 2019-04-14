@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: 1.8 -> 1.8.1
-Date: Sun, 14 Apr 2019 14:15:19 +0000
-Message-ID: <59448.merged.1555251319@nixpkgs.nixlore.dev>
-In-Reply-To: <59448@nixpkgs.nixlore.dev>
-References: <59448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pygal: fix build by forcing pytest_3
+Date: Sun, 14 Apr 2019 14:17:09 +0000
+Message-ID: <59431.c482985525@nixpkgs.nixlore.dev>
+In-Reply-To: <59431@nixpkgs.nixlore.dev>
+References: <59431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59448
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59431#issuecomment-482985525
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77355c057491cd6fa5eb34ebb56315ba2762d4a1.
+I don't really see the connection to `WebOb`, but I can see that `WebOb` appears to have `pytest` in its `propagatedBuildInputs`, which seems wrong.
