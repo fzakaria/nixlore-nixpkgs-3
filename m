@@ -1,34 +1,45 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.webob: reinstate tests, move test dependencies to checkInputs
-Date: Sun, 14 Apr 2019 01:09:49 +0000
-Message-ID: <59431.patch.44dfb4be86ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pygal: fix build by forcing pytest_3
+Date: Sun, 14 Apr 2019 01:09:50 +0000
+Message-ID: <59431.patch.84349b0da1e0@nixpkgs.nixlore.dev>
 In-Reply-To: <59431@nixpkgs.nixlore.dev>
 References: <59431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59431/commits/44dfb4be86ca033dafa661d3cf7a762ce6b3eb8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59431/commits/84349b0da1e08be7e274c8ad6bbae18d0cc3e6e3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/webob/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pygal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
-index bd2e0574a476..af7215741ba4 100644
---- a/pkgs/development/python-modules/webob/default.nix
-+++ b/pkgs/development/python-modules/webob/default.nix
-@@ -14,7 +14,10 @@ buildPythonPackage rec {
-     sha256 = "05aaab7975e0ee8af2026325d656e5ce14a71f1883c52276181821d6d5bf7086";
-   };
+diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
+index b0d533f5d68d..c1d24afe80a1 100644
+--- a/pkgs/development/python-modules/pygal/default.nix
++++ b/pkgs/development/python-modules/pygal/default.nix
+@@ -4,7 +4,7 @@
+ , isPyPy
+ , flask
+ , pyquery
+-, pytest
++, pytest_3
+ , pytestrunner
+ , cairosvg
+ , tinycss
+@@ -29,11 +29,11 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = [ nose pytest ];
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    pytest tests/
-+  '';
+     # Should be a check input, but upstream lists it under "setup_requires".
+     # https://github.com/Kozea/pygal/issues/430
+-    pytestrunner
++    (pytestrunner.overrideAttrs (oldAttrs: oldAttrs // { pytest = pytest_3; }))
+   ];
  
-   meta = with stdenv.lib; {
-     description = "WSGI request and response object";
+   checkInputs = [
+-    pytest
++    pytest_3
+   ];
+ 
+   preCheck = ''
