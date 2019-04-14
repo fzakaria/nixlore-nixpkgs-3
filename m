@@ -1,15 +1,30 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: improve the implementation of the unique function
-Date: Sun, 14 Apr 2019 02:55:50 +0000
-Message-ID: <59369.c482914875@nixpkgs.nixlore.dev>
-In-Reply-To: <59369@nixpkgs.nixlore.dev>
-References: <59369@nixpkgs.nixlore.dev>
+Subject: <nixpkgs/nixos/modules/installer/cd-dvd/system-tarball.nix> is broken
+Date: Sun, 14 Apr 2019 02:56:47 +0000
+Message-ID: <59434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59369#issuecomment-482914875
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59434
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+## Issue description
+
+The module fails to evaluate since we are calling `make-system-tarball.nix` without a required argument.
+
+https://github.com/NixOS/nixpkgs/commit/4259f7575e5a715bf4001e22894ce95cdc06385a caused the regression. I'm not sure how to fix this.
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59434
