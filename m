@@ -1,34 +1,35 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrouting: init at 2.6.2
-Date: Sun, 14 Apr 2019 02:50:33 +0000
-Message-ID: <59292.rc275138708@nixpkgs.nixlore.dev>
-In-Reply-To: <59292.rc274763485@nixpkgs.nixlore.dev>
-References: <59292@nixpkgs.nixlore.dev> <59292.rc274763485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/deepin-menu: init
+Date: Sun, 14 Apr 2019 02:52:42 +0000
+Message-ID: <59433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59292#discussion_r275138708
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59433
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner  = "pgRouting";
-> +    repo   = pname;
-> +    rev    = "refs/tags/v${version}";
-> +    sha256 = "09xy5pmiwq0lxf2m8p4q5r892mfmn32vf8m75p84jnz4707z1l0j";
-> +  };
-> +
-> +  installPhase = ''
+###### Motivation for this change
 
-This change somehow broke my ability to switch pg versions with `sudo nixos-rebuild test`, now I get these errors:
-```
-rm: cannot remove '/nix/store/8bxbi71wwpm205bd34l9xhx1vv39kzg7-postgresql-and-plugins-10.6/bin/pg_config': Permission denied
-rm: cannot remove '/nix/store/8bxbi71wwpm205bd34l9xhx1vv39kzg7-postgresql-and-plugins-10.6/bin/postgres': Permission denied
-rm: cannot remove '/nix/store/8bxbi71wwpm205bd34l9xhx1vv39kzg7-postgresql-and-plugins-10.6/bin/pg_ctl': Permission denied
-```
+Add NixOS module for the [deepin-menu](https://github.com/linuxdeepin/deepin-menu) dbus service.
 
-**Edit**: Fixed, nvm.
+About packaging deepin for NixOS: #59023
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59433
+base-commit: 90d166dc7d715ca4c14aa2292e37e9bb00a714cb
