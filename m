@@ -1,33 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epeg 0.9.2
-Date: Sun, 14 Apr 2019 01:39:52 +0000
-Message-ID: <59432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epeg: 0.9.1.042 -> 0.9.2
+Date: Sun, 14 Apr 2019 01:39:53 +0000
+Message-ID: <59432.patch.bb1258d44e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <59432@nixpkgs.nixlore.dev>
+References: <59432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59432/commits/bb1258d44e3c106de384f461125a5d83c00c3333
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/epeg/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59432
-base-commit: eddb31be9901ce3d959e9e42c263e196dc0e89e1
+diff --git a/pkgs/applications/graphics/epeg/default.nix b/pkgs/applications/graphics/epeg/default.nix
+index 3645cc565728..3b7bdfb8efc2 100644
+--- a/pkgs/applications/graphics/epeg/default.nix
++++ b/pkgs/applications/graphics/epeg/default.nix
+@@ -3,13 +3,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "epeg-0.9.1.042"; # version taken from configure.ac
++  pname = "epeg";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mattes";
+     repo = "epeg";
+-    rev = "248ae9fc3f1d6d06e6062a1f7bf5df77d4f7de9b";
+-    sha256 = "14ad33w3pxrg2yfc2xzyvwyvjirwy2d00889dswisq8b84cmxfia";
++    rev = "v${version}";
++    sha256 = "14bjl9v6zzac4df25gm3bkw3n0mza5iazazsi65gg3m6661x6c5g";
+   };
+ 
+   enableParallelBuilding = true;
