@@ -1,32 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Darwin stdenv is broken
-Date: Sun, 14 Apr 2019 08:22:36 +0000
-Message-ID: <59450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treemacs-magit: needs git at build time
+Date: Sun, 14 Apr 2019 08:34:38 +0000
+Message-ID: <59451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59450
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59451
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-```
-building '/nix/store/b3vyrfzarzyh51n7fj9wrpw12sq3765l-stdenv-darwin.drv'...
-output '/nix/store/3agkxvkbhfpimnx5imr09q4rq9pxmjda-stdenv-darwin' is not allowed to refer to the following paths:
-  /nix/store/jnzhx3hni0ds1wf49z8wfnxi3qdnkk6q-gnum4-1.4.18
-  /nix/store/smdncnz5pkl5q39k4ldk8bh84p2hmj19-bison-3.3.2
-```
+###### Things done
 
-### Steps to reproduce
-
-1. Use darwin
-2. Try to build anything from master.
-
-Bisecting showed that the offending commit is 1279016787f72d004c09b1fb562a0f6946bfdc4b
-
-cc @ctheune @andir @vcunat @FRidh @NixOS/darwin-maintainers
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59450
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59451
+base-commit: 94a8ca219471ea97cd218f9999347c437bbd2c79
