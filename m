@@ -1,40 +1,40 @@
 From: "montag451" <montag451@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Fix build failure on Python versions older the 3.3
-Date: Sun, 14 Apr 2019 11:35:06 +0000
-Message-ID: <59466.patch.984a3567aa11@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Cosmetic changes
+Date: Sun, 14 Apr 2019 11:35:07 +0000
+Message-ID: <59466.patch.767ddae15df1@nixpkgs.nixlore.dev>
 In-Reply-To: <59466@nixpkgs.nixlore.dev>
 References: <59466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59466/commits/984a3567aa11ab8e1e689e3ae4ef999134fd0eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59466/commits/767ddae15df11f266b69412ee45ff398cce5d24f
 X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/humanfriendly/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/humanfriendly/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/humanfriendly/default.nix b/pkgs/development/python-modules/humanfriendly/default.nix
-index 0c4e72e4adc8..818e99fb0db4 100644
+index 818e99fb0db4..9a6ed2011646 100644
 --- a/pkgs/development/python-modules/humanfriendly/default.nix
 +++ b/pkgs/development/python-modules/humanfriendly/default.nix
-@@ -1,6 +1,8 @@
- { stdenv
-+, pythonOlder
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib
+ , pythonOlder
  , buildPythonPackage
  , fetchPypi
-+, monotonic
- }:
- 
- buildPythonPackage rec {
-@@ -12,6 +14,8 @@ buildPythonPackage rec {
-     sha256 = "33ee8ceb63f1db61cce8b5c800c531e1a61023ac5488ccde2ba574a85be00a85";
-   };
- 
-+  propagatedBuildInputs = [] ++ lib.optional (pythonOlder "3.3") monotonic;
-+
-   # humanfriendly tests depends on coloredlogs which itself depends on
-   # humanfriendly. This lead to infinite recursion when trying to
+@@ -21,9 +21,9 @@ buildPythonPackage rec {
    # build this package so we have to disable the test suite :(
+   doCheck = false;
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Human friendly output for text interfaces using Python";
+-    homepage = https://pypi.org/project/humanfriendly/;
++    homepage = https://humanfriendly.readthedocs.io/;
+     license = licenses.mit;
+     maintainers = with maintainers; [ montag451 ];
+   };
