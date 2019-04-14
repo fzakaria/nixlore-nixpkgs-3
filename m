@@ -1,63 +1,60 @@
 From: "montag451" <montag451@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] annexremote: init at 1.3.1
-Date: Sun, 14 Apr 2019 11:07:54 +0000
-Message-ID: <59463.patch.0934d5d69b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Address @dotlambda remarks
+Date: Sun, 14 Apr 2019 11:07:55 +0000
+Message-ID: <59463.patch.5cc82aaa6384@nixpkgs.nixlore.dev>
 In-Reply-To: <59463@nixpkgs.nixlore.dev>
 References: <59463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59463/commits/0934d5d69b5af5a35eebcf930125f7f15d1555cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59463/commits/5cc82aaa6384092bce08bdbb6a3ffa6541aa46b6
 X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/annexremote/default.nix    | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/annexremote/default.nix
+ .../python-modules/annexremote/default.nix    | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/annexremote/default.nix b/pkgs/development/python-modules/annexremote/default.nix
-new file mode 100644
-index 000000000000..c6148feee059
---- /dev/null
+index c6148feee059..22fcf6c12ffa 100644
+--- a/pkgs/development/python-modules/annexremote/default.nix
 +++ b/pkgs/development/python-modules/annexremote/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, future
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "annexremote";
-+  version = "1.3.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "058d39fd59db165f0014601da1ba9ecde7614de87eef3061e9ea0b1dd096a9cd";
-+  };
-+
-+  propagatedBuildInputs = [ future ];
-+
-+  meta = with stdenv.lib; {
-+    description = "git annex special remotes made easy";
-+    homepage = https://pypi.org/project/annexremote/;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ montag451 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0bf2158243c0..c41ddbdd1ac0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -954,6 +954,8 @@ in {
+@@ -1,23 +1,29 @@
+-{ stdenv
++{ lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , future
++, nose
+ }:
  
-   allpairspy = callPackage ../development/python-modules/allpairspy { };
+ buildPythonPackage rec {
+   pname = "annexremote";
+   version = "1.3.1";
  
-+  annexremote = callPackage ../development/python-modules/annexremote { };
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "058d39fd59db165f0014601da1ba9ecde7614de87eef3061e9ea0b1dd096a9cd";
++  src = fetchFromGitHub {
++    rev = "v${version}";
++    owner = "Lykos153";
++    repo = "AnnexRemote";
++    sha256 = "13ny7h41430pi9393dw3qgwxvzcxacapjsw0d3vjm7lc4h566alq";
+   };
+ 
+   propagatedBuildInputs = [ future ];
+ 
+-  meta = with stdenv.lib; {
+-    description = "git annex special remotes made easy";
+-    homepage = https://pypi.org/project/annexremote/;
++  checkInputs = [ nose ];
++  checkPhase = "nosetests -v";
 +
-   ansible = callPackage ../development/python-modules/ansible { };
- 
-   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
++  meta = with lib; {
++    description = "Helper module to easily develop git-annex remotes";
++    homepage = https://github.com/Lykos153/AnnexRemote;
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ montag451 ];
+   };
