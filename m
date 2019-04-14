@@ -1,42 +1,75 @@
-From: "edwintorok" <edwintorok@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-19.03: fix hardened kernels
-Date: Sun, 14 Apr 2019 11:00:53 +0000
-Message-ID: <59461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: Fix update script
+Date: Sun, 14 Apr 2019 11:00:54 +0000
+Message-ID: <59461.patch.22deee15db34@nixpkgs.nixlore.dev>
+In-Reply-To: <59461@nixpkgs.nixlore.dev>
+References: <59461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59461/commits/22deee15db34d3a823853cb2a14f41c5ac4bb176
 X-GitHub-Login: edwintorok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS 19.03 I get:
-```
-Error: modDirVersion 4.19.34 specified in the Nix expression is wrong, it should be: 4.19.34-hardened
-```
-Cherry-pick 922c07d2d2a857a5cf1685a2178dd3fd122f8b46 from master to fix it.
-
-###### Motivation for this change
-
-I was using the 19.03 beta (or so I thought, apparently I was actually using the unstable channel) and tried to switch to the 19.03 release version yesterday, which failed.
-After cherry-picking the above commit I was able to successfully switch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The script was wrecking `modDirVersion`, putting them back and
+ensuring it will not break again.
 ---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 1 +
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 1 +
+ pkgs/os-specific/linux/kernel/linux-5.0.nix  | 1 +
+ pkgs/os-specific/linux/kernel/update.sh      | 5 +----
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59461
-base-commit: 88498c0a9ffd5bdc6460e8667fb7626c4b604ed9
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index d803817a03e5..f49d7de1a53d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -6,6 +6,7 @@ buildLinux (args // rec {
+   version = "4.14.111";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
++  modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+ 
+   # branchVersion needs to be x.y
+   extraMeta.branch = concatStrings (intersperse "." (take 2 (splitString "." version)));
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 9f8ebab4e91c..85a8ff54df4a 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -6,6 +6,7 @@ buildLinux (args // rec {
+   version = "4.19.34";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
++  modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+ 
+   # branchVersion needs to be x.y
+   extraMeta.branch = concatStrings (intersperse "." (take 2 (splitString "." version)));
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.0.nix b/pkgs/os-specific/linux/kernel/linux-5.0.nix
+index aefac13e4e75..a418e4b4bcc0 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.0.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.0.nix
+@@ -6,6 +6,7 @@ buildLinux (args // rec {
+   version = "5.0.7";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
++  modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+ 
+   # branchVersion needs to be x.y
+   extraMeta.branch = concatStrings (intersperse "." (take 2 (splitString "." version)));
+diff --git a/pkgs/os-specific/linux/kernel/update.sh b/pkgs/os-specific/linux/kernel/update.sh
+index 878c3c14fe47..7dcbcbe2e35e 100755
+--- a/pkgs/os-specific/linux/kernel/update.sh
++++ b/pkgs/os-specific/linux/kernel/update.sh
+@@ -48,10 +48,7 @@ ls $NIXPKGS/pkgs/os-specific/linux/kernel | while read FILE; do
+   sed -i "s/sha256 = \".*\"/sha256 = \"$HASH\"/g" $NIXPKGS/pkgs/os-specific/linux/kernel/$FILE
+ 
+   # Rewrite the expression
+-  sed -i -e '/version = /d' -e '/modDirVersion = /d' $NIXPKGS/pkgs/os-specific/linux/kernel/$FILE
+-  if grep -q '^[0-9]\+.[0-9]\+$' <<< "$V"; then
+-    sed -i "\#buildLinux (args // rec {#a \  modDirVersion = \"${V}.0\";" $NIXPKGS/pkgs/os-specific/linux/kernel/$FILE
+-  fi
++  sed -i -e '/version = /d' $NIXPKGS/pkgs/os-specific/linux/kernel/$FILE
+   sed -i "\#buildLinux (args // rec {#a \  version = \"$V\";" $NIXPKGS/pkgs/os-specific/linux/kernel/$FILE
+ 
+   # Commit the changes
