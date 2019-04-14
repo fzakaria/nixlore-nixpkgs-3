@@ -1,13 +1,13 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tox-node: init
-Date: Sun, 14 Apr 2019 17:43:13 +0000
-Message-ID: <59368.rc275166937@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2019 17:46:52 +0000
+Message-ID: <59368.rc275167060@nixpkgs.nixlore.dev>
 In-Reply-To: <59368.rc275081671@nixpkgs.nixlore.dev>
 References: <59368@nixpkgs.nixlore.dev> <59368.rc275081671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275166937
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275167060
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  bootstrapNodes = [
 
-I'm going to actually maintain this module.
+@adisbladis I think we'd need IFD to do this though, because we'd need to build the package first, then use its result in a Nix evaluation. And I don't think we allow IFD in nixpkgs, even in NixOS modules.
 
-> It's not a lot of extra lines of code to pull this data from the package.
-
-It's not very clear how to do this. Would you like to explain how to pull node list from the package?
+But yeah, having this list hardcoded here is non-optimal, and I don't think IFD is a big problem in modules anyways, so not sure..
