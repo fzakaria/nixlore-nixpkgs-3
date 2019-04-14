@@ -1,29 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/deepin-menu: init
-Date: Sun, 14 Apr 2019 12:42:47 +0000
-Message-ID: <59433.rc275155315@nixpkgs.nixlore.dev>
-In-Reply-To: <59433.rc275152932@nixpkgs.nixlore.dev>
-References: <59433@nixpkgs.nixlore.dev> <59433.rc275152932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tox-node: init
+Date: Sun, 14 Apr 2019 12:49:29 +0000
+Message-ID: <59368.r226394000@nixpkgs.nixlore.dev>
+In-Reply-To: <59368@nixpkgs.nixlore.dev>
+References: <59368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59433#discussion_r275155315
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#pullrequestreview-226394000
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/deepin/deepin-menu.nix b/nixos/modules/services/desktops/deepin/deepin-menu.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +
-> +  ###### implementation
-> +
-> +  config = lib.mkIf config.services.deepin.deepin-menu.enable {
-> +
-> +    environment.systemPackages = [ pkgs.deepin.deepin-menu ];
+Approved.
 
-From the already packaged projects that uses it (`deepin-terminal` and `deepin-wm`) none seems to reference the binary directly.
+In general LGTM
 
-Therefore I am going to remove it from `systemPackages`.
+I'd like to hear back from @adisbladis on the `bootstrapNodes` first, though.
+Bonus points if anyone else who uses `tox-node` could test this as well.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
