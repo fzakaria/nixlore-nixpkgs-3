@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-telegram: patch away alembic dependency
-Date: Sun, 14 Apr 2019 20:29:43 +0000
-Message-ID: <59519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-telegram: patch away alembic dependency
+Date: Sun, 14 Apr 2019 20:29:44 +0000
+Message-ID: <59519.patch.0a94f89fca31@nixpkgs.nixlore.dev>
+In-Reply-To: <59519@nixpkgs.nixlore.dev>
+References: <59519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59519/commits/0a94f89fca3182cde82c91400db35e542215af97
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 `alembic`[1] is a database migration tool which is invoked from the CLI
 when installing the telegram bridge, but never needed during the
@@ -29,23 +29,75 @@ and provides a patched alembic (`pkgs.mautrix-telegram.alembic`) which
 has `mautrix-telegram` in its path.
 
 [1] https://alembic.sqlalchemy.org/en/latest/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mautrix-telegram/default.nix | 22 +++++++++++++++++++---
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59519
-base-commit: c89b2de425db938a06a418a11f792ca1ab7ea9ff
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 7c50c9cb27b8..1cf011fb167a 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3 }:
++{ lib, python3, mautrix-telegram }:
+ 
+ with python3.pkgs;
+ 
+@@ -11,11 +11,15 @@ buildPythonPackage rec {
+     sha256 = "51951845e52c4ca5410e0f4a51d99014dd6df2fcedfca8b7241e045359cbf112";
+   };
+ 
++  postPatch = ''
++    sed -i -e '/alembic>/d' setup.py
++  '';
++
+   propagatedBuildInputs = [
++    Mako
+     aiohttp
+     mautrix-appservice
+     sqlalchemy
+-    alembic
+     CommonMark
+     ruamel_yaml
+     future-fstrings
+@@ -26,6 +30,18 @@ buildPythonPackage rec {
+     lxml
+   ];
+ 
++  # `alembic` (a database migration tool) is only needed for the initial setup,
++  # and not needed during the actual runtime. However `alembic` requires `mautrix-telegram`
++  # in its environment to create a database schema from all models.
++  #
++  # Hence we need to patch away `alembic` from `mautrix-telegram` and create an `alembic`
++  # which has `mautrix-telegram` in its environment.
++  passthru.alembic = alembic.overrideAttrs (old: {
++    propagatedBuildInputs = old.propagatedBuildInputs ++ [
++      mautrix-telegram
++    ];
++  });
++
+   checkInputs = [
+     pytest
+     pytestrunner
+@@ -37,6 +53,6 @@ buildPythonPackage rec {
+     homepage = https://github.com/tulir/mautrix-telegram;
+     description = "A Matrix-Telegram hybrid puppeting/relaybot bridge";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ nyanloutre ];
++    maintainers = with maintainers; [ nyanloutre ma27 ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 768672181439..a5f603864e2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3908,7 +3908,7 @@ in
+ 
+   matrix-synapse = callPackage ../servers/matrix-synapse { };
+ 
+-  mautrix-telegram = callPackage ../servers/mautrix-telegram { };
++  mautrix-telegram = recurseIntoAttrs (callPackage ../servers/mautrix-telegram { });
+ 
+   mautrix-whatsapp = callPackage ../servers/mautrix-whatsapp { };
+ 
