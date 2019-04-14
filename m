@@ -1,57 +1,35 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant: generated config file is invalid
-Date: Sun, 14 Apr 2019 22:21:47 +0000
-Message-ID: <59526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torcs: add musicplayer.patch
+Date: Sun, 14 Apr 2019 22:22:51 +0000
+Message-ID: <59527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59526
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59527
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Unbreaks build of torcs.
 
-On nixos-unstable if you use the services.home-assistant.config value and set it to something like:
+###### Motivation for this change
 
-```
-config = { };
-frontend = { };
-```
+###### Things done
 
-You used to get (and should still get) the following in the config file:
-
-```
-config:
-frontend:
-```
-
-Instead you now get:
-
-```
-config: {}
-frontend: {}
-```
-
-Home-assistant seems to tolerate this (for now) but it's something we should probably fix to generate valid syntax.
-
-### Steps to reproduce
-
-1.) Install home-assistant
-2.) Use the option services.home-assistant.config and try to create an entry like "frontend:" without any characters following it.
-
-## Technical details
-
-```
-[root@server:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.6, NixOS, 19.09pre174426.acbdaa569f4 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.09pre174426.acbdaa569f4, nixos-small-19.09pre175334.bbe83c05205"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59526
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59527
+base-commit: 32a7b54217ad1d2852a3ee778b158180f5251f83
