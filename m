@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects: 4.5.5 -> 4.5.9
-Date: Mon, 15 Apr 2019 21:58:32 +0000
-Message-ID: <59639.merged.1555365512@nixpkgs.nixlore.dev>
-In-Reply-To: <59639@nixpkgs.nixlore.dev>
-References: <59639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-slim-11_x: 11.13.0 -> 11.14.0
+Date: Mon, 15 Apr 2019 21:58:57 +0000
+Message-ID: <59611.c483434318@nixpkgs.nixlore.dev>
+In-Reply-To: <59611@nixpkgs.nixlore.dev>
+References: <59611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59639
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59611#issuecomment-483434318
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4630bf2f8601877731285d6040cfa494c6057599.
+Backported to `19.03`: 63cb4180c77c158b66c470e359f6a96eb75d1a20
