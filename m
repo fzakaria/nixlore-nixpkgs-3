@@ -1,15 +1,15 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.16 -> 1.0.17
-Date: Mon, 15 Apr 2019 01:33:08 +0000
-Message-ID: <59233.c483079107@nixpkgs.nixlore.dev>
-In-Reply-To: <59233@nixpkgs.nixlore.dev>
-References: <59233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyschedule: init at 0.2.34
+Date: Mon, 15 Apr 2019 01:35:00 +0000
+Message-ID: <59541.c483079295@nixpkgs.nixlore.dev>
+In-Reply-To: <59541@nixpkgs.nixlore.dev>
+References: <59541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59233#issuecomment-483079107
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59541#issuecomment-483079295
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg's latest [build of dovecot](https://github.com/NixOS/nixpkgs/pull/59233/checks?check_run_id=101496815) for this PR failed because of #59450.
+@worldofpeace just checked and added a note that the tests are not included with the release. https://github.com/timnon/pyschedule/tree/master/examples
