@@ -1,19 +1,17 @@
-From: "rgarza" <rgarza@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Git 2.21.0 not available on darwin
-Date: Mon, 15 Apr 2019 19:34:18 +0000
-Message-ID: <59633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-slim-11_x: 11.13.0 -> 11.14.0
+Date: Mon, 15 Apr 2019 19:36:13 +0000
+Message-ID: <59611.r226840291@nixpkgs.nixlore.dev>
+In-Reply-To: <59611@nixpkgs.nixlore.dev>
+References: <59611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59633
-X-GitHub-Login: rgarza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59611#pullrequestreview-226840291
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Hi i still do not see git 2.21.0 on Darwin packages, i see was merged on #56376, what is needed to get it in?
+Approved.
 
-Thanks
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59633
+Reviewed-by: marsam <marsam@users.noreply.github.com>
