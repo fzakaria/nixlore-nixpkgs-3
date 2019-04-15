@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "erosennin" <erosennin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dde-daemon: init
-Date: Mon, 15 Apr 2019 13:30:52 +0000
-Message-ID: <59520.merged.1555335052@nixpkgs.nixlore.dev>
-In-Reply-To: <59520@nixpkgs.nixlore.dev>
-References: <59520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.git-remote-hg: 0.2 -> 1.0.0
+Date: Mon, 15 Apr 2019 14:34:02 +0000
+Message-ID: <59332.rc275390831@nixpkgs.nixlore.dev>
+In-Reply-To: <59332.rc275156569@nixpkgs.nixlore.dev>
+References: <59332@nixpkgs.nixlore.dev> <59332.rc275156569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59332#discussion_r275390831
+X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c32b50a5f7782a5630d73694b781a8f298052bf1.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
+> @@ -1,34 +1,37 @@
+> [...]
+>  
+>    doCheck = false;
+>  
+> -  installFlags = "HOME=\${out} install-doc";
+> +  preConfigure = ''
+> +    substituteInPlace setup.py \
+> +      --replace "process = subprocess.Popen(cmd, stdout=subprocess.PIPE)" "" \
+> +      --replace "version = process.communicate()[0].strip()" 'version = "v${version}"'
+
+OK, done.
