@@ -1,19 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nextcloud module: changing config doesn't propagate to the module
-Date: Mon, 15 Apr 2019 19:54:38 +0000
-Message-ID: <49783.c483394531@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2019 20:09:49 +0000
+Message-ID: <49783.c483399730@nixpkgs.nixlore.dev>
 In-Reply-To: <49783@nixpkgs.nixlore.dev>
 References: <49783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-483394531
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-483399730
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Nice catch! This might indeed be possible - we should make very sure that config overrides work the way we think they will - `Config::writeData` seems to write the merged configuration, and not just the overrides (and merging this with other config in the wrong order can lead to wonderfully weird to debug issues) ;-)
+> Nice catch! This might indeed be possible
 
-While I'd still prefer nextcloud splitting config and state properly, and being able to cope with read-only (base) config - it might be a direction worth exploring.
+Well, for the record it was actually @Ekleog's idea :sweat_smile: 
 
-What do you think?
+> Config::writeData seems to write the merged configuration, and not just the overrides (and merging this with other config in the wrong order can lead to wonderfully weird to debug issues) ;-)
+
+I guess so, all the stuff from `overrides.config.php` is also in my `config.php` at the moment. I'll probably have sufficient time next weekend to check if I can trigger such a case.
+
+I can't promise that, but unless anybody beats me, I can hopefully prepare a fix for this :)
