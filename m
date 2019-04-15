@@ -1,40 +1,15 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-pushgateway: 0.7.0 -> 0.8.0
-Date: Mon, 15 Apr 2019 14:15:33 +0000
-Message-ID: <59608.patch.b0fbe1df3fc9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-pushgateway: 0.7.0 -> 0.8.0
+Date: Mon, 15 Apr 2019 14:16:06 +0000
+Message-ID: <59608.c483269746@nixpkgs.nixlore.dev>
 In-Reply-To: <59608@nixpkgs.nixlore.dev>
 References: <59608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59608/commits/b0fbe1df3fc9a207f323f8ec8f028ac8391ed66c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59608#issuecomment-483269746
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/pushgateway.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-index 4c6cc694243d..3c3835913865 100644
---- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "pushgateway-${version}";
--  version = "0.7.0";
-+  version = "0.8.0";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/prometheus/pushgateway";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "pushgateway";
--    sha256 = "1sczg6vrpxv0jlqhkif8443v7mhbp3lp40g71ndqkf1s669m1pl4";
-+    sha256 = "1mzwkxnznv6wzy7dc8rksa8gr7z92plrzls8gb8rk432zfqcbv6a";
-   };
- 
-   buildUser = "nix@nixpkgs";
+@GrahamcOfBorg build prometheus-pushgateway
