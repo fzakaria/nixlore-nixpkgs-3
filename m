@@ -1,15 +1,22 @@
-From: "erobl" <erobl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pantheon not working
-Date: Mon, 15 Apr 2019 19:26:49 +0000
-Message-ID: <57327.c483385281@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2019 19:31:42 +0000
+Message-ID: <57327.c483386841@nixpkgs.nixlore.dev>
 In-Reply-To: <57327@nixpkgs.nixlore.dev>
 References: <57327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57327#issuecomment-483385281
-X-GitHub-Login: erobl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57327#issuecomment-483386841
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated to 19.03 and tried to set up both `pantheon.elementary-greeter` and `lightdm-enso-os-greeter`. It keeps freezing whenever they load up. I deleted `.dmrc` and made sure to not have any `.xsession` scripts or any startup scripts other than whatever i3 does. I am using i3, if that is relevant.
+I've disabled pantheon's greeter because it's problematic when switching desktopManagers
+* https://github.com/NixOS/nixpkgs/commit/9fa96de60990a99757a1d14cdf75e131e0c2b649
+* https://github.com/NixOS/nixpkgs/commit/c7de6984f5c35e135dae6f8602cfd5b8c5d17702
+* https://nixos.org/nixos/manual/release-notes.html#note
+
+Do you have those commits, and have you tried just using the default gtk lightdm greeter?
+
+Beyond that I can't help much more without logs.
