@@ -1,54 +1,36 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.daphne: 2.2.5 -> 2.3.0
-Date: Mon, 15 Apr 2019 21:51:00 +0000
-Message-ID: <59642.patch.fbdb9ce78716@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.channels: 2.1.7 -> 2.2.0
+Date: Mon, 15 Apr 2019 21:51:01 +0000
+Message-ID: <59642.patch.788471b177eb@nixpkgs.nixlore.dev>
 In-Reply-To: <59642@nixpkgs.nixlore.dev>
 References: <59642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59642/commits/fbdb9ce78716d9fb07b4d50fd90f18f1647a3805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59642/commits/788471b177ebd10b89edc98ed8d62a2ce2fb6821
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/daphne/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/channels/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
-index da85fbb1d9b7..e577617c4780 100644
---- a/pkgs/development/python-modules/daphne/default.nix
-+++ b/pkgs/development/python-modules/daphne/default.nix
-@@ -1,10 +1,10 @@
--{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub
-+{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub, fetchpatch
- , asgiref, autobahn, twisted, pytestrunner
- , hypothesis, pytest, pytest-asyncio
+diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
+index ef8456d376c6..a3b7e54c57a5 100644
+--- a/pkgs/development/python-modules/channels/default.nix
++++ b/pkgs/development/python-modules/channels/default.nix
+@@ -3,11 +3,11 @@
  }:
  buildPythonPackage rec {
-   pname = "daphne";
--  version = "2.2.5";
-+  version = "2.3.0";
+   pname = "channels";
+-  version = "2.1.7";
++  version = "2.2.0";
  
-   disabled = !isPy3k;
- 
-@@ -12,9 +12,17 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = pname;
-     rev = version;
--    sha256 = "0ixgq1rr3s60bmrwx8qwvlvs3lag1c2nrmg4iy7wcmb8i1ddylqr";
-+    sha256 = "020afrvbnid13gkgjpqznl025zpynisa96kybmf8q7m3wp1iq1nl";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e13ba874d854ac493ece329dcd9947e82357c15437ac1a90ed1040d0e5b87aad";
++    sha256 = "af7cdba9efb3f55b939917d1b15defb5d40259936013e60660e5e9aff98db4c5";
    };
  
-+  patches = [
-+    # Fix compatibility with Hypothesis 4. See: https://github.com/django/daphne/pull/261
-+    (fetchpatch {
-+      url = "https://github.com/django/daphne/commit/2df5096c5b63a791c209e12198ad89c998869efd.patch";
-+      sha256 = "0046krzcn02mihqmsjd80kk5h5flv44nqxpapa17g6dvq3jnb97n";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pytestrunner ];
- 
-   propagatedBuildInputs = [ asgiref autobahn twisted ];
+   # Files are missing in the distribution
