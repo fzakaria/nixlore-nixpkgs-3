@@ -1,15 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.tracker: correct gdbus path
-Date: Mon, 15 Apr 2019 19:15:46 +0000
-Message-ID: <59627.merged.1555355746@nixpkgs.nixlore.dev>
-In-Reply-To: <59627@nixpkgs.nixlore.dev>
-References: <59627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quazip: 0.7.3 -> 0.7.6
+Date: Mon, 15 Apr 2019 19:16:32 +0000
+Message-ID: <59631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59627
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59631
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e3d9e2379944bba2681ce6c33e1b81f525700da.
+###### Motivation for this change
+
+quazip has been moved from sourceforge to GitHub. This is why quazip wasn't picked up by automatic packages updates. See:
+
+http://quazip.sourceforge.net/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [-] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59631
+base-commit: 9e3d9e2379944bba2681ce6c33e1b81f525700da
