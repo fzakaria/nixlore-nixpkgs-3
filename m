@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytorch: fix CUDA support
-Date: Sun, 14 Apr 2019 20:38:51 +0000
-Message-ID: <57438.c483056378@nixpkgs.nixlore.dev>
-In-Reply-To: <57438@nixpkgs.nixlore.dev>
-References: <57438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: 1.4.7 -> 1.4.8, dep fixups
+Date: Mon, 15 Apr 2019 04:10:14 +0000
+Message-ID: <57359.c483101106@nixpkgs.nixlore.dev>
+In-Reply-To: <57359@nixpkgs.nixlore.dev>
+References: <57359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57438#issuecomment-483056378
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57359#issuecomment-483101106
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dnaq @smatting based on this discussion https://github.com/NixOS/nixpkgs/issues/46032 I sounds like this PR may no longer be needed? Would you mind trying cuda on current master?
+Thanks!
