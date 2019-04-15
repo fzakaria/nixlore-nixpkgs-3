@@ -1,35 +1,57 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] enlightenment.efl: 1.21.1 -> 1.22.1
-Date: Mon, 15 Apr 2019 00:34:43 +0000
-Message-ID: <59543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] enlightenment.efl: 1.21.1 -> 1.22.1
+Date: Mon, 15 Apr 2019 00:34:44 +0000
+Message-ID: <59543.patch.19fa3287b211@nixpkgs.nixlore.dev>
+In-Reply-To: <59543@nixpkgs.nixlore.dev>
+References: <59543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59543/commits/19fa3287b211d6a02cf0cbed8895957ab64fcc3c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update efl to version 1.22.1.
-[Enlightenment Foundation Libraries 1.22 Release](https://www.enlightenment.org/news/efl-1.22.0)
-[EFL 1.22.1 release](https://www.enlightenment.org/news/efl-1.22.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/59543
-base-commit: d6db31a7205ada37e7141e3b1a1f3099f3302854
+ pkgs/desktops/enlightenment/efl.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/efl.nix b/pkgs/desktops/enlightenment/efl.nix
+index ea4e6cd1f1c9..0ab50bd53f05 100644
+--- a/pkgs/desktops/enlightenment/efl.nix
++++ b/pkgs/desktops/enlightenment/efl.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "efl-${version}";
+-  version = "1.21.1";
++  version = "1.22.1";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/libs/efl/${name}.tar.xz";
+-    sha256 = "0a5907h896pvpix7a6idc2fspzy6d78xrzf84k8y9fyvnd14nxs4";
++    sha256 = "04mfjvaxi36b7r6kn4n0nq2gj97cbldk9iqnr5pf8jnm8plyblr0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig gtk3 ];
+@@ -29,9 +29,6 @@ stdenv.mkDerivation rec {
+     harfbuzz jbig2dec librsvg dbus alsaLib poppler ghostscript libraw libspectre xineLib libwebp curl libdrm
+     libinput utillinux fribidi SDL2 ];
+ 
+-  # as of 1.21.0 compilation will fail due to -Werror=format-security
+-  hardeningDisable = [ "format" ];
+-
+   # ac_ct_CXX must be set to random value, because then it skips some magic which does alternative searching for g++
+   configureFlags = [
+     "--enable-sdl"
+@@ -54,6 +51,10 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./efl-elua.patch ];
+ 
++  postPatch = ''
++    patchShebangs src/lib/elementary/config_embed
++  '';
++
+   # bin/edje_cc creates $HOME/.run, which would break build of reverse dependencies.
+   setupHook = writeText "setupHook.sh" ''
+     export HOME="$TEMPDIR"
