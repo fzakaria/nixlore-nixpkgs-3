@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hub: 2.11.1 -> 2.11.2
-Date: Mon, 15 Apr 2019 11:29:49 +0000
-Message-ID: <59502.merged.1555327789@nixpkgs.nixlore.dev>
-In-Reply-To: <59502@nixpkgs.nixlore.dev>
-References: <59502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.13 -> 0.9.14
+Date: Mon, 15 Apr 2019 11:29:50 +0000
+Message-ID: <59347.c483214526@nixpkgs.nixlore.dev>
+In-Reply-To: <59347@nixpkgs.nixlore.dev>
+References: <59347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59502
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59347#issuecomment-483214526
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e3b5a07537fba5ff7ef9c82b8189a0f0be4bde5.
+Alright, then please set `doCheck = false` and mention the requirement of a camera as reason.
