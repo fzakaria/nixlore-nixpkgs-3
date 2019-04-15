@@ -1,19 +1,15 @@
-From: "petrkr" <petrkr@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Trezor encrypt
-Date: Mon, 15 Apr 2019 17:59:51 +0000
-Message-ID: <58968.c483356178@nixpkgs.nixlore.dev>
-In-Reply-To: <58968@nixpkgs.nixlore.dev>
-References: <58968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.0-rc3 -> 2019-04-01
+Date: Mon, 15 Apr 2019 20:24:25 +0000
+Message-ID: <58795.c483404719@nixpkgs.nixlore.dev>
+In-Reply-To: <58795@nixpkgs.nixlore.dev>
+References: <58795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58968#issuecomment-483356178
-X-GitHub-Login: petrkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58795#issuecomment-483404719
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First i think to separate to another PR, i just before had whole PR and this is not breaking but it does not corespond with trezor encrypt package, i'll do separate then later
-
-Squashing I can do, since initial version was not merged so have extra commit about change version is useless, i agree.
-
-Regards
+I've been using this version for a while without problems. Fixed the hash and rebased on master. Additionally this version fixes the build for kernel 5.0 which is our `linux_latest`. I intend to merge this soon and maybe backport to 19.03. Any opinions?
