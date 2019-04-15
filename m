@@ -1,38 +1,47 @@
-From: "edwintorok" <edwintorok@users.noreply.github.com>
+From: "Uma Zalakain" <uma@gisa-elkartea.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opam: fix sandboxing in release-19.03
-Date: Mon, 15 Apr 2019 21:35:59 +0000
-Message-ID: <59640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opam: put the whole /nix in OPAM_USER_PATH_RO
+Date: Mon, 15 Apr 2019 21:36:00 +0000
+Message-ID: <59640.patch.c29798a7d2ac@nixpkgs.nixlore.dev>
+In-Reply-To: <59640@nixpkgs.nixlore.dev>
+References: <59640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59640/commits/c29798a7d2ac6aad587bddeed266d8cafd68f963
 X-GitHub-Login: edwintorok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick 83e6a1c99667dc7e0839b8b36e213d7e238511d7 from master to release branch.
-
-###### Motivation for this change
-
-opam is working fine on master, but not in the release version 19.03, where it complains that it cannot find `ocamlc` whenever building a package.
-opam runs these build commands in a sandbox, and this commit is needed so that the sandbox can see the entire `/nix` tree as RO, otherwise it won't be able to resolve the `ocamlc` symlink from the user's profile.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review rev HEAD -p release-19.03"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Some symlinks point to /nix/var/profiles/per-user/…, these have be
+readable too.
 ---
+ pkgs/development/tools/ocaml/opam/default.nix | 2 +-
+ pkgs/development/tools/ocaml/opam/opam.nix.pl | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59640
-base-commit: 6987e52d40762b8cf0ad915bb98cb50bed7ef883
+diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+index b3e9e71ebc05..a7f06e734530 100644
+--- a/pkgs/development/tools/ocaml/opam/default.nix
++++ b/pkgs/development/tools/ocaml/opam/default.nix
+@@ -104,7 +104,7 @@ in stdenv.mkDerivation rec {
+     makeWrapper $out/bin/.opam-wrapped $out/bin/opam \
+       --argv0 "opam" \
+       --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin:${lib.optionalString stdenv.isLinux "${bubblewrap}/bin:"}${getconf}/bin \
+-      --set OPAM_USER_PATH_RO /run/current-system/sw/bin:/nix/store
++      --set OPAM_USER_PATH_RO /run/current-system/sw/bin:/nix/
+     $out/bin/opam-installer --prefix=$installer opam-installer.install
+   '';
+ 
+diff --git a/pkgs/development/tools/ocaml/opam/opam.nix.pl b/pkgs/development/tools/ocaml/opam/opam.nix.pl
+index 537997eb8a45..59a1cd223b5d 100755
+--- a/pkgs/development/tools/ocaml/opam/opam.nix.pl
++++ b/pkgs/development/tools/ocaml/opam/opam.nix.pl
+@@ -114,7 +114,7 @@ print <<'EOF';
+     makeWrapper $out/bin/.opam-wrapped $out/bin/opam \
+       --argv0 "opam" \
+       --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin:${lib.optionalString stdenv.isLinux "${bubblewrap}/bin:"}${getconf}/bin \
+-      --set OPAM_USER_PATH_RO /run/current-system/sw/bin:/nix/store
++      --set OPAM_USER_PATH_RO /run/current-system/sw/bin:/nix/
+     $out/bin/opam-installer --prefix=$installer opam-installer.install
+   '';
+ 
