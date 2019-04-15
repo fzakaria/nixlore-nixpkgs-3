@@ -1,15 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elk7: init at 7.0.0
-Date: Mon, 15 Apr 2019 05:05:13 +0000
-Message-ID: <59514.merged.1555304713@nixpkgs.nixlore.dev>
-In-Reply-To: <59514@nixpkgs.nixlore.dev>
-References: <59514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: fix stdenv-darwin; remove Bison dependency
+Date: Mon, 15 Apr 2019 05:08:48 +0000
+Message-ID: <59553.r226454236@nixpkgs.nixlore.dev>
+In-Reply-To: <59553@nixpkgs.nixlore.dev>
+References: <59553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59514
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59553#pullrequestreview-226454236
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5724e8e664ebf731f86220fe6722e9678489f3a.
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
