@@ -1,15 +1,23 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: init at 0.4.6
-Date: Sun, 14 Apr 2019 17:07:43 +0000
-Message-ID: <57583.c483019019@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2019 06:34:11 +0000
+Message-ID: <57583.c483125044@nixpkgs.nixlore.dev>
 In-Reply-To: <57583@nixpkgs.nixlore.dev>
 References: <57583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583#issuecomment-483019019
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583#issuecomment-483125044
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I am not completely sure how to write the patch to include texlive. That is why I have not finished this PR.
+You get a checkout of the source code and look for all places where a texlive binary is called, let's say the code is `Popen('pdflatex')`. You replace this by `Popen('@texlive@/bin/pdflatex')`. Then you save the diff as e.g. `binary-paths.patch` and add
+```
+patches = [
+  (substituteAll {
+    src = ./binary-paths.patch;
+    inherit texlive pdf2svg;
+  })
+];
+```
