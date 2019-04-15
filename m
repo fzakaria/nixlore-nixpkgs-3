@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.13 -> 0.9.14
-Date: Mon, 15 Apr 2019 11:29:50 +0000
-Message-ID: <59347.c483214526@nixpkgs.nixlore.dev>
-In-Reply-To: <59347@nixpkgs.nixlore.dev>
-References: <59347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dde-daemon: init
+Date: Mon, 15 Apr 2019 11:30:10 +0000
+Message-ID: <59520.c483214612@nixpkgs.nixlore.dev>
+In-Reply-To: <59520@nixpkgs.nixlore.dev>
+References: <59520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59347#issuecomment-483214526
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520#issuecomment-483214612
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, then please set `doCheck = false` and mention the requirement of a camera as reason.
+> Looking at the output of `dde-daemon` they're some other things
+> we need to care for.
+
+I think it is better to handle those issues outside of this PR.
+
+**Edit**: I have started listing issues in the DDE tracking issue: https://github.com/NixOS/nixpkgs/issues/59023
