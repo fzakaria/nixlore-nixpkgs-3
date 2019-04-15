@@ -1,15 +1,29 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot mount xfs root partition with kernel 4.19 or later
-Date: Mon, 15 Apr 2019 07:15:01 +0000
-Message-ID: <59384.c483135007@nixpkgs.nixlore.dev>
-In-Reply-To: <59384@nixpkgs.nixlore.dev>
-References: <59384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tox-node: init
+Date: Mon, 15 Apr 2019 07:24:48 +0000
+Message-ID: <59368.rc275233099@nixpkgs.nixlore.dev>
+In-Reply-To: <59368.rc275081671@nixpkgs.nixlore.dev>
+References: <59368@nixpkgs.nixlore.dev> <59368.rc275081671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59384#issuecomment-483135007
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368#discussion_r275233099
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately it's going to be rather challenging to troubleshoot the issue if you cannot reproduce it. You may have to do some digging to find additional information we can work with.
+> diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  pkg = pkgs.tox-node;
+> +  cfg = config.services.tox-node;
+> +  homeDir = "/var/lib/tox-node";
+> +
+> +  bootstrapNodes = [
+
+> Feel free to cherry-pick (and optionally squash) this change if you are satisfied with it.
+
+Done.
