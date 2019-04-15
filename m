@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: fix 1.5 build on macOS
-Date: Mon, 15 Apr 2019 17:28:11 +0000
-Message-ID: <59507.c483344582@nixpkgs.nixlore.dev>
-In-Reply-To: <59507@nixpkgs.nixlore.dev>
-References: <59507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.zeromq4-haskell_0_8_0: unbreak
+Date: Mon, 15 Apr 2019 17:36:53 +0000
+Message-ID: <59333.closed.1555349813@nixpkgs.nixlore.dev>
+In-Reply-To: <59333@nixpkgs.nixlore.dev>
+References: <59333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59507#issuecomment-483344582
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59333
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libgcrypt_1_5
+Closed without merging.
