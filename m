@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: add missing perl dependencies for latexindent
-Date: Mon, 15 Apr 2019 22:30:02 +0000
-Message-ID: <59537.c483442418@nixpkgs.nixlore.dev>
-In-Reply-To: <59537@nixpkgs.nixlore.dev>
-References: <59537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] replace deprecated usage of PermissionsStartOnly (part 1)
+Date: Mon, 15 Apr 2019 23:18:33 +0000
+Message-ID: <59389.c483453426@nixpkgs.nixlore.dev>
+In-Reply-To: <59389@nixpkgs.nixlore.dev>
+References: <59389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59537#issuecomment-483442418
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389#issuecomment-483453426
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to mention. This was tested by running:
-```
-nix-shell -p "texlive.combine { inherit (texlive) scheme-minimal latexindent; }" \
-  --pure --run latexindent
-```
+I think we should double-check these services, but in general I'm fine with merging this soon, the chance of this causing breakage shouldn't be high and the change is quite nice. Considering that `systemd-tmpfiles` (I think) recursively changes permissions, this might even fix some problems.
