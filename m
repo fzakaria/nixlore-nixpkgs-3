@@ -1,15 +1,22 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyschedule: init at 0.2.34
-Date: Mon, 15 Apr 2019 02:45:11 +0000
-Message-ID: <59541.c483089564@nixpkgs.nixlore.dev>
-In-Reply-To: <59541@nixpkgs.nixlore.dev>
-References: <59541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: fix stdenv-darwin; remove Bison dependency
+Date: Mon, 15 Apr 2019 02:54:18 +0000
+Message-ID: <59553.rc275194335@nixpkgs.nixlore.dev>
+In-Reply-To: <59553.rc275192514@nixpkgs.nixlore.dev>
+References: <59553@nixpkgs.nixlore.dev> <59553.rc275192514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59541#issuecomment-483089564
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59553#discussion_r275194335
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On that note. Yes I've run into this many times. I'll have to have a message that I can paste as an issue for the project when I run into this.
+> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+> @@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+>        url = "https://git.savannah.gnu.org/gitweb/?p=gettext.git;a=patch;h=dce3a16e5e9368245735e29bf498dcd5e3e474a4";
+>        sha256 = "1lpjwwcjr1sb879faj0xyzw02kma0ivab6xwn3qciy13qy6fq5xn";
+>      })
+> +    ./CVE-2018-18751-bison.patch
+
+Done in 9bc0d0efb7c11027139de24c1c415e694757bc8b.
