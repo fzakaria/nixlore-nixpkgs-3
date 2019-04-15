@@ -1,41 +1,22 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] replace deprecated usage of PermissionsStartOnly (part 1)
-Date: Mon, 15 Apr 2019 21:05:09 +0000
-Message-ID: <59389.c483418442@nixpkgs.nixlore.dev>
-In-Reply-To: <59389@nixpkgs.nixlore.dev>
-References: <59389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] journalwatch: fix broken package, general maintenance
+Date: Mon, 15 Apr 2019 21:12:45 +0000
+Message-ID: <59424.rc275546792@nixpkgs.nixlore.dev>
+In-Reply-To: <59424.rc275157588@nixpkgs.nixlore.dev>
+References: <59424@nixpkgs.nixlore.dev> <59424.rc275157588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389#issuecomment-483418442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59424#discussion_r275546792
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going through the draft PR, there was some discussion about [clickhouse](https://github.com/NixOS/nixpkgs/pull/56265#pullrequestreview-212624941) (which had a static data directory anyway) and [mpd](https://github.com/NixOS/nixpkgs/pull/56265#discussion_r267020491) (with some discussion about the`dataDir` option exposed - which is why this directory's creation was moved to `tmpfiles.d` instead of `StateDirectory`.
+> diff --git a/nixos/modules/services/logging/journalwatch.nix b/nixos/modules/services/logging/journalwatch.nix
+> @@ -43,6 +56,15 @@ in {
+>          '';
+>        };
+>  
+> +      package = mkOption {
 
-We didn't receive any feedback on the changes proposed to the following services/modules:
-
- - liquidsoap
- - mesos
- - stanchion
- - rss2email
- - rabbitmq
- - nullmailer
- - codimd
- - couchdb
- - jackett
- - ipfs
- - etcd
- - influxdb
- - radarr
- - mysql-backup
- - peerflix
- - smokeping
- - mxisd
- - sonarr
- - zookeeper
-
-Given these are pretty mechanical, and this is unstable, I tend to merge it anyway - it's very granular commits, and we can revert them individually in case of any problems.
-
-@Infinisil, what do you think?
+IIRC, the way this should be done is via [overlays or packageOverrides](https://github.com/NixOS/nixpkgs/issues/55366#issuecomment-461780866) (the latter being [discouraged](https://github.com/NixOS/nixpkgs/pull/43560))
