@@ -1,27 +1,21 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "stepcut" <stepcut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.git-remote-hg: 0.2 -> 1.0.0
-Date: Mon, 15 Apr 2019 14:34:02 +0000
-Message-ID: <59332.rc275390831@nixpkgs.nixlore.dev>
-In-Reply-To: <59332.rc275156569@nixpkgs.nixlore.dev>
-References: <59332@nixpkgs.nixlore.dev> <59332.rc275156569@nixpkgs.nixlore.dev>
+Subject: Re: enableGhostscriptFonts enabled, but no ghostscript fonts are showing up
+Date: Mon, 15 Apr 2019 14:36:35 +0000
+Message-ID: <59379.c483278333@nixpkgs.nixlore.dev>
+In-Reply-To: <59379@nixpkgs.nixlore.dev>
+References: <59379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59332#discussion_r275390831
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59379#issuecomment-483278333
+X-GitHub-Login: stepcut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
-> @@ -1,34 +1,37 @@
-> [...]
->  
->    doCheck = false;
->  
-> -  installFlags = "HOME=\${out} install-doc";
-> +  preConfigure = ''
-> +    substituteInPlace setup.py \
-> +      --replace "process = subprocess.Popen(cmd, stdout=subprocess.PIPE)" "" \
-> +      --replace "version = process.communicate()[0].strip()" 'version = "v${version}"'
+Also important -- I tried copying the ghostscript fonts into my home directory. `fc-cache` sees them but `fc-list` ignores them there as well:
 
-OK, done.
+```
+/home/jeremy/.local/share/fonts: caching, new cache contents: 52 fonts, 0 dirs
+```
+
+This is either a bug in `fontconfig` or (more likely?) some option in `fonts.conf` is telling fontconfig to ignore the fonts.
