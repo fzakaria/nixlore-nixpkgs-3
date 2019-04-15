@@ -1,46 +1,47 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mpd: add sndio support
-Date: Mon, 15 Apr 2019 23:59:12 +0000
-Message-ID: <59652.patch.039bdaf4aec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cmus: add sndio support
+Date: Mon, 15 Apr 2019 23:59:13 +0000
+Message-ID: <59652.patch.f17cfeb20477@nixpkgs.nixlore.dev>
 In-Reply-To: <59652@nixpkgs.nixlore.dev>
 References: <59652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59652/commits/039bdaf4aec0db39e4b61e0adde07aee64addb6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59652/commits/f17cfeb20477f2f0a88790fc4a1fc5898a592b5f
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mpd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/audio/cmus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 740fd4739ab7..a4406d093294 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -21,6 +21,7 @@
- , lameSupport ? true, lame
- , pulseaudioSupport ? true, libpulseaudio
- , jackSupport ? true, libjack2
-+, sndioSupport ? true, libsndio
- , gmeSupport ? true, game-music-emu
- , icuSupport ? true, icu
- , clientSupport ? true, mpd_clientlib
-@@ -79,6 +80,7 @@ in stdenv.mkDerivation rec {
-     ++ opt zipSupport zziplib
-     ++ opt (!stdenv.isDarwin && pulseaudioSupport) libpulseaudio
-     ++ opt (!stdenv.isDarwin && jackSupport) libjack2
-+    ++ opt sndioSupport libsndio
-     ++ opt gmeSupport game-music-emu
-     ++ opt icuSupport icu
-     ++ opt clientSupport mpd_clientlib
-@@ -114,6 +116,7 @@ in stdenv.mkDerivation rec {
-       (mkFlag lameSupport "lame-encoder")
-       (mkFlag (!stdenv.isDarwin && pulseaudioSupport) "pulse")
-       (mkFlag (!stdenv.isDarwin && jackSupport) "jack")
-+      (mkFlag sndioSupport "sndio")
-       (mkFlag stdenv.isDarwin "osx")
-       (mkFlag icuSupport "icu")
-       (mkFlag gmeSupport "gme")
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+index b574993338de..0bd9054091c1 100644
+--- a/pkgs/applications/audio/cmus/default.nix
++++ b/pkgs/applications/audio/cmus/default.nix
+@@ -9,11 +9,11 @@
+ , ossSupport ? false, alsaOss ? null
+ , pulseaudioSupport ? config.pulseaudio or false, libpulseaudio ? null
+ , mprisSupport ? stdenv.isLinux, systemd ? null
++, sndioSupport ? false, libsndio ? null
+ 
+ # TODO: add these
+ #, artsSupport
+ #, roarSupport
+-#, sndioSupport
+ #, sunSupport
+ #, waveoutSupport
+ 
+@@ -62,10 +62,10 @@ let
+     (mkFlag ossSupport        "CONFIG_OSS=y"        alsaOss)
+     (mkFlag pulseaudioSupport "CONFIG_PULSE=y"      libpulseaudio)
+     (mkFlag mprisSupport      "CONFIG_MPRIS=y"      systemd)
++    (mkFlag sndioSupport      "CONFIG_SNDIO=y"      libsndio)
+ 
+     #(mkFlag artsSupport      "CONFIG_ARTS=y")
+     #(mkFlag roarSupport      "CONFIG_ROAR=y")
+-    #(mkFlag sndioSupport     "CONFIG_SNDIO=y")
+     #(mkFlag sunSupport       "CONFIG_SUN=y")
+     #(mkFlag waveoutSupport   "CONFIG_WAVEOUT=y")
+ 
