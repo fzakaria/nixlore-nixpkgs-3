@@ -1,17 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
-Date: Mon, 15 Apr 2019 21:56:35 +0000
-Message-ID: <53120.c483433647@nixpkgs.nixlore.dev>
-In-Reply-To: <53120@nixpkgs.nixlore.dev>
-References: <53120@nixpkgs.nixlore.dev>
+Subject: Re: flatpak: Marker (markdown editor) does not start up
+Date: Mon, 15 Apr 2019 23:13:04 +0000
+Message-ID: <53441.c483452385@nixpkgs.nixlore.dev>
+In-Reply-To: <53441@nixpkgs.nixlore.dev>
+References: <53441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#issuecomment-483433647
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53441#issuecomment-483452385
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tonylotts I don't think virtualbox 6.0.4 completly broken for linux, it's just that the nixos vm tests don't work anymore (maybe due to the nested virtualization happening here) so we don't spot things suddenly breaking, which is why I'm hesitant to bump it without fixing the tests too…
+Indeed, http://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-run :
+> Environment variables are generally passed on to the sandboxed application, with certain exceptions.
 
-Note the darwin-specific `virtualbox6` derivation you proposed doesn't build VirtualBox, but simply unpacks a `.dmg`.
+I guess we have two options here (how to apply them once):
+1. mount the nix store (`flatpak run --filesystem=/nix/store:ro com.github.fabiocolacio.marker`)
+2. unset `GDK_PIXBUF_MODULE_FILE` env variable (flatpak run --env=GDK_PIXBUF_MODULE_FILE= com.github.fabiocolacio.marker`)
+
+Unsetting the environment variable seems like the least offensive thing to do here, and ~could probably be accepted by upstream as the gnome sdk includes the cache~ (upstream isn't interested).
