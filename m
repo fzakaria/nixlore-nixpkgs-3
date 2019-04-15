@@ -1,71 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pyutilib: init at 5.6.5
-Date: Mon, 15 Apr 2019 01:30:14 +0000
-Message-ID: <59545.patch.bdda0c091dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyomo: init at 5.6.1
+Date: Mon, 15 Apr 2019 01:30:15 +0000
+Message-ID: <59545.patch.4480aec8d57a@nixpkgs.nixlore.dev>
 In-Reply-To: <59545@nixpkgs.nixlore.dev>
 References: <59545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59545/commits/bdda0c091dece161dc9fcd02cb049eb6300dc66c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59545/commits/4480aec8d57ac23fdb672810c951a8041dd022ee
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyutilib/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyutilib/default.nix
+ .../python-modules/pyomo/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyomo/default.nix
 
-diff --git a/pkgs/development/python-modules/pyutilib/default.nix b/pkgs/development/python-modules/pyutilib/default.nix
+diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
 new file mode 100644
-index 000000000000..4227a255ad3d
+index 000000000000..958711754bd0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyutilib/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/pyomo/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, nose
++, pyutilib
++, appdirs
++, ply
 +, six
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyutilib";
-+  version = "5.6.5";
++  pname = "pyomo";
++  version = "5.6.1";
 +
 +  src = fetchPypi {
-+    pname = "PyUtilib";
++    pname = "Pyomo";
 +    inherit version;
-+    sha256 = "4730084624be98f2c326da88f3852831c6aa919e11babab2c34b0299c8f5ce2a";
++    sha256 = "449be9a4c9b3caee7c89dbe5f0e4e5ad0eaeef8be110a860641cd249986e362c";
 +  };
 +
++  checkInputs = [ nose ];
 +  propagatedBuildInputs = [
-+    nose
++    pyutilib
++    appdirs
++    ply
 +    six
 +  ];
 +
-+  # tests require text files that are not included in the pypi package
-+  doCheck = false;
++  checkPhase = ''
++    rm pyomo/bilevel/tests/test_blp.py \
++       pyomo/version/tests/test_installer.py
++    nosetests
++  '';
 +
 +  meta = with lib; {
-+    description = "PyUtilib: A collection of Python utilities";
-+    homepage = https://github.com/PyUtilib/pyutilib;
++    description = "Pyomo: Python Optimization Modeling Objects";
++    homepage = http://pyomo.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 057fa8ae48db..8c39058f186d 100644
+index 8c39058f186d..98d01dc461da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4007,6 +4007,8 @@ in {
+@@ -3819,6 +3819,8 @@ in {
+   pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
+            else callPackage ../development/python-modules/pylint/1.9.nix { };
  
-   pyutil = callPackage ../development/python-modules/pyutil { };
- 
-+  pyutilib = callPackage ../development/python-modules/pyutilib { };
++  pyomo = callPackage ../development/python-modules/pyomo { };
 +
-   pywal = callPackage ../development/python-modules/pywal { };
+   pyopencl = callPackage ../development/python-modules/pyopencl { };
  
-   pywebkitgtk = callPackage ../development/python-modules/pywebkitgtk { };
+   pyotp = callPackage ../development/python-modules/pyotp { };
