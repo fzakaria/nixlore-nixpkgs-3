@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jackTaw88" <jackTaw88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fully static Haskell executables - overview issue
-Date: Sat, 06 Apr 2019 18:10:35 +0000
-Message-ID: <43795.c480525410@nixpkgs.nixlore.dev>
-In-Reply-To: <43795@nixpkgs.nixlore.dev>
-References: <43795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
+Date: Mon, 15 Apr 2019 16:48:14 +0000
+Message-ID: <44047.c483330752@nixpkgs.nixlore.dev>
+In-Reply-To: <44047@nixpkgs.nixlore.dev>
+References: <44047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-480525410
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-483330752
+X-GitHub-Login: jackTaw88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@apeyroux wrote a blog post on using `static-haskell-nix` for an application, also including nix code to create Docker images and Debian packages:
-
-https://alexandre.peyroux.io/posts/2019-04-06-nix-and-haskell.html
+I updated nix package manager and all my installed apps. I am getting the same error for kolourpaint (kde app).  :/
