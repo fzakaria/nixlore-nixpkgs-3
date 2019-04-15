@@ -1,20 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dde-daemon: init
-Date: Mon, 15 Apr 2019 11:30:10 +0000
-Message-ID: <59520.c483214612@nixpkgs.nixlore.dev>
-In-Reply-To: <59520@nixpkgs.nixlore.dev>
-References: <59520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.33.0 -> 1.34.0
+Date: Mon, 15 Apr 2019 12:13:30 +0000
+Message-ID: <59366.c483226672@nixpkgs.nixlore.dev>
+In-Reply-To: <59366@nixpkgs.nixlore.dev>
+References: <59366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59520#issuecomment-483214612
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59366#issuecomment-483226672
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the output of `dde-daemon` they're some other things
-> we need to care for.
-
-I think it is better to handle those issues outside of this PR.
-
-**Edit**: I have started listing issues in the DDE tracking issue: https://github.com/NixOS/nixpkgs/issues/59023
+```
+output '/nix/store/jla837w8gwpf6aiy56ippajblmh7xkip-stdenv-darwin' is not allowed to refer to the following paths:
+  /nix/store/2v7gipzb3m8fbk5ai13kj8vyqds56m48-gnum4-1.4.18
+  /nix/store/jpn9q1j0wxr8nkq2k28k1qvc5smb6hbn-bison-3.3.2
+```
