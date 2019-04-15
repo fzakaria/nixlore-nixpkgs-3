@@ -1,17 +1,27 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.13 -> 0.9.14
-Date: Mon, 15 Apr 2019 12:58:59 +0000
-Message-ID: <59347.c483240968@nixpkgs.nixlore.dev>
-In-Reply-To: <59347@nixpkgs.nixlore.dev>
-References: <59347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cvxpy
+Date: Mon, 15 Apr 2019 12:59:20 +0000
+Message-ID: <59518.rc275347158@nixpkgs.nixlore.dev>
+In-Reply-To: <59518.patch.fdeb5cbdbe0d@nixpkgs.nixlore.dev>
+References: <59518@nixpkgs.nixlore.dev> <59518.patch.fdeb5cbdbe0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59347#issuecomment-483240968
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518#discussion_r275347158
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+> diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ numpy future scipy ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "oxfordcontrol";
+> +    repo = "osqp-python";
+> +    rev = "v0.5.0";
+> +    fetchSubmodules = true;
 
-I still feel bad about disabling the check phase altogether as it adds trivial overhead, but if you think it's better this way, there it is. :)
+Do we really need this? Can we not package that one separately?
