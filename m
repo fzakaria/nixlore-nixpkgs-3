@@ -1,40 +1,35 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.cupy: use default gcc instead of gcc5
-Date: Mon, 15 Apr 2019 23:49:44 +0000
-Message-ID: <59651.patch.d193a191b70c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.cupy: build with CUDA10.0
+Date: Mon, 15 Apr 2019 23:49:45 +0000
+Message-ID: <59651.patch.3d2c92f00114@nixpkgs.nixlore.dev>
 In-Reply-To: <59651@nixpkgs.nixlore.dev>
 References: <59651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59651/commits/d193a191b70cbfa64f2cf5fe4cb57c2a32611d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59651/commits/3d2c92f0011486eb4442be0b0c986b02bbf6e522
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cupy/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index 157c78f76bf9..909ae3ee238e 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPythonPackage
--, fetchPypi, isPy3k, linuxPackages, gcc5
-+, fetchPypi, isPy3k, linuxPackages
- , fastrlock, numpy, six, wheel, pytest, mock
- , cudatoolkit, cudnn, nccl
- }:
-@@ -18,10 +18,6 @@ buildPythonPackage rec {
-     mock
-   ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41eb849fd70a..eb1bbe551329 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1206,9 +1206,9 @@ in {
+   cufflinks = callPackage ../development/python-modules/cufflinks { };
  
--  nativeBuildInputs = [
--    gcc5
--  ];
--
-   propagatedBuildInputs = [
-     cudatoolkit
-     cudnn
+   cupy = callPackage ../development/python-modules/cupy {
+-    cudatoolkit = pkgs.cudatoolkit_8;
+-    cudnn = pkgs.cudnn6_cudatoolkit_8;
+-    nccl = pkgs.nccl;
++    cudatoolkit = pkgs.cudatoolkit_10_0;
++    cudnn = pkgs.cudnn_cudatoolkit_10_0;
++    nccl = pkgs.nccl_cudatoolkit_10;
+   };
+ 
+   cx_Freeze = callPackage ../development/python-modules/cx_freeze {};
