@@ -1,15 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.azure-mgmt-network: remove patch
-Date: Mon, 15 Apr 2019 16:23:54 +0000
-Message-ID: <59614.c483322238@nixpkgs.nixlore.dev>
-In-Reply-To: <59614@nixpkgs.nixlore.dev>
-References: <59614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetail: 1.6.7 -> 1.6.8
+Date: Mon, 15 Apr 2019 16:27:20 +0000
+Message-ID: <59558.r226751968@nixpkgs.nixlore.dev>
+In-Reply-To: <59558@nixpkgs.nixlore.dev>
+References: <59558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59614#issuecomment-483322238
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59558#pullrequestreview-226751968
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is accepted, it should be cherry-picked to 19.03 as well.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
