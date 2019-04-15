@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-table: revert 1.9.21 -> 1.9.20
-Date: Mon, 15 Apr 2019 11:41:43 +0000
-Message-ID: <57732.c483217502@nixpkgs.nixlore.dev>
-In-Reply-To: <57732@nixpkgs.nixlore.dev>
-References: <57732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elk: 6.5.1 -> 6.6.2
+Date: Mon, 15 Apr 2019 12:10:19 +0000
+Message-ID: <57992.c483225705@nixpkgs.nixlore.dev>
+In-Reply-To: <57992@nixpkgs.nixlore.dev>
+References: <57992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57732#issuecomment-483217502
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57992#issuecomment-483225705
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer a proper fix with `wrapGAppsHook`.
+@aanderse yeah seems like it. thanks for notifying me :) closed
