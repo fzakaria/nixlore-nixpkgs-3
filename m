@@ -1,20 +1,17 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The installation of linux kernel 5.0 hardened is broken
-Date: Mon, 15 Apr 2019 19:20:51 +0000
-Message-ID: <56931.c483383226@nixpkgs.nixlore.dev>
-In-Reply-To: <56931@nixpkgs.nixlore.dev>
-References: <56931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixed fatal error with libX11 and libGL while building playonlinux
+Date: Mon, 15 Apr 2019 20:42:25 +0000
+Message-ID: <56997.c483410501@nixpkgs.nixlore.dev>
+In-Reply-To: <56997@nixpkgs.nixlore.dev>
+References: <56997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56931#issuecomment-483383226
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56997#issuecomment-483410501
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar problem here, the following workaround has solved it for me:
-```
-nixpkgs.overlays = [( self: super: rec {
-    linux_5_0 = super.linux_5_0.override { modDirVersion = "5.0.7-hardened"; };
-})];
-```
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/has-anyone-got-playonlinux-working-on-19-03/2683/2
