@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tox-node: init
-Date: Mon, 15 Apr 2019 09:28:28 +0000
-Message-ID: <59368.merged.1555320508@nixpkgs.nixlore.dev>
-In-Reply-To: <59368@nixpkgs.nixlore.dev>
-References: <59368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.16 -> 1.0.17
+Date: Mon, 15 Apr 2019 09:29:34 +0000
+Message-ID: <59233.c483178593@nixpkgs.nixlore.dev>
+In-Reply-To: <59233@nixpkgs.nixlore.dev>
+References: <59233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59368
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59233#issuecomment-483178593
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b4caa9413a4cf00cdf64b2d5783a23f8f6651f5.
+Thanks for the link. Previous error was more relevant. But now the fix is merged, as I can see…
+
+@GrahamcOfBorg build nix nixUnstable toxvpn minisign dovecot powerdns
