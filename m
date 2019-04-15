@@ -1,15 +1,15 @@
-From: "rencire" <rencire@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] base16-shell-preview: init at 0.3.0
-Date: Mon, 15 Apr 2019 01:40:15 +0000
-Message-ID: <59547.c483079973@nixpkgs.nixlore.dev>
-In-Reply-To: <59547@nixpkgs.nixlore.dev>
-References: <59547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torcs: add musicplayer.patch
+Date: Mon, 15 Apr 2019 01:40:55 +0000
+Message-ID: <59527.c483080062@nixpkgs.nixlore.dev>
+In-Reply-To: <59527@nixpkgs.nixlore.dev>
+References: <59527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59547#issuecomment-483079973
-X-GitHub-Login: rencire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59527#issuecomment-483080062
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note: I am a beginner with nix.  If there is any best practice I'm not following, or any suggestions, please let me know, thanks!
+Where is this patch from? The preference is to not maintain patch files in nixpkgs like this, but fetch them from elsewhere if possible.
