@@ -1,37 +1,46 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quazip: 0.7.3 -> 0.7.6
-Date: Mon, 15 Apr 2019 19:16:32 +0000
-Message-ID: <59631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quazip: 0.7.3 -> 0.7.6
+Date: Mon, 15 Apr 2019 19:16:33 +0000
+Message-ID: <59631.patch.67398beb3a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <59631@nixpkgs.nixlore.dev>
+References: <59631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59631/commits/67398beb3a2d8deab97c3f6dc29ab174646f2ef4
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-quazip has been moved from sourceforge to GitHub. This is why quazip wasn't picked up by automatic packages updates. See:
-
-http://quazip.sourceforge.net/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [-] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/quazip/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59631
-base-commit: 9e3d9e2379944bba2681ce6c33e1b81f525700da
+diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
+index ae858738ec16..ce5429ad7e2f 100644
+--- a/pkgs/development/libraries/quazip/default.nix
++++ b/pkgs/development/libraries/quazip/default.nix
+@@ -1,15 +1,16 @@
+-{ fetchurl, stdenv, zlib, qtbase, qmake }:
++{ fetchFromGitHub, stdenv, zlib, qtbase, qmake }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "quazip-0.7.3";
++  pname = "quazip";
++  version = "0.7.6";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/quazip/${name}.tar.gz";
+-    sha256 = "1db9w8ax1ki0p67a47h4cnbwfgi2di4y3k9nc3a610kffiag7m1a";
++  src = fetchFromGitHub {
++    owner = "stachenov";
++    repo = pname;
++    rev = version;
++    sha256 = "1p6khy8fn9bwp14l6wd3sniwwm5v216l8xncfb7a6psjzvq5ypy6";
+   };
+ 
+-  preConfigure = "cd quazip";
+-
+   buildInputs = [ zlib qtbase ];
+   nativeBuildInputs = [ qmake ];
+ 
