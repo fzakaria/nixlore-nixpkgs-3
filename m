@@ -1,36 +1,41 @@
-From: "FPtje" <FPtje@users.noreply.github.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghcjs-ng: unbreak - Backport from master
-Date: Mon, 15 Apr 2019 05:37:52 +0000
-Message-ID: <59567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghcjs-ng: unbreak
+Date: Mon, 15 Apr 2019 05:37:53 +0000
+Message-ID: <59567.patch.734211d2ab2b@nixpkgs.nixlore.dev>
+In-Reply-To: <59567@nixpkgs.nixlore.dev>
+References: <59567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59567/commits/734211d2ab2bf180b0c782f7422117268118966e
 X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of https://github.com/NixOS/nixpkgs/pull/58192
-ghcjs is marked broken in release-19.03. This is undesirable.
-CC from previous pull request: @vaibhavsagar @Ericson2314
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e4975aac68f1491683cb4d270e4c961858329eb0)
 ---
+ pkgs/development/compilers/ghcjs-ng/common-overrides.nix | 1 +
+ pkgs/development/compilers/ghcjs-ng/default.nix          | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59567
-base-commit: 454eea84a757ca5f733c4ec0f234eba2281c74eb
+diff --git a/pkgs/development/compilers/ghcjs-ng/common-overrides.nix b/pkgs/development/compilers/ghcjs-ng/common-overrides.nix
+index a88e2c48d03e..52f3ad497ad6 100644
+--- a/pkgs/development/compilers/ghcjs-ng/common-overrides.nix
++++ b/pkgs/development/compilers/ghcjs-ng/common-overrides.nix
+@@ -5,4 +5,5 @@ in self: super: {
+   ghc-api-ghcjs = addBuildTools super.ghc-api-ghcjs [alex happy];
+   ghcjs = dontHaddock (appendConfigureFlag (doJailbreak super.ghcjs) "-fno-wrapper-install");
+   haddock-library-ghcjs = dontHaddock super.haddock-library-ghcjs;
++  system-fileio = doJailbreak super.system-fileio;
+ }
+diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
+index 06187987b6c6..068d7b578dfe 100644
+--- a/pkgs/development/compilers/ghcjs-ng/default.nix
++++ b/pkgs/development/compilers/ghcjs-ng/default.nix
+@@ -105,6 +105,5 @@ in stdenv.mkDerivation {
+ 
+     meta.platforms = passthru.bootPkgs.ghc.meta.platforms;
+     meta.maintainers = [lib.maintainers.elvishjerricco];
+-    meta.broken = true;
+     meta.hydraPlatforms = [];
+   }
