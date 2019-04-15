@@ -1,15 +1,15 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/less: add configuration assertions
-Date: Mon, 15 Apr 2019 04:10:42 +0000
-Message-ID: <59517.closed.1555301442@nixpkgs.nixlore.dev>
-In-Reply-To: <59517@nixpkgs.nixlore.dev>
-References: <59517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trellis, yosys, nextpnr: update
+Date: Mon, 15 Apr 2019 04:48:15 +0000
+Message-ID: <59237.merged.1555303695@nixpkgs.nixlore.dev>
+In-Reply-To: <59237@nixpkgs.nixlore.dev>
+References: <59237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59517
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a1f3127f406591e794fd48b4fcea2ea04dbe07bd.
