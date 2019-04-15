@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsp-plugins: 1.1.5 -> 1.1.9
-Date: Mon, 15 Apr 2019 12:23:57 +0000
-Message-ID: <59578.c483230011@nixpkgs.nixlore.dev>
-In-Reply-To: <59578@nixpkgs.nixlore.dev>
-References: <59578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lynis: 2.7.2 -> 2.7.3
+Date: Mon, 15 Apr 2019 12:24:03 +0000
+Message-ID: <59579.c483230056@nixpkgs.nixlore.dev>
+In-Reply-To: <59579@nixpkgs.nixlore.dev>
+References: <59579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59578#issuecomment-483230011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59579#issuecomment-483230056
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
