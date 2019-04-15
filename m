@@ -1,35 +1,71 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pyomo: init at 5.6.5
-Date: Mon, 15 Apr 2019 01:30:13 +0000
-Message-ID: <59545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pyutilib: init at 5.6.5
+Date: Mon, 15 Apr 2019 01:30:14 +0000
+Message-ID: <59545.patch.bdda0c091dec@nixpkgs.nixlore.dev>
+In-Reply-To: <59545@nixpkgs.nixlore.dev>
+References: <59545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59545/commits/bdda0c091dece161dc9fcd02cb049eb6300dc66c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #37372. PR was not being fixed.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyutilib/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyutilib/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59545
-base-commit: ef54604ce473400f866ec5d415271226706f113b
+diff --git a/pkgs/development/python-modules/pyutilib/default.nix b/pkgs/development/python-modules/pyutilib/default.nix
+new file mode 100644
+index 000000000000..4227a255ad3d
+--- /dev/null
++++ b/pkgs/development/python-modules/pyutilib/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, nose
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "pyutilib";
++  version = "5.6.5";
++
++  src = fetchPypi {
++    pname = "PyUtilib";
++    inherit version;
++    sha256 = "4730084624be98f2c326da88f3852831c6aa919e11babab2c34b0299c8f5ce2a";
++  };
++
++  propagatedBuildInputs = [
++    nose
++    six
++  ];
++
++  # tests require text files that are not included in the pypi package
++  doCheck = false;
++
++  meta = with lib; {
++    description = "PyUtilib: A collection of Python utilities";
++    homepage = https://github.com/PyUtilib/pyutilib;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 057fa8ae48db..8c39058f186d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4007,6 +4007,8 @@ in {
+ 
+   pyutil = callPackage ../development/python-modules/pyutil { };
+ 
++  pyutilib = callPackage ../development/python-modules/pyutilib { };
++
+   pywal = callPackage ../development/python-modules/pywal { };
+ 
+   pywebkitgtk = callPackage ../development/python-modules/pywebkitgtk { };
