@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] tree-wide: pkgs: /var/run -> /run
-Date: Tue, 16 Apr 2019 21:41:00 +0000
-Message-ID: <58222.c483854439@nixpkgs.nixlore.dev>
-In-Reply-To: <58222@nixpkgs.nixlore.dev>
-References: <58222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
+Date: Tue, 16 Apr 2019 23:19:02 +0000
+Message-ID: <58464.c483878382@nixpkgs.nixlore.dev>
+In-Reply-To: <58464@nixpkgs.nixlore.dev>
+References: <58464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58222#issuecomment-483854439
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#issuecomment-483878382
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+A bit of hunting reveals that cloud-utils is pulled in by nixos/modules/system/boot/grow-partition.nix, via the option boot.growPartition. That seemingly innocuous option pulls in cloud-utils, but just for the `growpart` utility, which in turn pulls in qemu, which pulls in GTK3. Which means we really need #58469 to de-bloat the image.
