@@ -1,17 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "rprije" <rprije@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
-Date: Sat, 13 Apr 2019 14:36:18 +0000
-Message-ID: <49595.c482814436@nixpkgs.nixlore.dev>
-In-Reply-To: <49595@nixpkgs.nixlore.dev>
-References: <49595@nixpkgs.nixlore.dev>
+Subject: Re: Chromecast doesn't work with NixOS firewall enabled
+Date: Tue, 16 Apr 2019 13:02:39 +0000
+Message-ID: <49630.c483649865@nixpkgs.nixlore.dev>
+In-Reply-To: <49630@nixpkgs.nixlore.dev>
+References: <49630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-482814436
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49630#issuecomment-483649865
+X-GitHub-Login: rprije
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The principle of removing duplication is good, but the go-specific heuristic should be moved inside of buildGoPackage so that it doesn't complicate all of nixpkgs.
+Chromecast needs incoming UPnP/SSDP traffic over the ephemeral port range. I was able to get chromecast working from chrome browser by allowing UDP over the (default) ephemeral port range with the following nixos configuration:
 
-Is that something you would agree to pursue @Synthetica9 ? Otherwise this PR should be closed.
+networking.firewall.allowedUDPPortRanges = [ { from = 32768; to = 60999; } ];
+
+That said, this didn't help with other applications such as gnomecast. For that I ended up just disabling the firewall entirely.
