@@ -1,43 +1,30 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pinentry: fix libassuan and libgpg-error detection in cross builds
-Date: Tue, 16 Apr 2019 17:15:17 +0000
-Message-ID: <59733.patch.b3c17c9d8533@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] cairo: fix cross
+Date: Tue, 16 Apr 2019 17:15:18 +0000
+Message-ID: <59733.patch.1f17cd92236d@nixpkgs.nixlore.dev>
 In-Reply-To: <59733@nixpkgs.nixlore.dev>
 References: <59733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59733/commits/b3c17c9d85339a545e5a0a02fb5e149ec62fc40f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59733/commits/1f17cd92236df46545ddbecae3594d0572e2cd04
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pinentry/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cairo/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-index 705338634f11..87df0ffd834d 100644
---- a/pkgs/tools/security/pinentry/default.nix
-+++ b/pkgs/tools/security/pinentry/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0w35ypl960pczg5kp6km3dyr000m1hf0vpwwlh72jjkjza36c1v8";
-   };
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index a761b8bd3f22..38dfceb2e004 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -86,6 +86,7 @@ in stdenv.mkDerivation rec {
+     # `-I' flags to be propagated.
+     sed -i "src/cairo.pc.in" \
+         -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype.dev}/include/freetype2 -I${freetype.dev}/include|g'
++    substituteInPlace configure --replace strings $STRINGS
+     '';
  
-+  nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libgpgerror libassuan libcap libsecret gtk2 gcr ncurses qt ];
- 
-   prePatch = ''
-@@ -33,9 +34,10 @@ stdenv.mkDerivation rec {
-     (stdenv.lib.enableFeature (gtk2 != null)      "pinentry-gtk2")
-     (stdenv.lib.enableFeature (gcr != null)       "pinentry-gnome3")
-     (stdenv.lib.enableFeature (qt != null)        "pinentry-qt")
--  ];
- 
--  nativeBuildInputs = [ pkgconfig ];
-+    "--with-libassuan-prefix=${libassuan.dev}"
-+    "--with-libgpg-error-prefix=${libgpgerror.dev}"
-+  ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://gnupg.org/aegypten2/;
+   enableParallelBuilding = true;
