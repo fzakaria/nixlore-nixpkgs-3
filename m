@@ -1,27 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoapods-beta: init at 1.7.0.beta.3
-Date: Tue, 16 Apr 2019 13:12:53 +0000
-Message-ID: <59252.rc275788386@nixpkgs.nixlore.dev>
-In-Reply-To: <59252.rc274854529@nixpkgs.nixlore.dev>
-References: <59252@nixpkgs.nixlore.dev> <59252.rc274854529@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy304: dead link (again)
+Date: Tue, 16 Apr 2019 14:05:53 +0000
+Message-ID: <59354.c483674068@nixpkgs.nixlore.dev>
+In-Reply-To: <59354@nixpkgs.nixlore.dev>
+References: <59354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252#discussion_r275788386
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59354#issuecomment-483674068
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/cocoapods/update b/pkgs/development/mobile/cocoapods/update
-> @@ -1,11 +1,15 @@
-> [...]
-> -rm -f Gemfile.lock
-> -bundler package --path "$BUNDIX_CACHE"
-> -bundix --bundle-pack-path="$BUNDIX_CACHE"
-> -
-> -rm -rf "$BUNDIX_CACHE"
-> -rm -rf .bundle
-> +bundler lock --update
-> +# For some reson `bundler lock` doesn't take a `--gemfile` flag
+@pacien It looks like you are trying to build it for kernel 4.19.34 (Most probably the default one for 19.03)
+It seams, the driver is marked as broken for kernels >= 4.18 for a reason
+```
+    broken = stdenv.lib.versionAtLeast kernel.version "4.18";
+```
+This steams still to apply even with the `-7` version of the patch, though there is something about improving kernel compatibility in the [changelog](https://metadata.ftp-master.debian.org/changelogs//non-free/n/nvidia-graphics-drivers-legacy-304xx/nvidia-graphics-drivers-legacy-304xx_304.137-7_changelog)
 
-Grr, okay. If you open a Bundler bug and add it to the comment, I'm happy to merge this.
+I have also found this bug report https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=925340 for Linux 5.0 kernel compatibility so we might be out of luck here.
+
+Edit: 
+For reference: https://github.com/NixOS/nixpkgs/issues/37768 https://github.com/NixOS/nixpkgs/pull/37866
