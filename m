@@ -1,27 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] xSDK initialize libraries for the exascale computing project
-Date: Tue, 16 Apr 2019 17:25:56 +0000
-Message-ID: <59714.rc275909471@nixpkgs.nixlore.dev>
-In-Reply-To: <59714.rc275903042@nixpkgs.nixlore.dev>
-References: <59714@nixpkgs.nixlore.dev> <59714.rc275903042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcs: fix darwin build
+Date: Tue, 16 Apr 2019 17:27:10 +0000
+Message-ID: <59702.rc275909996@nixpkgs.nixlore.dev>
+In-Reply-To: <59702.rc275899346@nixpkgs.nixlore.dev>
+References: <59702@nixpkgs.nixlore.dev> <59702.rc275899346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714#discussion_r275909471
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59702#discussion_r275909996
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/hypre/default.nix b/pkgs/development/libraries/science/math/hypre/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/applications/version-management/rcs/default.nix b/pkgs/applications/version-management/rcs/default.nix
+> @@ -10,9 +10,26 @@ stdenv.mkDerivation rec {
 > [...]
-> +  '';
+> +      sha256 = "10zniqrd6xagf3q03i1vksl0vd9nla3qcj0840n3m8z6jd4aypcx";
+> +    })
+> +  ];
 > +
-> +  buildInputs = [ mpi gfortran cmake ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/hypre-space/hypre;
-> +    description = "Library for preconditioners and solvers featuring multigrid methods for the solution of large, sparse linear systems of equations";
-> +    license = licenses.lgpl2;
+>    doCheck = true;
+>  
+> -  NIX_CFLAGS_COMPILE = [ "-std=c99" ];
+> +  NIX_CFLAGS_COMPILE = [ "-std=c99" ] ++ stdenv.lib.optional stdenv.cc.isClang "-Wno-error=format-security";
 
-Do you have a tool that you use for analyzing licenses? Or do you do this work manually? Often times I find license do not explicitly say what they are. Thinking this might be a useful tool to have.
+Yeah we should use hardeningDisable here
