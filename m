@@ -1,23 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purescript: upgrade to 0.12.5
-Date: Tue, 16 Apr 2019 16:40:47 +0000
-Message-ID: <59589.rc275891561@nixpkgs.nixlore.dev>
-In-Reply-To: <59589.patch.ccf59c0ac2c2@nixpkgs.nixlore.dev>
-References: <59589@nixpkgs.nixlore.dev> <59589.patch.ccf59c0ac2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.1.3 -> 6.1.4
+Date: Tue, 16 Apr 2019 16:41:04 +0000
+Message-ID: <59729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59589#discussion_r275891561
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59729
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-> @@ -18,19 +18,19 @@ let
->  
->  in stdenv.mkDerivation rec {
->    name = "purs-simple";
-> -  version = "v0.12.4";
-> +  version = "v0.12.5";
+###### Motivation for this change
+Latest [patch release](https://github.com/grafana/grafana/releases/tag/v6.1.4) with bug fixes.
 
-The `version` should not start with a `v`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+**needs to be backported to 19.03**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59729
+base-commit: 37aebd002ad46fae3d96a3f7e5059d83e47d7571
