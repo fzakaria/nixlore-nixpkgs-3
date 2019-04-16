@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.16 -> 1.0.17
-Date: Tue, 16 Apr 2019 06:05:36 +0000
-Message-ID: <59233.c483523484@nixpkgs.nixlore.dev>
-In-Reply-To: <59233@nixpkgs.nixlore.dev>
-References: <59233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix 1.55 build on macOS
+Date: Tue, 16 Apr 2019 07:10:52 +0000
+Message-ID: <59508.r227017184@nixpkgs.nixlore.dev>
+In-Reply-To: <59508@nixpkgs.nixlore.dev>
+References: <59508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59233#issuecomment-483523484
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59508#pullrequestreview-227017184
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted/pushed to staging, sorry
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
