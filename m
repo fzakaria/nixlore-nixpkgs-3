@@ -1,40 +1,39 @@
-From: "Selwyn" <talk@selwyn.cc>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exercism: 3.0.9 -> 3.0.11
-Date: Tue, 16 Apr 2019 08:22:09 +0000
-Message-ID: <59688.patch.f6d8fcc65b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <59688@nixpkgs.nixlore.dev>
-References: <59688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegraf: 1.9.2 -> 1.10.2
+Date: Tue, 16 Apr 2019 08:28:04 +0000
+Message-ID: <59689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59688/commits/f6d8fcc65b0cfda5298b4eb80bfcdcf24d31d110
-X-GitHub-Login: Siilwyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59689
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/exercism/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
-index 946f3695f166..21fed2e28def 100644
---- a/pkgs/applications/misc/exercism/default.nix
-+++ b/pkgs/applications/misc/exercism/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name    = "exercism-${version}";
--  version = "3.0.9";
-+  version = "3.0.11";
- 
-   goPackagePath = "github.com/exercism/cli";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner  = "exercism";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "0nr3dzipylicrbplh25dw0w84qklr0xcyq442i9aswzibqrb2vc6";
-+    sha256 = "1wg23bvibsk6j4iqwyw35wl9plfwdqxiql81zci7r1x4d5cp26av";
-   };
- 
-   goDeps = ./deps.nix;
+Telegraf 1.10 has a new extremely useful option for the Prometheus exporter, `export_timestamp`.
+
+I don’t know what the policy regarding the NixOS release branch is, but, I think, it would be nice to backport this to 19.03, if possible, since it is a non-major version increment, and, thus, is backward-compatible.
+
+###### Things done
+
+We use Telegraf with DogStatsD input and Prometheus output. At least in this configuration, everything is fine.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc maintainers @Mic92 @roblabla
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59689
+base-commit: 2c8a36ffb4bdb3fe9c2802a8ac164a81a72e3774
