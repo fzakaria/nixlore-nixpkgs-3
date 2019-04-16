@@ -1,37 +1,113 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/light: add control options
-Date: Tue, 16 Apr 2019 19:54:27 +0000
-Message-ID: <59742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/light: add control options
+Date: Tue, 16 Apr 2019 19:54:28 +0000
+Message-ID: <59742.patch.7682ecb8b4d0@nixpkgs.nixlore.dev>
+In-Reply-To: <59742@nixpkgs.nixlore.dev>
+References: <59742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59742/commits/7682ecb8b4d0bc5c4c4b8add9484be092f1c78eb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As discussed in https://github.com/NixOS/nixpkgs/issues/57602 and https://github.com/NixOS/nixpkgs/pull/58609
-
-cc @primeos @oxij in case you're interested
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/light.nix | 72 ++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59742
-base-commit: d26027792812fbfad4d0f451b5f47fdabf7fdeb9
+diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
+index 9f2a03e7e763..5eecb528a76c 100644
+--- a/nixos/modules/programs/light.nix
++++ b/nixos/modules/programs/light.nix
+@@ -4,6 +4,7 @@ with lib;
+ 
+ let
+   cfg = config.programs.light;
++  light = "${pkgs.light}/bin/light" + optionalString (cfg.devicePath != null) " -s ${cfg.devicePath}";
+ 
+ in
+ {
+@@ -17,11 +18,82 @@ in
+           and udev rules granting access to members of the "video" group.
+         '';
+       };
++
++      minimumBrightness = mkOption {
++        type = types.int;
++        default = 1;
++        description = ''
++          Set minimum cap on the brightness value, as some controllers set
++          the display to be pitch black at a 0 (or higher).
++        '';
++      };
++
++      devicePath = mkOption {
++        type = with types; nullOr string;
++        default = null;
++        example = "sysfs/backlight/intel_backlight";
++        description = ''
++          Specify device target path.  Use <command>light -L</command> to
++          list available devices.
++        '';
++      };
++
++      mediaKeys = {
++
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Whether to enable brightness control with keyboard media keys.
++            You want to leave this disabled if you run a desktop environment
++            like KDE, Gnome, Xfce, etc, as those handle such things themselves.
++            You might want to enable this if you run a minimalistic desktop
++            environment or work from bare linux ttys/framebuffers.
++            Enabling this will turn on <option>services.actkbd</option>.
++          '';
++        };
++
++        step = mkOption {
++          type = types.int;
++          default = 1;
++          description = ''
++            The value by which to increment/decrement brightness on media keys.
++            See light(1) for allowed values.
++          '';
++        };
++
++      };
++
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.light ];
+     services.udev.packages = [ pkgs.light ];
++
++    services.actkbd = mkIf cfg.mediaKeys.enable {
++      enable = true;
++      bindings = [
++        { keys = [ 224 ]; events = [ "key" "rep" ]; command = "${light} -U ${toString cfg.mediaKeys.step}"; }
++        { keys = [ 225 ]; events = [ "key" "rep" ]; command = "${light} -A ${toString cfg.mediaKeys.step}"; }
++      ];
++    };
++
++    system.activationScripts.setup-light = ''
++      ${light} -N ${toString cfg.minimumBrightness}
++      ${light} -O
++    '';
++
++    systemd.services.light = {
++      description = "Save/restore backlight state";
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        ExecStart = "${light} -I";
++        ExecStop = "${light} -O";
++      };
++    };
++
+   };
+ }
