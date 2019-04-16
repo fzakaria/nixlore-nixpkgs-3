@@ -1,35 +1,82 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pythonPackages.loo-py: init at 2017.2
-Date: Tue, 16 Apr 2019 01:03:33 +0000
-Message-ID: <59657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] symengine: init at 0.3.0
+Date: Tue, 16 Apr 2019 01:03:34 +0000
+Message-ID: <59657.patch.1c87fac0b981@nixpkgs.nixlore.dev>
+In-Reply-To: <59657@nixpkgs.nixlore.dev>
+References: <59657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/1c87fac0b981b1cf6daf1866cc4266b6b1e352bc
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a PR motivated by wanting to use the package `loo.py`. I have enabled as many tests as possible in all the packages. Serveral packages had to be built. 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/symengine/default.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/symengine/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59657
-base-commit: 81e075ab56feb141c4fc89c6a3d79bb447350879
+diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
+new file mode 100644
+index 000000000000..7e10c02460e8
+--- /dev/null
++++ b/pkgs/development/python-modules/symengine/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, cython
++, cmake
++, symengine
++, nose
++}:
++
++buildPythonPackage rec {
++  pname = "symengine";
++  version = "0.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "e86d13aadc9f765f2c5462da32950edd36d1a0a52dbfc96e766be3689957c04d";
++  };
++
++  postConfigure = ''
++    substituteInPlace setup.py \
++      --replace "\"cmake\"" "\"${cmake}/bin/cmake\""
++
++    substituteInPlace cmake/FindCython.cmake \
++      --replace "SET(CYTHON_BIN cython" "SET(CYTHON_BIN ${cython}/bin/cython"
++  '';
++
++  buildInputs = [ cython cmake ];
++
++  setupPyBuildFlags = [ "--symengine-dir=${symengine}/" ];
++
++  # tests fail due to trying to import local "symengine" directory
++  doCheck = false;
++  checkPhase = ''
++    nosetests symengine/tests -v
++  '';
++
++  meta = with lib; {
++    description = "Python library providing wrappers to SymEngine";
++    homepage = https://github.com/symengine/symengine.py;
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7e223e160c1..c01b86d4f201 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5937,6 +5937,8 @@ in
+ 
+   svtplay-dl = callPackage ../tools/misc/svtplay-dl { };
+ 
++  symengine = callPackage ../development/libraries/symengine { };
++
+   sysbench = callPackage ../development/tools/misc/sysbench {};
+ 
+   system-config-printer = callPackage ../tools/misc/system-config-printer {
