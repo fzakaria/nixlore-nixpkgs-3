@@ -1,21 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "josephsdavid" <josephsdavid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy304: dead link (again)
-Date: Tue, 16 Apr 2019 08:02:50 +0000
-Message-ID: <59354.c483554926@nixpkgs.nixlore.dev>
-In-Reply-To: <59354@nixpkgs.nixlore.dev>
-References: <59354@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia driver fails to build on linux kernels greater than 4.19
+Date: Tue, 16 Apr 2019 08:15:15 +0000
+Message-ID: <59529.c483558938@nixpkgs.nixlore.dev>
+In-Reply-To: <59529@nixpkgs.nixlore.dev>
+References: <59529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59354#issuecomment-483554926
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59529#issuecomment-483558938
+X-GitHub-Login: josephsdavid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baracoder wrote:
-> I have created a branch https://github.com/baracoder/nixpkgs/tree/nvidia304patchfix
-> which fixes the build ( `linuxPackages_4_14.nvidia_x11_legacy304` builds) but I can not test if it really works as my card is not compatible with this version.
-
-Thanks for the patch.
-I've rebased it on `19.03` and attempted a build, but it seems to fail.
-Here's the build log: https://paste.gnugen.ch/raw/eTVL
+Hey it worked! just switching to small and then switch --upgrade did it for me! Thank you!
