@@ -1,15 +1,27 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 11.0.0 -> 11.0.1
-Date: Tue, 16 Apr 2019 21:01:35 +0000
-Message-ID: <59744.merged.1555448495@nixpkgs.nixlore.dev>
-In-Reply-To: <59744@nixpkgs.nixlore.dev>
-References: <59744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/light: add control options
+Date: Tue, 16 Apr 2019 21:06:40 +0000
+Message-ID: <59742.rc275992707@nixpkgs.nixlore.dev>
+In-Reply-To: <59742.rc275968000@nixpkgs.nixlore.dev>
+References: <59742@nixpkgs.nixlore.dev> <59742.rc275968000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59744
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59742#discussion_r275992707
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0706cf239e9b455e92edfede9bf1a8c056c3783f.
+> diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
+> @@ -17,11 +18,82 @@ in
+> [...]
+>    config = mkIf cfg.enable {
+>      environment.systemPackages = [ pkgs.light ];
+>      services.udev.packages = [ pkgs.light ];
+> +
+> +    services.actkbd = mkIf cfg.mediaKeys.enable {
+> +      enable = true;
+> +      bindings = [
+> +        { keys = [ 224 ]; events = [ "key" "rep" ]; command = "${light} -U ${toString cfg.mediaKeys.step}"; }
+
+Or maybe this is better fit for [NUR](https://github.com/nix-community/NUR)
