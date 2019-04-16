@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.12 -> 3.7.14
-Date: Tue, 16 Apr 2019 20:31:12 +0000
-Message-ID: <59690.c483831640@nixpkgs.nixlore.dev>
-In-Reply-To: <59690@nixpkgs.nixlore.dev>
-References: <59690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.7.0 -> 1.8.0
+Date: Tue, 16 Apr 2019 20:33:59 +0000
+Message-ID: <59716.c483832504@nixpkgs.nixlore.dev>
+In-Reply-To: <59716@nixpkgs.nixlore.dev>
+References: <59716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59690#issuecomment-483831640
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59716#issuecomment-483832504
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you run the NixOS VM test?
-
-Good idea, I forgot that exists.
+Duplicate of #59715 :) That PR also seems to be a bit more extensive, so I'll close this one
