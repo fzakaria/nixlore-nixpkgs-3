@@ -1,136 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pythonPackages.symengine: init at 0.3.0
-Date: Tue, 16 Apr 2019 01:03:37 +0000
-Message-ID: <59657.patch.9833f556f724@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] pythonPackages.loo-py: init at 2017.2
+Date: Tue, 16 Apr 2019 01:03:38 +0000
+Message-ID: <59657.patch.2e3242191fd9@nixpkgs.nixlore.dev>
 In-Reply-To: <59657@nixpkgs.nixlore.dev>
 References: <59657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/9833f556f7246f3ac38ecc95190228035319bee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/2e3242191fd9f2c8e7d6ad452bc9304bf971035e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/symengine/default.nix           | 38 +++++++++++++++++++
- .../python-modules/symengine/default.nix      | 29 +++++++++-----
- pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 61 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/libraries/symengine/default.nix
+ .../python-modules/loo-py/default.nix         | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/loo-py/default.nix
 
-diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
+diff --git a/pkgs/development/python-modules/loo-py/default.nix b/pkgs/development/python-modules/loo-py/default.nix
 new file mode 100644
-index 000000000000..7bdbeea1452f
+index 000000000000..fe765f5ff0a8
 --- /dev/null
-+++ b/pkgs/development/libraries/symengine/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, gmp
-+, flint
++++ b/pkgs/development/python-modules/loo-py/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytools
++, pymbolic
++, genpy
++, cgen
++, islpy
++, six
++, colorama
++, mako
++, pyopencl
++, pytest
 +}:
 +
-+stdenv.mkDerivation rec {
-+  name = "symengine-${version}";
-+  version = "0.3.0";
++buildPythonPackage rec {
++  pname = "loo-py";
++  version = "2017.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "symengine";
-+    repo = "symengine";
-+    rev = "v${version}";
-+    sha256 = "1p7hk163rgn1zzvjlq4vskblry3s2rg5bc7xlr08wfqckfr47bqc";
++  src = fetchPypi {
++    pname = "loo.py";
++    inherit version;
++    sha256 = "c656992de48b328cdaccd7d1f14eb522b9dd5a1d0d15f54623f4ab18fd219abc";
 +  };
 +
-+  buildInputs = [ cmake gmp flint ];
-+
-+  cmakeFlags = [
-+    "-DWITH_FLINT=ON"
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [
++    pytools
++    pymbolic
++    genpy
++    cgen
++    islpy
++    six
++    colorama
++    mako
++    pyopencl
 +  ];
 +
-+  doCheck = true;
++  # pyopencl._cl.LogicError: clGetPlatformIDs failed: PLATFORM_NOT_FOUND_KHR
++  doCheck = false;
 +  checkPhase = ''
-+    ctest
++    HOME=$(mktemp -d) pytest test
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "SymEngine is a fast symbolic manipulation library";
-+    homepage = https://github.com/symengine/symengine;
-+    platforms = platforms.unix ++ platforms.windows;
-+    license = licenses.bsd3;
++  meta = with lib; {
++    description = "A code generator for array-based code on CPUs and GPUs";
++    homepage = https://mathema.tician.de/software/loopy;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
-+
 +}
-diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-index 7e10c02460e8..a2c0578f0c7f 100644
---- a/pkgs/development/python-modules/symengine/default.nix
-+++ b/pkgs/development/python-modules/symengine/default.nix
-@@ -1,19 +1,23 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , cython
- , cmake
- , symengine
--, nose
-+, pytest
-+, sympy
-+, python
- }:
- 
- buildPythonPackage rec {
-   pname = "symengine";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "e86d13aadc9f765f2c5462da32950edd36d1a0a52dbfc96e766be3689957c04d";
-+  src = fetchFromGitHub {
-+    owner = "symengine";
-+    repo = "symengine.py";
-+    rev = "v${version}";
-+    sha256 = "07i9rwxphi4zgwc7y6f6qvq73iym2cx4k1bpd7rmd3wkpgrrfxqx";
-   };
- 
-   postConfigure = ''
-@@ -26,12 +30,17 @@ buildPythonPackage rec {
- 
-   buildInputs = [ cython cmake ];
- 
--  setupPyBuildFlags = [ "--symengine-dir=${symengine}/" ];
-+  checkInputs = [ pytest sympy ];
-+
-+  setupPyBuildFlags = [
-+    "--symengine-dir=${symengine}/"
-+    "--define=\"CYTHON_BIN=${cython}/bin/cython\""
-+  ];
- 
--  # tests fail due to trying to import local "symengine" directory
--  doCheck = false;
-   checkPhase = ''
--    nosetests symengine/tests -v
-+    mkdir empty
-+    cd empty
-+    ${python.interpreter} ../bin/test_python.py
-   '';
- 
-   meta = with lib; {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96a6839231a8..d926975fa8d3 100644
+index d926975fa8d3..9c8217a38bbb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4607,6 +4607,10 @@ in {
+@@ -1740,6 +1740,8 @@ in {
  
-   python-vagrant = callPackage ../development/python-modules/python-vagrant { };
+   locket = callPackage ../development/python-modules/locket { };
  
-+  symengine = callPackage ../development/python-modules/symengine {
-+    symengine = pkgs.symengine;
-+  };
++  loo-py = callPackage ../development/python-modules/loo-py { };
 +
-   sympy = callPackage ../development/python-modules/sympy { };
+   tblib = callPackage ../development/python-modules/tblib { };
  
-   pilkit = callPackage ../development/python-modules/pilkit { };
+   s3fs = callPackage ../development/python-modules/s3fs { };
