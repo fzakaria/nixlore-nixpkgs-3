@@ -1,17 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: clear GDK_PIXBUF_MODULE_FILE
-Date: Tue, 16 Apr 2019 12:28:40 +0000
-Message-ID: <59665.c483638532@nixpkgs.nixlore.dev>
-In-Reply-To: <59665@nixpkgs.nixlore.dev>
-References: <59665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sndio init and add support
+Date: Tue, 16 Apr 2019 12:45:08 +0000
+Message-ID: <59652.rc275777008@nixpkgs.nixlore.dev>
+In-Reply-To: <59652.rc275758969@nixpkgs.nixlore.dev>
+References: <59652@nixpkgs.nixlore.dev> <59652.rc275758969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59665#issuecomment-483638532
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59652#discussion_r275777008
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the default environment (which resets are a part of) is applied before applying the «app context», which includes command line arguments. 
+> diff --git a/pkgs/applications/audio/pulseaudio-module-sndio/default.nix b/pkgs/applications/audio/pulseaudio-module-sndio/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "sha256:1xngzqhg01df9fgadv10nmjxpzsykycbxrs241ilpr98x1vf1kn5";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [ sndio pulseaudio libtool ];
+> +  makeFlags = [
+> +    "DESTDIR=$$out"
 
-https://github.com/flatpak/flatpak/blob/2bfa0060b089a20de5fbf18d018f8f1b108d2480/common/flatpak-run.c#L3236-L3258
+Done. There's a few places in nixpkgs which do it exactly like I did, but the majority follows your suggestion. Maybe those should be refactored.
