@@ -1,27 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcs: fix darwin build
-Date: Tue, 16 Apr 2019 16:59:53 +0000
-Message-ID: <59702.rc275899346@nixpkgs.nixlore.dev>
-In-Reply-To: <59702.patch.c5c4d59ed6e1@nixpkgs.nixlore.dev>
-References: <59702@nixpkgs.nixlore.dev> <59702.patch.c5c4d59ed6e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ejabberd: refactor module, add test
+Date: Tue, 16 Apr 2019 17:00:22 +0000
+Message-ID: <59731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59702#discussion_r275899346
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/rcs/default.nix b/pkgs/applications/version-management/rcs/default.nix
-> @@ -10,9 +10,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +      sha256 = "10zniqrd6xagf3q03i1vksl0vd9nla3qcj0840n3m8z6jd4aypcx";
-> +    })
-> +  ];
-> +
->    doCheck = true;
->  
-> -  NIX_CFLAGS_COMPILE = [ "-std=c99" ];
-> +  NIX_CFLAGS_COMPILE = [ "-std=c99" ] ++ stdenv.lib.optional stdenv.cc.isClang "-Wno-error=format-security";
+###### Motivation for this change
+I run ejabberd.
 
-This works? I thought it was only possible to disable hardening flags with eg. `hardeningDisable = [ "format" ];`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59731
+base-commit: 029a37c6f564cd2dcece9662e81085ddd25a4852
