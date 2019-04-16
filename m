@@ -1,35 +1,43 @@
-From: "kmicklas" <kmicklas@users.noreply.github.com>
+From: "Ken Micklas" <ken.micklas@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidndk-pkgs: Remove -mfloat flag
-Date: Tue, 16 Apr 2019 20:28:08 +0000
-Message-ID: <59743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidndk-pkgs: Remove -mfloat flag
+Date: Tue, 16 Apr 2019 20:28:09 +0000
+Message-ID: <59743.patch.ec7643047c2e@nixpkgs.nixlore.dev>
+In-Reply-To: <59743@nixpkgs.nixlore.dev>
+References: <59743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59743/commits/ec7643047c2ea1595a18ce6436ff6bebf057ac10
 X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This flag doesn't actually exist. This is basically a forward-port of https://github.com/NixOS/nixpkgs/pull/58828 now that https://github.com/NixOS/nixpkgs/pull/59253 has been merged.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/platforms.nix                            | 1 -
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 1 -
+ 2 files changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59743
-base-commit: e536e89830d237596a3ae463ee3a78c5aca31c1e
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 92de30162666..a2b43c970a41 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -258,7 +258,6 @@ rec {
+     name = "armeabi-v7a";
+     gcc = {
+       arch = "armv7-a";
+-      float = "hard";
+       float-abi = "softfp";
+       fpu = "vfpv3-d16";
+     };
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index fbd4fdf3d6bd..b62dc2def7f1 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -99,7 +99,6 @@ rec {
+           (lib.optional (p ? cpu) "-mcpu=${p.cpu}")
+           (lib.optional (p ? abi) "-mabi=${p.abi}")
+           (lib.optional (p ? fpu) "-mfpu=${p.fpu}")
+-          (lib.optional (p ? float) "-mfloat=${p.float}")
+           (lib.optional (p ? float-abi) "-mfloat-abi=${p.float-abi}")
+           (lib.optional (p ? mode) "-mmode=${p.mode}")
+         ];
