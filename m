@@ -1,56 +1,27 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ideviceinstaller: 2018-06-01 -> 2018-10-01
-Date: Tue, 16 Apr 2019 17:24:03 +0000
-Message-ID: <59734.patch.768e9b1505b1@nixpkgs.nixlore.dev>
-In-Reply-To: <59734@nixpkgs.nixlore.dev>
-References: <59734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] xSDK initialize libraries for the exascale computing project
+Date: Tue, 16 Apr 2019 17:25:56 +0000
+Message-ID: <59714.rc275909471@nixpkgs.nixlore.dev>
+In-Reply-To: <59714.rc275903042@nixpkgs.nixlore.dev>
+References: <59714@nixpkgs.nixlore.dev> <59714.rc275903042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59734/commits/768e9b1505b1e5bf81f310349e919794127596ba
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714#discussion_r275909471
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ideviceinstaller/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/hypre/default.nix b/pkgs/development/libraries/science/math/hypre/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  '';
+> +
+> +  buildInputs = [ mpi gfortran cmake ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/hypre-space/hypre;
+> +    description = "Library for preconditioners and solvers featuring multigrid methods for the solution of large, sparse linear systems of equations";
+> +    license = licenses.lgpl2;
 
-diff --git a/pkgs/tools/misc/ideviceinstaller/default.nix b/pkgs/tools/misc/ideviceinstaller/default.nix
-index 957267ae10ee..15af413a999d 100644
---- a/pkgs/tools/misc/ideviceinstaller/default.nix
-+++ b/pkgs/tools/misc/ideviceinstaller/default.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ideviceinstaller";
--  version = "2018-06-01";
-+  version = "2018-10-01";
- 
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = pname;
--    rev = "f7988de8279051f3d2d7973b8d7f2116aa5d9317";
--    sha256 = "1vmdvbwnjz3f90b9bqq7jg04q7awsbi9pmkvgwal8xdpp6jcwkwx";
-+    rev = "f14def7cd9303a0fe622732fae9830ae702fdd7c";
-+    sha256 = "1biwhbldvgdhn8ygp7w79ca0rivzdjpykr76pyhy7r2fa56mrwq8";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig usbmuxd libimobiledevice libzip ];
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/libimobiledevice/ideviceinstaller;
-     description = "List/modify installed apps of iOS devices";
-     longDescription = ''
--      ideviceinstaller is a tool to interact with the installation_proxy 
-+      ideviceinstaller is a tool to interact with the installation_proxy
-       of an iOS device allowing to install, upgrade, uninstall, archive, restore
-       and enumerate installed or archived apps.
-     '';
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ aristid ];
-+    maintainers = with maintainers; [ aristid infinisil ];
-   };
- }
+Do you have a tool that you use for analyzing licenses? Or do you do this work manually? Often times I find license do not explicitly say what they are. Thinking this might be a useful tool to have.
