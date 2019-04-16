@@ -1,15 +1,22 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.gensim: 3.7.1 -> 3.7.2
-Date: Tue, 16 Apr 2019 16:35:32 +0000
-Message-ID: <59655.merged.1555432532@nixpkgs.nixlore.dev>
-In-Reply-To: <59655@nixpkgs.nixlore.dev>
-References: <59655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej-bin: init at 414
+Date: Tue, 16 Apr 2019 16:36:35 +0000
+Message-ID: <59718.rc275889885@nixpkgs.nixlore.dev>
+In-Reply-To: <59718.patch.c4d895e304c1@nixpkgs.nixlore.dev>
+References: <59718@nixpkgs.nixlore.dev> <59718.patch.c4d895e304c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59718#discussion_r275889885
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02497d26429311f7ab777d3449128352fe3fe2f6.
+> diff --git a/pkgs/applications/editors/bluej-bin/default.nix b/pkgs/applications/editors/bluej-bin/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchurl, makeWrapper, unzip, jetbrains
+> +}:
+> +let
+> +  version = "414";
+
+version can be passed on to mkDerivation
