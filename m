@@ -1,31 +1,15 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] asterisk: /var/run -> /run
-Date: Tue, 16 Apr 2019 17:14:56 +0000
-Message-ID: <59733.patch.65710feb5c03@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #58415 from dtzWill/update/fontforge-2019
+Date: Tue, 16 Apr 2019 17:14:57 +0000
+Message-ID: <59733.patch.75b1c3add55d@nixpkgs.nixlore.dev>
 In-Reply-To: <59733@nixpkgs.nixlore.dev>
 References: <59733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59733/commits/65710feb5c03b0e999ce32e60f18bc0f77b7978f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59733/commits/75b1c3add55d9287ff10b6104bd66b0b33419118
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/asterisk/runtime-vardirs.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/asterisk/runtime-vardirs.patch b/pkgs/servers/asterisk/runtime-vardirs.patch
-index 17959bac9a07..498c62ee4d88 100644
---- a/pkgs/servers/asterisk/runtime-vardirs.patch
-+++ b/pkgs/servers/asterisk/runtime-vardirs.patch
-@@ -5,7 +5,7 @@ diff -rupN asterisk-14.1.2/build_tools/make_defaults_h asterisk-14.1.2-patched/b
-  #!/bin/sh
- +
- +ASTLOGDIR=/var/log/asterisk
--+ASTVARRUNDIR=/var/run/asterisk
-++ASTVARRUNDIR=/run/asterisk
- +ASTVARLIBDIR=/var/lib/asterisk
- +ASTDBDIR=${ASTVARLIBDIR}
- +ASTDATADIR=${ASTVARLIBDIR}
+[nixlore: commit 75b1c3add55d9287ff10b6104bd66b0b33419118 is a merge and has no patch of its own.]
