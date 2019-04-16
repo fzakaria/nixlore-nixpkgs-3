@@ -1,73 +1,68 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] amrex: init at 19.04.2
-Date: Tue, 16 Apr 2019 13:22:10 +0000
-Message-ID: <59714.patch.c3bdb7296ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dealii: init at 9.0.1
+Date: Tue, 16 Apr 2019 13:22:11 +0000
+Message-ID: <59714.patch.6ed670d7711c@nixpkgs.nixlore.dev>
 In-Reply-To: <59714@nixpkgs.nixlore.dev>
 References: <59714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714/commits/c3bdb7296ea5ccdb6c1d59feb1acc178d779bcf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714/commits/6ed670d7711c05706d8eeaa121b8c8a7ee01d7d1
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/amrex/default.nix  | 32 +++++++++++++++++++
+ .../libraries/science/math/dealii/default.nix | 27 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/amrex/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/dealii/default.nix
 
-diff --git a/pkgs/development/libraries/science/math/amrex/default.nix b/pkgs/development/libraries/science/math/amrex/default.nix
+diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
 new file mode 100644
-index 000000000000..e888b103c128
+index 000000000000..cb2d8979be1f
 --- /dev/null
-+++ b/pkgs/development/libraries/science/math/amrex/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/libraries/science/math/dealii/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, fetchFromGitHub
-+, python
++, cmake
 +, mpi
-+, gfortran
 +}:
 +
 +stdenv.mkDerivation rec {
-+  name = "amrex-${version}";
-+  version = "19.04.2";
++  name = "dealii-${version}";
++  version = "9.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "AMReX-Codes";
-+    repo = "amrex";
-+    rev = version;
-+    sha256 = "0h22l4kmmblqvsy3rny5yp35fa13lhg3wn4b5fky0cqqwqwafzfd";
++    owner = "dealii";
++    repo = "dealii";
++    rev = "v${version}";
++    sha256 = "01vz85fcm092bkbk4ib356j80b2hdwcxykkrhyrkw2pbas2npvnf";
 +  };
 +
-+  preConfigure = ''
-+    patchShebangs .
-+  '';
-+
-+  buildInputs = [ python mpi gfortran ];
++  buildInputs = [ cmake mpi ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/AMReX-Codes/amrex;
-+    description = "AMReX: Software Framework for Block Structured AMR";
-+    license = licenses.bsd3;
++    homepage = https://github.com/dealii/dealii;
++    description = "Computational solution of partial differential equations using adaptive finite elements";
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ costrouc ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c263d011b5a8..9e1d5794dcd7 100644
+index 9e1d5794dcd7..fbf62ba43521 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21977,6 +21977,10 @@ in
+@@ -21991,6 +21991,10 @@ in
  
-   arpack = callPackage ../development/libraries/science/math/arpack { };
+   cliquer = callPackage ../development/libraries/science/math/cliquer { };
  
-+  amrex = callPackage ../development/libraries/science/math/amrex {
++  dealii = callPackage ../development/libraries/science/math/dealii {
 +    mpi = openmpi;
 +  };
 +
-   blas = callPackage ../development/libraries/science/math/blas { };
+   ecos = callPackage ../development/libraries/science/math/ecos { };
  
-   brial = callPackage ../development/libraries/science/math/brial { };
+   flintqs = callPackage ../development/libraries/science/math/flintqs { };
