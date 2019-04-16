@@ -1,80 +1,62 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pythonPackages.islpy: init at 2018.2
-Date: Tue, 16 Apr 2019 01:03:40 +0000
-Message-ID: <59657.patch.150980c092d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] symengine: init at 0.3.0
+Date: Tue, 16 Apr 2019 01:03:41 +0000
+Message-ID: <59657.patch.fe2d30e1c801@nixpkgs.nixlore.dev>
 In-Reply-To: <59657@nixpkgs.nixlore.dev>
 References: <59657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/150980c092d1c38a24754177c27d1dcb4c073567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/fe2d30e1c801f15892bf63ec4d81807627802b84
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+symengine: init at 0.3.0
 ---
- .../python-modules/islpy/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/islpy/default.nix
+ pkgs/development/libraries/symengine/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-new file mode 100644
-index 000000000000..6274da95b32f
---- /dev/null
-+++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isl
-+, pytest
-+, cffi
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "islpy";
-+  version = "2018.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "be422a53b576210a0bb9775866abb6580b1e568222fc3e4e39d9e82f6d1d7253";
-+  };
-+
-+  postConfigure = ''
-+    substituteInPlace setup.py \
-+      --replace "\"pytest>=2\"," ""
-+  '';
-+
-+  buildInputs = [ isl ];
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [
-+    cffi
-+    six
-+  ];
-+
-+  checkPhase = ''
-+    pytest test
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python wrapper around isl, an integer set library";
-+    homepage = https://github.com/inducer/islpy;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a125a556b7d7..4b1124ea2544 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2042,6 +2042,8 @@ in {
+diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
+index 7bdbeea1452f..40e1a280aa24 100644
+--- a/pkgs/development/libraries/symengine/default.nix
++++ b/pkgs/development/libraries/symengine/default.nix
+@@ -3,26 +3,35 @@
+ , cmake
+ , gmp
+ , flint
++, mpfr
++, libmpc
+ }:
  
-   isbnlib = callPackage ../development/python-modules/isbnlib { };
+ stdenv.mkDerivation rec {
+   name = "symengine-${version}";
+-  version = "0.3.0";
++  version = "0.4.0";
  
-+  islpy = callPackage ../development/python-modules/islpy { };
+   src = fetchFromGitHub {
+     owner = "symengine";
+     repo = "symengine";
+     rev = "v${version}";
+-    sha256 = "1p7hk163rgn1zzvjlq4vskblry3s2rg5bc7xlr08wfqckfr47bqc";
++    sha256 = "1kz893p3pmsw3gfwickk2nliw8p63yp89xriad7kpw4kmhvgr8gb";
+   };
+ 
+-  buildInputs = [ cmake gmp flint ];
++  nativeBuildInputs = [ cmake ];
 +
-   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
++  buildInputs = [ gmp flint mpfr libmpc ];
  
-   iniparse = callPackage ../development/python-modules/iniparse { };
+   cmakeFlags = [
+     "-DWITH_FLINT=ON"
++    "-DINTEGER_CLASS=flint"
++    "-DWITH_SYMENGINE_THREAD_SAFE=yes"
++    "-DWITH_MPC=yes"
++    "-DBUILD_FOR_DISTRIBUTION=yes"
+   ];
+ 
+   doCheck = true;
++
+   checkPhase = ''
+     ctest
+   '';
