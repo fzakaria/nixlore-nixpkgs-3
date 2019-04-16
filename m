@@ -1,35 +1,73 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [WIP] xSDK initialize libraries for the exascale computing project
-Date: Tue, 16 Apr 2019 13:22:09 +0000
-Message-ID: <59714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] amrex: init at 19.04.2
+Date: Tue, 16 Apr 2019 13:22:10 +0000
+Message-ID: <59714.patch.c3bdb7296ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <59714@nixpkgs.nixlore.dev>
+References: <59714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714/commits/c3bdb7296ea5ccdb6c1d59feb1acc178d779bcf8
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to make nixos/nixpkgs the place to go for hpc. Currently many scientists with these libraries use https://spack.readthedocs.io/en/latest/ and these are the important core libraries. More to come listed in https://xsdk.info/packages/.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/amrex/default.nix  | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/amrex/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59714
-base-commit: 07b220808e59d005e16f919589808014fddcafd6
+diff --git a/pkgs/development/libraries/science/math/amrex/default.nix b/pkgs/development/libraries/science/math/amrex/default.nix
+new file mode 100644
+index 000000000000..e888b103c128
+--- /dev/null
++++ b/pkgs/development/libraries/science/math/amrex/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, fetchFromGitHub
++, python
++, mpi
++, gfortran
++}:
++
++stdenv.mkDerivation rec {
++  name = "amrex-${version}";
++  version = "19.04.2";
++
++  src = fetchFromGitHub {
++    owner = "AMReX-Codes";
++    repo = "amrex";
++    rev = version;
++    sha256 = "0h22l4kmmblqvsy3rny5yp35fa13lhg3wn4b5fky0cqqwqwafzfd";
++  };
++
++  preConfigure = ''
++    patchShebangs .
++  '';
++
++  buildInputs = [ python mpi gfortran ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/AMReX-Codes/amrex;
++    description = "AMReX: Software Framework for Block Structured AMR";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ costrouc ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c263d011b5a8..9e1d5794dcd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21977,6 +21977,10 @@ in
+ 
+   arpack = callPackage ../development/libraries/science/math/arpack { };
+ 
++  amrex = callPackage ../development/libraries/science/math/amrex {
++    mpi = openmpi;
++  };
++
+   blas = callPackage ../development/libraries/science/math/blas { };
+ 
+   brial = callPackage ../development/libraries/science/math/brial { };
