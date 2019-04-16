@@ -1,33 +1,33 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] timidity: /var/run -> /run
-Date: Tue, 16 Apr 2019 17:14:53 +0000
-Message-ID: <59733.patch.a91ec565366e@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] bareos: /var/run -> /run
+Date: Tue, 16 Apr 2019 17:14:54 +0000
+Message-ID: <59733.patch.24ca25a11707@nixpkgs.nixlore.dev>
 In-Reply-To: <59733@nixpkgs.nixlore.dev>
 References: <59733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59733/commits/a91ec565366ebf81b44712d61eca65a5fc9b056d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59733/commits/24ca25a117075801cb100319108b6a71da03ee8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/timidity/timidity.cfg | 4 ++--
+ pkgs/tools/backup/bareos/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/timidity/timidity.cfg b/pkgs/tools/misc/timidity/timidity.cfg
-index fda915729ae5..fa07eb43eee6 100644
---- a/pkgs/tools/misc/timidity/timidity.cfg
-+++ b/pkgs/tools/misc/timidity/timidity.cfg
-@@ -41,8 +41,8 @@
- # point to the library directory: 
- #
- 
--dir /var/run/current-system/sw/share/timidity/instruments
--dir /var/run/current-system/sw/share/timidity/patch
-+dir /run/current-system/sw/share/timidity/instruments
-+dir /run/current-system/sw/share/timidity/patch
- 
- ##############################################################################
- # This sets up the default patches in the TiMidity support package
+diff --git a/pkgs/tools/backup/bareos/default.nix b/pkgs/tools/backup/bareos/default.nix
+index 5cf675a9af10..ad0001f22e17 100644
+--- a/pkgs/tools/backup/bareos/default.nix
++++ b/pkgs/tools/backup/bareos/default.nix
+@@ -42,8 +42,8 @@ stdenv.mkDerivation rec {
+     "--with-working-dir=/var/lib/bareos"
+     "--with-bsrdir=/var/lib/bareos"
+     "--with-logdir=/var/log/bareos"
+-    "--with-pid-dir=/var/run/bareos"
+-    "--with-subsys-dir=/var/run/bareos"
++    "--with-pid-dir=/run/bareos"
++    "--with-subsys-dir=/run/bareos"
+     "--enable-ndmp"
+     "--enable-lmdb"
+     "--enable-batch-insert"
