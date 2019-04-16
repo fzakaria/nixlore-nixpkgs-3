@@ -1,29 +1,29 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.cgen init at 2017.1
-Date: Tue, 16 Apr 2019 01:03:35 +0000
-Message-ID: <59657.patch.b78f68944482@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.genpy: init at 2016.1.3
+Date: Tue, 16 Apr 2019 01:03:36 +0000
+Message-ID: <59657.patch.9f2bea930492@nixpkgs.nixlore.dev>
 In-Reply-To: <59657@nixpkgs.nixlore.dev>
 References: <59657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/b78f68944482245ff954bb7f0d951c0422781ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657/commits/9f2bea930492d7886c64b66f275aa9fa94bade96
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cgen/default.nix           | 34 +++++++++++++++++++
+ .../python-modules/genpy/default.nix          | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/cgen/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/genpy/default.nix
 
-diff --git a/pkgs/development/python-modules/cgen/default.nix b/pkgs/development/python-modules/cgen/default.nix
+diff --git a/pkgs/development/python-modules/genpy/default.nix b/pkgs/development/python-modules/genpy/default.nix
 new file mode 100644
-index 000000000000..e0317249fe9f
+index 000000000000..0a8344f8b924
 --- /dev/null
-+++ b/pkgs/development/python-modules/cgen/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/genpy/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
@@ -33,41 +33,36 @@ index 000000000000..e0317249fe9f
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cgen";
-+  version = "2017.1";
++  pname = "genpy";
++  version = "2016.1.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a04525d51ee975d37d590d6d82bf80a46e77f75187cccfd2248a89616a778795";
++    sha256 = "1c11726f1e8ace8bbdfc87816403c9a59f53a8c3d45c99187ae17c9725d87a91";
 +  };
 +
-+  checkInputs = [ pytest ];
 +  propagatedBuildInputs = [
 +    pytools
 +    numpy
 +  ];
 +
-+  checkPhase = ''
-+    pytest
-+  '';
-+
 +  meta = with lib; {
 +    description = "C/C++ source generation from an AST";
-+    homepage = https://github.com/inducer/cgen;
++    homepage = https://github.com/inducer/genpy;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9af4ca1d01cd..43b305652cd6 100644
+index 43b305652cd6..96a6839231a8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1196,6 +1196,8 @@ in {
+@@ -5380,6 +5380,8 @@ in {
  
-   cement = callPackage ../development/python-modules/cement {};
+   gensim = callPackage  ../development/python-modules/gensim { };
  
-+  cgen = callPackage ../development/python-modules/cgen { };
++  genpy = callPackage ../development/python-modules/genpy { };
 +
-   cgroup-utils = callPackage ../development/python-modules/cgroup-utils {};
+   cymem = callPackage ../development/python-modules/cymem { };
  
-   chainer = callPackage ../development/python-modules/chainer {
+   ftfy = callPackage ../development/python-modules/ftfy { };
