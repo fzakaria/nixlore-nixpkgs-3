@@ -1,15 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.12 -> 3.7.14
-Date: Tue, 16 Apr 2019 23:37:50 +0000
-Message-ID: <59690.c483882044@nixpkgs.nixlore.dev>
-In-Reply-To: <59690@nixpkgs.nixlore.dev>
-References: <59690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtranslator: init at 3.32.0
+Date: Tue, 16 Apr 2019 23:43:55 +0000
+Message-ID: <59746.rc276033140@nixpkgs.nixlore.dev>
+In-Reply-To: <59746.patch.5c1d710a6b7c@nixpkgs.nixlore.dev>
+References: <59746@nixpkgs.nixlore.dev> <59746.patch.5c1d710a6b7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59690#issuecomment-483882044
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59746#discussion_r276033140
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test works for me.
+> diff --git a/pkgs/tools/text/gtranslator/default.nix b/pkgs/tools/text/gtranslator/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  buildInputs = [
+> +    libxml2
+> +    glib
+> +    gtk3
+> +    gtksourceview4
+> +    libgda
+> +    gspell
+> +    gnome3.gsettings-desktop-schemas
+
+```suggestion
+    gsettings-desktop-schemas
+```
