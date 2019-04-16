@@ -1,48 +1,48 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libusbmuxd: 2019-01-18 -> 2019-03-23
-Date: Tue, 16 Apr 2019 17:23:59 +0000
-Message-ID: <59734.patch.dd03b216e500@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libimobiledevice: 2018-07-24 -> 2019-04-04
+Date: Tue, 16 Apr 2019 17:24:00 +0000
+Message-ID: <59734.patch.173e96075c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <59734@nixpkgs.nixlore.dev>
 References: <59734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59734/commits/dd03b216e50004df72dfd6c39ab05bb2534f2147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59734/commits/173e96075c8e9aed15e9343950c72d9931e11ffe
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libusbmuxd/default.nix | 8 ++++----
+ pkgs/development/libraries/libimobiledevice/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libusbmuxd/default.nix b/pkgs/development/libraries/libusbmuxd/default.nix
-index 4192e3c14d38..d9e008af9770 100644
---- a/pkgs/development/libraries/libusbmuxd/default.nix
-+++ b/pkgs/development/libraries/libusbmuxd/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
+index f4eafcdaace4..83a500c13802 100644
+--- a/pkgs/development/libraries/libimobiledevice/default.nix
++++ b/pkgs/development/libraries/libimobiledevice/default.nix
+@@ -3,15 +3,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "libusbmuxd";
--  version = "2019-01-18";
-+  version = "2019-03-23";
+   pname = "libimobiledevice";
+-  version = "2018-07-24";
++  version = "2019-04-04";
  
    name = "${pname}-${version}";
  
    src = fetchFromGitHub {
-     owner = "libimobiledevice";
+     owner = pname;
      repo = pname;
--    rev = "c75605d862cd1c312494f6c715246febc26b2e05";
--    sha256 = "0467a045k4znmaz61i7a2s7yywj67q830ja6zn7z39k5pqcl2z4p";
-+    rev = "873252dc8b4e469c7dc692064ac616104fca5f65";
-+    sha256 = "0qx3q0n1f2ajfm3vnairikayzln6iyb2y0i7sqfl8mj45ahl6wyj";
+-    rev = "d7a2e04d2e7880c56116fd35489a7f98755501b7";
+-    sha256 = "0cj0j10lmfr28c7nh79n2mcmy31xx50g93h0bqs0l7y76ph4dqkc";
++    rev = "eea4f1be9107c8ab621fd71460e47d0d38e55d71";
++    sha256 = "0wh6z5f5znlqs0grh7c8jj1s411azgyy45klmql5kj3p8qqybqrs";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -21,6 +21,6 @@ stdenv.mkDerivation rec {
-     homepage    = https://github.com/libimobiledevice/libusbmuxd;
-     license     = licenses.lgpl21Plus;
-     platforms   = platforms.linux;
+   outputs = [ "out" "dev" ];
+@@ -56,6 +56,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
 -    maintainers = with maintainers; [ ];
 +    maintainers = with maintainers; [ infinisil ];
    };
