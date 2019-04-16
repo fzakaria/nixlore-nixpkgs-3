@@ -1,15 +1,21 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Backport prometheus2 to release-19.03
-Date: Tue, 16 Apr 2019 07:23:38 +0000
-Message-ID: <59262.merged.1555399418@nixpkgs.nixlore.dev>
-In-Reply-To: <59262@nixpkgs.nixlore.dev>
-References: <59262@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy304: dead link (again)
+Date: Tue, 16 Apr 2019 08:02:50 +0000
+Message-ID: <59354.c483554926@nixpkgs.nixlore.dev>
+In-Reply-To: <59354@nixpkgs.nixlore.dev>
+References: <59354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59262
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59354#issuecomment-483554926
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 012e05a9945cba6b5895231dc00a59d2e1e36b9f.
+@baracoder wrote:
+> I have created a branch https://github.com/baracoder/nixpkgs/tree/nvidia304patchfix
+> which fixes the build ( `linuxPackages_4_14.nvidia_x11_legacy304` builds) but I can not test if it really works as my card is not compatible with this version.
+
+Thanks for the patch.
+I've rebased it on `19.03` and attempted a build, but it seems to fail.
+Here's the build log: https://paste.gnugen.ch/raw/eTVL
