@@ -1,35 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundix: 2.4.2 -> 2.4.3
-Date: Wed, 17 Apr 2019 16:29:15 +0000
-Message-ID: <59782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundix: 2.4.1 -> 2.4.2
+Date: Wed, 17 Apr 2019 16:29:16 +0000
+Message-ID: <59782.patch.27a22f091064@nixpkgs.nixlore.dev>
+In-Reply-To: <59782@nixpkgs.nixlore.dev>
+References: <59782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59782/commits/27a22f091064fe3a2e3b03ac51e9eb4a81d50c11
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/manveru/bundix/releases/tag/2.4.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/bundix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59782
-base-commit: bce47ea9d5fa962736ddd4a254a27a5fd2cdee9a
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index 92f14114cf10..d6a8f3ddbc66 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -6,13 +6,13 @@ buildRubyGem rec {
+ 
+   name = "${gemName}-${version}";
+   gemName = "bundix";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "manveru";
+     repo = "bundix";
+     rev = version;
+-    sha256 = "175qmv7dj7v50v71b78dzn5pb4a35ml6p15asks9q1rrlkz0n4gn";
++    sha256 = "03jhj1dy0ljrymjnpi6mcxn36a29qxr835l1lc11879jjzvnr2ax";
+   };
+ 
+   buildInputs = [ ruby bundler ];
