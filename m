@@ -1,20 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercism: 3.0.9 -> 3.0.11
-Date: Wed, 17 Apr 2019 00:19:00 +0000
-Message-ID: <59688.c483890016@nixpkgs.nixlore.dev>
-In-Reply-To: <59688@nixpkgs.nixlore.dev>
-References: <59688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gsettings-desktop-schemas -> gsettings-desktop-schemas
+Date: Wed, 17 Apr 2019 00:39:49 +0000
+Message-ID: <59750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59688#issuecomment-483890016
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59750
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on NixOS and darwin.
+gnome3.pomodoro is left out because I don't want to create a conflict.
 
-> Not sure if and how deps.nix should be updated.
+###### Motivation for this change
 
-lt's not necessary since the 'Gopkg' files [didn't change between those releases](https://github.com/exercism/cli/compare/v3.0.9...v3.0.11)
-Thanks!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59750
+base-commit: 25ebfe22e901017fe863a0a8ea824c790dbce125
