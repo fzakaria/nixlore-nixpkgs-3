@@ -1,41 +1,27 @@
-From: "fritz-k" <fritz-k@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacs-zmq binary is not installed
-Date: Wed, 17 Apr 2019 13:40:12 +0000
-Message-ID: <59774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/light: add control options
+Date: Wed, 17 Apr 2019 13:46:17 +0000
+Message-ID: <59742.rc276248959@nixpkgs.nixlore.dev>
+In-Reply-To: <59742.rc275968000@nixpkgs.nixlore.dev>
+References: <59742@nixpkgs.nixlore.dev> <59742.rc275968000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59774
-X-GitHub-Login: fritz-k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59742#discussion_r276248959
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-[emacs-zmq](https://github.com/dzop/emacs-zmq) is missing a binary. 
+> diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
+> @@ -17,11 +18,82 @@ in
+> [...]
+>    config = mkIf cfg.enable {
+>      environment.systemPackages = [ pkgs.light ];
+>      services.udev.packages = [ pkgs.light ];
+> +
+> +    services.actkbd = mkIf cfg.mediaKeys.enable {
+> +      enable = true;
+> +      bindings = [
+> +        { keys = [ 224 ]; events = [ "key" "rep" ]; command = "${light} -U ${toString cfg.mediaKeys.step}"; }
 
-
-### Steps to reproduce
-Install
-```
-(emacsPackagesNgGen emacs).emacsWithPackages (epkgs: [
-    epkgs.melpaPackages.jupyter
-    ]))
-```
-running `M-x jupyter-run-repl` warns about a missing binary of emacs-zmq which it then tries to build and fails at.
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.172138.5c52b25283a (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03.172138.5c52b25283a"`
- - channels(vu1073): `"home-manager-19.03, nixos-unstable-19.09pre175916.1fc591f9a5b, nixos-18.09-18.09.1985.749a3a0d00b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59774
+Right. The PR adding that also received the same feedback after it had been merged, and it wasn't removed to avoid breaking users who had already enabled it. The purpose is for setting up the udev rules and whatnot that the module already does.
