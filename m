@@ -1,15 +1,41 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS unstable fails to build with latest Kernel
-Date: Wed, 17 Apr 2019 12:51:25 +0000
-Message-ID: <59770.c484070582@nixpkgs.nixlore.dev>
-In-Reply-To: <59770@nixpkgs.nixlore.dev>
-References: <59770@nixpkgs.nixlore.dev>
+Subject: linuxPackages_hardened fails to build on 19.03
+Date: Wed, 17 Apr 2019 12:57:30 +0000
+Message-ID: <59771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59770#issuecomment-484070582
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59771
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are not always incompatible, just with this specific combination of versions. Modules usually don't depend too much on package versions, and the warning would probably be removed soon, possibly before that warning reaches the people who could benefit from it, so I'm not sure that'd be worth it.
+## Issue description
+Having this in my config:
+> boot.kernelPackages = mkDefault pkgs.linuxPackages_hardened;
+
+Errors out to:
+```
+make[1]: Leaving directory '/build/linux-4.19.34/build'
+Error: modDirVersion 4.19.34 specified in the Nix expression is wrong, it should be: 4.19.34-hardened
+builder for '/nix/store/7slfrhibgfsdvx4zn3yi37k448iq3knx-linux-4.19.34.drv' failed with exit code 1
+```
+Complete Error: https://gist.github.com/Luis-Hebendanz/237f1b0aff6dc2c1051fbeeadc61d4b8
+
+
+### Steps to reproduce
+
+$ nix-channel --add https://nixos.org/channels/nixos-19.03 nixos
+$ nixos-rebuild switch --upgrade
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 19.03.172231.7b36963e7a7 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.172231.7b36963e7a7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59771
