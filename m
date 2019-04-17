@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-derivation: put patches in all derivations
-Date: Wed, 17 Apr 2019 20:01:36 +0000
-Message-ID: <59755.c484239468@nixpkgs.nixlore.dev>
-In-Reply-To: <59755@nixpkgs.nixlore.dev>
-References: <59755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
+Date: Wed, 17 Apr 2019 20:04:17 +0000
+Message-ID: <59731.c484240326@nixpkgs.nixlore.dev>
+In-Reply-To: <59731@nixpkgs.nixlore.dev>
+References: <59731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59755#issuecomment-484239468
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731#issuecomment-484240326
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes! I would like to do this for all standard variables. It is good preparation for structured attrs too.
+> Can't we use [`tmpfiles`](https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html#) for e.g. creating `/var/lock/ejabberdctl` and then run the complete unit as the correct user? See also #56265.
 
-@matthewbauer could you also go in `setup.hs` and simplify the variable references, since `set -u` will no longer get in the way?
+A big +1 on not using escalated privileges to launch this service.
