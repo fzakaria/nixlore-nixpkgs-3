@@ -1,34 +1,38 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-language-server: 0.25.0 -> 0.26.1
-Date: Wed, 17 Apr 2019 13:51:57 +0000
-Message-ID: <59775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-language-server: 0.25.0 -> 0.26.1
+Date: Wed, 17 Apr 2019 13:51:58 +0000
+Message-ID: <59775.patch.f9000031ed3c@nixpkgs.nixlore.dev>
+In-Reply-To: <59775@nixpkgs.nixlore.dev>
+References: <59775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59775/commits/f9000031ed3c557202823ae58b1437b45a71a38e
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-language-server/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59775
-base-commit: 4cec876ba250472a187cb59fdd278b9888fec47b
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index 121a98335b64..09ded676b74f 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -21,13 +21,13 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "python-language-server";
+-  version = "0.25.0";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "palantir";
+     repo = "python-language-server";
+     rev = version;
+-    sha256 = "10la48m10j4alfnpw0xw359fb833scf5kv7kjvh7djf6ij7cfsvq";
++    sha256 = "003fy8bbvwibnsnyxw1qwg2rxnhbfylqs67ixr6fdnw6mmrzd6fg";
+   };
+ 
+   # The tests require all the providers, disable otherwise.
