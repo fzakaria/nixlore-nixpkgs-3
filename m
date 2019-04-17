@@ -1,15 +1,36 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.8.26 -> 1.8.27
-Date: Wed, 17 Apr 2019 22:17:58 +0000
-Message-ID: <59794.c484282082@nixpkgs.nixlore.dev>
-In-Reply-To: <59794@nixpkgs.nixlore.dev>
-References: <59794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janet: 0.4.0 -> 0.4.1
+Date: Wed, 17 Apr 2019 22:26:13 +0000
+Message-ID: <59799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59794#issuecomment-484282082
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59799
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need to apply https://github.com/ethereum/go-ethereum/pull/19183 to fix the aarch64 build failure.
+
+###### Motivation for this change
+
+Package update.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59799
+base-commit: f249f32f9e40c472c6085ddf61fb592e28c5118a
