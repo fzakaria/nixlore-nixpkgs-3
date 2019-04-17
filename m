@@ -1,22 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pycurl fails to build on nixos-unstable
-Date: Wed, 17 Apr 2019 04:39:45 +0000
-Message-ID: <59757.c483934210@nixpkgs.nixlore.dev>
-In-Reply-To: <59757@nixpkgs.nixlore.dev>
-References: <59757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/light: add control options
+Date: Wed, 17 Apr 2019 04:44:30 +0000
+Message-ID: <59742.rc276077358@nixpkgs.nixlore.dev>
+In-Reply-To: <59742.rc275968289@nixpkgs.nixlore.dev>
+References: <59742@nixpkgs.nixlore.dev> <59742.rc275968289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59757#issuecomment-483934210
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59742#discussion_r276077358
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile, for those with the problem, you can skip the tests via
-```
-        pycurl = pythonsuper.pycurl.overrideAttrs (oa: {
-          doCheck = false;
-          installCheckPhase = false;
-        });
+> diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
+> @@ -4,6 +4,7 @@ with lib;
+>  
+>  let
+>    cfg = config.programs.light;
+> +  light = if cfg.devicePath != null then "${pkgs.light}/bin/light -s ${cfg.devicePath}" else "${pkgs.light}/bin/light";
 
-```
+@Synthetica9 Applied, thanks!
