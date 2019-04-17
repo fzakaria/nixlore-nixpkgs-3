@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscode: use absolute predetermined path instead of heuristic
-Date: Wed, 17 Apr 2019 10:18:18 +0000
-Message-ID: <59766.rc276172901@nixpkgs.nixlore.dev>
-In-Reply-To: <59766.patch.bdb497f2d7e1@nixpkgs.nixlore.dev>
-References: <59766@nixpkgs.nixlore.dev> <59766.patch.bdb497f2d7e1@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2019 10:19:06 +0000
+Message-ID: <59766.rc276173175@nixpkgs.nixlore.dev>
+In-Reply-To: <59766.rc276172901@nixpkgs.nixlore.dev>
+References: <59766@nixpkgs.nixlore.dev> <59766.rc276172901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59766#discussion_r276172901
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59766#discussion_r276173175
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Override the previously determined VSCODE_PATH with the one we know to be correct
 > +        sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" $out/bin/code
 
-```suggestion
-        sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" $out/bin/code
-        grep -q "VSCODE_PATH='$out/lib/vscode'" $out/bin/code # check if sed succeeded
-```
+Doesn't sed fail if it doesn't succeed? TIL
