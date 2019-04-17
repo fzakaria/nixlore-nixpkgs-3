@@ -1,62 +1,35 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-bloat: init at 0.6.2
-Date: Wed, 17 Apr 2019 10:21:26 +0000
-Message-ID: <59767.patch.8d931722bcba@nixpkgs.nixlore.dev>
-In-Reply-To: <59767@nixpkgs.nixlore.dev>
-References: <59767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 11.9.0 -> 11.9.2
+Date: Wed, 17 Apr 2019 11:02:07 +0000
+Message-ID: <59768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59767/commits/8d931722bcba1dc5710855c5850d8c8d422d7bc6
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59768
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-bloat/default.nix        | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-bloat/default.nix
+Fixes issues with git lfs.
 
-diff --git a/pkgs/development/tools/rust/cargo-bloat/default.nix b/pkgs/development/tools/rust/cargo-bloat/default.nix
-new file mode 100644
-index 000000000000..d3ded6e9f589
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-bloat/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-bloat";
-+  version = "0.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "RazrFalcon";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0wf86r1s9skv0m4gp66g388847309nw9z1h8gadfg2c5w5idh3fb";
-+  };
-+
-+  cargoSha256 = "1mmfcvpwwi6fjb47fz1azrpdkg1x5p3qn5bx4p6dyjcs1fmpdbbq";
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
-+    homepage = https://github.com/RazrFalcon/cargo-bloat;
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ xrelkd ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7efb150aea3..891bddbf6aaa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7751,6 +7751,7 @@ in
-   cargo-asm = callPackage ../development/tools/rust/cargo-asm {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-+  cargo-bloat = callPackage ../development/tools/rust/cargo-bloat { };
-   cargo-expand = callPackage ../development/tools/rust/cargo-expand { };
-   cargo-fuzz = callPackage ../development/tools/rust/cargo-fuzz { };
-   cargo-xbuild = callPackage ../development/tools/rust/cargo-xbuild { };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59768
+base-commit: 6ae33c9afeb4b66fd08887c06352564f6f9c9a6e
