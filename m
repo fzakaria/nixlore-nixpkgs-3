@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pango: make x11 optional, disabled on darwin
-Date: Tue, 16 Apr 2019 17:07:29 +0000
-Message-ID: <57685.c483761664@nixpkgs.nixlore.dev>
-In-Reply-To: <57685@nixpkgs.nixlore.dev>
-References: <57685@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/11]_gupnp:_1.0.3_=E2=86=92_1.2.0?=
+Date: Wed, 17 Apr 2019 09:04:57 +0000
+Message-ID: <57736.merged.1555491897@nixpkgs.nixlore.dev>
+In-Reply-To: <57736@nixpkgs.nixlore.dev>
+References: <57736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57685#issuecomment-483761664
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please rebase
+Merged into master as 6ae33c9afeb4b66fd08887c06352564f6f9c9a6e.
