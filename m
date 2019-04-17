@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.1.3 -> 6.1.4
-Date: Wed, 17 Apr 2019 12:42:30 +0000
-Message-ID: <59729.merged.1555504950@nixpkgs.nixlore.dev>
-In-Reply-To: <59729@nixpkgs.nixlore.dev>
-References: <59729@nixpkgs.nixlore.dev>
+Subject: Re: ZFS unstable fails to build with latest Kernel
+Date: Wed, 17 Apr 2019 12:44:55 +0000
+Message-ID: <59770.c484066846@nixpkgs.nixlore.dev>
+In-Reply-To: <59770@nixpkgs.nixlore.dev>
+References: <59770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59729
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59770#issuecomment-484066846
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cec876ba250472a187cb59fdd278b9888fec47b.
+Thanks! Maybe adding an "these two options are incompatible with each other" would help. Or a kernel version check in the zfs package
