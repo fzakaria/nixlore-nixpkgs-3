@@ -1,16 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] torcs: anonscm.debian.org has moved
-Date: Wed, 17 Apr 2019 15:58:15 +0000
-Message-ID: <59316.c484151764@nixpkgs.nixlore.dev>
-In-Reply-To: <59316@nixpkgs.nixlore.dev>
-References: <59316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Jellyfin module
+Date: Wed, 17 Apr 2019 16:18:05 +0000
+Message-ID: <59465.rc276324807@nixpkgs.nixlore.dev>
+In-Reply-To: <59465.patch.eb8dac2fcd80@nixpkgs.nixlore.dev>
+References: <59465@nixpkgs.nixlore.dev> <59465.patch.eb8dac2fcd80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59316#issuecomment-484151764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#discussion_r276324807
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/59527
-Anyone volunteering to raise this issue upstream if it hasn't already been?
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +        Restart = "on-failure";
+> +      };
+> +    };
+> +
+> +    users.users = mkIf (cfg.user == "jellyfin") {
+> +      jellyfin = {
+> +        group = cfg.group;
+> +        uid = config.ids.uids.jellyfin;
+
+Why not just create the user and *not* specify the `uid`?
