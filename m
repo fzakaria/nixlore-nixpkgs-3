@@ -1,15 +1,37 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-control-center: Add mutter keybindings
-Date: Wed, 17 Apr 2019 11:29:15 +0000
-Message-ID: <59765.c484045009@nixpkgs.nixlore.dev>
-In-Reply-To: <59765@nixpkgs.nixlore.dev>
-References: <59765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Backport prometheus ec2_sd_config and tls_config options to release-19.03
+Date: Wed, 17 Apr 2019 11:32:07 +0000
+Message-ID: <59769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59765#issuecomment-484045009
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59769
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does pantheon use gsc? Since it uses an older mutter that could be problem, though the newer schema is probably fine. Otherwise lgtm.
+###### Motivation for this change
+
+I would like to use the new `ec2_sd_config` and `tls_config` prometheus options on NixOS-19.03.
+
+###### Things done
+
+Cherry-picked https://github.com/NixOS/nixpkgs/pull/56017 and https://github.com/NixOS/nixpkgs/pull/54691.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59769
+base-commit: 3d98c52b23a0e0fb79f0236e985b52a68dcfc46d
