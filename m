@@ -1,17 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: pkgsEmscripten: emscripten package set using cross toolchain
-Date: Wed, 17 Apr 2019 18:49:03 +0000
-Message-ID: <59784.c484215500@nixpkgs.nixlore.dev>
-In-Reply-To: <59784@nixpkgs.nixlore.dev>
-References: <59784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-control-center: Add mutter keybindings
+Date: Wed, 17 Apr 2019 19:01:56 +0000
+Message-ID: <59765.r227941217@nixpkgs.nixlore.dev>
+In-Reply-To: <59765@nixpkgs.nixlore.dev>
+References: <59765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59784#issuecomment-484215500
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59765#pullrequestreview-227941217
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like everybody to use WASM/WASI
+Approved.
 
-I agree with you. Right now, I just want to see if we can get [pyodide](https://github.com/iodide-project/pyodide) running.
+Things tested
+* Can see all the sections mentioned by jluttine. :heavy_check_mark: 
+* Can set and activate shortcuts in `Navigation` and `Windows` :heavy_check_mark:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
