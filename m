@@ -1,41 +1,37 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-control-center: Add mutter keybindings
-Date: Wed, 17 Apr 2019 09:37:54 +0000
-Message-ID: <59765.patch.1e6fec059dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <59765@nixpkgs.nixlore.dev>
-References: <59765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vscode: use absolute predetermined path instead of heuristic
+Date: Wed, 17 Apr 2019 09:45:50 +0000
+Message-ID: <59766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59765/commits/1e6fec059dfd2728b6060479182f3c840bbfb661
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59766
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: https://github.com/NixOS/nixpkgs/issues/19590
----
- pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Fixes #59725
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-index 57924dce5b0d..74f050121771 100644
---- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-@@ -9,7 +9,7 @@
- , gtk3, glib, glib-networking, gsettings-desktop-schemas
- , gnome-desktop, gnome-settings-daemon, gnome-online-accounts
- , vino, gnome-bluetooth, tracker, adwaita-icon-theme
--, udisks2, gsound, libhandy, cups }:
-+, udisks2, gsound, libhandy, cups, mutter }:
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-control-center";
-@@ -60,6 +60,8 @@ stdenv.mkDerivation rec {
-       # Thumbnailers (for setting user profile pictures)
-       --prefix XDG_DATA_DIRS : "${gdk_pixbuf}/share"
-       --prefix XDG_DATA_DIRS : "${librsvg}/share"
-+      # WM keyboard shortcuts
-+      --prefix XDG_DATA_DIRS : "${mutter}/share"
-     )
-     for i in $out/share/applications/*; do
-       substituteInPlace $i --replace "Exec=gnome-control-center" "Exec=$out/bin/gnome-control-center"
+###### Motivation for this change
+
+#59725
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59766
+base-commit: 6ae33c9afeb4b66fd08887c06352564f6f9c9a6e
