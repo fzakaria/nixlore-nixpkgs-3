@@ -1,22 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Wed, 17 Apr 2019 08:11:10 +0000
-Message-ID: <58173.c483983587@nixpkgs.nixlore.dev>
-In-Reply-To: <58173@nixpkgs.nixlore.dev>
-References: <58173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
+Date: Wed, 17 Apr 2019 08:32:14 +0000
+Message-ID: <58464.c483990369@nixpkgs.nixlore.dev>
+In-Reply-To: <58464@nixpkgs.nixlore.dev>
+References: <58464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#issuecomment-483983587
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#issuecomment-483990369
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is very strange, I just built my system against this fork with `nixos-rebuild -I ~/nixpkgs switch` and added only `hardware.brillo.enable = true` and I get the following output:
-```
-brillo -A 5 -v 1 
-!ERR: src/file.c:191	file_read():	fopen: No such file or directory: '/home/alex/.cache/brillo/backlight.intel_backlight.mincap'
-```
-But my screen gets brighter.
-
-For the error above I am trying to get a fix upstream https://gitlab.com/cameronnemo/brillo/merge_requests/4
+You can add me to the maintainers list. I'll be actively using this module do I don't mind maintaining it. Good job on the size hunting.
