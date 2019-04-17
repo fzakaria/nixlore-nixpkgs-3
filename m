@@ -1,17 +1,15 @@
-From: "maxkrieger" <maxkrieger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode: No such file or directory with User Env
-Date: Wed, 17 Apr 2019 05:38:25 +0000
-Message-ID: <59725.c483944049@nixpkgs.nixlore.dev>
-In-Reply-To: <59725@nixpkgs.nixlore.dev>
-References: <59725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.7-docutils: build fix on darwin
+Date: Wed, 17 Apr 2019 05:40:00 +0000
+Message-ID: <59758.c483944345@nixpkgs.nixlore.dev>
+In-Reply-To: <59758@nixpkgs.nixlore.dev>
+References: <59758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59725#issuecomment-483944049
-X-GitHub-Login: maxkrieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59758#issuecomment-483944345
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu strange, I ran `nix-channel --update` and my vscode version remains `1.33.0`.
-
-@Synthetica9 if this isn't reproducible, any pointers to restoring the environment's integrity?
+@GrahamcOfBorg build python27Packages.docutils python37Packages.docutils
