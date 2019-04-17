@@ -1,26 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding the sed replacement sd, written in rust
-Date: Tue, 16 Apr 2019 16:21:51 +0000
-Message-ID: <54761.rc275883609@nixpkgs.nixlore.dev>
-In-Reply-To: <54761.patch.9eebb7cc20bd@nixpkgs.nixlore.dev>
-References: <54761@nixpkgs.nixlore.dev> <54761.patch.9eebb7cc20bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-remote: use buildPythonApplication
+Date: Wed, 17 Apr 2019 07:40:02 +0000
+Message-ID: <54717.c483973912@nixpkgs.nixlore.dev>
+In-Reply-To: <54717@nixpkgs.nixlore.dev>
+References: <54717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54761#discussion_r275883609
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54717#issuecomment-483973912
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/default.nix b/pkgs/tools/misc/default.nix
-> @@ -0,0 +1,52 @@
-> +{ stdenv, fetchFromGitHub, rustPlatform, cmake, perl, pkgconfig, zlib
-> +, darwin, libiconv
-> +}:
-> +
-> +with rustPlatform;
-> +
-> +buildRustPackage rec {
-> +  name = "sd-${version}";
-
-Could use `pname = "sd"` instead.
+It does not really seems to advertise itself as a library so but a command-line application. This means the API is probably not stable.
