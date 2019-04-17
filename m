@@ -1,37 +1,87 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Enno Lohmeier" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Backport prometheus ec2_sd_config and tls_config options to release-19.03
-Date: Wed, 17 Apr 2019 11:32:07 +0000
-Message-ID: <59769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] prometheus: add tls_config
+Date: Wed, 17 Apr 2019 11:32:08 +0000
+Message-ID: <59769.patch.47139454e440@nixpkgs.nixlore.dev>
+In-Reply-To: <59769@nixpkgs.nixlore.dev>
+References: <59769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59769/commits/47139454e44038953cc99ea9e36a98350c4bb351
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I would like to use the new `ec2_sd_config` and `tls_config` prometheus options on NixOS-19.03.
-
-###### Things done
-
-Cherry-picked https://github.com/NixOS/nixpkgs/pull/56017 and https://github.com/NixOS/nixpkgs/pull/54691.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit da7aeb1b7d24eb166201aa186092e1e2907a3b50)
 ---
+ .../monitoring/prometheus/default.nix         | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59769
-base-commit: 3d98c52b23a0e0fb79f0236e985b52a68dcfc46d
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 25385be97043..0d73551dc071 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -237,6 +237,14 @@ let
+           Optional http login credentials for metrics scraping.
+         '';
+       };
++      tls_config = mkOption {
++        type = types.nullOr promTypes.tls_config;
++        default = null;
++        apply = x: mapNullable _filter x;
++        description = ''
++          Configures the scrape request's TLS settings.
++        '';
++      };
+       dns_sd_configs = mkOption {
+         type = types.listOf promTypes.dns_sd_config;
+         default = [];
+@@ -431,6 +439,48 @@ let
+     };
+   };
+ 
++  promTypes.tls_config = types.submodule {
++    options = {
++      ca_file = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          CA certificate to validate API server certificate with.
++        '';
++      };
++      cert_file = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Certificate file for client cert authentication to the server.
++        '';
++      };
++      key_file = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Key file for client cert authentication to the server.
++        '';
++      };
++      server_name = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          ServerName extension to indicate the name of the server.
++          http://tools.ietf.org/html/rfc4366#section-3.1
++        '';
++      };
++      insecure_skip_verify = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Disable validation of the server certificate.
++        '';
++      };
++    };
++  };
++
++ 
+ in {
+   options = {
+     services.prometheus = {
