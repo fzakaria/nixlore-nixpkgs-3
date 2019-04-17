@@ -1,15 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cherry pick nixops update to 1.7
-Date: Wed, 17 Apr 2019 16:57:34 +0000
-Message-ID: <59779.merged.1555520254@nixpkgs.nixlore.dev>
-In-Reply-To: <59779@nixpkgs.nixlore.dev>
-References: <59779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
+Date: Wed, 17 Apr 2019 17:13:06 +0000
+Message-ID: <59731.rc276346304@nixpkgs.nixlore.dev>
+In-Reply-To: <59731.rc276083437@nixpkgs.nixlore.dev>
+References: <59731@nixpkgs.nixlore.dev> <59731.rc276083437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59779
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731#discussion_r276346304
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as fc2771314b4a4d8ca09491fc24bd5c8796740da9.
+> diff --git a/nixos/tests/ejabberd.nix b/nixos/tests/ejabberd.nix
+> @@ -0,0 +1,303 @@
+> +import ./make-test.nix {
+> +  name = "ejabberd";
+> +  nodes = {
+> +    client = { nodes, pkgs, ... }: {
+> +      environment.systemPackages = let
+> +        sendMessage = pkgs.writeScriptBin "send-message" ''
+> +          #!/usr/bin/env python3
+
+It's not a necessity because both ways work fine. However, it would be nice to have a single file for the script.
