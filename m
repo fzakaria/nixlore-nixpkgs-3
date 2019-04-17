@@ -1,27 +1,34 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dedup: init at 1.0
-Date: Wed, 17 Apr 2019 01:17:44 +0000
-Message-ID: <59752.rc276048617@nixpkgs.nixlore.dev>
-In-Reply-To: <59752.patch.ea5f38eea11e@nixpkgs.nixlore.dev>
-References: <59752@nixpkgs.nixlore.dev> <59752.patch.ea5f38eea11e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Qsynth backport
+Date: Wed, 17 Apr 2019 01:33:45 +0000
+Message-ID: <59753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59752#discussion_r276048617
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59753
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/dedup/default.nix b/pkgs/tools/backup/dedup/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "0wd4cnzhqk8l7byp1y16slma6r3i1qglwicwmxirhwdy1m7j5ijy";
-> +  };
-> +
-> +  makeFlags = [
-> +    "CC:=$(CC)"
-> +    "PREFIX=${placeholder "out"}"
-> +    "MANPREFIX=${placeholder "out"}/share/man"
-> +  ] ++ stdenv.lib.optional (openmp != null) [
+###### Motivation for this change
+Fixes #59672
 
-I'm not sure I understand the value of making openmp optional if you unconditionally pass it in in `all-packages.nix`.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59753
+base-commit: 54a6b443cd18e2375aea34a9f9665df69414c57a
