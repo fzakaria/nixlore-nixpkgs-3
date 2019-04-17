@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libseccomp: update to 2.4.0 to fix a security bug (incorrect generation of syscall argument filters)
-Date: Wed, 17 Apr 2019 15:56:43 +0000
-Message-ID: <57734.closed.1555516603@nixpkgs.nixlore.dev>
-In-Reply-To: <57734@nixpkgs.nixlore.dev>
-References: <57734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: Add proxy client certs to apiserver
+Date: Wed, 17 Apr 2019 16:38:51 +0000
+Message-ID: <57693.merged.1555519131@nixpkgs.nixlore.dev>
+In-Reply-To: <57693@nixpkgs.nixlore.dev>
+References: <57693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57734
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57693
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 44afc81af10cd67b820e0ffeaea31ece2be9f36f.
