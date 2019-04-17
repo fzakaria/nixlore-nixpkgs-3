@@ -1,33 +1,46 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "elseym" <elseym@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wireguard: 0.0.20190123 -> 0.0.20190406 [backport 19.03]
-Date: Wed, 17 Apr 2019 07:31:50 +0000
-Message-ID: <59762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wireguard-tools: 0.0.20190123 -> 0.0.20190227
+Date: Wed, 17 Apr 2019 07:31:51 +0000
+Message-ID: <59762.patch.3b15f9ab8ac1@nixpkgs.nixlore.dev>
+In-Reply-To: <59762@nixpkgs.nixlore.dev>
+References: <59762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59762/commits/3b15f9ab8ac1456df366cc8abf5822901ffe6026
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f96f14f69ea62f79695dc56f38b185a8eeb01808)
 ---
+ pkgs/tools/networking/wireguard-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59762
-base-commit: 2ec36d2105e93d4c4dd836571eda7053a121115f
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index 54210469fba8..0d59864154d0 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "wireguard-tools-${version}";
+-  version = "0.0.20190123";
++  version = "0.0.20190227";
+ 
+   src = fetchzip {
+     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "1lyl3nmsgp9jk9js3vz032vdx7cg9ynkwzdr19wrr26pkxhpcnxr";
++    sha256 = "1kaq0mjcdr4hxr3rx8z11rvlh4ycjsn5654fjw1gh1fdbjgczax5";
+   };
+ 
+   sourceRoot = "source/src/tools";
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     downloadPage = https://git.zx2c4.com/WireGuard/refs/;
+     homepage = https://www.wireguard.com/;
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ ericsagnes mic92 zx2c4 ];
++    maintainers = with maintainers; [ elseym ericsagnes mic92 zx2c4 ];
+     platforms = platforms.unix;
+   };
+ }
