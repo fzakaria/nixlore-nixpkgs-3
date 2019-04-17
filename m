@@ -1,33 +1,87 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: 0.8.0-rc3 -> 0.8.0-rc4
-Date: Wed, 17 Apr 2019 19:58:36 +0000
-Message-ID: <59791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: 0.8.0-rc3 -> 0.8.0-rc4
+Date: Wed, 17 Apr 2019 19:58:37 +0000
+Message-ID: <59791.patch.e3a83b5bc088@nixpkgs.nixlore.dev>
+In-Reply-To: <59791@nixpkgs.nixlore.dev>
+References: <59791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59791/commits/e3a83b5bc08803fa4df125199fa9d1b1b6536a06
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/zfs/build-fixes-unstable.patch      | 36 +++++++++++++++++++
+ pkgs/os-specific/linux/zfs/default.nix        |  9 ++---
+ 2 files changed, 39 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/zfs/build-fixes-unstable.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59791
-base-commit: 8ac7316db6138a5327232d133649874156935345
+diff --git a/pkgs/os-specific/linux/zfs/build-fixes-unstable.patch b/pkgs/os-specific/linux/zfs/build-fixes-unstable.patch
+new file mode 100644
+index 000000000000..ff2c6e2e1503
+--- /dev/null
++++ b/pkgs/os-specific/linux/zfs/build-fixes-unstable.patch
+@@ -0,0 +1,36 @@
++From b323e7a7ebb2327943851fa3fd139399eb24d3dd Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Mon, 13 Aug 2018 22:58:21 +0200
++Subject: [PATCH] build fixes needed for nixos
++
++---
++ module/Makefile.in | 8 ++++----
++ 1 file changed, 4 insertions(+), 4 deletions(-)
++
++diff --git a/module/Makefile.in b/module/Makefile.in
++index 935bd2663..afb08df81 100644
++--- a/module/Makefile.in
+++++ b/module/Makefile.in
++@@ -44,15 +44,15 @@ clean:
++ modules_install:
++ 	@# Install the kernel modules
++ 	$(MAKE) -C @LINUX_OBJ@ M=`pwd` $@ \
++-		INSTALL_MOD_PATH=$(DESTDIR)$(INSTALL_MOD_PATH) \
+++		INSTALL_MOD_PATH=@prefix@/$(INSTALL_MOD_PATH) \
++ 		INSTALL_MOD_DIR=$(INSTALL_MOD_DIR) \
++ 		KERNELRELEASE=@LINUX_VERSION@
++ 	@# Remove extraneous build products when packaging
++-	kmoddir=$(DESTDIR)$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
++-	if [ -n "$(DESTDIR)" ]; then \
+++	kmoddir=@prefix@$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
+++	if [ -n "@prefix@" ]; then \
++ 		find $$kmoddir -name 'modules.*' | xargs $(RM); \
++ 	fi
++-	sysmap=$(DESTDIR)$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
+++	sysmap=@prefix@$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
++ 	if [ -f $$sysmap ]; then \
++ 		depmod -ae -F $$sysmap @LINUX_VERSION@; \
++ 	fi
++-- 
++2.19.2
++
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 28a4836bf00e..81143032c917 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -182,17 +182,14 @@ in {
+     # incompatibleKernelVersion = "4.19";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "0.8.0-rc3";
++    version = "0.8.0-rc4";
+ 
+-    sha256 = "0wmkis0q2gbj7sgx3ipxngbgzjcf7ay353v3mglf2ay50q4da5i7";
++    sha256 = "02cdxf62758smbqy723yqv8lkch1043alvcwhdnvya21ygcgycnw";
+     isUnstable = true;
+ 
+     extraPatches = [
+       # in case this gets out of date, just send Mic92 a pull request!
+-      (fetchpatch {
+-        url = "https://github.com/Mic92/zfs/commit/bc29b5783da0af2c80c85126a1831ce1d52bfb69.patch";
+-        sha256 = "1sdcr1w2jp3djpwlf1f91hrxxmc34q0jl388smdkxh5n5bpw5gzw";
+-      })
++      ./build-fixes-unstable.patch
+     ];
+ 
+     spl = null;
