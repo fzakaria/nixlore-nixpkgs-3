@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/mptcp: multipath TCP module
-Date: Wed, 17 Apr 2019 14:44:46 +0000
-Message-ID: <59342.rc276278614@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2019 14:46:41 +0000
+Message-ID: <59342.rc276279769@nixpkgs.nixlore.dev>
 In-Reply-To: <59342.rc276116382@nixpkgs.nixlore.dev>
 References: <59342@nixpkgs.nixlore.dev> <59342.rc276116382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#discussion_r276278614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#discussion_r276279769
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +	NUM=$(wc -l < "$RT_TABLE")
 > +	echo "$NUM  $DEVICE_IFACE" >> "$RT_TABLE"
 
-By default `/etc/iproute2/rt_tables` does not exists, which would make:
-```
-NUM=$(wc -l < /etc/iproute2/rt_tables)
-zsh: no such file or directory: /etc/iproute2/rt_tables
-```
-fail. If it is an empty file it would also collide with the `local` table (number 0)
+Is it needed at all to maintain `rt_table` for this to work?
