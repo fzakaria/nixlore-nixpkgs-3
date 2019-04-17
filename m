@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-derivation: put patches in all derivations
-Date: Wed, 17 Apr 2019 02:56:54 +0000
-Message-ID: <59755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-derivation: put patches in all derivations
+Date: Wed, 17 Apr 2019 02:56:55 +0000
+Message-ID: <59755.patch.c7ccb9f19778@nixpkgs.nixlore.dev>
+In-Reply-To: <59755@nixpkgs.nixlore.dev>
+References: <59755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59755/commits/c7ccb9f197789e424a70a878b9f967ddf38d39c6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +16,40 @@ This puts patches in all derivations even if it unspecified by the
 derivation. By default it will be an empty list. This simplifies
 overrides, as we can now assume that patches is a valid name so that
 this works:
-```
+
 self: super: {
   mypkg = super.pkg.overrideAttrs (o: {
     patches = o.patches ++ [ ./my-very-own.patch ];
   });
 }
-```
+
 That is, you don’t need to provide a default "or []", make-derivation
 provides one for you.
 
 Unfortunately, this is a mass rebuild.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59755
-base-commit: 25ebfe22e901017fe863a0a8ea824c790dbce125
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 417c10363b52..ad52503548af 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -86,6 +86,8 @@ in rec {
+     , hardeningEnable ? []
+     , hardeningDisable ? []
+ 
++    , patches ? []
++
+     , ... } @ attrs:
+ 
+     let
+@@ -235,6 +237,8 @@ in rec {
+             ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+             ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
+ 
++          inherit patches;
++
+           inherit doCheck doInstallCheck;
+ 
+           inherit outputs;
