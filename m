@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.jupyterlab_server: 0.2.0 -> 0.3.0
-Date: Tue, 16 Apr 2019 20:45:04 +0000
-Message-ID: <58799.c483836141@nixpkgs.nixlore.dev>
-In-Reply-To: <58799@nixpkgs.nixlore.dev>
-References: <58799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crumbs: init at version 0.0.3
+Date: Wed, 17 Apr 2019 01:18:49 +0000
+Message-ID: <58960.c483900565@nixpkgs.nixlore.dev>
+In-Reply-To: <58960@nixpkgs.nixlore.dev>
+References: <58960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58799#issuecomment-483836141
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#issuecomment-483900565
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes this needs to be reverted. jupyterlab is broken.
+As far as I can tell `crumbs.conf` is trivial and provides a very sane default. Given the `crumbs` executable has a way to override the location of `crumbs.conf` I think leaving everything as you currently have it is perfectly reasonable.
