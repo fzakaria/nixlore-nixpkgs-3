@@ -1,44 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnome Documents & Books package is broken in 19.03
-Date: Wed, 17 Apr 2019 21:33:34 +0000
-Message-ID: <59797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: use absolute predetermined path instead of heuristic
+Date: Wed, 17 Apr 2019 21:36:02 +0000
+Message-ID: <59766.rc276443778@nixpkgs.nixlore.dev>
+In-Reply-To: <59766.patch.bdb497f2d7e1@nixpkgs.nixlore.dev>
+References: <59766@nixpkgs.nixlore.dev> <59766.patch.bdb497f2d7e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59797
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59766#discussion_r276443778
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It doesn't start.  crashes with the following log in `journald`
+> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+> @@ -108,6 +108,10 @@ in
+>  
+>          mkdir -p $out/share/pixmaps
+>          cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
+> +
+> +        # Override the previously determined VSCODE_PATH with the one we know to be correct
+> +        sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" $out/bin/code
 
-```
-Apr 17 23:32:24 t430s .gnome-document[9909]: JS LOG: Can't find a valid getting started PDF document
-Apr 17 23:32:24 t430s .gnome-document[9909]: JS ERROR: TypeError: Application.modeController is null
-                                             _init@resource:///org/gnome/Documents/js/notifications.js:189:9
-                                             wrapper@resource:///org/gnome/gjs/modules/_legacy.js:82:22
-                                             _Base.prototype._construct@resource:///org/gnome/gjs/modules/_legacy.js:18:5
-                                             newClass@resource:///org/gnome/gjs/modules/_legacy.js:114:32
-                                             _init@resource:///org/gnome/Documents/js/notifications.js:345:38
-                                             wrapper@resource:///org/gnome/gjs/modules/_legacy.js:82:22
-                                             _createWindow@resource:///org/gnome/Documents/js/application.js:420:31
-                                             wrapper@resource:///org/gnome/gjs/modules/_legacy.js:82:22
-                                             vfunc_activate@resource:///org/gnome/Documents/js/application.js:475:13
-                                             wrapper@resource:///org/gnome/gjs/modules/_legacy.js:82:22
-                                             main@resource:///org/gnome/Documents/js/main.js:48:12
-                                             run@resource:///org/gnome/gjs/modules/package.js:225:12
-                                             @/nix/store/20p8aq1ccya0s50jsnl4w6np32abn68m-gnome-documents-3.30.0/bin/.gnome-documents-wrapped:6:1
-
-```
-
-
-### Steps to reproduce
-
-```
-$ gnome-documents
-$ journalctl -xef
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59797
+`$out/bin/code` should be `$out/bin/${executableName}`, same to the line below.
