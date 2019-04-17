@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtranslator: init at 3.32.0
-Date: Wed, 17 Apr 2019 00:12:04 +0000
-Message-ID: <59746.rc276038189@nixpkgs.nixlore.dev>
-In-Reply-To: <59746.rc276033140@nixpkgs.nixlore.dev>
-References: <59746@nixpkgs.nixlore.dev> <59746.rc276033140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exercism: 3.0.9 -> 3.0.11
+Date: Wed, 17 Apr 2019 00:13:48 +0000
+Message-ID: <59688.c483889025@nixpkgs.nixlore.dev>
+In-Reply-To: <59688@nixpkgs.nixlore.dev>
+References: <59688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59746#discussion_r276038189
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59688#issuecomment-483889025
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/gtranslator/default.nix b/pkgs/tools/text/gtranslator/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  buildInputs = [
-> +    libxml2
-> +    glib
-> +    gtk3
-> +    gtksourceview4
-> +    libgda
-> +    gspell
-> +    gnome3.gsettings-desktop-schemas
-
-We probably should. And same with other `inherited`s.
+@GrahamcOfBorg build exercism
