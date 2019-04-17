@@ -1,35 +1,48 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bumblebee: allow legacy nvidia drivers
-Date: Wed, 17 Apr 2019 15:59:53 +0000
-Message-ID: <59780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bumblebee: allow legacy nvidia drivers
+Date: Wed, 17 Apr 2019 15:59:54 +0000
+Message-ID: <59780.patch.069febcd0285@nixpkgs.nixlore.dev>
+In-Reply-To: <59780@nixpkgs.nixlore.dev>
+References: <59780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59780/commits/069febcd0285b3f43f9525df136b065cefe8cbeb
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have an old GPU that requires a legacy driver. Without this patch using bumblebee with it is impossible. While this didn't fix my problem and I ended up using nouveau (so I can't properly test this), I think it's a nice addition to the module
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/video/bumblebee.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59780
-base-commit: bce47ea9d5fa962736ddd4a254a27a5fd2cdee9a
+diff --git a/nixos/modules/hardware/video/bumblebee.nix b/nixos/modules/hardware/video/bumblebee.nix
+index 2278c7b40611..844344e6df6a 100644
+--- a/nixos/modules/hardware/video/bumblebee.nix
++++ b/nixos/modules/hardware/video/bumblebee.nix
+@@ -63,6 +63,16 @@ in
+         '';
+       };
+ 
++      nvidiaDriver = mkOption {
++        default = "nvidia_x11";
++        example = "nvidia_x11_legacy390";
++        type = types.str;
++        description = ''
++          Set which nvidia driver to use. Change this if you have a legacy GPU.
++          Has no effect when using nouveau.
++        '';
++      };
++
+       pmMethod = mkOption {
+         default = "auto";
+         type = types.enum [ "auto" "bbswitch" "switcheroo" "none" ];
+@@ -77,7 +87,7 @@ in
+   config = mkIf cfg.enable {
+     boot.blacklistedKernelModules = [ "nvidia-drm" "nvidia" "nouveau" ];
+     boot.kernelModules = optional useBbswitch "bbswitch";
+-    boot.extraModulePackages = optional useBbswitch kernel.bbswitch ++ optional useNvidia kernel.nvidia_x11.bin;
++    boot.extraModulePackages = optional useBbswitch kernel.bbswitch ++ optional useNvidia kernel."${cfg.nvidiaDriver}".bin;
+ 
+     environment.systemPackages = [ bumblebee primus ];
+ 
