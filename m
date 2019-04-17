@@ -1,37 +1,70 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dedup: init at 1.0
-Date: Wed, 17 Apr 2019 01:15:56 +0000
-Message-ID: <59752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dedup: init at 1.0
+Date: Wed, 17 Apr 2019 01:15:57 +0000
+Message-ID: <59752.patch.b101619465d0@nixpkgs.nixlore.dev>
+In-Reply-To: <59752@nixpkgs.nixlore.dev>
+References: <59752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59752/commits/b101619465d0c84be8444e476ce4160d61cc3bb6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Neat utility, 1.0 release.o
-
-https://git.2f30.org/dedup/file/README.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/dedup/default.nix | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  4 ++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/backup/dedup/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59752
-base-commit: d32b5e57609eb6f5214f87d5a95622468289c864
+diff --git a/pkgs/tools/backup/dedup/default.nix b/pkgs/tools/backup/dedup/default.nix
+new file mode 100644
+index 000000000000..91270e26085c
+--- /dev/null
++++ b/pkgs/tools/backup/dedup/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, lz4, snappy, openmp ? null }:
++
++stdenv.mkDerivation rec {
++  pname = "dedup";
++  version = "1.0";
++
++  src = fetchurl {
++    url = "https://dl.2f30.org/releases/${pname}-${version}.tar.gz";
++    sha256 = "0wd4cnzhqk8l7byp1y16slma6r3i1qglwicwmxirhwdy1m7j5ijy";
++  };
++
++  makeFlags = [
++    "CC:=$(CC)"
++    "PREFIX=${placeholder "out"}"
++    "MANPREFIX=${placeholder "out"}/share/man"
++  ] ++ stdenv.lib.optional (openmp != null) [
++    "OPENMPCFLAGS=-fopenmp"
++    "OPENMPLDLIBS=-lgomp"
++  ];
++
++  buildInputs = [ lz4 snappy openmp ];
++
++  meta = with stdenv.lib; {
++    description = "data deduplication program";
++    homepage = https://git.2f30.org/dedup/file/README.html;
++    license = with licenses; [ bsd0 isc ];
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4748f00e66d2..abbc3e2eff95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1316,6 +1316,10 @@ in
+ 
+   ddate = callPackage ../tools/misc/ddate { };
+ 
++  dedup = callPackage ../tools/backup/dedup {
++    inherit (llvmPackages) openmp;
++  };
++
+   dehydrated = callPackage ../tools/admin/dehydrated { };
+ 
+   deis = callPackage ../development/tools/deis {};
