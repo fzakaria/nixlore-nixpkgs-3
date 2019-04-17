@@ -1,35 +1,25 @@
-From: "bjeanes" <bjeanes@users.noreply.github.com>
+From: "eugenezastrogin" <eugenezastrogin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS Live USB/DVD fails in UEFI mode
-Date: Sat, 06 Apr 2019 21:56:41 +0000
-Message-ID: <7132.c480541043@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2019 17:26:51 +0000
+Message-ID: <7132.c484185685@nixpkgs.nixlore.dev>
 In-Reply-To: <7132@nixpkgs.nixlore.dev>
 References: <7132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-480541043
-X-GitHub-Login: bjeanes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-484185685
+X-GitHub-Login: eugenezastrogin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By using rEFInd to alter the boot options (I looked at https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1-init.sh to get a sense of what they were) to: 
+> This is followed immediately by kernel panic.
 
-```
-initrd=boot\initrd boot.shell_on_fail
-```
+I have that same exact problem on Acer Swift 3 SF314-56-5403.
+Followed the same steps, ended up with the kernel panic.
+Unfortunately, legacy boot is not an option on my model, so I have to make it work somehow... :(
 
-I was able to see that /dev/root was not defined. However, any of the following boot variants allowed the ISO to be mounted:
+[Kernel panic message](https://imgur.com/a/i6tCXHw)
 
-```
-initrd=boot\initrd root=/dev/sda1 # In _my_ case
-initrd=boot\initrd root=/dev/disk/by-label/NIXOS_ISO
-initrd=boot\initrd root=LABEL=NIXOS_ISO
-```
+**UPDATE**: After battling with NixOS for 4 days, I ended up installing it via Ubuntu LiveCD using this [instruction.](https://gist.github.com/chris-martin/4ead9b0acbd2e3ce084576ee06961000)
 
-However, this brings me to a totally different error immediately:
-
-```
-switch_root: can't execute '/init': No such file or directory
-```
-
-This is followed immediately by kernel panic.
+BTW, there is a relevant issue [here](https://github.com/NixOS/nixpkgs/issues/5829) but no advice from there helped in my case.
