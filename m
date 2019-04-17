@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update wine{unstable,staging,mono}
-Date: Wed, 17 Apr 2019 09:09:05 +0000
-Message-ID: <59764.c484002747@nixpkgs.nixlore.dev>
-In-Reply-To: <59764@nixpkgs.nixlore.dev>
-References: <59764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gsettings-desktop-schemas -> gsettings-desktop-schemas
+Date: Wed, 17 Apr 2019 09:10:19 +0000
+Message-ID: <59750.r227635099@nixpkgs.nixlore.dev>
+In-Reply-To: <59750@nixpkgs.nixlore.dev>
+References: <59750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59764#issuecomment-484002747
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59750#pullrequestreview-227635099
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build wine winePackages.staging winePackages.unstable
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
