@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 11.9.0 -> 11.9.2
-Date: Wed, 17 Apr 2019 11:03:05 +0000
-Message-ID: <59768.c484038024@nixpkgs.nixlore.dev>
-In-Reply-To: <59768@nixpkgs.nixlore.dev>
-References: <59768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-control-center: Add mutter keybindings
+Date: Wed, 17 Apr 2019 11:29:15 +0000
+Message-ID: <59765.c484045009@nixpkgs.nixlore.dev>
+In-Reply-To: <59765@nixpkgs.nixlore.dev>
+References: <59765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59768#issuecomment-484038024
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59765#issuecomment-484045009
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Is it possible to add this package to the semi automatic updates done by @r-ryantm? Usually the updates are trivial.
+Does pantheon use gsc? Since it uses an older mutter that could be problem, though the newer schema is probably fine. Otherwise lgtm.
