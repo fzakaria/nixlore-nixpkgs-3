@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: fix Darwin support
-Date: Wed, 17 Apr 2019 06:36:27 +0000
-Message-ID: <59385.merged.1555482987@nixpkgs.nixlore.dev>
-In-Reply-To: <59385@nixpkgs.nixlore.dev>
-References: <59385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mptcp: multipath TCP module
+Date: Wed, 17 Apr 2019 06:54:42 +0000
+Message-ID: <59342.rc276101357@nixpkgs.nixlore.dev>
+In-Reply-To: <59342.rc275995117@nixpkgs.nixlore.dev>
+References: <59342@nixpkgs.nixlore.dev> <59342.rc275995117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59385
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#discussion_r276101357
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e50f79a11084ffad61f2fc2b58fb5b7c7b10a6ca.
+> diff --git a/nixos/modules/services/networking/mptcp/default.nix b/nixos/modules/services/networking/mptcp/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +        "net.mptcp.mptcp_scheduler" = cfg.scheduler;
+> +        "net.mptcp.mptcp_path_manager" = cfg.pathManager;
+> +        "net.ipv4.tcp_congestion_control" = "olia";
+> +      };
+> +    }
+> +
+> +    (mkIf (!config.networking.networkmanager.enable) {
+> +      warnings = [ "You have `networkmanager` disabled. Expect things to break." ];
+
+because that's the only thing I use.
