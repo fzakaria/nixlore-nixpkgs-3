@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmapsi4: 0.5.0-alpha1 -> 0.4.80-20180430
-Date: Wed, 17 Apr 2019 07:49:13 +0000
-Message-ID: <59266.merged.1555487353@nixpkgs.nixlore.dev>
-In-Reply-To: <59266@nixpkgs.nixlore.dev>
-References: <59266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mptcp: multipath TCP module
+Date: Wed, 17 Apr 2019 07:49:40 +0000
+Message-ID: <59342.rc276117845@nixpkgs.nixlore.dev>
+In-Reply-To: <59342.rc276115890@nixpkgs.nixlore.dev>
+References: <59342@nixpkgs.nixlore.dev> <59342.rc276115890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59266
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#discussion_r276117845
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 569d94f611217dac9494a6bbd0c1eef685604552.
+> diff --git a/nixos/modules/services/networking/mptcp/mptcp_up_raw b/nixos/modules/services/networking/mptcp/mptcp_up_raw
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +set -ex
+> +
+> +STATUS=$2
+> +
+> +# TODO remove
+> +echo $PATH
+> +env > /tmp/if_up_env
+
+I still added the comment so it won't be forgotten.
