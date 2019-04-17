@@ -1,27 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/light: add control options
-Date: Wed, 17 Apr 2019 04:38:47 +0000
-Message-ID: <59742.rc276076524@nixpkgs.nixlore.dev>
-In-Reply-To: <59742.rc275968000@nixpkgs.nixlore.dev>
-References: <59742@nixpkgs.nixlore.dev> <59742.rc275968000@nixpkgs.nixlore.dev>
+Subject: Re: pycurl fails to build on nixos-unstable
+Date: Wed, 17 Apr 2019 04:39:45 +0000
+Message-ID: <59757.c483934210@nixpkgs.nixlore.dev>
+In-Reply-To: <59757@nixpkgs.nixlore.dev>
+References: <59757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59742#discussion_r276076524
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59757#issuecomment-483934210
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
-> @@ -17,11 +18,82 @@ in
-> [...]
->    config = mkIf cfg.enable {
->      environment.systemPackages = [ pkgs.light ];
->      services.udev.packages = [ pkgs.light ];
-> +
-> +    services.actkbd = mkIf cfg.mediaKeys.enable {
-> +      enable = true;
-> +      bindings = [
-> +        { keys = [ 224 ]; events = [ "key" "rep" ]; command = "${light} -U ${toString cfg.mediaKeys.step}"; }
+Meanwhile, for those with the problem, you can skip the tests via
+```
+        pycurl = pythonsuper.pycurl.overrideAttrs (oa: {
+          doCheck = false;
+          installCheckPhase = false;
+        });
 
-@grahamc What's the purpose of light module then? Also there is an inconsistency for laptop users. We have `sound.mediaKeys` but have no brightness keys control.
+```
