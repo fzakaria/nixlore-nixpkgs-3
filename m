@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: pkgsEmscripten: emscripten package set using cross toolchain
-Date: Wed, 17 Apr 2019 18:31:49 +0000
-Message-ID: <59784.c484209359@nixpkgs.nixlore.dev>
-In-Reply-To: <59784@nixpkgs.nixlore.dev>
-References: <59784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix another transient sig_on bug
+Date: Wed, 17 Apr 2019 18:39:12 +0000
+Message-ID: <59785.merged.1555526352@nixpkgs.nixlore.dev>
+In-Reply-To: <59785@nixpkgs.nixlore.dev>
+References: <59785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59784#issuecomment-484209359
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59785
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- It would also be good to update emscripten. I believe it's a little bit out of date.
+Merged into master as 40a84f0fa900647eb6e1888cd509cd723b51e953.
