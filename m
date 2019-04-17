@@ -1,23 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial WebAssembly/WASI cross-compilation support
-Date: Wed, 17 Apr 2019 17:05:29 +0000
-Message-ID: <56555.rc276343419@nixpkgs.nixlore.dev>
-In-Reply-To: <56555.rc276075891@nixpkgs.nixlore.dev>
-References: <56555@nixpkgs.nixlore.dev> <56555.rc276075891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [wip] Statically built Nix
+Date: Wed, 17 Apr 2019 19:02:03 +0000
+Message-ID: <56281.rc276389418@nixpkgs.nixlore.dev>
+In-Reply-To: <56281.patch.78bd45b92d06@nixpkgs.nixlore.dev>
+References: <56281@nixpkgs.nixlore.dev> <56281.patch.78bd45b92d06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555#discussion_r276343419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281#discussion_r276389418
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -299,6 +299,12 @@ stdenv.mkDerivation {
->        hardening_unsupported_flags+=" stackprotector fortify pie pic"
+> @@ -295,6 +295,10 @@ stdenv.mkDerivation {
+>        hardening_unsupported_flags+=" stackprotector fortify"
 >      ''
 >  
-> +    + optionalString targetPlatform.isWasm ''
-> +      hardening_unsupported_flags+=" stackprotector fortify pie pic"
+> +    + optionalString targetPlatform.isx86_32 ''
+> +      hardening_unsupported_flags+=" stackprotector"
 
-@matthewbauer Just like unwinding they all probably make no sense for WASM.
+This is temporary I assume?
