@@ -1,34 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Wed, 17 Apr 2019 02:13:13 +0000
-Message-ID: <58173.c483910230@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2019 08:11:10 +0000
+Message-ID: <58173.c483983587@nixpkgs.nixlore.dev>
 In-Reply-To: <58173@nixpkgs.nixlore.dev>
 References: <58173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#issuecomment-483910230
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#issuecomment-483983587
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for a new data point-- we also have `light` (which brillo forked)
-which you may want to try.
+That is very strange, I just built my system against this fork with `nixos-rebuild -I ~/nixpkgs switch` and added only `hardware.brillo.enable = true` and I get the following output:
+```
+brillo -A 5 -v 1 
+!ERR: src/file.c:191	file_read():	fopen: No such file or directory: '/home/alex/.cache/brillo/backlight.intel_backlight.mincap'
+```
+But my screen gets brighter.
 
-On Wed, 17 Apr 2019 01:01:04 +0000 (UTC), Aaron Andersen <notifications@github.com> wrote:
-> >     * I believe you are getting a permission denied as you don't have `services.udev.packages = [ brillo ];` in your `configuration.nix`. This should be set by the module but I don't know of a way to test modules without rebuilding my configuration off my local nixpkgs
->
-> I installed the brillo module that you have here. I also tried bumping the version down to 1.4.3 and same error.
-> ```
-> brillo -A 0.5 -v 1
-> !ERR: src/file.c:192    file_read():    fopen: No such file or directory: '/home/andersea/.cache/brillo/backlight.intel_backlight.mincap'
-> !ERR: src/file.c:163    file_open():    open: Permission denied: '/sys/class/backlight/intel_backlight/brightness'
-> !ERR: src/main.c:27     main(): Execution failed
-> ```
->
-> I feel like I'm doing something wrong?
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/58173#issuecomment-483897216Non-text part: text/html
+For the error above I am trying to get a fix upstream https://gitlab.com/cameronnemo/brillo/merge_requests/4
