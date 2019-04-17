@@ -1,15 +1,49 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome File manager doesn't work in 19.03
-Date: Wed, 17 Apr 2019 13:21:26 +0000
-Message-ID: <59772.c484087127@nixpkgs.nixlore.dev>
-In-Reply-To: <59772@nixpkgs.nixlore.dev>
-References: <59772@nixpkgs.nixlore.dev>
+Subject: perlPackages.libapreq2 does not install perl module
+Date: Wed, 17 Apr 2019 13:35:05 +0000
+Message-ID: <59773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59772#issuecomment-484087127
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59773
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm.  `nix-channel --update` and a `nixos-rebuild switch` seems to have fixed the issue.
+## Issue description
+The `perlPackages.libapreq2` package does not include the perl modules which are part of the upstream source code.
+
+The missing modules are:
+https://metacpan.org/source/ISAAC/libapreq2-2.13/glue/perl/lib/Apache2
+https://metacpan.org/source/ISAAC/libapreq2-2.13/glue/perl/xsbuilder/APR
+
+When building locally I see `./configure --enable-perl-glue ...` which leads me to believe the issue might be in the custom `installPhase`:
+```
+    installPhase = ''
+      mkdir $out
+      make install DESTDIR=$out
+      cp -r $out/${pkgs.apacheHttpd.dev}/. $out/.
+      cp -r $out/$out/. $out/.
+      rm -r $out/nix
+    '';
+```
+
+@volth do you have any ideas?
+
+### Steps to reproduce
+Install `perlPackages.libapreq2` and note there are no perl modules included.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 19.03.172205.ea497998e4b (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.03.172205.ea497998e4b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59773
