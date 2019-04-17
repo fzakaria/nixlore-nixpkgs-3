@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins-job-builder: 2.9.1 -> 2.10.0
-Date: Wed, 17 Apr 2019 17:59:31 +0000
-Message-ID: <59659.c484197833@nixpkgs.nixlore.dev>
-In-Reply-To: <59659@nixpkgs.nixlore.dev>
-References: <59659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update libimobiledevice packages, fix usbmuxd
+Date: Wed, 17 Apr 2019 18:05:56 +0000
+Message-ID: <59734.c484200168@nixpkgs.nixlore.dev>
+In-Reply-To: <59734@nixpkgs.nixlore.dev>
+References: <59734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59659#issuecomment-484197833
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59734#issuecomment-484200168
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: jenkins-job-builder is broken on staging-next.
+@Infinisil did you want another tester? Otherwise LGTM I'll merge.
