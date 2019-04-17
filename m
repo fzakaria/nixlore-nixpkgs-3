@@ -1,24 +1,25 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: use absolute predetermined path instead of heuristic
-Date: Wed, 17 Apr 2019 21:51:27 +0000
-Message-ID: <59766.rc276448404@nixpkgs.nixlore.dev>
-In-Reply-To: <59766.rc276443778@nixpkgs.nixlore.dev>
-References: <59766@nixpkgs.nixlore.dev> <59766.rc276443778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
+Date: Wed, 17 Apr 2019 21:54:14 +0000
+Message-ID: <59731.rc276449210@nixpkgs.nixlore.dev>
+In-Reply-To: <59731.rc276083437@nixpkgs.nixlore.dev>
+References: <59731@nixpkgs.nixlore.dev> <59731.rc276083437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59766#discussion_r276448404
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731#discussion_r276449210
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-> @@ -108,6 +108,10 @@ in
->  
->          mkdir -p $out/share/pixmaps
->          cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
-> +
-> +        # Override the previously determined VSCODE_PATH with the one we know to be correct
-> +        sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" $out/bin/code
+> diff --git a/nixos/tests/ejabberd.nix b/nixos/tests/ejabberd.nix
+> @@ -0,0 +1,303 @@
+> +import ./make-test.nix {
+> +  name = "ejabberd";
+> +  nodes = {
+> +    client = { nodes, pkgs, ... }: {
+> +      environment.systemPackages = let
+> +        sendMessage = pkgs.writeScriptBin "send-message" ''
+> +          #!/usr/bin/env python3
 
-See #59798.
+How about something like this?
