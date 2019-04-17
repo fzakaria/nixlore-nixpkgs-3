@@ -1,17 +1,15 @@
-From: "maxkrieger" <maxkrieger@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode: No such file or directory with User Env
-Date: Wed, 17 Apr 2019 16:50:28 +0000
-Message-ID: <59725.c484171987@nixpkgs.nixlore.dev>
-In-Reply-To: <59725@nixpkgs.nixlore.dev>
-References: <59725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] binutils, build-fhs-userenv: make use of ld fallback
+Date: Wed, 17 Apr 2019 16:52:53 +0000
+Message-ID: <59595.c484172843@nixpkgs.nixlore.dev>
+In-Reply-To: <59595@nixpkgs.nixlore.dev>
+References: <59595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59725#issuecomment-484171987
-X-GitHub-Login: maxkrieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59595#issuecomment-484172843
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feels like a recurring design issue in Nix from personal experience. A similar situation for me is occurring with my LaTeX path interacting with Anki in #59091. Are there any broader discussions about conflicts between environments being at odds with reproducibility and declarativeness? What's the heuristic for solving issues where packages launch *perfectly fine* in `nix-shell`, and fail in `nix-env`?
-
-@Synthetica9 thanks, will try soon--probably tomorrow.
+Yes let's upstream that. Now, I might still want to ban all sorts of ambient authority at build time, be it config files or environment variables, but it just seems inconsistent on upstream's to make one only file controlled when the other isn't.
