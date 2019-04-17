@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtranslator: init at 3.32.0
-Date: Wed, 17 Apr 2019 00:40:04 +0000
-Message-ID: <59746.rc276043039@nixpkgs.nixlore.dev>
-In-Reply-To: <59746.rc276033140@nixpkgs.nixlore.dev>
-References: <59746@nixpkgs.nixlore.dev> <59746.rc276033140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.yapf: 0.26.0 -> 0.27.0
+Date: Wed, 17 Apr 2019 00:45:58 +0000
+Message-ID: <59682.merged.1555461958@nixpkgs.nixlore.dev>
+In-Reply-To: <59682@nixpkgs.nixlore.dev>
+References: <59682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59746#discussion_r276043039
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59682
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/gtranslator/default.nix b/pkgs/tools/text/gtranslator/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  buildInputs = [
-> +    libxml2
-> +    glib
-> +    gtk3
-> +    gtksourceview4
-> +    libgda
-> +    gspell
-> +    gnome3.gsettings-desktop-schemas
-
-https://github.com/NixOS/nixpkgs/pull/59750 :smile:
+Merged into master as d32b5e57609eb6f5214f87d5a95622468289c864.
