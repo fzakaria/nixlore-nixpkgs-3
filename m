@@ -1,87 +1,102 @@
-From: "Enno Lohmeier" <enno@nerdworks.de>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] prometheus: add tls_config
-Date: Wed, 17 Apr 2019 11:32:08 +0000
-Message-ID: <59769.patch.47139454e440@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/prometheus: add `ec2_sd_configs` section to `scrape_configs`
+Date: Wed, 17 Apr 2019 11:32:09 +0000
+Message-ID: <59769.patch.67d1bcbf97da@nixpkgs.nixlore.dev>
 In-Reply-To: <59769@nixpkgs.nixlore.dev>
 References: <59769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59769/commits/47139454e44038953cc99ea9e36a98350c4bb351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59769/commits/67d1bcbf97dac7241f39acdac5a7118e0f6f433d
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da7aeb1b7d24eb166201aa186092e1e2907a3b50)
+(cherry picked from commit ad7e232f88da63802544a4b473185a5589fd9a74)
 ---
- .../monitoring/prometheus/default.nix         | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ .../monitoring/prometheus/default.nix         | 65 +++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
 diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index 25385be97043..0d73551dc071 100644
+index 0d73551dc071..41519fe548fe 100644
 --- a/nixos/modules/services/monitoring/prometheus/default.nix
 +++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -237,6 +237,14 @@ let
-           Optional http login credentials for metrics scraping.
+@@ -277,6 +277,14 @@ let
+           List of labeled target groups for this job.
          '';
        };
-+      tls_config = mkOption {
-+        type = types.nullOr promTypes.tls_config;
-+        default = null;
-+        apply = x: mapNullable _filter x;
++      ec2_sd_configs = mkOption {
++        type = types.listOf promTypes.ec2_sd_config;
++        default = [];
++        apply = x: map _filter x;
 +        description = ''
-+          Configures the scrape request's TLS settings.
++          List of EC2 service discovery configurations.
 +        '';
 +      };
-       dns_sd_configs = mkOption {
-         type = types.listOf promTypes.dns_sd_config;
+       relabel_configs = mkOption {
+         type = types.listOf promTypes.relabel_config;
          default = [];
-@@ -431,6 +439,48 @@ let
+@@ -306,6 +314,63 @@ let
      };
    };
  
-+  promTypes.tls_config = types.submodule {
++  promTypes.ec2_sd_config = types.submodule {
 +    options = {
-+      ca_file = mkOption {
++      region = mkOption {
++        type = types.str;
++        description = ''
++          The AWS Region.
++        '';
++      };
++      access_key = mkOption {
 +        type = types.nullOr types.str;
 +        default = null;
 +        description = ''
-+          CA certificate to validate API server certificate with.
++          The AWS API key id. If blank, the environment variable
++          `AWS_ACCESS_KEY_ID` is used.
 +        '';
 +      };
-+      cert_file = mkOption {
++      secret_key = mkOption {
 +        type = types.nullOr types.str;
 +        default = null;
 +        description = ''
-+          Certificate file for client cert authentication to the server.
++          The AWS API key secret. If blank, the environment variable
++          `AWS_SECRET_ACCESS_KEY` is used.
 +        '';
 +      };
-+      key_file = mkOption {
++      profile = mkOption {
 +        type = types.nullOr types.str;
 +        default = null;
 +        description = ''
-+          Key file for client cert authentication to the server.
++          Named AWS profile used to connect to the API.
 +        '';
 +      };
-+      server_name = mkOption {
++      role_arn = mkOption {
 +        type = types.nullOr types.str;
 +        default = null;
 +        description = ''
-+          ServerName extension to indicate the name of the server.
-+          http://tools.ietf.org/html/rfc4366#section-3.1
++          AWS Role ARN, an alternative to using AWS API keys.
 +        '';
 +      };
-+      insecure_skip_verify = mkOption {
-+        type = types.bool;
-+        default = false;
++      refresh_interval = mkOption {
++        type = types.nullOr types.str;
++        default = null;
 +        description = ''
-+          Disable validation of the server certificate.
++          Refresh interval to re-read the instance list.
++        '';
++      };
++      port = mkOption {
++        type = types.int;
++        default = 80;
++        description = ''
++          The port to scrape metrics from. If using the public IP
++          address, this must instead be specified in the relabeling
++          rule.
 +        '';
 +      };
 +    };
 +  };
 +
-+ 
- in {
-   options = {
-     services.prometheus = {
+   promTypes.dns_sd_config = types.submodule {
+     options = {
+       names = mkOption {
