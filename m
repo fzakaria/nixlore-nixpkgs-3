@@ -1,20 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: 0.0.20190123 -> 0.0.20190406 [backport 19.03]
-Date: Wed, 17 Apr 2019 07:53:14 +0000
-Message-ID: <59762.c483977854@nixpkgs.nixlore.dev>
-In-Reply-To: <59762@nixpkgs.nixlore.dev>
-References: <59762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonmail: 1.1.3 -> 1.1.4
+Date: Wed, 17 Apr 2019 08:48:54 +0000
+Message-ID: <59763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59762#issuecomment-483977854
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59763
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do not merge yet. Breaks on all kernels:
-```
-mnlg.c:16:10: fatal error: libmnl/libmnl.h: No such file or directory
- #include <libmnl/libmnl.h>
-          ^~~~~~~~~~~~~~~~~
-```
+###### Motivation for this change
+Update to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59763
+base-commit: 569d94f611217dac9494a6bbd0c1eef685604552
