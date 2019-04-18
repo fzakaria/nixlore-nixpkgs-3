@@ -1,35 +1,67 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pandoc-imagine: init at unstable-2018-11-19
-Date: Thu, 18 Apr 2019 06:52:56 +0000
-Message-ID: <59816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pandoc-imagine: init at unstable-2018-11-19
+Date: Thu, 18 Apr 2019 06:52:57 +0000
+Message-ID: <59816.patch.3fba87fb5bba@nixpkgs.nixlore.dev>
+In-Reply-To: <59816@nixpkgs.nixlore.dev>
+References: <59816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59816/commits/3fba87fb5bba9a273071bfb5988dfd32a2a3cdbe
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There exists a released version, but it's more than a year behind the latest master.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/pandoc-imagine/default.nix | 28 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/misc/pandoc-imagine/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59816
-base-commit: 759b542e5a060ba24563dd7aa9a1d4ab7b1154c5
+diff --git a/pkgs/tools/misc/pandoc-imagine/default.nix b/pkgs/tools/misc/pandoc-imagine/default.nix
+new file mode 100644
+index 000000000000..3fecd15f6818
+--- /dev/null
++++ b/pkgs/tools/misc/pandoc-imagine/default.nix
+@@ -0,0 +1,28 @@
++{ fetchFromGitHub, buildPythonApplication, lib, pandocfilters, six }:
++
++buildPythonApplication rec {
++  pname = "pandoc-imagine";
++  version = "unstable-2018-11-19";
++
++  src = fetchFromGitHub {
++    repo = "imagine";
++    owner = "hertogp";
++    rev = "cc9be85";
++    sha256 = "0iksh9081g488yfjzd24bz4lm1nrrjamph1vynx3imrcfgyq7nsb";
++  };
++
++  propagatedBuildInputs = [ pandocfilters six ];
++
++  # No tests in archive
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = src.meta.homepage;
++    description = ''
++      A pandoc filter that will turn code blocks tagged with certain classes
++      into images or ASCII art
++    '';
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ synthetica ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51795f5f23fb..b5e5d7a4e514 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4628,6 +4628,8 @@ in
+ 
+   pa_applet = callPackage ../tools/audio/pa-applet { };
+ 
++  pandoc-imagine = python3Packages.callPackage ../tools/misc/pandoc-imagine { };
++
+   pasystray = callPackage ../tools/audio/pasystray { };
+ 
+   phash = callPackage ../development/libraries/phash { };
