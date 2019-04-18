@@ -1,36 +1,48 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] steam: fix steamrt trying to use a missing setup.sh
-Date: Thu, 18 Apr 2019 09:42:00 +0000
-Message-ID: <59822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: fix steamrt trying to use a missing setup.sh (#59326)
+Date: Thu, 18 Apr 2019 09:42:01 +0000
+Message-ID: <59822.patch.595da06f6987@nixpkgs.nixlore.dev>
+In-Reply-To: <59822@nixpkgs.nixlore.dev>
+References: <59822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59822/commits/595da06f6987231ff072aef216644e82da6c2949
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+I was getting the following error after a Steam update:
 
-Backport #59326
-Try to fix steam on 19.03. I haven't actually tested it on 19.03, but I believe it should work just fine.
+    internal error: /steamrt/setup.sh is missing, this runtime is invalid or corrupted
 
-###### Things done
+The script is used to put things on PATH but it doesn't seem we need to do that.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 098cf3b348a282321b5f117cf22d71cf04ad12d9)
 ---
+ pkgs/games/steam/chrootenv.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59822
-base-commit: 6866a74a851a56206069944f647f51c5309bdf4f
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index 4661cf7d8035..598ddc485630 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -35,6 +35,10 @@ let
+   ldPath = map (x: "/steamrt/${steam-runtime-wrapped.arch}/" + x) steam-runtime-wrapped.libs
+            ++ lib.optionals (steam-runtime-wrapped-i686 != null) (map (x: "/steamrt/${steam-runtime-wrapped-i686.arch}/" + x) steam-runtime-wrapped-i686.libs);
+ 
++  setupSh = writeScript "setup.sh" ''
++    #!${runtimeShell}
++  '';
++
+   runSh = writeScript "run.sh" ''
+     #!${runtimeShell}
+     runtime_paths="${lib.concatStringsSep ":" ldPath}"
+@@ -168,6 +172,7 @@ in buildFHSUserEnv rec {
+       ln -s ../lib32/steam-runtime steamrt/${steam-runtime-wrapped-i686.arch}
+     ''}
+     ln -s ${runSh} steamrt/run.sh
++    ln -s ${setupSh} steamrt/setup.sh
+   '' else ''
+     ln -s /usr/lib/libbz2.so usr/lib/libbz2.so.1.0
+     ${lib.optionalString (steam-runtime-wrapped-i686 != null) ''
