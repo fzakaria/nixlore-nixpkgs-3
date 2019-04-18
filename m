@@ -1,36 +1,37 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam runtime does not build
-Date: Thu, 18 Apr 2019 18:47:21 +0000
-Message-ID: <59851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Memcached: update packages
+Date: Thu, 18 Apr 2019 18:48:29 +0000
+Message-ID: <59852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59851
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59852
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Update packages:
+- memcached to 1.5.13
+- php-memcached to 3.1.3
 
-The Steam runtime has been updated, so the old packages are unable to be fetched and return 404 errors.
+cc @etu
 
-### Steps to reproduce
+###### Things done
 
-Attempt to install Steam while on the unstable channel.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.7, NixOS, 19.09pre175916.1fc591f9a5b (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.09pre175916.1fc591f9a5b"`
- - channels(dmitry): `"nixos-19.09pre173080.1222e289b50"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59851
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59852
+base-commit: 8bb785c3b1a26d303eaedfd8a8ed872646ca34e7
