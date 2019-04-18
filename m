@@ -1,42 +1,123 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pantheon.elementary-music: 5.0.3 -> 5.0.4
-Date: Thu, 18 Apr 2019 16:04:50 +0000
-Message-ID: <59841.patch.5aa4a8dd0ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] lightlocker: 1.8.0 -> 1.9.0
+Date: Thu, 18 Apr 2019 16:04:51 +0000
+Message-ID: <59841.patch.d62e3c806fd2@nixpkgs.nixlore.dev>
 In-Reply-To: <59841@nixpkgs.nixlore.dev>
 References: <59841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59841/commits/5aa4a8dd0ac5c37177eee2df6ca6b7e5707f41d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59841/commits/d62e3c806fd2619d68aa4f2d61d61114263681df
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/music/releases/tag/5.0.4
-(cherry picked from commit 5dc1b85f3fc4251b135e1d8bf71e1d4ef5ccd35e)
----
- pkgs/desktops/pantheon/apps/elementary-music/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* meson!
+* enabled UPower functionality
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
-index 7b374236a120..78ddeb6e6d90 100644
---- a/pkgs/desktops/pantheon/apps/elementary-music/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
-@@ -7,7 +7,7 @@
+https://github.com/the-cavalry/light-locker/releases/tag/v1.9.0
+(cherry picked from commit 26463d07368df63a638e6f5ad63fd0e663c5b8f1)
+---
+ .../screensavers/light-locker/default.nix     | 67 ++++++++++++-------
+ 1 file changed, 44 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/light-locker/default.nix b/pkgs/misc/screensavers/light-locker/default.nix
+index f38851d6fa0c..dc3f87b1f2be 100644
+--- a/pkgs/misc/screensavers/light-locker/default.nix
++++ b/pkgs/misc/screensavers/light-locker/default.nix
+@@ -1,43 +1,64 @@
+ { stdenv
+ , fetchFromGitHub
+-, which
+-, xfce
+-, glib
++, meson
++, ninja
+ , pkgconfig
+-, libX11
+-, libXScrnSaver
+-, libXxf86misc
+ , gtk3
++, glib
++, intltool
+ , dbus-glib
++, libX11
++, libXScrnSaver
++, libXxf86vm
++, libXext
+ , systemd
++, pantheon
+ , wrapGAppsHook
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "music";
--  version = "5.0.3";
-+  version = "5.0.4";
+-  name = "${basename}-${version}";
+-  basename = "light-locker";
+-  version = "1.8.0";
++  pname = "light-locker";
++  version = "1.9.0";
++
++  outputs = [ "out" "man" ];
  
-   name = "elementary-${pname}-${version}";
- 
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "0qbny4484kr7lihg54rbhfwah9k43iivk3rivfvn7i5w66vn5spl";
-+    sha256 = "02qjsf9xnfh043xbls9mll2r1wcdvclw60x8wysv12rhbm90gwvp";
+   src = fetchFromGitHub {
+     owner = "the-cavalry";
+-    repo = basename;
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "1zsafc10bmliknf12h3mgy7f73lvgph0q0wkaqp42iagmw11yaj8";
++    sha256 = "1z5lcd02gqax65qc14hj5khifg7gr53zy3s5i6apba50lbdlfk46";
    };
  
-   passthru = {
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ which xfce.xfce4-dev-tools glib systemd
+-                  libX11 libXScrnSaver libXxf86misc gtk3 dbus-glib wrapGAppsHook ];
++  nativeBuildInputs = [
++    intltool
++    meson
++    ninja
++    pkgconfig
++  ];
+ 
+-  preConfigure = ''
+-    ./autogen.sh
+-  '';
++  buildInputs = [
++    dbus-glib
++    glib
++    gtk3
++    libX11
++    libXScrnSaver
++    libXext
++    libXxf86vm
++    systemd
++    wrapGAppsHook
++  ];
+ 
+-  configureFlags = [ "--with-xf86gamma-ext" "--with-mit-ext"
+-                     "--with-dpms-ext" "--with-systemd"
+-                     # ConsoleKit and UPower were dropped in favor
+-                     # of systemd replacements
+-                     "--without-console-kit" "--without-upower" ];
++  mesonFlags = [
++    "-Dmit-ext=true"
++    "-Ddpms-ext=true"
++    "-Dxf86gamma-ext=true"
++    "-Dsystemd=true"
++    "-Dupower=true"
++    "-Dlate-locking=true"
++    "-Dlock-on-suspend=true"
++    "-Dlock-on-lid=true"
++    "-Dgsettings=true"
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/the-cavalry/light-locker;
+@@ -52,7 +73,7 @@ stdenv.mkDerivation rec {
+       ConsoleKit/UPower or logind/systemd.
+     '';
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ obadz ];
++    maintainers = with maintainers; [ obadz ] ++ pantheon.maintainers;
+     platforms = platforms.linux;
+   };
+ }
