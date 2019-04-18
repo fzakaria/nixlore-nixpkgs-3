@@ -1,32 +1,35 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unity3d webgl build module error.
-Date: Thu, 18 Apr 2019 11:51:38 +0000
-Message-ID: <59830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Backport "nixos/prometheus: refactored & added more missing options" to release 19.03
+Date: Thu, 18 Apr 2019 11:54:23 +0000
+Message-ID: <59831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59830
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59831
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-building webgl..
-occur wasm & clang error.
+###### Motivation for this change
 
-welll build good in ubuntu.
+I would like to use the improvements in https://github.com/NixOS/nixpkgs/pull/59828 on `release-19.03`.
 
+###### Things done
 
-### Steps to reproduce
-unity-hub too. same problem
-
-## Technical details
-# installed package list
-unity3d
-emscripten emscriptenPackages.json_c emscriptenPackages.libxml2 emscriptenPackages.xmlmirror emscriptenPackages.zlib emscriptenfastcomp
-ncurses ncurses6 ncurses5
-cquery
-gnome2.GConf
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59830
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59831
+base-commit: bcd5fe64712479e587ff51682bcc6185b90e3f75
