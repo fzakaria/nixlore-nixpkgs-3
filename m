@@ -1,17 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ship usual Python packages with QGIS
-Date: Thu, 18 Apr 2019 21:25:43 +0000
-Message-ID: <59842.c484695135@nixpkgs.nixlore.dev>
-In-Reply-To: <59842@nixpkgs.nixlore.dev>
-References: <59842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: 1.1.101.6 -> 1.1.106
+Date: Thu, 18 Apr 2019 21:26:23 +0000
+Message-ID: <59850.c484695302@nixpkgs.nixlore.dev>
+In-Reply-To: <59850@nixpkgs.nixlore.dev>
+References: <59850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-484695135
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59850#issuecomment-484695302
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, no hurry.
-
-I may give it a try myself meanwhile.
+Thanks!
