@@ -1,37 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcpcd: 7.1.1 -> 7.2.0
-Date: Thu, 18 Apr 2019 02:41:00 +0000
-Message-ID: <59807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcpcd: 7.1.1 -> 7.2.0
+Date: Thu, 18 Apr 2019 02:41:01 +0000
+Message-ID: <59807.patch.a7ac9613669d@nixpkgs.nixlore.dev>
+In-Reply-To: <59807@nixpkgs.nixlore.dev>
+References: <59807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59807/commits/a7ac9613669dd8c0931e2cacfb425b7dc98c1a03
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://roy.marples.name/blog/dhcpcd-7-2-0-released
-
-D'oh there's a test to run that I haven't checked yet!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dhcpcd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59807
-base-commit: 5b7f58701c9c3a92e8307d825580166e54a2e25d
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index 04652ea868d0..47ed55f914cf 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   # when updating this to >=7, check, see previous reverts:
+   # nix-build -A nixos.tests.networking.scripted.macvlan.x86_64-linux nixos/release-combined.nix
+-  name = "dhcpcd-7.1.1";
++  name = "dhcpcd-7.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://roy/dhcpcd/${name}.tar.xz";
+-    sha256 = "0h94g5nl9bg3x3qaajqaz6izl6mlvyjgp93nifnlfb7r7n3j8yd2";
++    sha256 = "0hmjxix7jmbbzgjw8chxgp6kzmwf5sxdimb35i1cnsm830rmbzsz";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
