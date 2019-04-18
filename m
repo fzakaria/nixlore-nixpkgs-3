@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Long term reproducibility, archival
-Date: Thu, 18 Apr 2019 15:25:01 +0000
-Message-ID: <55588.c484560415@nixpkgs.nixlore.dev>
-In-Reply-To: <55588@nixpkgs.nixlore.dev>
-References: <55588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lektor: 2.3 -> 3.1.3
+Date: Thu, 18 Apr 2019 19:17:46 +0000
+Message-ID: <55818.c484650494@nixpkgs.nixlore.dev>
+In-Reply-To: <55818@nixpkgs.nixlore.dev>
+References: <55818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55588#issuecomment-484560415
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55818#issuecomment-484650494
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use case https://www.youtube.com/watch?v=Ee8k97Rx3DA (NixCon 2018, Chris Burr - Nix for software deployment in high energy physics)
+Superseded by #59353
