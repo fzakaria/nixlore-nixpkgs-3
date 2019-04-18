@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-remote: use buildPythonApplication
-Date: Wed, 17 Apr 2019 07:40:02 +0000
-Message-ID: <54717.c483973912@nixpkgs.nixlore.dev>
-In-Reply-To: <54717@nixpkgs.nixlore.dev>
-References: <54717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: 8.6 -> 8.7
+Date: Thu, 18 Apr 2019 20:50:46 +0000
+Message-ID: <54690.merged.1555620646@nixpkgs.nixlore.dev>
+In-Reply-To: <54690@nixpkgs.nixlore.dev>
+References: <54690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54717#issuecomment-483973912
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54690
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not really seems to advertise itself as a library so but a command-line application. This means the API is probably not stable.
+Merged into master as 0fdd79d0dd3875ee8b02e200afc1305fbaa5b5fd.
