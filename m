@@ -1,18 +1,26 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mysql-workbench complains about missing org.freedesktop.secrets service
-Date: Thu, 18 Apr 2019 12:45:21 +0000
-Message-ID: <59833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Prodigal: init at 2.6.3
+Date: Thu, 18 Apr 2019 13:09:55 +0000
+Message-ID: <59834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59833
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59834
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to come back and elaborate on this later but a workaround seems to be to also get gnome3.gnome-keyring and run the daemon (in the foreground?) with `-s -f`. 
+###### Motivation for this change
 
-Unrelated issue?: later when actually trying to connect to a MariaDB 10 the whole thing segfaults for me. A further possible workaround seems to be to try using something like dbeaver or squirrel-sql.
+Prodigal is widely used in bioinformatics.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59833
+GitHub: https://github.com/NixOS/nixpkgs/pull/59834
+base-commit: 9eb1bd0e6fce15b322418ff8e5fa4b7fdafd9fa7
