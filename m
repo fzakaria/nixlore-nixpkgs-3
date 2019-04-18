@@ -1,12 +1,12 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add Jellyfin module
-Date: Thu, 18 Apr 2019 07:46:21 +0000
-Message-ID: <59465.rc276550679@nixpkgs.nixlore.dev>
-In-Reply-To: <59465.rc276324807@nixpkgs.nixlore.dev>
-References: <59465@nixpkgs.nixlore.dev> <59465.rc276324807@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2019 07:46:36 +0000
+Message-ID: <59465.rc276550750@nixpkgs.nixlore.dev>
+In-Reply-To: <59465.rc276324964@nixpkgs.nixlore.dev>
+References: <59465@nixpkgs.nixlore.dev> <59465.rc276324964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#discussion_r276550679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#discussion_r276550750
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +        Restart = "on-failure";
+> +        group = cfg.group;
+> +        uid = config.ids.uids.jellyfin;
 > +      };
 > +    };
 > +
-> +    users.users = mkIf (cfg.user == "jellyfin") {
+> +    users.groups = mkIf (cfg.group == "jellyfin") {
 > +      jellyfin = {
-> +        group = cfg.group;
-> +        uid = config.ids.uids.jellyfin;
+> +        gid = config.ids.gids.jellyfin;
 
-If the UID/GID changes across rebuilds, the data/cache directory won't be readable by Jellyfin
+See [above](https://github.com/NixOS/nixpkgs/pull/59465/files#r276550679)
