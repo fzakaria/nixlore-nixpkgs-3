@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pango: make x11 optional, disabled on darwin
-Date: Thu, 18 Apr 2019 07:41:30 +0000
-Message-ID: <57685.merged.1555573290@nixpkgs.nixlore.dev>
-In-Reply-To: <57685@nixpkgs.nixlore.dev>
-References: <57685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: 2.3.3 -> 2.4.0
+Date: Thu, 18 Apr 2019 11:55:21 +0000
+Message-ID: <57669.c484473355@nixpkgs.nixlore.dev>
+In-Reply-To: <57669@nixpkgs.nixlore.dev>
+References: <57669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57685
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57669#issuecomment-484473355
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b7a41a280f6172c13e9dc3f5d6fe499c9f898c0c.
+@lheckemann shouldn't this be backported to 18.09 too or has the release of 19.03 ended support for the 18.09?
