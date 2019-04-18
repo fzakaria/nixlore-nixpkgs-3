@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set CMAKE_CROSSCOMPILING and CMAKE_SYSTEM_NAME when cross compiling with cmake
-Date: Sun, 14 Apr 2019 11:45:54 +0000
-Message-ID: <25477.c482955981@nixpkgs.nixlore.dev>
-In-Reply-To: <25477@nixpkgs.nixlore.dev>
-References: <25477@nixpkgs.nixlore.dev>
+Subject: Re: nginx serving nix store paths sets last-modified header to unix+1 timestamp
+Date: Thu, 18 Apr 2019 09:41:51 +0000
+Message-ID: <25485.closed.1555580511@nixpkgs.nixlore.dev>
+In-Reply-To: <25485@nixpkgs.nixlore.dev>
+References: <25485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25477#issuecomment-482955981
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25485
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed.
