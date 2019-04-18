@@ -1,40 +1,36 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-loader: 1.1.101.6 -> 1.1.106
-Date: Thu, 18 Apr 2019 18:46:37 +0000
-Message-ID: <59850.patch.28846204c238@nixpkgs.nixlore.dev>
-In-Reply-To: <59850@nixpkgs.nixlore.dev>
-References: <59850@nixpkgs.nixlore.dev>
+Subject: Steam runtime does not build
+Date: Thu, 18 Apr 2019 18:47:21 +0000
+Message-ID: <59851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59850/commits/28846204c238e2bc4d9ce48167f58fb6a0903ce9
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59851
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vulkan-loader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index 04266361ea52..7d53065ba324 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -2,7 +2,7 @@
- , xlibsWrapper, libxcb, libXrandr, libXext, wayland, libGL_driver }:
- 
- let
--  version = "1.1.101.0";
-+  version = "1.1.106";
- in
- 
- assert version == vulkan-headers.version;
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Loader";
-     rev = "sdk-${version}";
--    sha256 = "0x891bha9mlsh4cvq59d1qnb4fnalwf6ml2b9y221cr7hikilamw";
-+    sha256 = "0zhrwj1gi90x2w8gaaaw5h4b969a8gfy244kn0drrplhhb1nqz3b";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+The Steam runtime has been updated, so the old packages are unable to be fetched and return 404 errors.
+
+### Steps to reproduce
+
+Attempt to install Steam while on the unstable channel.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.7, NixOS, 19.09pre175916.1fc591f9a5b (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.09pre175916.1fc591f9a5b"`
+ - channels(dmitry): `"nixos-19.09pre173080.1222e289b50"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59851
