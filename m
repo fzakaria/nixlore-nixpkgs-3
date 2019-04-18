@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Thu, 18 Apr 2019 09:41:51 +0000
-Message-ID: <48337.merged.1555580511@nixpkgs.nixlore.dev>
-In-Reply-To: <48337@nixpkgs.nixlore.dev>
-References: <48337@nixpkgs.nixlore.dev>
+Subject: Re: `vulkan-loader` doesn't build and breaks nixos-19.03pre155110.60ae563293e
+Date: Thu, 18 Apr 2019 15:06:12 +0000
+Message-ID: <48311.c484548292@nixpkgs.nixlore.dev>
+In-Reply-To: <48311@nixpkgs.nixlore.dev>
+References: <48311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48311#issuecomment-484548292
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bc23f31d29138f09db6af52708a9b8b64deec64.
+This is back today on the most recent `nixos-unstable-small`.
