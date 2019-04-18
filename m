@@ -1,35 +1,39 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] More gnome 3.32.1
-Date: Thu, 18 Apr 2019 11:48:34 +0000
-Message-ID: <59829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnome3.polari: 3.32.0 -> 3.32.1
+Date: Thu, 18 Apr 2019 11:48:35 +0000
+Message-ID: <59829.patch.eb725c364f62@nixpkgs.nixlore.dev>
+In-Reply-To: <59829@nixpkgs.nixlore.dev>
+References: <59829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59829/commits/eb725c364f625387b3ccbb49f55f8e62ad49ab0e
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some more gnome 3.32.1 updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/polari/blob/3.32.1/NEWS
 ---
+ pkgs/desktops/gnome-3/apps/polari/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59829
-base-commit: 99930cadb46c5256a90dd50a050a3f40f1c35663
+diff --git a/pkgs/desktops/gnome-3/apps/polari/default.nix b/pkgs/desktops/gnome-3/apps/polari/default.nix
+index d48c59b093dc..1497302219af 100644
+--- a/pkgs/desktops/gnome-3/apps/polari/default.nix
++++ b/pkgs/desktops/gnome-3/apps/polari/default.nix
+@@ -5,13 +5,13 @@
+ 
+ let
+   pname = "polari";
+-  version = "3.32.0";
++  version = "3.32.1";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1jq1xvk9a05x37g9w349f5q069cvg5lfbhxj88gpbnf4fyndnr70";
++    sha256 = "0z2dxj1hd798jn79y9a7lkb77lm8l7y5fsqh9g6lbr7pnmg559yk";
+   };
+ 
+   propagatedUserEnvPkgs = [ telepathy-idle telepathy-logger ];
