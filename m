@@ -1,18 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kodi v18 with InputStream Adaptive
-Date: Sun, 14 Apr 2019 22:14:11 +0000
-Message-ID: <49445.c483062860@nixpkgs.nixlore.dev>
-In-Reply-To: <49445@nixpkgs.nixlore.dev>
-References: <49445@nixpkgs.nixlore.dev>
+Subject: Re: Stage 1 boot script does not recognize existing init
+Date: Thu, 18 Apr 2019 15:59:09 +0000
+Message-ID: <49519.closed.1555603149@nixpkgs.nixlore.dev>
+In-Reply-To: <49519@nixpkgs.nixlore.dev>
+References: <49519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49445#issuecomment-483062860
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49519
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cpages I found an issue with `inputstream-adaptive` when I tried to load the Netflix plugin.
-> Error Contents: No module named Cryptodome.Random
-
-Looks like `python2Packages.pycryptodomex` is required.
+Closed.
