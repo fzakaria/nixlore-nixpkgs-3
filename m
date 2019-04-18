@@ -1,35 +1,19 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
-Date: Sat, 13 Apr 2019 16:02:12 +0000
-Message-ID: <21403.c482827518@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2019 13:29:53 +0000
+Message-ID: <21403.c484509078@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-482827518
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-484509078
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really like the idea of being able to define a partition table in Nix. However, this PR is quite huge and hard to get up-to-date. Overwhelming to for me (and probably others) to help out.
+@bobvanderlinden: I think most of the dependencies should already be in nixpkgs, so only the most direct dependencies should be left after a rebase. Also, most of the patches should already be applied upstream.
 
-Could we somehow split this PR up?
+The main hurdles I had previously, were with `blivet` itself and while the upstream project has a comprehensive test suite, they apparently didn't run it and tests were failing even on release versions on their side. However, this should have changed and they should now actually run the test suite on their side, which makes it easier for us to distinguish whether a test failure is our fault.
 
-Introducing packages can already be done. Would it make sense to have PRs for:
-
-* `mpathconf`
-* `pocketlint`
-* `libbytesize`
-* `volume_key`
-* `libblockdev`
-
-There are also quite a few patches in here. Would it make sense to propose those upstream already? In particular:
-
-* `blivet`
-* `libblockdevice`
-* `parted`
-
-We can then introduce `nixpart` as a separate package. Then introduce the NixOS options with tests.
-
-If you think it's a good idea, defining which steps can be taken would be a good idea. After that it's easier to delegate where there is lack of time.
+Sorry for not getting to that earlier, I'll try to do a rebase and check whether things got better before May the 5th 2019. If not I'll report back here.
