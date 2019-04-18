@@ -1,15 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] gnome3.tracker: 2.1.6 -> 2.1.8
-Date: Thu, 18 Apr 2019 10:41:21 +0000
-Message-ID: <59788.c484447807@nixpkgs.nixlore.dev>
-In-Reply-To: <59788@nixpkgs.nixlore.dev>
-References: <59788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] parity: 2.3 -> 2.4
+Date: Thu, 18 Apr 2019 10:41:29 +0000
+Message-ID: <59826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59788#issuecomment-484447807
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59826
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Characters issue is caused by the same thing https://github.com/NixOS/nixpkgs/issues/31168 is – the entry point is in `/share`, so if we wrap the `/bin` executable, it will not apply to the service or search provider, and what is more, it will break the gresource lookup (as described in the issue, scripts on Linux do not respect `-a` argument of `exec`). For that reason we would also need to change the JS file like in https://github.com/jtojnar/nixpkgs/commit/910d8e49c355308778998f5bbca33e542d8cedce (the files were renamed, but it should work with minor tweaks), or do what Polari does: https://gitlab.gnome.org/GNOME/gnome-characters/issues/29.
+###### Motivation for this change
+
+Upgrade to latest version of [parity-ethereum](https://github.com/paritytech/parity-ethereum/releases).
+
+WARNING: https://github.com/NixOS/nixpkgs/pull/57017 should be merge before this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59826
+base-commit: 640fd927091d399062098079c5987cb0693d0d69
