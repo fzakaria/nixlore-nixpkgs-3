@@ -1,123 +1,65 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] lightlocker: 1.8.0 -> 1.9.0
-Date: Thu, 18 Apr 2019 16:04:51 +0000
-Message-ID: <59841.patch.d62e3c806fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pantheon.elementary-photos: fix issue introduced in elementary/photos#498
+Date: Thu, 18 Apr 2019 16:04:52 +0000
+Message-ID: <59841.patch.47d290ff61cf@nixpkgs.nixlore.dev>
 In-Reply-To: <59841@nixpkgs.nixlore.dev>
 References: <59841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59841/commits/d62e3c806fd2619d68aa4f2d61d61114263681df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59841/commits/47d290ff61cff42d4d364f9ed21c94bd303e0d37
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* meson!
-* enabled UPower functionality
-
-https://github.com/the-cavalry/light-locker/releases/tag/v1.9.0
-(cherry picked from commit 26463d07368df63a638e6f5ad63fd0e663c5b8f1)
+(cherry picked from commit 75cc84b3b7f8c14c35e6a5973d65f504ab29b8ad)
 ---
- .../screensavers/light-locker/default.nix     | 67 ++++++++++++-------
- 1 file changed, 44 insertions(+), 23 deletions(-)
+ .../apps/elementary-photos/default.nix        |  6 ++++++
+ .../elementary-photos/fix-missing-line.patch  | 21 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/apps/elementary-photos/fix-missing-line.patch
 
-diff --git a/pkgs/misc/screensavers/light-locker/default.nix b/pkgs/misc/screensavers/light-locker/default.nix
-index f38851d6fa0c..dc3f87b1f2be 100644
---- a/pkgs/misc/screensavers/light-locker/default.nix
-+++ b/pkgs/misc/screensavers/light-locker/default.nix
-@@ -1,43 +1,64 @@
- { stdenv
- , fetchFromGitHub
--, which
--, xfce
--, glib
-+, meson
-+, ninja
- , pkgconfig
--, libX11
--, libXScrnSaver
--, libXxf86misc
- , gtk3
-+, glib
-+, intltool
- , dbus-glib
-+, libX11
-+, libXScrnSaver
-+, libXxf86vm
-+, libXext
- , systemd
-+, pantheon
- , wrapGAppsHook
- }:
+diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+index e58370b74548..e5c8b6ea48f2 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+@@ -66,6 +66,12 @@ stdenv.mkDerivation rec {
+     "-Dplugins=false"
+   ];
  
- stdenv.mkDerivation rec {
--  name = "${basename}-${version}";
--  basename = "light-locker";
--  version = "1.8.0";
-+  pname = "light-locker";
-+  version = "1.9.0";
++  patches = [
++    # https://github.com/elementary/photos/pull/505
++    # Unrelated line got dropped in https://github.com/elementary/photos/pull/498
++    ./fix-missing-line.patch
++  ];
 +
-+  outputs = [ "out" "man" ];
- 
-   src = fetchFromGitHub {
-     owner = "the-cavalry";
--    repo = basename;
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "1zsafc10bmliknf12h3mgy7f73lvgph0q0wkaqp42iagmw11yaj8";
-+    sha256 = "1z5lcd02gqax65qc14hj5khifg7gr53zy3s5i6apba50lbdlfk46";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ which xfce.xfce4-dev-tools glib systemd
--                  libX11 libXScrnSaver libXxf86misc gtk3 dbus-glib wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    intltool
-+    meson
-+    ninja
-+    pkgconfig
-+  ];
- 
--  preConfigure = ''
--    ./autogen.sh
--  '';
-+  buildInputs = [
-+    dbus-glib
-+    glib
-+    gtk3
-+    libX11
-+    libXScrnSaver
-+    libXext
-+    libXxf86vm
-+    systemd
-+    wrapGAppsHook
-+  ];
- 
--  configureFlags = [ "--with-xf86gamma-ext" "--with-mit-ext"
--                     "--with-dpms-ext" "--with-systemd"
--                     # ConsoleKit and UPower were dropped in favor
--                     # of systemd replacements
--                     "--without-console-kit" "--without-upower" ];
-+  mesonFlags = [
-+    "-Dmit-ext=true"
-+    "-Ddpms-ext=true"
-+    "-Dxf86gamma-ext=true"
-+    "-Dsystemd=true"
-+    "-Dupower=true"
-+    "-Dlate-locking=true"
-+    "-Dlock-on-suspend=true"
-+    "-Dlock-on-lid=true"
-+    "-Dgsettings=true"
-+  ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/the-cavalry/light-locker;
-@@ -52,7 +73,7 @@ stdenv.mkDerivation rec {
-       ConsoleKit/UPower or logind/systemd.
-     '';
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ obadz ];
-+    maintainers = with maintainers; [ obadz ] ++ pantheon.maintainers;
-     platforms = platforms.linux;
-   };
- }
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
+diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/fix-missing-line.patch b/pkgs/desktops/pantheon/apps/elementary-photos/fix-missing-line.patch
+new file mode 100644
+index 000000000000..ae859d9dff92
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/elementary-photos/fix-missing-line.patch
+@@ -0,0 +1,21 @@
++From 88ee69b57f94efa2779595d1544109fed6a3211c Mon Sep 17 00:00:00 2001
++From: Fabio Valentini <decathorpe@gmail.com>
++Date: Tue, 16 Apr 2019 16:12:47 +0200
++Subject: [PATCH] photos/PhotoMetadata: fix issue introduced with PR #498
++
++---
++ src/photos/PhotoMetadata.vala | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/src/photos/PhotoMetadata.vala b/src/photos/PhotoMetadata.vala
++index f0a4a73b..34dcbb55 100644
++--- a/src/photos/PhotoMetadata.vala
+++++ b/src/photos/PhotoMetadata.vala
++@@ -197,6 +197,7 @@ public class PhotoMetadata : MediaMetadata {
++ #else
++         exiv2.from_app1_segment (buffer, length);
++ #endif
+++        exif = Exif.Data.new_from_data (buffer, length);
++         source_name = "<app1 segment %d bytes>".printf (length);
++     }
++ 
