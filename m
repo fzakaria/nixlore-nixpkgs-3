@@ -1,10 +1,12 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-control-center: Add mutter keybindings (backport to release-19.03)
-Date: Thu, 18 Apr 2019 02:20:38 +0000
-Message-ID: <59805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-control-center: Add mutter keybindings
+Date: Thu, 18 Apr 2019 02:20:39 +0000
+Message-ID: <59805.patch.69a2258a5cea@nixpkgs.nixlore.dev>
+In-Reply-To: <59805@nixpkgs.nixlore.dev>
+References: <59805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59805/commits/69a2258a5cea5de3d7bd4fd390f174a82e87d2ef
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,29 @@ Content-Transfer-Encoding: 8bit
 fixes #19590 for release-19.03
 
 (cherry picked from commit 1e6fec059dfd2728b6060479182f3c840bbfb661)
-
-###### Motivation for this change
-
-Backport of #59765
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (through `nix-review`, see below)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using ~`nix-shell -p nix-review --run "nix-review wip"`~ `nix-shell -p nix-review --run "nix-review wip --branch release-19.03"`
-- [x] Tested execution of ~all binary files (usually in `./result/bin/`)~ `results/gnome3.gnome-control-center/bin/gnome-control-center` (produced by the command above, in the nix-shell into which I was dropped by it)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59805
-base-commit: 76c2fb25083f4381fe4ac10fb20c508db0277a52
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+index 5e90998b5396..98f09df19268 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+@@ -8,7 +8,7 @@
+ , fontconfig, sound-theme-freedesktop, grilo, python3
+ , gtk3, glib, glib-networking, gsettings-desktop-schemas
+ , gnome-desktop, gnome-settings-daemon, gnome-online-accounts
+-, vino, gnome-bluetooth, tracker, adwaita-icon-theme }:
++, vino, gnome-bluetooth, tracker, adwaita-icon-theme, mutter }:
+ 
+ let
+   pname = "gnome-control-center";
+@@ -59,6 +59,8 @@ in stdenv.mkDerivation rec {
+       # Thumbnailers (for setting user profile pictures)
+       --prefix XDG_DATA_DIRS : "${gdk_pixbuf}/share"
+       --prefix XDG_DATA_DIRS : "${librsvg}/share"
++      # WM keyboard shortcuts
++      --prefix XDG_DATA_DIRS : "${mutter}/share"
+     )
+     for i in $out/share/applications/*; do
+       substituteInPlace $i --replace "Exec=gnome-control-center" "Exec=$out/bin/gnome-control-center"
