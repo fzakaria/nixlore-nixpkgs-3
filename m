@@ -1,65 +1,34 @@
-From: "Luis Pedro Coelho" <luis@luispedro.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Prodigal: init at 2.6.3
-Date: Thu, 18 Apr 2019 13:09:56 +0000
-Message-ID: <59834.patch.3fc55eec0525@nixpkgs.nixlore.dev>
-In-Reply-To: <59834@nixpkgs.nixlore.dev>
-References: <59834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sops: 3.2.0 -> 3.3.0
+Date: Thu, 18 Apr 2019 13:10:30 +0000
+Message-ID: <59835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59834/commits/3fc55eec05258953a509b4e3cf3fa3a6b1c0f8e9
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59835
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/prodigal/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/science/biology/prodigal/default.nix
+###### Motivation for this change
+Changelog: https://github.com/mozilla/sops/releases/tag/3.3.0
 
-diff --git a/pkgs/applications/science/biology/prodigal/default.nix b/pkgs/applications/science/biology/prodigal/default.nix
-new file mode 100644
-index 000000000000..653f4390488e
---- /dev/null
-+++ b/pkgs/applications/science/biology/prodigal/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "prodigal";
-+  version = "2.6.3";
-+
-+  src = fetchFromGitHub {
-+    repo = "Prodigal";
-+    owner = "hyattpd";
-+    rev = "v${version}";
-+    sha256 = "1fs1hqk83qjbjhrvhw6ni75zakx5ki1ayy3v6wwkn3xvahc9hi5s";
-+  };
-+
-+  makeFlags = [
-+    "CC=cc"
-+    "INSTALLDIR=$(out)/bin"
-+  ];
-+  
-+  meta = with stdenv.lib; {
-+    description = "Fast, reliable protein-coding gene prediction for prokaryotic genomes";
-+    homepage = https://github.com/hyattpd/Prodigal;
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ luispedro ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a9a1c54b3a5..dfb36aa4fc1c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21948,6 +21948,8 @@ in
- 
-   plink-ng = callPackage ../applications/science/biology/plink-ng { };
- 
-+  prodigal = callPackage ../applications/science/biology/prodigal { };
-+
-   raxml = callPackage ../applications/science/biology/raxml { };
- 
-   raxml-mpi = appendToName "mpi" (raxml.override {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59835
+base-commit: 5d2bb3d715e524832864fc7c279aaeb181a55627
