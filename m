@@ -1,29 +1,34 @@
-From: "seanparsons" <seanparsons@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: moviepy is broken in 19.03
-Date: Thu, 18 Apr 2019 23:14:03 +0000
-Message-ID: <59857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fetcher improvements
+Date: Thu, 18 Apr 2019 23:16:08 +0000
+Message-ID: <59858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59857
-X-GitHub-Login: seanparsons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59858
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`python3Packages.moviepy` is broken in current 19.03 nixpkgs: https://hydra.nixos.org/build/91932416
+###### Motivation for this change
+More clarity in store path names, more abstraction
 
-### Steps to reproduce
-Attempt to build `python3Packages.moviepy`, this also fails if I pull in the `python3Packages.requests` with something like `nix-shell`
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.172231.7b36963e7a7 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172231.7b36963e7a7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59857
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59858
+base-commit: daa3a702c35f6ad2e45b9fde3501a803e848f95e
