@@ -1,17 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_2_6: 2.6.2 -> 2.6.3
-Date: Thu, 18 Apr 2019 02:58:10 +0000
-Message-ID: <59783.r228082785@nixpkgs.nixlore.dev>
-In-Reply-To: <59783@nixpkgs.nixlore.dev>
-References: <59783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: provide hasCxxDistutils attribute for pythonPackages.numpy
+Date: Thu, 18 Apr 2019 03:08:52 +0000
+Message-ID: <59811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59783#pullrequestreview-228082785
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59811
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Patching numpy.distutils used to be required for pythonPackages.cython
+to build on darwin. It was later accidentally disabled during one of the
+refactorings, but that did not break cython. This change reinstantiates
+the patch. It still applies, so it should be low maintenance and it can
+still be useful.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59811
+base-commit: e1502a8be258a620f77e0963e880576248e269fe
