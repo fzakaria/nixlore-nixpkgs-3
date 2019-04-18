@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulkan-headers: 1.1.101.0 -> 1.1.106
-Date: Thu, 18 Apr 2019 15:56:32 +0000
-Message-ID: <59727.c484571713@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2019 15:58:06 +0000
+Message-ID: <59727.c484572311@nixpkgs.nixlore.dev>
 In-Reply-To: <59727@nixpkgs.nixlore.dev>
 References: <59727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59727#issuecomment-484571713
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59727#issuecomment-484572311
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann No, it won't. In case of Hydra this will show up as an evaluation error.
+@avnik that won't help, since the hashes also need to be updated.
