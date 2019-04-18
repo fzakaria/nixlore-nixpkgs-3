@@ -1,19 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "uralbash" <uralbash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-zsh-completions: 0.4.2 -> 0.4.3
-Date: Thu, 18 Apr 2019 10:59:05 +0000
-Message-ID: <59821.r228222567@nixpkgs.nixlore.dev>
-In-Reply-To: <59821@nixpkgs.nixlore.dev>
-References: <59821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mxu11x0: 1.3 -> 1.4
+Date: Thu, 18 Apr 2019 11:05:17 +0000
+Message-ID: <59600.c484456229@nixpkgs.nixlore.dev>
+In-Reply-To: <59600@nixpkgs.nixlore.dev>
+References: <59600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59821#pullrequestreview-228222567
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59600#issuecomment-484456229
+X-GitHub-Login: uralbash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Also adds nix-review completion.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+@matthiasbeyer fixed
