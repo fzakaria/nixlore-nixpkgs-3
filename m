@@ -1,67 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pandoc-imagine: init at unstable-2018-11-19
-Date: Thu, 18 Apr 2019 06:52:57 +0000
-Message-ID: <59816.patch.3fba87fb5bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pandoc-imagine: use full commit hash
+Date: Thu, 18 Apr 2019 06:52:58 +0000
+Message-ID: <59816.patch.361a138f5ad3@nixpkgs.nixlore.dev>
 In-Reply-To: <59816@nixpkgs.nixlore.dev>
 References: <59816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59816/commits/3fba87fb5bba9a273071bfb5988dfd32a2a3cdbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59816/commits/361a138f5ad390996f6cda8d9c69e9457b81a4cb
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pandoc-imagine/default.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/pandoc-imagine/default.nix
+ pkgs/tools/misc/pandoc-imagine/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/pandoc-imagine/default.nix b/pkgs/tools/misc/pandoc-imagine/default.nix
-new file mode 100644
-index 000000000000..3fecd15f6818
---- /dev/null
+index 3fecd15f6818..811e44a6ce8e 100644
+--- a/pkgs/tools/misc/pandoc-imagine/default.nix
 +++ b/pkgs/tools/misc/pandoc-imagine/default.nix
-@@ -0,0 +1,28 @@
-+{ fetchFromGitHub, buildPythonApplication, lib, pandocfilters, six }:
-+
-+buildPythonApplication rec {
-+  pname = "pandoc-imagine";
-+  version = "unstable-2018-11-19";
-+
-+  src = fetchFromGitHub {
-+    repo = "imagine";
-+    owner = "hertogp";
-+    rev = "cc9be85";
-+    sha256 = "0iksh9081g488yfjzd24bz4lm1nrrjamph1vynx3imrcfgyq7nsb";
-+  };
-+
-+  propagatedBuildInputs = [ pandocfilters six ];
-+
-+  # No tests in archive
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = src.meta.homepage;
-+    description = ''
-+      A pandoc filter that will turn code blocks tagged with certain classes
-+      into images or ASCII art
-+    '';
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ synthetica ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51795f5f23fb..b5e5d7a4e514 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4628,6 +4628,8 @@ in
+@@ -7,7 +7,7 @@ buildPythonApplication rec {
+   src = fetchFromGitHub {
+     repo = "imagine";
+     owner = "hertogp";
+-    rev = "cc9be85";
++    rev = "cc9be85155666c2d12d47a71690ba618cea1fac2";
+     sha256 = "0iksh9081g488yfjzd24bz4lm1nrrjamph1vynx3imrcfgyq7nsb";
+   };
  
-   pa_applet = callPackage ../tools/audio/pa-applet { };
- 
-+  pandoc-imagine = python3Packages.callPackage ../tools/misc/pandoc-imagine { };
-+
-   pasystray = callPackage ../tools/audio/pasystray { };
- 
-   phash = callPackage ../development/libraries/phash { };
