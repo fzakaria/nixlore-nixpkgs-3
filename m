@@ -1,37 +1,52 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cracklib: fix cross build
-Date: Thu, 18 Apr 2019 00:43:11 +0000
-Message-ID: <59802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cracklib: fix cross build
+Date: Thu, 18 Apr 2019 00:43:12 +0000
+Message-ID: <59802.patch.7484d0a604c1@nixpkgs.nixlore.dev>
+In-Reply-To: <59802@nixpkgs.nixlore.dev>
+References: <59802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59802/commits/7484d0a604c10a5abe1baf3788f193d60354591a
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#56805 broke cross compilation of cracklib (which breaks tons of other things).
-
-###### Things done
-
-Adding `buildPackages.cracklib` to `nativeBuildInputs` adds the necessary tools to `PATH` to build the dictionary. The `dict-local` target does the same thing as `dict` except it explicitly specifies the output file. This prevents native `cracklib-packer` from trying to write to its own output directory.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/cracklib/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59802
-base-commit: 5b7f58701c9c3a92e8307d825580166e54a2e25d
+diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
+index d335a286c87b..ea3f5e6476bc 100644
+--- a/pkgs/development/libraries/cracklib/default.nix
++++ b/pkgs/development/libraries/cracklib/default.nix
+@@ -1,5 +1,5 @@
+ let version = "2.9.7"; in
+-{ stdenv, fetchurl, zlib, gettext
++{ stdenv, lib, buildPackages, fetchurl, zlib, gettext
+ , wordlists ? [ (fetchurl {
+   url = "https://github.com/cracklib/cracklib/releases/download/v${version}/cracklib-words-${version}.gz";
+   sha256 = "12fk8w06q628v754l357cf8kfjna98wj09qybpqr892az3x4a33z";
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1rimpjsdnmw8f5b7k558cic41p2qy2n2yrlqp5vh7mp4162hk0py";
+   };
+ 
++  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
+   buildInputs = [ zlib gettext ];
+ 
+   postPatch = ''
+@@ -25,12 +26,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    make dict
++    make dict-local
+   '';
+   doInstallCheck = true;
+   installCheckTarget = "test";
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage    = https://github.com/cracklib/cracklib;
+     description = "A library for checking the strength of passwords";
+     license = licenses.lgpl21; # Different license for the wordlist: http://www.openwall.com/wordlists
