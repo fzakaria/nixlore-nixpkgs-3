@@ -1,46 +1,29 @@
-From: "Colin L Rice" <colin@daedrum.net>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia: Add NVIDIA optimus option to allow external GPUs
-Date: Thu, 18 Apr 2019 22:56:47 +0000
-Message-ID: <59856.patch.d67494972d1b@nixpkgs.nixlore.dev>
-In-Reply-To: <59856@nixpkgs.nixlore.dev>
-References: <59856@nixpkgs.nixlore.dev>
+Subject: moviepy is broken in 19.03
+Date: Thu, 18 Apr 2019 23:14:03 +0000
+Message-ID: <59857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59856/commits/d67494972d1b59b1992031aebeb27e07c1520da9
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59857
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this option - NVIDIA refuses to use an external GPU.
----
- nixos/modules/hardware/video/nvidia.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Issue description
+`python3Packages.moviepy` is broken in current 19.03 nixpkgs: https://hydra.nixos.org/build/91932416
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 80ea7bc5d5c9..9f2360f41c6e 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -79,6 +79,14 @@ in
-       '';
-     };
- 
-+    hardware.nvidia.optimus_prime.allowExternalGpu = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Configure X to allow external NVIDIA GPUs when using optimus.
-+      '';
-+    };
-+
-     hardware.nvidia.optimus_prime.nvidiaBusId = lib.mkOption {
-       type = lib.types.string;
-       default = "";
-@@ -134,6 +142,7 @@ in
-       deviceSection = optionalString optimusCfg.enable
-         ''
-           BusID "${optimusCfg.nvidiaBusId}"
-+          ${optionalString optimusCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
-         '';
-       screenSection =
-         ''
+### Steps to reproduce
+Attempt to build `python3Packages.moviepy`, this also fails if I pull in the `python3Packages.requests` with something like `nix-shell`
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 19.03.172231.7b36963e7a7 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.172231.7b36963e7a7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59857
