@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
-Date: Thu, 18 Apr 2019 21:11:10 +0000
-Message-ID: <59731.rc276835599@nixpkgs.nixlore.dev>
-In-Reply-To: <59731.patch.2b84c8d5604c@nixpkgs.nixlore.dev>
-References: <59731@nixpkgs.nixlore.dev> <59731.patch.2b84c8d5604c@nixpkgs.nixlore.dev>
+Subject: Re: Ship usual Python packages with QGIS
+Date: Thu, 18 Apr 2019 21:25:43 +0000
+Message-ID: <59842.c484695135@nixpkgs.nixlore.dev>
+In-Reply-To: <59842@nixpkgs.nixlore.dev>
+References: <59842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731#discussion_r276835599
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-484695135
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ejabberd.nix b/nixos/tests/ejabberd.nix
-> @@ -0,0 +1,262 @@
-> +import ./make-test.nix ({ pkgs, ... }: {
+Cool, no hurry.
 
-Please add this file to all-tests.nix
+I may give it a try myself meanwhile.
