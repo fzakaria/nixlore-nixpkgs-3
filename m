@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vbam: 2.1.1 -> 2.1.2
-Date: Thu, 18 Apr 2019 17:43:52 +0000
-Message-ID: <59726.merged.1555609432@nixpkgs.nixlore.dev>
-In-Reply-To: <59726@nixpkgs.nixlore.dev>
-References: <59726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ec2 image: fix resize2fs (cherry pick PR#57633)
+Date: Thu, 18 Apr 2019 18:06:05 +0000
+Message-ID: <59848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59726
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59848
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a73d69c912a67c1da4b3b4203c3f49caef8b35fa.
+backporting https://github.com/NixOS/nixpkgs/pull/57633 to 19.03.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59848
+base-commit: f5a69a98d9ade5c8739f5d634e80b8751c13fc8d
