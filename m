@@ -1,27 +1,15 @@
-From: "eamsden" <eamsden@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
-Date: Thu, 18 Apr 2019 13:21:20 +0000
-Message-ID: <58464.rc276659665@nixpkgs.nixlore.dev>
-In-Reply-To: <58464.rc276498653@nixpkgs.nixlore.dev>
-References: <58464@nixpkgs.nixlore.dev> <58464.rc276498653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add vim plugin vim-beancount
+Date: Thu, 18 Apr 2019 15:44:27 +0000
+Message-ID: <58329.c484567408@nixpkgs.nixlore.dev>
+In-Reply-To: <58329@nixpkgs.nixlore.dev>
+References: <58329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#discussion_r276659665
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58329#issuecomment-484567408
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/digital-ocean-init.nix b/nixos/modules/virtualisation/digital-ocean-init.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +            if [[ -n "$channels" ]]; then
-> +              printf "%s" "$channels" > /root/.nix-channels
-> +              nix-channel --update
-> +            fi
-> +
-> +            echo "setting configuration from Digital Ocean user data"
-> +            cp "$userData" /etc/nixos/configuration.nix
-
-Actually it would be nice to get @Infinisil's take as the code owner on this question.
+cleaned this up, and keep periodically rebasing and pushing ... bump?
