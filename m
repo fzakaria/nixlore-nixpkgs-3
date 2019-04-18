@@ -1,34 +1,48 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.xdebug: 2.6.1 -> 2.7.1
-Date: Thu, 18 Apr 2019 19:09:27 +0000
-Message-ID: <59853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.xdebug: 2.6.1 -> 2.7.1
+Date: Thu, 18 Apr 2019 19:09:28 +0000
+Message-ID: <59853.patch.adaaeb95b54d@nixpkgs.nixlore.dev>
+In-Reply-To: <59853@nixpkgs.nixlore.dev>
+References: <59853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59853/commits/adaaeb95b54d28bdba9bfd3333ccc4cf540944a9
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update php-package xdebug to 2.7.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59853
-base-commit: 8bb785c3b1a26d303eaedfd8a8ed872646ca34e7
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index c2a268b8bfed..6c9a1d9d9a6d 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -177,21 +177,11 @@ let
+     buildInputs = [ pkgs.unixODBC ];
+   };
+ 
+-  xdebug =  if isPhp73 then xdebug73 else xdebug7;
++  xdebug = buildPecl rec {
++    version = "2.7.1";
++    name = "xdebug-${version}";
+ 
+-  xdebug7 = assert !isPhp73; buildPecl {
+-    name = "xdebug-2.6.1";
+-
+-    sha256 = "0xxxy6n4lv7ghi9liqx133yskg07lw316vhcds43n1sjq3b93rns";
+-
+-    doCheck = true;
+-    checkTarget = "test";
+-  };
+-
+-  xdebug73 = assert isPhp73; buildPecl {
+-    name = "xdebug-2.7.0beta1";
+-
+-    sha256 = "1ghh14z55l4jklinkgjkfhkw53lp2r7lgmyh7q8kdnf7jnpwx84h";
++    sha256 = "1hr4gy87a3gp682ggwp831xk1fxasil9wan8cxv23q3m752x3sdp";
+ 
+     doCheck = true;
+     checkTarget = "test";
