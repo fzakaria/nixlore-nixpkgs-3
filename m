@@ -1,667 +1,143 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/prometheus: abstract over optional option creation
-Date: Thu, 18 Apr 2019 10:56:55 +0000
-Message-ID: <59828.patch.285fd3c05a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/prometheus: add more missing options
+Date: Thu, 18 Apr 2019 10:56:56 +0000
+Message-ID: <59828.patch.cdd82681b31a@nixpkgs.nixlore.dev>
 In-Reply-To: <59828@nixpkgs.nixlore.dev>
 References: <59828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59828/commits/285fd3c05a98e6b6763972eb9c1fc6d15f8c4fea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59828/commits/cdd82681b31a73a5a0472ab0e631d32ce5a79be0
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/default.nix         | 582 +++++++-----------
- 1 file changed, 226 insertions(+), 356 deletions(-)
+ .../monitoring/prometheus/default.nix         | 72 +++++++++++++++++--
+ 1 file changed, 68 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index 1679ff804523..cb6932ef1026 100644
+index cb6932ef1026..d8384e0d35b3 100644
 --- a/nixos/modules/services/monitoring/prometheus/default.nix
 +++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -120,41 +120,37 @@ let
-       map (filterAttrsListRecursive pred) x
-     else x;
+@@ -196,6 +196,17 @@ let
+         be preserved.
+       '';
  
--  promTypes.globalConfig = types.submodule {
--    options = {
--      scrape_interval = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          How frequently to scrape targets by default.
--        '';
--      };
-+  mkDefOpt = type : defaultStr : description : mkOpt type (description + ''
++      honor_timestamps = mkDefOpt types.bool "true" ''
++        honor_timestamps controls whether Prometheus respects the timestamps present
++        in scraped data.
++
++        If honor_timestamps is set to <literal>true</literal>, the timestamps of the metrics exposed
++        by the target will be used.
++
++        If honor_timestamps is set to <literal>false</literal>, the timestamps of the metrics exposed
++        by the target will be ignored.
++      '';
++
+       scheme = mkDefOpt (types.enum ["http" "https"]) "http" ''
+         The URL scheme with which to fetch metrics from targets.
+       '';
+@@ -223,10 +234,30 @@ let
+         Optional http login credentials for metrics scraping.
+       '';
  
--      scrape_timeout = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          How long until a scrape request times out.
--        '';
--      };
-+    Defaults to <literal>${defaultStr}</literal> in prometheus
-+    when set to <literal>null</literal>.
-+  '');
++      bearer_token = mkOpt types.str ''
++        Sets the `Authorization` header on every scrape request with
++        the configured bearer token. It is mutually exclusive with
++        <option>bearer_token_file</option>.
++      '';
++
++      bearer_token_file = mkOpt types.str ''
++        Sets the `Authorization` header on every scrape request with
++        the bearer token read from the configured file. It is mutually
++        exclusive with <option>bearer_token</option>.
++      '';
++
+       tls_config = mkOpt promTypes.tls_config ''
+         Configures the scrape request's TLS settings.
+       '';
  
--      evaluation_interval = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          How frequently to evaluate rules by default.
--        '';
--      };
-+  mkOpt = type : description : mkOption {
-+    type = types.nullOr type;
-+    default = null;
-+    inherit description;
-+  };
- 
--      external_labels = mkOption {
--        type = types.nullOr (types.attrsOf types.str);
--        description = ''
--          The labels to add to any time series or alerts when
--          communicating with external systems (federation, remote
--          storage, Alertmanager).
--        '';
--        default = null;
--      };
-+  promTypes.globalConfig = types.submodule {
-+    options = {
-+      scrape_interval = mkDefOpt types.str "1m" ''
-+        How frequently to scrape targets by default.
-+      '';
-+
-+      scrape_timeout = mkDefOpt types.str "10s" ''
-+        How long until a scrape request times out.
-+      '';
-+
-+      evaluation_interval = mkDefOpt types.str "1m" ''
-+        How frequently to evaluate rules by default.
-+      '';
-+
-+      external_labels = mkOpt (types.attrsOf types.str) ''
-+        The labels to add to any time series or alerts when
-+        communicating with external systems (federation, remote
-+        storage, Alertmanager).
-+      '';
-     };
-   };
- 
-@@ -166,137 +162,94 @@ let
-           The job name assigned to scraped metrics by default.
-         '';
-       };
--      scrape_interval = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          How frequently to scrape targets from this job. Defaults to the
--          globally configured default.
--        '';
--      };
--      scrape_timeout = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Per-target timeout when scraping this job. Defaults to the
--          globally configured default.
--        '';
--      };
--      metrics_path = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          The HTTP resource path on which to fetch metrics from targets.
--        '';
--      };
--      honor_labels = mkOption {
--        type = types.nullOr types.bool;
--        default = null;
--        description = ''
--          Controls how Prometheus handles conflicts between labels
--          that are already present in scraped data and labels that
--          Prometheus would attach server-side ("job" and "instance"
--          labels, manually configured target labels, and labels
--          generated by service discovery implementations).
-+      scrape_interval = mkOpt types.str ''
-+        How frequently to scrape targets from this job. Defaults to the
-+        globally configured default.
-+      '';
-+
-+      scrape_timeout = mkOpt types.str ''
-+        Per-target timeout when scraping this job. Defaults to the
-+        globally configured default.
-+      '';
-+
-+      metrics_path = mkDefOpt types.str "/metrics" ''
-+        The HTTP resource path on which to fetch metrics from targets.
-+      '';
-+
-+      honor_labels = mkDefOpt types.bool "false" ''
-+        Controls how Prometheus handles conflicts between labels
-+        that are already present in scraped data and labels that
-+        Prometheus would attach server-side ("job" and "instance"
-+        labels, manually configured target labels, and labels
-+        generated by service discovery implementations).
-+
-+        If honor_labels is set to "true", label conflicts are
-+        resolved by keeping label values from the scraped data and
-+        ignoring the conflicting server-side labels.
-+
-+        If honor_labels is set to "false", label conflicts are
-+        resolved by renaming conflicting labels in the scraped data
-+        to "exported_&lt;original-label&gt;" (for example
-+        "exported_instance", "exported_job") and then attaching
-+        server-side labels. This is useful for use cases such as
-+        federation, where all labels specified in the target should
-+        be preserved.
-+      '';
-+
-+      scheme = mkDefOpt (types.enum ["http" "https"]) "http" ''
-+        The URL scheme with which to fetch metrics from targets.
-+      '';
-+
-+      params = mkOpt (types.attrsOf (types.listOf types.str)) ''
-+        Optional HTTP URL parameters.
-+      '';
-+
-+      basic_auth = mkOpt (types.submodule {
-+        options = {
-+          username = mkOption {
-+            type = types.str;
-+            description = ''
-+              HTTP username
-+            '';
-+          };
-+          password = mkOption {
-+            type = types.str;
-+            description = ''
-+              HTTP password
-+            '';
-+          };
-+        };
-+      }) ''
-+        Optional http login credentials for metrics scraping.
-+      '';
- 
--          If honor_labels is set to "true", label conflicts are
--          resolved by keeping label values from the scraped data and
--          ignoring the conflicting server-side labels.
-+      tls_config = mkOpt promTypes.tls_config ''
-+        Configures the scrape request's TLS settings.
-+      '';
- 
--          If honor_labels is set to "false", label conflicts are
--          resolved by renaming conflicting labels in the scraped data
--          to "exported_&lt;original-label&gt;" (for example
--          "exported_instance", "exported_job") and then attaching
--          server-side labels. This is useful for use cases such as
--          federation, where all labels specified in the target should
--          be preserved.
--        '';
--      };
--      scheme = mkOption {
--        type = types.nullOr (types.enum ["http" "https"]);
--        default = null;
--        description = ''
--          The URL scheme with which to fetch metrics from targets.
--        '';
--      };
--      params = mkOption {
--        type = types.nullOr (types.attrsOf (types.listOf types.str));
--        default = null;
--        description = ''
--          Optional HTTP URL parameters.
--        '';
--      };
--      basic_auth = mkOption {
--        type = types.nullOr (types.submodule {
--          options = {
--            username = mkOption {
--              type = types.str;
--              description = ''
--                HTTP username
--              '';
--            };
--            password = mkOption {
--              type = types.str;
--              description = ''
--                HTTP password
--              '';
--            };
--          };
--        });
--        default = null;
--        description = ''
--          Optional http login credentials for metrics scraping.
--        '';
--      };
--      tls_config = mkOption {
--        type = types.nullOr promTypes.tls_config;
--        default = null;
--        description = ''
--          Configures the scrape request's TLS settings.
--        '';
--      };
--      dns_sd_configs = mkOption {
--        type = types.nullOr (types.listOf promTypes.dns_sd_config);
--        default = null;
--        description = ''
--          List of DNS service discovery configurations.
--        '';
--      };
--      consul_sd_configs = mkOption {
--        type = types.nullOr (types.listOf promTypes.consul_sd_config);
--        default = null;
--        description = ''
--          List of Consul service discovery configurations.
--        '';
--      };
--      file_sd_configs = mkOption {
--        type = types.nullOr (types.listOf promTypes.file_sd_config);
--        default = null;
--        description = ''
--          List of file service discovery configurations.
--        '';
--      };
--      static_configs = mkOption {
--        type = types.nullOr (types.listOf promTypes.static_config);
--        default = null;
--        description = ''
--          List of labeled target groups for this job.
--        '';
--      };
--      ec2_sd_configs = mkOption {
--        type = types.nullOr (types.listOf promTypes.ec2_sd_config);
--        default = null;
--        description = ''
--          List of EC2 service discovery configurations.
--        '';
--      };
--      relabel_configs = mkOption {
--        type = types.nullOr (types.listOf promTypes.relabel_config);
--        default = null;
--        description = ''
--          List of relabel configurations.
--        '';
--      };
-+      dns_sd_configs = mkOpt (types.listOf promTypes.dns_sd_config) ''
-+        List of DNS service discovery configurations.
-+      '';
-+
-+      consul_sd_configs = mkOpt (types.listOf promTypes.consul_sd_config) ''
-+        List of Consul service discovery configurations.
-+      '';
-+
-+      file_sd_configs = mkOpt (types.listOf promTypes.file_sd_config) ''
-+        List of file service discovery configurations.
-+      '';
-+
-+      static_configs = mkOpt (types.listOf promTypes.static_config) ''
-+        List of labeled target groups for this job.
++      proxy_url = mkOpt types.str ''
++        Optional proxy URL.
 +      '';
 +
 +      ec2_sd_configs = mkOpt (types.listOf promTypes.ec2_sd_config) ''
 +        List of EC2 service discovery configurations.
 +      '';
 +
-+      relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
-+        List of relabel configurations.
+       dns_sd_configs = mkOpt (types.listOf promTypes.dns_sd_config) ''
+         List of DNS service discovery configurations.
+       '';
+@@ -243,13 +274,15 @@ let
+         List of labeled target groups for this job.
+       '';
+ 
+-      ec2_sd_configs = mkOpt (types.listOf promTypes.ec2_sd_config) ''
+-        List of EC2 service discovery configurations.
+-      '';
+-
+       relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
+         List of relabel configurations.
+       '';
++
++      sample_limit = mkDefOpt types.int "0" ''
++        Per-scrape limit on number of scraped samples that will be accepted.
++        If more than this number of samples are present after metric relabelling
++        the entire scrape will be treated as failed. 0 means no limit.
 +      '';
      };
    };
  
-@@ -326,66 +279,41 @@ let
-           The AWS Region.
-         '';
-       };
--      endpoint = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Custom endpoint to be used.
--        '';
--      };
--      access_key = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          The AWS API key id. If blank, the environment variable
--          <literal>AWS_ACCESS_KEY_ID</literal> is used.
--        '';
--      };
--      secret_key = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          The AWS API key secret. If blank, the environment variable
--           <literal>AWS_SECRET_ACCESS_KEY</literal> is used.
--        '';
--      };
--      profile = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Named AWS profile used to connect to the API.
--        '';
--      };
--      role_arn = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          AWS Role ARN, an alternative to using AWS API keys.
--        '';
--      };
--      refresh_interval = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Refresh interval to re-read the instance list.
--        '';
--      };
--      port = mkOption {
--        type = types.nullOr types.int;
--        default = null;
--        description = ''
--          The port to scrape metrics from. If using the public IP
--          address, this must instead be specified in the relabeling
--          rule.
--        '';
--      };
--      filters = mkOption {
--        type = types.nullOr (types.listOf promTypes.filter);
--        default = null;
--        description = ''
--          Filters can be used optionally to filter the instance list by other criteria.
--        '';
--      };
-+      endpoint = mkOpt types.str ''
-+        Custom endpoint to be used.
-+      '';
-+
-+      access_key = mkOpt types.str ''
-+        The AWS API key id. If blank, the environment variable
-+        <literal>AWS_ACCESS_KEY_ID</literal> is used.
-+      '';
-+
-+      secret_key = mkOpt types.str ''
-+        The AWS API key secret. If blank, the environment variable
-+         <literal>AWS_SECRET_ACCESS_KEY</literal> is used.
-+      '';
-+
-+      profile = mkOpt  types.str ''
-+        Named AWS profile used to connect to the API.
-+      '';
-+
-+      role_arn = mkOpt types.str ''
-+        AWS Role ARN, an alternative to using AWS API keys.
-+      '';
-+
-+      refresh_interval = mkDefOpt types.str "60s" ''
-+        Refresh interval to re-read the instance list.
-+      '';
-+
-+      port = mkDefOpt types.int "80" ''
-+        The port to scrape metrics from. If using the public IP
-+        address, this must instead be specified in the relabeling
-+        rule.
-+      '';
-+
-+      filters = mkOpt (types.listOf promTypes.filter) ''
-+        Filters can be used optionally to filter the instance list by other criteria.
-+      '';
-     };
-   };
+@@ -368,13 +401,40 @@ let
  
-@@ -398,6 +326,7 @@ let
-           for the available filters.
-         '';
-       };
+       password = mkOpt types.str "Consul password";
+ 
++      tls_config = mkOpt promTypes.tls_config ''
++        Configures the Consul request's TLS settings.
++      '';
 +
-       value = mkOption {
-         type = types.listOf types.str;
-         default = [];
-@@ -416,58 +345,36 @@ let
-           A list of DNS SRV record names to be queried.
-         '';
-       };
--      refresh_interval = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          The time after which the provided names are refreshed.
--        '';
--      };
+       services = mkOpt (types.listOf types.str) ''
+         A list of services for which targets are retrieved.
+       '';
+ 
++      tags = mkOpt (types.listOf types.str) ''
++        An optional list of tags used to filter nodes for a given
++        service. Services must contain all tags in the list.
++      '';
++
++      node_meta = mkOpt (types.attrsOf types.str) ''
++        Node metadata used to filter nodes for a given service.
++      '';
++
+       tag_separator = mkDefOpt types.str "," ''
+         The string by which Consul tags are joined into the tag label.
+       '';
++
++      allow_stale = mkOpt types.bool ''
++        Allow stale Consul results
++        (see <link xlink:href="https://www.consul.io/api/index.html#consistency-modes"/>).
++
++        Will reduce load on Consul.
++      '';
 +
 +      refresh_interval = mkDefOpt types.str "30s" ''
 +        The time after which the provided names are refreshed.
++
++        On large setup it might be a good idea to increase this value
++        because the catalog will change all the time.
 +      '';
      };
    };
  
-   promTypes.consul_sd_config = types.submodule {
-     options = {
--      server = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = "Consul server to query.";
--      };
--      token = mkOption {
--        type = types.nullOr types.str;
--        description = "Consul token";
--      };
--      datacenter = mkOption {
--        type = types.nullOr types.str;
--        description = "Consul datacenter";
--      };
--      scheme = mkOption {
--        type = types.nullOr types.str;
--        description = "Consul scheme";
--      };
--      username = mkOption {
--        type = types.nullOr types.str;
--        description = "Consul username";
--      };
--      password = mkOption {
--        type = types.nullOr types.str;
--        description = "Consul password";
--      };
-+      server = mkDefOpt types.str "localhost:8500" ''
-+        Consul server to query.
-+      '';
+@@ -416,6 +476,10 @@ let
+         Regular expression against which the extracted value is matched.
+       '';
  
--      services = mkOption {
--        type = types.nullOr (types.listOf types.str);
--        default = null;
--        description = ''
--          A list of services for which targets are retrieved.
--        '';
--      };
--      tag_separator = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          The string by which Consul tags are joined into the tag label.
--        '';
--      };
-+      token = mkOpt types.str "Consul token";
-+
-+      datacenter = mkOpt types.str "Consul datacenter";
-+
-+      scheme = mkDefOpt types.str "http" "Consul scheme";
-+
-+      username = mkOpt types.str "Consul username";
-+
-+      password = mkOpt types.str "Consul password";
-+
-+      services = mkOpt (types.listOf types.str) ''
-+        A list of services for which targets are retrieved.
++      modulus = mkOpt types.int ''
++        Modulus to take of the hash of the source label values.
 +      '';
 +
-+      tag_separator = mkDefOpt types.str "," ''
-+        The string by which Consul tags are joined into the tag label.
-+      '';
-     };
-   };
- 
-@@ -481,105 +388,68 @@ let
-           and formats.
-         '';
-       };
--      refresh_interval = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Refresh interval to re-read the files.
--        '';
--      };
-+
-+      refresh_interval = mkDefOpt types.str "5m" ''
-+        Refresh interval to re-read the files.
-+      '';
-     };
-   };
- 
-   promTypes.relabel_config = types.submodule {
-     options = {
--      source_labels = mkOption {
--        type = types.nullOr (types.listOf str);
--        default = null;
--        description = ''
--          The source labels select values from existing labels. Their content
--          is concatenated using the configured separator and matched against
--          the configured regular expression.
--        '';
--      };
--      separator = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Separator placed between concatenated source label values.
--        '';
--      };
--      target_label = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Label to which the resulting value is written in a replace action.
--          It is mandatory for replace actions.
--        '';
--      };
--      regex = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Regular expression against which the extracted value is matched.
--        '';
--      };
--      replacement = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Replacement value against which a regex replace is performed if the
--          regular expression matches.
--        '';
--      };
--      action = mkOption {
--        type = types.nullOr (types.enum ["replace" "keep" "drop"]);
--        default = null;
--        description = ''
--          Action to perform based on regex matching.
--        '';
--      };
-+      source_labels = mkOpt (types.listOf types.str) ''
-+        The source labels select values from existing labels. Their content
-+        is concatenated using the configured separator and matched against
-+        the configured regular expression.
-+      '';
-+
-+      separator = mkDefOpt types.str ";" ''
-+        Separator placed between concatenated source label values.
-+      '';
-+
-+      target_label = mkOpt types.str ''
-+        Label to which the resulting value is written in a replace action.
-+        It is mandatory for replace actions.
-+      '';
-+
-+      regex = mkDefOpt types.str "(.*)" ''
-+        Regular expression against which the extracted value is matched.
-+      '';
-+
-+      replacement = mkDefOpt types.str "$1" ''
-+        Replacement value against which a regex replace is performed if the
-+        regular expression matches.
-+      '';
-+
-+      action = mkDefOpt (types.enum ["replace" "keep" "drop"]) "replace" ''
-+        Action to perform based on regex matching.
-+      '';
-+
-     };
-   };
- 
-   promTypes.tls_config = types.submodule {
-     options = {
--      ca_file = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          CA certificate to validate API server certificate with.
--        '';
--      };
--      cert_file = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Certificate file for client cert authentication to the server.
--        '';
--      };
--      key_file = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Key file for client cert authentication to the server.
--        '';
--      };
--      server_name = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          ServerName extension to indicate the name of the server.
--          http://tools.ietf.org/html/rfc4366#section-3.1
--        '';
--      };
--      insecure_skip_verify = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Disable validation of the server certificate.
--        '';
--      };
-+      ca_file = mkOpt types.str ''
-+        CA certificate to validate API server certificate with.
-+      '';
-+
-+      cert_file = mkOpt types.str ''
-+        Certificate file for client cert authentication to the server.
-+      '';
-+
-+      key_file = mkOpt types.str ''
-+        Key file for client cert authentication to the server.
-+      '';
-+
-+      server_name = mkOpt types.str ''
-+        ServerName extension to indicate the name of the server.
-+        http://tools.ietf.org/html/rfc4366#section-3.1
-+      '';
-+
-+      insecure_skip_verify = mkOpt types.bool ''
-+        Disable validation of the server certificate.
-+      '';
-     };
-   };
- 
+       replacement = mkDefOpt types.str "$1" ''
+         Replacement value against which a regex replace is performed if the
+         regular expression matches.
