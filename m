@@ -1,15 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] gnome3.tracker: 2.1.6 -> 2.1.8
-Date: Thu, 18 Apr 2019 09:08:11 +0000
-Message-ID: <59788.merged.1555578491@nixpkgs.nixlore.dev>
-In-Reply-To: <59788@nixpkgs.nixlore.dev>
-References: <59788@nixpkgs.nixlore.dev>
+Subject: Re: rygel fails to build
+Date: Thu, 18 Apr 2019 09:10:18 +0000
+Message-ID: <59815.c484419569@nixpkgs.nixlore.dev>
+In-Reply-To: <59815@nixpkgs.nixlore.dev>
+References: <59815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59815#issuecomment-484419569
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 80e68d57237eb1658a9a8a4e0d82e2cd7eecc033.
+Yeah the api docs have references to [`gupnp-1.0`](https://gitlab.gnome.org/GNOME/rygel/blob/master/doc/reference/librygel-core/meson.build#L11).
+
+So we could drop `api_docs=true` or just  patch to `gupnp-1.2`.
+
+Needs an installation sysconfidir patch as well.
+```
+PermissionError: [Errno 13] Permission denied: '/etc/rygel.conf'
+```
