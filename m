@@ -1,71 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openssh: 7.9p1 -> 8.1p1
-Date: Thu, 18 Apr 2019 02:39:17 +0000
-Message-ID: <59806.patch.9199729df44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos: add release note for openssh upgrade \o/
+Date: Thu, 18 Apr 2019 02:39:18 +0000
+Message-ID: <59806.patch.6db7c9cf1d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <59806@nixpkgs.nixlore.dev>
 References: <59806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59806/commits/9199729df44d01385159776fd9e315b3789524f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59806/commits/6db7c9cf1d6c1c1fdc365a1214e6bbbb36a2acb8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2019/04/18/1
 ---
- pkgs/tools/networking/openssh/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-2003.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index bb51e3153e13..e2fd4e3e1ff1 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -13,16 +13,16 @@ let
-   gssapiPatch = fetchpatch {
-     name = "openssh-gssapi.patch";
-     url = "https://salsa.debian.org/ssh-team/openssh/raw/"
--      + "d80ebbf028196b2478beebf5a290b97f35e1eed9"
-+      + "e50a98bda787a3b9f53ed67bdccbbac0bde1f9ae"
-       + "/debian/patches/gssapi.patch";
--    sha256 = "14j9cabb3gkhkjc641zbiv29mbvsmgsvis3fbj8ywsd21zc7m2wv";
-+    sha256 = "14j9cabb3gkhkjc641zbiv29mbvsmgsvis3fbj8ywsd21zc7m2hv";
-   };
- 
- in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "openssh";
--  version = if hpnSupport then "7.8p1" else "7.9p1";
-+  version = if hpnSupport then "7.8p1" else "8.1p1";
- 
-   src = if hpnSupport then
-       fetchurl {
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     else
-       fetchurl {
-         url = "mirror://openbsd/OpenSSH/portable/${pname}-${version}.tar.gz";
--        sha256 = "1b8sy6v0b8v4ggmknwcqx3y1rjcpsll0f1f8f4vyv11x4ni3njvb";
-+        sha256 = "1zwk3g57gb13br206k6jdhgnp6y1nibwswzraqspbl1m73pxpx82";
-       };
- 
-   patches =
-@@ -42,6 +42,8 @@ stdenv.mkDerivation rec {
-       # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
-       ./dont_create_privsep_path.patch
- 
-+      ./ssh-keysign.patch
-+    ] ++ optional hpnSupport
-       # CVE-2018-20685, can probably be dropped with next version bump
-       # See https://sintonen.fi/advisories/scp-client-multiple-vulnerabilities.txt
-       # for details
-@@ -50,9 +52,6 @@ stdenv.mkDerivation rec {
-         url = https://github.com/openssh/openssh-portable/commit/6010c0303a422a9c5fa8860c061bf7105eb7f8b2.patch;
-         sha256 = "0q27i9ymr97yb628y44qi4m11hk5qikb1ji1vhvax8hp18lwskds";
-       })
--
--      ./ssh-keysign.patch
--    ]
-     ++ optional withGssapiPatches (assert withKerberos; gssapiPatch);
- 
-   postPatch =
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index bdf56acd5451..f4962420fcb0 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -88,6 +88,14 @@
+    <listitem>
+      <para>SD images are now compressed by default using <literal>bzip2</literal>.</para>
+    </listitem>
++   <listitem>
++    <para>
++     OpenSSH has been upgraded from 7.9 to 8.1, improving security and adding features
++     but with potential incompatibilities.  Consult the
++     <link xlink:href="https://www.openssh.com/txt/release-8.1">
++     release announcement</link> for more information.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
