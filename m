@@ -1,35 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lz4: 1.8.3 -> 1.9.1
-Date: Thu, 18 Apr 2019 03:29:13 +0000
-Message-ID: <59812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lz4: 1.8.3 -> 1.9.0
+Date: Thu, 18 Apr 2019 03:29:14 +0000
+Message-ID: <59812.patch.48cda01934a6@nixpkgs.nixlore.dev>
+In-Reply-To: <59812@nixpkgs.nixlore.dev>
+References: <59812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59812/commits/48cda01934a6463a1d6e366d51209f8362949a2a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/lz4/lz4/releases/tag/v1.9.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/lz4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59812
-base-commit: 5b7f58701c9c3a92e8307d825580166e54a2e25d
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 41ed46794a02..1a89bde05599 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lz4-${version}";
+-  version = "1.8.3";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0lq00yi7alr9aip6dw0flykzi8yv7z43aay177n86spn9qms7s3g";
++    sha256 = "1im25h77dzllcdy7x5q49rsnfggm4hzjdgjwvn3xccdjbbjz93h4";
+     rev = "v${version}";
+     repo = "lz4";
+     owner = "lz4";
