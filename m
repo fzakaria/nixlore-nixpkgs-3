@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport prometheus ec2_sd_config and tls_config options to release-19.03
-Date: Thu, 18 Apr 2019 11:44:32 +0000
-Message-ID: <59769.merged.1555587872@nixpkgs.nixlore.dev>
-In-Reply-To: <59769@nixpkgs.nixlore.dev>
-References: <59769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-zsh-completions: 0.4.2 -> 0.4.3
+Date: Thu, 18 Apr 2019 11:47:38 +0000
+Message-ID: <59821.merged.1555588058@nixpkgs.nixlore.dev>
+In-Reply-To: <59821@nixpkgs.nixlore.dev>
+References: <59821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59769
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59821
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as bcd5fe64712479e587ff51682bcc6185b90e3f75.
+Merged into master as 99930cadb46c5256a90dd50a050a3f40f1c35663.
