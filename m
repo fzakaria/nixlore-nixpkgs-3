@@ -1,35 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml: 4.08.0+beta2 -> 4.08.0+beta3
-Date: Thu, 18 Apr 2019 14:15:37 +0000
-Message-ID: <59836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml: 4.08.0+beta2 -> 4.08.0+beta3
+Date: Thu, 18 Apr 2019 14:15:38 +0000
+Message-ID: <59836.patch.4d2185702ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <59836@nixpkgs.nixlore.dev>
+References: <59836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59836/commits/4d2185702ec2035597857e2f57e768dff429febe
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Announcement: https://inbox.ocaml.org/caml-list/7B0DECD5-BF69-48F4-8524-DED5D46700C3@inria.fr/T/#u
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ocaml/4.08.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59836
-base-commit: fec4eb966e5abb8311a3354bf859755e2762469b
+diff --git a/pkgs/development/compilers/ocaml/4.08.nix b/pkgs/development/compilers/ocaml/4.08.nix
+index 92b2badf6a4c..53d4ceef92a7 100644
+--- a/pkgs/development/compilers/ocaml/4.08.nix
++++ b/pkgs/development/compilers/ocaml/4.08.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+   major_version = "4";
+   minor_version = "08";
+-  patch_version = "0+beta2";
+-  sha256 = "1ngsrw74f3hahzsglxkrdxzv86bkmpsiaaynnzjwfwyzvy8sqrac";
++  patch_version = "0+beta3";
++  sha256 = "02pk4bxrgqb12hvpbxyqnl4nwr4g2h96wsfzfd1k8vj8h0jmxzc4";
+ 
+   # If the executable is stripped it does not work
+   dontStrip = true;
