@@ -1,91 +1,71 @@
 From: "David Leung" <david@davidslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.aws-lambda-builders: init at 0.2.1
-Date: Fri, 19 Apr 2019 13:44:06 +0000
-Message-ID: <59888.patch.dd45b02d8015@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.chevron: init at 0.13.1
+Date: Fri, 19 Apr 2019 13:44:07 +0000
+Message-ID: <59888.patch.05a440b1bb33@nixpkgs.nixlore.dev>
 In-Reply-To: <59888@nixpkgs.nixlore.dev>
 References: <59888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59888/commits/dd45b02d801544b9c0fa7293c5bab0d01af929cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59888/commits/05a440b1bb3327cc7a904bd18c01441a848e8888
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6663765dbbdb4d2560aefee46c4f8b460793a2a2)
----
- .../aws-lambda-builders/default.nix           | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/aws-lambda-builders/default.nix
+A Python implementation of mustache
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+(cherry picked from commit 7033cf04dddaadcc04d777495e63fde8ad119bd7)
+---
+ .../python-modules/chevron/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chevron/default.nix
+
+diff --git a/pkgs/development/python-modules/chevron/default.nix b/pkgs/development/python-modules/chevron/default.nix
 new file mode 100644
-index 000000000000..16f5e19b7866
+index 000000000000..c6338fce56bc
 --- /dev/null
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/chevron/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, six
-+, pytest
-+, mock
-+, parameterized
-+, isPy35
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aws-lambda-builders";
-+  version = "0.2.1";
++  pname = "chevron";
++  version = "0.13.1";
 +
-+  # No tests available in PyPI tarball
++  # No tests available in the PyPI tarball
 +  src = fetchFromGitHub {
-+    owner = "awslabs";
-+    repo = "aws-lambda-builders";
-+    rev = "v${version}";
-+    sha256 = "1pbi6572q1nqs2wd7jx9d5vgf3rqdsqlaz4v8fqvl23wfb2c4vpd";
++    owner = "noahmorrison";
++    repo = "chevron";
++    rev = "0.13.1";
++    sha256 = "0l1ik8dvi6bgyb3ym0w4ii9dh25nzy0x4yawf4zbcyvvcb6af470";
 +  };
 +
-+  # Package is not compatible with Python 3.5
-+  disabled = isPy35;
-+
-+  propagatedBuildInputs = [
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+    mock
-+    parameterized
-+  ];
-+
 +  checkPhase = ''
-+    export PATH=$out/bin:$PATH
-+    pytest tests/functional
++    ${python.interpreter} test_spec.py
 +  '';
 +
 +  meta = with lib; {
-+    homepage = https://github.com/awslabs/aws-lambda-builders;
-+    description = "A tool to compile, build and package AWS Lambda functions";
-+    longDescription = ''
-+      Lambda Builders is a Python library to compile, build and package
-+      AWS Lambda functions for several runtimes & frameworks.
-+    '';
-+    license = licenses.asl20;
++    homepage = https://github.com/noahmorrison/chevron;
++    description = "A python implementation of the mustache templating language";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ dhkl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 116a313dab10..ce0ae4e499bd 100644
+index ce0ae4e499bd..a12f19ccbc4a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1028,6 +1028,8 @@ in {
+@@ -1135,6 +1135,8 @@ in {
  
-   avro3k = callPackage ../development/python-modules/avro3k {};
+   cheroot = callPackage ../development/python-modules/cheroot {};
  
-+  aws-lambda-builders = callPackage ../development/python-modules/aws-lambda-builders { };
++  chevron = callPackage ../development/python-modules/chevron {};
 +
-   python-slugify = callPackage ../development/python-modules/python-slugify { };
+   cli-helpers = callPackage ../development/python-modules/cli-helpers {};
  
-   awesome-slugify = callPackage ../development/python-modules/awesome-slugify {};
+   cmarkgfm = callPackage ../development/python-modules/cmarkgfm { };
