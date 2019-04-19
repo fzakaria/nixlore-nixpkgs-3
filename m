@@ -1,15 +1,15 @@
-From: "dhruvio" <dhruvio@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do I configure Cassandra's data/log/etc directories?
-Date: Fri, 12 Apr 2019 07:50:08 +0000
-Message-ID: <43296.closed.1555055408@nixpkgs.nixlore.dev>
-In-Reply-To: <43296@nixpkgs.nixlore.dev>
-References: <43296@nixpkgs.nixlore.dev>
+Subject: Re: Cura "stable" should be called legacy, and Cura needs updating
+Date: Fri, 19 Apr 2019 18:30:06 +0000
+Message-ID: <43499.c484979751@nixpkgs.nixlore.dev>
+In-Reply-To: <43499@nixpkgs.nixlore.dev>
+References: <43499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43296
-X-GitHub-Login: dhruvio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43499#issuecomment-484979751
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The `cura` attribute now points to cura 4.0.0, which is the latest upstream release.
