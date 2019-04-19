@@ -1,54 +1,42 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] kernel-headers: infer ARCH from config triple
-Date: Fri, 19 Apr 2019 16:08:42 +0000
-Message-ID: <59897.patch.d8934feba139@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] systemd: use lib.getBin for utillinux
+Date: Fri, 19 Apr 2019 16:08:43 +0000
+Message-ID: <59897.patch.4224b034cc9c@nixpkgs.nixlore.dev>
 In-Reply-To: <59897@nixpkgs.nixlore.dev>
 References: <59897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897/commits/d8934feba1399d220550b81dceeb6da35149cf02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897/commits/4224b034cc9cf415517f5779c7a6fc5fda2ff635
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes us less reliant on the systems/examples.nix. You should be
-able to cross compile with just your triple:
-
-$ nix build --arg crossSystem '{ config = "armv6l-unknown-linux-gnueabi"; }' stdenv
+it’s almost always a better idea to use getBin instead of .bin.
+Otherwise, we could get an evaluation error if utillinux is missing
+the bin otuput.
 ---
- lib/systems/default.nix                           | 7 +++++++
- pkgs/os-specific/linux/kernel-headers/default.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 8eeab67f7f33..b45a5fd8d2ba 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -72,6 +72,13 @@ rec {
-          release = null;
-       };
- 
-+      kernelArch =
-+        if final.isAarch32 then "arm"
-+        else if final.isAarch64 then "arm64"
-+        else if final.isx86_32 then "x86"
-+        else if final.isx86_64 then "ia64"
-+        else final.parsed.cpu.name;
-+
-       qemuArch =
-         if final.isArm then "arm"
-         else if final.isx86_64 then "x86_64"
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index c00fc1761d59..ea4e041d43a0 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -12,7 +12,7 @@ let
-       inherit sha256;
-     };
- 
--    ARCH = stdenvNoCC.hostPlatform.platform.kernelArch or (throw "missing kernelArch");
-+    ARCH = stdenvNoCC.hostPlatform.platform.kernelArch or stdenvNoCC.hostPlatform.kernelArch;
- 
-     # It may look odd that we use `stdenvNoCC`, and yet explicit depend on a cc.
-     # We do this so we have a build->build, not build->host, C compiler.
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index d54972c055be..bc071d21ce43 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -129,12 +129,12 @@ in stdenv.mkDerivation rec {
+       test -e $i
+       substituteInPlace $i \
+         --replace /usr/bin/getent ${getent}/bin/getent \
+-        --replace /sbin/swapon ${utillinux.bin}/sbin/swapon \
+-        --replace /sbin/swapoff ${utillinux.bin}/sbin/swapoff \
+-        --replace /sbin/fsck ${utillinux.bin}/sbin/fsck \
++        --replace /sbin/swapon ${lib.getBin utillinux}/sbin/swapon \
++        --replace /sbin/swapoff ${lib.getBin utillinux}/sbin/swapoff \
++        --replace /sbin/fsck ${lib.getBin utillinux}/sbin/fsck \
+         --replace /bin/echo ${coreutils}/bin/echo \
+         --replace /bin/cat ${coreutils}/bin/cat \
+-        --replace /sbin/sulogin ${utillinux.bin}/sbin/sulogin \
++        --replace /sbin/sulogin ${lib.getBin utillinux}/sbin/sulogin \
+         --replace /usr/lib/systemd/systemd-fsck $out/lib/systemd/systemd-fsck \
+         --replace /bin/plymouth /run/current-system/sw/bin/plymouth # To avoid dependency
+     done
