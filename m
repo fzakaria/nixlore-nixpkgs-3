@@ -1,33 +1,44 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/hylafax: add 'yarny' (= myself) as maintainer
-Date: Fri, 19 Apr 2019 15:19:06 +0000
-Message-ID: <59894.patch.803d10f6240a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/hylafax: fix faxq `ModemGroup` setting
+Date: Fri, 19 Apr 2019 15:19:07 +0000
+Message-ID: <59894.patch.05459ce36b73@nixpkgs.nixlore.dev>
 In-Reply-To: <59894@nixpkgs.nixlore.dev>
 References: <59894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59894/commits/803d10f6240a25b9d1f08f09de6bb932931b917e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59894/commits/05459ce36b730279cacc1ff4d68a5e654cb1a297
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to do this when I submitted this module with
-commit 12fa95f2d696b6babb365a27efef140e7113cc34.
+The manpage claims that the "limit" in the setting::
+  <name>:[<limit>:]<regex>
+is optional and defaults to zero, implying no limit.
+However, tests confirmed that it actually isn't optional.
 
-(cherry picked from commit 1438f7b66494e02588fc48759348099317353e6f)
+Without limit, the setting ``any:.*`` places
+outbound jobs on infinite hold if no particular
+modem was specified on the sendfax command line.
+The new default value ``any:0:.*`` from
+this commit uses any available modem to
+send jobs if not modem was given to sendfax.
+
+(cherry picked from commit e57156bcaa07ba7862f105cd1eb0145ca17b2c50)
 ---
- nixos/modules/services/networking/hylafax/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/networking/hylafax/faxq-default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/hylafax/default.nix b/nixos/modules/services/networking/hylafax/default.nix
-index 4c63b822d165..d8ffa3fc04d2 100644
---- a/nixos/modules/services/networking/hylafax/default.nix
-+++ b/nixos/modules/services/networking/hylafax/default.nix
-@@ -26,4 +26,6 @@
-     }];
-   };
+diff --git a/nixos/modules/services/networking/hylafax/faxq-default.nix b/nixos/modules/services/networking/hylafax/faxq-default.nix
+index a2630ce66b71..9b634650cf79 100644
+--- a/nixos/modules/services/networking/hylafax/faxq-default.nix
++++ b/nixos/modules/services/networking/hylafax/faxq-default.nix
+@@ -4,7 +4,7 @@
  
-+  meta.maintainers = [ lib.maintainers.yarny ];
-+
- }
+ {
+ 
+-  ModemGroup = [ ''"any:.*"'' ];
++  ModemGroup = [ ''"any:0:.*"'' ];
+   ServerTracing = "0x78701";
+   SessionTracing = "0x78701";
+   UUCPLockDir = "/var/lock";
