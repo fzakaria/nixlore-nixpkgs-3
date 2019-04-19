@@ -1,39 +1,46 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rxvt_unicode: allow to specify dependencies for plugins
-Date: Fri, 19 Apr 2019 16:01:06 +0000
-Message-ID: <59896.patch.cfc4a7c03bae@nixpkgs.nixlore.dev>
-In-Reply-To: <59896@nixpkgs.nixlore.dev>
-References: <59896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Miscellaneous cross compilation fixes
+Date: Fri, 19 Apr 2019 16:08:34 +0000
+Message-ID: <59897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59896/commits/cfc4a7c03bae7b3c33520ca34d73eb0fb622ae6c
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rxvt_unicode/wrapper.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This is a collection of fixes to the cross compilation infrastructures that I have collected. Mostly just stuff that I don't want to forget to merge. Summary:
 
-diff --git a/pkgs/applications/misc/rxvt_unicode/wrapper.nix b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-index 909c267def82..a7b25e112a97 100644
---- a/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-+++ b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-@@ -1,4 +1,4 @@
--{ symlinkJoin, rxvt_unicode, makeWrapper, plugins }:
-+{ symlinkJoin, rxvt_unicode, makeWrapper, plugins, perlPackages, perlDeps ? []}:
- 
- let
-   rxvt_name = builtins.parseDrvName rxvt_unicode.name;
-@@ -12,8 +12,10 @@ in symlinkJoin {
- 
-   postBuild = ''
-     wrapProgram $out/bin/urxvt \
-+      --set PERL5LIB : "${perlPackages.makePerlPath perlDeps}" \
-       --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
-     wrapProgram $out/bin/urxvtd \
-+      --set PERL5LIB : "${perlPackages.makePerlPath perlDeps}" \
-       --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
-   '';
- 
+- fix isCompatible identity
+- add handling for musl when building aws-sdk-cpp
+- fix the ARM isCompatible definitions
+- use isCompatible as a backup for finding bootstrap tools
+- fix spidermonkey compilation
+- expose crossOverlays to Nix command line args
+
+I can split these up into separate PRs if requested.
+
+/cc @illegalprime
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59897
+base-commit: 6e13c77169ca5116b2817799afde24be44e396e5
