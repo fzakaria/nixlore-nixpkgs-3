@@ -1,36 +1,46 @@
-From: "Bart Bakker" <bart@thesoftwarecraft.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: alpha 0.17.16 -> 0.17.32
-Date: Fri, 19 Apr 2019 19:15:49 +0000
-Message-ID: <59902.patch.87c05c252b46@nixpkgs.nixlore.dev>
-In-Reply-To: <59902@nixpkgs.nixlore.dev>
-References: <59902@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] phpPackages: update php packages
+Date: Fri, 19 Apr 2019 19:40:25 +0000
+Message-ID: <59904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59902/commits/87c05c252b46eb95fccf7d712820a51b8f9cd398
-X-GitHub-Login: bjpbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update php packages:
+- ast to 1.0.1
+- igbinary to 3.0.1
+- redis to 4.3.0
+- composer to 1.8.5
+- php-cs-fixer to 2.14.2
+- phpcs to 3.4.2
+- phpcbf to 3.4.2
+- psysh to 0.9.9
+- oci8 to 2.2.0
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index 2bf41a3cc321..c5c239fc04f3 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -53,11 +53,11 @@ let
-     x86_64-linux = let bdist = bdistForArch { inUrl = "linux64"; inTar = "x64"; }; in {
-       alpha = {
-         stable        = bdist { sha256 = "0b4hbpdcrh5hgip9q5dkmw22p66lcdhnr0kmb0w5dw6yi7fnxxh0"; version = "0.16.51"; withAuth = true; };
--        experimental  = bdist { sha256 = "11vwyyf3him2bi0c5cgv0h0k304kvw667ygqplq5giyzcvadjix8"; version = "0.17.16"; withAuth = true; };
-+        experimental  = bdist { sha256 = "0xgvvmyh49992y2r8yhafi80j3j4pcsp7pf0fg3rbc6zi1ariwsr"; version = "0.17.32"; withAuth = true; };
-       };
-       headless = {
-         stable        = bdist { sha256 = "0zrnpg2js0ysvx9y50h3gajldk16mv02dvrwnkazh5kzr1d9zc3c"; version = "0.16.51"; };
--        experimental  = bdist { sha256 = "1sxv4kc5vg53lgjrm5c250hvbg6hqz0ijfxpvfjk7bzps5g6n1fx"; version = "0.17.16"; };
-+        experimental  = bdist { sha256 = "1jfjbb0v7yiqpn7nxkr4fcd1rsz59s8k6qcl82d1j320l3y7nl9w"; version = "0.17.32"; };
-       };
-       demo = {
-         stable        = bdist { sha256 = "0zf61z8937yd8pyrjrqdjgd0rjl7snwrm3xw86vv7s7p835san6a"; version = "0.16.51"; };
+Mark package php_excel broken.
+Mark package v8 v8js broken - error build package pkgs.v8_6_x
+Sort php packages alphabetically.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59904
+base-commit: 4a11ce7f261396d06a92b76df702b16dc01b81ca
