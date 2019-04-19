@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] phpPackages.php-cs-fixer: 2.14.0 -> 2.14.2
-Date: Fri, 19 Apr 2019 19:40:35 +0000
-Message-ID: <59904.patch.3088475c2e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] phpPackages.phpcbf: 3.4.1 -> 3.4.2
+Date: Fri, 19 Apr 2019 19:40:36 +0000
+Message-ID: <59904.patch.e8b5642db275@nixpkgs.nixlore.dev>
 In-Reply-To: <59904@nixpkgs.nixlore.dev>
 References: <59904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904/commits/3088475c2e51b249fbfac7df091b6367c2c909c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904/commits/e8b5642db2750db5e63d3409eacb57b6eb9e9a2d
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 9d735b7442ea..1d9bba9f3641 100644
+index 1d9bba9f3641..7880e64a1bbe 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -211,12 +211,12 @@ let
+@@ -287,12 +287,12 @@ let
    };
  
-   php-cs-fixer = pkgs.stdenv.mkDerivation rec {
--    version = "2.14.0";
-+    version = "2.14.2";
-     pname = "php-cs-fixer";
+   phpcbf = pkgs.stdenv.mkDerivation rec {
+-    version = "3.4.1";
++    version = "3.4.2";
+     pname = "phpcbf";
  
      src = pkgs.fetchurl {
-       url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--      sha256 = "0ap5bhm1h2ldyzlch7bz5n3jj2bpm4wd6bzw51g414pk9vksswc1";
-+      sha256 = "1d5msgrkiim8iwkkrq3m1cnx7wfi96m1qs6rbh279kw5ysvzkaj9";
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-      sha256 = "052fsgzc39mfjy34mv1ip2qdghypsy218wfp8vh3a593pzkmzdcv";
++      sha256 = "08s47r8i5dyjivk1q3nhrz40n6fx3zghrn5irsxfnx5nj9pb7ffp";
      };
  
      phases = [ "installPhase" ];
