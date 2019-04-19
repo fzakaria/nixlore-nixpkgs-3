@@ -1,40 +1,23 @@
-From: "Sondre Nilsen" <nilsen.sondre@gmail.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.55.0 -> 0.55.2
-Date: Fri, 19 Apr 2019 15:45:57 +0000
-Message-ID: <59895.patch.fe5b4d776d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <59895@nixpkgs.nixlore.dev>
-References: <59895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Barco clickshare
+Date: Fri, 19 Apr 2019 15:47:04 +0000
+Message-ID: <59891.rc277020030@nixpkgs.nixlore.dev>
+In-Reply-To: <59891.rc277010176@nixpkgs.nixlore.dev>
+References: <59891@nixpkgs.nixlore.dev> <59891.rc277010176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59895/commits/fe5b4d776d6ba626b6a8dc177853cdc19473b9a8
-X-GitHub-Login: sondr3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59891#discussion_r277020030
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -638,6 +638,7 @@
+>        rss2email = 312;
+>        cockroachdb = 313;
+>        zoneminder = 314;
+> +      clickshare = 315;
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index da48f702f737..8f221b087ca3 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   name = "hugo-${version}";
--  version = "0.55.0";
-+  version = "0.55.2";
- 
-   goPackagePath = "github.com/gohugoio/hugo";
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner  = "gohugoio";
-     repo   = "hugo";
-     rev    = "v${version}";
--    sha256 = "063z79m9rganzjzqvy7bg6b29m877asm5haxp0d5cb5ac7cx55rj";
-+    sha256 = "0v06hn9wnq9bp4pdh3pzhkp6adpba6pxk9w42p0v2mpgsjdvm5j0";
-   };
- 
-   modSha256 = "0yrwkaaasj9ihjjfbywnzkppix1y2znagg3dkyikk21sl5n0nz23";
+Cool, thanks, I didn't know that.
+Branch got updated.
