@@ -1,43 +1,39 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.LinuxFD: init at 0.011
-Date: Fri, 19 Apr 2019 16:01:05 +0000
-Message-ID: <59896.patch.517b9de2c780@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rxvt_unicode: allow to specify dependencies for plugins
+Date: Fri, 19 Apr 2019 16:01:06 +0000
+Message-ID: <59896.patch.cfc4a7c03bae@nixpkgs.nixlore.dev>
 In-Reply-To: <59896@nixpkgs.nixlore.dev>
 References: <59896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59896/commits/517b9de2c780298b6ad4ae79d4542cb84a150a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59896/commits/cfc4a7c03bae7b3c33520ca34d73eb0fb622ae6c
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/applications/misc/rxvt_unicode/wrapper.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5c9e8f288a60..95b95b185580 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8461,6 +8461,20 @@ let
-     };
-   };
+diff --git a/pkgs/applications/misc/rxvt_unicode/wrapper.nix b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
+index 909c267def82..a7b25e112a97 100644
+--- a/pkgs/applications/misc/rxvt_unicode/wrapper.nix
++++ b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
+@@ -1,4 +1,4 @@
+-{ symlinkJoin, rxvt_unicode, makeWrapper, plugins }:
++{ symlinkJoin, rxvt_unicode, makeWrapper, plugins, perlPackages, perlDeps ? []}:
  
-+  LinuxFD = buildPerlModule rec {
-+    name = "Linux-FD-0.011";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/${name}.tar.gz";
-+      sha256 = "6bb579d47644cb0ed35626ff77e909ae69063073c6ac09aa0614fef00fa37356";
-+    };
-+    buildInputs = [ ModuleBuild TestException ];
-+    propagatedBuildInputs = [ SubExporter ];
-+    meta = {
-+      description = "Linux specific special filehandles";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   LinuxInotify2 = buildPerlPackage rec {
-     name = "Linux-Inotify2-2.1";
-     src = fetchurl {
+ let
+   rxvt_name = builtins.parseDrvName rxvt_unicode.name;
+@@ -12,8 +12,10 @@ in symlinkJoin {
+ 
+   postBuild = ''
+     wrapProgram $out/bin/urxvt \
++      --set PERL5LIB : "${perlPackages.makePerlPath perlDeps}" \
+       --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
+     wrapProgram $out/bin/urxvtd \
++      --set PERL5LIB : "${perlPackages.makePerlPath perlDeps}" \
+       --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
+   '';
+ 
