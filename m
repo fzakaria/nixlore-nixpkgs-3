@@ -1,15 +1,17 @@
-From: "shosti" <shosti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia building failure for linux 5
-Date: Fri, 19 Apr 2019 02:35:09 +0000
-Message-ID: <57062.c484748887@nixpkgs.nixlore.dev>
-In-Reply-To: <57062@nixpkgs.nixlore.dev>
-References: <57062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
+Date: Fri, 19 Apr 2019 06:17:41 +0000
+Message-ID: <57429.c484778866@nixpkgs.nixlore.dev>
+In-Reply-To: <57429@nixpkgs.nixlore.dev>
+References: <57429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-484748887
-X-GitHub-Login: shosti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-484778866
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I’m reading correctly, 418 is the long-lived version so it should be in the release branch (i.e. 19.03)?
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/20
