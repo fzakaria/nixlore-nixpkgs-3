@@ -1,17 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
-Date: Thu, 18 Apr 2019 22:40:26 +0000
-Message-ID: <59364.c484712966@nixpkgs.nixlore.dev>
-In-Reply-To: <59364@nixpkgs.nixlore.dev>
-References: <59364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] replace deprecated usage of PermissionsStartOnly (part 1)
+Date: Fri, 19 Apr 2019 00:46:29 +0000
+Message-ID: <59389.merged.1555634789@nixpkgs.nixlore.dev>
+In-Reply-To: <59389@nixpkgs.nixlore.dev>
+References: <59389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-484712966
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems there are multiple (possibly unrelated) issues being raised here. Will try to look into them individually tomorrow, if someone else doesn't beat me to it :-). 
-
-Regarding `easyCerts`: It seemed less intrusive to not enable that option by default, in order not to mess with custom PKI-setups of existing clusters. I personally still prefer that `easyCerts` is opt-in, not opt-out. I would have expected a build failure though. IMHO, it is not nice that etcd fails at runtime, because of a missing certfile.
+Merged into master as 3464b50c618931bd8259c830ee2fd734aeab38f9.
