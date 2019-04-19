@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] phpPackages.igbinary: 2.0.8 -> 3.0.1
-Date: Fri, 19 Apr 2019 19:40:33 +0000
-Message-ID: <59904.patch.be20b0ce31fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] phpPackages.oci8: 2.1.8 -> 2.2.0
+Date: Fri, 19 Apr 2019 19:40:34 +0000
+Message-ID: <59904.patch.7fb1b02165ab@nixpkgs.nixlore.dev>
 In-Reply-To: <59904@nixpkgs.nixlore.dev>
 References: <59904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904/commits/be20b0ce31fa8f9bea80b25738b225e3f9503475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904/commits/7fb1b02165ab9de5ab83090ba0bdf027e26ef080
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 06ee6fd686a8..99e03332f102 100644
+index 99e03332f102..9d735b7442ea 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -137,10 +137,10 @@ let
+@@ -185,10 +185,10 @@ let
    };
  
-   igbinary = buildPecl rec {
--    version = "2.0.8";
-+    version = "3.0.1";
-     pname = "igbinary";
+   oci8 = buildPecl rec {
+-    version = "2.1.8";
++    version = "2.2.0";
+     pname = "oci8";
  
--    sha256 = "105nyn703k9p9c7wwy6npq7xd9mczmmlhyn0gn2v2wz0f88spjxs";
-+    sha256 = "1w8jmf1qpggdvq0ndfi86n7i7cqgh1s8q6hys2lijvi37rzn0nar";
+-    sha256 = "1bp6fss2f2qmd5bdk7x22j8vx5qivrdhz4x7csf29vjgj6gvchxy";
++    sha256 = "0jhivxj1nkkza4h23z33y7xhffii60d7dr51h1czjk10qywl7pyd";
  
-     configureFlags = [ "--enable-igbinary" ];
-     makeFlags = [ "phpincludedir=$(dev)/include" ];
+     buildInputs = [ pkgs.re2c pkgs.oracle-instantclient ];
+     configureFlags = [ "--with-oci8=shared,instantclient,${pkgs.oracle-instantclient}/lib" ];
