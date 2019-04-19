@@ -1,23 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyramid_chameleon: fix build by patching tests
-Date: Fri, 19 Apr 2019 09:56:43 +0000
-Message-ID: <59860.rc276951942@nixpkgs.nixlore.dev>
-In-Reply-To: <59860.rc276887621@nixpkgs.nixlore.dev>
-References: <59860@nixpkgs.nixlore.dev> <59860.rc276887621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.3.2 -> 1.4.0
+Date: Fri, 19 Apr 2019 10:03:24 +0000
+Message-ID: <59717.c484836950@nixpkgs.nixlore.dev>
+In-Reply-To: <59717@nixpkgs.nixlore.dev>
+References: <59717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59860#discussion_r276951942
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59717#issuecomment-484836950
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyramid_chameleon/default.nix b/pkgs/development/python-modules/pyramid_chameleon/default.nix
-> @@ -16,6 +16,10 @@ buildPythonPackage rec {
->      sha256 = "d176792a50eb015d7865b44bd9b24a7bd0489fa9a5cebbd17b9e05048cef9017";
->    };
->  
-> +  patches = [
-> +    ./test-renderers-pyramid-import.patch
-
-Ah - smart.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/59530.
