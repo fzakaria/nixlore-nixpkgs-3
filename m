@@ -1,46 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Miscellaneous cross compilation fixes
-Date: Fri, 19 Apr 2019 16:08:34 +0000
-Message-ID: <59897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] aws-c-common: add libexecinfo on musl
+Date: Fri, 19 Apr 2019 16:08:35 +0000
+Message-ID: <59897.patch.fb3df59c6b00@nixpkgs.nixlore.dev>
+In-Reply-To: <59897@nixpkgs.nixlore.dev>
+References: <59897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897/commits/fb3df59c6b00577a98bc6f0721c8a27d2f450759
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a collection of fixes to the cross compilation infrastructures that I have collected. Mostly just stuff that I don't want to forget to merge. Summary:
-
-- fix isCompatible identity
-- add handling for musl when building aws-sdk-cpp
-- fix the ARM isCompatible definitions
-- use isCompatible as a backup for finding bootstrap tools
-- fix spidermonkey compilation
-- expose crossOverlays to Nix command line args
-
-I can split these up into separate PRs if requested.
-
-/cc @illegalprime
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #56106
 ---
+ pkgs/development/libraries/aws-c-common/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59897
-base-commit: 6e13c77169ca5116b2817799afde24be44e396e5
+diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
+index 682a74593fdc..5404c0a1fdfc 100644
+--- a/pkgs/development/libraries/aws-c-common/default.nix
++++ b/pkgs/development/libraries/aws-c-common/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake, libexecinfo }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-common";
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = lib.optional stdenv.hostPlatform.isMusl libexecinfo;
++
+   NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
+     "-Wno-nullability-extension"
+     "-Wno-typedef-redefinition"
