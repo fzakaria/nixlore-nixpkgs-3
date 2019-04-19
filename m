@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fetcher improvements
-Date: Fri, 19 Apr 2019 11:36:52 +0000
-Message-ID: <59858.c484866527@nixpkgs.nixlore.dev>
-In-Reply-To: <59858@nixpkgs.nixlore.dev>
-References: <59858@nixpkgs.nixlore.dev>
+Subject: Re: nixops: remove pinned azure-mgmt-* libraries
+Date: Fri, 19 Apr 2019 11:48:09 +0000
+Message-ID: <59868.c484869262@nixpkgs.nixlore.dev>
+In-Reply-To: <59868@nixpkgs.nixlore.dev>
+References: <59868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59858#issuecomment-484866527
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59868#issuecomment-484869262
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the eval error on staging was fixed, and the error now is due to changes in this PR.
+Not yet, I would like to keep those for building nixops v1.6.1 for any users of the Azure backend.
