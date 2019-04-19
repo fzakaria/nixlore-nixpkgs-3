@@ -1,37 +1,67 @@
-From: "sondr3" <sondr3@users.noreply.github.com>
+From: "Sondre Nilsen" <nilsen.sondre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-outdated: init at unstable-2019-04-13
-Date: Fri, 19 Apr 2019 15:18:46 +0000
-Message-ID: <59893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-outdated: init at unstable-2019-04-13
+Date: Fri, 19 Apr 2019 15:18:47 +0000
+Message-ID: <59893.patch.67d03fec53e1@nixpkgs.nixlore.dev>
+In-Reply-To: <59893@nixpkgs.nixlore.dev>
+References: <59893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59893/commits/67d03fec53e12a1473d5b2fb20296b5bcc848cc9
 X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a pretty useful package for seeing what you can/should update with Cargo that currently can't be straight up installed unless you have `openssl` and `pkgconfig` available (and working, doesn't work on my machine).
-
-**NOTE:** I have to install this from the latest commit on master right now as there is an issue with `Cargo.lock` not being correct, see [this PR](https://github.com/kbknapp/cargo-outdated/pull/159).
-
-###### Things done
-~~However, this package depends on #57017 as the generated `Cargo.lock` cannot be parsed by the old version of `cargo-vendor` in our repo. I'll update this once/if that is merged.~~ It's been merged and it builds fine.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../cargo-outdated/default.nix                | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/package-management/cargo-outdated/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59893
-base-commit: 1b0f67dddd28073c26e16ba2e98a899e0c4c0e3c
+diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
+new file mode 100644
+index 000000000000..b54f67b0fd4d
+--- /dev/null
++++ b/pkgs/tools/package-management/cargo-outdated/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl, darwin }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-outdated";
++  version = "unstable-2019-04-13";
++
++  src = fetchFromGitHub {
++    owner = "kbknapp";
++    repo = pname;
++    rev = "ce4b6baddc94b77a155abbb5a4fa4d3b31a45598";
++    sha256 = "0x00vn0ldnm2hvndfmq4g4q5w6axyg9vsri3i5zxhmir7423xabp";
++  };
++
++  cargoSha256 = "1xqii2z0asgkwn1ny9n19w7d4sjz12a6i55x2pf4cfrciapdpvdl";
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ openssl ]
++  ++ stdenv.lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  meta = with stdenv.lib; {
++    description = "A cargo subcommand for displaying when Rust dependencies are out of date";
++    homepage = https://github.com/kbknapp/cargo-outdated;
++    license = with licenses; [ asl20 /* or */ mit ];
++    platforms = platforms.all;
++    maintainers = [ maintainers.sondr3 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec770666ff3c..bce4d2075053 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7762,6 +7762,7 @@ in
+ 
+   cargo-download = callPackage ../tools/package-management/cargo-download { };
+   cargo-edit = callPackage ../tools/package-management/cargo-edit { };
++  cargo-outdated = callPackage ../tools/package-management/cargo-outdated {};
+   cargo-release = callPackage ../tools/package-management/cargo-release {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
