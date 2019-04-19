@@ -1,63 +1,17 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.libapreq2: install the perl & apache modules
-Date: Fri, 19 Apr 2019 01:14:33 +0000
-Message-ID: <59861.patch.2f25d58fc8d6@nixpkgs.nixlore.dev>
-In-Reply-To: <59861@nixpkgs.nixlore.dev>
-References: <59861@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.libapreq2 does not install perl module
+Date: Fri, 19 Apr 2019 01:15:20 +0000
+Message-ID: <59773.c484737603@nixpkgs.nixlore.dev>
+In-Reply-To: <59773@nixpkgs.nixlore.dev>
+References: <59773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59861/commits/2f25d58fc8d6e0edaceb6767efc588b4e0280b3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59773#issuecomment-484737603
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+> LGTM, if it works
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5c9e8f288a60..5124a230598c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8187,7 +8187,7 @@ let
-     };
-     outputs = [ "out" ];
-     buildInputs = [ pkgs.apacheHttpd pkgs.apr pkgs.aprutil ApacheTest ExtUtilsXSBuilder ];
--    propagatedBuildInputs = [ mod_perl2 ];
-+    propagatedBuildInputs = [ (pkgs.apacheHttpdPackages.mod_perl.override { inherit perl; }) ];
-     makeMakerFlags = "--with-apache2-src=${pkgs.apacheHttpd.dev} --with-apache2-apxs=${pkgs.apacheHttpd.dev}/bin/apxs --with-apache2-httpd=${pkgs.apacheHttpd.out}/bin/httpd --with-apr-config=${pkgs.apr.dev}/bin/apr-1-config --with-apu-config=${pkgs.aprutil.dev}/bin/apu-1-config";
-     preConfigure = ''
-       # override broken prereq check
-@@ -8198,11 +8198,30 @@ let
-       '';
-     installPhase = ''
-       mkdir $out
-+
-+      # install the library
-       make install DESTDIR=$out
-       cp -r $out/${pkgs.apacheHttpd.dev}/. $out/.
-       cp -r $out/$out/. $out/.
-+
-+      # install the perl module
-+      pushd glue/perl
-+      perl Makefile.PL
-+      make install DESTDIR=$out
-+      cp -r $out/${perl}/lib/perl5 $out/lib/
-+      popd
-+
-+      # install the apache module
-+      # https://computergod.typepad.com/home/2007/06/webgui_and_suse.html
-+      # NOTE: if using the apache module you must use "apreq" as the module name, not "apreq2"
-+      # services.httpd.extraModules = [ { name = "apreq"; path = "''${pkgs.perlPackages.libapreq2}/modules/mod_apreq2.so"; } ];
-+      pushd module
-+      make install DESTDIR=$out
-+      cp -r $out/${pkgs.apacheHttpd.out}/modules $out/
-+      popd
-+
-       rm -r $out/nix
--      '';
-+    '';
-     doCheck = false; # test would need to start apache httpd
-     meta = {
-       license = stdenv.lib.licenses.asl20;
+Thank you for taking a look @volth!
