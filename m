@@ -1,33 +1,48 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "dfordivam" <dfordivam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivial-builders: Fix runCommand examples
-Date: Fri, 19 Apr 2019 04:30:50 +0000
-Message-ID: <59866.patch.a0fa0cd8cf2e@nixpkgs.nixlore.dev>
-In-Reply-To: <59866@nixpkgs.nixlore.dev>
-References: <59866@nixpkgs.nixlore.dev>
+Subject: VirtualBoxOVA does not work for more than 64gb baseImageSize
+Date: Fri, 19 Apr 2019 04:38:52 +0000
+Message-ID: <59867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59866/commits/a0fa0cd8cf2e76844fdb079ea30cfc97c5263a78
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59867
+X-GitHub-Login: dfordivam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+The standard way to create a nixos virtual box .ova files (`config.system.build.virtualBoxOVA`) does not work if the `baseImageSize` is more than 64gb.
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 592af3fe4f20..e498417adf01 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -18,8 +18,8 @@ rec {
-   * stdenv with no compiler environment. `runCommandCC`
-   *
-   * Examples:
--  * runCommand "name" {envVariable = true;} ''echo hello''
--  * runCommandNoCC "name" {envVariable = true;} ''echo hello'' # equivalent to prior
-+  * runCommand "name" {envVariable = true;} ''echo hello > $out''
-+  * runCommandNoCC "name" {envVariable = true;} ''echo hello > $out'' # equivalent to prior
-   * runCommandCC "name" {} ''gcc -o myfile myfile.c; cp myfile $out'';
-   */
-   runCommand = runCommandNoCC;
+
+### Steps to reproduce
+Specify baseImageSize more than 64gb 
+
+    virtualbox = {
+        baseImageSize = 65 * 1024; # in MiB
+    }
+
+
+## Technical details
+The VM creation hangs with this output
+
+    [ 3.565686] This architecture does not have kernel memory protection. 
+    [ 3.595800] EXT4-fs (vda1): mounted filesystem with ordered data mode. Opts: 
+    [ 6.028488] random: crng init done
+
+This is the `strace` from `cptofs` which does 100% cpu usage and does not finish.
+
+    timer_settime(0, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=9839123}}, NULL) = 0
+    timer_settime(0, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=9764387}}, NULL) = 0
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.104, NixOS, 19.09pre171786.34aa254f9eb (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.09pre171786.34aa254f9eb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59867
