@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goxel: re-enable aarch64
-Date: Fri, 19 Apr 2019 10:52:45 +0000
-Message-ID: <59882.c484850453@nixpkgs.nixlore.dev>
-In-Reply-To: <59882@nixpkgs.nixlore.dev>
-References: <59882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix pythonPackages.moviepy
+Date: Fri, 19 Apr 2019 10:59:14 +0000
+Message-ID: <59862.c484852108@nixpkgs.nixlore.dev>
+In-Reply-To: <59862@nixpkgs.nixlore.dev>
+References: <59862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59882#issuecomment-484850453
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59862#issuecomment-484852108
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea, why this is still marked as unsupported.
+@GrahamcOfBorg build python37Packages.moviepy
+@GrahamcOfBorg build python27Packages.moviepy
