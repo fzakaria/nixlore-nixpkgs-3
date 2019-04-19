@@ -1,75 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] stdenv/linux: use isCompatible to find bootstrap tools
-Date: Fri, 19 Apr 2019 16:08:38 +0000
-Message-ID: <59897.patch.dd584d8eeb8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] systems: fix emulator identity
+Date: Fri, 19 Apr 2019 16:08:39 +0000
+Message-ID: <59897.patch.23560ea05702@nixpkgs.nixlore.dev>
 In-Reply-To: <59897@nixpkgs.nixlore.dev>
 References: <59897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897/commits/dd584d8eeb8c76d82cbac50ace0f7a08586a31e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59897/commits/23560ea057024811dfeea8be0b7bd9b7a3d63b31
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids part of the issue where things like armv7a don’t work
-because the system doesn’t realize it can use the armv7l bootstrap
-tools.
+Squashed to fix shell quoting, thanks @Ericson2314
 ---
- pkgs/stdenv/default.nix       |  6 ++++++
- pkgs/stdenv/linux/default.nix | 14 +++++++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ lib/systems/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
-index 4313a617f784..1f752f021524 100644
---- a/pkgs/stdenv/default.nix
-+++ b/pkgs/stdenv/default.nix
-@@ -43,8 +43,14 @@ in
-     "x86_64-linux" = stagesLinux;
-     "armv5tel-linux" = stagesLinux;
-     "armv6l-linux" = stagesLinux;
-+    "armv6m-linux" = stagesLinux;
-     "armv7a-linux" = stagesLinux;
-     "armv7l-linux" = stagesLinux;
-+    "armv7r-linux" = stagesLinux;
-+    "armv7m-linux" = stagesLinux;
-+    "armv8a-linux" = stagesLinux;
-+    "armv8r-linux" = stagesLinux;
-+    "armv8m-linux" = stagesLinux;
-     "aarch64-linux" = stagesLinux;
-     "mipsel-linux" = stagesLinux;
-     "powerpc-linux" = /* stagesLinux */ stagesNative;
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 457e1671e260..2bccd620436a 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -13,7 +13,6 @@
-       "x86_64-linux" = import ./bootstrap-files/x86_64.nix;
-       "armv5tel-linux" = import ./bootstrap-files/armv5tel.nix;
-       "armv6l-linux" = import ./bootstrap-files/armv6l.nix;
--      "armv7a-linux" = import ./bootstrap-files/armv7l.nix;
-       "armv7l-linux" = import ./bootstrap-files/armv7l.nix;
-       "aarch64-linux" = import ./bootstrap-files/aarch64.nix;
-       "mipsel-linux" = import ./bootstrap-files/loongson2f.nix;
-@@ -26,10 +25,19 @@
-       "powerpc64le-linux" = import ./bootstrap-files/ppc64le-musl.nix;
-     };
-   };
-+
-+  # Try to find an architecture compatible with our current system. We
-+  # just try every bootstrap we’ve got and test to see if it is
-+  # compatible with or current architecture.
-+  getCompatibleTools = lib.foldl (v: system:
-+    if v != null then v
-+    else if localSystem.isCompatible (lib.systems.elaborate { inherit system; }) then archLookupTable.${system}
-+    else null) null (lib.attrNames archLookupTable);
-+
-   archLookupTable = table.${localSystem.libc}
-     or (abort "unsupported libc for the pure Linux stdenv");
--  files = archLookupTable.${localSystem.system}
--    or (abort "unsupported platform for the pure Linux stdenv");
-+  files = archLookupTable.${localSystem.system} or (if getCompatibleTools != null then getCompatibleTools
-+    else (abort "unsupported platform for the pure Linux stdenv"));
-   in files
- }:
- 
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 52b9bd46e600..dd4f85c17cb4 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -103,7 +103,7 @@ rec {
+       in
+         if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+            pkgs.stdenv.hostPlatform.isCompatible final
+-        then "${pkgs.runtimeShell} -c"
++        then "${pkgs.runtimeShell} -c '\"$@\"' --"
+         else if final.isWindows
+         then "${wine}/bin/${wine-name}"
+         else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux
