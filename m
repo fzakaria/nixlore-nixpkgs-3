@@ -1,38 +1,53 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add vim-emodeline plugin (Emacs style filetype detection)
-Date: Fri, 19 Apr 2019 12:43:18 +0000
-Message-ID: <59887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add vim-emodeline plugin (Emacs style filetype detection)
+Date: Fri, 19 Apr 2019 12:43:19 +0000
+Message-ID: <59887.patch.70067ed69576@nixpkgs.nixlore.dev>
+In-Reply-To: <59887@nixpkgs.nixlore.dev>
+References: <59887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59887/commits/70067ed6957635b76a0b82aad1f3116e287af508
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Having vim emodeline automatic emacs-style filetype detection available as a vim plugin via `<nixpkgs>` would be awesome.
-
-plugin URL: https://www.vim.org/scripts/script.php?script_id=467
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59887
-base-commit: 4b5098e79aa29e73aa9059e530ceac65f3a49cb5
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 6ffd3bdcf495..8165355de01c 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -571,6 +571,17 @@ let
+     };
+   };
+ 
++  emodeline = buildVimPluginFrom2Nix {
++    pname = "emodeline";
++    version = "2010-10-18";
++    src = fetchFromGitHub {
++      owner = "vim-scripts";
++      repo = "emodeline";
++      rev = "19550795743876c2256021530209d83592f5924a";
++      sha256 = "0x9y7rzbk6g8cq6jkn37wi95wzhq0abban6w10652v4kdmjrxrr0";
++    };
++  };
++
+   ensime-vim = buildVimPluginFrom2Nix {
+     pname = "ensime-vim";
+     version = "2018-10-10";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 118d18087e57..312eade41fe7 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -346,6 +346,7 @@ vim-scripts/a.vim
+ vim-scripts/bats.vim
+ vim-scripts/changeColorScheme.vim
+ vim-scripts/Colour-Sampler-Pack
++vim-scripts/emodeline
+ vim-scripts/Improved-AnsiEsc
+ vim-scripts/matchit.zip
+ vim-scripts/mayansmoke
