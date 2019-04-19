@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3easyfocus: 20180622 -> 20190411
-Date: Fri, 19 Apr 2019 22:26:50 +0000
-Message-ID: <59472.merged.1555712810@nixpkgs.nixlore.dev>
-In-Reply-To: <59472@nixpkgs.nixlore.dev>
-References: <59472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-dock: init at 4.9.8
+Date: Fri, 19 Apr 2019 22:35:54 +0000
+Message-ID: <59244.c485030112@nixpkgs.nixlore.dev>
+In-Reply-To: <59244@nixpkgs.nixlore.dev>
+References: <59244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59472
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59244#issuecomment-485030112
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a364fcde13f2b2a2a3e1d1170ce5c1cbc6a53fda.
+I have removed the NixOS module from this PR. The dbus service may be added again in a new PR that will try to better handle the deepin module(s).
