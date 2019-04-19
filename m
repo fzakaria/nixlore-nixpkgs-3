@@ -1,15 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.libapreq2: install the perl & apache modules
-Date: Fri, 19 Apr 2019 01:58:32 +0000
-Message-ID: <59861.c484743740@nixpkgs.nixlore.dev>
-In-Reply-To: <59861@nixpkgs.nixlore.dev>
-References: <59861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Removes zfs from only the "new_kernel" installer variants
+Date: Fri, 19 Apr 2019 02:11:00 +0000
+Message-ID: <59863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59861#issuecomment-484743740
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59863
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perldevelPackages.libapreq2 perl528Packages.libapreq2
+Fixes #58959.
+
+This was tested using [this patch to neuter the zfs kernel module](https://gist.github.com/6df53f5e07776199e8e5a2daf4c83b83).
+
+```
+nix-build nixos/release-combined.nix -A nixos.iso_minimal_new_kernel.x86_64-linux
+```
+
+and on aarch64
+
+```
+nix-build nixos/release-combined.nix -A nixos.iso_minimal_new_kernel.aarch64-linux
+```
+
+* * *
+
+I wasn't able to think of an elegant way to reduce the duplication of the list of supported filesystems. Referencing to a configured value within the module system is an infinite recursion.  The only way I thought of is a bit ugly, is through having the list in a `.nix` file which would be imported (and filtered as needed). This would have made one bizarro file which would live within the other module files, but couldn't be added to `imports`.
+
+Any inputs on ways to remove the mostly duplicated list?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59863
+base-commit: 8c881a1bb56926f2aaf2d413c93be9b821e40534
