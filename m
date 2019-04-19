@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.18.27 -> 2.19.0
-Date: Fri, 19 Apr 2019 15:08:23 +0000
-Message-ID: <59634.c484924912@nixpkgs.nixlore.dev>
-In-Reply-To: <59634@nixpkgs.nixlore.dev>
-References: <59634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix pythonPackages.moviepy
+Date: Fri, 19 Apr 2019 15:12:14 +0000
+Message-ID: <59862.c484926239@nixpkgs.nixlore.dev>
+In-Reply-To: <59862@nixpkgs.nixlore.dev>
+References: <59862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59634#issuecomment-484924912
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59862#issuecomment-484926239
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> It looks like python-2.7 is not supported anymore. Can you please mark it broken for python-2.7?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/12
+Thanks! Wasn't aware we had the capability to do that for specific versions :)
