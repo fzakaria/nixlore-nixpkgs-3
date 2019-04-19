@@ -1,15 +1,17 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cvxpy
-Date: Fri, 19 Apr 2019 10:40:22 +0000
-Message-ID: <59518.r228657527@nixpkgs.nixlore.dev>
-In-Reply-To: <59518@nixpkgs.nixlore.dev>
-References: <59518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] base16-shell-preview: init at 0.3.0
+Date: Fri, 19 Apr 2019 10:42:27 +0000
+Message-ID: <59547.c484847790@nixpkgs.nixlore.dev>
+In-Reply-To: <59547@nixpkgs.nixlore.dev>
+References: <59547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518#pullrequestreview-228657527
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59547#issuecomment-484847790
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the review!
+My apologies, sometimes with github I won't get a notification for when a push happens.
+
+This looks good :+1:
