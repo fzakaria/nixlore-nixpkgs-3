@@ -1,15 +1,33 @@
-From: "sboehler" <sboehler@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome 3.32: cycle-windows / cycle-windows-backwards stopped working
-Date: Fri, 19 Apr 2019 20:35:41 +0000
-Message-ID: <59877.c485007743@nixpkgs.nixlore.dev>
-In-Reply-To: <59877@nixpkgs.nixlore.dev>
-References: <59877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.33.0 -> 3.36.0
+Date: Fri, 19 Apr 2019 20:50:08 +0000
+Message-ID: <59905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59877#issuecomment-485007743
-X-GitHub-Login: sboehler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59905
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59905
+base-commit: 364290da9c12bfc15a7164ed903a221a67d7e0e1
