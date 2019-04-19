@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tahmmee" <tahmmee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox: add swap file
-Date: Fri, 19 Apr 2019 14:17:36 +0000
-Message-ID: <57557.merged.1555683456@nixpkgs.nixlore.dev>
-In-Reply-To: <57557@nixpkgs.nixlore.dev>
-References: <57557@nixpkgs.nixlore.dev>
+Subject: Re: Segfault opening alsalib
+Date: Fri, 19 Apr 2019 20:34:27 +0000
+Message-ID: <57742.c485007465@nixpkgs.nixlore.dev>
+In-Reply-To: <57742@nixpkgs.nixlore.dev>
+References: <57742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57557
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57742#issuecomment-485007465
+X-GitHub-Login: tahmmee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1fd154fb6938b4762fbde3096cd2e722bdbab31.
+Had a friend look into this for me and suggested I clone from master and rebuild kernel modules.  That resolved it, though I'm not sure what issue is.  Closing since there isn't any more debugging that can be done.  Will keep your suggestions in mind if it happens again to include in issue, thanks.
