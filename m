@@ -1,54 +1,35 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mako: 1.2 -> 1.3
-Date: Fri, 19 Apr 2019 14:51:27 +0000
-Message-ID: <59890.patch.2c47dc217551@nixpkgs.nixlore.dev>
-In-Reply-To: <59890@nixpkgs.nixlore.dev>
-References: <59890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Barco clickshare
+Date: Fri, 19 Apr 2019 14:55:24 +0000
+Message-ID: <59891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59890/commits/2c47dc2175517d81be29e54a897e6c0705b671f1
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59891
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mako/default.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
-index 3d8ed3627f2a..f076a2838eb4 100644
---- a/pkgs/applications/misc/mako/default.nix
-+++ b/pkgs/applications/misc/mako/default.nix
-@@ -1,19 +1,24 @@
--{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, scdoc, systemd, pango, cairo
-+{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, scdoc
-+, systemd, pango, cairo, gdk_pixbuf
- , wayland, wayland-protocols }:
- 
- stdenv.mkDerivation rec {
--  name = "mako-${version}";
--  version = "1.2";
-+  pname = "mako";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
--    repo = "mako";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "112b7s5bkvwlgsm2kng2vh8mn6wr3a6c7n1arl9adxlghdym449h";
-+    sha256 = "17azdc37xsbmx13fkfp23vg9lznrv9fh6nhagn64wdq3nhsxm3b6";
-   };
- 
--  nativeBuildInputs = [ meson ninja pkgconfig scdoc ];
--  buildInputs = [ systemd pango cairo wayland wayland-protocols ];
-+  nativeBuildInputs = [ meson ninja pkgconfig scdoc wayland-protocols ];
-+  buildInputs = [ systemd pango cairo gdk_pixbuf wayland ];
-+
-+  mesonFlags = [
-+    "-Dicons=enabled" "-Dman-pages=enabled" "-Dzsh-completions=true"
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "A lightweight Wayland notification daemon";
+Let NixOS users share their desktops with Barco's ClickShare dongles during presentations etc. See the package's description and Barco's homepage for more information on the technology.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS: x86_64-linux, x86_32-linux
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) ( *does not apply* )
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` ( *does not apply* )
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): *the package requires 5.9 MiB*
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59891
+base-commit: 2c074fc6c8d278a8e8e7c3bfec42b7e762199fb4
