@@ -1,57 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyramid_chameleon: fix build by patching tests
-Date: Fri, 19 Apr 2019 01:12:35 +0000
-Message-ID: <59860.patch.504e1284de72@nixpkgs.nixlore.dev>
-In-Reply-To: <59860@nixpkgs.nixlore.dev>
-References: <59860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.libapreq2: install the perl & apache modules
+Date: Fri, 19 Apr 2019 01:14:32 +0000
+Message-ID: <59861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59860/commits/504e1284de7216f79f13e06acafc58ee98c31890
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59861
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking into this part of the test suite it appears it started as a
-modified copy of part of the main pyramid test suite. presumably this
-line simply never got converted - change it to match the similar
-imports.
----
- .../python-modules/pyramid_chameleon/default.nix      |  5 +++++
- .../test-renderers-pyramid-import.patch               | 11 +++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyramid_chameleon/test-renderers-pyramid-import.patch
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/59773#issuecomment-484732464
+> libapreq2 is made up of a c library, a perl module, and an apache module. In nixpkgs libapreq2 does not include the perl or apache modules.
 
-diff --git a/pkgs/development/python-modules/pyramid_chameleon/default.nix b/pkgs/development/python-modules/pyramid_chameleon/default.nix
-index 257be31f32d9..398869e467b7 100644
---- a/pkgs/development/python-modules/pyramid_chameleon/default.nix
-+++ b/pkgs/development/python-modules/pyramid_chameleon/default.nix
-@@ -16,6 +16,11 @@ buildPythonPackage rec {
-     sha256 = "d176792a50eb015d7865b44bd9b24a7bd0489fa9a5cebbd17b9e05048cef9017";
-   };
- 
-+  patches = [
-+    # https://github.com/Pylons/pyramid_chameleon/pull/25
-+    ./test-renderers-pyramid-import.patch
-+  ];
-+
-   propagatedBuildInputs = [ chameleon pyramid zope_interface setuptools ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/python-modules/pyramid_chameleon/test-renderers-pyramid-import.patch b/pkgs/development/python-modules/pyramid_chameleon/test-renderers-pyramid-import.patch
-new file mode 100644
-index 000000000000..635ed3510fc7
---- /dev/null
-+++ b/pkgs/development/python-modules/pyramid_chameleon/test-renderers-pyramid-import.patch
-@@ -0,0 +1,11 @@
-+--- a/pyramid_chameleon/tests/test_renderers.py
-++++ b/pyramid_chameleon/tests/test_renderers.py
-+@@ -258,7 +258,7 @@ class TestChameleonRendererLookup(unittest.TestCase):
-+         self.assertRaises(ValueError, lookup.__call__, info)
-+ 
-+     def test___call__spec_alreadyregistered(self):
-+-        from pyramid import tests
-++        from pyramid_chameleon import tests
-+         module_name = tests.__name__
-+         relpath = 'test_renderers.py'
-+         spec = '%s:%s' % (module_name, relpath)
+This change adds a perl module and an apache module, while leaving the existing c library completely untouched so is fine to backport to 19.03 as well.
+
+###### Things done
+I have tested the perl and apache modules included in this new `libapreq2` build with some existing code which has been running on Debian servers for years now.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59861
+base-commit: 8c881a1bb56926f2aaf2d413c93be9b821e40534
