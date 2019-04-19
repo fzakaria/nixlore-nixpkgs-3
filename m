@@ -1,31 +1,26 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: build the armv7l image without zfs support
-Date: Fri, 19 Apr 2019 02:11:02 +0000
-Message-ID: <59863.patch.ca35830170ce@nixpkgs.nixlore.dev>
-In-Reply-To: <59863@nixpkgs.nixlore.dev>
-References: <59863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyramid_chameleon: fix build by patching tests
+Date: Fri, 19 Apr 2019 02:27:04 +0000
+Message-ID: <59860.rc276887621@nixpkgs.nixlore.dev>
+In-Reply-To: <59860.patch.504e1284de72@nixpkgs.nixlore.dev>
+References: <59860@nixpkgs.nixlore.dev> <59860.patch.504e1284de72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59863/commits/ca35830170cec6b27169a62f480be778b9c8decc
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59860#discussion_r276887621
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix  | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/pyramid_chameleon/default.nix b/pkgs/development/python-modules/pyramid_chameleon/default.nix
+> @@ -16,6 +16,10 @@ buildPythonPackage rec {
+>      sha256 = "d176792a50eb015d7865b44bd9b24a7bd0489fa9a5cebbd17b9e05048cef9017";
+>    };
+>  
+> +  patches = [
+> +    ./test-renderers-pyramid-import.patch
 
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-index 71448f74c361..9c90d3e4b35e 100644
---- a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-@@ -20,6 +20,8 @@ in
- 
-   boot.consoleLogLevel = lib.mkDefault 7;
-   boot.kernelPackages = pkgs.linuxPackages_latest;
-+  # There is no zfs support (yet?) on armv7.
-+  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "ntfs" "cifs" ];
-   # The serial ports listed here are:
-   # - ttyS0: for Tegra (Jetson TK1)
-   # - ttymxc0: for i.MX6 (Wandboard)
+```suggestion
+    # https://github.com/Pylons/pyramid_chameleon/pull/25
+    ./test-renderers-pyramid-import.patch
+```
