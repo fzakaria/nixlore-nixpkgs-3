@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] limesurvey: 2.05_plus_141210 -> 3.17.1+190408, init module
-Date: Fri, 19 Apr 2019 06:17:40 +0000
-Message-ID: <57752.c484778859@nixpkgs.nixlore.dev>
-In-Reply-To: <57752@nixpkgs.nixlore.dev>
-References: <57752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualbox: add swap file
+Date: Fri, 19 Apr 2019 14:17:36 +0000
+Message-ID: <57557.merged.1555683456@nixpkgs.nixlore.dev>
+In-Reply-To: <57557@nixpkgs.nixlore.dev>
+References: <57557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57752#issuecomment-484778859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57557
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/20
+Merged into master as c1fd154fb6938b4762fbde3096cd2e722bdbab31.
