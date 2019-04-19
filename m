@@ -1,22 +1,127 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: Add NVIDIA optimus option to allow external GPUs
-Date: Fri, 19 Apr 2019 05:21:10 +0000
-Message-ID: <59856.rc276903685@nixpkgs.nixlore.dev>
-In-Reply-To: <59856.patch.d67494972d1b@nixpkgs.nixlore.dev>
-References: <59856@nixpkgs.nixlore.dev> <59856.patch.d67494972d1b@nixpkgs.nixlore.dev>
+Subject: how to input and display unicode character on tty?
+Date: Fri, 19 Apr 2019 05:41:06 +0000
+Message-ID: <59869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59856#discussion_r276903685
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59869
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -134,6 +142,7 @@ in
->        deviceSection = optionalString optimusCfg.enable
->          ''
->            BusID "${optimusCfg.nvidiaBusId}"
-> +	  ${optionalString optimusCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
+i can type and display unicode character on jconsole.
+but when i switch to tty(control+alt+f1), then the unicode display became <> messy character, i can't input unicode either.
+i can't find related staff in manual.
+```
+[larluo@nixos-larluo:~/my-hr/hbenchmark]$ cat /etc/nixos/configuration.nix
+{ config, pkgs, ... } :
 
-Proper indent here too
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+
+  nixpkgs.config.allowUnsupportedSystem = true; 
+  nixpkgs.config.allowBroken = true; 
+  nixpkgs.config.allowUnfree = true;
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "nixos-larluo"; # Define your hostname.
+  networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+
+  virtualisation.docker.enable = true ;
+  virtualisation.virtualbox.host.enable = true;
+
+  # Select internationalisation properties.
+  i18n = {
+    consoleKeyMap = "us";
+    defaultLocale = "en_US.UTF-8";
+    supportedLocales = [ "en_US.UTF-8/UTF-8"
+                         "zh_CN.UTF-8/UTF-8"
+                         "zh_CN/GB2312"
+                         "zh_CN.GBK/GBK"
+                         "zh_CN.GB18030/GB18030"
+                         "zh_TW.UTF-8/UTF-8"
+                         "zh_TW/BIG5" ];
+  };
+  i18n.inputMethod = {
+    enabled = "fcitx" ;
+    fcitx.engines = with pkgs.fcitx-engines; [ rime ] ;
+  };
+
+  # Set your time zone.
+  time.timeZone = "Asia/Shanghai" ;
+
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
+  environment.systemPackages = with pkgs; [
+    wget vim
+  ];
+
+
+  # List services that you want to enable:
+
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
+
+  # Enable sound.
+  sound.enable = true;
+  hardware.pulseaudio.enable = true;
+
+  # Enable the X11 windowing system.
+  services.xserver.enable = true;
+  services.xserver.layout = "us";
+  services.xserver.xkbOptions = "eurosign:e";
+
+  # Enable touchpad support.
+  services.xserver.libinput.enable = true;
+
+  # Enable the KDE Desktop Environment.
+  services.xserver.displayManager.sddm.enable = true;
+  services.xserver.desktopManager.plasma5.enable = true;
+
+  services.privoxy.enable = true ;
+  services.privoxy.listenAddress = "0.0.0.0:8118" ;
+  services.privoxy.extraConfig = ''
+    forward-socks5 / 0.0.0.0:1080 .
+  '' ;
+
+  users.extraUsers.larluo = {
+    isNormalUser = true ;
+    home = "/home/larluo" ;
+    hashedPassword = "$6$hmE0Eyz0J235ca$mS7HW6HJfWSzlCX3BBszOZGD8wcHSYP8kVHIFZD5KHtzOA9F0aqnmtFPIjIQObw5jIvtIeLyyClnwXF4PPNhJ1" ;
+    extraGroups = ["wheel" "networkmanager" "docker" ] ;
+  };
+
+  fonts = {
+    fontconfig.enable = true;
+    enableFontDir = true;
+    enableGhostscriptFonts = true;
+    fonts = with pkgs; [
+      noto-fonts
+      noto-fonts-cjk
+      noto-fonts-emoji
+      wqy_microhei
+      wqy_zenhei
+    ];
+  };
+
+
+  # This value determines the NixOS release with which your system is to be
+  # compatible, in order to avoid breaking some software such as database
+  # servers. You should change this only after NixOS release notes say you
+  # should.
+  system.stateVersion = "18.09"; # Did you read the comment?
+
+  nix.binaryCaches = [ "https://cache.nixos.org/" "https://nixcache.reflex-frp.org" ];
+  nix.binaryCachePublicKeys = [ "ryantrinkle.com-1:JJiAKaRv9mWgpVAz8dwewnZe0AzzEAzPkagE9SP5NWI=" ];
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59869
