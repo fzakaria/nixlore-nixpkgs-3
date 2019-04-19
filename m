@@ -1,15 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot depend on pytorch + CUDA in sandboxed build
-Date: Tue, 16 Apr 2019 11:37:26 +0000
-Message-ID: <51671.c483623545@nixpkgs.nixlore.dev>
-In-Reply-To: <51671@nixpkgs.nixlore.dev>
-References: <51671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow skipping the use of the PYTHONNOUSERSITE variable
+Date: Fri, 19 Apr 2019 09:57:13 +0000
+Message-ID: <51641.c484835066@nixpkgs.nixlore.dev>
+In-Reply-To: <51641@nixpkgs.nixlore.dev>
+References: <51641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51671#issuecomment-483623545
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51641#issuecomment-484835066
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Souldn't `LD_LIBRARY_PATH` be clobbered during the build anyway? Which is where the problem seems to be, since the error is `Torch not compiled with CUDA enabled` - not an issue finding CUDA at runtime.
+Friendly ping on this @FRidh , is it ready to land? Github is acting like there are changes requested but I think it's confused...
