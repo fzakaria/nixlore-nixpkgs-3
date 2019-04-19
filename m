@@ -1,25 +1,34 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "bjpbakker" <bjpbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: init at unstable-2019-04-13
-Date: Fri, 19 Apr 2019 18:58:08 +0000
-Message-ID: <59893.rc277065510@nixpkgs.nixlore.dev>
-In-Reply-To: <59893.patch.67d03fec53e1@nixpkgs.nixlore.dev>
-References: <59893@nixpkgs.nixlore.dev> <59893.patch.67d03fec53e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: alpha 0.17.16 -> 0.17.32
+Date: Fri, 19 Apr 2019 19:15:48 +0000
+Message-ID: <59902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59893#discussion_r277065510
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59902
+X-GitHub-Login: bjpbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl, darwin }:
-> +
-> +with rustPlatform;
-> +
-> +buildRustPackage rec {
+###### Motivation for this change
+Game developers released a bunch of updates. Alpha version in current tree (0.17.16) is no longer available for download.
 
-```suggestion
-rustPlatform.buildRustPackage rec {
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59902
+base-commit: c793258a88a437f2bf473f67b5aa47150bd5bd7d
