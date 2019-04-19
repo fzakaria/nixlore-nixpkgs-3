@@ -1,35 +1,58 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] phpPackages.redis: 4.2.0 -> 4.3.0
-Date: Fri, 19 Apr 2019 19:40:39 +0000
-Message-ID: <59904.patch.6af5f4c78043@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] phpPackages: add prefix 'php-' to packages
+Date: Fri, 19 Apr 2019 19:40:40 +0000
+Message-ID: <59904.patch.18eb22d85a84@nixpkgs.nixlore.dev>
 In-Reply-To: <59904@nixpkgs.nixlore.dev>
 References: <59904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904/commits/6af5f4c7804339426390055900f31f0bf127ccdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904/commits/18eb22d85a84ee2ace63e7207465ce3e94fe61c1
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 4a2908447d41..4bb28ac907c0 100644
+index 4bb28ac907c0..39faac3328b3 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -411,10 +411,10 @@ let
-   };
+@@ -41,7 +41,7 @@ let
  
-   redis = buildPecl rec {
--    version = "4.2.0";
-+    version = "4.3.0";
-     pname = "redis";
+   box = pkgs.stdenv.mkDerivation rec {
+     version = "2.7.5";
+-    pname = "box";
++    pname = "php-box";
  
--    sha256 = "105k2rfz97svrqzdhd0a0668mn71c8v0j7hks95832fsvn5dhmbn";
-+    sha256 = "18hvll173mlp6dk6xvgajkjf4min8f5gn809nr1ahq4r6kn4rw60";
-   };
+     src = pkgs.fetchurl {
+       url = "https://github.com/box-project/box2/releases/download/${version}/box-${version}.phar";
+@@ -68,7 +68,7 @@ let
  
-   sqlsrv = buildPecl rec {
+   composer = pkgs.stdenv.mkDerivation rec {
+     version = "1.8.5";
+-    pname = "composer";
++    pname = "php-composer";
+ 
+     src = pkgs.fetchurl {
+       url = "https://getcomposer.org/download/${version}/composer.phar";
+@@ -288,7 +288,7 @@ let
+ 
+   phpcbf = pkgs.stdenv.mkDerivation rec {
+     version = "3.4.2";
+-    pname = "phpcbf";
++    pname = "php-phpcbf";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+@@ -315,7 +315,7 @@ let
+ 
+   phpcs = pkgs.stdenv.mkDerivation rec {
+     version = "3.4.2";
+-    pname = "phpcs";
++    pname = "php-phpcs";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
