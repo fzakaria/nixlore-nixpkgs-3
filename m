@@ -1,35 +1,32 @@
-From: "MazeChaZer" <MazeChaZer@users.noreply.github.com>
+From: =?utf-8?q?Jonas_Sch=C3=BCrmann?= <jonasschuermann@aol.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synpase: Fix default identity server
-Date: Fri, 19 Apr 2019 08:42:30 +0000
-Message-ID: <59875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synpase: Fix default identity server
+Date: Fri, 19 Apr 2019 08:42:31 +0000
+Message-ID: <59875.patch.116724394cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <59875@nixpkgs.nixlore.dev>
+References: <59875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59875/commits/116724394cf024e39f6199aeaf9ff8a858da7462
 X-GitHub-Login: MazeChaZer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The identity server hosted by the matrix.org-team is available under vector.im.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/matrix-synapse.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59875
-base-commit: 2a95530c85f669c9103b257719cca0aad07f57b3
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 5e465926b832..604be1395a8c 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -554,7 +554,7 @@ in {
+       };
+       trusted_third_party_id_servers = mkOption {
+         type = types.listOf types.str;
+-        default = ["matrix.org"];
++        default = ["vector.im"];
+         description = ''
+           The list of identity servers trusted to verify third party identifiers by this server.
+         '';
