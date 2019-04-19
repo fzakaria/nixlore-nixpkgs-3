@@ -1,17 +1,28 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS image with latest kernel & ZFS Support
-Date: Thu, 18 Apr 2019 22:25:55 +0000
-Message-ID: <58959.c484709852@nixpkgs.nixlore.dev>
-In-Reply-To: <58959@nixpkgs.nixlore.dev>
-References: <58959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: add plugins deoplete-fish, NeoSolarized, vim-choosewin, and vim-fish
+Date: Fri, 19 Apr 2019 08:08:51 +0000
+Message-ID: <58846.r228621212@nixpkgs.nixlore.dev>
+In-Reply-To: <58846@nixpkgs.nixlore.dev>
+References: <58846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58959#issuecomment-484709852
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58846#pullrequestreview-228621212
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that this is about the [`_new_kernel`](https://hydra.nixos.org/search?query=_new_kernel) variants which are built on hydra, but not published on the nixos.org website. They are often useful to kickstart an installation with really-new hardware (or yet unmainlined hardware for aarch64) at the tail end of a release. For both 18.03 and 18.09 I've personally recommended that variant of the iso for users which were unable to use the regular LTS iso.
+Changes requested.
 
-And yes, I do agree, the regular ISOs should be using the latest LTS kernel, as they are currently.
+Thanks for contributing! However please make sure your commits actually do fit [contributing.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+In particular, you should have one commit for each added plugin. Each in the form
+```
+vimPlugins.deoplete-fish: init at 2018-09-15
+```
+This can be a bit annoying to achieve with vim plugins since you can only re-generate all plugins at once. But it is possible. The easiest way to do it is like this:
+
+- make sure you're working from the latest nixpkgs master, as merge conflicts are likely
+- first make sure all other Plugins are up to date by executing `./update.py` once without having made any modifications. Commit that change with the commit message `vimPlugins: update`.
+- add your first plugin to `vim-plugin-names`. Add overrides if necessary. Re-execute `./update.py` which should now only generate the entry for that plugin. Commit your changes as `vimPlugins.plugin-name: init at <ininital version>`.
+- repeat for your other plugins
