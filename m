@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] phpPackages: update php packages
-Date: Fri, 19 Apr 2019 20:09:49 +0000
-Message-ID: <59904.c485002176@nixpkgs.nixlore.dev>
-In-Reply-To: <59904@nixpkgs.nixlore.dev>
-References: <59904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 0.4.0 -> 0.4.1
+Date: Fri, 19 Apr 2019 20:35:36 +0000
+Message-ID: <59799.merged.1555706136@nixpkgs.nixlore.dev>
+In-Reply-To: <59799@nixpkgs.nixlore.dev>
+References: <59799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904#issuecomment-485002176
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59799
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php71Packages-unit.oci8 php71Packages-unit.v8 php71Packages-unit.v8js php71Packages.oci8 php71Packages.v8 php71Packages.v8js php72Packages-unit.oci8 php72Packages-unit.v8 php72Packages-unit.v8js php72Packages.oci8 php72Packages.v8 php72Packages.v8js php73Packages-unit.oci8 php73Packages-unit.v8 php73Packages.oci8 php73Packages.v8
+Merged into master as e1a2c1572a7e3ea44fab7524d04703adcbf52910.
