@@ -1,34 +1,34 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "Michael Francis" <michael@melenion.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add @dingxiangfei2009 to maintainers
-Date: Fri, 19 Apr 2019 08:05:16 +0000
-Message-ID: <59873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add @dingxiangfei2009 to maintainers list
+Date: Fri, 19 Apr 2019 08:05:17 +0000
+Message-ID: <59873.patch.83f531312100@nixpkgs.nixlore.dev>
+In-Reply-To: <59873@nixpkgs.nixlore.dev>
+References: <59873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59873/commits/83f5313121006a84407285727fb8b62ca26b6d6b
 X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Move forward the Concourse PR by committing it in smaller chunks. https://github.com/NixOS/nixpkgs/pull/53691
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59873
-base-commit: 03d6bb52b250d74d096e2286b02c51f595fa90ee
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a77df8e8cc27..35c31c66e74a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1150,6 +1150,11 @@
+     github = "dzabraev";
+     name = "Maksim Dzabraev";
+   };
++  dxf = {
++    email = "dingxiangfei2009@gmail.com";
++    github = "dingxiangfei2009";
++    name = "Ding Xiang Fei";
++  };
+   e-user = {
+     email = "nixos@sodosopa.io";
+     github = "e-user";
