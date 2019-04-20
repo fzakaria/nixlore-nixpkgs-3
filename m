@@ -1,20 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cura: weird non-deterministic corruption of larger meshes
-Date: Sat, 20 Apr 2019 10:00:27 +0000
-Message-ID: <59901.c485083183@nixpkgs.nixlore.dev>
-In-Reply-To: <59901@nixpkgs.nixlore.dev>
-References: <59901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-expand: 0.4.10 -> 0.4.11
+Date: Sat, 20 Apr 2019 10:01:06 +0000
+Message-ID: <59917.c485083263@nixpkgs.nixlore.dev>
+In-Reply-To: <59917@nixpkgs.nixlore.dev>
+References: <59917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59901#issuecomment-485083183
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59917#issuecomment-485083263
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently there is an issue with OpenBLAS after all.  The problem goes away if I disable OpenMP support in `openblas.nix`:
-```nix
-USE_OPENMP = false;
-```
-
-@ttuegel @markuskowa @dtzWill Any ideas what is going on here?  Can we just disable OpenMP in OpenBLAS?
+@dywedir, thank you very much!
