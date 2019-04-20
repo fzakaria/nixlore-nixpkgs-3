@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndpi: 2.2 -> 2.8
-Date: Sat, 20 Apr 2019 23:27:46 +0000
-Message-ID: <59598.merged.1555802866@nixpkgs.nixlore.dev>
-In-Reply-To: <59598@nixpkgs.nixlore.dev>
-References: <59598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 0.17 -> 0.18.1
+Date: Sat, 20 Apr 2019 23:29:54 +0000
+Message-ID: <59923.c485196405@nixpkgs.nixlore.dev>
+In-Reply-To: <59923@nixpkgs.nixlore.dev>
+References: <59923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59598
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59923#issuecomment-485196405
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f203b3ac074a17f077fa19e8b5f86df11f39866.
+> This fails to open a new or existing cad file on non-NixOS (Ubuntu) with this error:
+
+Hmm. I don't have an Ubuntu system to test on, but it does look like the error might have something to do with your video card (I'm guessing Nvidia?). FWIW I'm not seeing the error on my NixOS system with Intel HD 520 graphics.
