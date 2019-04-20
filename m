@@ -1,53 +1,39 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpst: Fix build
-Date: Sat, 20 Apr 2019 02:16:27 +0000
-Message-ID: <59912.patch.43d4132929cc@nixpkgs.nixlore.dev>
-In-Reply-To: <59912@nixpkgs.nixlore.dev>
-References: <59912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix pythonPackages.sounddevice and upgrade 0.3.12 -> 0.3.13
+Date: Sat, 20 Apr 2019 02:31:59 +0000
+Message-ID: <59913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59912/commits/43d4132929cc71c79c18ab9b049ad07dc53c952a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59913
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable Python integration because it can't find -lboost_python.
----
- pkgs/development/libraries/libpst/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+###### Motivation for this change
+v0.3.12 was broken because the outdated patch didn't apply anymore.
+I upgraded it to 0.3.13 and updated the patch.
 
-diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
-index cb30a890f401..3c29dc96d69b 100644
---- a/pkgs/development/libraries/libpst/default.nix
-+++ b/pkgs/development/libraries/libpst/default.nix
-@@ -1,19 +1,24 @@
--{ stdenv, fetchurl, autoreconfHook, boost, python2, libgsf,
-+{ stdenv, fetchurl, autoreconfHook, boost, libgsf,
-   pkgconfig, bzip2, xmlto, gettext, imagemagick, doxygen }:
- 
- stdenv.mkDerivation rec {
-   name = "libpst-0.6.71";
- 
-   src = fetchurl {
--      url = "http://www.five-ten-sg.com/libpst/packages/${name}.tar.gz";
--      sha256 = "130nksrwgi3ih32si5alvxwzd5kmlg8yi7p03w0h7w9r3b90i4pv";
--    };
-+    url = "http://www.five-ten-sg.com/libpst/packages/${name}.tar.gz";
-+    sha256 = "130nksrwgi3ih32si5alvxwzd5kmlg8yi7p03w0h7w9r3b90i4pv";
-+  };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ boost python2 libgsf bzip2
-+  buildInputs = [
-+    boost libgsf bzip2
-     xmlto gettext imagemagick doxygen
-   ];
- 
-+  configureFlags = [
-+    "--enable-python=no"
-+  ];
-+
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
+Fixes #59909
+
+Should probably be backported to 19.03.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59913
+base-commit: ca40b73fa20fd4f5c5f45fe2213f03411ead7213
