@@ -1,31 +1,35 @@
-From: "embr" <hi@liclac.eu>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jool: removed kernel version assertion
-Date: Sat, 20 Apr 2019 08:57:45 +0000
-Message-ID: <59920.patch.d88c68167a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <59920@nixpkgs.nixlore.dev>
-References: <59920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gap: 4.10.0 -> 4.10.1
+Date: Sat, 20 Apr 2019 08:58:53 +0000
+Message-ID: <59921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59920/commits/d88c68167a4fc22a1d1ca83ebe9595c9a2c26583
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59921
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this really makes sense, because upstream doesn't list any constraints on supported kernel versions, and worst case it'll just fail to build.
----
- pkgs/os-specific/linux/jool/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/jool/default.nix b/pkgs/os-specific/linux/jool/default.nix
-index d398b46166a3..8d170583a6cd 100644
---- a/pkgs/os-specific/linux/jool/default.nix
-+++ b/pkgs/os-specific/linux/jool/default.nix
-@@ -1,7 +1,5 @@
- { stdenv, fetchFromGitHub, kernel }:
- 
--assert stdenv.lib.versionOlder kernel.version "4.20";
--
- let
-   sourceAttrs = (import ./source.nix) { inherit fetchFromGitHub; };
- in
+Version bump, some patches upstreamed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59921
+base-commit: 276d82476bfdb0ba085909986f5c959c3ef4b904
