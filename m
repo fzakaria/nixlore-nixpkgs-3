@@ -1,15 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgpg-error: Enable Aarch32 support for musl
-Date: Wed, 17 Apr 2019 02:38:09 +0000
-Message-ID: <51013.c483914834@nixpkgs.nixlore.dev>
-In-Reply-To: <51013@nixpkgs.nixlore.dev>
-References: <51013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
+Date: Sat, 20 Apr 2019 14:54:53 +0000
+Message-ID: <50911.c485133604@nixpkgs.nixlore.dev>
+In-Reply-To: <50911@nixpkgs.nixlore.dev>
+References: <50911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51013#issuecomment-483914834
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#issuecomment-485133604
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't believe this change ever worked after you switched cp -> ln. The symlinks are broken because the directory name is repeated in the symlink source (compare the x86_64 command vs. aarch32 command).
+Hello,
+Sorry to leave you hanging there.
+
+I just tried to "build" it but it seems the source deb for 2.1.7295 isn't available anymore.
+Could you please refresh your PR to fetch the most recent upstream version? (2.1.7369)
