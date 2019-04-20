@@ -1,18 +1,15 @@
-From: "tinybeachthor" <tinybeachthor@users.noreply.github.com>
+From: "livnev" <livnev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simplenote: 1.1.3 -> 1.5.0
-Date: Sat, 20 Apr 2019 13:52:24 +0000
-Message-ID: <59418.c485123673@nixpkgs.nixlore.dev>
-In-Reply-To: <59418@nixpkgs.nixlore.dev>
-References: <59418@nixpkgs.nixlore.dev>
+Subject: Re: add patchbay (secure scuttlebutt)
+Date: Sat, 20 Apr 2019 16:15:42 +0000
+Message-ID: <59100.c485139587@nixpkgs.nixlore.dev>
+In-Reply-To: <59100@nixpkgs.nixlore.dev>
+References: <59100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59418#issuecomment-485123673
-X-GitHub-Login: tinybeachthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59100#issuecomment-485139587
+X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am quite lost, no idea why it's failing.
-I have added the at_spi2_atk dependancy in the same way as it was added here: #33062
-
-If I compile it on my computer it builds it and works fine.
+@thedavidmeister I've changed this into a "cooperative" bounty. Now you should also be able to claim it.
