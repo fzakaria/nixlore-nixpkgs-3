@@ -1,17 +1,23 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add patchbay (secure scuttlebutt)
-Date: Sat, 20 Apr 2019 11:11:05 +0000
-Message-ID: <59100.c485094272@nixpkgs.nixlore.dev>
-In-Reply-To: <59100@nixpkgs.nixlore.dev>
-References: <59100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-dock: init at 4.9.8
+Date: Sat, 20 Apr 2019 11:25:44 +0000
+Message-ID: <59244.c485097016@nixpkgs.nixlore.dev>
+In-Reply-To: <59244@nixpkgs.nixlore.dev>
+References: <59244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59100#issuecomment-485094272
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59244#issuecomment-485097016
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@livnev i'm still working on it and planning to land the PR i put up soonish
+The following packages also have similar plugins systems:
+- `dde-polkit-agent` (in C++ and Qt):
+I have a similar fix in a forthcoming PR
+- `deepin-wm` (in Vala):
+Although I do not know Vala, I have tried to write a similar fix in a forthcoming PR. The plugins dir can be set at compilation time.
+- `deepin-mutter` (in C and glib):
+I have a similar fix in a forthcoming PR. The plugins dir can be set at compilation time.
 
-i do appreciate the review and tweaks from @bricewge but i also think the PR is essentially mergeable in it's current state :man_shrugging:
+For `deepin-wm` and `deepin-mutter` approach 1 may be easier.
