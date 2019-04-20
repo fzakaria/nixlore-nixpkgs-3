@@ -1,30 +1,17 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cargo-vendor: 0.1.13 -> 0.1.23
-Date: Sat, 20 Apr 2019 06:13:07 +0000
-Message-ID: <57017.rc277125428@nixpkgs.nixlore.dev>
-In-Reply-To: <57017.patch.1bb989ca70ee@nixpkgs.nixlore.dev>
-References: <57017@nixpkgs.nixlore.dev> <57017.patch.1bb989ca70ee@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2019 09:19:59 +0000
+Message-ID: <57017.c485076479@nixpkgs.nixlore.dev>
+In-Reply-To: <57017@nixpkgs.nixlore.dev>
+References: <57017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57017#discussion_r277125428
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57017#issuecomment-485076479
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-> @@ -13,15 +13,15 @@ in
-> [...]
->      buildInputs = [ openssl zlib curl ]
->        ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation libiconv ];
-> -    # TODO: buildRustCrate seems to use incorrect default inference
-> -    crateBin = [ {  name = "cargo"; path = "src/bin/cargo.rs"; } ];
->    };
->  
->    cargo-vendor = attrs: {
->      buildInputs = [ openssl zlib curl ];
+I've been trying to reproduce the segfault we did observe with this rebased onto  currentmaster. After 6 rebuilds there hasn't been a single segfault. Currently trying to reproduce it on another machine but that also succeeded for a few times. I hope this isn't due to the host being on nixos-19.03 now...
 
-```suggestion
-    buildInputs = [ openssl zlib curl ]
-      ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
-```
+@lilyball can you apply the mentioned fix to cargo to figure out if this package (and the users) work on master for Darwin? I do not own any of that hardware :/
