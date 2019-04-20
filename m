@@ -1,23 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] phpPackages: update php packages
-Date: Sat, 20 Apr 2019 12:32:46 +0000
-Message-ID: <59904.c485109786@nixpkgs.nixlore.dev>
-In-Reply-To: <59904@nixpkgs.nixlore.dev>
-References: <59904@nixpkgs.nixlore.dev>
+Subject: fixDarwinDylibNames fails for some libraries
+Date: Sat, 20 Apr 2019 12:35:17 +0000
+Message-ID: <59925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904#issuecomment-485109786
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59925
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`oci8` builds for php 7.1 and 7.2, but not 7.3. Unfortunately it appears this is the case in 19.03 as well... so unrelated to this PR. Everything OK with building `oci8` on this PR from my perspective.
+## Issue description
+While trying to fix the samba build for Darwin I found that it installs some libraries without write permissions. `fixDarwinDylibNames` won't help for those.
 
-NOTE: from oci8 2.2.0 changelog:
-> Fixed installation on PHP 7.3.
+Could it do a `chmod u+w` prior to `install_name_tool`?
 
-I have confirmed this version bump fixes the build: https://github.com/NixOS/nixpkgs/commit/bd44f7a6413b2d299a9f7ac49ce09338068b8a49 and I will update when I have run proper tests.
-
-~~@Izorkin please feel free to include the commit I have posted into this PR.~~
-I have created https://github.com/NixOS/nixpkgs/pull/59926 for the oci8 bump as it will need to be backported as a break fix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59925
