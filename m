@@ -1,32 +1,36 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update nixos/modules/services/admin/oxidized.nix
-Date: Sat, 20 Apr 2019 01:47:24 +0000
-Message-ID: <59911.patch.fdf15dcecba0@nixpkgs.nixlore.dev>
-In-Reply-To: <59911@nixpkgs.nixlore.dev>
-References: <59911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpst: Fix build
+Date: Sat, 20 Apr 2019 02:16:26 +0000
+Message-ID: <59912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59911/commits/fdf15dcecba01ab4d0b28572646fa2a657dfb744
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59912
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: aanderse <aaron@fosslib.net>
----
- nixos/modules/services/admin/oxidized.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Disable Python integration because it can't find `-lboost_python`.
+I can't seem to get it to find the library so I just decided to disable Python.
 
-diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
-index 4b59d8eb5177..687cdfb5ba57 100644
---- a/nixos/modules/services/admin/oxidized.nix
-+++ b/nixos/modules/services/admin/oxidized.nix
-@@ -7,7 +7,7 @@ let
- in
- {
-   options.services.oxidized = {
--    enable = mkEnableOption "the oxidized configuation backup service";
-+    enable = mkEnableOption "the oxidized configuration backup service";
- 
-     user = mkOption {
-       type = types.str;
+Build has been broken for almost a year: https://hydra.nixos.org/build/92480675
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59912
+base-commit: ca40b73fa20fd4f5c5f45fe2213f03411ead7213
