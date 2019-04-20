@@ -1,28 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-dock: init at 4.9.8
-Date: Fri, 19 Apr 2019 22:40:22 +0000
-Message-ID: <59244.c485030730@nixpkgs.nixlore.dev>
-In-Reply-To: <59244@nixpkgs.nixlore.dev>
-References: <59244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37: get it to build again on darwin
+Date: Sat, 20 Apr 2019 07:40:06 +0000
+Message-ID: <59260.c485067046@nixpkgs.nixlore.dev>
+In-Reply-To: <59260@nixpkgs.nixlore.dev>
+References: <59260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59244#issuecomment-485030730
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59260#issuecomment-485067046
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So at a glance there is a plugins system that wants to load them from a directory
-> 
-> ```
-> /usr/lib/dde-dock/plugins/
-> ```
-> I think two most popular things to do in nixpkgs for this kind of thing are
-> 
-> 1. have it load from directory `/run/current-system/sw/lib/dde-dock/plugins`
-> 2. load a directory from the value of an environment variable
->    I've used this one in practice
-> 
-> And possibly some others that I haven't thought of.
-
-@worldofpeace I have patched the source to use the `DDE_DOCK_PLUGINS_DIR` environment variable to find plugins. The variable should then be set in the forthcoming desktop module.
+Commit fdbcf5ba36709b108302ae27c63e2c7be4e6bf05 (on master) includes an updated distutils patch. Should we backport that commit (and maybe commit 0bf2d63366cab1b006366831e581d52f5579090d too) to release-19.03?
