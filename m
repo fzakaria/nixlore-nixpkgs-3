@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSConnect does not work with GDM
-Date: Sat, 20 Apr 2019 03:49:22 +0000
-Message-ID: <59907.c485055854@nixpkgs.nixlore.dev>
-In-Reply-To: <59907@nixpkgs.nixlore.dev>
-References: <59907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.55.0 -> 0.55.2
+Date: Sat, 20 Apr 2019 04:53:35 +0000
+Message-ID: <59895.c485058686@nixpkgs.nixlore.dev>
+In-Reply-To: <59895@nixpkgs.nixlore.dev>
+References: <59895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59907#issuecomment-485055854
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59895#issuecomment-485058686
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine here. The extension requires a systemd service. Did you install it using `environment.systemPackages`? Though, I do not see why not doing that would still work under LightDM.
+Built and tested locally :+1:
