@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyflame build fails with hardened profile or kernel.yama.ptrace_scope = 1
-Date: Thu, 18 Apr 2019 12:08:52 +0000
-Message-ID: <52827.reopened.1555589332@nixpkgs.nixlore.dev>
-In-Reply-To: <52827@nixpkgs.nixlore.dev>
-References: <52827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/networking/wg-quick Add wg-quick options support
+Date: Sat, 20 Apr 2019 12:04:04 +0000
+Message-ID: <53043.c485104507@nixpkgs.nixlore.dev>
+In-Reply-To: <53043@nixpkgs.nixlore.dev>
+References: <53043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52827
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53043#issuecomment-485104507
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@globin ping
