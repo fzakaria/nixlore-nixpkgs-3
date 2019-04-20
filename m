@@ -1,39 +1,70 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix pythonPackages.sounddevice and upgrade 0.3.12 -> 0.3.13
-Date: Sat, 20 Apr 2019 02:31:59 +0000
-Message-ID: <59913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sounddevice: 0.3.12 -> 0.3.13
+Date: Sat, 20 Apr 2019 02:32:00 +0000
+Message-ID: <59913.patch.29ad469b43b6@nixpkgs.nixlore.dev>
+In-Reply-To: <59913@nixpkgs.nixlore.dev>
+References: <59913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59913/commits/29ad469b43b6b8b4a57143a16b063f277ca1ba43
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-v0.3.12 was broken because the outdated patch didn't apply anymore.
-I upgraded it to 0.3.13 and updated the patch.
-
-Fixes #59909
-
-Should probably be backported to 19.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sounddevice/default.nix            |  6 +++---
+ .../sounddevice/fix-portaudio-library-path.patch      | 11 ++++++-----
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59913
-base-commit: ca40b73fa20fd4f5c5f45fe2213f03411ead7213
+diff --git a/pkgs/development/python-modules/sounddevice/default.nix b/pkgs/development/python-modules/sounddevice/default.nix
+index bdb003467f56..2094aa7793d6 100644
+--- a/pkgs/development/python-modules/sounddevice/default.nix
++++ b/pkgs/development/python-modules/sounddevice/default.nix
+@@ -9,11 +9,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sounddevice";
+-  version = "0.3.12";
++  version = "0.3.13";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f59ae4e2ec12cb1e5940f06f08804ecca855d959de25ca45a3938de45d0f81a2";
++    sha256 = "01x2hm3xxzhxrjcj21si4ggmvkwmy5hag7f6yabqlhwskws721cd";
+   };
+ 
+   propagatedBuildInputs = [ cffi numpy portaudio ];
+@@ -34,4 +34,4 @@ buildPythonPackage rec {
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fridh ];
+   };
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch b/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch
+index 5be786ee0f5c..a5761764fdbb 100644
+--- a/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch
++++ b/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch
+@@ -1,8 +1,8 @@
+-diff --git a/sounddevice.py b/sounddevice.py
+-index f03476c..5745b6e 100644
+---- a/sounddevice.py
+-+++ b/sounddevice.py
+-@@ -58,28 +58,7 @@ from ctypes.util import find_library as _find_library
++diff --git i/sounddevice.py w/sounddevice.py
++index c7c1d62..aabcb12 100644
++--- i/sounddevice.py
+++++ w/sounddevice.py
++@@ -58,29 +58,7 @@ from ctypes.util import find_library as _find_library
+  from _sounddevice import ffi as _ffi
+ 
+ 
+@@ -10,6 +10,7 @@ index f03476c..5745b6e 100644
+ -    for _libname in (
+ -            'portaudio',  # Default name on POSIX systems
+ -            'bin\\libportaudio-2.dll',  # DLL from conda-forge
++-            'lib/libportaudio.dylib',  # dylib from anaconda
+ -            ):
+ -        _libname = _find_library(_libname)
+ -        if _libname is not None:
