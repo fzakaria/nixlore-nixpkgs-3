@@ -1,15 +1,20 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 0.4.10 -> 0.4.11
-Date: Sat, 20 Apr 2019 09:57:57 +0000
-Message-ID: <59917.merged.1555754277@nixpkgs.nixlore.dev>
-In-Reply-To: <59917@nixpkgs.nixlore.dev>
-References: <59917@nixpkgs.nixlore.dev>
+Subject: Re: cura: weird non-deterministic corruption of larger meshes
+Date: Sat, 20 Apr 2019 10:00:27 +0000
+Message-ID: <59901.c485083183@nixpkgs.nixlore.dev>
+In-Reply-To: <59901@nixpkgs.nixlore.dev>
+References: <59901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59917
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59901#issuecomment-485083183
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8243d104f63e83eb7bf799e89a5d93d0a2edeac.
+Apparently there is an issue with OpenBLAS after all.  The problem goes away if I disable OpenMP support in `openblas.nix`:
+```nix
+USE_OPENMP = false;
+```
+
+@ttuegel @markuskowa @dtzWill Any ideas what is going on here?  Can we just disable OpenMP in OpenBLAS?
