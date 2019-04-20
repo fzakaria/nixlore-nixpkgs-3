@@ -1,23 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-dock: init at 4.9.8
-Date: Sat, 20 Apr 2019 11:25:44 +0000
-Message-ID: <59244.c485097016@nixpkgs.nixlore.dev>
-In-Reply-To: <59244@nixpkgs.nixlore.dev>
-References: <59244@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Sat, 20 Apr 2019 12:51:38 +0000
+Message-ID: <59364.c485113001@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59244#issuecomment-485097016
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-485113001
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following packages also have similar plugins systems:
-- `dde-polkit-agent` (in C++ and Qt):
-I have a similar fix in a forthcoming PR
-- `deepin-wm` (in Vala):
-Although I do not know Vala, I have tried to write a similar fix in a forthcoming PR. The plugins dir can be set at compilation time.
-- `deepin-mutter` (in C and glib):
-I have a similar fix in a forthcoming PR. The plugins dir can be set at compilation time.
+@johanot Even when I turn on easyCerts though sadly it still fails. The main problem seems to be the following error:
 
-For `deepin-wm` and `deepin-mutter` approach 1 may be easier.
+`x509: certificate is valid for 127.0.0.1, not localhost`
+
+Sounds like the cert is being generated for an IP and not a "domain" (kind of.)
