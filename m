@@ -1,35 +1,70 @@
-From: "eri451" <eri451@users.noreply.github.com>
+From: "eri451" <eri@c3d2.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] profanity: 0.5.1 -> 0.6.0
-Date: Sat, 20 Apr 2019 19:54:54 +0000
-Message-ID: <59931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] profanity: 0.5.1 -> 0.6.0
+Date: Sat, 20 Apr 2019 19:54:55 +0000
+Message-ID: <59931.patch.1f8b3ca85d10@nixpkgs.nixlore.dev>
+In-Reply-To: <59931@nixpkgs.nixlore.dev>
+References: <59931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59931/commits/1f8b3ca85d10a33f7e4043663d058049e2c76a91
 X-GitHub-Login: eri451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I noticed the [announcement of the profanity.im release version 0.6.0](https://github.com/boothj5/profanity/releases/tag/0.6.0)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/profanity/default.nix          |  8 ++++----
+ .../profanity/patches/packages-osx.patch              | 11 -----------
+ 2 files changed, 4 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/profanity/patches/packages-osx.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59931
-base-commit: 5ffe382afce75765f786f7e94e602e55aac44224
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+index e131e4c7a3ca..445a30326798 100644
+--- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
++++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+@@ -20,16 +20,16 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "profanity-${version}";
+-  version = "0.5.1";
++  version = "0.6.0.rc1";
+ 
+   src = fetchFromGitHub {
+     owner = "boothj5";
+     repo = "profanity";
+     rev = "${version}";
+-    sha256 = "1ppr02wivhlrqr62r901clnycna8zpn6kr7n5rw8y3zfw21ny17z";
++    sha256 = "0f5kfzy22wzyj7rnd2nbj93q96ga87b53wlg8lfg83qdphx1ymz9";
+   };
+ 
+-  patches = [ ./patches/packages-osx.patch ./patches/undefined-macros.patch ];
++  patches = [ ./patches/undefined-macros.patch ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+       Profanity is a console based XMPP client written in C using ncurses and
+       libstrophe, inspired by Irssi.
+     '';
+-    homepage = http://profanity.im/;
++    homepage = http://www.profanity.im/;
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.devhell ];
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/patches/packages-osx.patch b/pkgs/applications/networking/instant-messengers/profanity/patches/packages-osx.patch
+deleted file mode 100644
+index 77bfc5e78bd0..000000000000
+--- a/pkgs/applications/networking/instant-messengers/profanity/patches/packages-osx.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index 1e55b1cc..0832a387 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -22,7 +22,6 @@ AC_CANONICAL_HOST
+- PLATFORM="unknown"
+- AS_CASE([$host_os],
+-     [freebsd*], [PLATFORM="freebsd"],
+--    [darwin*], [PLATFORM="osx"],
+-     [cygwin], [PLATFORM="cygwin"],
+-     [PLATFORM="nix"])
