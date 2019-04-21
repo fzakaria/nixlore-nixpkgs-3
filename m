@@ -1,26 +1,35 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] writeC: fix finding of libraries
-Date: Sun, 21 Apr 2019 21:41:28 +0000
-Message-ID: <59964.rc277182672@nixpkgs.nixlore.dev>
-In-Reply-To: <59964.rc277182215@nixpkgs.nixlore.dev>
-References: <59964@nixpkgs.nixlore.dev> <59964.rc277182215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.gmpy2: backport upstream bugfixes
+Date: Sun, 21 Apr 2019 21:54:37 +0000
+Message-ID: <59987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59964#discussion_r277182672
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59987
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -94,8 +94,8 @@ rec {
->          ]}
->          gcc \
->              ${optionalString (libraries != [])
-> -              "$(pkgs.pkgconfig}/bin/pkg-config --cflags --libs ${
-> -                concatMapStringsSep " " (lib: escapeShellArg (builtins.parseDrvName lib.name).name) (libraries)
-> +              "$(pkg-config --cflags --libs ${
-> +                concatMapStringsSep " " (pkg: "$(find ${escapeShellArg pkg}/lib/pkgsconfig -name \*.pc -exec basename {} \;)") libraries
+###### Motivation for this change
 
-ah cool!
-since this is a backport I will open a new PR with the suggested changes?
+Bugfixes.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59987
+base-commit: 034d6739a6ec41885bd016b75e0f05535f42bc03
