@@ -1,37 +1,53 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Chris Rendle-Short" <chris@killred.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brogue: add .desktop file and icon
-Date: Sun, 21 Apr 2019 11:12:01 +0000
-Message-ID: <59954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brogue: add .desktop file and icon
+Date: Sun, 21 Apr 2019 11:12:02 +0000
+Message-ID: <59954.patch.f5881572aca9@nixpkgs.nixlore.dev>
+In-Reply-To: <59954@nixpkgs.nixlore.dev>
+References: <59954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59954/commits/f5881572aca9a9d32594fda8c51bea9db2d3fd43
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Add XDG .desktop file and icon. Note that the .desktop file included in
 the source archive is not used because it uses unsuitable paths and
 refers to an old version of the game.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/brogue/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59954
-base-commit: 1f9943bcb0e6f52359f02eefde7af64a9307b8a9
+diff --git a/pkgs/games/brogue/default.nix b/pkgs/games/brogue/default.nix
+index 4cfac27451b0..5040886eaa00 100644
+--- a/pkgs/games/brogue/default.nix
++++ b/pkgs/games/brogue/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, SDL, ncurses, libtcod }:
++{ stdenv, fetchurl, SDL, ncurses, libtcod, makeDesktopItem }:
+ 
+ stdenv.mkDerivation rec {
+   name = "brogue-${version}";
+@@ -19,8 +19,21 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ SDL ncurses libtcod ];
+ 
++  desktopItem = makeDesktopItem {
++    name = "brogue";
++    desktopName = "Brogue";
++    genericName = "Roguelike";
++    comment = "Brave the Dungeons of Doom!";
++    icon = "brogue";
++    exec = "brogue";
++    categories = "Game;AdventureGame;";
++    terminal = "false";
++  };
++
+   installPhase = ''
+     install -m 555 -D bin/brogue $out/bin/brogue
++    install -m 444 -D ${desktopItem}/share/applications/brogue.desktop $out/share/applications/brogue.desktop
++    install -m 444 -D bin/brogue-icon.png $out/share/icons/hicolor/256x256/apps/brogue.png
+     mkdir -p $out/share/brogue
+     cp -r bin/fonts $out/share/brogue/
+   '';
