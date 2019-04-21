@@ -1,58 +1,29 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.box2d: remove unnecessary pkgs-box2d buildInput
-Date: Sun, 21 Apr 2019 23:11:42 +0000
-Message-ID: <59993.patch.b8be3cb5b4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <59993@nixpkgs.nixlore.dev>
-References: <59993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support patching nixpkgs
+Date: Sun, 21 Apr 2019 23:14:35 +0000
+Message-ID: <59990.c485289398@nixpkgs.nixlore.dev>
+In-Reply-To: <59990@nixpkgs.nixlore.dev>
+References: <59990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59993/commits/b8be3cb5b4bddc3a08968c429749f795fe0e8195
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59990#issuecomment-485289398
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this dependency turns out to be completely unnecessary - the pypi
-package includes its own bundled copy of the source (i know - ew.)
-and building without pkgs-box2d results in a binary-identical .so.
+Some design decisions I took:
 
-this has the side-effect of enabling this package on darwin, which was
-previously restricted by the apparently linux-only pkgs-box2d.
----
- pkgs/development/python-modules/box2d/default.nix | 2 --
- pkgs/top-level/python-packages.nix                | 2 +-
- 2 files changed, 1 insertion(+), 3 deletions(-)
+* I perform the patching as early as possible, right after the Nix version check. So the order of imports is:
+  * `./default.nix`
+  * ~`./patched.nix`~ EDIT: I moved the patching to `./default.nix`
+  * `./pkgs/top-level/impure.nix`
+  * `./pkgs/top-level/default.nix`
 
-diff --git a/pkgs/development/python-modules/box2d/default.nix b/pkgs/development/python-modules/box2d/default.nix
-index cd0087a84abf..5870bdcdb732 100644
---- a/pkgs/development/python-modules/box2d/default.nix
-+++ b/pkgs/development/python-modules/box2d/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , fetchPypi
- , swig2
--, pkgs-box2d
- , isPy3k
- }:
- 
-@@ -21,7 +20,6 @@ buildPythonPackage rec {
-   '';
- 
-   nativeBuildInputs = [ swig2 ];
--  buildInputs = [ pkgs-box2d ];
- 
-   # tests not included with pypi release
-   doCheck = false;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 592ff04178a2..6bb3859d9cc5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1314,7 +1314,7 @@ in {
- 
-   bottle = callPackage ../development/python-modules/bottle { };
- 
--  box2d = callPackage ../development/python-modules/box2d { pkgs-box2d = pkgs.box2d; };
-+  box2d = callPackage ../development/python-modules/box2d { };
- 
-   branca = callPackage ../development/python-modules/branca { };
- 
+  I think this makes sense because now we can use this patch mechanism to patch the later phases.
+
+*~I choose to implement this in a separate file `./patched.nix` instead of in `./default.nix` to separate concerns.~ However, I also don't mind merging this logic in `./default.nix` because then we end up with a single `.nix` again in the root of nixpkgs which might be nice.
+
+* The `bootstrapPkgs` set, which the user can use to get the `fetchpatch` function from and which is used to perform the actual patching (i.e.`bootstrapPkgs.stdenvNoCC.mkDerivation {...}`), is a nixpkgs set configured for the specified `localSystem`. I think it makes sense to perform all work, including patching, on a builder for the specified `localSystem`. Although I'm not completely sure about this. Maybe `preferLocalBuild = true` might even be better here. I appreciate comments on this! 
+
+* `bootstrapPkgs` has no overlays defined. This makes it possible to depend overlays on the patched content which I think is way more common than the other way around.
