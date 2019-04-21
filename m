@@ -1,48 +1,50 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] WIP: Add discourse package & nixos module
-Date: Sun, 21 Apr 2019 19:57:59 +0000
-Message-ID: <59981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] v8_6_x: 6.9.427.14 -> 6.9.454
+Date: Sun, 21 Apr 2019 19:58:00 +0000
+Message-ID: <59981.patch.470a28c6ade5@nixpkgs.nixlore.dev>
+In-Reply-To: <59981@nixpkgs.nixlore.dev>
+References: <59981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59981/commits/470a28c6ade5181c9fbcc2a9e1d299426c15b7ee
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'd like us to have a fallback story for https://discourse.nixos.org hosting.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/v8/6_x.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-This whole thing is very much a WIP at the moment.
-
-~I'm mainly opening this PR to get some help fixing the https://github.com/discourse/mini_racer/ build.~
-~Build output: https://gist.github.com/adisbladis/a8f073f9a00b51eead6849dea299f236~
-edit: `mini_racer` is fixed, thanks @ju1m
-
-Things to do:
-- [ ] `execjs` gem fails at runtime, cannot find suitable implementation
-- [ ] Add missing nixos module options (database & redis)
-- [ ] Make test do something more meaningful
-- [ ] nodejs frontend stuffs
-- [ ] ???
-- [ ] Profit
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59981
-base-commit: e0e5dca23576f1b62dd0f72d77fda077dea53fe3
+diff --git a/pkgs/development/libraries/v8/6_x.nix b/pkgs/development/libraries/v8/6_x.nix
+index 85d0c0d91bb5..63dd7342e6f1 100644
+--- a/pkgs/development/libraries/v8/6_x.nix
++++ b/pkgs/development/libraries/v8/6_x.nix
+@@ -116,7 +116,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "v8-${version}";
+-  version = "6.9.427.14";
++  version = "6.9.454";
+ 
+   inherit doCheck;
+ 
+@@ -124,7 +124,7 @@ stdenv.mkDerivation rec {
+     owner = "v8";
+     repo = "v8";
+     rev = version;
+-    sha256 = "13d50iz87qh7v8l8kjky8wqs9rvz02pgw74q8crqi5ywnvvill1x";
++    sha256 = "16ij9jwg7i1kvzl2752lkr19wfb578049p0l913kk4hlnnbw6srr";
+   };
+ 
+   postUnpack = ''
+@@ -165,6 +165,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ gn ninja pkgconfig ];
+   buildInputs = [ python glib ];
+ 
++  # Bypass a linker error (fixed in binutils 2.32)
++  NIX_LDFLAGS = "--no-fatal-warnings";
++
+   buildPhase = ''
+     ninja -C out.gn/${arch}.release/
+   '';
