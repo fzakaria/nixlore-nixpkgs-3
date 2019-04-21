@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/60] mate.engrampa: 1.22.0 -> 1.22.1
-Date: Sun, 21 Apr 2019 15:48:56 +0000
-Message-ID: <59966.patch.eadd3ba2c4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/60] mate.eom: 1.22.0 -> 1.22.1
+Date: Sun, 21 Apr 2019 15:48:57 +0000
+Message-ID: <59966.patch.b32d7bb57d0d@nixpkgs.nixlore.dev>
 In-Reply-To: <59966@nixpkgs.nixlore.dev>
 References: <59966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/eadd3ba2c4faef65c1f0369a78723ddce00fe487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/b32d7bb57d0d5b8edd9a7d261ef5299e39ce2796
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/engrampa/default.nix | 4 ++--
+ pkgs/desktops/mate/eom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/engrampa/default.nix b/pkgs/desktops/mate/engrampa/default.nix
-index 3f8edb390946..9e41969a5681 100644
---- a/pkgs/desktops/mate/engrampa/default.nix
-+++ b/pkgs/desktops/mate/engrampa/default.nix
+diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
+index 572ee0a6d49a..793ca66583b4 100644
+--- a/pkgs/desktops/mate/eom/default.nix
++++ b/pkgs/desktops/mate/eom/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "engrampa-${version}";
+   name = "eom-${version}";
 -  version = "1.22.0";
 +  version = "1.22.1";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "16yjplfl2sqa7n6404hjn0vwkh0xkdch73q7n5czynihmh3azc7p";
-+    sha256 = "06z38vfs15f5crrrgvcsqfb557fhpq1mqkj5fd9wb0hvi77hasrk";
+-    sha256 = "093vbip848bp9y603yasbrg1bcp68m64hma7zhi5m37x2r103r6l";
++    sha256 = "03lpxqvyaqhz4wmi07nxcyn5q73ym3dzm41cdid53f2dp9lk1mv4";
    };
  
    nativeBuildInputs = [
