@@ -1,51 +1,46 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/60] mate.caja-dropbox: 1.20.0 -> 1.22.0
-Date: Sun, 21 Apr 2019 15:48:16 +0000
-Message-ID: <59966.patch.64abf694a65b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/60] mate.caja-extensions: 1.20.2 -> 1.22.0
+Date: Sun, 21 Apr 2019 15:48:17 +0000
+Message-ID: <59966.patch.0b3ce9d8c938@nixpkgs.nixlore.dev>
 In-Reply-To: <59966@nixpkgs.nixlore.dev>
 References: <59966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/64abf694a65b1302e9b3ab5cde44c13a2b4f97ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/0b3ce9d8c93870f9127b279c83ce5269a61aa183
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/caja-dropbox/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/desktops/mate/caja-extensions/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/mate/caja-dropbox/default.nix b/pkgs/desktops/mate/caja-dropbox/default.nix
-index f84fe2fef2eb..071544cc7166 100644
---- a/pkgs/desktops/mate/caja-dropbox/default.nix
-+++ b/pkgs/desktops/mate/caja-dropbox/default.nix
+diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
+index ec1e8324e231..ef41a3ff80f3 100644
+--- a/pkgs/desktops/mate/caja-extensions/default.nix
++++ b/pkgs/desktops/mate/caja-extensions/default.nix
 @@ -1,12 +1,12 @@
--{ stdenv, fetchurl, pkgconfig, gtk3, mate, pythonPackages }:
-+{ stdenv, fetchurl, pkgconfig, gtk3, mate, python3Packages }:
+-{ stdenv, fetchurl, pkgconfig, intltool, gtk3, dbus-glib, gupnp, mate, imagemagick, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, intltool, gtk3, gupnp, mate, imagemagick, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   name = "caja-dropbox-${version}";
--  version = "1.20.0";
+   name = "caja-extensions-${version}";
+-  version = "1.20.2";
 +  version = "1.22.0";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
--    sha256 = "0xjqcfi5n6hsfyw77blplkn30as0slkfzngxid1n6z7jz5yjq7vj";
-+    sha256 = "1bnvqybsfrfxxvfchvpki77hg6r9vbpq0h80smc47rks5hzj6lyi";
+-    sha256 = "14w1xd33ggn6wdzqvcmj8rqc68w4k094lai6mqrgmv1zljifydqz";
++    sha256 = "1h866jmdd3qpjzi7wjj11krwiaadnlf21844g1zqfb4jgrzj773p";
    };
  
    nativeBuildInputs = [
-@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
+@@ -17,7 +17,6 @@ stdenv.mkDerivation rec {
+ 
    buildInputs = [
      gtk3
+-    dbus-glib
+     gupnp
      mate.caja
--    pythonPackages.python
--    pythonPackages.pygtk
--    pythonPackages.docutils
-+    python3Packages.python
-+    python3Packages.pygtk
-+    python3Packages.docutils
-   ];
- 
-   configureFlags = [ "--with-caja-extension-dir=$$out/lib/caja/extensions-2.0" ];
+     mate.mate-desktop
