@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/60] mate.mate-panel: 1.22.0 -> 1.22.1
-Date: Sun, 21 Apr 2019 15:49:11 +0000
-Message-ID: <59966.patch.3dd9de7ca3b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/60] mate.mate-utils: add new missing dependence: inkscape
+Date: Sun, 21 Apr 2019 15:49:12 +0000
+Message-ID: <59966.patch.3d9b2c4738ea@nixpkgs.nixlore.dev>
 In-Reply-To: <59966@nixpkgs.nixlore.dev>
 References: <59966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/3dd9de7ca3b3019ceebc0c8c2b128477cb7809b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/3d9b2c4738eac831812aab5ebe1ea2954c9d5f62
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/mate/mate-utils/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 332150d7fbc4..bbb49c203472 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
+index 9a4ebc6fec1d..606a473cfaac 100644
+--- a/pkgs/desktops/mate/mate-utils/default.nix
++++ b/pkgs/desktops/mate/mate-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, itstool, gtk3, libxml2, libgtop, libcanberra-gtk3, mate, hicolor-icon-theme, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, gtk3, libxml2, libgtop, libcanberra-gtk3, inkscape, mate, hicolor-icon-theme, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   name = "mate-panel-${version}";
--  version = "1.22.0";
-+  version = "1.22.1";
+   name = "mate-utils-${version}";
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+     pkgconfig
+     intltool
+     itstool
++    inkscape
+     wrapGAppsHook
+   ];
  
-   src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "17l4ryy71bkszr6shm9dm31zcsd7m0digi1mmvdlib5hqzvc7li7";
-+    sha256 = "0pb9dpgsfjp6gsldg4ad2jz23xdvjfarmz4cjwkpakygkq5i6dma";
-   };
- 
-   nativeBuildInputs = [
