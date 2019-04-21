@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neopg: 0.0.4 -> 0.0.6
-Date: Sun, 21 Apr 2019 03:13:10 +0000
-Message-ID: <59942.c485221033@nixpkgs.nixlore.dev>
-In-Reply-To: <59942@nixpkgs.nixlore.dev>
-References: <59942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualbox: Fixes configuration to evaluate
+Date: Sun, 21 Apr 2019 03:14:06 +0000
+Message-ID: <59945.r228897431@nixpkgs.nixlore.dev>
+In-Reply-To: <59945@nixpkgs.nixlore.dev>
+References: <59945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59942#issuecomment-485221033
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59945#pullrequestreview-228897431
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/22
+Oops! Thanks for fixing
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
