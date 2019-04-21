@@ -1,15 +1,17 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: get it to build again on darwin
-Date: Sun, 21 Apr 2019 03:30:43 +0000
-Message-ID: <59260.c485221727@nixpkgs.nixlore.dev>
-In-Reply-To: <59260@nixpkgs.nixlore.dev>
-References: <59260@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Proposal: Engineering a Common "Plugin" Infrastructure
+Date: Sun, 21 Apr 2019 08:40:52 +0000
+Message-ID: <59344.c485235215@nixpkgs.nixlore.dev>
+In-Reply-To: <59344@nixpkgs.nixlore.dev>
+References: <59344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59260#issuecomment-485221727
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59344#issuecomment-485235215
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7, my bad, it has been backported into release-19.03!
+Addition: KDE has a plugin manager as well, for "plasma widgets" and such, I believe.
+
+Edit: and Thunar has file manager plugins too, though no interactive manager I think - the Thunar package in nixpkgs also already has a plugins option.
