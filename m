@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamrt: fix update script
-Date: Sun, 21 Apr 2019 18:32:59 +0000
-Message-ID: <59899.c485272753@nixpkgs.nixlore.dev>
-In-Reply-To: <59899@nixpkgs.nixlore.dev>
-References: <59899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knotes: init
+Date: Sun, 21 Apr 2019 18:46:04 +0000
+Message-ID: <59751.r228922799@nixpkgs.nixlore.dev>
+In-Reply-To: <59751@nixpkgs.nixlore.dev>
+References: <59751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59899#issuecomment-485272753
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59751#pullrequestreview-228922799
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/22
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
