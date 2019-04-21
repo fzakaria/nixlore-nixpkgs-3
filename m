@@ -1,33 +1,38 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] nginxModules.lua: 0.10.13 -> 0.10.14
-Date: Sun, 21 Apr 2019 07:42:40 +0000
-Message-ID: <59949.patch.8c1131ef28cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] nginxModules.slowfs-cache: init at 1.10
+Date: Sun, 21 Apr 2019 07:42:41 +0000
+Message-ID: <59949.patch.80666e68b2e4@nixpkgs.nixlore.dev>
 In-Reply-To: <59949@nixpkgs.nixlore.dev>
 References: <59949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59949/commits/8c1131ef28cf5bdb7247721b7779f735d0d57bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59949/commits/80666e68b2e4c465bb01d5825290d120aadb1a38
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/http/nginx/modules.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index abf15ab5febf..8b68e985f77e 100644
+index 8b68e985f77e..e197443e7208 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -118,8 +118,8 @@ in
-     src = fetchFromGitHub {
-       owner = "openresty";
-       repo = "lua-nginx-module";
--      rev = "v0.10.13";
--      sha256 = "19mpc76lfhyyvkfs2n08b4rc9cf2v7rm8fskkf60hsdcf6qna822";
-+      rev = "v0.10.14";
-+      sha256 = "1vg6pp9n8z42p6f3jqk15gvdyy7mfvs5ssfbiy83bydjx42fq7g0";
+@@ -280,6 +280,15 @@ in
      };
-     inputs = [ pkgs.luajit ];
-     preConfigure = ''
+   };
+ 
++  slowfs-cache = {
++    src = fetchFromGitHub {
++      owner  = "FRiCKLE";
++      repo   = "ngx_slowfs_cache";
++      rev    = "1.10";
++      sha256 = "1gyza02pcws3zqm1phv3ag50db5gnapxyjwy8skjmvawz7p5bmxr";
++    };
++  };
++
+   statsd = {
+     src = fetchFromGitHub {
+       owner = "apcera";
