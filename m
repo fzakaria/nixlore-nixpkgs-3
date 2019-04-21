@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teeworlds: 0.7.2 -> 0.7.3
-Date: Sun, 21 Apr 2019 18:24:52 +0000
-Message-ID: <59971.c485272249@nixpkgs.nixlore.dev>
-In-Reply-To: <59971@nixpkgs.nixlore.dev>
-References: <59971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowfox: 1.5.2 -> 1.7.20, move to buildGoModule
+Date: Sun, 21 Apr 2019 18:25:46 +0000
+Message-ID: <59972.c485272300@nixpkgs.nixlore.dev>
+In-Reply-To: <59972@nixpkgs.nixlore.dev>
+References: <59972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59971#issuecomment-485272249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59972#issuecomment-485272300
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/22
+Any idea why this fails on darwin?
