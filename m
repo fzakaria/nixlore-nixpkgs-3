@@ -1,27 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Sat, 20 Apr 2019 22:19:50 +0000
-Message-ID: <54425.rc277147892@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.patch.a2ca6ef26f31@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.patch.a2ca6ef26f31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wrap Qt applications
+Date: Sun, 21 Apr 2019 19:46:01 +0000
+Message-ID: <54525.c485277601@nixpkgs.nixlore.dev>
+In-Reply-To: <54525@nixpkgs.nixlore.dev>
+References: <54525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r277147892
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54525#issuecomment-485277601
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/default.nix b/pkgs/applications/version-management/sourcehut/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      # OVERRIDES
-> +
-> +      cryptography = super.cryptography.override {
-> +        openssl = openssl_1_1;
-> +      };
-> +
-> +      pyopenssl = super.pyopenssl.override {
-> +        openssl = openssl_1_1;
+> Why don't we move ahead with this for now while working on #44047?
 
-Don't know whether or not this (and the one above) should be handled on `python-packages.nix`.
+I'm moving ahead with that. The only remaining work is to find and remove any ad hoc Qt wrappers that application maintainers have created. I think I have found most of them.
+
+BTW, it's not clear to me that #44047 helps the situation with out-of-tree applications, but we can address that issue elsewhere.
