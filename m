@@ -1,22 +1,27 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chipsec: init at 1.3.7
-Date: Sun, 21 Apr 2019 23:23:29 +0000
-Message-ID: <52988.c485289979@nixpkgs.nixlore.dev>
-In-Reply-To: <52988@nixpkgs.nixlore.dev>
-References: <52988@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2019 23:27:03 +0000
+Message-ID: <52988.rc277184937@nixpkgs.nixlore.dev>
+In-Reply-To: <52988.rc277167723@nixpkgs.nixlore.dev>
+References: <52988@nixpkgs.nixlore.dev> <52988.rc277167723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52988#issuecomment-485289979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52988#discussion_r277184937
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes exactly, calling modprobe.
-But if we rely on `boot.extraModulePackages` we'd have to make it a module which is not the right thing to do because using chipsec is a one-off kind of thing.
+> diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      Mac OS X and UEFI shell.
+> +    '';
+> +    license = licenses.gpl2;
+> +    homepage = https://github.com/chipsec/chipsec;
+> +    maintainers = with maintainers; [ johnazoidberg ];
+> +    # This package description is currently only able to build the Linux driver.
+> +    # But the other functionality should work on all x86 platforms.
+> +    platforms = [ "x86_64-linux" ] ++ lib.optional (isNull kernel) "x86_64-darwin";
 
-But can you just default to building the driver on Linux? I don't think you can, because you also need to get the exact kernel passed that used on the system. Hence `linuxPackagesFor` to build it for a specific kernel version.
-
-Is there precedent? Is there another package that's not just a kernel module but a program that brings its own kernel module that we package but don't have a NixOS module for? P.S. Looks like `sysdig` is in a similar situation.
-
-Otherwise I think it's fine like this. We'll have to hope that people are looking for the `linuxPackages.chipsec` attribute if they notice that `chipsec` doesn't include the driver.
+You're right. That does make the most sense.
