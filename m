@@ -1,31 +1,46 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove prometheus-statsd-bridge alias
-Date: Sun, 21 Apr 2019 20:28:48 +0000
-Message-ID: <59983.patch.cf2d0ed49aab@nixpkgs.nixlore.dev>
-In-Reply-To: <59983@nixpkgs.nixlore.dev>
-References: <59983@nixpkgs.nixlore.dev>
+Subject: switchboard crash when click on "Security & Privacy"
+Date: Sun, 21 Apr 2019 20:40:23 +0000
+Message-ID: <59984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59983/commits/cf2d0ed49aab544cece0a8ff6a7491b3b67ab028
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59984
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The executable name and arguments are different in prometheus-statsd-exporter.
----
- pkgs/top-level/aliases.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1b6b362d975c..ada0de74be71 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -253,7 +253,6 @@ mapAliases ({
-   postgis = postgresqlPackages.postgis;
-   # end
-   procps-ng = procps; # added 2018-06-08
--  prometheus-statsd-bridge = prometheus-statsd-exporter;  # added 2017-08-27
-   pulseaudioLight = pulseaudio; # added 2018-04-25
-   qca-qt5 = libsForQt5.qca-qt5;  # added 2015-12-19
-   qt_gstreamer = qt-gstreamer;  # added 2017-02
+```
+[davidak@X230:~]$ io.elementary.switchboard
+
+** (.io.elementary.switchboard-wrapped_:7560): CRITICAL **: 22:38:13.259: polkit_unix_process_set_property: assertion 'val != -1' failed
+
+** (.io.elementary.switchboard-wrapped_:7560): CRITICAL **: 22:38:13.325: file /build/source/src/Views/LockPanel.vala: line 33: uncaught error: Failed to open file “/nix/store/79n8yx4gzhz0wbp6arwqhzcxq9k5i22f-light-locker-1.9.0/share/gsettings-schemas/light-locker-1.9.0/glib-2.0/schemas/gschemas.compiled”: open() failed: No such file or directory (g-file-error-quark, 4)
+
+(.io.elementary.switchboard-wrapped_:7560): GLib-GIO-CRITICAL **: 22:38:13.325: g_settings_schema_source_lookup: assertion 'source != NULL' failed
+
+(.io.elementary.switchboard-wrapped_:7560): GLib-GIO-CRITICAL **: 22:38:13.325: g_settings_new_full: assertion 'schema != NULL' failed
+Segmentation fault
+```
+
+### Steps to reproduce
+
+1. open switchboard
+2. click on "Security & Privacy"
+3. :boom: 
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.36, NixOS, 19.03.172311.454eea84a75 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-19.03.172311.454eea84a75, nixos-hardware, nixos-unstable-19.09pre175916.1fc591f9a5b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59984
