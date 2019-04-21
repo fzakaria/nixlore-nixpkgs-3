@@ -1,33 +1,64 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neopg: 0.0.4 -> 0.0.6
-Date: Sun, 21 Apr 2019 00:41:29 +0000
-Message-ID: <59942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neopg: 0.0.4 -> 0.0.6
+Date: Sun, 21 Apr 2019 00:41:30 +0000
+Message-ID: <59942.patch.81176f43146d@nixpkgs.nixlore.dev>
+In-Reply-To: <59942@nixpkgs.nixlore.dev>
+References: <59942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59942/commits/81176f43146de7555f692477d2c277e3227bd382
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/neopg/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59942
-base-commit: a11500626ef919efe5fb5a845674363ae0bd4239
+diff --git a/pkgs/tools/security/neopg/default.nix b/pkgs/tools/security/neopg/default.nix
+index cf5f760cda47..88494e8dbdf7 100644
+--- a/pkgs/tools/security/neopg/default.nix
++++ b/pkgs/tools/security/neopg/default.nix
+@@ -3,7 +3,7 @@
+ , cmake
+ , sqlite
+ , botan2
+-, boost164
++, boost
+ , curl
+ , gettext
+ , pkgconfig
+@@ -12,26 +12,26 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "neopg-${version}";
+-  version = "0.0.4";
++  version = "0.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "das-labor";
+     repo = "neopg";
+     rev = "v${version}";
+-    sha256 = "0hhkl326ff6f76k8pwggpzmivbm13fz497nlyy6ybn5bmi9xfblm";
++    sha256 = "15xp5w046ix59cfrhh8ka4camr0d8qqw643g184sqrcqwpk7nbrx";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  buildInputs = [ cmake sqlite botan2 boost164 curl gettext libusb gnutls ];
++  buildInputs = [ cmake sqlite botan2 boost curl gettext libusb gnutls ];
+ 
+   doCheck = true;
+   checkTarget = "test";
++  dontUseCmakeBuildDir = true;
+ 
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    cp src/neopg $out/bin/neopg
++  preCheck = ''
++    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(pwd)/3rdparty/googletest/googletest:$(pwd)/neopg
+   '';
+ 
+   meta = with stdenv.lib; {
