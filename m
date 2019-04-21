@@ -1,58 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LilyPond: Fix configure error - incorrectly detected fontforge version
-Date: Sun, 21 Apr 2019 23:32:32 +0000
-Message-ID: <59937.c485290454@nixpkgs.nixlore.dev>
-In-Reply-To: <59937@nixpkgs.nixlore.dev>
-References: <59937@nixpkgs.nixlore.dev>
+Subject: Re: switchboard crash when click on "Security & Privacy"
+Date: Sun, 21 Apr 2019 23:39:05 +0000
+Message-ID: <59984.c485290749@nixpkgs.nixlore.dev>
+In-Reply-To: <59984@nixpkgs.nixlore.dev>
+References: <59984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59937#issuecomment-485290454
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59984#issuecomment-485290749
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can be simplified further, here's what I came up with:
+Fixed in
+* master ce14f9a9befd7fc3e24b14a8cd52383acacf0b13
+* 19.03 330b9fac6000ced90756d56fdbaab1ded58a13cb
 
-```diff
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index f312cce19d7..36d2d3864be 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, ghostscript, texinfo, imagemagick, texi2html, guile
--, python2, gettext, flex, perl, bison, pkgconfig, dblatex
-+, python2, gettext, flex, perl, bison, pkgconfig, autoreconfHook, dblatex
- , fontconfig, freetype, pango, fontforge, help2man, zip, netpbm, groff
- , fetchsvn, makeWrapper, t1utils
- , texlive, tex ? texlive.combine {
-@@ -26,11 +26,6 @@ stdenv.mkDerivation rec{
-   preConfigure=''
-     sed -e "s@mem=mf2pt1@mem=$PWD/mf/mf2pt1@" -i scripts/build/mf2pt1.pl
- 
--    # At some point our fontforge had path 2n…-fontforge-2015… and it
--    # confused the version detection…
--    sed -re 's%("[$]exe" --version .*)([|\\] *$)%\1 | sed -re "s@/nix/store/[a-z0-9]{32}-@@" \2%' \
--      -i configure
--
-     export HOME=$TMPDIR/home
-   '';
- 
-@@ -48,10 +43,12 @@ stdenv.mkDerivation rec{
- 
-   buildInputs =
-     [ ghostscript texinfo imagemagick texi2html guile dblatex tex zip netpbm
--      python2 gettext flex perl bison pkgconfig fontconfig freetype pango
--      fontforge help2man groff makeWrapper t1utils
-+      python2 gettext flex perl bison fontconfig freetype pango
-+      fontforge help2man groff t1utils
-     ];
-+  nativeBuildInputs = [ makeWrapper pkgconfig autoreconfHook ];
- 
-+  autoreconfPhase = "NOCONFIGURE=1 ./autogen.sh";
-   #enableParallelBuilding = true; # fatal error: parser.hh: No such file or directory
- 
-   meta = with stdenv.lib; {
-```
-
-No need to patch in the version anywhere :).  Haven't tried the parallel building, but am glad that it works now :).
+Thank you for reporting @davidak :sparkle:
