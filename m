@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Jellyfin module
-Date: Sun, 21 Apr 2019 12:16:59 +0000
-Message-ID: <59465.rc277165666@nixpkgs.nixlore.dev>
-In-Reply-To: <59465.rc276324807@nixpkgs.nixlore.dev>
-References: <59465@nixpkgs.nixlore.dev> <59465.rc276324807@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Sun, 21 Apr 2019 12:27:34 +0000
+Message-ID: <59364.c485247696@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#discussion_r277165666
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-485247696
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +        Restart = "on-failure";
-> +      };
-> +    };
-> +
-> +    users.users = mkIf (cfg.user == "jellyfin") {
-> +      jellyfin = {
-> +        group = cfg.group;
-> +        uid = config.ids.uids.jellyfin;
+@Icerius Thanks for the info - I think, however, that the primary issue being discussed here is running a master and node on the same box. That's where things seem to fall apart (i.e. when your masterAddress is localhost.)
 
-The service will still function properly without having an explicit `uid` or `gid` assigned.
+I'll spent some time today looking in to this and see if I can find a solution - this is really starting to bug me since I'm spending a lot of time with k8s lately and having it on my home server would be a helpful lab.
