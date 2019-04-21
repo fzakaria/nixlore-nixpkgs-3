@@ -1,51 +1,37 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] nixos/deepin: add dde-api services and user/group
-Date: Sun, 21 Apr 2019 00:56:51 +0000
-Message-ID: <59943.patch.7c60ac71cf07@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] nixos/deepin: fix the deepin-daemon user and group
+Date: Sun, 21 Apr 2019 00:56:52 +0000
+Message-ID: <59943.patch.6121a8e3b53e@nixpkgs.nixlore.dev>
 In-Reply-To: <59943@nixpkgs.nixlore.dev>
 References: <59943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59943/commits/7c60ac71cf0712b45ecd322acad9db11e4d56f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59943/commits/6121a8e3b53e1438d02c814864ab85b230f58adc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/deepin/deepin.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ nixos/modules/services/desktops/deepin/deepin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/desktops/deepin/deepin.nix b/nixos/modules/services/desktops/deepin/deepin.nix
-index 14d2124476a1..f3dfd78d0ff5 100644
+index f3dfd78d0ff5..192dec48308e 100644
 --- a/nixos/modules/services/desktops/deepin/deepin.nix
 +++ b/nixos/modules/services/desktops/deepin/deepin.nix
-@@ -22,17 +22,28 @@
+@@ -44,11 +44,11 @@
+         isSystemUser = true;
+       };
  
-     (lib.mkIf config.services.deepin.core.enable {
-       environment.systemPackages = [
-+        pkgs.deepin.dde-api
-         pkgs.deepin.dde-daemon
-       ];
+-      users.groups.dde-daemon = { };
++      users.groups.deepin-daemon = { };
  
-       services.dbus.packages = [
-+        pkgs.deepin.dde-api
-         pkgs.deepin.dde-daemon
-       ];
- 
-       systemd.packages = [
-+        pkgs.deepin.dde-api
-         pkgs.deepin.dde-daemon
-       ];
- 
-+      users.groups.deepin-sound-player = { };
-+
-+      users.users.deepin-sound-player = {
-+        description = "Deepin sound player";
-+        group = "deepin-sound-player";
-+        isSystemUser = true;
-+      };
-+
-       users.groups.dde-daemon = { };
- 
-       users.users.dde-daemon = {
+-      users.users.dde-daemon = {
++      users.users.deepin-daemon = {
+         description = "Deepin daemon user";
+-        group = "dde-daemon";
++        group = "deepin-daemon";
+         isSystemUser = true;
+       };
+     })
