@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.nix is not building
-Date: Sat, 20 Apr 2019 20:58:11 +0000
-Message-ID: <56106.closed.1555793891@nixpkgs.nixlore.dev>
-In-Reply-To: <56106@nixpkgs.nixlore.dev>
-References: <56106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeC: fix finding of libraries
+Date: Sun, 21 Apr 2019 10:22:42 +0000
+Message-ID: <56203.c485240901@nixpkgs.nixlore.dev>
+In-Reply-To: <56203@nixpkgs.nixlore.dev>
+References: <56203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56106
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56203#issuecomment-485240901
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> I am still a little skeptical that these belong in all-packages.nix. They aren't packages and they also aren't used by any other packages in all-packages.nix.
+
+We expose everything from `build-support` in `pkgs`, so this is fine.
