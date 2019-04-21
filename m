@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.multiprocess: 0.70.4 -> 0.70.6.1
-Date: Sat, 13 Apr 2019 15:12:15 +0000
-Message-ID: <45047.c482819196@nixpkgs.nixlore.dev>
-In-Reply-To: <45047@nixpkgs.nixlore.dev>
-References: <45047@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to build on aarch64
+Date: Sun, 21 Apr 2019 20:13:16 +0000
+Message-ID: <45026.c485279222@nixpkgs.nixlore.dev>
+In-Reply-To: <45026@nixpkgs.nixlore.dev>
+References: <45026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45047#issuecomment-482819196
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45026#issuecomment-485279222
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teh I haven't been looking at it recently, by all means please do!
+Looks like this is fixed: https://hydra.nixos.org/job/nixos/release-19.03/nixpkgs.neovim-unwrapped.x86_64-linux
