@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lua: merge lua5.X interpreters
-Date: Sun, 21 Apr 2019 13:10:08 +0000
-Message-ID: <59919.c485250487@nixpkgs.nixlore.dev>
-In-Reply-To: <59919@nixpkgs.nixlore.dev>
-References: <59919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "osinfo-db: 20190301 -> 20190319"
+Date: Sun, 21 Apr 2019 13:22:32 +0000
+Message-ID: <59958.c485251454@nixpkgs.nixlore.dev>
+In-Reply-To: <59958@nixpkgs.nixlore.dev>
+References: <59958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#issuecomment-485250487
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59958#issuecomment-485251454
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the expansion of makeFlagsArray is awkward. Seems to work locally :/
+Please put the reason for this commit (like your PR message) into the commit message.
