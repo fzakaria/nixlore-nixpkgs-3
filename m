@@ -1,48 +1,47 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/60] mate.mozo: 1.20.2 -> 1.22.0
-Date: Sun, 21 Apr 2019 15:48:49 +0000
-Message-ID: <59966.patch.5c50ce7dfde0@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/60] mate.pluma: 1.20.4 -> 1.22.0
+Date: Sun, 21 Apr 2019 15:48:50 +0000
+Message-ID: <59966.patch.dae51d3c9867@nixpkgs.nixlore.dev>
 In-Reply-To: <59966@nixpkgs.nixlore.dev>
 References: <59966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/5c50ce7dfde03aa91c504f4a8a966c392540675b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/dae51d3c98676a540fdc988cf60732e0fdd6b4f1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mozo/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/desktops/mate/pluma/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
-index f2419f7f5e80..cbd1db0cb44e 100644
---- a/pkgs/desktops/mate/mozo/default.nix
-+++ b/pkgs/desktops/mate/mozo/default.nix
-@@ -1,20 +1,20 @@
--{ stdenv, python, fetchurl, pkgconfig, intltool, mate, gtk3, glib, wrapGAppsHook, gobject-introspection }:
-+{ stdenv, python3, fetchurl, pkgconfig, intltool, mate, gtk3, glib, wrapGAppsHook, gobject-introspection }:
+diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
+index 23d366dfa1cb..39a014470084 100644
+--- a/pkgs/desktops/mate/pluma/default.nix
++++ b/pkgs/desktops/mate/pluma/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, itstool, isocodes, enchant, libxml2, python, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, isocodes, enchant, libxml2, python3, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook }:
  
--python.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "mozo";
--  version = "1.20.2";
+ stdenv.mkDerivation rec {
+   name = "pluma-${version}";
+-  version = "1.20.4";
 +  version = "1.22.0";
  
-   format = "other";
-   doCheck = false;
- 
    src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${pname}-${version}.tar.xz";
--    sha256 = "1q4hqhigimxav2a8xxyd53lq8q80szsphcv37y2jhm6g6wvdmvhd";
-+    sha256 = "0pmkprby10ys1xas9w1xqdm48l3bl82cysyj39n7br9ddijwb7kz";
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0qdbm5y6q8lbabd81mg3rnls5bdvbmfii82f6syqw1cw6381mzgz";
++    sha256 = "07rr5asdjr9slmaijp4m8v9vxscihvm36mfrwlp3lv12kry42a05";
    };
  
-   nativeBuildInputs = [ pkgconfig intltool gobject-introspection wrapGAppsHook ];
- 
--  propagatedBuildInputs =  [ mate.mate-menus python.pkgs.pygobject3 ];
-+  propagatedBuildInputs =  [ mate.mate-menus python3.pkgs.pygobject3 ];
- 
-   buildInputs = [ gtk3 glib ];
- 
+   nativeBuildInputs = [
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     enchant
+     libxml2
+-    python
++    python3
+     gtksourceview3
+     libpeas
+     gnome3.adwaita-icon-theme
