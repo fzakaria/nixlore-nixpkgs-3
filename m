@@ -1,24 +1,27 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lalezar-fonts: init at unstable-2017-02-28
-Date: Sun, 21 Apr 2019 16:33:51 +0000
-Message-ID: <59402.rc277174218@nixpkgs.nixlore.dev>
-In-Reply-To: <59402.rc275176470@nixpkgs.nixlore.dev>
-References: <59402@nixpkgs.nixlore.dev> <59402.rc275176470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Jellyfin module
+Date: Sun, 21 Apr 2019 16:34:29 +0000
+Message-ID: <59465.rc277174239@nixpkgs.nixlore.dev>
+In-Reply-To: <59465.rc276325276@nixpkgs.nixlore.dev>
+References: <59465@nixpkgs.nixlore.dev> <59465.rc276325276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59402#discussion_r277174218
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#discussion_r277174239
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6552,9 +6555,6 @@ in
->    yaft = callPackage ../applications/misc/yaft { };
->  
->    yarn = callPackage ../development/tools/yarn  { };
-> -  
-> -  yarn2nix = throw "Use upstream https://github.com/moretea/yarn2nix";
-> -  mkYarnPackage = yarn2nix;
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +      serviceConfig = rec {
+> +        Type = "simple";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        StateDirectory = "jellyfin";
+> +        CacheDirectory = "jellyfin";
+> +        ExecStart = "${pkgs.jellyfin}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
 
-@veprbl Done!
+@nyanloutre I believe your version of this service copied plugins in the `preStart` - can you comment?
