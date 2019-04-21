@@ -1,41 +1,43 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "Matthew Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oraclejdk: use working mirror for download
-Date: Sun, 21 Apr 2019 04:18:47 +0000
-Message-ID: <59947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oraclejdk: use working mirror for download
+Date: Sun, 21 Apr 2019 04:18:48 +0000
+Message-ID: <59947.patch.b41983a57f39@nixpkgs.nixlore.dev>
+In-Reply-To: <59947@nixpkgs.nixlore.dev>
+References: <59947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59947/commits/b41983a57f392b7f58c4987c454fe6ae4f93cfa7
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+http://download.oracle.com/otn-pub/ was recently renamed to
+http://download.oracle.com/otn/ and now requires authentication with an
+Oracle account. http://download.oracle.com/otn-pub/ links don't work
+anymore, so installing oraclejdk fails.
 
-http://download.oracle.com/otn-pub/ was recently renamed to http://download.oracle.com/otn/ and now requires authentication with an Oracle account. http://download.oracle.com/otn-pub/ links don't work anymore, so installing oraclejdk fails.
+Switch to http://javadl.oracle.com/webapps/download/GetFile/, which does
+not require authentication. This fixes installing oraclejdk.
 
-Switch to http://javadl.oracle.com/webapps/download/GetFile/, which does not require authentication. This fixes installing oraclejdk.
-
-Note: The URL for JCE is still broken; this commit only fixes the URL for the JDK.
-
-This commit fixes nixpkgs issue #59761.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Note: The URL for JCE is still broken; this commit only fixes the URL
+for the JDK.
 ---
+ pkgs/development/compilers/oraclejdk/jdk-linux-base.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59947
-base-commit: 4b201f6c5797ed44f0fc044c1fcc21d949c87199
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+index 8342c9fd3359..ea6b9d2a9fe7 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+@@ -89,8 +89,9 @@ let result = stdenv.mkDerivation rec {
+       armv7l-linux  = "linux-arm32-vfp-hflt";
+       aarch64-linux = "linux-arm64-vfp-hflt";
+     }.${stdenv.hostPlatform.system};
++    javadlPlatformName = "linux-i586";
+   in fetchurl {
+-   url = "http://download.oracle.com/otn-pub/java/jdk/${productVersion}u${patchVersion}-b${buildVersion}/${releaseToken}/jdk-${productVersion}u${patchVersion}-${platformName}.tar.gz";
++   url = "http://javadl.oracle.com/webapps/download/GetFile/1.${productVersion}.0_${patchVersion}-b${buildVersion}/${releaseToken}/${javadlPlatformName}/jdk-${productVersion}u${patchVersion}-${platformName}.tar.gz";
+    curlOpts = "-b oraclelicense=a";
+    sha256 = sha256.${stdenv.hostPlatform.system};
+   };
