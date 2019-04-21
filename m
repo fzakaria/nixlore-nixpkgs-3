@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.15.10 -> 1.15.12
-Date: Sun, 21 Apr 2019 18:46:43 +0000
-Message-ID: <59950.c485273690@nixpkgs.nixlore.dev>
-In-Reply-To: <59950@nixpkgs.nixlore.dev>
-References: <59950@nixpkgs.nixlore.dev>
+Subject: Re: openblas: trouble with DYANAMIC_ARCH feature and bug in AVX512 code
+Date: Sun, 21 Apr 2019 18:48:56 +0000
+Message-ID: <59708.c485273826@nixpkgs.nixlore.dev>
+In-Reply-To: <59708@nixpkgs.nixlore.dev>
+References: <59708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59950#issuecomment-485273690
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59708#issuecomment-485273826
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+>     * `TARGET="NEHALEM"` or  `TARGET="HASWELL"` seems to work but this might break `openblas` on older system (> ~8-10 years old).
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/22
+Would this break AMD systems?
