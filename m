@@ -1,47 +1,54 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/60] mate.pluma: 1.20.4 -> 1.22.0
-Date: Sun, 21 Apr 2019 15:48:50 +0000
-Message-ID: <59966.patch.dae51d3c9867@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/60] mate.python-caja: 1.20.2 -> 1.22.0
+Date: Sun, 21 Apr 2019 15:48:51 +0000
+Message-ID: <59966.patch.b071aef46f2f@nixpkgs.nixlore.dev>
 In-Reply-To: <59966@nixpkgs.nixlore.dev>
 References: <59966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/dae51d3c98676a540fdc988cf60732e0fdd6b4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966/commits/b071aef46f2fdf1c1deeb4d4de559b58677a792b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/pluma/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/mate/python-caja/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
-index 23d366dfa1cb..39a014470084 100644
---- a/pkgs/desktops/mate/pluma/default.nix
-+++ b/pkgs/desktops/mate/pluma/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchurl, pkgconfig, intltool, itstool, isocodes, enchant, libxml2, python, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook }:
-+{ stdenv, fetchurl, pkgconfig, intltool, itstool, isocodes, enchant, libxml2, python3, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook }:
+diff --git a/pkgs/desktops/mate/python-caja/default.nix b/pkgs/desktops/mate/python-caja/default.nix
+index 0470086f865f..e67b691d8b3c 100644
+--- a/pkgs/desktops/mate/python-caja/default.nix
++++ b/pkgs/desktops/mate/python-caja/default.nix
+@@ -1,25 +1,25 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, gtk3, mate, pythonPackages }:
++{ stdenv, fetchurl, pkgconfig, intltool, gtk3, mate, python3Packages }:
  
  stdenv.mkDerivation rec {
-   name = "pluma-${version}";
--  version = "1.20.4";
+   name = "python-caja-${version}";
+-  version = "1.20.2";
 +  version = "1.22.0";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
--    sha256 = "0qdbm5y6q8lbabd81mg3rnls5bdvbmfii82f6syqw1cw6381mzgz";
-+    sha256 = "07rr5asdjr9slmaijp4m8v9vxscihvm36mfrwlp3lv12kry42a05";
+-    sha256 = "16r8mz1b44qgs19d14zadwzshzrdc5sdwgjp9f9av3fa6g09yd7b";
++    sha256 = "1zwdjvxci72j0181nlfq6912lw3aq8j3746brlp7wlzn22qp7b0k";
    };
  
    nativeBuildInputs = [
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     pkgconfig
+     intltool
+-    pythonPackages.wrapPython
++    python3Packages.wrapPython
+   ];
+ 
    buildInputs = [
-     enchant
-     libxml2
--    python
-+    python3
-     gtksourceview3
-     libpeas
-     gnome3.adwaita-icon-theme
+     gtk3
+     mate.caja
+-    pythonPackages.python
+-    pythonPackages.pygobject3
++    python3Packages.python
++    python3Packages.pygobject3
+   ];
+ 
+   configureFlags = [ "--with-cajadir=$$out/lib/caja/extensions-2.0" ];
