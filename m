@@ -1,15 +1,16 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] gcc: put target-specific libs in lib output
-Date: Sat, 20 Apr 2019 18:12:18 +0000
-Message-ID: <58606.c485148258@nixpkgs.nixlore.dev>
-In-Reply-To: <58606@nixpkgs.nixlore.dev>
-References: <58606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chili sddm theme
+Date: Sun, 21 Apr 2019 17:17:24 +0000
+Message-ID: <59016.c485267810@nixpkgs.nixlore.dev>
+In-Reply-To: <59016@nixpkgs.nixlore.dev>
+References: <59016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58606#issuecomment-485148258
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59016#issuecomment-485267810
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illegalprime Here is the current state of my nixpkgs: https://github.com/Thra11/nixpkgs/tree/gcc-cross-contamination2
+IMHO it should rather be placed under `pkgs/data/themes/`
+(less random than top-level 'misc')
