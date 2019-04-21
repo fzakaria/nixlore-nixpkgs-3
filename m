@@ -1,46 +1,35 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: 10.2.2 -> 10.3.0
-Date: Sun, 21 Apr 2019 10:49:20 +0000
-Message-ID: <59952.patch.3fa3a74be9af@nixpkgs.nixlore.dev>
-In-Reply-To: <59952@nixpkgs.nixlore.dev>
-References: <59952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] deepin.deepin-manual: init at 2.0.19
+Date: Sun, 21 Apr 2019 11:04:51 +0000
+Message-ID: <59953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59952/commits/3fa3a74be9af8c63388289306ccb1f8c05ff4547
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59953
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 4b53cf5ae21b..d429da78a32f 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.2.2";
-+  version = "10.3.0";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "1q5wwjhlvykcad6jcizbr4yx5fiyzs97zl4qnkf79236xgvdyx53";
-+    sha256 = "1q9rvyza5zi1kqg9301zrd0fnxzdwknyagpjc9r1cpqfx3yasnkc";
-   };
- 
-   buildInputs = [
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         sqlite
-       ]}" \
--      --add-flags "$out/opt/jellyfin/jellyfin.dll -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-+      --add-flags "$out/opt/jellyfin/jellyfin.dll --ffmpeg ${ffmpeg}/bin/ffmpeg"
-   '';
- 
-   meta =  with stdenv.lib; {
+Add the deepin-manual package.
+
+About packaging deepin for NixOS: https://github.com/NixOS/nixpkgs/issues/59023
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59953
+base-commit: 97d35b251b2547dc7196193afb63c643717220d0
