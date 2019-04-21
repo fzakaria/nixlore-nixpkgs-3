@@ -1,15 +1,18 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neopg: 0.0.4 -> 0.0.6
-Date: Sun, 21 Apr 2019 18:26:11 +0000
-Message-ID: <59942.c485272325@nixpkgs.nixlore.dev>
-In-Reply-To: <59942@nixpkgs.nixlore.dev>
-References: <59942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamrt: fix update script
+Date: Sun, 21 Apr 2019 18:32:44 +0000
+Message-ID: <59899.c485272739@nixpkgs.nixlore.dev>
+In-Reply-To: <59899@nixpkgs.nixlore.dev>
+References: <59899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59942#issuecomment-485272325
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59899#issuecomment-485272739
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog Well the reason for bumping to current master is that I didn't manage to get the checkPhase of `0.0.5` right. When I figured out that master builds just fine, I skipped the effort and bumped directly to the most recent commit.
+Looks good to me - excited to see this fixed :D
+- Steam works with the new dependencies.
+- This makes the steam update script work again
+- Commit is well formed.
