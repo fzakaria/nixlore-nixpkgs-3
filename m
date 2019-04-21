@@ -1,49 +1,61 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] nginxModules: update and add nginx modules
-Date: Sun, 21 Apr 2019 07:42:35 +0000
-Message-ID: <59949@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] nginxModules.http_proxy_connect_module: 05.09.2018 -> 16.04.2019
+Date: Sun, 21 Apr 2019 07:42:36 +0000
+Message-ID: <59949.patch.7a5d93806722@nixpkgs.nixlore.dev>
+In-Reply-To: <59949@nixpkgs.nixlore.dev>
+References: <59949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59949/commits/7a5d93806722db08ee21063f8bb5b91aa78f7435
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update nginx modules:
-- http_proxy_connect_module to 16.04.2019
-- dav to 3.0.0
-- lua to 0.10.14
-- upstream-check to 12.08.2018
-- upstream-tarantool to 2.7.1
-- subsFilter to 13.04.2016
-
-Added nginx modules:
-- live 18.11.2018
-- mpeg-ts 0.1.1
-- coolkit 0.2
-- slowfs-cache 1.10
-- limit-speed 21.05.2014
-- sorted-querystring 0.3
-- video-thumbextractor 0.9.0
-- naxsi 0.56
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/modules.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59949
-base-commit: 50833cdc6219ad282d9adf686ae1fe5c96fca79c
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 6a0114a6ba55..bb053449583f 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -6,8 +6,8 @@ let
+     src = fetchFromGitHub {
+       owner = "chobits";
+       repo = "ngx_http_proxy_connect_module";
+-      rev = "8201639082cba702211585b03d4cc7bc51c65167";
+-      sha256 = "0z71x3xnlczrr2kq43w3drxj9g14fkk4jz66x921v0yb8r9mnn5a";
++      rev = "18e2520b361ffebde6c08c8119ecfba113a3b53c";
++      sha256 = "1nyil5n2a97nqsqarvnp4bazw4vnxifqizzw5aank4vi9xlq90b2";
+     };
+ 
+     patches = [
+@@ -87,6 +87,14 @@ in
+     };
+   };
+ 
++  http_proxy_connect_module_v15 = http_proxy_connect_module_generic "proxy_connect_rewrite_1015" // {
++    supports = with lib.versions; version: major version == "1" && minor version == "15";
++  };
++
++  http_proxy_connect_module_v14 = http_proxy_connect_module_generic "proxy_connect_rewrite_1014" // {
++    supports = with lib.versions; version: major version == "1" && minor version == "14";
++  };
++
+   ipscrub = {
+     src = fetchFromGitHub {
+       owner = "masonicboom";
+@@ -335,12 +343,4 @@ in
+       sha256 = "1jq2s9k7hah3b317hfn9y3g1q4g4x58k209psrfsqs718a9sw8c7";
+     };
+   };
+-
+-  http_proxy_connect_module_v15 = http_proxy_connect_module_generic "proxy_connect_rewrite_1015" // {
+-    supports = with lib.versions; version: major version == "1" && minor version == "15";
+-  };
+-
+-  http_proxy_connect_module_v14 = http_proxy_connect_module_generic "proxy_connect_rewrite_1014" // {
+-    supports = with lib.versions; version: major version == "1" && minor version == "14";
+-  };
+ }
