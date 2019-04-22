@@ -1,35 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Yurii Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/53] cargo-vendor: fix build on Darwin
-Date: Mon, 22 Apr 2019 17:10:19 +0000
-Message-ID: <60031.patch.1a260d59c2b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/53] nginxMainline: 1.15.10 -> 1.15.12 (#59950)
+Date: Mon, 22 Apr 2019 17:10:20 +0000
+Message-ID: <60031.patch.10efe292465d@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/1a260d59c2b7475c8db20f218333145dea15af61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/10efe292465d6778340034576c43b60545665827
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is supposedly fixing the build of the cargo crate on Drawin [1].
-
-[1] https://github.com/NixOS/nixpkgs/pull/57017#pullrequestreview-228868016
 ---
- pkgs/build-support/rust/default-crate-overrides.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index f2ac17035e12..c0b1797f73f5 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -16,7 +16,8 @@ in
-   };
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index d7ee0a0af0a9..d2ec9aa6adf3 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
  
-   cargo-vendor = attrs: {
--    buildInputs = [ openssl zlib curl ];
-+    buildInputs = [ openssl zlib curl ]
-+      ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
-   };
- 
-   libz-sys = attrs: {
+ callPackage ./generic.nix (args // {
+-  version = "1.15.10";
+-  sha256 = "0g3wadbf9r730p0j5c0pnsmbmbrwvvnpyzhgbmsf9g2jplx78rdq";
++  version = "1.15.12";
++  sha256 = "1giavdph0jqhywdkj4650s5qhz6qfd6nrv74k9q005yy2ym90nrx";
+ })
