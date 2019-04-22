@@ -1,37 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kproperty: 3.1.0 -> 3.2.0
-Date: Mon, 22 Apr 2019 20:19:02 +0000
-Message-ID: <60048.patch.68244be0346a@nixpkgs.nixlore.dev>
-In-Reply-To: <60048@nixpkgs.nixlore.dev>
-References: <60048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeconnect: 1.3.3 -> 1.3.4
+Date: Mon, 22 Apr 2019 20:19:44 +0000
+Message-ID: <60049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60048/commits/68244be0346a0c426a27bbb788ef0c9ad92e3356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60049
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kproperty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/kproperty/default.nix b/pkgs/development/libraries/kproperty/default.nix
-index 455fb5a711c0..c49402b74e86 100644
---- a/pkgs/development/libraries/kproperty/default.nix
-+++ b/pkgs/development/libraries/kproperty/default.nix
-@@ -7,12 +7,12 @@
- 
- mkDerivation rec {
-   pname = "kproperty";
--  version = "3.1.0";
-+  version = "3.2.0";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/${pname}/src/${name}.tar.xz";
--    sha256 = "18qlwp7ajpx16bd0lfzqfx8y9cbrs8k4nax3cr30wj5sd3l8xpky";
-+    sha256 = "1yldfsdamk4dag8dyryjn5n9j2pzi42s79kkafymfnbifhnhrbv7";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60049
+base-commit: 7b28e23838b8890b70046c81691e0c51d7715f78
