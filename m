@@ -1,29 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-wm: fix paths related to plugins and desktop files
-Date: Mon, 22 Apr 2019 10:23:29 +0000
-Message-ID: <59940.rc277258229@nixpkgs.nixlore.dev>
-In-Reply-To: <59940.rc277190785@nixpkgs.nixlore.dev>
-References: <59940@nixpkgs.nixlore.dev> <59940.rc277190785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] phpPackages: update php packages
+Date: Mon, 22 Apr 2019 10:54:22 +0000
+Message-ID: <59904.c485390925@nixpkgs.nixlore.dev>
+In-Reply-To: <59904@nixpkgs.nixlore.dev>
+References: <59904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59940#discussion_r277258229
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59904#issuecomment-485390925
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-wm/deepin-wm.plugins-dir.patch b/pkgs/desktops/deepin/deepin-wm/deepin-wm.plugins-dir.patch
-> @@ -0,0 +1,28 @@
-> [...]
-> +@@ -58,7 +58,10 @@ namespace Gala
-> + 				return;
-> + 			}
-> +
-> +-			plugin_dir = File.new_for_path (Config.PLUGINDIR);
-> ++                        string? plugin_dir_name = GLib.Environment.get_variable ("DEEPIN_WM_PLUGINS_DIR");
-> ++                        if (plugin_dir_name == null || plugin_dir_name == "")
-> ++                        	plugin_dir_name = Config.PLUGINDIR;
+@Izorkin thank you for going through and cleaning up the commit history on this! Much easier to follow now.
 
-> Can you add `debug ();` messages?
-
-Done.
+Final question: some of the packages you renamed to "php-oldname" (for example, composer -> php-composer) but not all. What was the reasoning here?
