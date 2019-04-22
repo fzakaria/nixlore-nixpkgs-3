@@ -1,46 +1,88 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "Vaibhav Sagar" <vaibhav.sagar@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/53] calibre: 3.40.1 -> 3.41.3
-Date: Mon, 22 Apr 2019 17:10:11 +0000
-Message-ID: <60031.patch.bf34fae02e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/53] aws-okta: 0.19.0 -> 0.20.1
+Date: Mon, 22 Apr 2019 17:10:12 +0000
+Message-ID: <60031.patch.0bb661254571@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/bf34fae02e159066347d7e9c5493476b9a912004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/0bb661254571f786617d5ddb7497eba72f699a6a
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/calibre/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/aws-okta/default.nix | 11 ++++++---
+ pkgs/tools/security/aws-okta/deps.nix    | 29 ++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/tools/security/aws-okta/deps.nix
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 39b4dbe0fe50..b8e9b6b0666e 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -5,12 +5,12 @@
- }:
+diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
+index cdb35453d3d2..36b6a5767a1e 100644
+--- a/pkgs/tools/security/aws-okta/default.nix
++++ b/pkgs/tools/security/aws-okta/default.nix
+@@ -1,8 +1,8 @@
+-{ buildGoPackage, fetchFromGitHub, stdenv }:
++{ buildGoPackage, fetchFromGitHub, libusb1, pkgconfig, stdenv }:
  
- stdenv.mkDerivation rec {
--  version = "3.40.1";
-+  version = "3.41.3";
-   name = "calibre-${version}";
+ buildGoPackage rec {
+   name = "aws-okta-${version}";
+-  version = "0.19.0";
++  version = "0.20.1";
  
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
--    sha256 = "1s1kq8axfymr7agg7dqw47kanlrkzzhsy8pcj1fs5644zjp5n0bq";
-+    sha256 = "167hhv4wimkjnyfgqkyqmaiixhicbxacy6190gps98jyj4csi8ra";
+   goPackagePath = "github.com/segmentio/aws-okta";
+ 
+@@ -10,11 +10,16 @@ buildGoPackage rec {
+     owner = "segmentio";
+     repo = "aws-okta";
+     rev = "v${version}";
+-    sha256 = "1c9mn492yva7cdsx2b0n8g2fdl9660v3xma0v82jzb0c9y9rq0ms";
++    sha256 = "084lb9rp04vbpzmvsb2l92a4gp7c8g28x4xsagzwkqqpwi3fd15d";
    };
  
-   patches = [
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-   ] ++ (with python2Packages; [
-     apsw cssselect css-parser dateutil dnspython html5-parser lxml mechanize netifaces pillow
-     python pyqt5_with_qtwebkit sip
--    regex msgpack
-+    regex msgpack beautifulsoup4
-     # the following are distributed with calibre, but we use upstream instead
-     odfpy
-   ]);
++  goDeps = ./deps.nix;
++
+   buildFlags = "--tags release";
+ 
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libusb1 ];
++
+   meta = with stdenv.lib; {
+     inherit version;
+     description = "aws-vault like tool for Okta authentication";
+diff --git a/pkgs/tools/security/aws-okta/deps.nix b/pkgs/tools/security/aws-okta/deps.nix
+new file mode 100644
+index 000000000000..180aa69d56c5
+--- /dev/null
++++ b/pkgs/tools/security/aws-okta/deps.nix
+@@ -0,0 +1,29 @@
++[
++  {
++    goPackagePath = "github.com/sirupsen/logrus";
++    fetch = {
++      type = "git";
++      url = "https://github.com/sirupsen/logrus.git";
++      rev = "a437dfd2463eaedbec3dfe443e477d3b0a810b3f";
++      sha256 = "1904s2bbc7p88anzjp6fyj3jrbm5p6wbb8j4490674dq10kkcfbj";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/sys/unix";
++    fetch = {
++      type = "git";
++      url = "https://github.com/golang/sys.git";
++      rev = "b699b7032584f0953262cb2788a0ca19bb494703";
++      sha256 = "172sw1bm581qwal9pbf9qj1sgivr74nabbj8qq4q4fhgpzams9ix";
++    };
++  }
++  {
++    goPackagePath = "github.com/marshallbrekka/go-u2fhost";
++    fetch = {
++      type = "git";
++      url = "https://github.com/marshallbrekka/go-u2fhost";
++      rev = "72b0e7a3f583583996b3b382d2dfaa81fdc4b82c";
++      sha256 = "0apzmf0bjpr58ynw55agyjsl74zyg5qjk19nyyy4zhip3s9b1d0h";
++    };
++  }
++]
