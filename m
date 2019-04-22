@@ -1,15 +1,17 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
-Date: Mon, 22 Apr 2019 16:13:21 +0000
-Message-ID: <57608.c485462765@nixpkgs.nixlore.dev>
-In-Reply-To: <57608@nixpkgs.nixlore.dev>
-References: <57608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.gnupg: Support setting the gnupg program
+Date: Mon, 22 Apr 2019 16:23:22 +0000
+Message-ID: <57782.c485465594@nixpkgs.nixlore.dev>
+In-Reply-To: <57782@nixpkgs.nixlore.dev>
+References: <57782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-485462765
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57782#issuecomment-485465594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This derivation outputs a directory `$(out)/etc/systemd` as is (with `$(out)` not expanded), not critical bug but I think there is a typo somewhere :)
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gpg-version-warning-when-using-gpg-agent-from-nixos-but-gnupg-from-user/2740/4
