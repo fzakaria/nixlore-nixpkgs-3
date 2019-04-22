@@ -1,29 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lz4: 1.8.3 -> 1.9.1
-Date: Mon, 22 Apr 2019 21:37:27 +0000
-Message-ID: <59812.c485561466@nixpkgs.nixlore.dev>
-In-Reply-To: <59812@nixpkgs.nixlore.dev>
-References: <59812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] mate: 1.20 -> 1.22
+Date: Mon, 22 Apr 2019 21:40:40 +0000
+Message-ID: <59966.c485562383@nixpkgs.nixlore.dev>
+In-Reply-To: <59966@nixpkgs.nixlore.dev>
+References: <59966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59812#issuecomment-485561466
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966#issuecomment-485562383
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 22 Apr 2019 14:03:12 -0700, Silvan Mosberger <notifications@github.com> wrote:
-> > Warning : this version has a known bug in the decompression function which makes it read too many bytes. A fix is ongoing. Suggest waiting for v1.9.1.
->
-> We should probably wait for v1.9.1 too, right?
-
-(!!) yes!
-
-Hopefully it's not too far away, but regardless we clearly should wait
-for the fix!
-
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/59812#issuecomment-485551767Non-text part: text/html
+Currently kio-extras fails to build on master (https://hydra.nixos.org/job/nixpkgs/trunk/kdeApplications.kio-extras.x86_64-linux), and `services.xserver.desktopEnvironment.mate.enable` depends on it, so trying to test it with this option enabled fails. Would be a good idea to fix kio-extras.
