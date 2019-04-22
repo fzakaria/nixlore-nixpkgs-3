@@ -1,39 +1,43 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] akonadi: patch fix
-Date: Mon, 22 Apr 2019 18:54:11 +0000
-Message-ID: <60035.patch.223a30e1901f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] kio-extras: missing dependency
+Date: Mon, 22 Apr 2019 18:54:12 +0000
+Message-ID: <60035.patch.b32de6d48e62@nixpkgs.nixlore.dev>
 In-Reply-To: <60035@nixpkgs.nixlore.dev>
 References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035/commits/223a30e1901fbbed559158e5c81f6d735cfd680d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035/commits/b32de6d48e628d23af770e0dd9122cca5e772198
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...evert-Make-Akonadi-installation-properly-relocatabl.patch | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/kio-extras.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch b/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
-index 1b5e12c7ec32..24ed20fd83fb 100644
---- a/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
-+++ b/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
-@@ -38,12 +38,15 @@ index 75abede50..10f039376 100644
-  
-  find_dependency(Boost "@Boost_MINIMUM_VERSION@")
-  
--@@ -22,4 +22,4 @@ include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiTargets.cmake)
-+@@ -22,7 +22,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiTargets.cmake)
-  include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiMacros.cmake)
-  
-  # The directory where akonadi-xml.xsd and kcfg2dbus.xsl are installed
- -set(KF5Akonadi_DATA_DIR "@PACKAGE_KF5Akonadi_DATA_DIR@")
- +set(KF5Akonadi_DATA_DIR "@KF5Akonadi_DATA_DIR@")
-+
-+ ####################################################################################
-+ # CMAKE_AUTOMOC
- -- 
- 2.15.1
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index dd717c9462d6..a7aa817576fb 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -2,8 +2,8 @@
+   mkDerivation, lib, extra-cmake-modules, kdoctools, shared-mime-info,
+   exiv2, kactivities, karchive, kbookmarks, kconfig, kconfigwidgets,
+   kcoreaddons, kdbusaddons, kguiaddons, kdnssd, kiconthemes, ki18n, kio, khtml,
+-  kdelibs4support, kpty, libmtp, libssh, openexr, ilmbase, openslp, phonon,
+-  qtsvg, samba, solid, gperf
++  kdelibs4support, kpty, syntax-highlighting, libmtp, libssh, openexr, ilmbase,
++  openslp, phonon, qtsvg, samba, solid, gperf
+ }:
  
+ mkDerivation {
+@@ -16,7 +16,8 @@ mkDerivation {
+   buildInputs = [
+     exiv2 kactivities karchive kbookmarks kconfig kconfigwidgets kcoreaddons
+     kdbusaddons kguiaddons kdnssd kiconthemes ki18n kio khtml kdelibs4support
+-    kpty libmtp libssh openexr openslp phonon qtsvg samba solid gperf
++    kpty syntax-highlighting libmtp libssh openexr openslp phonon qtsvg samba
++    solid gperf
+   ];
+   CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
+ }
