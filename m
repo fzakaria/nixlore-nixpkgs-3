@@ -1,27 +1,39 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: add .desktop file and icon
-Date: Mon, 22 Apr 2019 11:53:54 +0000
-Message-ID: <59946.rc277272036@nixpkgs.nixlore.dev>
-In-Reply-To: <59946.rc277257185@nixpkgs.nixlore.dev>
-References: <59946@nixpkgs.nixlore.dev> <59946.rc277257185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nzbget: fix broken service, as well as some improvements
+Date: Mon, 22 Apr 2019 12:11:21 +0000
+Message-ID: <60019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59946#discussion_r277272036
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60019
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
-> @@ -16,6 +16,39 @@ stdenv.mkDerivation rec {
-> [...]
-> +    comment = meta.description;
-> +    icon = "hyperrogue";
-> +    exec = "hyperrogue";
-> +    categories = "Game;AdventureGame;";
-> +  };
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/applications
+###### Motivation for this change
+The nzbget service is currently broken and appears to have been for some time.
+https://github.com/NixOS/nixpkgs/pull/51235#pullrequestreview-228910052
 
-Fair point. I've changed it to use `install` and it does look neater.
+ping @flokli
+
+closes #58928.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60019
+base-commit: 06d90aace24a3b24d82b6675de4fab790689f946
