@@ -1,31 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fix broken homepage URLs
-Date: Mon, 22 Apr 2019 04:12:58 +0000
-Message-ID: <60004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: 0.9.3 -> 1.0
+Date: Mon, 22 Apr 2019 04:17:15 +0000
+Message-ID: <59973.rc277202723@nixpkgs.nixlore.dev>
+In-Reply-To: <59973.patch.61067916d089@nixpkgs.nixlore.dev>
+References: <59973@nixpkgs.nixlore.dev> <59973.patch.61067916d089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60004
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59973#discussion_r277202723
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+> @@ -1,27 +1,26 @@
+> [...]
+>  let
+>    dir = "stk-code";
+>  
+>  in stdenv.mkDerivation rec {
+> -  name = "supertuxkart-${version}";
+> -
+> -  version = "0.9.3";
+> +  pname = "supertuxkart";
 
-repology has a nice listing of broken homepages in Nixpkgs:
-
-https://repology.org/repository/nix_unstable/problems
-
-I went through and fixed a few, but many more still remain. If anyone else would like to work on this, it would be greatly appreciated.
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60004
+What happened to ```name```?
