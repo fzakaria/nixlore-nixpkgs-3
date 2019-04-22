@@ -1,27 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: 0.9.3 -> 1.0
-Date: Mon, 22 Apr 2019 07:48:09 +0000
-Message-ID: <59973.rc277229610@nixpkgs.nixlore.dev>
-In-Reply-To: <59973.rc277202723@nixpkgs.nixlore.dev>
-References: <59973@nixpkgs.nixlore.dev> <59973.rc277202723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librecad: add .desktop file and icon
+Date: Mon, 22 Apr 2019 07:49:11 +0000
+Message-ID: <60008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59973#discussion_r277229610
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60008
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
-> @@ -1,27 +1,26 @@
-> [...]
->  let
->    dir = "stk-code";
->  
->  in stdenv.mkDerivation rec {
-> -  name = "supertuxkart-${version}";
-> -
-> -  version = "0.9.3";
-> +  pname = "supertuxkart";
+###### Motivation for this change
 
-Do you have a link to a reference for this? (slightly off-topic for this PR obvoiusly)
+Use the .desktop file and app icon included in the source package.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60008
+base-commit: 1f9943bcb0e6f52359f02eefde7af64a9307b8a9
