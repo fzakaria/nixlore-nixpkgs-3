@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmetrics: 1.6.1 -> 1.6.2
-Date: Mon, 22 Apr 2019 22:41:46 +0000
-Message-ID: <60007.merged.1555972906@nixpkgs.nixlore.dev>
-In-Reply-To: <60007@nixpkgs.nixlore.dev>
-References: <60007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Backport perl: add .withPackages #59215 #60028
+Date: Mon, 22 Apr 2019 23:39:58 +0000
+Message-ID: <60037.c485589593@nixpkgs.nixlore.dev>
+In-Reply-To: <60037@nixpkgs.nixlore.dev>
+References: <60037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60007
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60037#issuecomment-485589593
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed569c149267f7ab3e508de92939257d29bd2dfe.
+@samueldr I'm leaving final approval and merging to you for this change.
