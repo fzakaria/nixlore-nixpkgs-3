@@ -1,46 +1,32 @@
-From: "CrazedProgrammer" <crazedprogrammer@gmail.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/53] wf-recorder: unstable-2019-03-12 -> unstable-2019-04-21
-Date: Mon, 22 Apr 2019 17:10:09 +0000
-Message-ID: <60031.patch.1f843c9e371c@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/53] lib3mf: fix pkg-config file
+Date: Mon, 22 Apr 2019 17:10:10 +0000
+Message-ID: <60031.patch.9455a8d402fc@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/1f843c9e371cb3b5c64288d1b245568d7a7ee425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/9455a8d402fc412c75c54c67468dba0de7a167fd
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/wf-recorder/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/lib3mf/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/video/wf-recorder/default.nix b/pkgs/applications/video/wf-recorder/default.nix
-index cdeade6196ee..6a15132fd245 100644
---- a/pkgs/applications/video/wf-recorder/default.nix
-+++ b/pkgs/applications/video/wf-recorder/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, wayland, wayland-protocols, ffmpeg, x264 }:
-+{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, wayland, wayland-protocols, ffmpeg, x264, libpulseaudio }:
- 
- stdenv.mkDerivation rec {
-   pname = "wf-recorder";
--  version = "unstable-2019-03-12";
-+  version = "unstable-2019-04-21";
- 
-   src = fetchFromGitHub {
-     owner = "ammen99";
-     repo = pname;
--    rev = "e6ea77a2569c04975cab8655f5ad4dbcf86df1f5";
--    sha256 = "1jhj5syzy8i8f9b3j4g12jmc5fcsiv4df9hgribdvw61v5pfz9g1";
-+    rev = "ddb96690556371007e316577ed1b14f0cb62e13c";
-+    sha256 = "04amfd1kyklcj6nmmmf21dz333ykglvhxb3cbzak06v2fxlrp2w3";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig ];
--  buildInputs = [ wayland wayland-protocols ffmpeg x264 ];
-+  buildInputs = [ wayland wayland-protocols ffmpeg x264 libpulseaudio ];
+diff --git a/pkgs/development/libraries/lib3mf/default.nix b/pkgs/development/libraries/lib3mf/default.nix
+index 7292debfc3f6..7e41743e1e0d 100644
+--- a/pkgs/development/libraries/lib3mf/default.nix
++++ b/pkgs/development/libraries/lib3mf/default.nix
+@@ -18,6 +18,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     rmdir UnitTests/googletest
+     ln -s ${gtest.src} UnitTests/googletest
++
++    # fix libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
++    sed -i 's,=''${\(exec_\)\?prefix}/,=,' lib3MF.pc.in
+   '';
  
    meta = with stdenv.lib; {
-     description = "Utility program for screen recording of wlroots-based compositors";
