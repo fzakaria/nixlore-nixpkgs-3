@@ -1,19 +1,33 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm for windows cross compiler
-Date: Mon, 22 Apr 2019 02:24:24 +0000
-Message-ID: <59865.r228940757@nixpkgs.nixlore.dev>
-In-Reply-To: <59865@nixpkgs.nixlore.dev>
-References: <59865@nixpkgs.nixlore.dev>
+Subject: Re: Package request, ueberzug support in ranger
+Date: Mon, 22 Apr 2019 02:33:18 +0000
+Message-ID: <59906.c485306629@nixpkgs.nixlore.dev>
+In-Reply-To: <59906@nixpkgs.nixlore.dev>
+References: <59906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59865#pullrequestreview-228940757
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59906#issuecomment-485306629
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ranger has merged ueberzug support but hasn't published a release since then. Therefore the current version in nixpkgs of ranger doesn't support ueberzug yet.
+See: https://github.com/ranger/ranger/pull/1284
 
-Please don't use LLVM for windows. Use the NCG. The GHC LLVM backend has serious flaws on x86_64. See https://downloads.haskell.org/~ghc/8.6.4/docs/html/users_guide/8.6.4-notes.html#known-issues
+I tried it out with their current master and it does indeed work with your derivation for ueberzug. (Notice that version 5.4.1 of pillow-simd isn't actually the simd variant, so it's slower)
 
-Use the `cross-ncg` flavour, see: https://github.com/ghc/ghc/blob/36e51406eb5c551f6fdc5b2f9e087c1d3a809141/mk/build.mk.sample#L31-L32
+Here's my ranger derivation:
+```
+{ fetchFromGitHub, ranger }:
+ranger.overrideAttrs(_old: {
+  src = fetchFromGitHub {
+    owner = "ranger";
+    repo = "ranger";
+    rev = "d21f60f2a3c4a15e5b0346d28667409fd920417e";
+    sha256= "02gdcs75x2w39j7glm2qd43jm4cidk3jnqrqh3jl5024cql617vd";
+  };
+})
+```
+
+So I guess we'll have to wait for them to make another release to merge it into nixpkgs, or patch it ourselves.
