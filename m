@@ -1,46 +1,39 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/53] jellyfin: 10.2.2 -> 10.3.0
-Date: Mon, 22 Apr 2019 17:10:40 +0000
-Message-ID: <60031.patch.ef510d8650d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/53] linux: 5.1-rc5 -> 5.1-rc6
+Date: Mon, 22 Apr 2019 17:10:41 +0000
+Message-ID: <60031.patch.c8d0e4196b94@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/ef510d8650d223fc0878d1d4df601c70f1e2cf5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/c8d0e4196b94e6186d921add94dc4a3767235cf0
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jellyfin/default.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 4b53cf5ae21b..d429da78a32f 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 9b1369351e07..191957338530 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.2.2";
-+  version = "10.3.0";
+ buildLinux (args // rec {
+-  version = "5.1-rc5";
+-  modDirVersion = "5.1.0-rc5";
++  version = "5.1-rc6";
++  modDirVersion = "5.1.0-rc6";
+   extraMeta.branch = "5.1";
  
-   # Impossible to build anything offline with dotnet
    src = fetchurl {
-     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "1q5wwjhlvykcad6jcizbr4yx5fiyzs97zl4qnkf79236xgvdyx53";
-+    sha256 = "1q9rvyza5zi1kqg9301zrd0fnxzdwknyagpjc9r1cpqfx3yasnkc";
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "171caaf8zrjx124431a94sv25c0ka6b3ni194l7fpisn4n3x8y47";
++    sha256 = "0s751wb4xdcnljid03a3gi9pkql7fcvixh32aiclbmfz6gyvbykv";
    };
  
-   buildInputs = [
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         sqlite
-       ]}" \
--      --add-flags "$out/opt/jellyfin/jellyfin.dll -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-+      --add-flags "$out/opt/jellyfin/jellyfin.dll --ffmpeg ${ffmpeg}/bin/ffmpeg"
-   '';
- 
-   meta =  with stdenv.lib; {
+   # Should the testing kernels ever be built on Hydra?
