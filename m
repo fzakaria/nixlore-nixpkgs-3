@@ -1,17 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: respect NIX_SSL_CERT_FILE, remove 3.5.10 on darwin
-Date: Mon, 22 Apr 2019 19:57:21 +0000
-Message-ID: <58611.c485531687@nixpkgs.nixlore.dev>
-In-Reply-To: <58611@nixpkgs.nixlore.dev>
-References: <58611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20190302 -> 20190331
+Date: Mon, 22 Apr 2019 21:57:17 +0000
+Message-ID: <59030.c485566705@nixpkgs.nixlore.dev>
+In-Reply-To: <59030@nixpkgs.nixlore.dev>
+References: <59030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58611#issuecomment-485531687
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59030#issuecomment-485566705
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
-
-(a problem was fixed on staging)
+Seems to already be on master, sorry for the delay!
