@@ -1,19 +1,28 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-parser: 2.9.1 -> 2.9.2
-Date: Mon, 22 Apr 2019 12:42:27 +0000
-Message-ID: <59962.r229048532@nixpkgs.nixlore.dev>
-In-Reply-To: <59962@nixpkgs.nixlore.dev>
-References: <59962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waf: make reproducible
+Date: Mon, 22 Apr 2019 12:46:48 +0000
+Message-ID: <60022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59962#pullrequestreview-229048532
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60022
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM, but maybe it should go to staging or staging-next
+###### Motivation for this change
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Make waf reproducible.
+
+Please test to see if this is reproducible on your system:
+
+```
+grep REVISION= $(nix-build . -A waf )
+```
+
+I hope you get `REVISION="492eeeb1294054d82d4520c9c5990db3"`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60022
+base-commit: 105bfc3ad3f014b4569c25d7a23da0d6412a72a5
