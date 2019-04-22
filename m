@@ -1,40 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/53] librsvg: 2.44.12 -> 2.44.13
-Date: Mon, 22 Apr 2019 17:10:28 +0000
-Message-ID: <60031.patch.c060a87a0ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/53] guake: fix by setting strictDeps to false
+Date: Mon, 22 Apr 2019 17:10:29 +0000
+Message-ID: <60031.patch.4beac73b010e@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/c060a87a0ed56d6cd18874d06e9206d890c8d1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/4beac73b010e5a80e434be0f98df60f46f5973aa
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/blob/2.44.13/NEWS
+Strict deps breaks guake.
+See https://github.com/NixOS/nixpkgs/issues/59930
+and https://github.com/NixOS/nixpkgs/issues/56943
 ---
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/guake/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index c575cee752f7..d46c7f7367a8 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -5,14 +5,14 @@
- 
- let
-   pname = "librsvg";
--  version = "2.44.12";
-+  version = "2.44.13";
- in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1h3qnqhr0l7pd2bxg69ki6ckl4srdwgr471dpp4jq9i4784hp0v6";
-+    sha256 = "13ybdfx1agp0is81hy699nqvzb4zg1msjyvsmqcx0hb41jzn1mnj";
+diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
+index 0541468345e9..1e2c57a34691 100644
+--- a/pkgs/applications/misc/guake/default.nix
++++ b/pkgs/applications/misc/guake/default.nix
+@@ -14,6 +14,11 @@ in python3.pkgs.buildPythonApplication rec {
+     sha256 = "1j38z968ha8ij6wrgbwvr8ad930nvhybm9g7pf4s4zv6d3vln0vm";
    };
  
-   outputs = [ "out" "dev" "installedTests" ];
++  # Strict deps breaks guake
++  # See https://github.com/NixOS/nixpkgs/issues/59930
++  # and https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
++
+   nativeBuildInputs = [ gettext gobject-introspection wrapGAppsHook python3.pkgs.pip glibcLocales ];
+ 
+   buildInputs = [ gtk3 keybinder3 libnotify python3 vte ];
