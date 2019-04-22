@@ -1,73 +1,262 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/53] superTuxKart: 0.9.3 -> 1.0
-Date: Mon, 22 Apr 2019 17:10:36 +0000
-Message-ID: <60031.patch.ac04451ebbb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/53] automysqlinit: init at 3.0_rc6
+Date: Mon, 22 Apr 2019 17:10:37 +0000
+Message-ID: <60031.patch.92cae2899175@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/ac04451ebbb76e6caf7b858f7f8898fd6d3d9927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/92cae2899175c4302e7c43ab7b73db396c848efd
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/super-tux-kart/default.nix | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/backup/automysqlbackup.nix       | 115 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/automysqlbackup.nix               |  34 ++++++
+ pkgs/tools/backup/automysqlbackup/default.nix |  32 +++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 6 files changed, 185 insertions(+)
+ create mode 100644 nixos/modules/services/backup/automysqlbackup.nix
+ create mode 100644 nixos/tests/automysqlbackup.nix
+ create mode 100644 pkgs/tools/backup/automysqlbackup/default.nix
 
-diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
-index a81d7f33d43f..351c24f5f790 100644
---- a/pkgs/games/super-tux-kart/default.nix
-+++ b/pkgs/games/super-tux-kart/default.nix
-@@ -1,27 +1,26 @@
- { stdenv, fetchFromGitHub, fetchsvn, fetchpatch, cmake, pkgconfig
- , openal, freealut, libGLU_combined, libvorbis, libogg, gettext, curl, freetype
--, fribidi, libtool, bluez, libjpeg, libpng, zlib, libX11, libXrandr }:
-+, fribidi, libtool, bluez, libjpeg, libpng, zlib, libX11, libXrandr, enet }:
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c97e9f01ad77..ba61ac364b1c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -188,6 +188,7 @@
+   ./services/audio/snapserver.nix
+   ./services/audio/squeezelite.nix
+   ./services/audio/ympd.nix
++  ./services/backup/automysqlbackup.nix
+   ./services/backup/bacula.nix
+   ./services/backup/borgbackup.nix
+   ./services/backup/duplicati.nix
+diff --git a/nixos/modules/services/backup/automysqlbackup.nix b/nixos/modules/services/backup/automysqlbackup.nix
+new file mode 100644
+index 000000000000..b845f370fb70
+--- /dev/null
++++ b/nixos/modules/services/backup/automysqlbackup.nix
+@@ -0,0 +1,115 @@
++{ config, lib, pkgs, ... }:
++
++let
++
++  inherit (lib) concatMapStringsSep concatStringsSep isInt isList literalExample;
++  inherit (lib) mapAttrs mapAttrsToList mkDefault mkEnableOption mkIf mkOption optional types;
++
++  cfg = config.services.automysqlbackup;
++  pkg = pkgs.automysqlbackup;
++  user = "automysqlbackup";
++  group = "automysqlbackup";
++
++  toStr = val:
++    if isList val then "( ${concatMapStringsSep " " (val: "'${val}'") val} )"
++    else if isInt val then toString val
++    else if true == val then "'yes'"
++    else if false == val then "'no'"
++    else "'${toString val}'";
++
++  configFile = pkgs.writeText "automysqlbackup.conf" ''
++    #version=${pkg.version}
++    # DONT'T REMOVE THE PREVIOUS VERSION LINE!
++    #
++    ${concatStringsSep "\n" (mapAttrsToList (name: value: "CONFIG_${name}=${toStr value}") cfg.config)}
++  '';
++
++in
++{
++  # interface
++  options = {
++    services.automysqlbackup = {
++
++      enable = mkEnableOption "AutoMySQLBackup";
++
++      calendar = mkOption {
++        type = types.str;
++        default = "01:15:00";
++        description = ''
++          Configured when to run the backup service systemd unit (DayOfWeek Year-Month-Day Hour:Minute:Second).
++        '';
++      };
++
++      config = mkOption {
++        type = with types; attrsOf (either (either str (either int bool)) (listOf str));
++        default = {};
++        description = ''
++          automysqlbackup configuration. Refer to
++          <filename>''${pkgs.automysqlbackup}/etc/automysqlbackup.conf</filename>
++          for details on supported values.
++        '';
++        example = literalExample ''
++          {
++            db_names = [ "nextcloud" "matomo" ];
++            table_exclude = [ "nextcloud.oc_users" "nextcloud.oc_whats_new" ];
++            mailcontent = "log";
++            mail_address = "admin@example.org";
++          }
++        '';
++      };
++
++    };
++  };
++
++  # implementation
++  config = mkIf cfg.enable {
++
++    assertions = [
++      { assertion = !config.services.mysqlBackup.enable;
++        message = "Please choose one of services.mysqlBackup or services.automysqlbackup.";
++      }
++    ];
++
++    services.automysqlbackup.config = mapAttrs (name: mkDefault) {
++      mysql_dump_username = user;
++      mysql_dump_host = "localhost";
++      backup_dir = "/var/backup/mysql";
++      db_exclude = [ "information_schema" "performance_schema" ];
++      mailcontent = "stdout";
++      mysql_dump_single_transaction = true;
++    };
++
++    systemd.timers.automysqlbackup = {
++      description = "automysqlbackup timer";
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = cfg.calendar;
++        AccuracySec = "5m";
++      };
++    };
++
++    systemd.services.automysqlbackup = {
++      description = "automysqlbackup service";
++      serviceConfig = {
++        User = user;
++        Group = group;
++        ExecStart = "${pkg}/bin/automysqlbackup ${configFile}";
++      };
++    };
++
++    environment.systemPackages = [ pkg ];
++
++    users.users.${user}.group = group;
++    users.groups.${group} = { };
++
++    systemd.tmpfiles.rules = [
++      "d '${cfg.config.backup_dir}' 0750 ${user} ${group} - -"
++    ];
++
++    services.mysql.ensureUsers = optional (config.services.mysql.enable && cfg.config.mysql_dump_host == "localhost") {
++      name = user;
++      ensurePermissions = { "*.*" = "SELECT, SHOW VIEW, TRIGGER, LOCK TABLES"; };
++    };
++
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8b27ff808e6b..950eb01044f1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -23,6 +23,7 @@ in
+ {
+   acme = handleTestOn ["x86_64-linux"] ./acme.nix {};
+   atd = handleTest ./atd.nix {};
++  automysqlbackup = handleTest ./automysqlbackup.nix {};
+   avahi = handleTest ./avahi.nix {};
+   bcachefs = handleTestOn ["x86_64-linux"] ./bcachefs.nix {}; # linux-4.18.2018.10.12 is unsupported on aarch64
+   beanstalkd = handleTest ./beanstalkd.nix {};
+diff --git a/nixos/tests/automysqlbackup.nix b/nixos/tests/automysqlbackup.nix
+new file mode 100644
+index 000000000000..ada104a34de3
+--- /dev/null
++++ b/nixos/tests/automysqlbackup.nix
+@@ -0,0 +1,34 @@
++import ./make-test.nix ({ pkgs, lib, ... }:
++
++{
++  name = "automysqlbackup";
++  meta.maintainers = [ lib.maintainers.aanderse ];
++
++  machine =
++    { pkgs, ... }:
++    {
++      services.mysql.enable = true;
++      services.mysql.package = pkgs.mysql;
++      services.mysql.initialDatabases = [ { name = "testdb"; schema = ./testdb.sql; } ];
++
++      services.automysqlbackup.enable = true;
++    };
++
++  testScript = ''
++    startAll;
++
++    # Need to have mysql started so that it can be populated with data.
++    $machine->waitForUnit("mysql.service");
++
++    # Wait for testdb to be fully populated (5 rows).
++    $machine->waitUntilSucceeds("mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5");
++
++    # Do a backup and wait for it to start
++    $machine->startJob("automysqlbackup.service");
++    $machine->waitForJob("automysqlbackup.service");
++
++    # wait for backup file and check that data appears in backup
++    $machine->waitForFile("/var/backup/mysql/daily/testdb");
++    $machine->succeed("${pkgs.gzip}/bin/zcat /var/backup/mysql/daily/testdb/daily_testdb_*.sql.gz | grep hello");
++    '';
++})
+diff --git a/pkgs/tools/backup/automysqlbackup/default.nix b/pkgs/tools/backup/automysqlbackup/default.nix
+new file mode 100644
+index 000000000000..44c14f2dc324
+--- /dev/null
++++ b/pkgs/tools/backup/automysqlbackup/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, makeWrapper, mysql, mailutils, pbzip2, pigz, bzip2, gzip }:
++
++stdenv.mkDerivation rec {
++  pname = "automysqlbackup";
++  version = "3.0_rc6";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/automysqlbackup/AutoMySQLBackup/AutoMySQLBackup%20VER%203.0/automysqlbackup-v${version}.tar.gz";
++    sha256 = "1h1wq86q6my1a682nr8pjagjhai4lxz967m17lhpw1vb116hd7l8";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin $out/etc
++
++    cp automysqlbackup $out/bin/
++    cp automysqlbackup.conf $out/etc/
++
++    wrapProgram $out/bin/automysqlbackup --prefix PATH : ${stdenv.lib.makeBinPath [ mysql mailutils pbzip2 pigz bzip2 gzip ]}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A script to run daily, weekly and monthly backups for your MySQL database";
++    homepage = https://sourceforge.net/projects/automysqlbackup/;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.aanderse ];
++    license = licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9974934e1b6..26155e49dcb1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -884,6 +884,8 @@ in
  
- let
-   dir = "stk-code";
+   autojump = callPackage ../tools/misc/autojump { };
  
- in stdenv.mkDerivation rec {
--  name = "supertuxkart-${version}";
--
--  version = "0.9.3";
-+  pname = "supertuxkart";
-+  version = "1.0";
++  automysqlbackup = callPackage ../tools/backup/automysqlbackup { };
++
+   autorandr = callPackage ../tools/misc/autorandr {};
  
-   srcs = [
-     (fetchFromGitHub {
-       owner  = "supertuxkart";
-       repo   = "stk-code";
-       rev    = version;
--      sha256 = "1smnanjjaj4yq2ywikv0l6xysh6n2h1cm549plbg5xdk9mx2sfia";
-+      sha256 = "03mrnzrvfdgjc687n718f5zsray6vbdlv4irzy2mfi78bz3bkjll";
-       name   = dir;
-     })
-     (fetchsvn {
-       url    = "https://svn.code.sf.net/p/supertuxkart/code/stk-assets";
--      rev    = "17448";
--      sha256 = "0lxbb4k57gv4gj12l5hnvhwdycpzcxjwg7qdfwglj2bdvaxf9f21";
-+      rev    = "18212";
-+      sha256 = "1dyj8r5rfifhnhayga8w8irkpa99vw57xjmy74cp8xz8g7zvdzqf";
-       name   = "stk-assets";
-     })
-   ];
-@@ -31,15 +30,7 @@ in stdenv.mkDerivation rec {
-   buildInputs = [
-     libX11 libXrandr
-     openal freealut libGLU_combined libvorbis libogg zlib freetype
--    curl fribidi bluez libjpeg libpng
--  ];
--
--  # https://github.com/supertuxkart/stk-code/issues/3557#issuecomment-440794379
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/supertuxkart/stk-code/commit/3a3953f38c3555e87f3608d0291dbfccf34e9775.patch";
--      sha256 = "13mr5pwf45g7frpxzlxiyiq39qi3z9spd7l6gi8i3dr3li9wrb1k";
--    })
-+    curl fribidi bluez libjpeg libpng enet
-   ];
- 
-   enableParallelBuilding = true;
+   avahi = callPackage ../development/libraries/avahi (config.avahi or {});
