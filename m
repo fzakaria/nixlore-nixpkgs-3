@@ -1,40 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Atom on Pantheon: can't delete file
-Date: Mon, 22 Apr 2019 02:21:05 +0000
-Message-ID: <60000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: support snapshots
+Date: Mon, 22 Apr 2019 02:22:24 +0000
+Message-ID: <60001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60001
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Stable builds fine and snapshot seems to start fine.
+###### Motivation for this change
 
-![Screenshot from 2019-04-21 23-24-31](https://user-images.githubusercontent.com/91113/56479414-9a2cdb80-64b5-11e9-8284-99457fe059fd.png)
+###### Things done
 
-`Is gvfs-trash installed?`
-
-Should it get added to the runtime dependencies?
-
-cc @worldofpeace 
-
-### Steps to reproduce
-
-1. open atom
-2. try to delete a file
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.36, NixOS, 19.03.172311.454eea84a75 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(davidak): `""`
- - channels(root): `"nixos-19.03.172311.454eea84a75, nixos-hardware, nixos-unstable-19.09pre175916.1fc591f9a5b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60001
+base-commit: 9b1706eb0601f8bdb8a7eedcd5e8bd24a1e3b960
