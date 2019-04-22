@@ -1,62 +1,73 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] chipsec: Kernel driver only works on x86_64-linux
-Date: Mon, 22 Apr 2019 17:10:35 +0000
-Message-ID: <60031.patch.f026d30c9791@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] superTuxKart: 0.9.3 -> 1.0
+Date: Mon, 22 Apr 2019 17:10:36 +0000
+Message-ID: <60031.patch.ac04451ebbb7@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/f026d30c97911ae21f8d2b3ddc180c031925564a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/ac04451ebbb76e6caf7b858f7f8898fd6d3d9927
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/chipsec/chipsec/issues/461
-
-Noticed that when ofBorg failed to build the kernel driver on ARM.
 ---
- pkgs/tools/security/chipsec/default.nix | 6 ++----
- pkgs/top-level/all-packages.nix         | 6 ++++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/games/super-tux-kart/default.nix | 23 +++++++----------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index f543479ff182..a32752f8b231 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -7,7 +7,7 @@ python27Packages.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "chipsec";
-     repo = "chipsec";
--    rev = if (version == "1.3.7") then version else "v${version}";
-+    rev = version;
-     sha256 = "00hwhi5f24y429zazhm77l1pp31q7fmx7ks3sfm6d16v89zbcp9a";
-   };
+diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+index a81d7f33d43f..351c24f5f790 100644
+--- a/pkgs/games/super-tux-kart/default.nix
++++ b/pkgs/games/super-tux-kart/default.nix
+@@ -1,27 +1,26 @@
+ { stdenv, fetchFromGitHub, fetchsvn, fetchpatch, cmake, pkgconfig
+ , openal, freealut, libGLU_combined, libvorbis, libogg, gettext, curl, freetype
+-, fribidi, libtool, bluez, libjpeg, libpng, zlib, libX11, libXrandr }:
++, fribidi, libtool, bluez, libjpeg, libpng, zlib, libX11, libXrandr, enet }:
  
-@@ -35,8 +35,6 @@ python27Packages.buildPythonApplication rec {
-     license = licenses.gpl2;
-     homepage = https://github.com/chipsec/chipsec;
-     maintainers = with maintainers; [ johnazoidberg ];
--    # This package description is currently only able to build the Linux driver.
--    # But the other functionality should work on all platforms.
--    platforms = platforms.all;
-+    platforms = if withDriver then [ "x86_64-linux" ] else platforms.all;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98e30c910493..c9974934e1b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -683,8 +683,10 @@ in
+ let
+   dir = "stk-code";
  
-   chezmoi = callPackage ../tools/misc/chezmoi { };
+ in stdenv.mkDerivation rec {
+-  name = "supertuxkart-${version}";
+-
+-  version = "0.9.3";
++  pname = "supertuxkart";
++  version = "1.0";
  
--  # Without kernel driver, should build and work on non-linux as well
--  chipsec = callPackage ../tools/security/chipsec { };
-+  chipsec = callPackage ../tools/security/chipsec {
-+    kernel = null;
-+    withDriver = false;
-+  };
+   srcs = [
+     (fetchFromGitHub {
+       owner  = "supertuxkart";
+       repo   = "stk-code";
+       rev    = version;
+-      sha256 = "1smnanjjaj4yq2ywikv0l6xysh6n2h1cm549plbg5xdk9mx2sfia";
++      sha256 = "03mrnzrvfdgjc687n718f5zsray6vbdlv4irzy2mfi78bz3bkjll";
+       name   = dir;
+     })
+     (fetchsvn {
+       url    = "https://svn.code.sf.net/p/supertuxkart/code/stk-assets";
+-      rev    = "17448";
+-      sha256 = "0lxbb4k57gv4gj12l5hnvhwdycpzcxjwg7qdfwglj2bdvaxf9f21";
++      rev    = "18212";
++      sha256 = "1dyj8r5rfifhnhayga8w8irkpa99vw57xjmy74cp8xz8g7zvdzqf";
+       name   = "stk-assets";
+     })
+   ];
+@@ -31,15 +30,7 @@ in stdenv.mkDerivation rec {
+   buildInputs = [
+     libX11 libXrandr
+     openal freealut libGLU_combined libvorbis libogg zlib freetype
+-    curl fribidi bluez libjpeg libpng
+-  ];
+-
+-  # https://github.com/supertuxkart/stk-code/issues/3557#issuecomment-440794379
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/supertuxkart/stk-code/commit/3a3953f38c3555e87f3608d0291dbfccf34e9775.patch";
+-      sha256 = "13mr5pwf45g7frpxzlxiyiq39qi3z9spd7l6gi8i3dr3li9wrb1k";
+-    })
++    curl fribidi bluez libjpeg libpng enet
+   ];
  
-   clair = callPackage ../tools/admin/clair { };
- 
+   enableParallelBuilding = true;
