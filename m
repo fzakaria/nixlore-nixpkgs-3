@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use ql2nix in nixpkgs
-Date: Mon, 22 Apr 2019 07:25:03 +0000
-Message-ID: <60003.c485349811@nixpkgs.nixlore.dev>
-In-Reply-To: <60003@nixpkgs.nixlore.dev>
-References: <60003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: 0.9.3 -> 1.0
+Date: Mon, 22 Apr 2019 07:48:09 +0000
+Message-ID: <59973.rc277229610@nixpkgs.nixlore.dev>
+In-Reply-To: <59973.rc277202723@nixpkgs.nixlore.dev>
+References: <59973@nixpkgs.nixlore.dev> <59973.rc277202723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60003#issuecomment-485349811
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59973#discussion_r277229610
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem with StumpWM was that a proper and customisable build of a binary build was just not there. I think the most popular packages are more likely to have a saner build system, so I guess I could bump lispPackages from time to time (and there is a chance that our approach would allow to eventually provide most of the functionality that Quickref now does weirdly), but indeed a good fully-ql-based approach is very welcome!
+> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+> @@ -1,27 +1,26 @@
+> [...]
+>  let
+>    dir = "stk-code";
+>  
+>  in stdenv.mkDerivation rec {
+> -  name = "supertuxkart-${version}";
+> -
+> -  version = "0.9.3";
+> +  pname = "supertuxkart";
+
+Do you have a link to a reference for this? (slightly off-topic for this PR obvoiusly)
