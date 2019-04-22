@@ -1,23 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client asks to connect accounts after each reboot
-Date: Mon, 22 Apr 2019 14:35:09 +0000
-Message-ID: <60012.c485435077@nixpkgs.nixlore.dev>
-In-Reply-To: <60012@nixpkgs.nixlore.dev>
-References: <60012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-iris: 3.33.0 -> 3.36.0
+Date: Mon, 22 Apr 2019 14:38:43 +0000
+Message-ID: <59905.c485436089@nixpkgs.nixlore.dev>
+In-Reply-To: <59905@nixpkgs.nixlore.dev>
+References: <59905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60012#issuecomment-485435077
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59905#issuecomment-485436089
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@caugner this might be due to how nextcloud-client gets its keyring.
+Tested and working OK with spotify using the following derivation:
 
-Anything interesting shown on the console on `nextcloud-client` startup?
-How does your desktop environment look like?
-
-
-Also see
-https://github.com/nextcloud/desktop/issues/427
-https://help.nextcloud.com/t/nextcloud-client-asks-for-password-every-time-it-starts/28591
+```
+with (import ./default.nix {}).pkgs; buildEnv {
+  name = "mopidy-with-extensions";
+  paths = lib.closePropagation ([mopidy-spotify mopidy-iris]);
+  pathsToLink = [ "/${python.sitePackages}" ];
+  buildInputs = [ makeWrapper ];
+  postBuild = ''
+    makeWrapper ${mopidy}/bin/mopidy $out/bin/mopidy \
+    --prefix PYTHONPATH : $out/${python.sitePackages}
+  '';
+}
+```
