@@ -1,23 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: incompatible protobuf version
-Date: Mon, 22 Apr 2019 22:01:46 +0000
-Message-ID: <60062.rc277453721@nixpkgs.nixlore.dev>
-In-Reply-To: <60062.rc277451009@nixpkgs.nixlore.dev>
-References: <60062@nixpkgs.nixlore.dev> <60062.rc277451009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.16.0 -> 1.18.0
+Date: Mon, 22 Apr 2019 22:04:03 +0000
+Message-ID: <60060.c485568404@nixpkgs.nixlore.dev>
+In-Reply-To: <60060@nixpkgs.nixlore.dev>
+References: <60060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60062#discussion_r277453721
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60060#issuecomment-485568404
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -22,7 +22,7 @@ let
->      nativeBuildInputs = [ pkgconfig python ]
->        ++ { qt4 = [ qmake4Hook ]; qt5 = [ qt5.qmake ]; }."qt${toString source.qtVersion}"
->        ++ (overrides.nativeBuildInputs or [ ]);
-> -    buildInputs = [ boost protobuf avahi ]
-> +    buildInputs = [ boost protobuf3_6 avahi ]
-
-Perfect. It's helpful for the next person looking, and their like "why's protofuf3_6 here`.
+Technically conflicts, but I think it'll be more or less the same before or after.  But might be best to be sure to handle the conflict in the same branch and not burden someone merging staging to master or something :).
