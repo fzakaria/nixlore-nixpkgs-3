@@ -1,54 +1,40 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/53] gnomeExtensions.icon-hider: 21 -> 23
-Date: Mon, 22 Apr 2019 17:10:26 +0000
-Message-ID: <60031.patch.09c0d69fb96d@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/53] Revert "librsvg: 2.44.12 -> 2.45.5"
+Date: Mon, 22 Apr 2019 17:10:27 +0000
+Message-ID: <60031.patch.43d76e32323a@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/09c0d69fb96d23ef7951c21c5be7e59966056194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/43d76e32323ad35d44e55c724a282c5a7cfd0d7d
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade to the latest version, now with GNOME 3.32 support. Mark as not
-broken. Full changelog available at
-https://github.com/ikalnytskyi/gnome-shell-extension-icon-hider/compare/v21...v23
+This reverts commit 43f21c58eafd62d20138f9a6a8286f54d3db8d0b.
 ---
- pkgs/desktops/gnome-3/extensions/icon-hider/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/librsvg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/icon-hider/default.nix b/pkgs/desktops/gnome-3/extensions/icon-hider/default.nix
-index f5069b8753b5..d08e6f3a57df 100644
---- a/pkgs/desktops/gnome-3/extensions/icon-hider/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/icon-hider/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchFromGitHub, gnome3 }:
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 21eeb1848d93..c575cee752f7 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -5,14 +5,14 @@
  
+ let
+   pname = "librsvg";
+-  version = "2.45.5";
++  version = "2.44.12";
+ in
  stdenv.mkDerivation rec {
-   name = "gnome-shell-extension-icon-hider-${version}";
--  version = "21";
-+  version = "23";
+   name = "${pname}-${version}";
  
-   src = fetchFromGitHub {
-     owner = "ikalnytskyi";
-     repo = "gnome-shell-extension-icon-hider";
-     rev = "v${version}";
--    sha256 = "0l0jb0ishaq00d4kdfvv5p7pj7b45dz57y3j2ihqr695bzb6b9hr";
-+    sha256 = "18c8zkdrmdbghqqz7b450vhgpykgz25mgigwn2nggcb2lxmvm9ks";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "001phhq3dd9i6mkbjnmw468vjlqvs1330nwdzldy1rcgc3f74230";
++    sha256 = "1h3qnqhr0l7pd2bxg69ki6ckl4srdwgr471dpp4jq9i4784hp0v6";
    };
  
-   uuid = "icon-hider@kalnitsky.org";
-@@ -21,9 +21,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Icon Hider is a GNOME Shell extension for managing status area items";
-     license = licenses.bsd3;
--    broken = true; # not compatable with latest GNOME
-     maintainers = with maintainers; [ jonafato ];
--    platforms = platforms.linux;
-+    platforms = gnome3.gnome-shell.meta.platforms;
-     homepage = https://github.com/ikalnytskyi/gnome-shell-extension-icon-hider;
-   };
- }
+   outputs = [ "out" "dev" "installedTests" ];
