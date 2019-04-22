@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brogue: add .desktop file and icon
-Date: Mon, 22 Apr 2019 15:17:30 +0000
-Message-ID: <59954.merged.1555946250@nixpkgs.nixlore.dev>
-In-Reply-To: <59954@nixpkgs.nixlore.dev>
-References: <59954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifsicle: 1.91 -> 1.92
+Date: Mon, 22 Apr 2019 15:20:29 +0000
+Message-ID: <59961.merged.1555946429@nixpkgs.nixlore.dev>
+In-Reply-To: <59961@nixpkgs.nixlore.dev>
+References: <59961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59954
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59961
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4af7e91fdacc9ca3caa18427827505085eea9c1.
+Merged into master as c4f7d4c78f5abf9d7f75e4163590ca53e6ae5bd3.
