@@ -1,27 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pikepdf: init at 1.2.0
-Date: Mon, 22 Apr 2019 20:32:25 +0000
-Message-ID: <59908.rc277425745@nixpkgs.nixlore.dev>
-In-Reply-To: <59908.patch.7f6f06311815@nixpkgs.nixlore.dev>
-References: <59908@nixpkgs.nixlore.dev> <59908.patch.7f6f06311815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modd: init at 0.8
+Date: Mon, 22 Apr 2019 20:32:58 +0000
+Message-ID: <59898.rc277425908@nixpkgs.nixlore.dev>
+In-Reply-To: <59898.rc277422516@nixpkgs.nixlore.dev>
+References: <59898@nixpkgs.nixlore.dev> <59898.rc277422516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59908#discussion_r277425745
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59898#discussion_r277425908
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
+> diff --git a/pkgs/development/tools/modd/default.nix b/pkgs/development/tools/modd/default.nix
+> @@ -0,0 +1,22 @@
+> +{ buildGoPackage, fetchFromGitHub, stdenv }:
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1rhp66j091px0jvlx817h8csadkmvg26l3y98ccs5cd06xh6ly2p";
-> +  };
-> +
-> +  buildInputs = with python3Packages; [ defusedxml lxml qpdf pybind11
-> +                                        setuptools setuptools_scm
+> +buildGoPackage rec {
+> +  name = "modd-${version}";
 
-These should be in `propagatedBuildInputs`
+8d19382ac3f92dbaea5fdcbc35f570b0959e5d5f
