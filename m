@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt-archiver: init at 0.0.96
-Date: Sun, 21 Apr 2019 07:49:22 +0000
-Message-ID: <53087.merged.1555832962@nixpkgs.nixlore.dev>
-In-Reply-To: <53087@nixpkgs.nixlore.dev>
-References: <53087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
+Date: Mon, 22 Apr 2019 14:45:29 +0000
+Message-ID: <53120.c485437982@nixpkgs.nixlore.dev>
+In-Reply-To: <53120@nixpkgs.nixlore.dev>
+References: <53120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53087
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#issuecomment-485437982
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a253894aecbb12ba3a72934a14a6d81400d35e8.
+@devhell I tried bumping to 6.0.6, but it seems some patches need to be adjusted. Did you do that already somewhere?
