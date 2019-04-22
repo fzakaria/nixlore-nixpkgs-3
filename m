@@ -1,21 +1,17 @@
-From: "dgarzon" <dgarzon@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipenv: add virualenv to propagatedBuildInputs.
-Date: Mon, 22 Apr 2019 20:50:33 +0000
-Message-ID: <60045.c485547849@nixpkgs.nixlore.dev>
-In-Reply-To: <60045@nixpkgs.nixlore.dev>
-References: <60045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prl-tools: 12.2.1-41615 -> 14.1.3-45485
+Date: Mon, 22 Apr 2019 20:55:11 +0000
+Message-ID: <59817.c485549249@nixpkgs.nixlore.dev>
+In-Reply-To: <59817@nixpkgs.nixlore.dev>
+References: <59817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60045#issuecomment-485547849
-X-GitHub-Login: dgarzon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59817#issuecomment-485549249
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though `pew` has `virtualenv` as a `propagatedBuildInputs`, `virtualenv` is not being propagated to `pipenv`. This leads to: `No module named virtualenv` when running the following commands on `nixos-19.03 (sha256:164g1qg2yp9w5a8klfxpw29xjslbxxz6q4v5d0zsxx6rsf04dzgy)`:
+Can you split the change for adding yourself as a maintainer into a separate commit (in this same PR)?
 
-```
-pipenv --python 3.7.3
-pipenv lock
-pypenv sync
-```
+I assume you've tested parellels? If so this looks good to merge after the above has been changed.
