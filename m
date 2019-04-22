@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] HTTPS urls
-Date: Mon, 22 Apr 2019 18:34:54 +0000
-Message-ID: <60010.rc277387215@nixpkgs.nixlore.dev>
-In-Reply-To: <60010.patch.bac4d95aa2a9@nixpkgs.nixlore.dev>
-References: <60010@nixpkgs.nixlore.dev> <60010.patch.bac4d95aa2a9@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2019 18:36:57 +0000
+Message-ID: <60010.rc277387915@nixpkgs.nixlore.dev>
+In-Reply-To: <60010.rc277387215@nixpkgs.nixlore.dev>
+References: <60010@nixpkgs.nixlore.dev> <60010.rc277387215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60010#discussion_r277387215
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60010#discussion_r277387915
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -+        print("       http://github.com/dagwieers/unoconv/issues", file=sys.stderr)
 > ++        print("       https://github.com/dagwieers/unoconv/issues", file=sys.stderr)
 
-That is the content of a patch. Seems not necessary to fix URL in the print statement.
+I decided to keep it in anyways, doesn't hurt if it's part of the "addition" in the patch :D (And we all know that GitHub does HTTPS)
