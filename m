@@ -1,29 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-wm: fix paths related to plugins and desktop files
-Date: Mon, 22 Apr 2019 20:10:38 +0000
-Message-ID: <59940.rc277418724@nixpkgs.nixlore.dev>
-In-Reply-To: <59940.rc277190785@nixpkgs.nixlore.dev>
-References: <59940@nixpkgs.nixlore.dev> <59940.rc277190785@nixpkgs.nixlore.dev>
+Subject: Re: openblas: trouble with DYANAMIC_ARCH feature and bug in AVX512 code
+Date: Mon, 22 Apr 2019 20:12:09 +0000
+Message-ID: <59708.c485536175@nixpkgs.nixlore.dev>
+In-Reply-To: <59708@nixpkgs.nixlore.dev>
+References: <59708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59940#discussion_r277418724
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59708#issuecomment-485536175
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-wm/deepin-wm.plugins-dir.patch b/pkgs/desktops/deepin/deepin-wm/deepin-wm.plugins-dir.patch
-> @@ -0,0 +1,28 @@
-> [...]
-> +@@ -58,7 +58,10 @@ namespace Gala
-> + 				return;
-> + 			}
-> +
-> +-			plugin_dir = File.new_for_path (Config.PLUGINDIR);
-> ++                        string? plugin_dir_name = GLib.Environment.get_variable ("DEEPIN_WM_PLUGINS_DIR");
-> ++                        if (plugin_dir_name == null || plugin_dir_name == "")
-> ++                        	plugin_dir_name = Config.PLUGINDIR;
+@vcunat Thansk a lot. That sounds like a good start.
 
-> Both are accepted, and the environment variable has priority.
-
-Oh no, that's what I meant for the debug message to get across.
+I also went through the sources of openblas and found that there is a `NO_AVX512` compile time flag. I will see if that solves the problem for now.
