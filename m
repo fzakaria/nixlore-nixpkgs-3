@@ -1,71 +1,32 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] qt5.qtnetworkauth: init
-Date: Mon, 22 Apr 2019 18:54:17 +0000
-Message-ID: <60035.patch.895e78c9bc51@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] kdepim-runtime: disable facebook, fix build
+Date: Mon, 22 Apr 2019 18:54:18 +0000
+Message-ID: <60035.patch.1443dc6abe21@nixpkgs.nixlore.dev>
 In-Reply-To: <60035@nixpkgs.nixlore.dev>
 References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035/commits/895e78c9bc51d63b5cb0b9a49fd6b0a60bb5d497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035/commits/1443dc6abe219c5d92943a2f5705ae0d0af5666d
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/5.11/default.nix          | 1 +
- pkgs/development/libraries/qt-5/5.12/default.nix          | 1 +
- pkgs/development/libraries/qt-5/5.9/default.nix           | 1 +
- pkgs/development/libraries/qt-5/modules/qtnetworkauth.nix | 7 +++++++
- 4 files changed, 10 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtnetworkauth.nix
+ pkgs/applications/kde/kdepim-runtime.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/5.11/default.nix b/pkgs/development/libraries/qt-5/5.11/default.nix
-index 0014a1452aa0..f43329d35539 100644
---- a/pkgs/development/libraries/qt-5/5.11/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.11/default.nix
-@@ -106,6 +106,7 @@ let
-       qtmultimedia = callPackage ../modules/qtmultimedia.nix {
-         inherit gstreamer gst-plugins-base;
-       };
-+      qtnetworkauth = callPackage ../modules/qtnetworkauth.nix {};
-       qtquick1 = null;
-       qtquickcontrols = callPackage ../modules/qtquickcontrols.nix {};
-       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index d84596bd0544..ef0cf97a428d 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -110,6 +110,7 @@ let
-       qtmultimedia = callPackage ../modules/qtmultimedia.nix {
-         inherit gstreamer gst-plugins-base;
-       };
-+      qtnetworkauth = callPackage ../modules/qtnetworkauth.nix {};
-       qtquick1 = null;
-       qtquickcontrols = callPackage ../modules/qtquickcontrols.nix {};
-       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
-diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
-index d1e9af299261..9baca8124bd7 100644
---- a/pkgs/development/libraries/qt-5/5.9/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/default.nix
-@@ -108,6 +108,7 @@ let
-       qtmultimedia = callPackage ../modules/qtmultimedia.nix {
-         inherit gstreamer gst-plugins-base;
-       };
-+      qtnetworkauth = callPackage ../modules/qtnetworkauth.nix {};
-       qtquick1 = null;
-       qtquickcontrols = callPackage ../modules/qtquickcontrols.nix {};
-       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
-diff --git a/pkgs/development/libraries/qt-5/modules/qtnetworkauth.nix b/pkgs/development/libraries/qt-5/modules/qtnetworkauth.nix
-new file mode 100644
-index 000000000000..3d36f30b9ee2
---- /dev/null
-+++ b/pkgs/development/libraries/qt-5/modules/qtnetworkauth.nix
-@@ -0,0 +1,7 @@
-+{ qtModule, qtbase }:
+diff --git a/pkgs/applications/kde/kdepim-runtime.nix b/pkgs/applications/kde/kdepim-runtime.nix
+index 19aba8dcb3af..f56fd0b999ed 100644
+--- a/pkgs/applications/kde/kdepim-runtime.nix
++++ b/pkgs/applications/kde/kdepim-runtime.nix
+@@ -24,4 +24,9 @@ mkDerivation {
+   ];
+   # Attempts to build some files before dependencies have been generated
+   enableParallelBuilding = false;
 +
-+qtModule {
-+  name = "qtnetworkauth";
-+  qtInputs = [ qtbase ];
-+  outputs = [ "out" "dev" "bin" ];
-+}
++  # build failure, not worth fixing, rc anyway
++  postPatch = ''
++    sed -i resources/CMakeLists.txt -e '/facebook/d'
++  '';
+ }
