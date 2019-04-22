@@ -1,56 +1,37 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_libcroco:_0.6.12_=E2=86=92_0.6.13?=
-Date: Mon, 22 Apr 2019 20:43:08 +0000
-Message-ID: <60056.patch.8b65c033b01e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_libsoup:_2.66.0_=E2=86=92_2.66.1?=
+Date: Mon, 22 Apr 2019 20:43:09 +0000
+Message-ID: <60056.patch.b7532d3770ae@nixpkgs.nixlore.dev>
 In-Reply-To: <60056@nixpkgs.nixlore.dev>
 References: <60056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60056/commits/8b65c033b01e904e90897fb8463b343c1147ee49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60056/commits/b7532d3770aee16173fad93e0dfd8a683def8e73
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches are now upstream
-
-https://gitlab.gnome.org/GNOME/libcroco/blob/0.6.13/NEWS
+https://gitlab.gnome.org/GNOME/libsoup/blob/2.66.1/NEWS
 ---
- .../libraries/libcroco/default.nix            | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ pkgs/development/libraries/libsoup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcroco/default.nix b/pkgs/development/libraries/libcroco/default.nix
-index dc4a967e7ac6..90ed8c6d985d 100644
---- a/pkgs/development/libraries/libcroco/default.nix
-+++ b/pkgs/development/libraries/libcroco/default.nix
-@@ -1,27 +1,14 @@
--{ stdenv, fetchurl, pkgconfig, libxml2, glib, fetchpatch, gnome3 }:
-+{ stdenv, fetchurl, pkgconfig, libxml2, glib, gnome3 }:
- 
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index d0023a3d4f36..61cad10c190c 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -5,11 +5,11 @@
  stdenv.mkDerivation rec {
-   pname = "libcroco";
--  version = "0.6.12";
-+  version = "0.6.13";
+   name = "${pname}-${version}";
+   pname = "libsoup";
+-  version = "2.66.0";
++  version = "2.66.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0q7qhi7z64i26zabg9dbs5706fa8pmzp1qhpa052id4zdiabbi6x";
-+    sha256 = "1m110rbj5d2raxcdp4iz0qp172284945awrsbdlq99ksmqsc4zkn";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "08c9kkdhzy504gv23pfdm4sq3dd3j20sikwz6gv0qrwcdjnw5bai";
++    sha256 = "1zs3bhspwg7fggxd7x1rrggpkcf2j9ch6dhncq9syh252z0vcb2a";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2017-7960.patch";
--      url = https://gitlab.gnome.org/GNOME/libcroco/commit/898e3a8c8c0314d2e6b106809a8e3e93cf9d4394.patch;
--      sha256 = "1xjwdqijxf4b7mhdp3kkgnb6c14y0bn3b3gg79kyrm82x696d94l";
--    })
--    (fetchpatch {
--      name = "CVE-2017-7961.patch";
--      url = https://gitlab.gnome.org/GNOME/libcroco/commit/9ad72875e9f08e4c519ef63d44cdbd94aa9504f7.patch;
--      sha256 = "0zakd72ynzjgzskwyvqglqiznsb93j1bkvc1lgyrzgv9rwrbwv9s";
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
-   outputBin = "dev";
- 
+   postPatch = ''
