@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Mon, 22 Apr 2019 22:47:20 +0000
-Message-ID: <55413.rc277464076@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2019 23:00:41 +0000
+Message-ID: <55413.rc277466889@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc255272911@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc255272911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277464076
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277466889
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        zoneminder = 314;
 > +      bitwarden_rs = 315;
 
-In any case, static uid/gid's aren't needed, not assigning them in the module makes NixOS choose one on its own, which will be constant across the lifetime of a NixOS installation.
+Ah, I did not know this, so it would be safe to remove `uid`/`gid` in `extraUsers`/`extraGroups` and remove the entries in `ids.nix`?
