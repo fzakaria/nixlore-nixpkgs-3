@@ -1,27 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: 0.9.3 -> 1.0
-Date: Mon, 22 Apr 2019 04:17:15 +0000
-Message-ID: <59973.rc277202723@nixpkgs.nixlore.dev>
-In-Reply-To: <59973.patch.61067916d089@nixpkgs.nixlore.dev>
-References: <59973@nixpkgs.nixlore.dev> <59973.patch.61067916d089@nixpkgs.nixlore.dev>
+Subject: Add common packages to Nixpkgs
+Date: Mon, 22 Apr 2019 04:17:30 +0000
+Message-ID: <60005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59973#discussion_r277202723
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60005
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
-> @@ -1,27 +1,26 @@
-> [...]
->  let
->    dir = "stk-code";
->  
->  in stdenv.mkDerivation rec {
-> -  name = "supertuxkart-${version}";
-> -
-> -  version = "0.9.3";
-> +  pname = "supertuxkart";
+## Issue description
 
-What happened to ```name```?
+Repology has a list of packages that are not in Nixpkgs, but included in many others. This is a useful way to find what is missing in Nixpkgs, or perhaps has incorrect names. Correcting this information is useful for Nixpkgs coverage and keeping things up to date.
+
+All packagers not in nixpkgs, but included in at least 20 other repositories:
+
+https://repology.org/projects/?search=&maintainer=&category=&inrepo=&notinrepo=nix_unstable&repos=&families=20-&repos_newest=&families_newest=
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60005
