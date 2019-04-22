@@ -1,38 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wpa_supplicant: 2.7 -> 2.8
-Date: Mon, 22 Apr 2019 20:41:37 +0000
-Message-ID: <60055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wpa_supplicant: 2.7 -> 2.8
+Date: Mon, 22 Apr 2019 20:41:38 +0000
+Message-ID: <60055.patch.1448b0583bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <60055@nixpkgs.nixlore.dev>
+References: <60055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60055/commits/1448b0583bbc87f810b9a3f42e368f9e20003215
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Testing with your wireless card appreciated!
-
-I've been using iwd :3 but will give this a go later--
-regardless it'd be good to avoid breaking too many folks' wireless! :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60055
-base-commit: f93146ac3d8e5cf32829f3e12944e9f772418aea
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index 8b8c23739c22..4cce24b9f278 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -4,13 +4,13 @@
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  version = "2.7";
++  version = "2.8";
+ 
+   name = "wpa_supplicant-${version}";
+ 
+   src = fetchurl {
+     url = "https://w1.fi/releases/${name}.tar.gz";
+-    sha256 = "0x1hqyahq44jyla8jl6791nnwrgicrhidadikrnqxsm2nw36pskn";
++    sha256 = "15ixzm347n8w6gdvi3j3yks3i15qmp6by9ayvswm34d929m372d6";
+   };
+ 
+   # TODO: Patch epoll so that the dbus actually responds
