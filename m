@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-keyring: CAP_IPC_LOCK gnome-keyring-daemon
-Date: Mon, 22 Apr 2019 19:49:27 +0000
-Message-ID: <59630.c485529261@nixpkgs.nixlore.dev>
-In-Reply-To: <59630@nixpkgs.nixlore.dev>
-References: <59630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Backport perl: add .withPackages #59215 #60028
+Date: Mon, 22 Apr 2019 19:54:41 +0000
+Message-ID: <60037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59630#issuecomment-485529261
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60037
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this and I no longer see the aforementioned warnings at runtime.
+Backports  #59215 and #60028 to 19.03
+
+Undraft and merge only once #60028 has been validated and merged, please.
+
+The initial commit (perl: add .withPackages) had two conflicts. The first one is a possibly missing perl update to stable (?) and the second one was with the signature where I think a cross-compilation change changed it (trivial to fix).
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60037
+base-commit: 4c57db81b15e1ff1c2a065d410544913729ad34a
