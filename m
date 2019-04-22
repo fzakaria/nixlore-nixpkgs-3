@@ -1,88 +1,67 @@
-From: "Vaibhav Sagar" <vaibhav.sagar@obsidian.systems>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/53] aws-okta: 0.19.0 -> 0.20.1
-Date: Mon, 22 Apr 2019 17:10:12 +0000
-Message-ID: <60031.patch.0bb661254571@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/53] knotes: init
+Date: Mon, 22 Apr 2019 17:10:13 +0000
+Message-ID: <60031.patch.51b303c117c1@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/0bb661254571f786617d5ddb7497eba72f699a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/51b303c117c1c09655d137ed769ff68fea51e296
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/aws-okta/default.nix | 11 ++++++---
- pkgs/tools/security/aws-okta/deps.nix    | 29 ++++++++++++++++++++++++
- 2 files changed, 37 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/tools/security/aws-okta/deps.nix
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/knotes.nix  | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/kde/knotes.nix
 
-diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
-index cdb35453d3d2..36b6a5767a1e 100644
---- a/pkgs/tools/security/aws-okta/default.nix
-+++ b/pkgs/tools/security/aws-okta/default.nix
-@@ -1,8 +1,8 @@
--{ buildGoPackage, fetchFromGitHub, stdenv }:
-+{ buildGoPackage, fetchFromGitHub, libusb1, pkgconfig, stdenv }:
- 
- buildGoPackage rec {
-   name = "aws-okta-${version}";
--  version = "0.19.0";
-+  version = "0.20.1";
- 
-   goPackagePath = "github.com/segmentio/aws-okta";
- 
-@@ -10,11 +10,16 @@ buildGoPackage rec {
-     owner = "segmentio";
-     repo = "aws-okta";
-     rev = "v${version}";
--    sha256 = "1c9mn492yva7cdsx2b0n8g2fdl9660v3xma0v82jzb0c9y9rq0ms";
-+    sha256 = "084lb9rp04vbpzmvsb2l92a4gp7c8g28x4xsagzwkqqpwi3fd15d";
-   };
- 
-+  goDeps = ./deps.nix;
-+
-   buildFlags = "--tags release";
- 
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libusb1 ];
-+
-   meta = with stdenv.lib; {
-     inherit version;
-     description = "aws-vault like tool for Okta authentication";
-diff --git a/pkgs/tools/security/aws-okta/deps.nix b/pkgs/tools/security/aws-okta/deps.nix
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 818b047af04f..239d71fdfaf1 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -126,6 +126,7 @@ let
+       kmime = callPackage ./kmime.nix {};
+       kmix = callPackage ./kmix.nix {};
+       kmplot = callPackage ./kmplot.nix {};
++      knotes = callPackage ./knotes.nix {};
+       kolourpaint = callPackage ./kolourpaint.nix {};
+       kompare = callPackage ./kompare.nix {};
+       konsole = callPackage ./konsole.nix {};
+diff --git a/pkgs/applications/kde/knotes.nix b/pkgs/applications/kde/knotes.nix
 new file mode 100644
-index 000000000000..180aa69d56c5
+index 000000000000..6aa3206acc76
 --- /dev/null
-+++ b/pkgs/tools/security/aws-okta/deps.nix
++++ b/pkgs/applications/kde/knotes.nix
 @@ -0,0 +1,29 @@
-+[
-+  {
-+    goPackagePath = "github.com/sirupsen/logrus";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/sirupsen/logrus.git";
-+      rev = "a437dfd2463eaedbec3dfe443e477d3b0a810b3f";
-+      sha256 = "1904s2bbc7p88anzjp6fyj3jrbm5p6wbb8j4490674dq10kkcfbj";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/sys/unix";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/sys.git";
-+      rev = "b699b7032584f0953262cb2788a0ca19bb494703";
-+      sha256 = "172sw1bm581qwal9pbf9qj1sgivr74nabbj8qq4q4fhgpzams9ix";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/marshallbrekka/go-u2fhost";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/marshallbrekka/go-u2fhost";
-+      rev = "72b0e7a3f583583996b3b382d2dfaa81fdc4b82c";
-+      sha256 = "0apzmf0bjpr58ynw55agyjsl74zyg5qjk19nyyy4zhip3s9b1d0h";
-+    };
-+  }
-+]
++{
++  mkDerivation, lib,
++  extra-cmake-modules, kdoctools,
++  kcompletion, kconfig, kconfigwidgets, kcoreaddons, kcrash,
++  kdbusaddons, kdnssd, kglobalaccel, kiconthemes, kitemmodels,
++  kitemviews, kcmutils, knewstuff, knotifications, knotifyconfig,
++  kparts, ktextwidgets, kwidgetsaddons, kwindowsystem,
++  kdelibs4support,
++  grantlee, grantleetheme, qtx11extras,
++  akonadi, akonadi-notes, akonadi-search, kcalutils,
++  kontactinterface, libkdepim, kmime, pimcommon, kpimtextedit,
++  kcalcore
++}:
++
++mkDerivation {
++  name = "knotes";
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [
++    kcompletion kconfig kconfigwidgets kcoreaddons kcrash
++    kdbusaddons kdnssd kglobalaccel kiconthemes kitemmodels kitemviews
++    kcmutils knewstuff knotifications knotifyconfig kparts ktextwidgets
++    kwidgetsaddons kwindowsystem kdelibs4support
++    grantlee grantleetheme qtx11extras
++    akonadi akonadi-notes kcalutils kontactinterface
++    libkdepim kmime pimcommon kpimtextedit
++    akonadi-search
++    kcalcore
++  ];
++}
