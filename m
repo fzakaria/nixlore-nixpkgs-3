@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: port to Meson
-Date: Mon, 22 Apr 2019 03:58:30 +0000
-Message-ID: <59916.rc277201058@nixpkgs.nixlore.dev>
-In-Reply-To: <59916.patch.a961a289a9b2@nixpkgs.nixlore.dev>
-References: <59916@nixpkgs.nixlore.dev> <59916.patch.a961a289a9b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowfox: 1.5.2 -> 1.7.20, move to buildGoModule
+Date: Mon, 22 Apr 2019 04:05:08 +0000
+Message-ID: <59972.r228951573@nixpkgs.nixlore.dev>
+In-Reply-To: <59972@nixpkgs.nixlore.dev>
+References: <59972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59916#discussion_r277201058
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59972#pullrequestreview-228951573
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-> @@ -16,44 +18,34 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    "--sysconfdir=/etc"
-> +    "--localstatedir=/var"
-> +    "-Dcrypto=gnutls"
-> +    "-Dsession_tracking=systemd"
-> +    "-Dmodem_manager=true"
-> +    "-Dnmtui=true"
-> +    "-Ddocs=true"
-> +    "-Dlibnm_glib=true" # legacy library, TODO: remove
+Approved.
 
-What in nixpkgs still needs this?
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
