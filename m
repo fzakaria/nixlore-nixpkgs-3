@@ -1,35 +1,41 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvterm-neovim: 2017-11-05 -> 2018-11-26
-Date: Mon, 22 Apr 2019 10:57:41 +0000
-Message-ID: <60017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvterm-neovim: 2017-11-05 -> 2018-11-26
+Date: Mon, 22 Apr 2019 10:57:42 +0000
+Message-ID: <60017.patch.fccea6b4303d@nixpkgs.nixlore.dev>
+In-Reply-To: <60017@nixpkgs.nixlore.dev>
+References: <60017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60017/commits/fccea6b4303d04caeb8d7d5edbd73bda14199621
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libvterm-neovim/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-cc @adisbladis @garbas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60017
-base-commit: 1f9943bcb0e6f52359f02eefde7af64a9307b8a9
+diff --git a/pkgs/development/libraries/libvterm-neovim/default.nix b/pkgs/development/libraries/libvterm-neovim/default.nix
+index 4e0e87c19a97..e00b3e1c7b3a 100644
+--- a/pkgs/development/libraries/libvterm-neovim/default.nix
++++ b/pkgs/development/libraries/libvterm-neovim/default.nix
+@@ -5,14 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "neovim-libvterm-${version}";
+-  version = "2017-11-05";
++  pname = "libvterm-neovim";
++  version = "2018-11-26";
+ 
+   src = fetchFromGitHub {
+     owner = "neovim";
+     repo = "libvterm";
+-    rev = "4ca7ebf7d25856e90bc9d9cc49412e80be7c4ea8";
+-    sha256 = "05kyvvz8af90mvig11ya5xd8f4mbvapwyclyrihm9lwas706lzf6";
++    rev = "f600f523545b7d4018ebf320e3273795dbe43c8a";
++    sha256 = "08lxd8xs9cg4axgq6bkb7afjxg3s29s1a3niqqm4wjb7iyi2jx5b";
+   };
+ 
+   buildInputs = [ perl ];
