@@ -1,29 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-polkit-agent: set plugins dir from environment variable
-Date: Mon, 22 Apr 2019 09:35:02 +0000
-Message-ID: <59941.rc277249436@nixpkgs.nixlore.dev>
-In-Reply-To: <59941.rc277189700@nixpkgs.nixlore.dev>
-References: <59941@nixpkgs.nixlore.dev> <59941.rc277189700@nixpkgs.nixlore.dev>
+Subject: Re: Mumble fails to build
+Date: Mon, 22 Apr 2019 09:35:53 +0000
+Message-ID: <60013.c485376707@nixpkgs.nixlore.dev>
+In-Reply-To: <60013@nixpkgs.nixlore.dev>
+References: <60013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59941#discussion_r277249436
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60013#issuecomment-485376707
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-polkit-agent/dde-polkit-agent.plugins-dir.patch b/pkgs/desktops/deepin/dde-polkit-agent/dde-polkit-agent.plugins-dir.patch
-> @@ -0,0 +1,27 @@
-> [...]
-> +--- a/pluginmanager.cpp
-> ++++ b/pluginmanager.cpp
-> +@@ -34,7 +34,8 @@ QList<QButtonGroup*> PluginManager::reduceGetOptions(const QString &actionID)
-> + void PluginManager::load()
-> + {
-> +
-> +-    QDir dir("/usr/lib/polkit-1-dde/plugins/");
-> ++    QDir dir(QProcessEnvironment::systemEnvironment().value("DDE_POLKIT_PLUGINS_DIR", "/usr/lib/polkit-1-dde/plugins/"));
-
-> Can you give me an example or a source where DDE ships a plugin like this for polkit?
-
-`lib/polkit-1-dde/plugins/libdpa-ext-gnomekeyring.so` from [`dpa-ext-gnomekeyring`](https://github.com/linuxdeepin/dpa-ext-gnomekeyring)
+A quick fix would be to use protobuf 3.6 instead of 3.7
