@@ -1,107 +1,88 @@
-From: "CrazedProgrammer" <crazedprogrammer@gmail.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/53] riko4: init at 0.1.0
-Date: Mon, 22 Apr 2019 17:09:58 +0000
-Message-ID: <60031.patch.84a35f74393e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/53] osxfuse: init at 3.8.3
+Date: Mon, 22 Apr 2019 17:09:59 +0000
+Message-ID: <60031.patch.3cdbc23fb981@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/84a35f74393e3846bfb62ed1ec6e0842d56046f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/3cdbc23fb9818f9498f3ca8d80f4a628303c85af
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/riko4/default.nix    | 68 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/games/riko4/default.nix
+ pkgs/os-specific/darwin/osxfuse/default.nix | 49 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/osxfuse/default.nix
 
-diff --git a/pkgs/games/riko4/default.nix b/pkgs/games/riko4/default.nix
+diff --git a/pkgs/os-specific/darwin/osxfuse/default.nix b/pkgs/os-specific/darwin/osxfuse/default.nix
 new file mode 100644
-index 000000000000..7cbfacd0b409
+index 000000000000..404e752c279e
 --- /dev/null
-+++ b/pkgs/games/riko4/default.nix
-@@ -0,0 +1,68 @@
-+{ stdenv, fetchFromGitHub, cmake, SDL2, libGLU, luajit, curl, curlpp }:
++++ b/pkgs/os-specific/darwin/osxfuse/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, runCommand, fetchFromGitHub, autoreconfHook }:
 +
 +let
-+  # Newer versions of sdl-gpu don't work with Riko4 (corrupted graphics),
-+  # and this library does not have a proper release version, so let the
-+  # derivation for this stay next to the Riko4 derivation for now.
-+  sdl-gpu = stdenv.mkDerivation rec {
-+    name = "sdl-gpu-${version}";
-+    version = "2018-11-01";
-+    src = fetchFromGitHub {
-+      owner = "grimfang4";
-+      repo = "sdl-gpu";
-+      rev = "a4ff1ab02410f154b004c29ec46e07b22890fa1f";
-+      sha256 = "1wdwg331s7r4dhq1l8w4dvlqf4iywskpdrscgbwrz9j0c6nqqi3v";
-+    };
-+    buildInputs = [ SDL2 libGLU ];
-+    nativeBuildInputs = [ cmake ];
-+    enableParallelBuilding = true;
++  version = "3.8.3";
 +
-+    meta = with stdenv.lib; {
-+      homepage = https://github.com/grimfang4/sdl-gpu;
-+      description = "A library for high-performance, modern 2D graphics with SDL written in C";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ CrazedProgrammer ];
++  headers = runCommand "osxfuse-common-${version}" {
++    src = fetchFromGitHub {
++      owner = "osxfuse";
++      repo = "osxfuse";
++      rev = "osxfuse-${version}";
++      sha256 = "13lmg41zcyiajh8m42w7szkbg2is4551ryx2ia2mmzvvd23pag0z";
 +    };
-+  };
++  } ''
++    mkdir -p $out/include
++    cp --target-directory=$out/include $src/common/*.h
++  '';
 +in
 +
 +stdenv.mkDerivation rec {
-+  name = "riko4-${version}";
-+  version = "0.1.0";
++  name = "${pname}-${version}";
++
++  pname = "osxfuse";
++  inherit version;
++
 +  src = fetchFromGitHub {
-+    owner = "incinirate";
-+    repo = "Riko4";
-+    rev = "v${version}";
-+    sha256 = "008i9991sn616dji96jfwq6gszrspbx4x7cynxb1cjw66phyy5zp";
++    owner = "osxfuse";
++    repo = "fuse";
++    rev = "1a1977a"; # Submodule reference from osxfuse/osxfuse at tag osxfuse-${version}
++    sha256 = "101fw8j40ylfbbrjycnwr5qp422agyf9sfbczyb9w5ivrkds3rfw";
 +  };
 +
-+  buildInputs = [ SDL2 luajit sdl-gpu curl curlpp ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  hardeningDisable = [ "fortify" ];
-+  cmakeFlags = [ "-DSDL2_gpu_INCLUDE_DIR=\"${sdl-gpu}/include\"" ];
-+
-+  # Riko4 needs the data/ and scripts/ directories to be in its PWD.
-+  installPhase = ''
-+    install -Dm0755 riko4 $out/bin/.riko4-unwrapped
-+    mkdir -p $out/lib/riko4
-+    cp -r ../data $out/lib/riko4
-+    cp -r ../scripts $out/lib/riko4
-+    cat > $out/bin/riko4 <<EOF
-+    #!/bin/sh
-+    pushd $out/lib/riko4 > /dev/null
-+    exec $out/bin/.riko4-unwrapped "\$@"
-+    popd > /dev/null
-+    EOF
-+    chmod +x $out/bin/riko4
++  postPatch = ''
++    touch config.rpath
 +  '';
 +
-+  enableParallelBuilding = true;
++  postInstall = ''
++    ln -s osxfuse.pc $out/lib/pkgconfig/fuse.pc
++  '';
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ headers ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/incinirate/Riko4;
-+    description = "Fantasy console for pixel art game development";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ CrazedProgrammer ];
++    homepage = https://osxfuse.github.io;
++    description = "C-based FUSE for macOS SDK";
++    platforms = platforms.darwin;
++    license = licenses.gpl2;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7800502b0ecb..39d40097b8d5 100644
+index 39d40097b8d5..6f955a03d70a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21365,6 +21365,8 @@ in
-     };
-   };
+@@ -14888,6 +14888,8 @@ in
  
-+  riko4 = callPackage ../games/riko4 { };
+   openisns = callPackage ../os-specific/linux/open-isns { };
+ 
++  osxfuse = callPackage ../os-specific/darwin/osxfuse { };
 +
-   rili = callPackage ../games/rili { };
+   powerstat = callPackage ../os-specific/linux/powerstat { };
  
-   rimshot = callPackage ../games/rimshot { love = love_0_7; };
+   smemstat = callPackage ../os-specific/linux/smemstat { };
