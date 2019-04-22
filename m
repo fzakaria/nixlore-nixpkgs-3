@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Fix Cassandra, improve config and tests
-Date: Mon, 22 Apr 2019 11:21:41 +0000
-Message-ID: <59179.c485395465@nixpkgs.nixlore.dev>
-In-Reply-To: <59179@nixpkgs.nixlore.dev>
-References: <59179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automysqlinit: init at 3.0_rc6
+Date: Mon, 22 Apr 2019 12:30:24 +0000
+Message-ID: <59381.merged.1555936224@nixpkgs.nixlore.dev>
+In-Reply-To: <59381@nixpkgs.nixlore.dev>
+References: <59381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179#issuecomment-485395465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59381
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg cassandra is missing from all-tests.nix.
+Merged into master as c3f69d1373dda253a140c888fae67fee1218d30e.
