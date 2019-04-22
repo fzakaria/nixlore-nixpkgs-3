@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Jellyfin module
-Date: Mon, 22 Apr 2019 13:34:14 +0000
-Message-ID: <59465.rc277291517@nixpkgs.nixlore.dev>
-In-Reply-To: <59465.rc276324807@nixpkgs.nixlore.dev>
-References: <59465@nixpkgs.nixlore.dev> <59465.rc276324807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Mon, 22 Apr 2019 14:43:39 +0000
+Message-ID: <59211.rc277311656@nixpkgs.nixlore.dev>
+In-Reply-To: <59211@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#discussion_r277291517
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r277311656
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +        Restart = "on-failure";
-> +      };
 > +    };
 > +
-> +    users.users = mkIf (cfg.user == "jellyfin") {
-> +      jellyfin = {
-> +        group = cfg.group;
-> +        uid = config.ids.uids.jellyfin;
+> +    registrationPath = mkOption {
+> +      type = types.path;
+> +      default = "${configFile}/registration.yaml";
+> +      description = ''
+> +        This options will provide a path to the YAML registration file for matrix-synapse.
+> +        The registration.yaml file will be generated in the nix store, so you can refer to it with <literal>config.services.mautrix-whatsapp.registrationPath</literal>. This file must be added in the matrix-synapse service options <literal>services.matrix-synapse.app_service_config_files</literal>
 
-@Infinisil I know you have [mentioned](https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263802253) [this](https://github.com/NixOS/nixpkgs/pull/44842#discussion_r212492686) [at](https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277464076) least once or twice... Care to weigh in?
+Dont' we want to do this automatically, at line 64?
