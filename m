@@ -1,54 +1,33 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] nixos/hardened: split description of allowUserNamespaces into paras
-Date: Mon, 22 Apr 2019 17:10:05 +0000
-Message-ID: <60031.patch.6dd485f8c17c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] writeC: fix finding of libraries
+Date: Mon, 22 Apr 2019 17:10:06 +0000
+Message-ID: <60031.patch.edca268bea28@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/6dd485f8c17c71c32688f460b61571655a9620a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/edca268bea28d7c3b264fbdc873efa8995b8e24a
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/misc.nix | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ pkgs/build-support/writers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
-index 4506a67487d4..ecf22bf81c59 100644
---- a/nixos/modules/security/misc.nix
-+++ b/nixos/modules/security/misc.nix
-@@ -12,14 +12,24 @@ with lib;
-       type = types.bool;
-       default = true;
-       description = ''
--        Whether to allow creation of user namespaces.  A recurring problem
--        with user namespaces is the presence of code paths where the kernel's
--        permission checking logic fails to account for namespacing, instead
--        permitting a namespaced process to act outside the namespace with the
--        same privileges as it would have inside it.  This is particularly
-+        Whether to allow creation of user namespaces.
-+        </para>
-+
-+        <para>
-+        The motivation for disabling user namespaces is the potential
-+        presence of code paths where the kernel's permission checking
-+        logic fails to account for namespacing, instead permitting a
-+        namespaced process to act outside the namespace with the same
-+        privileges as it would have inside it.  This is particularly
-         damaging in the common case of running as root within the namespace.
--        When user namespace creation is disallowed, attempting to create
--        a user namespace fails with "no space left on device" (ENOSPC).
-+        </para>
-+
-+        <para>
-+        When user namespace creation is disallowed, attempting to create a
-+        user namespace fails with "no space left on device" (ENOSPC).
-+        root may re-enable user namespace creation at runtime.
-+        </para>
-+        <para>
-       '';
-     };
- 
+diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+index 281d2b19bc65..29a4bbad703e 100644
+--- a/pkgs/build-support/writers/default.nix
++++ b/pkgs/build-support/writers/default.nix
+@@ -94,8 +94,8 @@ rec {
+         ]}
+         gcc \
+             ${optionalString (libraries != [])
+-              "$(pkgs.pkgconfig}/bin/pkg-config --cflags --libs ${
+-                concatMapStringsSep " " (lib: escapeShellArg (builtins.parseDrvName lib.name).name) (libraries)
++              "$(pkg-config --cflags --libs ${
++                concatMapStringsSep " " (pkg: "$(find ${escapeShellArg pkg}/lib/pkgsconfig -name \*.pc -exec basename {} \;)") libraries
+               })"
+             } \
+             -O \
