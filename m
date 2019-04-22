@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] HylaFAX: fix ModemGroup, also minor metadata updates (backport to release-19.03)
-Date: Mon, 22 Apr 2019 20:19:55 +0000
-Message-ID: <59894.merged.1555964395@nixpkgs.nixlore.dev>
-In-Reply-To: <59894@nixpkgs.nixlore.dev>
-References: <59894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Mon, 22 Apr 2019 20:20:58 +0000
+Message-ID: <60035.c485538887@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59894
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485538887
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 2461d6079549a87750c473b819df29b6eafdf0bf.
+@dtzWill thanks I added the patch that I missed
