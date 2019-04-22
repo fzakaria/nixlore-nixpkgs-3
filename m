@@ -1,25 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] writeC: fix finding of libraries
-Date: Mon, 22 Apr 2019 21:20:51 +0000
-Message-ID: <59964.rc277441917@nixpkgs.nixlore.dev>
-In-Reply-To: <59964.rc277182215@nixpkgs.nixlore.dev>
-References: <59964@nixpkgs.nixlore.dev> <59964.rc277182215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-statsd-exporter: 0.4.0 -> 0.9.0
+Date: Mon, 22 Apr 2019 21:21:47 +0000
+Message-ID: <59983.merged.1555968107@nixpkgs.nixlore.dev>
+In-Reply-To: <59983@nixpkgs.nixlore.dev>
+References: <59983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59964#discussion_r277441917
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59983
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -94,8 +94,8 @@ rec {
->          ]}
->          gcc \
->              ${optionalString (libraries != [])
-> -              "$(pkgs.pkgconfig}/bin/pkg-config --cflags --libs ${
-> -                concatMapStringsSep " " (lib: escapeShellArg (builtins.parseDrvName lib.name).name) (libraries)
-> +              "$(pkg-config --cflags --libs ${
-> +                concatMapStringsSep " " (pkg: "$(find ${escapeShellArg pkg}/lib/pkgsconfig -name \*.pc -exec basename {} \;)") libraries
-
-Yeah that sounds good, make a PR for the suggestions for master and add the commit to this PR as a cherry-pick as well
+Merged into master as 710b9675fc3a5415a5e21847d13a88af6e3a2d97.
