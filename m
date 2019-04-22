@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Mon, 22 Apr 2019 21:27:43 +0000
-Message-ID: <60035.c485558785@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.3.0 -> 0.3.1
+Date: Mon, 22 Apr 2019 21:29:53 +0000
+Message-ID: <60030.merged.1555968593@nixpkgs.nixlore.dev>
+In-Reply-To: <60030@nixpkgs.nixlore.dev>
+References: <60030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485558785
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60030
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace ok no problem, I was looking at it too but didn't find how to enable the unit tests
+Merged into master as 2e91d8246458759c2657441bfd640e250ab08be4.
