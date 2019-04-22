@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Mon, 22 Apr 2019 23:23:46 +0000
-Message-ID: <55413.rc277471267@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2019 23:32:28 +0000
+Message-ID: <55413.rc277472909@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc277467636@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc277467636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277471267
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277472909
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  }
 
-Then I guess we can agree to disagree, because I don't feel comfortable merging a module like this, I don't want anybody to have to maintain such code in the future, adding new options on every new release.
+Fair enough. How about I remove the module from the PR for now, but at least already merge the related packages?
