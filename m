@@ -1,38 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium: 0.30.6 -> 0.30.8
-Date: Mon, 22 Apr 2019 20:23:39 +0000
-Message-ID: <60051.patch.9f50259ea6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <60051@nixpkgs.nixlore.dev>
-References: <60051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joplin-desktop: 1.0.142 -> 1.0.143
+Date: Mon, 22 Apr 2019 20:24:17 +0000
+Message-ID: <60052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60051/commits/9f50259ea6d6e4c33fd08bbecc09451b8c763f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60052
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zadam/trilium/releases/tag/v0.30.8
-https://github.com/zadam/trilium/releases/tag/v0.30.7
----
- pkgs/applications/office/trilium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 090152961ca3..ba69b7894d68 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -13,11 +13,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "trilium-${version}";
--  version = "0.30.6";
-+  version = "0.30.8";
- 
-   src = fetchurl {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "0f2hf2lky4r4nh3hj5fmniy8gjbgdyj8i5d6bhf156yp3lx802ay";
-+    sha256 = "1mw8m9qm5jqfbwzj721gyfa656bp3hs8mrqx5d354rbx5f12pgjr";
-   };
- 
-   # Fetch from source repo, no longer included in release.
+https://github.com/laurent22/joplin/releases/tag/v1.0.143
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60052
+base-commit: f93146ac3d8e5cf32829f3e12944e9f772418aea
