@@ -1,19 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: fix broken service, as well as some improvements
-Date: Mon, 22 Apr 2019 14:23:36 +0000
-Message-ID: <60019.c485431701@nixpkgs.nixlore.dev>
-In-Reply-To: <60019@nixpkgs.nixlore.dev>
-References: <60019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs-with-appliance: Add package for libguesfs containing libguestfs appliances
+Date: Mon, 22 Apr 2019 14:28:32 +0000
+Message-ID: <60024.rc277307018@nixpkgs.nixlore.dev>
+In-Reply-To: <60024.patch.ecb90aedecbd@nixpkgs.nixlore.dev>
+References: <60024@nixpkgs.nixlore.dev> <60024.patch.ecb90aedecbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60019#issuecomment-485431701
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60024#discussion_r277307018
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Thanks for the cleanup!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11248,6 +11248,7 @@ in
+>  
+>    libguestfs-appliance = callPackage ../development/libraries/libguestfs/appliance.nix {};
+>    libguestfs = callPackage ../development/libraries/libguestfs { };
+> +  libguestfs-with-appliance = callPackage ../development/libraries/libguestfs { appliance = libguestfs-appliance; };
 
-I tried adding [a simple nixos test](https://gist.github.com/flokli/f0b5dd448e80c58546b0a4cecf622f05), but couldn't get it to work…
-
-Also noticed there wasn't any output logged. Maybe something is wrong with how configuration is passed to it?
+Done ^^
