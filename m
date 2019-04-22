@@ -1,39 +1,46 @@
-From: "Benedikt Heine" <bebe@bebehei.de>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/53] spotify: add libnotify as dependency
-Date: Mon, 22 Apr 2019 17:10:39 +0000
-Message-ID: <60031.patch.a058417d88bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/53] jellyfin: 10.2.2 -> 10.3.0
+Date: Mon, 22 Apr 2019 17:10:40 +0000
+Message-ID: <60031.patch.ef510d8650d2@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/a058417d88bcce68783cf5424b8dcafab98c13a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/ef510d8650d223fc0878d1d4df601c70f1e2cf5c
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option "Show desktop notification when the song changes" will only
-work, when libnotify is available in spotify.
 ---
- pkgs/applications/audio/spotify/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/jellyfin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 060c1dc5d4dd..6e926fe11c3d 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -1,5 +1,5 @@
- { fetchurl, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
--, glib, pango, cairo, atk, gdk_pixbuf, gtk2, cups, nspr, nss, libpng
-+, glib, pango, cairo, atk, gdk_pixbuf, gtk2, cups, nspr, nss, libpng, libnotify
- , libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg_3, curl, zlib, gnome3
- , at-spi2-atk
- }:
-@@ -36,6 +36,7 @@ let
-     glib
-     gtk2
-     libgcrypt
-+    libnotify
-     libpng
-     nss
-     pango
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 4b53cf5ae21b..d429da78a32f 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.2.2";
++  version = "10.3.0";
+ 
+   # Impossible to build anything offline with dotnet
+   src = fetchurl {
+     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
+-    sha256 = "1q5wwjhlvykcad6jcizbr4yx5fiyzs97zl4qnkf79236xgvdyx53";
++    sha256 = "1q9rvyza5zi1kqg9301zrd0fnxzdwknyagpjc9r1cpqfx3yasnkc";
+   };
+ 
+   buildInputs = [
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
+         sqlite
+       ]}" \
+-      --add-flags "$out/opt/jellyfin/jellyfin.dll -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
++      --add-flags "$out/opt/jellyfin/jellyfin.dll --ffmpeg ${ffmpeg}/bin/ffmpeg"
+   '';
+ 
+   meta =  with stdenv.lib; {
