@@ -1,31 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] areca: Mark as broken
-Date: Mon, 22 Apr 2019 02:16:56 +0000
-Message-ID: <59999.patch.0ed0c3ceeb03@nixpkgs.nixlore.dev>
-In-Reply-To: <59999@nixpkgs.nixlore.dev>
-References: <59999@nixpkgs.nixlore.dev>
+Subject: Atom on Pantheon: can't delete file
+Date: Mon, 22 Apr 2019 02:21:05 +0000
+Message-ID: <60000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999/commits/0ed0c3ceeb03073a8955bcb63219ed034f9c44ee
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/backup/areca/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
 
-diff --git a/pkgs/applications/backup/areca/default.nix b/pkgs/applications/backup/areca/default.nix
-index b50ebdd4a87b..d16fc0f85c55 100644
---- a/pkgs/applications/backup/areca/default.nix
-+++ b/pkgs/applications/backup/areca/default.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     homepage = "http://www.areca-backup.org/";
-     description = "An Open Source personal backup solution";
-+    # Builds fine but fails to launch.
-+    broken = true;
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ pSub ];
-     platforms = with platforms; linux;
+![Screenshot from 2019-04-21 23-24-31](https://user-images.githubusercontent.com/91113/56479414-9a2cdb80-64b5-11e9-8284-99457fe059fd.png)
+
+`Is gvfs-trash installed?`
+
+Should it get added to the runtime dependencies?
+
+cc @worldofpeace 
+
+### Steps to reproduce
+
+1. open atom
+2. try to delete a file
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.36, NixOS, 19.03.172311.454eea84a75 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-19.03.172311.454eea84a75, nixos-hardware, nixos-unstable-19.09pre175916.1fc591f9a5b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60000
