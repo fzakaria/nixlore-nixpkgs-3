@@ -1,37 +1,40 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytorch: Move cudatoolkit to nativeBuildInputs
-Date: Mon, 22 Apr 2019 03:01:30 +0000
-Message-ID: <60002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytorch: Move cudatoolkit to nativeBuildInputs
+Date: Mon, 22 Apr 2019 03:01:31 +0000
+Message-ID: <60002.patch.ad98f2e4b43e@nixpkgs.nixlore.dev>
+In-Reply-To: <60002@nixpkgs.nixlore.dev>
+References: <60002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60002/commits/ad98f2e4b43e207aed0e65278147a8d34b4cf8ba
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+nvcc must be available in PATH at build time; otherwise CUDA support
+will be disabled.
 
-`nvcc` must be available in `PATH` at build time; otherwise CUDA support will be disabled.
-
-This is a more minimal version of #57438.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/development/python-modules/pytorch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60002
-base-commit: 5f39726ce4abdc7654f652a2443ba32b5ad1d120
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index 7c45659220cb..f14200b3542b 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -81,11 +81,11 @@ in buildPythonPackage rec {
+      cmake
+      utillinux
+      which
+-  ];
++  ] ++ lib.optionals cudaSupport [ cudatoolkit_joined ];
+ 
+   buildInputs = [
+      numpy.blas
+-  ] ++ lib.optionals cudaSupport [ cudatoolkit_joined cudnn ]
++  ] ++ lib.optionals cudaSupport [ cudnn ]
+     ++ lib.optionals stdenv.isLinux [ numactl ];
+ 
+   propagatedBuildInputs = [
