@@ -1,17 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openblas: trouble with DYANAMIC_ARCH feature and bug in AVX512 code
-Date: Mon, 22 Apr 2019 20:12:09 +0000
-Message-ID: <59708.c485536175@nixpkgs.nixlore.dev>
-In-Reply-To: <59708@nixpkgs.nixlore.dev>
-References: <59708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Mon, 22 Apr 2019 20:14:00 +0000
+Message-ID: <60035.c485536743@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59708#issuecomment-485536175
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485536743
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Thansk a lot. That sounds like a good start.
-
-I also went through the sources of openblas and found that there is a `NO_AVX512` compile time flag. I will see if that solves the problem for now.
+a59ab5aeb21b6f38c26a1ea7522b890fb81ca418
+(as well as similar fixes to what you have above)
+was what I ended up with, at least or the applications I use/build.  Sorry, was working to upstream things today :innocent:.
