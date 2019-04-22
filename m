@@ -1,27 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: 0.9.3 -> 1.0
-Date: Mon, 22 Apr 2019 07:54:07 +0000
-Message-ID: <59973.rc277230661@nixpkgs.nixlore.dev>
-In-Reply-To: <59973.rc277202723@nixpkgs.nixlore.dev>
-References: <59973@nixpkgs.nixlore.dev> <59973.rc277202723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechatScripts.weechat-autosort: unstable-2018-01-11 -> 3.4
+Date: Mon, 22 Apr 2019 08:07:59 +0000
+Message-ID: <60009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59973#discussion_r277230661
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60009
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
-> @@ -1,27 +1,26 @@
-> [...]
->  let
->    dir = "stk-code";
->  
->  in stdenv.mkDerivation rec {
-> -  name = "supertuxkart-${version}";
-> -
-> -  version = "0.9.3";
-> +  pname = "supertuxkart";
+###### Motivation for this change
 
-python used to do it and it was extended to stdenv.mkDerivation. You can check in a repl (don't have the reference). There are a few packages in nixpkgs already taking advantages of this. Sry I can't find the PR right now.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60009
+base-commit: 9458ddb8ec466fe63525ba8187a2e169da98d715
