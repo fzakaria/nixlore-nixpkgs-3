@@ -1,15 +1,40 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Mermaid and mmdc
-Date: Mon, 22 Apr 2019 20:51:48 +0000
-Message-ID: <60057.c485548217@nixpkgs.nixlore.dev>
-In-Reply-To: <60057@nixpkgs.nixlore.dev>
-References: <60057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iwd: split ell to separate derivation, update iwd and ell
+Date: Mon, 22 Apr 2019 20:59:57 +0000
+Message-ID: <60058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60057#issuecomment-485548217
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60058
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be tempted to add it to `nodePackages` (see https://www.npmjs.com/package/mermaid), but my [last attempted contribution](https://github.com/NixOS/nixpkgs/pull/54443) has been stuck in purgatory for _four months_, so I'm not exactly eager to try it until that one is resolved.
+###### Motivation for this change
+
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/plain/ChangeLog?h=0.17
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/plain/ChangeLog?h=0.16
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/plain/ChangeLog?h=0.15
+
+https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.19
+https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.18
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60058
+base-commit: 74697340dd8b14955813df90615c588ea97e15a9
