@@ -1,71 +1,35 @@
-From: "montag451" <montag451@laposte.net>
+From: "mlvzk" <mlvzk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/53] git-annex-remote-dbx: init at 1.0.3
-Date: Mon, 22 Apr 2019 17:10:00 +0000
-Message-ID: <60031.patch.b8f963fcc25d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/53] nixos/display-managers/startx: fix typos for startx option description
+Date: Mon, 22 Apr 2019 17:10:01 +0000
+Message-ID: <60031.patch.9c0f85576361@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/b8f963fcc25da424483d08ffe014203a6761f330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/9c0f85576361daa1029ae0f2bb74a15c074e7a51
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`~/.xinintrc` => `~/.xinitrc`
+`autmatically` => `automatically`
 ---
- .../git-and-tools/default.nix                 |  9 +++++++
- .../git-annex-remote-dbx/default.nix          | 25 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-annex-remote-dbx/default.nix
+ nixos/modules/services/x11/display-managers/startx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 0797d75a8377..560e1576efc7 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -61,6 +61,15 @@ let
- 
-   git-annex-remote-b2 = callPackage ./git-annex-remote-b2 { };
- 
-+  git-annex-remote-dbx = callPackage ./git-annex-remote-dbx {
-+    inherit (python3Packages)
-+    buildPythonApplication
-+    fetchPypi
-+    dropbox
-+    annexremote
-+    humanfriendly;
-+  };
-+
-   git-annex-remote-rclone = callPackage ./git-annex-remote-rclone { };
- 
-   git-bug = callPackage ./git-bug { };
-diff --git a/pkgs/applications/version-management/git-and-tools/git-annex-remote-dbx/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex-remote-dbx/default.nix
-new file mode 100644
-index 000000000000..8dd44287b509
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-annex-remote-dbx/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+, dropbox
-+, annexremote
-+, humanfriendly
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "git-annex-remote-dbx";
-+  version = "1.0.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "5b6f8025ed1e9877f06882ddbd81f701a8e094647ab97595e2afc09016835a7c";
-+  };
-+
-+  propagatedBuildInputs = [ dropbox annexremote humanfriendly ];
-+
-+  meta = with lib; {
-+    description = "A git-annex special remote for Dropbox";
-+    homepage = https://pypi.org/project/git-annex-remote-dbx/;
-+    license = licenses.mit;
-+  };
-+}
+diff --git a/nixos/modules/services/x11/display-managers/startx.nix b/nixos/modules/services/x11/display-managers/startx.nix
+index 15609540a6e7..570469843586 100644
+--- a/nixos/modules/services/x11/display-managers/startx.nix
++++ b/nixos/modules/services/x11/display-managers/startx.nix
+@@ -20,8 +20,8 @@ in
+           Whether to enable the dummy "startx" pseudo-display manager,
+           which allows users to start X manually via the "startx" command
+           from a vt shell. The X server runs under the user's id, not as root.
+-          The user must provide a ~/.xinintrc file containing session startup
+-          commands, see startx(1). This is not autmatically generated
++          The user must provide a ~/.xinitrc file containing session startup
++          commands, see startx(1). This is not automatically generated
+           from the desktopManager and windowManager settings.
+         '';
+       };
