@@ -1,20 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: fix broken service, as well as some improvements
-Date: Mon, 22 Apr 2019 14:38:48 +0000
-Message-ID: <60019.c485436110@nixpkgs.nixlore.dev>
-In-Reply-To: <60019@nixpkgs.nixlore.dev>
-References: <60019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] HTTPS urls
+Date: Mon, 22 Apr 2019 14:42:58 +0000
+Message-ID: <60010.c485437311@nixpkgs.nixlore.dev>
+In-Reply-To: <60010@nixpkgs.nixlore.dev>
+References: <60010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60019#issuecomment-485436110
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60010#issuecomment-485437311
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli You'll notice I removed the `openFirewall` option. I did this because
-
-1. The port is `6789`, not `8989` like the service said.
-2. The user will configure the port within the application itself so not much point to hard code an assumption like that.
-
-I'd recommend running this for the curl test: `curl -u nzbget:tegbzn6789 127.0.0.1:6789 | grep "This file is part of nzbget. See <http://nzbget.net>."`
+For reference, previous efforts for moving to https (list might not be complete): #13809 #30906 #34836 #42665 #42676 #50989 #51001 #51329
