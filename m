@@ -1,13 +1,13 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Mon, 22 Apr 2019 23:16:42 +0000
-Message-ID: <55413.rc277469954@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2019 23:23:46 +0000
+Message-ID: <55413.rc277471267@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc277467636@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc277467636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277469954
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277471267
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  }
 
-I know (roughly) your position on this, but since I already went through the trouble of mapping all options per version, my position on it for now is, as long as there is no consensus on whether to accept the RFC, I am not going to completely redo this module.
+Then I guess we can agree to disagree, because I don't feel comfortable merging a module like this, I don't want anybody to have to maintain such code in the future, adding new options on every new release.
