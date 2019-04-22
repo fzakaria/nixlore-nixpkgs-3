@@ -1,15 +1,15 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modd: init at 0.8
-Date: Mon, 22 Apr 2019 21:32:26 +0000
-Message-ID: <59898.c485560101@nixpkgs.nixlore.dev>
-In-Reply-To: <59898@nixpkgs.nixlore.dev>
-References: <59898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Mon, 22 Apr 2019 21:33:45 +0000
+Message-ID: <60035.c485560451@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59898#issuecomment-485560101
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485560451
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :+1:
+and as with the previous versions of kdenlive on NixOS there is missing codecs for rendering (only lossless is available)
