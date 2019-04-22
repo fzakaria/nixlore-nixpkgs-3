@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeC: fix finding of libraries
-Date: Mon, 22 Apr 2019 21:30:54 +0000
-Message-ID: <56203.rc277444864@nixpkgs.nixlore.dev>
-In-Reply-To: <56203.rc277440449@nixpkgs.nixlore.dev>
-References: <56203@nixpkgs.nixlore.dev> <56203.rc277440449@nixpkgs.nixlore.dev>
+Subject: Re: Remove winstone package and module?
+Date: Mon, 22 Apr 2019 22:53:21 +0000
+Message-ID: <56294.c485580098@nixpkgs.nixlore.dev>
+In-Reply-To: <56294@nixpkgs.nixlore.dev>
+References: <56294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56203#discussion_r277444864
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56294#issuecomment-485580098
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -94,8 +94,8 @@ rec {
->          ]}
->          gcc \
->              ${optionalString (libraries != [])
-> -              "$(pkgs.pkgconfig}/bin/pkg-config --cflags --libs ${
-> -                concatMapStringsSep " " (lib: escapeShellArg (builtins.parseDrvName lib.name).name) (libraries)
-> +              "$(pkg-config --cflags --libs ${
-> +                concatMapStringsSep " " (pkg: "$(find ${escapeShellArg pkg}/lib/pkgsconfig -name \*.pc -exec basename {} \;)") libraries
-
-yes.
+I stumbled upon https://github.com/geronimo-iia/winstone which *appears* to be the continued development of winstone after the original author stopped working on it. I would suggest that this package should either be updated or dropped.
