@@ -1,33 +1,42 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/53] writeC: fix finding of libraries
-Date: Mon, 22 Apr 2019 17:10:06 +0000
-Message-ID: <60031.patch.edca268bea28@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/53] Revert "osinfo-db: 20190301 -> 20190319" (#59958)
+Date: Mon, 22 Apr 2019 17:10:07 +0000
+Message-ID: <60031.patch.6aad3d293678@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/edca268bea28d7c3b264fbdc873efa8995b8e24a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/6aad3d29367826fab9b8c9320b20f32ad71b564a
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's breaking libosinfo test suite :
 ---
- pkgs/build-support/writers/default.nix | 4 ++--
+/isodetect/haiku: **
+ERROR:test-isodetect.c:414:test_one: assertion failed (shortid == info->shortid): ("haikur1beta1" == "haikunightly")
+FAIL
+---
+---
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-index 281d2b19bc65..29a4bbad703e 100644
---- a/pkgs/build-support/writers/default.nix
-+++ b/pkgs/build-support/writers/default.nix
-@@ -94,8 +94,8 @@ rec {
-         ]}
-         gcc \
-             ${optionalString (libraries != [])
--              "$(pkgs.pkgconfig}/bin/pkg-config --cflags --libs ${
--                concatMapStringsSep " " (lib: escapeShellArg (builtins.parseDrvName lib.name).name) (libraries)
-+              "$(pkg-config --cflags --libs ${
-+                concatMapStringsSep " " (pkg: "$(find ${escapeShellArg pkg}/lib/pkgsconfig -name \*.pc -exec basename {} \;)") libraries
-               })"
-             } \
-             -O \
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index 115041056d0d..4e6a5bde55d8 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "osinfo-db";
+-  version = "20190319";
++  version = "20190301";
+ 
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
+-    sha256 = "1dgmi30q0jncban1fy87pdyz8j6lddmnsh48is2jg2bwyiqwc0cw";
++    sha256 = "1rjqizsglgdcjxi7kpbwm26krdkrlxacinjp9684sfzhqwdqi4as";
+   };
+ 
+   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
