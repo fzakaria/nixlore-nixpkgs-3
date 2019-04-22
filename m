@@ -1,22 +1,37 @@
-From: "FPtje" <FPtje@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs-ng: unbreak - Backport from master
-Date: Mon, 22 Apr 2019 08:09:28 +0000
-Message-ID: <59567.c485358674@nixpkgs.nixlore.dev>
-In-Reply-To: <59567@nixpkgs.nixlore.dev>
-References: <59567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] HTTPS urls
+Date: Mon, 22 Apr 2019 08:27:23 +0000
+Message-ID: <60010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59567#issuecomment-485358674
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60010
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building of '/nix/store/q73fa6zmsz1g4a91b2y3x530pikfqnvc-ghc-api-ghcjs-8.6.2.drv' timed out after 3600 seconds
-```
-Yeah, ghcjs needs more than an hour to compile.
-If it's any help, it #WorksForMe:
-![2019-04-22-100824_1529x290_scrot](https://user-images.githubusercontent.com/1202014/56490775-9f564e80-64e6-11e9-9a9d-72dbb3803687.png)
+###### Motivation for this change
+Lots of URLs were HTTP redirect to HTTPS. Changed those and checked them
+if there's actual content. Inspired by #60004
 
-Though I cannot test darwin. With aarch64-linux I'm not sure whether that's supposed to work yet.
+They're mostly homepage URLs so there are probably a lot of source URLs left on HTTP which we should fix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60010
+base-commit: 91b289a24030d497d274711963df391f0aa77e84
