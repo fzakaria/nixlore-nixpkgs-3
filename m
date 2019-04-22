@@ -1,33 +1,26 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request, ueberzug support in ranger
-Date: Mon, 22 Apr 2019 02:33:18 +0000
-Message-ID: <59906.c485306629@nixpkgs.nixlore.dev>
-In-Reply-To: <59906@nixpkgs.nixlore.dev>
-References: <59906@nixpkgs.nixlore.dev>
+Subject: Re: Atom on Pantheon: can't delete file
+Date: Mon, 22 Apr 2019 02:40:11 +0000
+Message-ID: <60000.c485307568@nixpkgs.nixlore.dev>
+In-Reply-To: <60000@nixpkgs.nixlore.dev>
+References: <60000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59906#issuecomment-485306629
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000#issuecomment-485307568
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ranger has merged ueberzug support but hasn't published a release since then. Therefore the current version in nixpkgs of ranger doesn't support ueberzug yet.
-See: https://github.com/ranger/ranger/pull/1284
+It seems that these specific conditions need to be met to see that error message
+* https://github.com/atom/atom/issues/17452#issuecomment-409518547
 
-I tried it out with their current master and it does indeed work with your derivation for ueberzug. (Notice that version 5.4.1 of pillow-simd isn't actually the simd variant, so it's slower)
+Very confusing error message as that tool is now long gone.
 
-Here's my ranger derivation:
+Glazed the thread and saw someone doing
 ```
-{ fetchFromGitHub, ranger }:
-ranger.overrideAttrs(_old: {
-  src = fetchFromGitHub {
-    owner = "ranger";
-    repo = "ranger";
-    rev = "d21f60f2a3c4a15e5b0346d28667409fd920417e";
-    sha256= "02gdcs75x2w39j7glm2qd43jm4cidk3jnqrqh3jl5024cql617vd";
-  };
-})
+export ELECTRON_TRASH=gio
 ```
+so you can still delete things.
 
-So I guess we'll have to wait for them to make another release to merge it into nixpkgs, or patch it ourselves.
+But this is an actual bug in atom.
