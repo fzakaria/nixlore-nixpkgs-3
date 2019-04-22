@@ -1,95 +1,54 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/53] lf: 11 -> 12
-Date: Mon, 22 Apr 2019 17:10:04 +0000
-Message-ID: <60031.patch.2071e5b9ac29@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/53] nixos/hardened: split description of allowUserNamespaces into paras
+Date: Mon, 22 Apr 2019 17:10:05 +0000
+Message-ID: <60031.patch.6dd485f8c17c@nixpkgs.nixlore.dev>
 In-Reply-To: <60031@nixpkgs.nixlore.dev>
 References: <60031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/2071e5b9ac2933a2794c1f59135557f9337220e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60031/commits/6dd485f8c17c71c32688f460b61571655a9620a0
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And switch to buildGoModule.
 ---
- pkgs/tools/misc/lf/default.nix | 15 ++++++---------
- pkgs/tools/misc/lf/deps.nix    | 20 --------------------
- 2 files changed, 6 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/tools/misc/lf/deps.nix
+ nixos/modules/security/misc.nix | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-index cd2b1b795f74..6b5e836b14da 100644
---- a/pkgs/tools/misc/lf/default.nix
-+++ b/pkgs/tools/misc/lf/default.nix
-@@ -1,29 +1,26 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ buildGoModule, fetchFromGitHub, lib }:
+diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
+index 4506a67487d4..ecf22bf81c59 100644
+--- a/nixos/modules/security/misc.nix
++++ b/nixos/modules/security/misc.nix
+@@ -12,14 +12,24 @@ with lib;
+       type = types.bool;
+       default = true;
+       description = ''
+-        Whether to allow creation of user namespaces.  A recurring problem
+-        with user namespaces is the presence of code paths where the kernel's
+-        permission checking logic fails to account for namespacing, instead
+-        permitting a namespaced process to act outside the namespace with the
+-        same privileges as it would have inside it.  This is particularly
++        Whether to allow creation of user namespaces.
++        </para>
++
++        <para>
++        The motivation for disabling user namespaces is the potential
++        presence of code paths where the kernel's permission checking
++        logic fails to account for namespacing, instead permitting a
++        namespaced process to act outside the namespace with the same
++        privileges as it would have inside it.  This is particularly
+         damaging in the common case of running as root within the namespace.
+-        When user namespace creation is disallowed, attempting to create
+-        a user namespace fails with "no space left on device" (ENOSPC).
++        </para>
++
++        <para>
++        When user namespace creation is disallowed, attempting to create a
++        user namespace fails with "no space left on device" (ENOSPC).
++        root may re-enable user namespace creation at runtime.
++        </para>
++        <para>
+       '';
+     };
  
--buildGoPackage rec {
-+buildGoModule rec {
-   name = "lf-${version}";
--  version = "11";
-+  version = "12";
- 
-   src = fetchFromGitHub {
-     owner = "gokcehan";
-     repo = "lf";
-     rev = "r${version}";
--    sha256 = "13622sx6xmbm8gf38dn8y8mkfnlbpamg4hmzsy9jnzg4h8qbjm6b";
-+    sha256 = "1pjydnwlc6mrnwz13s13c91nvjvb1ibwl944ppg8xq8dcy9b2cs4";
-   };
- 
--  goPackagePath = "github.com/gokcehan/lf";
--  goDeps = ./deps.nix;
-+  modSha256 = "14fvn8yjm9cnpsmzgxw2dypr3h8h36mxrbk7zma42w8rsp46jpz7";
- 
-   # TODO: Setting buildFlags probably isn't working properly. I've tried a few
-   # variants, e.g.:
-   # - buildFlags = "-ldflags \"-s -w -X 'main.gVersion=${version}'\"";
-   # - buildFlags = "-ldflags \\\"-X ${goPackagePath}/main.gVersion=${version}\\\"";
--
-   # Override the build phase (to set buildFlags):
-   buildPhase = ''
-     runHook preBuild
-     runHook renameImports
--    cd go/src/${goPackagePath}
-     go install -ldflags="-s -w -X main.gVersion=r${version}"
-     runHook postBuild
-   '';
-@@ -32,7 +29,7 @@ buildGoPackage rec {
-     install -D --mode=444 lf.1 $out/share/man/man1/lf.1
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A terminal file manager written in Go and heavily inspired by ranger";
-     longDescription = ''
-       lf (as in "list files") is a terminal file manager written in Go. It is
-diff --git a/pkgs/tools/misc/lf/deps.nix b/pkgs/tools/misc/lf/deps.nix
-deleted file mode 100644
-index 8f1e5c75c281..000000000000
---- a/pkgs/tools/misc/lf/deps.nix
-+++ /dev/null
-@@ -1,20 +0,0 @@
--[
--  {
--    goPackagePath = "github.com/nsf/termbox-go";
--    fetch = {
--      type = "git";
--      url = "https://github.com/nsf/termbox-go";
--      rev = "02980233997d87bbda048393d47b4d453f7a398d"; # master
--      sha256 = "1zxysi00bk7bv5ka6vn9dnzk5q9wjp0252cm3v6l2hbrcx7405zw";
--    };
--  }
--  {
--    goPackagePath = "github.com/mattn/go-runewidth";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mattn/go-runewidth";
--      rev = "3ee7d812e62a0804a7d0a324e0249ca2db3476d3"; # v0.0.4
--      sha256 = "00b3ssm7wiqln3k54z2wcnxr3k3c7m1ybyhb9h8ixzbzspld0qzs";
--    };
--  }
--]
