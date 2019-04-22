@@ -1,40 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "librsvg: 2.44.12 -> 2.45.5"
-Date: Mon, 22 Apr 2019 02:13:23 +0000
-Message-ID: <59998.patch.4cb7743b09fb@nixpkgs.nixlore.dev>
-In-Reply-To: <59998@nixpkgs.nixlore.dev>
-References: <59998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] SWT reproducibility
+Date: Mon, 22 Apr 2019 02:16:51 +0000
+Message-ID: <59999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59998/commits/4cb7743b09fbacfe107b4d6f997ea92b99b4abe7
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 43f21c58eafd62d20138f9a6a8286f54d3db8d0b.
----
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 21eeb1848d93..c575cee752f7 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -5,14 +5,14 @@
- 
- let
-   pname = "librsvg";
--  version = "2.45.5";
-+  version = "2.44.12";
- in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "001phhq3dd9i6mkbjnmw468vjlqvs1330nwdzldy1rcgc3f74230";
-+    sha256 = "1h3qnqhr0l7pd2bxg69ki6ckl4srdwgr471dpp4jq9i4784hp0v6";
-   };
- 
-   outputs = [ "out" "dev" "installedTests" ];
+More reproducibility! And less likelihood of breakage moving forward into new versions. Also, the build-support/setup-hooks/canonicalize-jars-hook hook added to support this was pulled from the unused build-support/release/ant-build (& functions only used there sourced from build-support/release/functions.sh), which has been deleted due to being weird and old and not imported by any package built on Hydra in the last 3+ years.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+  - Tested with applications/editor/music/tuxguitar & applications/networking/ipscan (in [my NUR repo](https://github.com/bb010g/nur-packages/blob/a9b04ae395780ab23d09b8657515436ceb8c97e4/pkgs/applications/networking/ipscan/default.nix); planning to submit to Nixpkgs after this merges since it requires upgraded SWT).
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - **Decrease** from 648420920 to 648403736
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59999
+base-commit: 106b9508d72da98fa090a47c1c6a563ade0fcfbb
