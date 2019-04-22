@@ -1,40 +1,42 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: incompatible protobuf version
-Date: Mon, 22 Apr 2019 21:49:11 +0000
-Message-ID: <60062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: incompatible protobuf version
+Date: Mon, 22 Apr 2019 21:49:12 +0000
+Message-ID: <60062.patch.4057880a8542@nixpkgs.nixlore.dev>
+In-Reply-To: <60062@nixpkgs.nixlore.dev>
+References: <60062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60062/commits/4057880a854265690901829905654f0949a8b56e
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Fix #60013
-Also see : https://github.com/mumble-voip/mumble/issues/3617
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-
-mumble test is running OK
-
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/mumble-voip/mumble/issues/3617
 ---
+ pkgs/applications/networking/mumble/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60062
-base-commit: eb67898a2c7004971574c86efaf8acc842cd313a
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index f589a149d85c..321493682302 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, fetchFromGitHub, fetchpatch, makeWrapper, pkgconfig
+-, qt4, qmake4Hook, qt5, avahi, boost, libopus, libsndfile, protobuf, speex, libcap
++, qt4, qmake4Hook, qt5, avahi, boost, libopus, libsndfile, protobuf3_6, speex, libcap
+ , alsaLib, python
+ , jackSupport ? false, libjack2 ? null
+ , speechdSupport ? false, speechd ? null
+@@ -22,7 +22,10 @@ let
+     nativeBuildInputs = [ pkgconfig python ]
+       ++ { qt4 = [ qmake4Hook ]; qt5 = [ qt5.qmake ]; }."qt${toString source.qtVersion}"
+       ++ (overrides.nativeBuildInputs or [ ]);
+-    buildInputs = [ boost protobuf avahi ]
++
++    # protobuf is freezed to 3.6 because of this bug: https://github.com/mumble-voip/mumble/issues/3617
++    # this could be reverted to the latest version in a future release of mumble as it is already fixed in master
++    buildInputs = [ boost protobuf3_6 avahi ]
+       ++ { qt4 = [ qt4 ]; qt5 = [ qt5.qtbase ]; }."qt${toString source.qtVersion}"
+       ++ (overrides.buildInputs or [ ]);
+ 
