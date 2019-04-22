@@ -1,36 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: 2.7 -> 2.8
-Date: Mon, 22 Apr 2019 20:30:18 +0000
-Message-ID: <60053.patch.bc069315cb73@nixpkgs.nixlore.dev>
-In-Reply-To: <60053@nixpkgs.nixlore.dev>
-References: <60053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pikepdf: init at 1.2.0
+Date: Mon, 22 Apr 2019 20:31:10 +0000
+Message-ID: <59908.rc277425325@nixpkgs.nixlore.dev>
+In-Reply-To: <59908.patch.7f6f06311815@nixpkgs.nixlore.dev>
+References: <59908@nixpkgs.nixlore.dev> <59908.patch.7f6f06311815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60053/commits/bc069315cb730c96872e5e9ae7fa4c88d6758279
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59908#discussion_r277425325
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hostapd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1rhp66j091px0jvlx817h8csadkmvg26l3y98ccs5cd06xh6ly2p";
+> +  };
+> +
+> +  buildInputs = with python3Packages; [ defusedxml lxml qpdf pybind11
+> +                                        setuptools setuptools_scm
+> +                                      ];
+> +  checkInputs = with python3Packages; [ nose pytest hypothesis pillow ];
 
-diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-index b1b5401b88db..73174779c8c6 100644
---- a/pkgs/os-specific/linux/hostapd/default.nix
-+++ b/pkgs/os-specific/linux/hostapd/default.nix
-@@ -3,11 +3,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "hostapd-${version}";
--  version = "2.7";
-+  version = "2.8";
- 
-   src = fetchurl {
-     url = "https://w1.fi/releases/${name}.tar.gz";
--    sha256 = "0hd181sghdk944hxd7d41s7zhqd4dmsbkxipjj27bgisrjixvc11";
-+    sha256 = "1c74rrazkhy4lr7pwgwa2igzca7h9l4brrs7672kiv7fwqmm57wj";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Oh actually, don't take dependencies from pythonPackages at all, put all these packages in the argument list instead, see how other packages in nixpkgs do this.
