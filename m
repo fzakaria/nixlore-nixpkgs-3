@@ -1,31 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_7.compiler-rt: fix typo
-Date: Tue, 23 Apr 2019 05:45:20 +0000
-Message-ID: <60067.patch.640fd927091d@nixpkgs.nixlore.dev>
-In-Reply-To: <60067@nixpkgs.nixlore.dev>
-References: <60067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.16.0 -> 1.18.0
+Date: Tue, 23 Apr 2019 05:48:04 +0000
+Message-ID: <60060.c485652565@nixpkgs.nixlore.dev>
+In-Reply-To: <60060@nixpkgs.nixlore.dev>
+References: <60060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60067/commits/640fd927091d399062098079c5987cb0693d0d69
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60060#issuecomment-485652565
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/7/compiler-rt.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Yes and no :). I did not set out to remove this, and I'm not sure I'm aware it was removed. Even so, it wasn't quite "accidental" in that AFAICT it was simply determined not useful when I generated the patch :). Perhaps different settings were used previously, but it applies so I'm inclined to think it's alright. The next line is still the same, however, so I think if you'd prefer we can touchup the patch to keep it.
 
-diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
-index b44ba62ee924..7a6c91fb832b 100644
---- a/pkgs/development/compilers/llvm/7/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/7/compiler-rt.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-     ln -s "$out/lib"/*/* "$out/lib"
-   '' + stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/linux/crtbegin.o
--    ln -s $out/lib/*/cclang_rt.crtend-*.o $out/lib/linux/crtend.o
-+    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/linux/crtend.o
-     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/linux/crtbeginS.o
-     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/linux/crtendS.o
-   '';
+@cstrahan pointed out that it was actually removed from the patch file itself as opposed to what gets patched by it. My bad not noticing that it can stay like this no problem.
