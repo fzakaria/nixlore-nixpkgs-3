@@ -1,50 +1,59 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: 1.7.2 -> 1.7.3
-Date: Tue, 23 Apr 2019 14:29:09 +0000
-Message-ID: <60095.patch.5d2aaffef3de@nixpkgs.nixlore.dev>
-In-Reply-To: <60095@nixpkgs.nixlore.dev>
-References: <60095@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
+Date: Tue, 23 Apr 2019 14:40:09 +0000
+Message-ID: <60082.c485832010@nixpkgs.nixlore.dev>
+In-Reply-To: <60082@nixpkgs.nixlore.dev>
+References: <60082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60095/commits/5d2aaffef3deda035c4700bab8cd7b37ce91ba52
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-485832010
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adding myself (vdemeester) as maintainer
+>That's a multi-monitor setup if I'm not mistaken?
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/development/tools/buildah/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+yes. it's a thinkpad on a docking station with 2 external displays.
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 48b0631c64aa..47db8c9fea63 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -3,13 +3,13 @@
- , go-md2man }:
- 
- let
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "containers";
-     repo = "buildah";
--    sha256 = "19rp5kgdgyjfvg23m8dqlv6g1cs2c57nnw64ifjv24hqhy1xc0qk";
-+    sha256 = "154zjkccinf6nvbz5a8rdlkgy7fi6yz11wi100jn9cmsjydspax8";
-   };
-   goPackagePath = "github.com/containers/buildah";
- 
-@@ -46,7 +46,7 @@ in buildGoPackage rec {
-   meta = {
-     description = "A tool which facilitates building OCI images";
-     homepage = https://github.com/containers/buildah;
--    maintainers = with stdenv.lib.maintainers; [ Profpatsch ];
-+    maintainers = with stdenv.lib.maintainers; [ Profpatsch vdemeester ];
-     license = stdenv.lib.licenses.asl20;
-   };
- }
+this strange thinkpad has also a dedicated radeon GPU, but it has worse performance than the integrated intel gpu when open source drivers are used, so it's ok it is not used. but that might also cause trouble...
+
+```
+Apr 23 16:30:49 ethmoid kernel: [drm] ring test on 0 succeeded in 1 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ring test on 1 succeeded in 1 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ring test on 2 succeeded in 1 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ring test on 3 succeeded in 4 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ring test on 4 succeeded in 4 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ib test on ring 0 succeeded in 0 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ib test on ring 1 succeeded in 0 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ib test on ring 2 succeeded in 0 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ib test on ring 3 succeeded in 0 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] ib test on ring 4 succeeded in 0 usecs
+Apr 23 16:30:49 ethmoid kernel: [drm] Radeon Display Connectors
+Apr 23 16:30:49 ethmoid kernel: iwlwifi 0000:05:00.0 wlp5s0: renamed from wlan0
+Apr 23 16:30:49 ethmoid kernel: [drm] Initialized radeon 2.50.0 20080528 for 0000:02:00.0 on minor 1
+Apr 23 16:30:50 ethmoid kernel: [drm] amdgpu kernel modesetting enabled.
+Apr 23 16:30:50 ethmoid kernel: vga_switcheroo: detected switching method \_SB_.PCI0.GFX0.ATPX handle
+Apr 23 16:30:50 ethmoid kernel: ATPX version 1, functions 0x00000033
+Apr 23 16:30:50 ethmoid kernel: ATPX Hybrid Graphics
+```
+
+>Have you tried switching to a tty with the shortcut?
+
+that works. then i can also go back and login again, to a new session.
+
+>how exactly a session is locked
+
+shortcut or menu in upper right
+
+>how it was suspended
+
+menu
+
+>how it's unlocked
+
+only way is to go to a tty and back to tty 7, then you can login
+
+>how you resumed
+
+when hit ENTER, the login screen appears. again login 3 times to new session. moving and clicking mouse does nothing
