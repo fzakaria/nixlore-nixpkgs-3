@@ -1,22 +1,34 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS remote builder with cross compilation
-Date: Tue, 23 Apr 2019 17:53:50 +0000
-Message-ID: <60101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginx: 1.14.2 -> 1.16.0
+Date: Tue, 23 Apr 2019 18:16:07 +0000
+Message-ID: <60102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60101
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60102
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update nginxStable and nginxMainline to 1.16.0
 
-Is there an established method of using a remote builder with a cross compiler?
+###### Things done
 
-I am attempting to run NixOS on a Raspberry Pi using the armv7 architecture, but there is very little software built for it in Hydra so much of the configuration has to be compiled. This compilation process has now been running for three days.
-
-Is there a way to run a builder daemon on my x86_64 system to cross compile to ARM  more quickly?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60101
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60102
+base-commit: 356ba795cb8e331381d268fa54c7f378fa23eaec
