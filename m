@@ -1,20 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
-Date: Tue, 23 Apr 2019 08:57:11 +0000
-Message-ID: <59731.r229425276@nixpkgs.nixlore.dev>
-In-Reply-To: <59731@nixpkgs.nixlore.dev>
-References: <59731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Tue, 23 Apr 2019 09:00:39 +0000
+Message-ID: <60035.c485714500@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731#pullrequestreview-229425276
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485714500
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Very nice! I did not test it though since I do not run ejabberd yet.
-You might want to change the last commit message to use `nixos/ejabberd`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+I added qtnetworkauth but `kdepim-runtime` is still not compiling (see the PR description)
