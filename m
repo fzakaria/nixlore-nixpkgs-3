@@ -1,30 +1,18 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustfmt: mark as broken on darwin
-Date: Tue, 23 Apr 2019 10:37:58 +0000
-Message-ID: <60085.patch.c4bc3e1fe2fa@nixpkgs.nixlore.dev>
-In-Reply-To: <60085@nixpkgs.nixlore.dev>
-References: <60085@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
+Date: Tue, 23 Apr 2019 10:38:24 +0000
+Message-ID: <60082.c485750104@nixpkgs.nixlore.dev>
+In-Reply-To: <60082@nixpkgs.nixlore.dev>
+References: <60082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60085/commits/c4bc3e1fe2fa8dd091225202459ba4683ba1b860
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-485750104
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rustfmt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Steps 3-5 look exactly how a crash in a session would look like, also assuming you're using the default gtk LightDM greeter.
 
-diff --git a/pkgs/development/tools/rust/rustfmt/default.nix b/pkgs/development/tools/rust/rustfmt/default.nix
-index b37292b6afae..e1afeee34223 100644
---- a/pkgs/development/tools/rust/rustfmt/default.nix
-+++ b/pkgs/development/tools/rust/rustfmt/default.nix
-@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = https://github.com/rust-lang-nursery/rustfmt;
-     license = with licenses; [ mit asl20 ];
-     maintainers = [ maintainers.globin ];
-+    broken = stdenv.isDarwin;
-     platforms = platforms.all;
-   };
- }
+But these logs look like X died took everything with it. 
+Can you get a stack trace from coredumpctl or maybe something from the Xorg logs?
