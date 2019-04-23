@@ -1,25 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qjournalctl: init at 2018-11-25
-Date: Mon, 22 Apr 2019 22:36:57 +0000
-Message-ID: <55762.rc277461887@nixpkgs.nixlore.dev>
-In-Reply-To: <55762.rc273292703@nixpkgs.nixlore.dev>
-References: <55762@nixpkgs.nixlore.dev> <55762.rc273292703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] spotifyd: init at 0.2.4
+Date: Tue, 23 Apr 2019 21:24:34 +0000
+Message-ID: <55923.rc277878171@nixpkgs.nixlore.dev>
+In-Reply-To: <55923.rc257502936@nixpkgs.nixlore.dev>
+References: <55923@nixpkgs.nixlore.dev> <55923.rc257502936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55762#discussion_r277461887
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923#discussion_r277878171
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qjournalctl/default.nix b/pkgs/applications/misc/qjournalctl/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, qtbase, qmake }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "qjournalctl";
-> +  version = "2018-11-25";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19414,6 +19414,12 @@ in
+>      };
+>    };
+>  
+> +  spotifyd = callPackage ../applications/audio/spotifyd {
+> +    withALSA = stdenv.isLinux;
+> +    withPulseAudio = config.pulseaudio or true;
 
-I hate adding `unstable`.  :imp: 
-
-But that is *not* what this PR is about, and I'll add it shortly :).  Thanks!
+```
+nix-repl> { pulseaudio = false ; }.pulseaudio or true
+false
+```
