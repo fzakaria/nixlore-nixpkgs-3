@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tedicross: init at 0.8.7
-Date: Tue, 23 Apr 2019 18:42:56 +0000
-Message-ID: <58096.rc277819461@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 18:43:45 +0000
+Message-ID: <58096.rc277819782@nixpkgs.nixlore.dev>
 In-Reply-To: <58096.rc277805196@nixpkgs.nixlore.dev>
 References: <58096@nixpkgs.nixlore.dev> <58096.rc277805196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096#discussion_r277819461
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096#discussion_r277819782
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      environmentFile = mkOption {
 > +        type = types.nullOr types.path;
 
-Unless this stores sensitive data like passwords, private tokens, etc..., in which case what you're currently doing is better.
+Ohh right, never mind this then
