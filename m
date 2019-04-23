@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Tue, 23 Apr 2019 11:56:35 +0000
-Message-ID: <55413.rc277639984@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 13:11:25 +0000
+Message-ID: <55413.rc277668308@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc277510905@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc277510905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277639984
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277668308
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,22 @@ Content-Transfer-Encoding: 8bit
 > +      type = str;
 > +      default = "/var/lib/bitwarden_rs";
 
-I would also ask you to question if the flexibility of a `dataDir` is really required or not. Having this option really works against systemd and adds complication for something the user can take care of with symlinks if *really* necessary.
+Actually, this option is part of bitwarden_rs's configuration, which I happen to reuse for the service. What trick is there again to work around needing a value from an attribute set to define a default of that attribute set, since that is what made me choose to put them outside the config option.
 
-See https://github.com/NixOS/nixpkgs/pull/60019#discussion_r277558120 for more discussion.
+This produces infinite recursion (I get why, just do not remember how to work around it properly):
+```nix
+{
+  services.bitwarden_rs.config.webVaultFolder = mkIf cfg.config.webVaultEnabled (mkDefault "${pkgs.bitwarden_rs-vault}/share/bitwarden_rs/vault");
+}
+```
+
+Right now I worked around it with an apply.
+```nix
+{
+  apply = config: config // optionalAttrs (config.webVaultEnabled && !(config ? webVaultFolder)) {
+    webVaultFolder = "${pkgs.bitwarden_rs-vault}/share/bitwarden_rs/vault";
+  };
+}
+```
+
+@aanderse So you would suggest to not allow the user to configure the `dataFolder` of bitwarden_rs but always set it to `/var/lib/bitwarden_rs` and have the service always use `StateDirectory = "bitwarden_rs"`?
