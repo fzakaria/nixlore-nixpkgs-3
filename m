@@ -1,39 +1,29 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gettext: fix cross build
-Date: Tue, 23 Apr 2019 20:02:05 +0000
-Message-ID: <60123.patch.0dd9093b7e46@nixpkgs.nixlore.dev>
-In-Reply-To: <60123@nixpkgs.nixlore.dev>
-References: <60123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordgrinder: Fix build
+Date: Tue, 23 Apr 2019 20:33:35 +0000
+Message-ID: <60122.rc277859627@nixpkgs.nixlore.dev>
+In-Reply-To: <60122.patch.45841f55d0cb@nixpkgs.nixlore.dev>
+References: <60122@nixpkgs.nixlore.dev> <60122.patch.45841f55d0cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60123/commits/0dd9093b7e46278b0a04559cdb14c8abbdabfed7
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60122#discussion_r277859627
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gettext/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+>      "PREFIX=$(out)"
+>      "LUA_INCLUDE=${lua52Packages.lua}/include"
+>      "LUA_LIB=${lua52Packages.lua}/lib/liblua.so"
+> -  ] ++ stdenv.lib.optional stdenv.isLinux "XFT_PACKAGE=--libs=\{-lX11 -lXft\}";
+> +  ];
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index 75d1eec25f62..6eb8bae435be 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -54,11 +54,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     xz
-     xz.bin
--  ] ++ lib.optional allowBisonDependency [
--    # Only necessary for CVE-2018-18751.patch (unless CVE-2018-18751-bison.patch
--    # is also applied):
--    bison
--  ] ++ [
-+  ]
-+  # Only necessary for CVE-2018-18751.patch (unless CVE-2018-18751-bison.patch
-+  # is also applied):
-+  ++ lib.optional allowBisonDependency bison
-+  ++ [
-     # Only necessary for CVE-2018-18751.patch:
-     automake115x
-     autoconf
+```suggestion
+  ];
+
+  preBuild = stdenv.lib.optionalString stdenv.isLinux ''
+    makeFlagsArray+=('XFT_PACKAGE=--cflags={} --libs={-lX11 -lXft}')
+  '';
+```
