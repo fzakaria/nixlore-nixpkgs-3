@@ -1,42 +1,22 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xorg.xwayland: add eglstream support
-Date: Tue, 23 Apr 2019 17:44:41 +0000
-Message-ID: <60100.patch.35f1250bb2e2@nixpkgs.nixlore.dev>
-In-Reply-To: <60100@nixpkgs.nixlore.dev>
-References: <60100@nixpkgs.nixlore.dev>
+Subject: NixOS remote builder with cross compilation
+Date: Tue, 23 Apr 2019 17:53:50 +0000
+Message-ID: <60101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100/commits/35f1250bb2e22801f4fa3189aab3c5c99836cff3
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60101
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index 06f54fd52073..d033f211c3a5 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -1,16 +1,18 @@
--{ stdenv, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config, epoxy, libxslt, libunwind, makeWrapper }:
-+{ stdenv, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config, epoxy, libxslt, libunwind, makeWrapper, egl-wayland }:
- 
- with stdenv.lib;
- 
- xorgserver.overrideAttrs (oldAttrs: {
- 
-   name = "xwayland-${xorgserver.version}";
-+  buildInputs = oldAttrs.buildInputs ++ [ egl-wayland ];
-   propagatedBuildInputs = oldAttrs.propagatedBuildInputs
-     ++ [wayland wayland-protocols epoxy libxslt makeWrapper libunwind];
-   configureFlags = [
-     "--disable-docs"
-     "--disable-devel-docs"
-     "--enable-xwayland"
-+    "--enable-xwayland-eglstream"
-     "--disable-xorg"
-     "--disable-xvfb"
-     "--disable-xnest"
+Is there an established method of using a remote builder with a cross compiler?
+
+I am attempting to run NixOS on a Raspberry Pi using the armv7 architecture, but there is very little software built for it in Hydra so much of the configuration has to be compiled. This compilation process has now been running for three days.
+
+Is there a way to run a builder daemon on my x86_64 system to cross compile to ARM  more quickly?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60101
