@@ -1,13 +1,13 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Tue, 23 Apr 2019 19:32:58 +0000
-Message-ID: <55413.rc277837653@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 20:29:01 +0000
+Message-ID: <55413.rc277857854@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc277777103@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc277777103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277837653
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277857854
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        webVaultEnabled = true;
 > +      } // config; in cfg // optionalAttrs (cfg.webVaultEnabled && !(cfg ? webVaultFolder)) {
 
-The downside of always setting `webVaultFolder` is that it would cause it to be installed even when not being used.
+Ah I see..
