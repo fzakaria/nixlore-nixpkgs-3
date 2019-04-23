@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: Add Python bindings
-Date: Sat, 20 Apr 2019 22:04:22 +0000
-Message-ID: <51900.closed.1555797862@nixpkgs.nixlore.dev>
-In-Reply-To: <51900@nixpkgs.nixlore.dev>
-References: <51900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb.galera: 25.3.24 -> 25.3.26
+Date: Tue, 23 Apr 2019 18:01:24 +0000
+Message-ID: <51902.c485911043@nixpkgs.nixlore.dev>
+In-Reply-To: <51902@nixpkgs.nixlore.dev>
+References: <51902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51900
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51902#issuecomment-485911043
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Update to 25.3.26
