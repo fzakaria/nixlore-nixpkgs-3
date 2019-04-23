@@ -1,47 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_7.compiler-rt: fix typo
-Date: Tue, 23 Apr 2019 05:45:19 +0000
-Message-ID: <60067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_7.compiler-rt: fix typo
+Date: Tue, 23 Apr 2019 05:45:20 +0000
+Message-ID: <60067.patch.640fd927091d@nixpkgs.nixlore.dev>
+In-Reply-To: <60067@nixpkgs.nixlore.dev>
+References: <60067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60067/commits/640fd927091d399062098079c5987cb0693d0d69
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Spotted while updating, although it looks familiar...
-(was this fixed in llvm8 expression but not here, maybe?)
-
-Anyway, I'm not sure immediately how to best test this--
-since builds like
-`pkgsCross.aarch64-multiplatform.llvmPackages_7.compiler-rt`
-encounter errors in the build before getting to this part...
-
-(it probably is best-tested with llvm-based toolchains, yes? :))
-
-Ah, here it is:
-
-d453273fbf86ff1526094a84b01ef8fb9fad98e3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/7/compiler-rt.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60067
-base-commit: 03d6bb52b250d74d096e2286b02c51f595fa90ee
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+index b44ba62ee924..7a6c91fb832b 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     ln -s "$out/lib"/*/* "$out/lib"
+   '' + stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/linux/crtbegin.o
+-    ln -s $out/lib/*/cclang_rt.crtend-*.o $out/lib/linux/crtend.o
++    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/linux/crtend.o
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/linux/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/linux/crtendS.o
+   '';
