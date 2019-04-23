@@ -1,38 +1,47 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "Katharina Fey" <kookie@spacekookie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wireguard: set `networking.firewall.allowedUDPPorts` automatically
-Date: Tue, 23 Apr 2019 21:37:41 +0000
-Message-ID: <60124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wireguard: set `networking.firewall.allowedUDPPorts` automatically
+Date: Tue, 23 Apr 2019 21:37:42 +0000
+Message-ID: <60124.patch.50d62e2c0a70@nixpkgs.nixlore.dev>
+In-Reply-To: <60124@nixpkgs.nixlore.dev>
+References: <60124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60124/commits/50d62e2c0a703c7b7233fd7a20e1134750b6ded8
 X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This changes the wireguard module to automatically add the provided
 `listenPort` for an interface to the list of allowed udp ports in the
 firewall. This means that users don't have to do this themselves when
 configuring a wireguard server.
-It also adjusts the wireguard test to not rely on explicitly-set
-firewall ports
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/60124
-base-commit: 16fe069ef56235ced93c79e832828770bbbd2ef2
+ nixos/modules/services/networking/wireguard.nix | 1 +
+ nixos/tests/wireguard/default.nix               | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 41aff1480a05..e89f86a2d4ec 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -284,6 +284,7 @@ in
+ 
+     systemd.services = mapAttrs' generateUnit cfg.interfaces;
+ 
++    networking.firewall.allowedUDPPorts = filter (i: i != null) (mapAttrsToList (name: values: values.listenPort) cfg.interfaces);
+   };
+ 
+ }
+diff --git a/nixos/tests/wireguard/default.nix b/nixos/tests/wireguard/default.nix
+index b0797b963235..d4a88da3b620 100644
+--- a/nixos/tests/wireguard/default.nix
++++ b/nixos/tests/wireguard/default.nix
+@@ -28,7 +28,6 @@ import ../make-test.nix ({ pkgs, ...} : {
+         };
+       };
+ 
+-      networking.firewall.allowedUDPPorts = [ 23542 ];
+       networking.wireguard.interfaces.wg0 = {
+         ips = [ "10.23.42.1/32" "fc00::1/128" ];
+         listenPort = 23542;
