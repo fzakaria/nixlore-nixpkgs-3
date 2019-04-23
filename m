@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Tue, 23 Apr 2019 16:57:24 +0000
-Message-ID: <55413.rc277777103@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 17:02:03 +0000
+Message-ID: <55413.rc277779050@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.patch.ef1a43030bb1@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.patch.ef1a43030bb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277777103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277779050
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,130 @@
 > [...]
 > +
-> +        The available configuration options can be found in the environment template file:
-> +        https://github.com/dani-garcia/bitwarden_rs/blob/1.8.0/.env.template
-> +      '';
-> +      apply = config: let cfg = {
-> +        dataFolder = "/var/lib/bitwarden_rs";
-> +        webVaultEnabled = true;
-> +      } // config; in cfg // optionalAttrs (cfg.webVaultEnabled && !(cfg ? webVaultFolder)) {
+> +    config = mkOption {
+> +      type = attrsOf (nullOr (either (either bool int) str));
+> +      default = {};
+> +      example = literalExample ''
+> +        {
+> +          signupsAllowed = true;
+> +          domain = https://example.com;
 
-This sure is a bit ugly, I'll give it a go to simplify this.
+The domain option here would work really well as a separate option.
