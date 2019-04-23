@@ -1,39 +1,43 @@
-From: "Dan Elkouby" <streetwalkermc@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: use fullchain.pem for ssl_trusted_certificate
-Date: Tue, 23 Apr 2019 09:45:59 +0000
-Message-ID: <60081.patch.83c9b6ee3917@nixpkgs.nixlore.dev>
-In-Reply-To: <60081@nixpkgs.nixlore.dev>
-References: <60081@nixpkgs.nixlore.dev>
+Subject: Pantheon session crash after lock or suspend with multi-monitors
+Date: Tue, 23 Apr 2019 09:57:46 +0000
+Message-ID: <60082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60081/commits/83c9b6ee391785648956aec5af8aa4cec382d433
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some ACME clients do not generate full.pem, which is the same as
-fullchain.pem + the certificate key (key.pem), which is not necessary
-for verifying OCSP staples.
----
- nixos/modules/services/web-servers/nginx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 3a154ab75ba9..c486d6c8613b 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -16,11 +16,11 @@ let
-     } // (optionalAttrs vhostConfig.enableACME {
-       sslCertificate = "${acmeDirectory}/${serverName}/fullchain.pem";
-       sslCertificateKey = "${acmeDirectory}/${serverName}/key.pem";
--      sslTrustedCertificate = "${acmeDirectory}/${serverName}/full.pem";
-+      sslTrustedCertificate = "${acmeDirectory}/${serverName}/fullchain.pem";
-     }) // (optionalAttrs (vhostConfig.useACMEHost != null) {
-       sslCertificate = "${acmeDirectory}/${vhostConfig.useACMEHost}/fullchain.pem";
-       sslCertificateKey = "${acmeDirectory}/${vhostConfig.useACMEHost}/key.pem";
--      sslTrustedCertificate = "${acmeDirectory}/${vhostConfig.useACMEHost}/full.pem";
-+      sslTrustedCertificate = "${acmeDirectory}/${vhostConfig.useACMEHost}/fullchain.pem";
-     })
-   ) cfg.virtualHosts;
-   enableIPv6 = config.networking.enableIPv6;
+I have this problem on a Lenovo Thinkpad L470, but not on a Thinkpad X230 or custom gaming PC.
+I had issues with X11 sessions before on this device, see https://github.com/NixOS/nixpkgs/issues/44344.
+
+See the log full of errors: https://gist.github.com/davidak/d2de7f9ef515755db76f3b61b102b664
+
+And video: https://peertube.social/videos/watch/2c9d8be7-3adb-48ae-a874-799fd9804dd2
+
+cc @worldofpeace 
+
+### Steps to reproduce
+
+1. lock or suspend session
+2. when locked, the screen get on again after 2 seconds
+3. you login again, screen get black shortly and login screen is shown again
+3. i can't type in password field, only click on "login" without password. it is wrong obviously
+4. then i can type in a password again and get a new session. my former session is crashed
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.36, NixOS, 19.03.172312.330b9fac600 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.172312.330b9fac600, nixos-hardware, nixos-unstable-19.09pre176329.d2602779281"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60082
