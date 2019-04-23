@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "plchldr" <plchldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_7.compiler-rt: fix typo
-Date: Tue, 23 Apr 2019 06:54:06 +0000
-Message-ID: <60067.merged.1556002446@nixpkgs.nixlore.dev>
-In-Reply-To: <60067@nixpkgs.nixlore.dev>
-References: <60067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtl8821au: update for Linux 5.0
+Date: Tue, 23 Apr 2019 07:18:56 +0000
+Message-ID: <60072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60067
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60072
+X-GitHub-Login: plchldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 640fd927091d399062098079c5987cb0693d0d69.
+I've upgraded to NixOS 19.03 and this was the only issue.
+This change is simple enough, but the lack of a version change upstream puts this in the same spot as the [rtl8814au driver](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/rtl8814au/default.nix). The nixpkgs manual doesn't seem to contain a policy for this - is it even a problem?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60072
+base-commit: 0a4cd28f84ed85eec38b0fc53f2b2079a13da2f2
