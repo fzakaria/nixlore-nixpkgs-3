@@ -1,21 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh: 0.8.5 -> 0.8.7
-Date: Tue, 23 Apr 2019 05:36:32 +0000
-Message-ID: <58307.c485650497@nixpkgs.nixlore.dev>
-In-Reply-To: <58307@nixpkgs.nixlore.dev>
-References: <58307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Customizable fsType for make-disk-image
+Date: Tue, 23 Apr 2019 11:54:34 +0000
+Message-ID: <58279.c485771230@nixpkgs.nixlore.dev>
+In-Reply-To: <58279@nixpkgs.nixlore.dev>
+References: <58279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58307#issuecomment-485650497
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58279#issuecomment-485771230
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [3822b1d](https://github.com/NixOS/nixpkgs/commit/3822b1d248ceb6c4417550199102ddf402418bff) is an easy workaround, but hopefully we can come up with something better? :).
+Eh... May I have some feedback? :sweat_smile: 
 
-`nix path-info` before and after
-* 31.2M
-* 31.3M
-
-You tell me :smile:
+The motivation is that I noticed the expression of building raw disk images is not generic over filesystem types and I would like to make this generic over implementation of filesystem.
