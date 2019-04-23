@@ -1,48 +1,42 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnome3.mutter: add wayland eglstream support
-Date: Tue, 23 Apr 2019 17:44:40 +0000
-Message-ID: <60100.patch.2f62281bef10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xorg.xwayland: add eglstream support
+Date: Tue, 23 Apr 2019 17:44:41 +0000
+Message-ID: <60100.patch.35f1250bb2e2@nixpkgs.nixlore.dev>
 In-Reply-To: <60100@nixpkgs.nixlore.dev>
 References: <60100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100/commits/2f62281bef103c48d4d801c43f36f91a298fcfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100/commits/35f1250bb2e22801f4fa3189aab3c5c99836cff3
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make it possible to launch wayland sessions using nvidia hardware.
 ---
- pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/servers/x11/xorg/xwayland.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 2c305f002fd5..80fa4ac999e8 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -7,6 +7,7 @@
- , xorgserver
- , python3
- , wrapGAppsHook
-+, egl-wayland
- }:
+diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+index 06f54fd52073..d033f211c3a5 100644
+--- a/pkgs/servers/x11/xorg/xwayland.nix
++++ b/pkgs/servers/x11/xorg/xwayland.nix
+@@ -1,16 +1,18 @@
+-{ stdenv, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config, epoxy, libxslt, libunwind, makeWrapper }:
++{ stdenv, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config, epoxy, libxslt, libunwind, makeWrapper, egl-wayland }:
  
- stdenv.mkDerivation rec {
-@@ -20,6 +21,8 @@ stdenv.mkDerivation rec {
+ with stdenv.lib;
  
-   mesonFlags = [
-     "-Dxwayland-path=${xwayland}/bin/Xwayland"
-+    "-Dwayland_eglstream=true"
-+    "-Degl_device=true"
-   ];
+ xorgserver.overrideAttrs (oldAttrs: {
  
-   propagatedBuildInputs = [
-@@ -45,6 +48,7 @@ stdenv.mkDerivation rec {
-     libcanberra-gtk3 zenity xkeyboard_config libxkbfile
-     libxkbcommon pipewire xwayland
-     gnome-settings-daemon
-+    egl-wayland
-   ];
- 
-   patches = [
+   name = "xwayland-${xorgserver.version}";
++  buildInputs = oldAttrs.buildInputs ++ [ egl-wayland ];
+   propagatedBuildInputs = oldAttrs.propagatedBuildInputs
+     ++ [wayland wayland-protocols epoxy libxslt makeWrapper libunwind];
+   configureFlags = [
+     "--disable-docs"
+     "--disable-devel-docs"
+     "--enable-xwayland"
++    "--enable-xwayland-eglstream"
+     "--disable-xorg"
+     "--disable-xvfb"
+     "--disable-xnest"
