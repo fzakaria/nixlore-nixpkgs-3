@@ -1,22 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: 1.16.0 -> 1.18.0
-Date: Tue, 23 Apr 2019 04:42:17 +0000
-Message-ID: <60060.rc277516001@nixpkgs.nixlore.dev>
-In-Reply-To: <60060.rc277510601@nixpkgs.nixlore.dev>
-References: <60060@nixpkgs.nixlore.dev> <60060.rc277510601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome 3.32.1 staging updates
+Date: Tue, 23 Apr 2019 04:47:55 +0000
+Message-ID: <60056.c485642091@nixpkgs.nixlore.dev>
+In-Reply-To: <60056@nixpkgs.nixlore.dev>
+References: <60056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60060#discussion_r277516001
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60056#issuecomment-485642091
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/fix-paths.patch b/pkgs/tools/networking/network-manager/fix-paths.patch
-> @@ -63,4 +65,3 @@
->   	g_ptr_array_add (argv, "--use-blacklist");
->   	g_ptr_array_add (argv, (char *) arg1);
->   
-> - 	va_start (ap, arg1);
-
-Ah, this caught my eye too. But then I realized that this is a line removed from the existing patch, rather than a new diff within this patch dictating that `va_start ...` should be removed from the target file -- so as long as this patch applies, the patch is semantically the same as before.
+Ah. `builder for '/nix/store/rwnkwwsgmdyn1giz30w5dm5jvr08wdwy-libuv-1.27.0.drv' failed with exit code 2`
