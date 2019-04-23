@@ -1,17 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tedicross: init at 0.8.7
-Date: Tue, 23 Apr 2019 19:19:01 +0000
-Message-ID: <58096.c485938924@nixpkgs.nixlore.dev>
-In-Reply-To: <58096@nixpkgs.nixlore.dev>
-References: <58096@nixpkgs.nixlore.dev>
+Subject: Re: ghidraDev misc issues (WIP)
+Date: Tue, 23 Apr 2019 20:19:11 +0000
+Message-ID: <58382.c485958685@nixpkgs.nixlore.dev>
+In-Reply-To: <58382@nixpkgs.nixlore.dev>
+References: <58382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096#issuecomment-485938924
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58382#issuecomment-485958685
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amended PR to init at 0.8.7 instead of 0.8.5.
-
-@GrahamcOfBorg build nodePackages.tedicross
+I seem to have successfully made a working plugin system, I should be filing  a PR in the coming days.
