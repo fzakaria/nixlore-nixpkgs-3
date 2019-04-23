@@ -1,15 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
-Date: Tue, 23 Apr 2019 14:49:44 +0000
-Message-ID: <60082.c485836358@nixpkgs.nixlore.dev>
-In-Reply-To: <60082@nixpkgs.nixlore.dev>
-References: <60082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.asyncssh: 1.15.1 -> 1.16.1
+Date: Tue, 23 Apr 2019 15:01:17 +0000
+Message-ID: <60096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-485836358
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60096
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a `Intel Corporation HD Graphics 620 (rev 02)` too.
+https://github.com/ronf/asyncssh/blob/master/docs/changes.rst#release-1161-30-mar-2019
+
+###### Motivation for this change
+Been waiting forever to pr this :rofl:
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60096
+base-commit: 7488a367af199dc61992bdd3451a4016bb0f0f5f
