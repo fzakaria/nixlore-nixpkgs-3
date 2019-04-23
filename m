@@ -1,17 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: fix broken service, as well as some improvements
-Date: Tue, 23 Apr 2019 10:58:37 +0000
-Message-ID: <60019.c485755607@nixpkgs.nixlore.dev>
-In-Reply-To: <60019@nixpkgs.nixlore.dev>
-References: <60019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Tue, 23 Apr 2019 11:16:19 +0000
+Message-ID: <60035.c485760488@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60019#issuecomment-485755607
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485760488
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aanderse would you be up to adding something to the 19.09 changelog docs?
+Eep, sorry!
 
-Sure I'll get to it later today. Given this is broken in 19.03 is the plan still to backport? If so is the 19.09 release notes the most appropriate place?
+https://github.com/dtzWill/nixpkgs/commit/ca173a30bf054931dbd469724d9ff69afa930a0e
+
+And not sure what problem you're seeing, I found I needed to disable fb
+support w/19.03.90 (19.04rc2?):
+(hopefully this was fixed and is not needed!)
+
+https://github.com/dtzWill/nixpkgs/commit/7d9d45aea1bab86239426e9c3a9993a2f14c8960
+
+Investigating, sorry! :)
+
+On Tue, 23 Apr 2019 02:00:47 -0700, Paul TREHIOU <notifications@github.com> wrote:
+> I added qtnetworkauth but `kdepim-runtime` is still not compiling (see the PR description)
+>
+> --
+> You are receiving this because you were mentioned.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485714500Non-text part: text/html
