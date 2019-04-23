@@ -1,15 +1,15 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx shouldn't use full.pem for ssl_trusted_certificate
-Date: Tue, 23 Apr 2019 09:27:49 +0000
-Message-ID: <53493.c485725375@nixpkgs.nixlore.dev>
-In-Reply-To: <53493@nixpkgs.nixlore.dev>
-References: <53493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
+Date: Tue, 23 Apr 2019 14:06:16 +0000
+Message-ID: <53120.c485817978@nixpkgs.nixlore.dev>
+In-Reply-To: <53120@nixpkgs.nixlore.dev>
+References: <53120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53493#issuecomment-485725375
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#issuecomment-485817978
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, that's a trivial change. I'll take a look in a moment.
+@flokli I've not been able to, no. Sorry. :/
