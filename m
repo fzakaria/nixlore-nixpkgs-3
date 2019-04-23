@@ -1,21 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardened: option to use hardened-malloc systemwide
-Date: Tue, 23 Apr 2019 22:37:47 +0000
-Message-ID: <59955.c486000039@nixpkgs.nixlore.dev>
-In-Reply-To: <59955@nixpkgs.nixlore.dev>
-References: <59955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appleseed: 1.9.0-beta -> 2.0.5-beta (fixes build)
+Date: Tue, 23 Apr 2019 22:40:47 +0000
+Message-ID: <59933.c486000712@nixpkgs.nixlore.dev>
+In-Reply-To: <59933@nixpkgs.nixlore.dev>
+References: <59933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59955#issuecomment-486000039
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59933#issuecomment-486000712
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's pretty awful ...
-
-Besides wrappers, another alternative is to use `/etc/ld-nix.so.preload` but that is last in the preload order.
-
-I feel like it should be possible to patch `ld.so` somehow specifically to support mandatory overrides for things like hardened allocators but that seems like a more ambitious undertaking & not sure if enough people care about this to make it worth it.
-
-I'll probably polish the malloc module & submit a PR for it soonish.
+Fixed. Thanks for giving it a check.
