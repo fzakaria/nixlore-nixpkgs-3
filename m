@@ -1,13 +1,13 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome3.gnome-settings-daemon: fix #14168
-Date: Tue, 23 Apr 2019 13:46:36 +0000
-Message-ID: <57620.rc277684954@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 14:08:34 +0000
+Message-ID: <57620.rc277696864@nixpkgs.nixlore.dev>
 In-Reply-To: <57620.rc277422833@nixpkgs.nixlore.dev>
 References: <57620@nixpkgs.nixlore.dev> <57620.rc277422833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57620#discussion_r277684954
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57620#discussion_r277696864
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir $out/bin
 > +    ln -s $out/libexec/gsd-backlight-helper $out/bin/gsd-backlight-helper
 
-Could `pathsToLink = [ "/libexec/gsd-backlight-helper" ];` in `gnome-settings-daemon.nix` work? Seems somewhat cleaner to me, though not a big deal.
+Yeah thought of that too. It'd be cleaner but I don't see it happening soon where `gnome-settings-daemon` wouldn't be in `environment.systemPackages`. (thusly needing that).
