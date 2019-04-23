@@ -1,44 +1,51 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Max Wittig" <max.wittig@siemens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab-runner: 11.8.0 -> 11.9.2 (release branch)
-Date: Tue, 23 Apr 2019 08:40:12 +0000
-Message-ID: <60078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab-runner: 11.8.0 -> 11.9.0
+Date: Tue, 23 Apr 2019 08:40:13 +0000
+Message-ID: <60078.patch.30184968d5d7@nixpkgs.nixlore.dev>
+In-Reply-To: <60078@nixpkgs.nixlore.dev>
+References: <60078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60078/commits/30184968d5d782003f9992a29bde795a9dafa2ad
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-GitLab 11.10-rc has recently been deployed to gitlab.com and it breaks `gitlab-runner < 11.9`. This PR cherry-picks commits from `master` that upgrade `gitlab-runner`.
-
-More details:
-
-* https://gitlab.com/gitlab-org/gitlab-ee/issues/11122#why-this-happens
-* They have temporarily disabled this feature after runners started failing, but they re-enabled it yesterday, so now runners < 11.9 are failing again.
-
-Keywords: “Your runner is outdated, please upgrade your runner”, “detached”.
-
-@bachp @zimbatm
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60078
-base-commit: 19cb786b9aa975360a5b8d49d146f14cf11c450a
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index f44e76c0b8e5..aa262fd54952 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
+ 
+ let
+-  version = "11.8.0";
++  version = "11.9.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "1g9r0ny25r4iv7m5jf8fbfak4rhlcz7mm3x7mwwpmiyhnjbwz08s";
++    sha256 = "1la4pkf8xp5h75dlvb6w7ijczrnci3bmbl77h3y4jicz555jjir3";
+   };
+ 
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "07xg46dl2d0scb7hqn5gcg3g4icr28z03n3q2rgqckn4782ha2s1";
++    sha256 = "1axn34aqa17yk2c2vy73fb8ab3nc3021dzj0vk95qificlmj3par";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "0jvhlcxlxpam2hr9gh0zcjgl04is3rm0lkm94v4m6wk9yxknx3wp";
++    sha256 = "1b4r83glx0n3l060k33s397dw5dpajlxb880yzwsb11hvc6cs39h";
+   };
+ 
+   patches = [ ./fix-shell-path.patch ];
