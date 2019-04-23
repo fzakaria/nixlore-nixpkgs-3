@@ -1,37 +1,22 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cmd2: 0.9.11 -> 0.9.12
-Date: Tue, 23 Apr 2019 04:39:31 +0000
-Message-ID: <60066.patch.dabf78fe0f10@nixpkgs.nixlore.dev>
-In-Reply-To: <60066@nixpkgs.nixlore.dev>
-References: <60066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.16.0 -> 1.18.0
+Date: Tue, 23 Apr 2019 04:42:17 +0000
+Message-ID: <60060.rc277516001@nixpkgs.nixlore.dev>
+In-Reply-To: <60060.rc277510601@nixpkgs.nixlore.dev>
+References: <60060@nixpkgs.nixlore.dev> <60060.rc277510601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60066/commits/dabf78fe0f10c064e653e0fcdddfc8343f82cb33
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60060#discussion_r277516001
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-cmd2/cmd2/blob/master/CHANGELOG.md
----
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/network-manager/fix-paths.patch b/pkgs/tools/networking/network-manager/fix-paths.patch
+> @@ -63,4 +65,3 @@
+>   	g_ptr_array_add (argv, "--use-blacklist");
+>   	g_ptr_array_add (argv, (char *) arg1);
+>   
+> - 	va_start (ap, arg1);
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index 5751d62b9fce..3b76de33ce75 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
- buildPythonPackage rec {
-   pname = "cmd2";
--  version = "0.9.11";
-+  version = "0.9.12";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0hjj587dwnl5767wbl875vglvdr1f5z5jzb5wliip78lbyq3b8rl";
-+    sha256 = "14pyvihikml1z7q21q9cvdfxvvlf8lhbaasj05hpiq6fjyvd7zsc";
-   };
- 
-   LC_ALL="en_US.UTF-8";
+Ah, this caught my eye too. But then I realized that this is a line removed from the existing patch, rather than a new diff within this patch dictating that `va_start ...` should be removed from the target file -- so as long as this patch applies, the patch is semantically the same as before.
