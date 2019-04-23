@@ -1,24 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages: add prefix 'php-' to packages
-Date: Tue, 23 Apr 2019 20:48:52 +0000
-Message-ID: <60099.r229788238@nixpkgs.nixlore.dev>
-In-Reply-To: <60099@nixpkgs.nixlore.dev>
-References: <60099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordgrinder: Fix build
+Date: Tue, 23 Apr 2019 20:54:43 +0000
+Message-ID: <60122.rc277867537@nixpkgs.nixlore.dev>
+In-Reply-To: <60122.rc277859910@nixpkgs.nixlore.dev>
+References: <60122@nixpkgs.nixlore.dev> <60122.rc277859910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60099#pullrequestreview-229788238
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60122#discussion_r277867537
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+> @@ -41,8 +41,6 @@ stdenv.mkDerivation rec {
+>    # Binaries look for LuaFileSystem library (lfs.so) at runtime
+>    postInstall = ''
+>      wrapProgram $out/bin/wordgrinder --set LUA_CPATH "${lua52Packages.luafilesystem}/lib/lua/5.2/lfs.so";
+> -  '' + stdenv.lib.optionalString stdenv.isLinux ''
+> -    wrapProgram $out/bin/xwordgrinder --set LUA_CPATH "${lua52Packages.luafilesystem}/lib/lua/5.2/lfs.so";
 
+with the suggested change:
+
+```$ nix-build pkgs/top-level --arg localSystem '{ system = builtins.currentSystem; }' --arg crossSystem null -A wordgrinder --show-trace
+error: while evaluating the attribute 'preBuild' of the derivation 'wordgrinder-0.7.2' at /pkgs/applications/office/wordgrinder/default.nix:5:3:
+cannot coerce a function to a string, at /pkgs/applications/office/wordgrinder/default.nix:5:3
 ```
-/nix/store/v27xvvrmassl2d6l6l4a6jqav500mvb6-php-psysh-0.9.9
-/nix/store/ga0aghvr9yzyiphb6nkn216ivhq5x4fb-php-phpstan-0.11.5
-```
-
-@Izorkin so did these 2 packages just get missed in the last PR it looks like? So all packages are renamed now? LGTM :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
