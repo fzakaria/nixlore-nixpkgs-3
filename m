@@ -1,15 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs-with-appliance: Add package for libguesfs containing libguestfs appliances
-Date: Tue, 23 Apr 2019 18:27:26 +0000
-Message-ID: <60024.merged.1556044046@nixpkgs.nixlore.dev>
-In-Reply-To: <60024@nixpkgs.nixlore.dev>
-References: <60024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parity: 2.3 -> 2.4
+Date: Tue, 23 Apr 2019 18:29:38 +0000
+Message-ID: <59826.r229723230@nixpkgs.nixlore.dev>
+In-Reply-To: <59826@nixpkgs.nixlore.dev>
+References: <59826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60024
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59826#pullrequestreview-229723230
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe054079fdbbbcbaa60ec09af366f6e957132ed0.
+Approved.
+
+Local nix-review on NixOS is successful.
+
+```bash
+$ ./results/altcoins.parity/bin/parity --version
+Parity Ethereum
+  version Parity-Ethereum/v2.4.5-unstable/x86_64-linux-gnu/rustc1.34.0
+
+$ ./results/altcoins.parity-beta/bin/parity --version
+Parity Ethereum
+  version Parity-Ethereum/v2.5.0-unstable/x86_64-linux-gnu/rustc1.34.0
+```
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
