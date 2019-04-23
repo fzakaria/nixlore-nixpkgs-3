@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] mate: 1.20 -> 1.22
-Date: Tue, 23 Apr 2019 00:13:09 +0000
-Message-ID: <59966.c485595603@nixpkgs.nixlore.dev>
-In-Reply-To: <59966@nixpkgs.nixlore.dev>
-References: <59966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kipi-plugins: 5.9.0 -> 5.9.1, build from dedicated tarball
+Date: Tue, 23 Apr 2019 00:16:35 +0000
+Message-ID: <60039.r229303305@nixpkgs.nixlore.dev>
+In-Reply-To: <60039@nixpkgs.nixlore.dev>
+References: <60039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966#issuecomment-485595603
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60039#pullrequestreview-229303305
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently kio-extras fails to build on master (https://hydra.nixos.org/job/nixpkgs/trunk/kdeApplications.kio-extras.x86_64-linux), and `services.xserver.desktopEnvironment.mate.enable` depends on it, so trying to test it with this option enabled fails. Would be a good idea to fix kio-extras.
+Approved.
 
-I am not seeing how MATE depends on `kio-extras`. What depends on it seems to be `plasma5`.
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
