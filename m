@@ -1,35 +1,46 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind: 3.14.0 -> 3.15.0
-Date: Tue, 23 Apr 2019 12:47:15 +0000
-Message-ID: <60091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind: 3.14.0 -> 3.15.0
+Date: Tue, 23 Apr 2019 12:47:16 +0000
+Message-ID: <60091.patch.7fc6c95b8f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <60091@nixpkgs.nixlore.dev>
+References: <60091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60091/commits/7fc6c95b8f7a3ddb1f990df6c8931da10d7ec450
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://sourceforge.net/p/valgrind/mailman/message/36642596/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/valgrind/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60091
-base-commit: 95373d6327227677876e47aeb735d81cf8e354ee
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index 78f40913eb5f..7c4b36a6ee85 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -1,18 +1,15 @@
+-{ stdenv, fetchurl, perl, gdb, llvm, cctools, xnu, bootstrap_cmds, autoreconfHook }:
++{ stdenv, fetchurl, perl, gdb, llvm, cctools, xnu, bootstrap_cmds }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "valgrind-3.14.0";
++  name = "valgrind-3.15.0";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/pub/valgrind/${name}.tar.bz2";
+-    sha256 = "19ds42jwd89zrsjb94g7gizkkzipn8xik3xykrpcqxylxyzi2z03";
++    sha256 = "1ccawxrni8brcvwhygy12iprkvz409hbr9xkk1bd03gnm2fplz21";
+   };
+ 
+-  # autoreconfHook is needed to pick up patching of Makefile.am
+-  # Remove when the patch no longer applies.
+-  patches = [ ./coregrind-makefile-race.patch ];
+   # Perl is needed for `cg_annotate'.
+-  nativeBuildInputs = [ autoreconfHook perl ];
++  nativeBuildInputs = [ perl ];
+ 
+   outputs = [ "out" "dev" "man" "doc" ];
+ 
