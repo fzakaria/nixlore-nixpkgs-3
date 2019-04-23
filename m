@@ -1,15 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.30.6 -> 0.30.8
-Date: Tue, 23 Apr 2019 03:38:06 +0000
-Message-ID: <60051.merged.1555990686@nixpkgs.nixlore.dev>
-In-Reply-To: <60051@nixpkgs.nixlore.dev>
-References: <60051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sl: use appropriate compiler
+Date: Tue, 23 Apr 2019 04:25:18 +0000
+Message-ID: <60023.c485638609@nixpkgs.nixlore.dev>
+In-Reply-To: <60023@nixpkgs.nixlore.dev>
+References: <60023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60051
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60023#issuecomment-485638609
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03d6bb52b250d74d096e2286b02c51f595fa90ee.
+Apologies for breaking it - it was fine on NixOS.
+
+Maybe we should either add a comment or do 
+```
+makeFlags = [] ++ lib.optional stdenv.isDarwin "CC:=$(CC)";
+```
+?
+
+This way we make it clear to the next person who comes along.
