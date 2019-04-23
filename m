@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Tue, 23 Apr 2019 21:17:56 +0000
-Message-ID: <55413.rc277875878@nixpkgs.nixlore.dev>
-In-Reply-To: <55413.patch.ef1a43030bb1@nixpkgs.nixlore.dev>
-References: <55413@nixpkgs.nixlore.dev> <55413.patch.ef1a43030bb1@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 21:44:10 +0000
+Message-ID: <55413.rc277884489@nixpkgs.nixlore.dev>
+In-Reply-To: <55413.rc277875878@nixpkgs.nixlore.dev>
+References: <55413@nixpkgs.nixlore.dev> <55413.rc277875878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277875878
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277884489
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +      apply = config: config // optionalAttrs (config.webVaultEnabled && !(config ? webVaultFolder)) {
 
-Oh, I suggested to flip this around like `optionalAttrs config.webVaultEnabled { ... } // config`. Is there a reason this didn't work? I'm pretty sure it should.
+Agreed, that would be better, less code and it better conveys that it is a default. I have updated it.
