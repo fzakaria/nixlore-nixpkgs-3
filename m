@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Tue, 23 Apr 2019 07:17:22 +0000
-Message-ID: <60035.c485674072@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.7.0 -> 1.8.0
+Date: Tue, 23 Apr 2019 07:35:39 +0000
+Message-ID: <59715.merged.1556004939@nixpkgs.nixlore.dev>
+In-Reply-To: <59715@nixpkgs.nixlore.dev>
+References: <59715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-485674072
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59715
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package `qtnetworkauth` does not exist? Did you just missed to commit the module?
+Merged into master as f09a13899dbd767ba0602309b21f4b8926e7e059.
