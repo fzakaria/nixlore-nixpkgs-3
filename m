@@ -1,13 +1,13 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Tue, 23 Apr 2019 03:26:30 +0000
-Message-ID: <55413.rc277507015@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 03:39:29 +0000
+Message-ID: <55413.rc277508573@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc277467636@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc277467636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277507015
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277508573
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  }
 
-Given that people would have to write their own services to use the packages, I thought it would be best to at least try to see how much effort changing it would be. Does the modified module match with what you intended with the RFC? I am not confident about the `enableWebVault`, `enableWebsocket`, and `dataFolder` options, whether they should be options or part of the config option.
+Oh wow, very nice! Other than a few nitpicks this looks great!
