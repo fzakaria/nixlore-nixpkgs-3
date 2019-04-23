@@ -1,35 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvm7: drop patch included (and is the primary motivation for 7.1.0)
-Date: Tue, 23 Apr 2019 05:50:08 +0000
-Message-ID: <60068.patch.6c140d1a9a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <60068@nixpkgs.nixlore.dev>
-References: <60068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-packr: init at 1.13.7
+Date: Tue, 23 Apr 2019 05:51:34 +0000
+Message-ID: <60069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60068/commits/6c140d1a9a6bdc90d94b740aa598a651f5495b72
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60069
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/7/llvm.nix | 6 ------
- 1 file changed, 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index cd96a7098ba0..dcf3a38ec1be 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -53,12 +53,6 @@ in stdenv.mkDerivation (rec {
-   propagatedBuildInputs = [ ncurses zlib ];
- 
-   patches = [
--    # https://bugs.llvm.org/show_bug.cgi?id=39427
--    # https://github.com/NixOS/nixpkgs/issues/54370
--    (fetchpatch {
--      url = "https://github.com/llvm-mirror/llvm/commit/57567def148f387153a8149fb590bd39b1b006a1.patch";
--      sha256 = "1w1xg5pxpc6cals1nf5j5k4p6qi8lcrpvn0paxc86m415i79xmcg";
--    })
-     # backport, fix building rust crates with lto
-     (fetchpatch {
-       url = "https://github.com/llvm-mirror/llvm/commit/da1fb72bb305d6bc1f3899d541414146934bf80f.patch";
+Breaking up  #53691 into nice commits / PRs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60069
+base-commit: 03d6bb52b250d74d096e2286b02c51f595fa90ee
