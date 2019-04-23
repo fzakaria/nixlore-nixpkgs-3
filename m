@@ -1,29 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parity: 2.3 -> 2.4
-Date: Tue, 23 Apr 2019 18:29:38 +0000
-Message-ID: <59826.r229723230@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 18:30:44 +0000
+Message-ID: <59826.merged.1556044244@nixpkgs.nixlore.dev>
 In-Reply-To: <59826@nixpkgs.nixlore.dev>
 References: <59826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59826#pullrequestreview-229723230
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59826
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Local nix-review on NixOS is successful.
-
-```bash
-$ ./results/altcoins.parity/bin/parity --version
-Parity Ethereum
-  version Parity-Ethereum/v2.4.5-unstable/x86_64-linux-gnu/rustc1.34.0
-
-$ ./results/altcoins.parity-beta/bin/parity --version
-Parity Ethereum
-  version Parity-Ethereum/v2.5.0-unstable/x86_64-linux-gnu/rustc1.34.0
-```
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 61e2c7b02945d5285eb3952837e8d47a589b2cc5.
