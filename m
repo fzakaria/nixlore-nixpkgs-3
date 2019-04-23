@@ -1,31 +1,51 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/icingaweb2: Fix environment.etc assignment
-Date: Tue, 23 Apr 2019 12:06:10 +0000
-Message-ID: <60087.patch.5fbf3067607e@nixpkgs.nixlore.dev>
-In-Reply-To: <60087@nixpkgs.nixlore.dev>
-References: <60087@nixpkgs.nixlore.dev>
+Subject: It's not clear how to enable core dumps
+Date: Tue, 23 Apr 2019 12:25:53 +0000
+Message-ID: <60088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60087/commits/5fbf3067607ea85240987a7238fe69150c45508c
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60088
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
-index 644aad82df2c..910e1d937bf3 100644
---- a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
-+++ b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
-@@ -215,7 +215,7 @@ in {
- 
-     # /etc/icingaweb2
-     environment.etc = let
--      doModule = name: optionalAttrs (cfg.modules."${name}".enable) (nameValuePair "icingaweb2/enabledModules/${name}" { source = "${pkgs.icingaweb2}/modules/${name}"; });
-+      doModule = name: optionalAttrs (cfg.modules."${name}".enable) { "icingaweb2/enabledModules/${name}".source = "${pkgs.icingaweb2}/modules/${name}"; };
-     in {}
-       # Module packages
-       // (mapAttrs' (k: v: nameValuePair "icingaweb2/enabledModules/${k}" { source = v; }) cfg.modulePackages)
+In best case `systemd.coredump.enable = true;` would be enough.
+
+But the description says: "Note that this alone is not enough to enable core dumps."
+
+https://nixos.org/nixos/options.html#coredump
+
+So when it's not possible to extend this option, please add a section to the manual with detailed instructions and code.
+
+I tried this, but `coredumpctl` still shows no coredumps. But i'm not sure it should.
+
+```
+  # enable core dumps
+  systemd.coredump.enable = true;
+  security.pam.loginLimits = [
+    { domain = "*"; item = "core"; type = "soft"; value = "unlimited"; }
+  ];
+  systemd.extraConfig = "DefaultLimitCORE=1000000";
+```
+
+I have rebootet after the rebuild.
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.36, NixOS, 19.03.172312.330b9fac600 (Koi)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.172312.330b9fac600, nixos-hardware, nixos-unstable-19.09pre176329.d2602779281"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60088
