@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] mate: 1.20 -> 1.22
-Date: Tue, 23 Apr 2019 00:59:30 +0000
-Message-ID: <59966.c485603085@nixpkgs.nixlore.dev>
-In-Reply-To: <59966@nixpkgs.nixlore.dev>
-References: <59966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: fix broken service, as well as some improvements
+Date: Tue, 23 Apr 2019 01:09:11 +0000
+Message-ID: <60019.c485604778@nixpkgs.nixlore.dev>
+In-Reply-To: <60019@nixpkgs.nixlore.dev>
+References: <60019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59966#issuecomment-485603085
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60019#issuecomment-485604778
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I'm stupid, I used the `demo.nix` profile, which apparently sets `plasma5.enable = true`. Sorry! I'll try again without this.
+> I think we might want some `mkRemovedOptionModule` here. There might still be some users who update from older releases who use this service, and it's good practice to not remove options without adding one of those.
+
+Fair. Addressed in latest commit.
