@@ -1,112 +1,48 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] egl-wayland: init at 1.1.2
-Date: Tue, 23 Apr 2019 17:44:39 +0000
-Message-ID: <60100.patch.bccb6aeac53d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnome3.mutter: add wayland eglstream support
+Date: Tue, 23 Apr 2019 17:44:40 +0000
+Message-ID: <60100.patch.2f62281bef10@nixpkgs.nixlore.dev>
 In-Reply-To: <60100@nixpkgs.nixlore.dev>
 References: <60100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100/commits/bccb6aeac53de58dcf366bfb62a7cf03b125b6e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100/commits/2f62281bef103c48d4d801c43f36f91a298fcfe0
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This should make it possible to launch wayland sessions using nvidia hardware.
 ---
- .../libraries/egl-wayland/default.nix         | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/libraries/egl-wayland/default.nix
+ pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
-new file mode 100644
-index 000000000000..ac0b8ff7828a
---- /dev/null
-+++ b/pkgs/development/libraries/egl-wayland/default.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkgconfig
-+, meson
-+, ninja
-+, libX11
-+, mesa
-+, wayland
-+}:
-+
-+let
-+  eglexternalplatform = stdenv.mkDerivation {
-+    pname = "eglexternalplatform";
-+    version = "1.1";
-+
-+    src = fetchFromGitHub {
-+      owner = "Nvidia";
-+      repo = "eglexternalplatform";
-+      rev = "7c8f8e2218e46b1a4aa9538520919747f1184d86";
-+      sha256 = "0lr5s2xa1zn220ghmbsiwgmx77l156wk54c7hybia0xpr9yr2nhb";
-+    };
-+
-+    installPhase = ''
-+      mkdir -p "$out/include/"
-+      cp interface/eglexternalplatform.h "$out/include/"
-+      cp interface/eglexternalplatformversion.h "$out/include/"
-+
-+      substituteInPlace eglexternalplatform.pc \
-+        --replace "/usr/include/EGL" "$out/include"
-+      mkdir -p "$out/share/pkgconfig"
-+      cp eglexternalplatform.pc "$out/share/pkgconfig/"
-+    '';
-+
-+    meta = {
-+      license = lib.licenses.mit;
-+    };
-+  };
-+
-+in stdenv.mkDerivation rec {
-+  pname = "egl-wayland";
-+  version = "1.1.2";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "Nvidia";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0hskxb5riy2bc6z9nq05as57y51gi01303wqg53cfm2d8gqwljv3";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    meson
-+    ninja
-+    eglexternalplatform
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    mesa
-+    libX11
-+  ];
-+
-+  meta = {
-+    description = "The EGLStream-based Wayland external platform";
-+    homepage = https://github.com/NVIDIA/egl-wayland/;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ hedning ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 904fc2a01a7b..3d82c08389b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10018,6 +10018,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-   };
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+index 2c305f002fd5..80fa4ac999e8 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
+@@ -7,6 +7,7 @@
+ , xorgserver
+ , python3
+ , wrapGAppsHook
++, egl-wayland
+ }:
  
-+  egl-wayland = callPackage ../development/libraries/egl-wayland {};
-+
-   elastix = callPackage ../development/libraries/science/biology/elastix { };
+ stdenv.mkDerivation rec {
+@@ -20,6 +21,8 @@ stdenv.mkDerivation rec {
  
-   enchant = callPackage ../development/libraries/enchant { };
+   mesonFlags = [
+     "-Dxwayland-path=${xwayland}/bin/Xwayland"
++    "-Dwayland_eglstream=true"
++    "-Degl_device=true"
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -45,6 +48,7 @@ stdenv.mkDerivation rec {
+     libcanberra-gtk3 zenity xkeyboard_config libxkbfile
+     libxkbcommon pipewire xwayland
+     gnome-settings-daemon
++    egl-wayland
+   ];
+ 
+   patches = [
