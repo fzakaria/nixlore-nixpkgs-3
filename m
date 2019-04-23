@@ -1,36 +1,50 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.7.2 -> 1.7.3
-Date: Tue, 23 Apr 2019 14:29:08 +0000
-Message-ID: <60095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.7.2 -> 1.7.3
+Date: Tue, 23 Apr 2019 14:29:09 +0000
+Message-ID: <60095.patch.5d2aaffef3de@nixpkgs.nixlore.dev>
+In-Reply-To: <60095@nixpkgs.nixlore.dev>
+References: <60095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60095/commits/5d2aaffef3deda035c4700bab8cd7b37ce91ba52
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Also adding myself (vdemeester) as maintainer
 
-Bump to latest minor release : [changelog](https://github.com/containers/buildah/releases/tag/v1.7.3).
-Will need to be backport to 19.03 I think :thinking:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
+ pkgs/development/tools/buildah/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60095
-base-commit: f5d3418b0ce1f12cba7155f726d1f5d37bf46a35
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 48b0631c64aa..47db8c9fea63 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -3,13 +3,13 @@
+ , go-md2man }:
+ 
+ let
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "containers";
+     repo = "buildah";
+-    sha256 = "19rp5kgdgyjfvg23m8dqlv6g1cs2c57nnw64ifjv24hqhy1xc0qk";
++    sha256 = "154zjkccinf6nvbz5a8rdlkgy7fi6yz11wi100jn9cmsjydspax8";
+   };
+   goPackagePath = "github.com/containers/buildah";
+ 
+@@ -46,7 +46,7 @@ in buildGoPackage rec {
+   meta = {
+     description = "A tool which facilitates building OCI images";
+     homepage = https://github.com/containers/buildah;
+-    maintainers = with stdenv.lib.maintainers; [ Profpatsch ];
++    maintainers = with stdenv.lib.maintainers; [ Profpatsch vdemeester ];
+     license = stdenv.lib.licenses.asl20;
+   };
+ }
