@@ -1,13 +1,13 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Tue, 23 Apr 2019 18:41:55 +0000
-Message-ID: <55413.rc277819035@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2019 18:50:57 +0000
+Message-ID: <55413.rc277822625@nixpkgs.nixlore.dev>
 In-Reply-To: <55413.rc277777103@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev> <55413.rc277777103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277819035
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#discussion_r277822625
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        webVaultEnabled = true;
 > +      } // config; in cfg // optionalAttrs (cfg.webVaultEnabled && !(cfg ? webVaultFolder)) {
 
-I tried some other things, but this was the only way I got it to work, so if you have some better way of doing this, I very much welcome it.
+Does it matter that `webVaultFolder` is set even when it's not used? Because if it doesn't matter (aka the program just ignores it), you could unconditionally set it.
