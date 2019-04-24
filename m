@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: numpy-stl: 2.10.0 -> 2.10.1
-Date: Wed, 24 Apr 2019 16:39:31 +0000
-Message-ID: <60169.patch.e5372ad62834@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: oauthenticator: 0.8.0 -> 0.8.2
+Date: Wed, 24 Apr 2019 16:39:32 +0000
+Message-ID: <60169.patch.871caa244d09@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/e5372ad6283496b5bd5c153588c94267f4af9135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/871caa244d09e8a982649c64cccb2586a2487170
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy-stl/default.nix | 4 ++--
+ pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
-index 804c90d7d9dc..4c2af8a00814 100644
---- a/pkgs/development/python-modules/numpy-stl/default.nix
-+++ b/pkgs/development/python-modules/numpy-stl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
+index f35562d7c422..85dc80681aad 100644
+--- a/pkgs/development/python-modules/oauthenticator/default.nix
++++ b/pkgs/development/python-modules/oauthenticator/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "numpy-stl";
--  version = "2.10.0";
-+  version = "2.10.1";
+   pname = "oauthenticator";
+-  version = "0.8.0";
++  version = "0.8.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1r864sc7anw43s8bg5yd17bxcw1a4lj5h7mz7cbwnzpb9xmqpccj";
-+    sha256 = "f6b529b8a8112dfe456d4f7697c7aee0aca62be5a873879306afe4b26fca963c";
+-    sha256 = "39908f01cda98186c0fedc350b68342d6016ee325615f4c8475c1e64a55d9e4f";
++    sha256 = "5195b5d66808787894590926b038381eb47495c9df4fd0d907c84d86cb35132f";
    };
  
-   checkInputs = [ pytest pytestrunner ];
+   checkPhase = ''
