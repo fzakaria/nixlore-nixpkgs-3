@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python: sqlmap: 1.3.2 -> 1.3.4
-Date: Wed, 24 Apr 2019 16:40:14 +0000
-Message-ID: <60169.patch.e565d666f2fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python: sseclient: 0.0.22 -> 0.0.23
+Date: Wed, 24 Apr 2019 16:40:15 +0000
+Message-ID: <60169.patch.169e435ff4e9@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/e565d666f2fa5461a6443b5f8d0e71431c7dd308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/169e435ff4e9ad0f684e428d04f0dcdb414e3652
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
+ pkgs/development/python-modules/sseclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 53c6ae8cdba0..d7a7d45785ee 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/sseclient/default.nix b/pkgs/development/python-modules/sseclient/default.nix
+index 484f4c7b17c8..a911cd239485 100644
+--- a/pkgs/development/python-modules/sseclient/default.nix
++++ b/pkgs/development/python-modules/sseclient/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.3.2";
-+  version = "1.3.4";
+   pname = "sseclient";
+-  version = "0.0.22";
++  version = "0.0.23";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1010623c4c31413fdfdd8b3fe194ab95dfabde1081f3c707d1b2eb56b044a7da";
-+    sha256 = "894584fdb8d0e25e9f9ac0da20058e23c27d5ca55904cc0326e1a84101beef32";
+-    sha256 = "bf1eab60b09edbaa51e42f65a18b715367d55cfdf57c1f162886bac97bb5c6fb";
++    sha256 = "82a1d281b2bcb98847882069bde57a6772156f9539ddefbb78fea4f915197ec3";
    };
  
-   # No tests in archive
+   propagatedBuildInputs = [ requests six ];
