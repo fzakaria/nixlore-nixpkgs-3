@@ -1,27 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mousetweaks: init at 3.32.0
-Date: Wed, 24 Apr 2019 21:15:37 +0000
-Message-ID: <60176.rc278321164@nixpkgs.nixlore.dev>
-In-Reply-To: <60176.rc278285920@nixpkgs.nixlore.dev>
-References: <60176@nixpkgs.nixlore.dev> <60176.rc278285920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix orca and re-add liblouis
+Date: Wed, 24 Apr 2019 21:17:34 +0000
+Message-ID: <60175.rc278321833@nixpkgs.nixlore.dev>
+In-Reply-To: <60175.rc278254055@nixpkgs.nixlore.dev>
+References: <60175@nixpkgs.nixlore.dev> <60175.rc278254055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60176#discussion_r278321164
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60175#discussion_r278321833
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/mousetweaks/default.nix b/pkgs/applications/accessibility/mousetweaks/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      The features can be activated and configured through the Universal Access
-> +      panel of the GNOME Control Center.
-> +    '';
-> +    homepage = https://wiki.gnome.org/Projects/Mousetweaks;
-> +    license = licenses.gpl2;
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.johnazoidberg ];
-> +    repositories.git = https://gitlab.gnome.org/GNOME/mousetweaks;
+> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+> @@ -34,8 +34,8 @@ buildPythonApplication rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    # TODO: re-add liblouis when it is fixed
+> -    pygobject3 pyatspi dbus-python pyxdg brltty speechd gst-python setproctitle
+> +    gobject-introspection  # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
 
-No reference to this in update walker. According to 452b25b6c33c04a745008457fcb9f8f45de054c0 it is used by some @Phreedom’s tool, possibly https://github.com/Phreedom/nixpkgs-monitor, which refers to it in its source code.
+Yeah, a ton of python packages have that same problem :/
