@@ -1,24 +1,19 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] gcc: put target-specific libs in lib output
-Date: Tue, 23 Apr 2019 23:31:14 +0000
-Message-ID: <58606.c486011187@nixpkgs.nixlore.dev>
-In-Reply-To: <58606@nixpkgs.nixlore.dev>
-References: <58606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: 5.1.0 -> 5.2.0
+Date: Wed, 24 Apr 2019 11:58:52 +0000
+Message-ID: <59031.c486197969@nixpkgs.nixlore.dev>
+In-Reply-To: <59031@nixpkgs.nixlore.dev>
+References: <59031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58606#issuecomment-486011187
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59031#issuecomment-486197969
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-turns out `dontStripHost = true` is what we needed, this is my `gmp`:
-```
-$ nix-store -qR result
-/nix/store/xf2g58x8fnb5d4mvmns86zrvz9xpdsp6-glibc-2.27-armv7l-unknown-linux-gnueabihf
-/nix/store/2ahiwgzl11wmg4yc1lw0rx2c98nqya0v-armv7l-unknown-linux-gnueabihf-stage-final-gcc-7.4.0-lib
-/nix/store/950smj8610ibiky1ihfk671i9gx2786q-gmp-6.1.2-armv7l-unknown-linux-gnueabihf
-```
-_even_ smaller than before, thanks for your help @Thra11!
+> `nix-review` shows that this breaks `mariadb`
 
-wouldn't it be sane to never call `strip` on binaries of a different arch? instead only call the cross-tools `strip`? (cc @Ericson2314)
+And if in pkgs/top-level/all-packages.nix change to
+`jemalloc = pkgs.jemalloc450.override ({ disableInitExecTls = true; });`
+Example - https://github.com/Izorkin/nur-packages/blob/master/default.nix#L11
