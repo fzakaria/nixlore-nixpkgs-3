@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python: sphinx-testing: 1.0.0 -> 1.0.1
-Date: Wed, 24 Apr 2019 16:40:12 +0000
-Message-ID: <60169.patch.73808b0b3551@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python: sphinxcontrib-spelling: 4.2.0 -> 4.2.1
+Date: Wed, 24 Apr 2019 16:40:13 +0000
+Message-ID: <60169.patch.572f83d9fcd8@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/73808b0b35515d877e15c3da8d0a064ccd4b41f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/572f83d9fcd8485aeab566f00c99f50f4b8108ca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx-testing/default.nix | 4 ++--
+ .../python-modules/sphinxcontrib-spelling/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-testing/default.nix b/pkgs/development/python-modules/sphinx-testing/default.nix
-index 4b110f3ec187..8f9539705556 100644
---- a/pkgs/development/python-modules/sphinx-testing/default.nix
-+++ b/pkgs/development/python-modules/sphinx-testing/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+index a67787f69336..f528edb75ab3 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinx-testing";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "sphinxcontrib-spelling";
+-  version = "4.2.0";
++  version = "4.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2a421b42b2dae8ecad2b4c9d3953f9970e5a9c07bb2c66626338157435e5708c";
-+    sha256 = "ef661775b5722d7b00f67fc229104317d35637a4fb4434bf2c005afdf1da4d09";
+-    sha256 = "44a9445b237ade895ae1fccbe6f41422489b1ffb2a026c1b78b0c1c1c229f9bf";
++    sha256 = "7bcbaabef7aa9c176b81d960b20d0f67817ccea5e098968c366d2db4ad76d476";
    };
  
-   checkInputs = [ mock ];
+   propagatedBuildInputs = [ sphinx pyenchant pbr ];
