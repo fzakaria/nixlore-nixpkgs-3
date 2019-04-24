@@ -1,15 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epeg 0.9.2
-Date: Wed, 24 Apr 2019 20:21:35 +0000
-Message-ID: <59432.merged.1556137295@nixpkgs.nixlore.dev>
-In-Reply-To: <59432@nixpkgs.nixlore.dev>
-References: <59432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Fix Cassandra, improve config and tests
+Date: Wed, 24 Apr 2019 20:24:47 +0000
+Message-ID: <59179.rc278302751@nixpkgs.nixlore.dev>
+In-Reply-To: <59179.rc278291446@nixpkgs.nixlore.dev>
+References: <59179@nixpkgs.nixlore.dev> <59179.rc278291446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59432
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179#discussion_r278302751
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ac713d995690e40b6a680c6f45ad2278111bbf1.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -35,6 +35,7 @@ in
+>    borgbackup = handleTest ./borgbackup.nix {};
+>    buildbot = handleTest ./buildbot.nix {};
+>    cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
+> +  cassandra = handleTestOn ./cassandra.nix {};
+
+Ooops, thanks!
