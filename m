@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python: uncompyle6: 3.2.5 -> 3.2.6
-Date: Wed, 24 Apr 2019 16:40:28 +0000
-Message-ID: <60169.patch.213dffc962b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python: uproot-methods: 0.4.4 -> 0.4.7
+Date: Wed, 24 Apr 2019 16:40:29 +0000
+Message-ID: <60169.patch.c47ded894ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/213dffc962b496caaa2850edb0255d1ffb1fb085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/c47ded894ff111d12215685fa21b474553a6b00e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uncompyle6/default.nix | 4 ++--
+ pkgs/development/python-modules/uproot-methods/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
-index c7edfd95ae08..6996b9bcda3a 100644
---- a/pkgs/development/python-modules/uncompyle6/default.nix
-+++ b/pkgs/development/python-modules/uncompyle6/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/uproot-methods/default.nix b/pkgs/development/python-modules/uproot-methods/default.nix
+index c6cfdacf6eeb..c61b38f5d38e 100644
+--- a/pkgs/development/python-modules/uproot-methods/default.nix
++++ b/pkgs/development/python-modules/uproot-methods/default.nix
+@@ -6,12 +6,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "uncompyle6";
--  version = "3.2.5";
-+  version = "3.2.6";
+-  version = "0.4.4";
++  version = "0.4.7";
+   pname = "uproot-methods";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1z4489grxc06pxmfy63b6x6h54p05fhbigvrrgr1kvdciy2nvz04";
-+    sha256 = "3a40f4f4b8b02a8687bd98c598980bed38a4770e3de253847eafed4b7167d07f";
+-    sha256 = "004q7lywhhdvsmds88cfpjvkj89nf8n9d4gyrbvvj3x0gw7iiljq";
++    sha256 = "4a00d1db828c44d2ba35801aeff7d1ea890b7dfa337895395e3b06284c14857b";
    };
  
-   checkInputs = [ nose pytest hypothesis six ];
+   propagatedBuildInputs = [ numpy awkward ];
