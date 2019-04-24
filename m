@@ -1,38 +1,35 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "Lars Jellema" <lars.jellema@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "ibus-packages.mozc: pin to protobuf 3.6"
-Date: Wed, 24 Apr 2019 09:35:16 +0000
-Message-ID: <60152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "ibus-packages.mozc: pin to protobuf 3.6"
+Date: Wed, 24 Apr 2019 09:35:17 +0000
+Message-ID: <60152.patch.a5ed6ab73e61@nixpkgs.nixlore.dev>
+In-Reply-To: <60152@nixpkgs.nixlore.dev>
+References: <60152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60152/commits/a5ed6ab73e617e01fea6d8e73f58deeaf5817d18
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 protobuf was bumped to 3.7.1, which fixes the build issue as described
 in google/mozc#460.
 
 This reverts commit a19fbaf39ba2b9b1434b3dd159c79d0f645f0a6c.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60152
-base-commit: 1b0f67dddd28073c26e16ba2e98a899e0c4c0e3c
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4748f00e66d2..d70614bf35a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2127,7 +2127,7 @@ in
+     mozc = callPackage ../tools/inputmethods/ibus-engines/ibus-mozc rec {
+       python = python2;
+       inherit (python2Packages) gyp;
+-      protobuf = pkgs.protobuf3_6.overrideDerivation (oldAttrs: { stdenv = clangStdenv; });
++      protobuf = pkgs.protobuf.overrideDerivation (oldAttrs: { stdenv = clangStdenv; });
+     };
+ 
+     table = callPackage ../tools/inputmethods/ibus-engines/ibus-table {
