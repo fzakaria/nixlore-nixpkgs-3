@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python: netCDF4: 1.5.0 -> 1.5.0.1
-Date: Wed, 24 Apr 2019 16:39:26 +0000
-Message-ID: <60169.patch.cdc5cc61194a@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python: nilearn: 0.5.0 -> 0.5.1
+Date: Wed, 24 Apr 2019 16:39:27 +0000
+Message-ID: <60169.patch.3a3ea2f935a9@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/cdc5cc61194a2bc343e7acf72a48e4cbeb3bb883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/3a3ea2f935a960931d37f5aef81d992731ba9c4b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/netcdf4/default.nix | 4 ++--
+ pkgs/development/python-modules/nilearn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-index a274da71ce40..d8131ffc3bdf 100644
---- a/pkgs/development/python-modules/netcdf4/default.nix
-+++ b/pkgs/development/python-modules/netcdf4/default.nix
-@@ -3,13 +3,13 @@
- }:
- buildPythonPackage rec {
-   pname = "netCDF4";
--  version = "1.5.0";
-+  version = "1.5.0.1";
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index f697e34e9995..0d2519d4e107 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -3,12 +3,12 @@
  
-   disabled = isPyPy;
+ buildPythonPackage rec {
+   pname = "nilearn";
+-  version = "0.5.0";
++  version = "0.5.1";
+   name = pname + "-" + version;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1nf0cjja94zsfbp8dw83b36c4cmz9v4b0h51yh8g3q2z9w8d2n62";
-+    sha256 = "db24f7ca724e791574774b2a1e323ce0dfb544957fc6fbdb5d4c368f382b2de9";
+-    sha256 = "085cd4f7c19a47ed9d951c853223190b9fb0dbddeaeedf8f86dfa9c53d6492ca";
++    sha256 = "dca56e8a1f0fc6dcd1c997383187efc31788294ac6bcbbaebac2b9a962a44cbb";
    };
  
-   checkInputs = [ pytest ];
+   # disable some failing tests
