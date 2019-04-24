@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mousetweaks: init at 3.32.0
-Date: Wed, 24 Apr 2019 21:07:47 +0000
-Message-ID: <60176.rc278318463@nixpkgs.nixlore.dev>
-In-Reply-To: <60176.rc278285920@nixpkgs.nixlore.dev>
-References: <60176@nixpkgs.nixlore.dev> <60176.rc278285920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos: configurable system-wide malloc
+Date: Wed, 24 Apr 2019 21:13:21 +0000
+Message-ID: <60187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60176#discussion_r278318463
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60187
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/mousetweaks/default.nix b/pkgs/applications/accessibility/mousetweaks/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      The features can be activated and configured through the Universal Access
-> +      panel of the GNOME Control Center.
-> +    '';
-> +    homepage = https://wiki.gnome.org/Projects/Mousetweaks;
-> +    license = licenses.gpl2;
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.johnazoidberg ];
-> +    repositories.git = https://gitlab.gnome.org/GNOME/mousetweaks;
+A more general alternative to https://github.com/NixOS/nixpkgs/pull/59955 that allows choosing among a predefined set of providers.  The implementation is pretty bad but does "work".  Ideally this would be improved upon later.
 
-I suspect it comes from update walker, an old update system nobody uses.
+If this variant is deemed too much for the niche functionality it provides, I'm happy to go back to a more limited version under hardened. (From my pov, only the hardened allocator is really of interest).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60187
+base-commit: 87bc514620998a3e64278a3eadbe660c51bafabe
