@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: make machine configuration configurable
-Date: Wed, 24 Apr 2019 20:50:00 +0000
-Message-ID: <59225.c486420314@nixpkgs.nixlore.dev>
-In-Reply-To: <59225@nixpkgs.nixlore.dev>
-References: <59225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Fix Cassandra, improve config and tests
+Date: Wed, 24 Apr 2019 21:29:24 +0000
+Message-ID: <59179.c486434213@nixpkgs.nixlore.dev>
+In-Reply-To: <59179@nixpkgs.nixlore.dev>
+References: <59179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59225#issuecomment-486420314
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179#issuecomment-486434213
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes if we could make cc-wrapper remove conflicting flags from `*before` (but not generally!), that sounds correct to me.
+@fuzzy-id You rewrote the module - do you have any thoughts?
