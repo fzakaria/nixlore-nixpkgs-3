@@ -1,68 +1,73 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] pythonPackages.pika: 1.0.0 -> 1.0.1
-Date: Wed, 24 Apr 2019 07:34:48 +0000
-Message-ID: <60147.patch.557f6aa6b0d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] pythonPackages.python3pika: drop
+Date: Wed, 24 Apr 2019 07:34:49 +0000
+Message-ID: <60147.patch.22c71b097f37@nixpkgs.nixlore.dev>
 In-Reply-To: <60147@nixpkgs.nixlore.dev>
 References: <60147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60147/commits/557f6aa6b0d9033c9838d766ae1e6514ab1069d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60147/commits/22c71b097f37d75a3d242608523862ec1381e3b4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Pika already supports Python3, and python3pika wasn't updated since 2014
 ---
- .../python-modules/pika/default.nix           | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ .../python-modules/python3pika/default.nix    | 33 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python3pika/default.nix
 
-diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
-index 40f2afcafb60..11359296ea19 100644
---- a/pkgs/development/python-modules/pika/default.nix
-+++ b/pkgs/development/python-modules/pika/default.nix
-@@ -1,34 +1,34 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
+diff --git a/pkgs/development/python-modules/python3pika/default.nix b/pkgs/development/python-modules/python3pika/default.nix
+deleted file mode 100644
+index 4f75acff02ec..000000000000
+--- a/pkgs/development/python-modules/python3pika/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
 -, isPy3k
- , nose
- , mock
+-, nose
+-, mock
 -, pyyaml
 -, unittest2
--, pyev
- , twisted
- , tornado
- }:
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "python3-pika";
+-  version = "0.9.14";
+-  disabled = !isPy3k;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1c3hifwvn04kvlja88iawf0awyz726jynwnpcb6gn7376b4nfch7";
+-  };
+-
+-  # Unit tests adds dependencies on pyev, tornado and twisted (and twisted is disabled for Python 3)
+-  doCheck = false;
+-
+-  buildInputs = [ nose mock pyyaml ];
+-  propagatedBuildInputs = [ unittest2 ];
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://pika.readthedocs.org/;
+-    description = "Pika Python AMQP Client Library";
+-    license = licenses.gpl2;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c0565a834b8..06e41955318a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3672,8 +3672,6 @@ in {
  
- buildPythonPackage rec {
-   pname = "pika";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pysoundfile = callPackage ../development/python-modules/pysoundfile { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "119lpjzw8wd7c6ikn35c0pvr3zzfy20rklpxdkcmp12wnf9i597v";
-+    sha256 = "5ba83d3daffccb92788d24facdab62a3db6aa03b8a6d709b03dc792d35c0dfe8";
-   };
+-  python3pika = callPackage ../development/python-modules/python3pika { };
+-
+   python-jenkins = callPackage ../development/python-modules/python-jenkins { };
  
--  # Tests require twisted which is only availalble for python-2.x
--  doCheck = !isPy3k;
-+  # No tests in PyPI tarball
-+  doCheck = false;
- 
--  buildInputs = [ nose mock pyyaml unittest2 pyev ]
--    ++ stdenv.lib.optionals (!isPy3k) [ twisted tornado ];
-+  propagatedBuildInputs = [ twisted tornado ];
-+  checkInputs = [ nose mock ];
-+
-+  checkPhase = ''
-+    nosetests
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Pure-Python implementation of the AMQP 0-9-1 protocol";
--    homepage = https://pika.readthedocs.org;
-+    homepage = https://pika.readthedocs.io/;
-     license = licenses.bsd3;
-   };
- 
+   pystringtemplate = callPackage ../development/python-modules/stringtemplate { };
