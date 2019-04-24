@@ -1,27 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] betaflight-configurator: init at 10.5.1
-Date: Tue, 23 Apr 2019 21:12:39 +0000
-Message-ID: <53013.rc277874041@nixpkgs.nixlore.dev>
-In-Reply-To: <53013.rc253976468@nixpkgs.nixlore.dev>
-References: <53013@nixpkgs.nixlore.dev> <53013.rc253976468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/networking/wg-quick Add wg-quick options support
+Date: Wed, 24 Apr 2019 15:35:44 +0000
+Message-ID: <53043.rc278188880@nixpkgs.nixlore.dev>
+In-Reply-To: <53043.patch.abf60791e2bd@nixpkgs.nixlore.dev>
+References: <53043@nixpkgs.nixlore.dev> <53043.patch.abf60791e2bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53013#discussion_r277874041
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53043#discussion_r278188880
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/betaflight-configurator/default.nix b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/services/networking/wg-quick.nix b/nixos/modules/services/networking/wg-quick.nix
+> @@ -0,0 +1,312 @@
 > [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin \
-> +             $out/opt/${strippedName} \
-> +             $out/share/icons
-> +
-> +    cp -r . $out/opt/${strippedName}/
-> +
-> +    cat <<EOF > $out/bin/${strippedName}
+> +        default = null;
+> +        type = with types; nullOr str;
+> +        description = ''
+> +          The kernel routing table to add this interface's
+> +          associated routes to. Setting this is useful for e.g. policy routing
+> +          ("ip rule") or virtual routing and forwarding ("ip vrf"). Both numeric
+> +          table IDs and table names (/etc/rt_tables) can be used. Defaults to
+> +          "main".
 
-You could use `makeWrapper "${nwjs}/bin/nw" $out/bin/${strippedName} --add-flags "$out/opt/${strippedName}"`
+Should the default be declared in the option's `default` instead?
