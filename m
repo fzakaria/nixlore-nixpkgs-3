@@ -1,73 +1,71 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] pythonPackages.python3pika: drop
-Date: Wed, 24 Apr 2019 07:34:49 +0000
-Message-ID: <60147.patch.22c71b097f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] pythonPackages.pyev: drop
+Date: Wed, 24 Apr 2019 07:34:50 +0000
+Message-ID: <60147.patch.3164e9910820@nixpkgs.nixlore.dev>
 In-Reply-To: <60147@nixpkgs.nixlore.dev>
 References: <60147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60147/commits/22c71b097f37d75a3d242608523862ec1381e3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60147/commits/3164e991082001488137adedcb863078b302b1be
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pika already supports Python3, and python3pika wasn't updated since 2014
+pyev is not available in PyPI anymore
 ---
- .../python-modules/python3pika/default.nix    | 33 -------------------
+ .../python-modules/pyev/default.nix           | 31 -------------------
  pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 35 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python3pika/default.nix
+ 2 files changed, 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyev/default.nix
 
-diff --git a/pkgs/development/python-modules/python3pika/default.nix b/pkgs/development/python-modules/python3pika/default.nix
+diff --git a/pkgs/development/python-modules/pyev/default.nix b/pkgs/development/python-modules/pyev/default.nix
 deleted file mode 100644
-index 4f75acff02ec..000000000000
---- a/pkgs/development/python-modules/python3pika/default.nix
+index e393265ae37f..000000000000
+--- a/pkgs/development/python-modules/pyev/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ stdenv
--, buildPythonPackage
--, fetchPypi
--, isPy3k
--, nose
--, mock
--, pyyaml
--, unittest2
--}:
+@@ -1,31 +0,0 @@
+-{ stdenv, fetchurl, buildPythonPackage, libev }:
 -
 -buildPythonPackage rec {
--  pname = "python3-pika";
--  version = "0.9.14";
--  disabled = !isPy3k;
+-  pname = "pyev";
+-  version = "0.9.0";
+-  name = pname + "-" + version;
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1c3hifwvn04kvlja88iawf0awyz726jynwnpcb6gn7376b4nfch7";
+-  src = fetchurl {
+-    url = "mirror://pypi/p/pyev/${name}.tar.gz";
+-    sha256 = "0rf603lc0s6zpa1nb25vhd8g4y337wg2wyz56i0agsdh7jchl0sx";
 -  };
 -
--  # Unit tests adds dependencies on pyev, tornado and twisted (and twisted is disabled for Python 3)
--  doCheck = false;
+-  buildInputs = [ libev ];
 -
--  buildInputs = [ nose mock pyyaml ];
--  propagatedBuildInputs = [ unittest2 ];
+-  libEvSharedLibrary =
+-    if !stdenv.isDarwin
+-    then "${libev}/lib/libev.so.4"
+-    else "${libev}/lib/libev.4.dylib";
+-
+-  postPatch = ''
+-    test -f "${libEvSharedLibrary}" || { echo "ERROR: File ${libEvSharedLibrary} does not exist, please fix nix expression for pyev"; exit 1; }
+-    sed -i -e "s|libev_dll_name = find_library(\"ev\")|libev_dll_name = \"${libEvSharedLibrary}\"|" setup.py
+-  '';
 -
 -  meta = with stdenv.lib; {
--    homepage = https://pika.readthedocs.org/;
--    description = "Pika Python AMQP Client Library";
--    license = licenses.gpl2;
+-    description = "Python bindings for libev";
+-    homepage = https://code.google.com/p/pyev/;
+-    license = licenses.gpl3;
+-    maintainers = [ maintainers.bjornfor ];
 -  };
--
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5c0565a834b8..06e41955318a 100644
+index 06e41955318a..ccbf1adc0feb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3672,8 +3672,6 @@ in {
+@@ -3801,8 +3801,6 @@ in {
  
-   pysoundfile = callPackage ../development/python-modules/pysoundfile { };
+   pyenchant = callPackage ../development/python-modules/pyenchant { };
  
--  python3pika = callPackage ../development/python-modules/python3pika { };
+-  pyev = callPackage ../development/python-modules/pyev { };
 -
-   python-jenkins = callPackage ../development/python-modules/python-jenkins { };
+   pyexcelerator = callPackage ../development/python-modules/pyexcelerator { };
  
-   pystringtemplate = callPackage ../development/python-modules/stringtemplate { };
+   pyext = callPackage ../development/python-modules/pyext { };
