@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rxvt_unicode: fix build
-Date: Wed, 24 Apr 2019 03:16:29 +0000
-Message-ID: <60139.c486051361@nixpkgs.nixlore.dev>
-In-Reply-To: <60139@nixpkgs.nixlore.dev>
-References: <60139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: add generatePrivateKeyFile option + test
+Date: Wed, 24 Apr 2019 03:18:04 +0000
+Message-ID: <60138.c486051594@nixpkgs.nixlore.dev>
+In-Reply-To: <60138@nixpkgs.nixlore.dev>
+References: <60138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60139#issuecomment-486051361
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60138#issuecomment-486051594
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops. I failed to notice that the change was not actually what I had suggested. My bad. Thank you.
+Plus some nice assertion improvements based on feedback from @infinisil!
