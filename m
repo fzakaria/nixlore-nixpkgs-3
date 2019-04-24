@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: pyroute2: 0.5.4 -> 0.5.5
-Date: Wed, 24 Apr 2019 16:39:54 +0000
-Message-ID: <60169.patch.97f095a7f9d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: pysmbc: 1.0.15.8 -> 1.0.16
+Date: Wed, 24 Apr 2019 16:39:55 +0000
+Message-ID: <60169.patch.9aa01c35c2d0@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/97f095a7f9d47ed22efe68210ee37fb6986f34f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/9aa01c35c2d02eb7bac1b984125952e3c39ffa35
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyroute2/default.nix | 4 ++--
+ pkgs/development/python-modules/pysmbc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index 194e76c4a912..1887020fd0f3 100644
---- a/pkgs/development/python-modules/pyroute2/default.nix
-+++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pysmbc/default.nix b/pkgs/development/python-modules/pysmbc/default.nix
+index 0f915d9a2523..b6068a65fbd3 100644
+--- a/pkgs/development/python-modules/pysmbc/default.nix
++++ b/pkgs/development/python-modules/pysmbc/default.nix
+@@ -3,13 +3,13 @@
+ , setuptools }:
  
  buildPythonPackage rec {
-   pname = "pyroute2";
--  version = "0.5.4";
-+  version = "0.5.5";
+-  version = "1.0.15.8";
++  version = "1.0.16";
+   pname = "pysmbc";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0w6z4j8l9898bj214v2mh7vx2g43j1b70ijjvc7q3316fscal469";
-+    sha256 = "ad679a91d453fe8426c4076d0da3a67265e5ccfe641879d75c9bc7660d075dfa";
+     extension = "tar.bz2";
+-    sha256 = "07dzxfdqaj6zjg2rxxdww363bh8m02mcvgk47jw005cik9wc2rq5";
++    sha256 = "62199b5cca02c05d5f3b9edbc9a864fb8a2cbe47a465c0b9461642eb3b6f5aca";
    };
  
-   # requires root priviledges
+   nativeBuildInputs = [ pkgconfig ];
