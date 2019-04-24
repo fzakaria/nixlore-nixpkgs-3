@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv, treewide: Better configure platforms
-Date: Wed, 24 Apr 2019 16:31:00 +0000
-Message-ID: <60166.c486319080@nixpkgs.nixlore.dev>
-In-Reply-To: <60166@nixpkgs.nixlore.dev>
-References: <60166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygobject3: 3.32.0 -> 3.32.1, pythonPackages.pycairo: 1.18.0 -> 1.18.1
+Date: Wed, 24 Apr 2019 16:36:13 +0000
+Message-ID: <60164.r230225294@nixpkgs.nixlore.dev>
+In-Reply-To: <60164@nixpkgs.nixlore.dev>
+References: <60164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60166#issuecomment-486319080
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60164#pullrequestreview-230225294
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope not. I chose not to make any labels or value judgement around the results of the performance report, specifically to avoid pushing people to write ugly code to make the mark go away.
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
