@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python: textacy: 0.6.2 -> 0.6.3
-Date: Wed, 24 Apr 2019 16:40:18 +0000
-Message-ID: <60169.patch.85c6c723f030@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python: thespian: 3.9.7 -> 3.9.9
+Date: Wed, 24 Apr 2019 16:40:19 +0000
+Message-ID: <60169.patch.e42fdc6aa648@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/85c6c723f03064377a18c59591eadc23239631ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/e42fdc6aa648a2527625a7a11980eb8ec456eb39
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/textacy/default.nix | 4 ++--
+ pkgs/development/python-modules/thespian/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textacy/default.nix b/pkgs/development/python-modules/textacy/default.nix
-index 4272df1ce398..05121f2b9b28 100644
---- a/pkgs/development/python-modules/textacy/default.nix
-+++ b/pkgs/development/python-modules/textacy/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/python-modules/thespian/default.nix b/pkgs/development/python-modules/thespian/default.nix
+index af3d24899c77..cd4a30f656ae 100644
+--- a/pkgs/development/python-modules/thespian/default.nix
++++ b/pkgs/development/python-modules/thespian/default.nix
+@@ -1,13 +1,13 @@
+ { fetchPypi, buildPythonPackage, lib }:
  
  buildPythonPackage rec {
-   pname = "textacy";
--  version = "0.6.2";
-+  version = "0.6.3";
+-  version = "3.9.7";
++  version = "3.9.9";
+   pname = "thespian";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6019f32719c0661f41fa93c2fdd9714504d443119bf4f6426ee690bdda90835b";
-+    sha256 = "50402545ac92b1a931c2365e341cb35c4ebe5575525f1dcc5265901ff3895a5f";
+     extension = "zip";
+-    sha256 = "fc968325894f812098f4fde4341c1734050bb1b742d8decf62ae9704c761f577";
++    sha256 = "c89e1973465feb88b694f3884d24723932a6b0e4df8d909f61e44ff371af7380";
    };
  
-   disabled = isPy27; # 2.7 requires backports.csv
+   # Do not run the test suite: it takes a long time and uses
