@@ -1,17 +1,34 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl/fetchzip fails based on file extension?
-Date: Wed, 24 Apr 2019 14:48:24 +0000
-Message-ID: <60157.c486274172@nixpkgs.nixlore.dev>
-In-Reply-To: <60157@nixpkgs.nixlore.dev>
-References: <60157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pygobject3: 3.32.0 -> 3.32.1, pythonPackages.pycairo: 1.18.0 -> 1.18.1
+Date: Wed, 24 Apr 2019 14:53:32 +0000
+Message-ID: <60164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60157#issuecomment-486274172
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60164
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively the culprit is https://github.com/NixOS/nixpkgs/blob/ad4f7dd90e098f344114bc8f54ab5025233f1ffe/pkgs/build-support/fetchzip/default.nix#L30
+###### Motivation for this change
+See commit msg for News/Changelogs
 
-I thought passing `curlOpts` to `fetchzip`, which passes it through to `fetchurl` - might work but the `-o` option is already taken when `downloadToTemp` ( https://github.com/NixOS/nixpkgs/blob/ad4f7dd90e098f344114bc8f54ab5025233f1ffe/pkgs/build-support/fetchzip/default.nix#L22 ) is `true`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60164
+base-commit: e71f7983fc496210814ab1257c59c00d411f55a2
