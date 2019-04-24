@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python: pdf2image: 1.4.1 -> 1.4.2
-Date: Wed, 24 Apr 2019 16:39:39 +0000
-Message-ID: <60169.patch.bed638e219ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python: pecan: 1.3.2 -> 1.3.3
+Date: Wed, 24 Apr 2019 16:39:40 +0000
+Message-ID: <60169.patch.5d51573a6d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/bed638e219ac77ecf92d4d5c58b9a5cfb7c244e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/5d51573a6d0b614516f146056ba4f610bbc85144
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pdf2image/default.nix | 4 ++--
+ pkgs/development/python-modules/pecan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdf2image/default.nix b/pkgs/development/python-modules/pdf2image/default.nix
-index d8fa26abf742..6d0cafd5f803 100644
---- a/pkgs/development/python-modules/pdf2image/default.nix
-+++ b/pkgs/development/python-modules/pdf2image/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
+index 70d71ea51792..9f3c009f8c12 100644
+--- a/pkgs/development/python-modules/pecan/default.nix
++++ b/pkgs/development/python-modules/pecan/default.nix
+@@ -17,11 +17,11 @@
  
  buildPythonPackage rec {
-   pname = "pdf2image";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   propagatedBuildInputs = [ pillow poppler_utils ];
+   pname = "pecan";
+-  version = "1.3.2";
++  version = "1.3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c417149cb5ca52021203943e0eeb95db53580afebe728086e69671add4daeb08";
-+    sha256 = "694f8014f4c3722e5913f1c378c7056b1330db070ff7cb8196a80d24b80fa61e";
+-    sha256 = "24f06cf88a488b75f433e62b33c1c97e4575d0cd91eec9eec841a81cecfd6de3";
++    sha256 = "b5461add4e3f35a7ee377b3d7f72ff13e93f40f3823b3208ab978b29bde936ff";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ singledispatch logutils ];
