@@ -1,55 +1,107 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mosquitto: 1.5.8 -> 1.6
-Date: Wed, 24 Apr 2019 08:26:16 +0000
-Message-ID: <60149.patch.30e71f9cb89c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mosquitto: add test
+Date: Wed, 24 Apr 2019 08:26:17 +0000
+Message-ID: <60149.patch.c5af9fd4ddaf@nixpkgs.nixlore.dev>
 In-Reply-To: <60149@nixpkgs.nixlore.dev>
 References: <60149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60149/commits/30e71f9cb89c17de4fc0c945e8a2f53b375ffbaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60149/commits/c5af9fd4ddafc64edf74ffe7126eb60c80d635e7
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mqtt/mosquitto/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/mosquitto.nix | 69 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 nixos/tests/mosquitto.nix
 
-diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index 75a0498dd3f1..ee1277292767 100644
---- a/pkgs/servers/mqtt/mosquitto/default.nix
-+++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -1,19 +1,16 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
- , openssl, libuuid, libwebsockets, c-ares, libuv
--, systemd ? null }:
-+, systemd ? null, withSystemd ? stdenv.isLinux }:
- 
--let
--  withSystemd = stdenv.isLinux;
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "mosquitto-${version}";
--  version = "1.5.8";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner  = "eclipse";
-     repo   = "mosquitto";
-     rev    = "v${version}";
--    sha256 = "1rf8g6fq7g1mhwsajsgvvlynasybgc51v0qg5j6ynsxfh8yi7s6r";
-+    sha256 = "1yvn0yj9hb502lvk2yrshpvrnq2fddjyarnw37ip34mhxynnz5gb";
-   };
- 
-   postPatch = ''
-@@ -38,8 +35,6 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake docbook_xsl libxslt ];
- 
--  enableParallelBuilding = true;
--
-   cmakeFlags = [
-     "-DWITH_THREADING=ON"
-     "-DWITH_WEBSOCKETS=ON"
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8b27ff808e6b..6e1c4fff663e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -143,6 +143,7 @@ in
+   misc = handleTest ./misc.nix {};
+   mongodb = handleTest ./mongodb.nix {};
+   morty = handleTest ./morty.nix {};
++  mosquitto = handleTest ./mosquitto.nix {};
+   mpd = handleTest ./mpd.nix {};
+   mumble = handleTest ./mumble.nix {};
+   munin = handleTest ./munin.nix {};
+diff --git a/nixos/tests/mosquitto.nix b/nixos/tests/mosquitto.nix
+new file mode 100644
+index 000000000000..86b7f9c044d8
+--- /dev/null
++++ b/nixos/tests/mosquitto.nix
+@@ -0,0 +1,69 @@
++import ./make-test.nix ({ pkgs, ... }:
++
++let
++  port = 1888;
++  username = "mqtt";
++  password = "VERY_secret";
++  topic = "test/foo";
++
++  cmd = bin: pkgs.lib.concatStringsSep " " [
++    "${pkgs.mosquitto}/bin/mosquitto_${bin}"
++    "-V mqttv311"
++    "-h server"
++    "-p ${toString port}"
++    "-u ${username}"
++    "-P '${password}'"
++    "-t ${topic}"
++  ];
++
++in rec {
++  name = "mosquitto";
++  meta = with pkgs.stdenv.lib; {
++    maintainers = with maintainers; [ peterhoeg ];
++  };
++
++  nodes = let
++    client = { pkgs, ... }: {
++      environment.systemPackages = with pkgs; [ mosquitto ];
++    };
++  in {
++    server = { pkgs, ... }: {
++      networking.firewall.allowedTCPPorts = [ port ];
++      services.mosquitto = {
++        inherit port;
++        enable = true;
++        host = "0.0.0.0";
++        checkPasswords = true;
++        users."${username}" = {
++          inherit password;
++          acl = [
++            "topic readwrite ${topic}"
++          ];
++        };
++      };
++    };
++
++    client1 = client;
++    client2 = client;
++  };
++
++  testScript = let
++    file = "/tmp/msg";
++    payload = "wootWOOT";
++  in ''
++    startAll;
++    $server->waitForUnit("mosquitto.service");
++
++    $server->fail("test -f ${file}");
++    $server->execute("(${cmd "sub"} -C 1 | tee ${file} &)");
++
++    $client1->fail("test -f ${file}");
++    $client1->execute("(${cmd "sub"} -C 1 | tee ${file} &)");
++
++    $client2->succeed("${cmd "pub"} -m ${payload}");
++
++    $server->succeed("grep -q ${payload} ${file}");
++
++    $client1->succeed("grep -q ${payload} ${file}");
++  '';
++})
