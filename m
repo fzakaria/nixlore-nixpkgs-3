@@ -1,15 +1,15 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: Add NVIDIA optimus option to allow external GPUs
-Date: Wed, 24 Apr 2019 04:38:37 +0000
-Message-ID: <59856.c486064712@nixpkgs.nixlore.dev>
-In-Reply-To: <59856@nixpkgs.nixlore.dev>
-References: <59856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: init at 0.19.1 (backport to 19.03)
+Date: Wed, 24 Apr 2019 05:22:38 +0000
+Message-ID: <59801.merged.1556083358@nixpkgs.nixlore.dev>
+In-Reply-To: <59801@nixpkgs.nixlore.dev>
+References: <59801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59856#issuecomment-486064712
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59801
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flipped it back
+Merged into release-19.03 as 5ad94f33519f937388e6db587b295043c1dc3f72.
