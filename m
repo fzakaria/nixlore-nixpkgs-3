@@ -1,27 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/packagekit: make it not error out + test
-Date: Wed, 24 Apr 2019 08:47:56 +0000
-Message-ID: <60146.rc278017547@nixpkgs.nixlore.dev>
-In-Reply-To: <60146.rc277973216@nixpkgs.nixlore.dev>
-References: <60146@nixpkgs.nixlore.dev> <60146.rc277973216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mosquitto: 1.5.8 -> 1.6 + nixos tests
+Date: Wed, 24 Apr 2019 08:48:15 +0000
+Message-ID: <60149.r229975232@nixpkgs.nixlore.dev>
+In-Reply-To: <60149@nixpkgs.nixlore.dev>
+References: <60149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60146#discussion_r278017547
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60149#pullrequestreview-229975232
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/packagekit.nix b/nixos/modules/services/misc/packagekit.nix
-> @@ -33,26 +33,32 @@ in
-> [...]
->    };
->  
->    config = mkIf cfg.enable {
->  
-> -    services.dbus.packages = [ pkgs.packagekit ];
-> +    services.dbus.packages = with pkgs; [ packagekit ];
->  
->      systemd.services.packagekit = {
+Changes requested.
 
-We definitely can - I didn't know that upstream provided that. Fixed.
+We usually use `nixos/mosquitto` for the commit message.
