@@ -1,21 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hpcups crash in libImageProcessor
-Date: Wed, 24 Apr 2019 16:29:40 +0000
-Message-ID: <58949.c486317719@nixpkgs.nixlore.dev>
-In-Reply-To: <58949@nixpkgs.nixlore.dev>
-References: <58949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.plv8: 2.3.8 -> 2.3.11
+Date: Wed, 24 Apr 2019 20:26:14 +0000
+Message-ID: <58607.merged.1556137574@nixpkgs.nixlore.dev>
+In-Reply-To: <58607@nixpkgs.nixlore.dev>
+References: <58607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58949#issuecomment-486317719
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58607
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same problem, and made some observations:
-
-* hplip 3.18.5 (used in release-18.09) works, even if compiled with pkgs from release-19.03
-* Here's a bug report with a proposed patch: https://bugs.launchpad.net/hplip/+bug/1787289
-* ...as is probably here: https://bugs.archlinux.org/task/59548#comment172098
-
-I didn't come around to test any of those patches thoug as I have only very limited access to my HP printer.
+Merged into master as 1154f7fe25be3b9da0b269edbb0ed3aa87176e08.
