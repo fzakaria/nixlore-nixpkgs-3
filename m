@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python: docker: 3.7.0 -> 3.7.2
-Date: Wed, 24 Apr 2019 16:38:57 +0000
-Message-ID: <60169.patch.edc03bc94f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python: emoji: 0.5.1 -> 0.5.2
+Date: Wed, 24 Apr 2019 16:38:58 +0000
+Message-ID: <60169.patch.a7664ca74858@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/edc03bc94f75c7be4fcc12a598b146c71b4e475b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/a7664ca7485832f35951c16efc43d3f4340955f3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/docker/default.nix | 4 ++--
+ pkgs/development/python-modules/emoji/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
-index 71e411a24f3a..fc6169f1b136 100644
---- a/pkgs/development/python-modules/docker/default.nix
-+++ b/pkgs/development/python-modules/docker/default.nix
-@@ -3,12 +3,12 @@
- , ipaddress, backports_ssl_match_hostname, docker_pycreds
- }:
+diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
+index 082958fcce19..c00ca778bc6c 100644
+--- a/pkgs/development/python-modules/emoji/default.nix
++++ b/pkgs/development/python-modules/emoji/default.nix
+@@ -2,11 +2,11 @@
+ 
  buildPythonPackage rec {
--  version = "3.7.0";
-+  version = "3.7.2";
-   pname = "docker";
+   pname = "emoji";
+-  version = "0.5.1";
++  version = "0.5.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2840ffb9dc3ef6d00876bde476690278ab13fa1f8ba9127ef855ac33d00c3152";
-+    sha256 = "c456ded5420af5860441219ff8e51cdec531d65f4a9e948ccd4133e063b72f50";
+-    sha256 = "a9e9c08be9907c0042212c86dfbea0f61f78e9897d4df41a1d6307017763ad3e";
++    sha256 = "9ae01495fc3fcc04e9136ca1af8cae58726ec5dfaaa92f61f0732cbae9a12fa9";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ nose ];
