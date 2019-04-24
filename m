@@ -1,17 +1,22 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: add .desktop file and use high-res app icon
-Date: Wed, 24 Apr 2019 22:03:06 +0000
-Message-ID: <59915.c486444740@nixpkgs.nixlore.dev>
-In-Reply-To: <59915@nixpkgs.nixlore.dev>
-References: <59915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant: 2.7 -> 2.8
+Date: Wed, 24 Apr 2019 22:07:02 +0000
+Message-ID: <60055.r230379616@nixpkgs.nixlore.dev>
+In-Reply-To: <60055@nixpkgs.nixlore.dev>
+References: <60055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59915#issuecomment-486444740
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60055#pullrequestreview-230379616
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you add the commit you upstreamed as a patch ... And remove it from the tree?
+Approved.
 
-Good idea, it didn't even occur to me. Updated.
+> Testing with your wireless card appreciated!
+
+Works on my system (Dell XPS 13 with Qualcomm Atheros QCA6174) :)
+I've tested it on a WPA2-Personal and WPA2-Enterprise network and `wpa_cli` still works as well.
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
