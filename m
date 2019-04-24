@@ -1,21 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/packagekit: make it not error out + test
-Date: Wed, 24 Apr 2019 08:58:22 +0000
-Message-ID: <60146.c486133031@nixpkgs.nixlore.dev>
-In-Reply-To: <60146@nixpkgs.nixlore.dev>
-References: <60146@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2019 08:59:09 +0000
+Message-ID: <60146.rc278022505@nixpkgs.nixlore.dev>
+In-Reply-To: <60146.patch.ab15949f81c8@nixpkgs.nixlore.dev>
+References: <60146@nixpkgs.nixlore.dev> <60146.patch.ab15949f81c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60146#issuecomment-486133031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60146#discussion_r278022505
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yikes, wasn't aware of that. We really should have a nicer way to deal with policykit rules than adding them to the global environment.
+> diff --git a/nixos/tests/packagekit.nix b/nixos/tests/packagekit.nix
+> @@ -0,0 +1,24 @@
+> +import ./make-test.nix ({ pkgs, ... }: {
 
-Totally agree on that, definitely something to make issue out of.
-
-> Leaving that out for now as we cannot actually do anything with policykit due to the missing backend, so it doesn't ever need elevated permissions.
-
-Maybe add a `TODO`?
+You need to add this to `all-tests.nix` to use it.
