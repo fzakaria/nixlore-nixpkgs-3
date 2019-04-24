@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/networking/wg-quick Add wg-quick options support
-Date: Wed, 24 Apr 2019 17:16:33 +0000
-Message-ID: <53043.merged.1556126193@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2019 20:23:25 +0000
+Message-ID: <53043.c486411016@nixpkgs.nixlore.dev>
 In-Reply-To: <53043@nixpkgs.nixlore.dev>
 References: <53043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53043
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53043#issuecomment-486411016
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2c1ed63554ed2d4a51dbf75d52e072633481733.
+Would it make sense to backport this to 19.03?
