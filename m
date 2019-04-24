@@ -1,51 +1,34 @@
 From: "hhm" <heehooman+vcs-ci@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromaprint: 1.3.2 -> 1.4.3
-Date: Wed, 24 Apr 2019 02:15:10 +0000
-Message-ID: <60137.patch.463906acdbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clementine: add patch to fix building with newer chromaprint
+Date: Wed, 24 Apr 2019 02:15:11 +0000
+Message-ID: <60137.patch.ab5444556148@nixpkgs.nixlore.dev>
 In-Reply-To: <60137@nixpkgs.nixlore.dev>
 References: <60137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137/commits/463906acdbb267ad314e4bee53d8efdcd09b1a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137/commits/ab5444556148e2f64bf2cd134d40bee004b917fa
 X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/chromaprint/default.nix            | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/applications/audio/clementine/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
-index 02420735ff76..a792d81690fb 100644
---- a/pkgs/development/libraries/chromaprint/default.nix
-+++ b/pkgs/development/libraries/chromaprint/default.nix
-@@ -1,19 +1,21 @@
--{ stdenv, fetchurl, cmake, boost, ffmpeg }:
-+{ stdenv, fetchFromGitHub, cmake, boost, ffmpeg }:
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index 1b0dfebe22c2..7d7ce34ddc20 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -28,6 +28,11 @@ let
+       url = "https://github.com/clementine-player/Clementine/pull/5630.patch";
+       sha256 = "0px7xp1m4nvrncx8sga1qlxppk562wrk2qqk19iiry84nxg20mk4";
+     })
++    (fetchpatch {
++      # Fixes compilation with newer chromaprint
++      url = "https://github.com/clementine-player/Clementine/pull/5553.patch";
++      sha256 = "1c27akly256zwcsp8qipwnlc15j2llly3x5cqsasbx4xb7gwkjac";
++    })
+   ];
  
- stdenv.mkDerivation rec {
--  name = "chromaprint-${version}";
--  version = "1.3.2";
-+  pname = "chromaprint";
-+  version = "1.4.3";
- 
--  src = fetchurl {
--    url = "https://bitbucket.org/acoustid/chromaprint/downloads/${name}.tar.gz";
--    sha256 = "0lln8dh33gslb9cbmd1hcv33pr6jxdwipd8m8gbsyhksiq6r1by3";
-+  src = fetchFromGitHub {
-+    owner = "acoustid";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "110js8gspaamqpy6wqshr6vjc55xbgiqy4bqni5jr8ljsialll26";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [ boost ffmpeg ];
- 
--  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
-+  cmakeFlags = [ "-DBUILD_TOOLS=ON" ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://acoustid.org/chromaprint;
+   nativeBuildInputs = [ cmake pkgconfig ];
