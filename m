@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python: u-msgpack-python: 2.5.0 -> 2.5.1
-Date: Wed, 24 Apr 2019 16:40:27 +0000
-Message-ID: <60169.patch.bfce94a15453@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python: uncompyle6: 3.2.5 -> 3.2.6
+Date: Wed, 24 Apr 2019 16:40:28 +0000
+Message-ID: <60169.patch.213dffc962b4@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/bfce94a15453ef897eddf1a6a886e194c6ed4d65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/213dffc962b496caaa2850edb0255d1ffb1fb085
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/u-msgpack-python/default.nix | 4 ++--
+ pkgs/development/python-modules/uncompyle6/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/u-msgpack-python/default.nix b/pkgs/development/python-modules/u-msgpack-python/default.nix
-index aed68f3ad59d..144f9299c6eb 100644
---- a/pkgs/development/python-modules/u-msgpack-python/default.nix
-+++ b/pkgs/development/python-modules/u-msgpack-python/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
+index c7edfd95ae08..6996b9bcda3a 100644
+--- a/pkgs/development/python-modules/uncompyle6/default.nix
++++ b/pkgs/development/python-modules/uncompyle6/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "u-msgpack-python";
--  version = "2.5.0";
-+  version = "2.5.1";
+   pname = "uncompyle6";
+-  version = "3.2.5";
++  version = "3.2.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7ff18ae3721fa75571f9329c08f7c0120416a6ae36194bd8674f65b3b78d0702";
-+    sha256 = "6c02a0654a5e11f8fad532ed634109ed49cdc929f7b972848773e4e0ce52f30c";
+-    sha256 = "1z4489grxc06pxmfy63b6x6h54p05fhbigvrrgr1kvdciy2nvz04";
++    sha256 = "3a40f4f4b8b02a8687bd98c598980bed38a4770e3de253847eafed4b7167d07f";
    };
  
-   LC_ALL="en_US.UTF-8";
+   checkInputs = [ nose pytest hypothesis six ];
