@@ -1,23 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial WebAssembly/WASI cross-compilation support
-Date: Wed, 24 Apr 2019 06:37:46 +0000
-Message-ID: <56555.c486088454@nixpkgs.nixlore.dev>
-In-Reply-To: <56555@nixpkgs.nixlore.dev>
-References: <56555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evmdis: init at unstable-2018-03-23
+Date: Wed, 24 Apr 2019 20:24:36 +0000
+Message-ID: <56075.merged.1556137476@nixpkgs.nixlore.dev>
+In-Reply-To: <56075@nixpkgs.nixlore.dev>
+References: <56075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555#issuecomment-486088454
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56075
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WOOHOOO! Awesome work! \o/
-
-On Tue, 23 Apr 2019 19:44:42 -0700, Matthew Bauer <notifications@github.com> wrote:
-> Merged #56555 into staging.
->
-> --
-> You are receiving this because your review was requested.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/56555#event-2295857439Non-text part: text/html
+Merged into master as 1e40aef922fb0c98cd493fd6a3a60177489f795d.
