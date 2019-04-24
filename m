@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python: partd: 0.3.9 -> 0.3.10
-Date: Wed, 24 Apr 2019 16:39:36 +0000
-Message-ID: <60169.patch.08044d4891b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python: path.py: 11.5.0 -> 11.5.2
+Date: Wed, 24 Apr 2019 16:39:37 +0000
+Message-ID: <60169.patch.6f4bb6c636e6@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/08044d4891b510668108756ce75b0ee3eeea90ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/6f4bb6c636e645c0b98f53edea9a65273d25d83c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/partd/default.nix | 4 ++--
+ pkgs/development/python-modules/path.py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/partd/default.nix b/pkgs/development/python-modules/partd/default.nix
-index ef706c65c6ca..c7691df6b118 100644
---- a/pkgs/development/python-modules/partd/default.nix
-+++ b/pkgs/development/python-modules/partd/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/path.py/default.nix b/pkgs/development/python-modules/path.py/default.nix
+index a94d495310fd..318642a393a3 100644
+--- a/pkgs/development/python-modules/path.py/default.nix
++++ b/pkgs/development/python-modules/path.py/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "partd";
--  version = "0.3.9";
-+  version = "0.3.10";
+   pname = "path.py";
+-  version = "11.5.0";
++  version = "11.5.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1fd6d9c12f14ea180e659a9e4a686ff2816dd930e8fb0b84c0d8116a29cfe66b";
-+    sha256 = "33722a228ebcd1fa6f44b1631bdd4cff056376f89eb826d7d880b35b637bcfba";
+-    sha256 = "b6687a532a735a2d79a13e92bdb31cb0971abe936ea0fa78bcb47faf4372b3cb";
++    sha256 = "de7cd643affbc23e56533a6e8d551ecdee4983501a08c24e4e71565202d8cdaa";
    };
  
-   checkInputs = [ pytest ];
+   checkInputs = [ pytest pytest-flake8 glibcLocales packaging ];
