@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: minio: 4.0.13 -> 4.0.14
-Date: Wed, 24 Apr 2019 16:39:23 +0000
-Message-ID: <60169.patch.844ade5bc1d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: moretools: 0.1.8 -> 0.1.9
+Date: Wed, 24 Apr 2019 16:39:24 +0000
+Message-ID: <60169.patch.5c0ac13ab9af@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/844ade5bc1d967930aacdad90d9f235e91c531e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/5c0ac13ab9afc01a1c826ac3a70be598c13a1c76
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/minio/default.nix | 4 ++--
+ pkgs/development/python-modules/moretools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
-index c8595f0383e7..7eea7596f433 100644
---- a/pkgs/development/python-modules/minio/default.nix
-+++ b/pkgs/development/python-modules/minio/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/moretools/default.nix b/pkgs/development/python-modules/moretools/default.nix
+index bef182558042..bdfb9e2efcae 100644
+--- a/pkgs/development/python-modules/moretools/default.nix
++++ b/pkgs/development/python-modules/moretools/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "minio";
--  version = "4.0.13";
-+  version = "4.0.14";
+   pname = "moretools";
+-  version = "0.1.8";
++  version = "0.1.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1sbmv1lskm5cs3jmn8f2688pimgibly16g8ycc6fgnsjanyby35l";
-+    sha256 = "72c8ab7b1c25f875273e66762982816af8ada2ced88b6cd991e979f479c34875";
+-    sha256 = "03ni7k0kcgrm3y605c29gqlyp779fx1xc3r8xb742lzd6ni30kdg";
++    sha256 = "f531cc79b7cd0c4aab590d5d4d0291f7cf6f083398be1dd523224b3385b732f4";
    };
  
-   disabled = !isPy3k;
+   checkPhase = ''
