@@ -1,39 +1,51 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "hhm" <heehooman+vcs-ci@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromaprint: 1.3.2 -> 1.4.3
-Date: Wed, 24 Apr 2019 02:15:09 +0000
-Message-ID: <60137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromaprint: 1.3.2 -> 1.4.3
+Date: Wed, 24 Apr 2019 02:15:10 +0000
+Message-ID: <60137.patch.463906acdbb2@nixpkgs.nixlore.dev>
+In-Reply-To: <60137@nixpkgs.nixlore.dev>
+References: <60137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137/commits/463906acdbb267ad314e4bee53d8efdcd09b1a66
 X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-B"H
-
-This pull updates `chromaprint`, and applies a patch to `clementine` so it builds with the newer `chromaprint`.
-
-See https://github.com/acoustid/chromaprint/releases/tag/v1.4.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
- - [ ] Assured whether relevant documentation is up to date
- - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/chromaprint/default.nix            | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60137
-base-commit: 6088a4793f2a83921b197a9185034934fcd96d02
+diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+index 02420735ff76..a792d81690fb 100644
+--- a/pkgs/development/libraries/chromaprint/default.nix
++++ b/pkgs/development/libraries/chromaprint/default.nix
+@@ -1,19 +1,21 @@
+-{ stdenv, fetchurl, cmake, boost, ffmpeg }:
++{ stdenv, fetchFromGitHub, cmake, boost, ffmpeg }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "chromaprint-${version}";
+-  version = "1.3.2";
++  pname = "chromaprint";
++  version = "1.4.3";
+ 
+-  src = fetchurl {
+-    url = "https://bitbucket.org/acoustid/chromaprint/downloads/${name}.tar.gz";
+-    sha256 = "0lln8dh33gslb9cbmd1hcv33pr6jxdwipd8m8gbsyhksiq6r1by3";
++  src = fetchFromGitHub {
++    owner = "acoustid";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "110js8gspaamqpy6wqshr6vjc55xbgiqy4bqni5jr8ljsialll26";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [ boost ffmpeg ];
+ 
+-  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
++  cmakeFlags = [ "-DBUILD_TOOLS=ON" ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://acoustid.org/chromaprint;
