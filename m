@@ -1,61 +1,40 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] testssl: 2.9.5-7 -> 2.9.5-8
-Date: Wed, 24 Apr 2019 20:48:25 +0000
-Message-ID: <60183.patch.4fbde5bb370c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] testssl: 2.9.5-8 -> 3.0rc4
+Date: Wed, 24 Apr 2019 20:48:26 +0000
+Message-ID: <60183.patch.cc05b7328612@nixpkgs.nixlore.dev>
 In-Reply-To: <60183@nixpkgs.nixlore.dev>
 References: <60183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60183/commits/4fbde5bb370ce76312110a5d8238a300f0971f41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60183/commits/cc05b7328612e53cc67ecf3bc1bdb52d260005c3
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/drwetter/testssl.sh/releases/tag/v2.9.5-8
+Changelog: https://github.com/drwetter/testssl.sh/releases/tag/3.0rc4
 ---
- .../networking/testssl/default.nix             | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/applications/networking/testssl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
-index 4a1f71f4b4f7..70a6f64e880b 100644
+index 70a6f64e880b..c2008378020e 100644
 --- a/pkgs/applications/networking/testssl/default.nix
 +++ b/pkgs/applications/networking/testssl/default.nix
-@@ -1,17 +1,15 @@
- { stdenv, fetchFromGitHub, makeWrapper, lib
- , dnsutils, coreutils, openssl, nettools, utillinux, procps }:
+@@ -3,13 +3,13 @@
  
--let
--  version = "2.9.5-7";
--
--in stdenv.mkDerivation rec {
--  name = "testssl.sh-${version}";
-+stdenv.mkDerivation rec {
-+  pname = "testssl.sh";
-+  version = "2.9.5-8";
+ stdenv.mkDerivation rec {
+   pname = "testssl.sh";
+-  version = "2.9.5-8";
++  version = "3.0rc4";
  
    src = fetchFromGitHub {
      owner = "drwetter";
      repo = "testssl.sh";
-     rev = "v${version}";
--    sha256 = "02xp0yi53xf6jw6v633zs2ws2iyyvq3mlkimg0cv3zvj7nw9x5wr";
-+    sha256 = "1fpakzm2gsv8yva58s23lhlgxkkvi3pixil2mjrlkmr0qk66rc32";
+-    rev = "v${version}";
+-    sha256 = "1fpakzm2gsv8yva58s23lhlgxkkvi3pixil2mjrlkmr0qk66rc32";
++    rev = version;
++    sha256 = "1qmsi3f4977ig8s14my5z2w9gydddanrij78f7jhyr2c8kkip7q7";
    };
  
    nativeBuildInputs = [ makeWrapper ];
-@@ -31,12 +29,10 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    install -Dt $out/bin testssl.sh
--
--    wrapProgram $out/bin/testssl.sh                                            \
--      --prefix PATH ':' ${lib.makeBinPath buildInputs}
--
-+    install -D testssl.sh $out/bin/testssl.sh
-     cp -r etc $out
-+
-+    wrapProgram $out/bin/testssl.sh --prefix PATH ':' ${lib.makeBinPath buildInputs}
-   '';
- 
-   meta = with stdenv.lib; {
