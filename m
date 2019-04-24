@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: Fix #60125 - Always set additional env variables during build
-Date: Wed, 24 Apr 2019 07:28:04 +0000
-Message-ID: <60127.merged.1556090884@nixpkgs.nixlore.dev>
-In-Reply-To: <60127@nixpkgs.nixlore.dev>
-References: <60127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmd2: 0.9.11 -> 0.9.12
+Date: Wed, 24 Apr 2019 07:29:26 +0000
+Message-ID: <60066.merged.1556090966@nixpkgs.nixlore.dev>
+In-Reply-To: <60066@nixpkgs.nixlore.dev>
+References: <60066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60127
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60066
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e6ae0bdd7b813fdb182d3d1189dc62c25f8b8a8.
+Merged into master as 5e4ee83396c65a5ce0e3d69c0724841a27397132.
