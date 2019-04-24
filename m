@@ -1,28 +1,28 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: allow overriding strictDeps
-Date: Wed, 24 Apr 2019 20:25:20 +0000
-Message-ID: <60178.rc278302964@nixpkgs.nixlore.dev>
-In-Reply-To: <60178.rc278301647@nixpkgs.nixlore.dev>
-References: <60178@nixpkgs.nixlore.dev> <60178.rc278301647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mousetweaks: init at 3.32.0
+Date: Wed, 24 Apr 2019 20:34:03 +0000
+Message-ID: <60176.c486414761@nixpkgs.nixlore.dev>
+In-Reply-To: <60176@nixpkgs.nixlore.dev>
+References: <60176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60178#discussion_r278302964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60176#issuecomment-486414761
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -87,9 +90,6 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
->    # Propagate python and setuptools. We should stop propagating setuptools.
->    propagatedBuildInputs = propagatedBuildInputs ++ [ python setuptools ];
->  
-> -  # Enabled to detect some (native)BuildInputs mistakes
-> -  strictDeps = true;
+> Hmm does jtojnar switch between these effortlessly :grin:
 
-Hmm, you are right:
+I have elementary and some other VM definitions on hand, so I just run
 
-```ShellSession
-$ nix-instantiate --eval -E '(({ test ? true } @ args: args) {})'
-{ }
+```bash
+nixos-rebuild build-vm -I nixpkgs=$HOME/Projects/nixpkgs -I nixos-config=../nix-playground/elementary.nix
+env QEMU_NET_OPTS="hostfwd=tcp::2222-:22" ./result/bin/run-*-vm
 ```
+
+and roll :walking_man: 
+
+> Right, surprised it wasn't packaged already anyway.
+
+Yeah, I was lazy and it was not very high in my queue since I was not sure what it actually does.
