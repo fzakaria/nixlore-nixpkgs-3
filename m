@@ -1,17 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv, treewide: Better configure platforms
-Date: Wed, 24 Apr 2019 16:13:46 +0000
-Message-ID: <60166.c486310887@nixpkgs.nixlore.dev>
-In-Reply-To: <60166@nixpkgs.nixlore.dev>
-References: <60166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskopen: init at 1.1.4
+Date: Wed, 24 Apr 2019 16:26:09 +0000
+Message-ID: <60167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60166#issuecomment-486310887
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60167
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if you've seen it yet @Ericson2314 but each ofborg run now comes with an evaluation performance report: https://github.com/NixOS/nixpkgs/pull/60166/checks?check_run_id=109946398 since you do some pretty core stuff, I think this report is especially relevant to you. Check it out?
+###### Motivation for this change
 
-_not saying your changes here need rethinking due to the results, just keep it in mind and check it out when submitting changes to see how it impacts evaluation_
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60167
+base-commit: b26153450c744bf901fd2fe2e07ac24e5aff0ef4
