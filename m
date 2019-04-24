@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
-Date: Wed, 24 Apr 2019 13:03:22 +0000
-Message-ID: <60082.c486219630@nixpkgs.nixlore.dev>
-In-Reply-To: <60082@nixpkgs.nixlore.dev>
-References: <60082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: add generatePrivateKeyFile option + test
+Date: Wed, 24 Apr 2019 13:09:02 +0000
+Message-ID: <60138.c486221668@nixpkgs.nixlore.dev>
+In-Reply-To: <60138@nixpkgs.nixlore.dev>
+References: <60138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-486219630
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60138#issuecomment-486221668
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm looking for time to debug, as it's going to be interesting and involved.
-From there I'm suspecting that we'll need the co-operation of upstream to actually fix the issue.
-
-##### And you're and have been very helpful btw
+Seems this PR is good then, @Ma27 ?
