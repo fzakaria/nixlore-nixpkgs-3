@@ -1,18 +1,27 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove nodejs-8_x for 19.09 release
-Date: Tue, 23 Apr 2019 23:18:39 +0000
-Message-ID: <60132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xv: init at 0.1.0
+Date: Wed, 24 Apr 2019 00:27:30 +0000
+Message-ID: <60128.rc277918753@nixpkgs.nixlore.dev>
+In-Reply-To: <60128.patch.35e2c2d6ddf7@nixpkgs.nixlore.dev>
+References: <60128@nixpkgs.nixlore.dev> <60128.patch.35e2c2d6ddf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60132
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60128#discussion_r277918753
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/tools/misc/xv/default.nix b/pkgs/tools/misc/xv/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    description = "A visual hex viewer for the terminal";
+> +    longDescription = ''
+> +      XV is a terminal hex viewer with a text user interface, written in 100% safe Rust.
+> +    '';
+> +    homepage    = https://chrisvest.github.io/xv/;
+> +    license     = with licenses; [ asl20 ];
+> +    maintainers = with maintainers; [ lilyball ];
+> +    platforms   = platforms.linux ++ platforms.darwin;
 
-Right now `nodejs-8_x` is in maintenance  mode, while `nodejs-10_x` is the current active LTS version. According to the [nodejs release schedule](https://github.com/nodejs/Release/blob/f4ae92f443f57f4b8f0716859a9a64ba055caac4/README.md) `nodejs-8_x` will reach its end of life in December 2019 because at this date also OpenSSL-1.0.2 will be end of life.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60132
+Which platforms does this exclude? Do we need to exclude them?
