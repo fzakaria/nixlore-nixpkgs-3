@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: nginx configuration test fails during nixos-rebuild switch when you have an existing virtualhost and add a new one
-Date: Wed, 24 Apr 2019 20:42:41 +0000
-Message-ID: <60180.c486417731@nixpkgs.nixlore.dev>
-In-Reply-To: <60180@nixpkgs.nixlore.dev>
-References: <60180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: allow overriding strictDeps
+Date: Wed, 24 Apr 2019 20:43:31 +0000
+Message-ID: <60178.c486418074@nixpkgs.nixlore.dev>
+In-Reply-To: <60178@nixpkgs.nixlore.dev>
+References: <60178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60180#issuecomment-486417731
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60178#issuecomment-486418074
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @globin
+Are we going to backport this?
