@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python: ncclient: 0.6.3 -> 0.6.4
-Date: Wed, 24 Apr 2019 16:39:25 +0000
-Message-ID: <60169.patch.4d4090f3faea@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python: netCDF4: 1.5.0 -> 1.5.0.1
+Date: Wed, 24 Apr 2019 16:39:26 +0000
+Message-ID: <60169.patch.cdc5cc61194a@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/4d4090f3faea1f9ad9dac262ea13737e74c89e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/cdc5cc61194a2bc343e7acf72a48e4cbeb3bb883
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ncclient/default.nix | 4 ++--
+ pkgs/development/python-modules/netcdf4/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
-index 24016ef8b104..eaf75d467cb1 100644
---- a/pkgs/development/python-modules/ncclient/default.nix
-+++ b/pkgs/development/python-modules/ncclient/default.nix
-@@ -12,11 +12,11 @@
- 
+diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
+index a274da71ce40..d8131ffc3bdf 100644
+--- a/pkgs/development/python-modules/netcdf4/default.nix
++++ b/pkgs/development/python-modules/netcdf4/default.nix
+@@ -3,13 +3,13 @@
+ }:
  buildPythonPackage rec {
-   pname = "ncclient";
--  version = "0.6.3";
-+  version = "0.6.4";
+   pname = "netCDF4";
+-  version = "1.5.0";
++  version = "1.5.0.1";
+ 
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3ab58ee0d71069cb5b0e2f29a4e605d1d8417bd10af45b73ee3e817fe389fadc";
-+    sha256 = "47d5af7398f16d609eebd02be2ecbd997b364032b5dc6d4927c810ea24f39080";
+-    sha256 = "1nf0cjja94zsfbp8dw83b36c4cmz9v4b0h51yh8g3q2z9w8d2n62";
++    sha256 = "db24f7ca724e791574774b2a1e323ce0dfb544957fc6fbdb5d4c368f382b2de9";
    };
  
-   checkInputs = [ nose rednose ];
+   checkInputs = [ pytest ];
