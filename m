@@ -1,15 +1,24 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: allow overriding strictDeps
-Date: Wed, 24 Apr 2019 21:41:30 +0000
-Message-ID: <60178.merged.1556142090@nixpkgs.nixlore.dev>
-In-Reply-To: <60178@nixpkgs.nixlore.dev>
-References: <60178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix orca and re-add liblouis
+Date: Wed, 24 Apr 2019 21:42:19 +0000
+Message-ID: <60175.rc278329860@nixpkgs.nixlore.dev>
+In-Reply-To: <60175.rc278254055@nixpkgs.nixlore.dev>
+References: <60175@nixpkgs.nixlore.dev> <60175.rc278254055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60175#discussion_r278329860
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1535da065b92067e9603eec0140270acec00d7a.
+> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+> @@ -34,8 +34,8 @@ buildPythonApplication rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    # TODO: re-add liblouis when it is fixed
+> -    pygobject3 pyatspi dbus-python pyxdg brltty speechd gst-python setproctitle
+> +    gobject-introspection  # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
+
+A [fix](https://github.com/NixOS/nixpkgs/pull/60178) allowing to use `strictDeps = false;` is now on master. Please rebase and try that.
