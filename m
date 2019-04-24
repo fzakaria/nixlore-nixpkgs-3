@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: 6.8 -> 6.9
-Date: Wed, 24 Apr 2019 19:06:57 +0000
-Message-ID: <59462.c486385626@nixpkgs.nixlore.dev>
-In-Reply-To: <59462@nixpkgs.nixlore.dev>
-References: <59462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] torcs: anonscm.debian.org has moved
+Date: Wed, 24 Apr 2019 19:26:14 +0000
+Message-ID: <59316.merged.1556133974@nixpkgs.nixlore.dev>
+In-Reply-To: <59316@nixpkgs.nixlore.dev>
+References: <59316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59462#issuecomment-486385626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59316
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build autofs5 sssd
+Merged into master as 99b9166dd250b3c13978ee41b8e080083c1ec36f.
