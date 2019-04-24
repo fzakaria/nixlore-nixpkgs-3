@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.tlc: 20180316 -> 20181116
-Date: Wed, 24 Apr 2019 06:54:58 +0000
-Message-ID: <59820.merged.1556088898@nixpkgs.nixlore.dev>
-In-Reply-To: <59820@nixpkgs.nixlore.dev>
-References: <59820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 3.7.0 -> 3.7.1
+Date: Wed, 24 Apr 2019 07:30:48 +0000
+Message-ID: <60015.c486103896@nixpkgs.nixlore.dev>
+In-Reply-To: <60015@nixpkgs.nixlore.dev>
+References: <60015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59820
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60015#issuecomment-486103896
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f61cadb624b7a23ca159de69782b7f5ff76bd144.
+care to check this one @Lucus16 ?
