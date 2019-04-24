@@ -1,24 +1,18 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix orca and re-add liblouis
-Date: Wed, 24 Apr 2019 22:23:33 +0000
-Message-ID: <60175.rc278341057@nixpkgs.nixlore.dev>
-In-Reply-To: <60175.rc278254055@nixpkgs.nixlore.dev>
-References: <60175@nixpkgs.nixlore.dev> <60175.rc278254055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mousetweaks: init at 3.32.0
+Date: Wed, 24 Apr 2019 22:37:55 +0000
+Message-ID: <60176.c486453806@nixpkgs.nixlore.dev>
+In-Reply-To: <60176@nixpkgs.nixlore.dev>
+References: <60176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60175#discussion_r278341057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60176#issuecomment-486453806
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-> @@ -34,8 +34,8 @@ buildPythonApplication rec {
->    ];
->  
->    propagatedBuildInputs = [
-> -    # TODO: re-add liblouis when it is fixed
-> -    pygobject3 pyatspi dbus-python pyxdg brltty speechd gst-python setproctitle
-> +    gobject-introspection  # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
+I patched both locations.
+But I'm not happy with the sed solution. It just silently fails when the code changes - or might even screw with new code.
 
-Niceeeee!
+Is there a way to write a patch file that I can interpolate a nix-store path into? I remember seeing something with `@@var@@`.
