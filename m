@@ -1,34 +1,37 @@
-From: "hhm" <heehooman+vcs-ci@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clementine: add patch to fix building with newer chromaprint
-Date: Wed, 24 Apr 2019 02:15:11 +0000
-Message-ID: <60137.patch.ab5444556148@nixpkgs.nixlore.dev>
-In-Reply-To: <60137@nixpkgs.nixlore.dev>
-References: <60137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wireguard: add generatePrivateKeyFile option + test
+Date: Wed, 24 Apr 2019 02:31:51 +0000
+Message-ID: <60138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137/commits/ab5444556148e2f64bf2cd134d40bee004b917fa
-X-GitHub-Login: hhm0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60138
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/clementine/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Ideally, private keys never leave the host they're generated on - like
+SSH. Setting generatePrivateKeyFile to true causes the PK to be
+generate automatically.
 
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 1b0dfebe22c2..7d7ce34ddc20 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -28,6 +28,11 @@ let
-       url = "https://github.com/clementine-player/Clementine/pull/5630.patch";
-       sha256 = "0px7xp1m4nvrncx8sga1qlxppk562wrk2qqk19iiry84nxg20mk4";
-     })
-+    (fetchpatch {
-+      # Fixes compilation with newer chromaprint
-+      url = "https://github.com/clementine-player/Clementine/pull/5553.patch";
-+      sha256 = "1c27akly256zwcsp8qipwnlc15j2llly3x5cqsasbx4xb7gwkjac";
-+    })
-   ];
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60138
+base-commit: f5d3418b0ce1f12cba7155f726d1f5d37bf46a35
