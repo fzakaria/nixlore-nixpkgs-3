@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Wed, 24 Apr 2019 09:35:46 +0000
-Message-ID: <59211.rc278038049@nixpkgs.nixlore.dev>
-In-Reply-To: <59211@nixpkgs.nixlore.dev>
-References: <59211@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2019 12:08:12 +0000
+Message-ID: <59211.rc278090975@nixpkgs.nixlore.dev>
+In-Reply-To: <59211.rc278038049@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev> <59211.rc278038049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r278038049
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r278090975
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,24 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    enable = mkEnableOption {
 > +      type = types.bool;
 
-ofborg provides the following error:
-
-```
-cannot coerce a set to a string
-```
-
-This happens because `mkEnableOption` expects a string what to enable:
-
-``` nix
-mkEnableOption "mautrix-whatsapp"
-```
-
-The generated option is already false by default and has the type `bool`. If you want to alter the description you can do something like this:
-
-``` nix
-mkEnableOption "mautrix-whatsapp" // {
-  description = ''
-    Description.
-  '';
-}
-```
+Thanks, I've some other module that I did which are not on this pattern ..
