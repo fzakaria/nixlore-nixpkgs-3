@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python: emoji: 0.5.1 -> 0.5.2
-Date: Wed, 24 Apr 2019 16:38:58 +0000
-Message-ID: <60169.patch.a7664ca74858@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python: Faker: 1.0.2 -> 1.0.5
+Date: Wed, 24 Apr 2019 16:38:59 +0000
+Message-ID: <60169.patch.0f57e375e7c8@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/a7664ca7485832f35951c16efc43d3f4340955f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/0f57e375e7c86c1bfcc3269a73bc7152615139e2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/emoji/default.nix | 4 ++--
+ pkgs/development/python-modules/faker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
-index 082958fcce19..c00ca778bc6c 100644
---- a/pkgs/development/python-modules/emoji/default.nix
-+++ b/pkgs/development/python-modules/emoji/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 548c7a59bc6f..1828fb49de28 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -8,11 +8,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
  
  buildPythonPackage rec {
-   pname = "emoji";
--  version = "0.5.1";
-+  version = "0.5.2";
+   pname = "Faker";
+-  version = "1.0.2";
++  version = "1.0.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a9e9c08be9907c0042212c86dfbea0f61f78e9897d4df41a1d6307017763ad3e";
-+    sha256 = "9ae01495fc3fcc04e9136ca1af8cae58726ec5dfaaa92f61f0732cbae9a12fa9";
+-    sha256 = "0v1pjzn9z20ckgv3kji7c8nwcsm7670z4i43ic9skjrdbcqylwfq";
++    sha256 = "3f2f4570df28df2eb8f39b00520eb610081d6552975e926c6a2cbc64fd89c4c1";
    };
  
-   checkInputs = [ nose ];
+   buildInputs = [ pytestrunner ];
