@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python: twitter.common.options: 0.3.10 -> 0.3.11
-Date: Wed, 24 Apr 2019 16:40:26 +0000
-Message-ID: <60169.patch.22642615a7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python: u-msgpack-python: 2.5.0 -> 2.5.1
+Date: Wed, 24 Apr 2019 16:40:27 +0000
+Message-ID: <60169.patch.bfce94a15453@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/22642615a7f4c2ee5ee95af20078f566a92f40f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/bfce94a15453ef897eddf1a6a886e194c6ed4d65
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/twitter-common-options/default.nix         | 4 ++--
+ pkgs/development/python-modules/u-msgpack-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitter-common-options/default.nix b/pkgs/development/python-modules/twitter-common-options/default.nix
-index 62705f3b6b11..12e55a46ab8e 100644
---- a/pkgs/development/python-modules/twitter-common-options/default.nix
-+++ b/pkgs/development/python-modules/twitter-common-options/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/u-msgpack-python/default.nix b/pkgs/development/python-modules/u-msgpack-python/default.nix
+index aed68f3ad59d..144f9299c6eb 100644
+--- a/pkgs/development/python-modules/u-msgpack-python/default.nix
++++ b/pkgs/development/python-modules/u-msgpack-python/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname   = "twitter.common.options";
--  version = "0.3.10";
-+  version = "0.3.11";
+   pname = "u-msgpack-python";
+-  version = "2.5.0";
++  version = "2.5.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9eeaf078462afdfa5ba237727c908a8b3b8b28d172838dbe58d3addf722da6c8";
-+    sha256 = "a495bcdffc410039bc4166f1a30c2caa3c92769d7a161a4a39d3651836dd27e1";
+-    sha256 = "7ff18ae3721fa75571f9329c08f7c0120416a6ae36194bd8674f65b3b78d0702";
++    sha256 = "6c02a0654a5e11f8fad532ed634109ed49cdc929f7b972848773e4e0ce52f30c";
    };
  
-   meta = with stdenv.lib; {
+   LC_ALL="en_US.UTF-8";
