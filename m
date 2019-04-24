@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: keyring: 18.0.0 -> 18.0.1
-Date: Wed, 24 Apr 2019 16:39:16 +0000
-Message-ID: <60169.patch.7bc427c9009d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: ldappool: 2.4.0 -> 2.4.1
+Date: Wed, 24 Apr 2019 16:39:17 +0000
+Message-ID: <60169.patch.b5a1f13ba83d@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/7bc427c9009d5768823bec8f8a4a82b11dc7890b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/b5a1f13ba83de9a4e9c3c2685bd575f3dba578f3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keyring/default.nix | 4 ++--
+ pkgs/development/python-modules/ldappool/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-index 041fafaf08cd..e54283735a86 100644
---- a/pkgs/development/python-modules/keyring/default.nix
-+++ b/pkgs/development/python-modules/keyring/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/ldappool/default.nix b/pkgs/development/python-modules/ldappool/default.nix
+index 3ad0ae3b7232..81301f337e62 100644
+--- a/pkgs/development/python-modules/ldappool/default.nix
++++ b/pkgs/development/python-modules/ldappool/default.nix
+@@ -3,12 +3,12 @@
  
  buildPythonPackage rec {
-   pname = "keyring";
--  version = "18.0.0";
-+  version = "18.0.1";
+   name = "ldappool-${version}";
+-  version = "2.4.0";
++  version = "2.4.1";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "12833d2b05d2055e0e25931184af9cd6a738f320a2264853cabbd8a3a0f0b65d";
-+    sha256 = "67d6cc0132bd77922725fae9f18366bb314fd8f95ff4d323a4df41890a96a838";
+     pname = "ldappool";
+     inherit version;
+-    sha256 = "d9c9ec29be3f3e64164be84fe080a3087108836f307a12ec62f7d18988293df3";
++    sha256 = "23edef09cba4b1ae764f1ddada828d8e39d72cf32a457e599f5a70064310ea00";
    };
  
-   nativeBuildInputs = [ setuptools_scm ];
+   postPatch = ''
