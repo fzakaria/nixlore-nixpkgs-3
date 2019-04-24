@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.03] Security backports for gollum, jekyll, and html-proofer
-Date: Wed, 24 Apr 2019 09:23:06 +0000
-Message-ID: <60150.merged.1556097786@nixpkgs.nixlore.dev>
-In-Reply-To: <60150@nixpkgs.nixlore.dev>
-References: <60150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pythonPackages: fix missing PyPI references
+Date: Wed, 24 Apr 2019 09:23:58 +0000
+Message-ID: <60147.c486141874@nixpkgs.nixlore.dev>
+In-Reply-To: <60147@nixpkgs.nixlore.dev>
+References: <60147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60150
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60147#issuecomment-486141874
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 2f1eacc949fe31f34d7af4ebfd97c01a02ceee16.
+> `pname`s should adhere to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names), e.g. `tl-eggdeps` instead of `tl.eggdeps`. If necessary, the PyPI `pname` can be specified inside `fetchPypi`.
+
+Isn't dot valid according to the link you mentioned ? `This PEP references the concept of a "normalized" project name. As per PEP 426 the only valid characters in a name are the ASCII alphabet, ASCII numbers, ., -, and _`
