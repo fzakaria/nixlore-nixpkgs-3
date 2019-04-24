@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: modernize package, support i686
-Date: Wed, 24 Apr 2019 04:46:19 +0000
-Message-ID: <60070.c486065982@nixpkgs.nixlore.dev>
-In-Reply-To: <60070@nixpkgs.nixlore.dev>
-References: <60070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add mutter nvidiga eglstream support
+Date: Wed, 24 Apr 2019 05:01:54 +0000
+Message-ID: <60100.c486068622@nixpkgs.nixlore.dev>
+In-Reply-To: <60100@nixpkgs.nixlore.dev>
+References: <60100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60070#issuecomment-486065982
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100#issuecomment-486068622
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #56565, which uses `buildFHSUserEnv`, since Plex downloads codec binaries at runtime which can't be patched at build time.
+I don't use nvidia hardware either, though I think we can solicit someone for testing who probably wants this.
