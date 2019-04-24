@@ -1,15 +1,24 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix kernel oops on boot due to bug in i2c driver.
-Date: Wed, 24 Apr 2019 18:15:38 +0000
-Message-ID: <60172.c486366922@nixpkgs.nixlore.dev>
-In-Reply-To: <60172@nixpkgs.nixlore.dev>
-References: <60172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix orca and re-add liblouis
+Date: Wed, 24 Apr 2019 18:20:09 +0000
+Message-ID: <60175.rc278257594@nixpkgs.nixlore.dev>
+In-Reply-To: <60175.rc278254055@nixpkgs.nixlore.dev>
+References: <60175@nixpkgs.nixlore.dev> <60175.rc278254055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60172#issuecomment-486366922
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60175#discussion_r278257594
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I sure hope that defining `kernelPatches` this way doesn't accidentally result in any other patches being ignored.
+> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+> @@ -34,8 +34,8 @@ buildPythonApplication rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    # TODO: re-add liblouis when it is fixed
+> -    pygobject3 pyatspi dbus-python pyxdg brltty speechd gst-python setproctitle
+> +    gobject-introspection  # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
+
+I'm getting the same runtime error when having `strictDeps = false;` though, no idea why. Seeing the same issue with `guake`.
