@@ -1,17 +1,36 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages: add prefix 'php-' to packages
-Date: Wed, 24 Apr 2019 05:27:18 +0000
-Message-ID: <60099.c486073247@nixpkgs.nixlore.dev>
-In-Reply-To: <60099@nixpkgs.nixlore.dev>
-References: <60099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.3.1 -> 0.3.2
+Date: Wed, 24 Apr 2019 05:27:24 +0000
+Message-ID: <60144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60099#issuecomment-486073247
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60144
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin Thanks :-)
+###### Motivation for this change
 
-@aanderse Yeah, most packages use buildPecl which adds it, so the file is going to be a mixture... Maybe one could wrap mkDerivation for that file and not call it directly from stdenv all the time and just prepend the pname with "php-", that would make the file more consistent overall :-)
+Update `alacritty` to the latest release.
+https://github.com/jwilm/alacritty/releases/tag/v0.3.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60144
+base-commit: 0620e0fdbf4d79df771afd28f741b2159f381d2b
