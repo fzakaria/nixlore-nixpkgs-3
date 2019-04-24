@@ -1,28 +1,36 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Google Cloud image breaks sudo on upgrade to 19.03
-Date: Wed, 24 Apr 2019 19:12:47 +0000
-Message-ID: <60177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPython*: allow overriding strictDeps
+Date: Wed, 24 Apr 2019 19:13:04 +0000
+Message-ID: <60178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60177
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60178
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Fixes #59968
 
-I booted the latest 18.09 image for Google, switched to my branch of nixpkgs (riding on top of `nixos-unstable`). Upon a `switch`, I became unable to elevate to root and was locked out of my instance.
+cc @worldofpeace @hedning @FRidh
 
-Upon rebuilding, I paid closer attention, the Google Accounts service is not dropping the sudoers configuration bits into the right /run/ directory, and so my user being in the `google-sudoers` group is appearing to have no effect.
+###### Things done
 
-```
-$ sudo ls /run/google-sudoers.d
-
-```
-
-cc: @adisbladis 
-ref: https://github.com/NixOS/nixpkgs/pull/51566
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60177
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60178
+base-commit: 1154f7fe25be3b9da0b269edbb0ed3aa87176e08
