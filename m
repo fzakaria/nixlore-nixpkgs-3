@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python: pytest-mock: 1.10.2 -> 1.10.3
-Date: Wed, 24 Apr 2019 16:39:59 +0000
-Message-ID: <60169.patch.349bd88ba4bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python: python-json-logger: 0.1.10 -> 0.1.11
+Date: Wed, 24 Apr 2019 16:40:00 +0000
+Message-ID: <60169.patch.99562d6d3e72@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/349bd88ba4bbf0663adbfe96c4c0e733f20bbe2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/99562d6d3e7245d5ba646c6440224ba5e2faf7d7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-mock/default.nix | 4 ++--
+ .../development/python-modules/python-json-logger/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-index 4fd0570a50dc..f07ba9b43f7f 100644
---- a/pkgs/development/python-modules/pytest-mock/default.nix
-+++ b/pkgs/development/python-modules/pytest-mock/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
+index 8dfea69a2334..0141141b43c4 100644
+--- a/pkgs/development/python-modules/python-json-logger/default.nix
++++ b/pkgs/development/python-modules/python-json-logger/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "pytest-mock";
--  version = "1.10.2";
-+  version = "1.10.3";
+-  version = "0.1.10";
++  version = "0.1.11";
+   pname = "python-json-logger";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cbec53e7cb0f2b57275220cb4f2822093ac89e486095555105ffe1a4e2f11df4";
-+    sha256 = "330bfa1a71c9b6e84e2976f01d70d8a174f755e7f9dc5b22f4b7335992e1e98b";
+-    sha256 = "cf2caaf34bd2eff394915b6242de4d0245de79971712439380ece6f149748cde";
++    sha256 = "b7a31162f2a01965a5efb94453ce69230ed208468b0bbc7fdfc56e6d8df2e281";
    };
  
-   propagatedBuildInputs = lib.optional (!isPy3k) mock;
+   checkInputs = [ nose ];
