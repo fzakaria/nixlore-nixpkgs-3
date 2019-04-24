@@ -1,27 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tcosmo" <tcosmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard: add generatePrivateKeyFile option + test
-Date: Wed, 24 Apr 2019 10:40:24 +0000
-Message-ID: <60138.rc278062332@nixpkgs.nixlore.dev>
-In-Reply-To: <60138.patch.f57fc6c881ff@nixpkgs.nixlore.dev>
-References: <60138@nixpkgs.nixlore.dev> <60138.patch.f57fc6c881ff@nixpkgs.nixlore.dev>
+Subject: Can't install Jupyterlab with python 3.7
+Date: Wed, 24 Apr 2019 10:59:23 +0000
+Message-ID: <60154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60138#discussion_r278062332
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60154
+X-GitHub-Login: tcosmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/wireguard/generated.nix b/nixos/tests/wireguard/generated.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +    my ($retcode, $peer2pubkey) = $peer2->execute("wg pubkey < /etc/wireguard/private");
-> +    $peer2pubkey =~ s/\s+$//;
-> +    if ($retcode != 0) {
-> +      die "Could not read public key from peer2";
-> +    }
-> +
-> +    $peer1->succeed("wg set wg0 peer $peer2pubkey allowed-ips 10.10.10.2/32 endpoint 192.168.1.2:12345 persistent-keepalive 1");
+## Issue description
 
-I'm probably missing something, but how would you exchange pubkeys e.g. when deploying two wireguard peers in a nixops network?
+Jupyterlab builder fails on python37 with the error:
+
+`Collecting jupyterlab-server<0.3.0,>=0.2.0 (from jupyterlab==0.35.4)
+  Could not find a version that satisfies the requirement jupyterlab-server<0.3.0,>=0.2.0 (from jupyterlab==0.35.4) (from versions: )
+No matching distribution found for jupyterlab-server<0.3.0,>=0.2.0 (from jupyterlab==0.35.4)
+builder for '/nix/store/cjb48hbc1x4k5y9wd9r0s52basz0xjz5-python3.7-jupyterlab-0.35.4.drv' failed with exit code 1
+`
+
+Any ideas?
+
+### Steps to reproduce
+
+` nix-shell -p python37Packages.jupyterlab`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.104, NixOS, 19.09pre176329.d2602779281 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre176329.d2602779281"`
+ - channels(cosmo): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60154
