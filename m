@@ -1,13 +1,13 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xv: init at 0.1.0
-Date: Wed, 24 Apr 2019 00:27:30 +0000
-Message-ID: <60128.rc277918753@nixpkgs.nixlore.dev>
-In-Reply-To: <60128.patch.35e2c2d6ddf7@nixpkgs.nixlore.dev>
-References: <60128@nixpkgs.nixlore.dev> <60128.patch.35e2c2d6ddf7@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2019 00:29:09 +0000
+Message-ID: <60128.rc277919023@nixpkgs.nixlore.dev>
+In-Reply-To: <60128.rc277918753@nixpkgs.nixlore.dev>
+References: <60128@nixpkgs.nixlore.dev> <60128.rc277918753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60128#discussion_r277918753
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60128#discussion_r277919023
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ lilyball ];
 > +    platforms   = platforms.linux ++ platforms.darwin;
 
-Which platforms does this exclude? Do we need to exclude them?
+I don't know. I actually just copied this `platforms` line from the `hexyl` package. I'm happy to open it up, my problem is I don't know how to test support for other platforms.
