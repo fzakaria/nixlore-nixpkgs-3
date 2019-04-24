@@ -1,32 +1,38 @@
-From: "Victor SENE" <victor@sene.ovh>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-telegram: creation database on start
-Date: Wed, 24 Apr 2019 09:26:10 +0000
-Message-ID: <60151.patch.ea3ec8f39e2b@nixpkgs.nixlore.dev>
-In-Reply-To: <60151@nixpkgs.nixlore.dev>
-References: <60151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ibus-packages.mozc: pin to protobuf 3.6"
+Date: Wed, 24 Apr 2019 09:35:16 +0000
+Message-ID: <60152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151/commits/ea3ec8f39e2bab30f02a3f5e9a9f60aaec4c2d6e
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60152
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/mautrix-telegram.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-index d140221cfe3b..698f358809f8 100644
---- a/nixos/modules/services/misc/mautrix-telegram.nix
-+++ b/nixos/modules/services/misc/mautrix-telegram.nix
-@@ -42,6 +42,9 @@ in
-       serviceConfig = {
-         DynamicUser = true;
-         StateDirectory = "mautrix-telegram";
-+        preStart = ''
-+          ${pkgs.mautrix-telegram.alembic}/bin/alembic -x config=${configFile}/config.yaml upgrade head
-+        '';
-         ExecStart = ''
-           ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
-         '';
+protobuf was bumped to 3.7.1, which fixes the build issue as described
+in google/mozc#460.
+
+This reverts commit a19fbaf39ba2b9b1434b3dd159c79d0f645f0a6c.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60152
+base-commit: 1b0f67dddd28073c26e16ba2e98a899e0c4c0e3c
