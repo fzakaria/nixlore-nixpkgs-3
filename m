@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python: homeassistant_pyozw: 0.1.2 -> 0.1.4
-Date: Wed, 24 Apr 2019 16:39:08 +0000
-Message-ID: <60169.patch.57313c203afe@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python: hug: 2.4.1 -> 2.4.8
+Date: Wed, 24 Apr 2019 16:39:09 +0000
+Message-ID: <60169.patch.84849eb60ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/57313c203afecfe5bbbddc85bf1e8d950709bfd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/84849eb60ee367731ea095166691bd5006f3a036
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/homeassistant-pyozw/default.nix            | 4 ++--
+ pkgs/development/python-modules/hug/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/homeassistant-pyozw/default.nix b/pkgs/development/python-modules/homeassistant-pyozw/default.nix
-index 3292770a661e..5851d62842b6 100644
---- a/pkgs/development/python-modules/homeassistant-pyozw/default.nix
-+++ b/pkgs/development/python-modules/homeassistant-pyozw/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
+index 33ef7de1b422..1b9542824c07 100644
+--- a/pkgs/development/python-modules/hug/default.nix
++++ b/pkgs/development/python-modules/hug/default.nix
+@@ -8,12 +8,12 @@
  
- python_openzwave.overridePythonAttrs (oldAttrs: rec {
-   pname = "homeassistant_pyozw";
--  version = "0.1.2";
-+  version = "0.1.4";
+ buildPythonPackage rec {
+   pname = "hug";
+-  version = "2.4.1";
++  version = "2.4.8";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "d64389f294b1fdee57adf78cd25ba45c9095facec3d80120182bbf8ba1fcdf05";
-+    sha256 = "a4ec26b95dba630df8c95c617c510e4a33db93a6a39e8a97056eec7dc9a49d1e";
+-    sha256 = "7b633ebbed95f4c264a745cf91450007fe7004e1eaa5b02bf9b3ad28fdd62d08";
++    sha256 = "2b33904660d07df3a6a998a52d1a36e2855e56dc9ffc4eddb2158e32d1ce7621";
    };
  
-   meta.homepage = https://github.com/home-assistant/python-openzwave;
+   propagatedBuildInputs = [ falcon requests ];
