@@ -1,13 +1,13 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.pyomo: init at 5.6.5
-Date: Wed, 24 Apr 2019 13:14:00 +0000
-Message-ID: <59545.rc278117512@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2019 13:16:24 +0000
+Message-ID: <59545.rc278118608@nixpkgs.nixlore.dev>
 In-Reply-To: <59545.rc278110116@nixpkgs.nixlore.dev>
 References: <59545@nixpkgs.nixlore.dev> <59545.rc278110116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59545#discussion_r278117512
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59545#discussion_r278118608
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "Pyomo: Python Optimization Modeling Objects";
 
-This PR looks like it was already merged. I can still make the quick fix if needed.
+Not needed, but please adhere to the contributing guidelines next time!
