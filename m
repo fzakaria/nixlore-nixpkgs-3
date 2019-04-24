@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python: grappelli_safe: 0.5.1 -> 0.5.2
-Date: Wed, 24 Apr 2019 16:39:04 +0000
-Message-ID: <60169.patch.5cd4a102f870@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python: gym: 0.12.0 -> 0.12.1
+Date: Wed, 24 Apr 2019 16:39:05 +0000
+Message-ID: <60169.patch.1107ea4d046b@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/5cd4a102f870c83810a3d9c301a7bef3fbeb2b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/1107ea4d046b3482b735ec347612ae9d28a3ac59
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grappelli_safe/default.nix | 4 ++--
+ pkgs/development/python-modules/gym/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grappelli_safe/default.nix b/pkgs/development/python-modules/grappelli_safe/default.nix
-index 7c115b58d32f..5a845f733f51 100644
---- a/pkgs/development/python-modules/grappelli_safe/default.nix
-+++ b/pkgs/development/python-modules/grappelli_safe/default.nix
-@@ -4,12 +4,12 @@
- }:
+diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
+index b207e7ca239e..ea920663846a 100644
+--- a/pkgs/development/python-modules/gym/default.nix
++++ b/pkgs/development/python-modules/gym/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
--  version = "0.5.1";
-+  version = "0.5.2";
-   pname = "grappelli_safe";
+   pname = "gym";
+-  version = "0.12.0";
++  version = "0.12.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "27660faa628186d74258781edfa03ef812555d49b4925cfe19c05bcd3da85e40";
-+    sha256 = "35b7ccaf9acc54684c73aeefbeaddc63b8a16143bd981bd5b3ebef253def07df";
+-    sha256 = "0ggac8a8qk06wplwg5xsisn9id3lis9qslri7m9rz22khlyl7z4j";
++    sha256 = "f8bee3672759aeec4271169dcbb2afc069b898c7f92882d965c59be8085f2b35";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [
