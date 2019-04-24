@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: oauthenticator: 0.8.0 -> 0.8.2
-Date: Wed, 24 Apr 2019 16:39:32 +0000
-Message-ID: <60169.patch.871caa244d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: ofxtools: 0.5.2 -> 0.5.4
+Date: Wed, 24 Apr 2019 16:39:33 +0000
+Message-ID: <60169.patch.6eded98e3d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/871caa244d09e8a982649c64cccb2586a2487170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/6eded98e3d1f0b848fe495311761d837a3798632
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
+ pkgs/development/python-modules/ofxtools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index f35562d7c422..85dc80681aad 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/ofxtools/default.nix b/pkgs/development/python-modules/ofxtools/default.nix
+index 615c1f68f294..adcb640df139 100644
+--- a/pkgs/development/python-modules/ofxtools/default.nix
++++ b/pkgs/development/python-modules/ofxtools/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "oauthenticator";
--  version = "0.8.0";
-+  version = "0.8.2";
+   pname = "ofxtools";
+-  version = "0.5.2";
++  version = "0.5.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "39908f01cda98186c0fedc350b68342d6016ee325615f4c8475c1e64a55d9e4f";
-+    sha256 = "5195b5d66808787894590926b038381eb47495c9df4fd0d907c84d86cb35132f";
+-    sha256 = "520345d3b440447696b8f84a4e752573666ff8d1fe0300316cd07995ae05176f";
++    sha256 = "83e1ca0a61463fca99d096a694466726a49979a5d2b8a36a65514c7a8617d3ea";
    };
  
    checkPhase = ''
