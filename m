@@ -1,35 +1,36 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 15.0.6 -> 15.0.7
-Date: Wed, 24 Apr 2019 20:54:09 +0000
-Message-ID: <60185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 15.0.6 -> 15.0.7
+Date: Wed, 24 Apr 2019 20:54:10 +0000
+Message-ID: <60185.patch.e0bdb4d05ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <60185@nixpkgs.nixlore.dev>
+References: <60185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60185/commits/e0bdb4d05ec3e2c6ee6f1bd386cecd8ba439aa84
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Admin panel is nagging again.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60185
-base-commit: e6956c659546aeb71e091f668288d4c6bb4dceda
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 3138cc8ee1e3..3e3bd8a46532 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nextcloud-${version}";
+-  version = "15.0.6";
++  version = "15.0.7";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "1k1c0wlrhdpkvwf7iq8yjxd8gqmmj7dyd913rqzrg9jbnvz5jc82";
++    sha256 = "0jcxza0p1vc9dhf2mimvyy1j25nzv02srghdsp6108573yamhq9y";
+   };
+ 
+   installPhase = ''
