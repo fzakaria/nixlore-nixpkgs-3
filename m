@@ -1,15 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-cli: 8.0.0 -> 8.2.0
-Date: Wed, 24 Apr 2019 19:54:45 +0000
-Message-ID: <59445.merged.1556135685@nixpkgs.nixlore.dev>
-In-Reply-To: <59445@nixpkgs.nixlore.dev>
-References: <59445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] journalwatch: fix broken package, general maintenance
+Date: Wed, 24 Apr 2019 19:58:09 +0000
+Message-ID: <59424.rc278292946@nixpkgs.nixlore.dev>
+In-Reply-To: <59424.rc275157588@nixpkgs.nixlore.dev>
+References: <59424@nixpkgs.nixlore.dev> <59424.rc275157588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59445
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59424#discussion_r278292946
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c5cb3e99fcf74ea70436816d3f3ecf820e50bd0.
+> diff --git a/nixos/modules/services/logging/journalwatch.nix b/nixos/modules/services/logging/journalwatch.nix
+> @@ -43,6 +56,15 @@ in {
+>          '';
+>        };
+>  
+> +      package = mkOption {
+
+Works indeed, thanks alot! Removed the option now.
