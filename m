@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plv8: 2.3.8 -> 2.3.11
-Date: Wed, 24 Apr 2019 20:26:14 +0000
-Message-ID: <58607.merged.1556137574@nixpkgs.nixlore.dev>
-In-Reply-To: <58607@nixpkgs.nixlore.dev>
-References: <58607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gmmlib: 18.4.1 -> 19.1.1
+Date: Wed, 24 Apr 2019 22:12:24 +0000
+Message-ID: <58683.c486447343@nixpkgs.nixlore.dev>
+In-Reply-To: <58683@nixpkgs.nixlore.dev>
+References: <58683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58607
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58683#issuecomment-486447343
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1154f7fe25be3b9da0b269edbb0ed3aa87176e08.
+Closing in favor of #58546, since it's ready and to avoid conflicts.
+
+These should probably be upgraded as a set anyway :).
