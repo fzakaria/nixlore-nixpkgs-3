@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asyncssh: 1.15.1 -> 1.16.1
-Date: Wed, 24 Apr 2019 09:07:03 +0000
-Message-ID: <60096.rc278025700@nixpkgs.nixlore.dev>
-In-Reply-To: <60096.rc278016617@nixpkgs.nixlore.dev>
-References: <60096@nixpkgs.nixlore.dev> <60096.rc278016617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/packagekit: make it not error out + test
+Date: Wed, 24 Apr 2019 09:12:31 +0000
+Message-ID: <60146.c486137898@nixpkgs.nixlore.dev>
+In-Reply-To: <60146@nixpkgs.nixlore.dev>
+References: <60146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60096#discussion_r278025700
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60146#issuecomment-486137898
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-> @@ -1,18 +1,35 @@
-> [...]
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "f2065a8b3af0c514c8de264e7b01f08df5213b707bacb7e7c080bd46c3e3bc35";
-> +    sha256 = "0qia1ay2dhwps5sfh0hif7mrv7yxvykxs9l7cmfp4m6hmqnn3r5r";
->    };
->  
-> +  patches = [
-> +    # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
+> > Leaving that out for now as we cannot actually do anything with policykit due to the missing backend, so it doesn't ever need elevated permissions.
+> 
+> Maybe add a `TODO`?
 
-Tried and it wouldn't apply...
+Done
