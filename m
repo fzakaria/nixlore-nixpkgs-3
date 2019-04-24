@@ -1,73 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qemu: drop fix-hda-recording.patch, appears applied upstream
-Date: Wed, 24 Apr 2019 01:37:45 +0000
-Message-ID: <60133.patch.bf35e8f0ba16@nixpkgs.nixlore.dev>
-In-Reply-To: <60133@nixpkgs.nixlore.dev>
-References: <60133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpgtk: 6.0.3 -> 6.0.5
+Date: Wed, 24 Apr 2019 01:38:56 +0000
+Message-ID: <60134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60133/commits/bf35e8f0ba169b1df5ac0f4201c253fe53aabc49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60134
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(across multiple commits, maybe?)
----
- .../virtualization/qemu/default.nix           |  1 -
- .../qemu/fix-hda-recording.patch              | 34 -------------------
- 2 files changed, 35 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/qemu/fix-hda-recording.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 3034953f4b49..818f99b806e7 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -78,7 +78,6 @@ stdenv.mkDerivation rec {
-     ./fix-qemu-ga.patch
-     ./9p-ignore-noatime.patch
-   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
--    ++ optional pulseSupport ./fix-hda-recording.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
-       url = https://raw.githubusercontent.com/alpinelinux/aports/2bb133986e8fa90e2e76d53369f03861a87a74ef/main/qemu/xattr_size_max.patch;
-diff --git a/pkgs/applications/virtualization/qemu/fix-hda-recording.patch b/pkgs/applications/virtualization/qemu/fix-hda-recording.patch
-deleted file mode 100644
-index b4e21f4f3477..000000000000
---- a/pkgs/applications/virtualization/qemu/fix-hda-recording.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/audio/paaudio.c b/audio/paaudio.c
--index fea6071..c1169d4 100644
----- a/audio/paaudio.c
--+++ b/audio/paaudio.c
--@@ -608,6 +608,7 @@ static int qpa_init_in(HWVoiceIn *hw, struct audsettings *as, void *drv_opaque)
-- {
--     int error;
--     pa_sample_spec ss;
--+    pa_buffer_attr ba;
--     struct audsettings obt_as = *as;
--     PAVoiceIn *pa = (PAVoiceIn *) hw;
--     paaudio *g = pa->g = drv_opaque;
--@@ -616,6 +617,12 @@ static int qpa_init_in(HWVoiceIn *hw, struct audsettings *as, void *drv_opaque)
--     ss.channels = as->nchannels;
--     ss.rate = as->freq;
--
--+    ba.fragsize = pa_frame_size (&ss) * g->conf.samples;
--+    ba.maxlength = 5 * ba.fragsize;
--+    ba.tlength = -1;
--+    ba.prebuf = -1;
--+    ba.minreq = -1;
--+
--     obt_as.fmt = pa_to_audfmt (ss.format, &obt_as.endianness);
--
--     pa->stream = qpa_simple_new (
--@@ -625,7 +632,7 @@ static int qpa_init_in(HWVoiceIn *hw, struct audsettings *as, void *drv_opaque)
--         g->conf.source,
--         &ss,
--         NULL,                   /* channel map */
---        NULL,                   /* buffering attributes */
--+        &ba,                    /* buffering attributes */
--         &error
--         );
--     if (!pa->stream) {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60134
+base-commit: 6088a4793f2a83921b197a9185034934fcd96d02
