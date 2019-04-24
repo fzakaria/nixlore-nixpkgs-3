@@ -1,39 +1,69 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notable: init at 1.4.0
-Date: Wed, 24 Apr 2019 02:01:04 +0000
-Message-ID: <60136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notable: init at 1.4.0
+Date: Wed, 24 Apr 2019 02:01:05 +0000
+Message-ID: <60136.patch.fb62c5d9aa20@nixpkgs.nixlore.dev>
+In-Reply-To: <60136@nixpkgs.nixlore.dev>
+References: <60136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60136/commits/fb62c5d9aa20d3329aaf35ac1232fceb964cafdd
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Builds on top of #56259, commits included to facilitate testing.
-
-Will adjust/rebase as appropriate as that PR advances.
-
-cc #60135.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/notable/default.nix | 30 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/notable/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60136
-base-commit: 6e4fa8544621b8092f02b3f162d47c8e0994ae6e
+diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
+new file mode 100644
+index 000000000000..055728ee046c
+--- /dev/null
++++ b/pkgs/applications/misc/notable/default.nix
+@@ -0,0 +1,30 @@
++{ appimageTools, fetchurl, lib, gsettings-desktop-schemas, gtk3 }:
++
++let
++  pname = "notable";
++  version = "1.4.0";
++in
++appimageTools.wrapType2 rec {
++  name = "${pname}-${version}";
++  src = fetchurl {
++    url = "https://github.com/notable/notable/releases/download/v${version}/Notable.${version}.AppImage";
++    sha256 = "0ldmxnhqcphr92rb7imgb1dfx7bb3p515nrdds8jn4b8x6jgmnjr";
++  };
++
++  profile = ''
++    export LC_ALL=C.UTF-8
++    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
++  '';
++
++  multiPkgs = null; # no 32bit needed
++  extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
++  extraInstallCommands = "mv $out/bin/{${name},${pname}}";
++
++  meta = with lib; {
++    description = "The markdown-based note-taking app that doesn't suck";
++    homepage = https://github.com/notable/notable;
++    license = licenses.agpl3;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0f5de9699433..4a571d1e9931 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4651,6 +4651,8 @@ in
+     buildGoPackage = buildGo110Package;
+   };
+ 
++  notable = callPackage ../applications/misc/notable { };
++
+   miller = callPackage ../tools/text/miller { };
+ 
+   milu = callPackage ../applications/misc/milu { };
