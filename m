@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyschedule: init at 0.2.17
-Date: Mon, 15 Apr 2019 02:41:10 +0000
-Message-ID: <37371.closed.1555296070@nixpkgs.nixlore.dev>
-In-Reply-To: <37371@nixpkgs.nixlore.dev>
-References: <37371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Pyomo: init at 5.4.3
+Date: Wed, 24 Apr 2019 12:19:13 +0000
+Message-ID: <37372.closed.1556108353@nixpkgs.nixlore.dev>
+In-Reply-To: <37372@nixpkgs.nixlore.dev>
+References: <37372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37371
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37372
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
