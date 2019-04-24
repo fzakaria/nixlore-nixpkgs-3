@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python: Jinja2: 2.10 -> 2.10.1
-Date: Wed, 24 Apr 2019 16:39:13 +0000
-Message-ID: <60169.patch.5bcf82723a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python: jmespath: 0.9.3 -> 0.9.4
+Date: Wed, 24 Apr 2019 16:39:14 +0000
+Message-ID: <60169.patch.0eb2cdeb0c4e@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/5bcf82723a2819dc1f45351136dae089d100c20a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/0eb2cdeb0c4eb38821835e45c5bb82fea6700087
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jinja2/default.nix | 4 ++--
+ pkgs/development/python-modules/jmespath/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
-index b800303c20cb..52827f0a23ca 100644
---- a/pkgs/development/python-modules/jinja2/default.nix
-+++ b/pkgs/development/python-modules/jinja2/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/jmespath/default.nix b/pkgs/development/python-modules/jmespath/default.nix
+index 85a9d19db2a4..cc0a78872b2d 100644
+--- a/pkgs/development/python-modules/jmespath/default.nix
++++ b/pkgs/development/python-modules/jmespath/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "Jinja2";
--  version = "2.10";
-+  version = "2.10.1";
+   pname = "jmespath";
+-  version = "0.9.3";
++  version = "0.9.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f84be1bb0040caca4cea721fcbbbbd61f9be9464ca236387158b0feea01914a4";
-+    sha256 = "065c4f02ebe7f7cf559e49ee5a95fb800a9e4528727aec6f24402a5374c65013";
+-    sha256 = "6a81d4c9aa62caf061cb517b4d9ad1dd300374cd4706997aff9cd6aedd61fc64";
++    sha256 = "bde2aef6f44302dfb30320115b17d030798de8c4110e28d5cf6cf91a7a31074c";
    };
  
-   checkInputs = [ pytest ];
+   buildInputs = [ nose ];
