@@ -1,19 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/packagekit: make it not error out + test
-Date: Wed, 24 Apr 2019 08:59:09 +0000
-Message-ID: <60146.rc278022505@nixpkgs.nixlore.dev>
-In-Reply-To: <60146.patch.ab15949f81c8@nixpkgs.nixlore.dev>
-References: <60146@nixpkgs.nixlore.dev> <60146.patch.ab15949f81c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [19.03] Security backports for gollum, jekyll, and html-proofer
+Date: Wed, 24 Apr 2019 09:00:29 +0000
+Message-ID: <60150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60146#discussion_r278022505
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60150
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/packagekit.nix b/nixos/tests/packagekit.nix
-> @@ -0,0 +1,24 @@
-> +import ./make-test.nix ({ pkgs, ... }: {
+###### Motivation for this change
 
-You need to add this to `all-tests.nix` to use it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60150
+base-commit: 5ad94f33519f937388e6db587b295043c1dc3f72
