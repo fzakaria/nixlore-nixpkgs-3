@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python: pysmi: 0.3.3 -> 0.3.4
-Date: Wed, 24 Apr 2019 16:39:56 +0000
-Message-ID: <60169.patch.8906475f253e@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python: pyspark: 2.4.0 -> 2.4.1
+Date: Wed, 24 Apr 2019 16:39:57 +0000
+Message-ID: <60169.patch.bdb8f9fe8143@nixpkgs.nixlore.dev>
 In-Reply-To: <60169@nixpkgs.nixlore.dev>
 References: <60169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/8906475f253eaf351f33031a636a98a9f0bb9786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60169/commits/bdb8f9fe81434e929fb2286bc673587dcdd69a27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysmi/default.nix | 4 ++--
+ pkgs/development/python-modules/pyspark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysmi/default.nix b/pkgs/development/python-modules/pysmi/default.nix
-index 723d95b89a57..62c631ac98cc 100644
---- a/pkgs/development/python-modules/pysmi/default.nix
-+++ b/pkgs/development/python-modules/pysmi/default.nix
-@@ -5,12 +5,12 @@
- }:
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+index 0eca6c5ddf05..3687f1a33efa 100644
+--- a/pkgs/development/python-modules/pyspark/default.nix
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "0.3.3";
-+  version = "0.3.4";
-   pname = "pysmi";
+   pname = "pyspark";
+-  version = "2.4.0";
++  version = "2.4.1";
  
-  src = fetchPypi {
+   src = fetchPypi {
      inherit pname version;
--    sha256 = "0bzhmi4691rf306n4y82js52532h3fp1sy6phvh6hnms6nww4daf";
-+    sha256 = "bd15a15020aee8376cab5be264c26330824a8b8164ed0195bd402dd59e4e8f7c";
+-    sha256 = "1p7z5f1a20l7xkjkh88q9cvjw2x8jbrlydkycn5lh4qvx72vgmy9";
++    sha256 = "923cc4075d586074f68b722f5ed029b0d25396828441b5ed421a0e40fe14e749";
    };
  
-   propagatedBuildInputs = [ ply ];
+   # pypandoc is broken with pandoc2, so we just lose docs.
