@@ -1,16 +1,35 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Add passthru.updateScript to gnome pkgs
-Date: Thu, 25 Apr 2019 17:50:22 +0000
-Message-ID: <60198.c486773182@nixpkgs.nixlore.dev>
-In-Reply-To: <60198@nixpkgs.nixlore.dev>
-References: <60198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pwsafe: 1.06 -> 1.07
+Date: Thu, 25 Apr 2019 17:51:31 +0000
+Message-ID: <60225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#issuecomment-486773182
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60225
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you determine for which packages this is not the case?
-Those that are in nixpkgs with an odd minor?
+###### Motivation for this change
+
+Package update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60225
+base-commit: 622fb286354257abe1ab6ee920f33f2d099c9bb1
