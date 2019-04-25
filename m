@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.google-auth-oauthlib: fix python3 build
-Date: Thu, 25 Apr 2019 16:09:03 +0000
-Message-ID: <60209.c486737459@nixpkgs.nixlore.dev>
-In-Reply-To: <60209@nixpkgs.nixlore.dev>
-References: <60209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmount: init at 1.0.1
+Date: Thu, 25 Apr 2019 16:13:06 +0000
+Message-ID: <60204.r230747643@nixpkgs.nixlore.dev>
+In-Reply-To: <60204@nixpkgs.nixlore.dev>
+References: <60204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60209#issuecomment-486737459
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204#pullrequestreview-230747643
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.google-auth-oauthlib python36.pkgs.google-auth-oauthlib python37.pkgs.google-auth-oauthlib
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
