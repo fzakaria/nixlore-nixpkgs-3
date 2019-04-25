@@ -1,10 +1,12 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "Nicolas Mattia" <nicolas@nmattia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchShebangs: create timestamp in tmp dir
-Date: Thu, 25 Apr 2019 14:01:47 +0000
-Message-ID: <60215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchShebangs: create timestamp in tmp dir
+Date: Thu, 25 Apr 2019 14:01:48 +0000
+Message-ID: <60215.patch.cc9b4029bc7e@nixpkgs.nixlore.dev>
+In-Reply-To: <60215@nixpkgs.nixlore.dev>
+References: <60215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60215/commits/cc9b4029bc7ec91237ce44d04230b921005db6a0
 X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,26 @@ drawbacks:
 
 * if "foo.timestamp" already exists, it will be overwritten
 * it requires the directory to be writable
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60215
-base-commit: 3901baa4a4dff400f9462e85b2b3236682b48097
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 1433d1e1f144..73fe23f88be2 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -55,10 +55,11 @@ patchShebangs() {
+                 # escape the escape chars so that sed doesn't interpret them
+                 escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
+                 # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33281
+-                touch -r "$f" "$f.timestamp"
++                timestamp=$(mktemp)
++                touch -r "$f" "$timestamp"
+                 sed -i -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
+-                touch -r "$f.timestamp" "$f"
+-                rm "$f.timestamp"
++                touch -r "$timestamp" "$f"
++                rm "$timestamp"
+             fi
+         fi
+     done
