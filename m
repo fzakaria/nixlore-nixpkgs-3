@@ -1,21 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Add passthru.updateScript to gnome pkgs
-Date: Thu, 25 Apr 2019 10:50:10 +0000
-Message-ID: <60198.c486623432@nixpkgs.nixlore.dev>
-In-Reply-To: <60198@nixpkgs.nixlore.dev>
-References: <60198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmount: init at 1.0.1
+Date: Thu, 25 Apr 2019 10:50:56 +0000
+Message-ID: <60204.rc278497010@nixpkgs.nixlore.dev>
+In-Reply-To: <60204.patch.08e00e63956d@nixpkgs.nixlore.dev>
+References: <60204@nixpkgs.nixlore.dev> <60204.patch.08e00e63956d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#issuecomment-486623432
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204#discussion_r278497010
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this!
+> diff --git a/pkgs/tools/filesystems/rmount/default.nix b/pkgs/tools/filesystems/rmount/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  pname   = "rmount";
+> +  version = "1.0.1";
+> +  name    = "rmount-${version}";
+> +
+> +  src = fetchFromGitHub rec {
+> +    rev = "v${version}";
+> +    owner="Luis-Hebendanz";
+> +    repo="rmount";
 
-----
-
-GNOME update script ignores the versions with odd minors by default because they are usually considered unstable. For projects where it is not the case, or we want the unstable version, we need to override the `versionPolicy` attribute.
-
-Yes, `staging` is the correct branch.
+```
+owner = "Luis-Hebendanz";
+repo = "rmount";
+```
+nitpick, but a single space surrounding `=` would be nice please.
