@@ -1,27 +1,35 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Delete systemConfig kernel parameter?
-Date: Thu, 25 Apr 2019 22:00:44 +0000
-Message-ID: <60184.c486853457@nixpkgs.nixlore.dev>
-In-Reply-To: <60184@nixpkgs.nixlore.dev>
-References: <60184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dex-oidc: 2.4.1 -> 2.16.0
+Date: Thu, 25 Apr 2019 22:03:12 +0000
+Message-ID: <60234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60184#issuecomment-486853457
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60234
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some archaeology. It was originally introduced in this commit https://github.com/NixOS/nixpkgs/commit/c10fe148a3d043dcb288117ad6385e7ec4e62957#diff-c27013ebbf59ccaa7c0c4b9ab9ca98f8
+repo organisation changed from coreos to dexidp
 
-and was deleted in this commit https://github.com/NixOS/nixpkgs/commit/c4f910f55015b150bebe3d3ecdea76c1aa8bbcca#diff-54f05a2ce016b2d32c895218864e484c
+###### Motivation for this change
 
-It indeed seems to be unused
-But note the commit message:
+###### Things done
 
-> However, the GRUB menu
->  builder still needs to add `systemConfig' to the kernel command line
->  for compatibility with old configurations.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This was so that older generations on your system would still boot.   Given that I think most of 
-us do not have to boot back to configurations from years ago, I think we can safely remove it now.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60234
+base-commit: e7f46f34f6043f4abd4934110eae11b7d1d477be
