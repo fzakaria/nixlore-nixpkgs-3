@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] timescaledb: 1.0.0 -> 1.2.2, timescaledb-parallel-copy: 2018-05-14 -> 0.2.0, timescaledb-tune: init at 0.5.0
-Date: Thu, 25 Apr 2019 01:42:31 +0000
-Message-ID: <58368.merged.1556156551@nixpkgs.nixlore.dev>
-In-Reply-To: <58368@nixpkgs.nixlore.dev>
-References: <58368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: Retain updmap.cfg
+Date: Thu, 25 Apr 2019 08:28:37 +0000
+Message-ID: <58220.c486570947@nixpkgs.nixlore.dev>
+In-Reply-To: <58220@nixpkgs.nixlore.dev>
+References: <58220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58368
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58220#issuecomment-486570947
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e89fc19b97b3dc3f86e3aee38dd20f198d8f3e8c.
+I am not sure what you mean "pre-generated maps" that we ship. If you use
+
+texLive.combine {
+  <yourpackageselection>
+}
+
+then you might get a different updmap in your derivation depending on the fonts you put into your package selection. So there isn't really a "standard", other than maybe the standard derivations that we provide with texlive.scheme-{minimal|basic|medium|tetex|....}.
+
+Also I looked at the updmap.cfg in the texlive.tetex.pkgs derivation and it's pretty complete. Is there something special about this updmap.cfg? I could look into all updmap.cfg that might exist in all the tex packages (around 8000), but that rests on the hypothesis that "updmap.cfg --syncwithtrees" does the wrong thing somehow with one of those updmap.cfg. I do believe that updmap.cfg --syncwithtrees always is the right thing.
