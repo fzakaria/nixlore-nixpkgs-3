@@ -1,24 +1,22 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unity3d webgl build module error.
-Date: Thu, 25 Apr 2019 11:56:48 +0000
-Message-ID: <59830.c486641851@nixpkgs.nixlore.dev>
-In-Reply-To: <59830@nixpkgs.nixlore.dev>
-References: <59830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.serversyncstorage: disable if cornice.version != 0.17
+Date: Thu, 25 Apr 2019 12:37:18 +0000
+Message-ID: <59884.rc278529736@nixpkgs.nixlore.dev>
+In-Reply-To: <59884.rc278482179@nixpkgs.nixlore.dev>
+References: <59884@nixpkgs.nixlore.dev> <59884.rc278482179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59830#issuecomment-486641851
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59884#discussion_r278529736
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, Unity in the Unity Hub and nix package is a bit different.
+> diff --git a/pkgs/development/python-modules/serversyncstorage/default.nix b/pkgs/development/python-modules/serversyncstorage/default.nix
+> @@ -38,6 +37,7 @@ buildPythonPackage rec {
+>    ];
+>  
+>    meta = with stdenv.lib; {
+> +    broken = !(isPy27 && cornice.version == "0.17");
 
-If I install Unity as a Unity hub, the webgl build module is installed (and get an error when I use it).
-Contrary..
-If I install Unity with nix pkgs, you will notice that there is no webgl build module at all.
-
-I will look at it too,
-I'm currently trying to use the "unreal (ue4)" "unity3d" "houdini" set,
-houdini was installable(latest version).
-However, both unreal and unity3d failed.
+Ok, in that case we can use `broken = cornice.version != "0.17"`.
