@@ -1,32 +1,34 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Luis Hebendanz" <luis.nixos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rmount: init at 1.0.1
-Date: Thu, 25 Apr 2019 10:46:46 +0000
-Message-ID: <60204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Added Luis Hebendanz as maintainer
+Date: Thu, 25 Apr 2019 10:46:47 +0000
+Message-ID: <60204.patch.b17ca0f01926@nixpkgs.nixlore.dev>
+In-Reply-To: <60204@nixpkgs.nixlore.dev>
+References: <60204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204/commits/b17ca0f01926d2fd723830bb4987a0f2357452d8
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
--  [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60204
-base-commit: 0094dd6eaaff9a4911497c637c3d3950929e147a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4e9bdebe43f6..b122e2306a17 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2673,6 +2673,11 @@
+     github = "lejonet";
+     name = "Daniel Kuehn";
+   };
++  luis = {
++      email = "luis.nixos@gmail.com";
++      github = "Luis-Hebendanz";
++      name = "Luis Hebendanz";
++  };
+   leo60228 = {
+     email = "iakornfeld@gmail.com";
+     github = "leo60228";
