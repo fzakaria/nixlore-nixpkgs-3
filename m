@@ -1,27 +1,36 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmount: init at 1.0.1
-Date: Thu, 25 Apr 2019 12:50:58 +0000
-Message-ID: <60204.rc278535153@nixpkgs.nixlore.dev>
-In-Reply-To: <60204.rc278503497@nixpkgs.nixlore.dev>
-References: <60204@nixpkgs.nixlore.dev> <60204.rc278503497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-jdk: 8.202b1483.37 -> 11.0.2b164
+Date: Thu, 25 Apr 2019 13:04:32 +0000
+Message-ID: <60208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204#discussion_r278535153
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60208
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/rmount/default.nix b/pkgs/tools/filesystems/rmount/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share/man/man1
-> +    cp ${src}/rmount.man $out/share/man/man1/rmount.1
-> +    cp ${src}/rmount.bash $out/bin/rmount
-> +    cp ${src}/config.json $out/share/config.json
-> +    chmod +x $out/bin/rmount
+###### Motivation for this change
+Fancy Java 11 stuff. I haven't tested this exhaustively, but PHPStorm does run with this.
 
-Ahh nice to know, thanks!
+cc @calbrecht
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60208
+base-commit: 5d2775156b5fe781895528ffa08513a22822127d
