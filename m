@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmount: init at 1.0.1
-Date: Thu, 25 Apr 2019 16:14:32 +0000
-Message-ID: <60204.merged.1556208872@nixpkgs.nixlore.dev>
-In-Reply-To: <60204@nixpkgs.nixlore.dev>
-References: <60204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: 11.8.0 -> 11.9.2 (release branch)
+Date: Thu, 25 Apr 2019 16:15:50 +0000
+Message-ID: <60078.c486739890@nixpkgs.nixlore.dev>
+In-Reply-To: <60078@nixpkgs.nixlore.dev>
+References: <60078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60078#issuecomment-486739890
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827e954c54e0b1b378472db0d351da2e0850a047.
+Usually it's more tricky to be forward-compatible than backward-compatible.
