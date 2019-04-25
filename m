@@ -1,34 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xkcd-font: init at 2017-08-24
-Date: Thu, 25 Apr 2019 02:18:37 +0000
-Message-ID: <60195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licences: Add CC-BY-NC-3.0
+Date: Thu, 25 Apr 2019 02:18:38 +0000
+Message-ID: <60195.patch.8bc92d78e7c7@nixpkgs.nixlore.dev>
+In-Reply-To: <60195@nixpkgs.nixlore.dev>
+References: <60195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60195/commits/8bc92d78e7c786c439e977dde0e44c7dceb4ae24
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/ipython/xkcd-font/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/licenses.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60195
-base-commit: e89fc19b97b3dc3f86e3aee38dd20f198d8f3e8c
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index d285ba2ea0aa..53a84999bc83 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -145,6 +145,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+     free = false;
+   };
+ 
++  cc-by-nc-30 = spdx {
++    spdxId = "CC-BY-NC-3.0";
++    fullName = "Creative Commons Attribution Non Commercial 3.0 Unported";
++    free = false;
++  };
++
+   cc-by-nc-40 = spdx {
+     spdxId = "CC-BY-NC-4.0";
+     fullName = "Creative Commons Attribution Non Commercial 4.0 International";
