@@ -1,62 +1,51 @@
-From: =?utf-8?q?G=C3=BCrkan_G=C3=BCr?= <gurkan.gur@innogames.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gita: 0.8.2 -> 0.9.2
-Date: Thu, 25 Apr 2019 13:46:26 +0000
-Message-ID: <60212.patch.7ef359f21ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <60212@nixpkgs.nixlore.dev>
-References: <60212@nixpkgs.nixlore.dev>
+Subject: pyhamcrest is packaged as an application instead of a library
+Date: Thu, 25 Apr 2019 13:46:31 +0000
+Message-ID: <60213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60212/commits/7ef359f21ba9e84ec5df0eaff1503ecb5981552c
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60213
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/default.nix |  2 +-
- .../git-and-tools/gita/default.nix               | 16 ++++++++++------
- 2 files changed, 11 insertions(+), 7 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 560e1576efc7..4f46fd556012 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -38,7 +38,7 @@ let
- 
-   git-fame = callPackage ./git-fame {};
- 
--  gita = callPackage ./gita {};
-+  gita = python3Packages.callPackage ./gita {};
- 
-   # The full-featured Git.
-   gitFull = gitBase.override {
-diff --git a/pkgs/applications/version-management/git-and-tools/gita/default.nix b/pkgs/applications/version-management/git-and-tools/gita/default.nix
-index 899f33218a10..6ecf81779f20 100644
---- a/pkgs/applications/version-management/git-and-tools/gita/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gita/default.nix
-@@ -1,15 +1,19 @@
--{ lib, python3Packages }:
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+, pyyaml
-+}:
- 
--python3Packages.buildPythonApplication rec {
--  version = "0.8.2";
-+buildPythonApplication rec {
-+  version = "0.9.2";
-   pname = "gita";
- 
--  src = python3Packages.fetchPypi {
-+  src = fetchPypi {
-     inherit pname version;
--    sha256 = "16jpnl323x86dkrnh4acyvi9jknhgi3r0ccv63rkjcmd0srkaxkk";
-+    sha256 = "1aycqq4crsa57ghpv7xc497rf4y8x43fcfd0v9prd2kn6h1793r0";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = [
-     pyyaml
-   ];
- 
+pyhamcrest is packaged using buildPythonApplication.  However, pyhamcrest is a library and not an application.
+
+### Steps to reproduce
+
+Try to install pyhamcrest and then import it.  You cannot.
+
+## Technical details
+```
+exarkun@baryon:~/Environments/pyhamcrest]$ cat default.nix
+{ pkgs ? import <nixpkgs> {} }:
+(pkgs.python27.withPackages (
+  ps: [
+    ps.pyhamcrest
+  ]
+)).env
+
+[exarkun@baryon:~/Environments/pyhamcrest]$ nix-shell --command 'python -c "import hamcrest"'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: No module named hamcrest
+
+[exarkun@baryon:~/Environments/pyhamcrest]$ 
+```
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+[exarkun@baryon:~/Environments/pyhamcrest]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 19.03.172231.7b36963e7a7 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60213
