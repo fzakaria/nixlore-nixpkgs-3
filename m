@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: 0.9.3 -> 1.0
-Date: Thu, 25 Apr 2019 04:28:17 +0000
-Message-ID: <59973.c486515417@nixpkgs.nixlore.dev>
-In-Reply-To: <59973@nixpkgs.nixlore.dev>
-References: <59973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lz4: 1.8.3 -> 1.9.1
+Date: Thu, 25 Apr 2019 05:08:35 +0000
+Message-ID: <59812.c486521316@nixpkgs.nixlore.dev>
+In-Reply-To: <59812@nixpkgs.nixlore.dev>
+References: <59812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59973#issuecomment-486515417
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59812#issuecomment-486521316
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peter:hoeg.com on matrix, peterhoeg on IRC.
-
-For the rest of you guys subscribing to this issue - my apologies for the noise.
+Want to rekick the darwin build? Looks like it failed.
