@@ -1,29 +1,34 @@
-From: "monsieurp" <monsieurp@users.noreply.github.com>
+From: "Patrice Clement" <monsieurp@gentoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pydf: init at 12
-Date: Thu, 25 Apr 2019 22:21:13 +0000
-Message-ID: <60236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add monsieurp
+Date: Thu, 25 Apr 2019 22:21:14 +0000
+Message-ID: <60236.patch.e924d61ddf00@nixpkgs.nixlore.dev>
+In-Reply-To: <60236@nixpkgs.nixlore.dev>
+References: <60236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60236/commits/e924d61ddf005bb8b427309f3eb273be6f69391f
 X-GitHub-Login: monsieurp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60236
-base-commit: 2024421f047d43fa6e18893d595ec183be5fbdc0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4e9bdebe43f6..921000bd71ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3218,6 +3218,11 @@
+     github = "mogria";
+     name = "Mogria";
+   };
++  monsieurp = {
++    email = "monsieurp@gentoo.org";
++    github = "monsieurp";
++    name = "Patrice Clement";
++  };
+   montag451 = {
+     email = "montag451@laposte.net";
+     github = "montag451";
