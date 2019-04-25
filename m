@@ -1,22 +1,34 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rng-tools: 6.6 -> 6.7 and libp11: 0.4.9 -> 0.4.10
-Date: Thu, 25 Apr 2019 00:25:07 +0000
-Message-ID: <60142.rc278363382@nixpkgs.nixlore.dev>
-In-Reply-To: <60142.patch.c9b0c68dc097@nixpkgs.nixlore.dev>
-References: <60142@nixpkgs.nixlore.dev> <60142.patch.c9b0c68dc097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesos: fix build by forcing protobuf 3.6
+Date: Thu, 25 Apr 2019 00:37:26 +0000
+Message-ID: <60188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60142#discussion_r278363382
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60188
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
-> @@ -8,32 +8,43 @@
->    # Not sure if jitterentropy is safe to use for cryptography
->    # and thus a default entropy source
->  , jitterentropy ? null, withJitterEntropy ? false
+###### Motivation for this change
+mesos really seems to want protobuf 3.3, as dictated by maven. 3.4 is the closest we have, but appears to do the job.
 
-We could add asserts for the dependencies of the optional features, so that if the feature is enabled the dependencies cannot be null, i.e. `withJitterEntropy -> jitterentropy != null`.
-That's why I added the dependencies for the features in the same line as the option.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60188
+base-commit: 6602f322f94ef10f38e5638361ef8614b8a013ff
