@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rng-tools: 6.6 -> 6.7 and libp11: 0.4.9 -> 0.4.10
-Date: Thu, 25 Apr 2019 05:19:25 +0000
-Message-ID: <60142.merged.1556169565@nixpkgs.nixlore.dev>
-In-Reply-To: <60142@nixpkgs.nixlore.dev>
-References: <60142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyterlab: Fix build
+Date: Thu, 25 Apr 2019 05:59:21 +0000
+Message-ID: <60159.c486530447@nixpkgs.nixlore.dev>
+In-Reply-To: <60159@nixpkgs.nixlore.dev>
+References: <60159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60142
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60159#issuecomment-486530447
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1011fae581e1139ea4c9f3e479d604eb5669c5d9.
+Rebased on latest master and squashed the commits. Ready for merge from my side.
