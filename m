@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add vim-visual-multi, fix order, update plugins
-Date: Thu, 25 Apr 2019 12:30:00 +0000
-Message-ID: <60202.c486652335@nixpkgs.nixlore.dev>
-In-Reply-To: <60202@nixpkgs.nixlore.dev>
-References: <60202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix orca and re-add liblouis
+Date: Thu, 25 Apr 2019 12:46:12 +0000
+Message-ID: <60175.c486657442@nixpkgs.nixlore.dev>
+In-Reply-To: <60175@nixpkgs.nixlore.dev>
+References: <60175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60202#issuecomment-486652335
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60175#issuecomment-486657442
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto done, but that did not influence the generated code.
+nit: could you change the commit message to match what's being done (eg. set strictDeps = false).
