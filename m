@@ -1,50 +1,71 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vimPlugins: Add vim-visual-multi
-Date: Thu, 25 Apr 2019 10:16:29 +0000
-Message-ID: <60202.patch.51c7ab1d1b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vimPlugins: Fix sorting
+Date: Thu, 25 Apr 2019 10:16:30 +0000
+Message-ID: <60202.patch.1257a8623696@nixpkgs.nixlore.dev>
 In-Reply-To: <60202@nixpkgs.nixlore.dev>
 References: <60202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60202/commits/51c7ab1d1b43dff0330894d929c23801fff1e8bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60202/commits/1257a8623696d7b35e6ebd867ea44550616fb870
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+ pkgs/misc/vim-plugins/vim-plugin-names | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index d097f6ea0114..4f2285bdd47a 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3863,6 +3863,17 @@ let
-     };
-   };
- 
-+  vim-visual-multi = buildVimPluginFrom2Nix {
-+    pname = "vim-visual-multi";
-+    version = "2019-04-11";
-+    src = fetchFromGitHub {
-+      owner = "mg979";
-+      repo = "vim-visual-multi";
-+      rev = "7929d937049b61b574f9cbd23a8e02dcc7b3bbd5";
-+      sha256 = "048j8iqyl5y1jcr0a661f43954infzlqv75x5fx9kcihzpjwirws";
-+    };
-+  };
-+
-   vim-visualstar = buildVimPluginFrom2Nix {
-     pname = "vim-visualstar";
-     version = "2015-08-27";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index a23ce78bd458..c5a3f162c9e6 100644
+index c5a3f162c9e6..6324064c18fa 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -380,3 +380,4 @@ zchee/deoplete-clang
+@@ -31,8 +31,8 @@ Chiel92/vim-autoformat
+ chikatoike/concealedyank.vim
+ chikatoike/sourcemap.vim
+ chrisbra/CheckAttach
+-chrisbra/Recover.vim
+ chrisbra/csv.vim
++chrisbra/Recover.vim
+ chrisbra/unicode.vim
+ chrisgeo/sparkup
+ chriskempson/base16-vim
+@@ -41,8 +41,8 @@ christoomey/vim-tmux-navigator
+ cocopon/iceberg.vim
+ ctjhoa/spacevim
+ ctrlpvim/ctrlp.vim
+-dag/vim-fish
+ dag/vim2hs
++dag/vim-fish
+ dannyob/quickfixstatus
+ davidhalter/jedi-vim
+ derekelkins/agda-vim
+@@ -191,6 +191,7 @@ mbbill/undotree
+ megaannum/forms
+ megaannum/self
+ mfukar/robotframework-vim
++mg979/vim-visual-multi
+ mhinz/vim-grepper
+ mhinz/vim-janah
+ mhinz/vim-sayonara
+@@ -352,6 +353,7 @@ vim-scripts/changeColorScheme.vim
+ vim-scripts/Colour-Sampler-Pack
+ vim-scripts/emodeline
+ vim-scripts/Improved-AnsiEsc
++vim-scripts/jdaddy.vim
+ vim-scripts/matchit.zip
+ vim-scripts/mayansmoke
+ vim-scripts/PreserveNoEOL
+@@ -360,7 +362,6 @@ vim-scripts/Rename
+ vim-scripts/ReplaceWithRegister
+ vim-scripts/tabmerge
+ vim-scripts/taglist.vim
+-vim-scripts/jdaddy.vim
+ vim-scripts/wombat256.vim
+ vim-scripts/YankRing.vim
+ vim-utils/vim-husk
+@@ -380,4 +381,3 @@ zchee/deoplete-clang
  zchee/deoplete-go
  zchee/deoplete-jedi
  zig-lang/zig.vim
-+mg979/vim-visual-multi
+-mg979/vim-visual-multi
