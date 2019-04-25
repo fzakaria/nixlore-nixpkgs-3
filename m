@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmount: init at 1.0.1
-Date: Thu, 25 Apr 2019 16:17:06 +0000
-Message-ID: <60204.c486740340@nixpkgs.nixlore.dev>
-In-Reply-To: <60204@nixpkgs.nixlore.dev>
-References: <60204@nixpkgs.nixlore.dev>
+Subject: Re: futures-3.2.0 not supported for interpreter python3.7
+Date: Thu, 25 Apr 2019 16:20:19 +0000
+Message-ID: <60203.closed.1556209219@nixpkgs.nixlore.dev>
+In-Reply-To: <60203@nixpkgs.nixlore.dev>
+References: <60203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60204#issuecomment-486740340
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luis-Hebendanz thanks for your contribution! :tada:
+Closed.
