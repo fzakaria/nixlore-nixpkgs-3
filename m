@@ -1,24 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo.map: fix URL
-Date: Thu, 25 Apr 2019 10:11:35 +0000
-Message-ID: <60201.rc278484968@nixpkgs.nixlore.dev>
-In-Reply-To: <60201.patch.6e100ae88f10@nixpkgs.nixlore.dev>
-References: <60201@nixpkgs.nixlore.dev> <60201.patch.6e100ae88f10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Add passthru.updateScript to gnome pkgs
+Date: Thu, 25 Apr 2019 10:12:36 +0000
+Message-ID: <60198.rc278485322@nixpkgs.nixlore.dev>
+In-Reply-To: <60198.patch.06fad89bd606@nixpkgs.nixlore.dev>
+References: <60198@nixpkgs.nixlore.dev> <60198.patch.06fad89bd606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60201#discussion_r278484968
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#discussion_r278485322
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kbd/keymaps.nix b/pkgs/os-specific/linux/kbd/keymaps.nix
-> @@ -24,7 +24,8 @@
->  
->      src = fetchurl {
->        name = "neo.map";
-> -      url = "https://svn.neo-layout.org/linux/console/neo.map?r=${version}";
-> +      url = "https://raw.githubusercontent.com/neo-layout/neo-layout/"
-> +          + "a0dee06fed824abfad658b7f10e6d907b270be0a/linux/console/neo.map";
+> diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+> @@ -38,6 +38,9 @@ stdenv.mkDerivation rec {
+>    passthru = {
+>      # Consumers are expected to copy the m4 files to their source tree, let them reuse the patch
+>      respect_xml_catalog_files_var_patch = ./respect-xml-catalog-files-var.patch;
+> +    updateScript = gnome3.updateScript {
+> +      packageName = pname;
 
-shouldn't that depend on version too ? or just give the github link
+```suggestion
+      packageName = pname;
+      versionPolicy = "none";
+```
