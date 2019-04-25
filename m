@@ -1,35 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pydf: init at 12
-Date: Thu, 25 Apr 2019 22:32:22 +0000
-Message-ID: <60236.rc278755873@nixpkgs.nixlore.dev>
-In-Reply-To: <60236.rc278754699@nixpkgs.nixlore.dev>
-References: <60236@nixpkgs.nixlore.dev> <60236.rc278754699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/kexec: don't clobber existing kexec-loaded kernel
+Date: Thu, 25 Apr 2019 22:35:38 +0000
+Message-ID: <60237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60236#discussion_r278755873
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60237
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pydf/default.nix b/pkgs/applications/misc/pydf/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +    sha256 = "7f47a7c3abfceb1ac04fc009ded538df1ae449c31203962a1471a4eb3bf21439";
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "colourised df(1)-clone";
-> +    homepage = http://kassiopeia.juls.savba.sk/~garabik/software/pydf/;
-> +    license = licenses.publicDomain;
-> +    maintainers = with maintainers; [ monsieurp ];
+###### Motivation for this change
 
-Something like `maintainers: add monsieurp`. Your entry should look something like:
+###### Things done
 
-```
-monsieurp = {
-     ...
-}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-_(not everybody knows how to rebase, is why I said that :))_
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60237
+base-commit: 2024421f047d43fa6e18893d595ec183be5fbdc0
