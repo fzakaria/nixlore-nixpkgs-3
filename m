@@ -1,15 +1,20 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: 8.202b1483.37 -> 11.0.2b164
-Date: Thu, 25 Apr 2019 13:22:51 +0000
-Message-ID: <60208.c486670512@nixpkgs.nixlore.dev>
-In-Reply-To: <60208@nixpkgs.nixlore.dev>
-References: <60208@nixpkgs.nixlore.dev>
+Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
+Date: Thu, 25 Apr 2019 13:24:30 +0000
+Message-ID: <60079.c486671123@nixpkgs.nixlore.dev>
+In-Reply-To: <60079@nixpkgs.nixlore.dev>
+References: <60079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60208#issuecomment-486670512
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-486671123
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works good for me, too. :+1:
+could you try the following:
+- clone https://github.com/GRBurst/nixpkgs.git using git, lets say into "nixpkgs-protonmail"
+- `cd nixpkgs-protonmail`
+- `git checkout protonmail-bridge`
+- `nix-env -i protonmail-bridge -f .`
+- try to run `protonmail-bridge` again
