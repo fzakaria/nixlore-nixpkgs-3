@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/networking/wg-quick Add wg-quick options support
-Date: Wed, 24 Apr 2019 23:40:44 +0000
-Message-ID: <53043.c486466482@nixpkgs.nixlore.dev>
-In-Reply-To: <53043@nixpkgs.nixlore.dev>
-References: <53043@nixpkgs.nixlore.dev>
+Subject: Re: plasma5: quick launch cannot execute anything
+Date: Thu, 25 Apr 2019 09:38:15 +0000
+Message-ID: <52739.c486601329@nixpkgs.nixlore.dev>
+In-Reply-To: <52739@nixpkgs.nixlore.dev>
+References: <52739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53043#issuecomment-486466482
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52739#issuecomment-486601329
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to see this backported; it's a huge quality-of-life improvement for using Wireguard, and it doesn't break anything.
+Did you try this on 19.03?
