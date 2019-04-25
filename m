@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: every firefox build gets its own profile by default (FF67+)
-Date: Thu, 25 Apr 2019 19:51:43 +0000
-Message-ID: <58923.c486814419@nixpkgs.nixlore.dev>
-In-Reply-To: <58923@nixpkgs.nixlore.dev>
-References: <58923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nzbget: cfg.configFile/cfg.dataDir owned by cfg.user/cfg.group
+Date: Thu, 25 Apr 2019 23:19:14 +0000
+Message-ID: <58928.c486871374@nixpkgs.nixlore.dev>
+In-Reply-To: <58928@nixpkgs.nixlore.dev>
+References: <58928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58923#issuecomment-486814419
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58928#issuecomment-486871374
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue: https://github.com/mozilla/nixpkgs-mozilla/issues/163 and workaround: https://github.com/rail/nixos-configs/commit/1ff8b6c3d8b98d0695045eedb97ce135025c36a1
+@cmacrae oops! I completely forgot about this PR the other day when I happened to notice the nzbget service is broken in 19.03. I ended up fixing it with @flokli in https://github.com/NixOS/nixpkgs/pull/60019.
