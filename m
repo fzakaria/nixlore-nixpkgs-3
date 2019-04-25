@@ -1,17 +1,21 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rng-tools: 6.6 -> 6.7 and libp11: 0.4.9 -> 0.4.10
-Date: Thu, 25 Apr 2019 04:50:34 +0000
-Message-ID: <60142.r230449695@nixpkgs.nixlore.dev>
-In-Reply-To: <60142@nixpkgs.nixlore.dev>
-References: <60142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 2.8 -> 2.9
+Date: Thu, 25 Apr 2019 04:52:52 +0000
+Message-ID: <60194.r230450030@nixpkgs.nixlore.dev>
+In-Reply-To: <60194@nixpkgs.nixlore.dev>
+References: <60194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60142#pullrequestreview-230449695
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60194#pullrequestreview-230450030
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+Looks good
+- ran tmux, byobu, overmind locally via nix-review pr and it worked
+- change is minor refactoring + version bump
+
+Reviewed-by: c00w <c00w@users.noreply.github.com>
