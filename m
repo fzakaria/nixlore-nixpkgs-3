@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Optionalize more kernel features
-Date: Sun, 14 Apr 2019 05:54:17 +0000
-Message-ID: <19194.c482922144@nixpkgs.nixlore.dev>
-In-Reply-To: <19194@nixpkgs.nixlore.dev>
-References: <19194@nixpkgs.nixlore.dev>
+Subject: Re: `who` and `w` doesn't show the X session and X consoles when using slim or SDDM for DM
+Date: Thu, 25 Apr 2019 08:54:21 +0000
+Message-ID: <19220.c486579733@nixpkgs.nixlore.dev>
+In-Reply-To: <19220@nixpkgs.nixlore.dev>
+References: <19220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19194#issuecomment-482922144
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19220#issuecomment-486579733
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be related https://github.com/NixOS/nixpkgs/pull/55755
+Is this issue still present?
