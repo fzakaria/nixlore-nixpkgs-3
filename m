@@ -1,22 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.serversyncstorage: disable if cornice.version != 0.17
-Date: Thu, 25 Apr 2019 19:51:36 +0000
-Message-ID: <59884.rc278705416@nixpkgs.nixlore.dev>
-In-Reply-To: <59884.rc278482179@nixpkgs.nixlore.dev>
-References: <59884@nixpkgs.nixlore.dev> <59884.rc278482179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] emacs: Link subdirs.el into emacs-packages-deps
+Date: Thu, 25 Apr 2019 20:28:58 +0000
+Message-ID: <59620.merged.1556224138@nixpkgs.nixlore.dev>
+In-Reply-To: <59620@nixpkgs.nixlore.dev>
+References: <59620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59884#discussion_r278705416
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59620
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/serversyncstorage/default.nix b/pkgs/development/python-modules/serversyncstorage/default.nix
-> @@ -38,6 +37,7 @@ buildPythonPackage rec {
->    ];
->  
->    meta = with stdenv.lib; {
-> +    broken = !(isPy27 && cornice.version == "0.17");
-
-Yeah, I simply wasn't using my whole brain when I moved the whole clause to `broken`. Pushing a fixed version...
+Merged into staging-19.03 as e3591d809f5ae64d6ad1dc6c0b4d3c9604a218c0.
