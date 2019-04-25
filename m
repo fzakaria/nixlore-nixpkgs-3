@@ -1,52 +1,15 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: Don't include not needed database options depending on type
-Date: Thu, 25 Apr 2019 06:36:21 +0000
-Message-ID: <60197.patch.71450b1c1a2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Don't include not needed database options depending on type
+Date: Thu, 25 Apr 2019 06:36:42 +0000
+Message-ID: <60197.c486538552@nixpkgs.nixlore.dev>
 In-Reply-To: <60197@nixpkgs.nixlore.dev>
 References: <60197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60197/commits/71450b1c1a2ee2d32fa642316061df6cc53a8d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60197#issuecomment-486538552
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was discovered in https://github.com/NixOS/nixpkgs/pull/60014
----
- nixos/modules/services/misc/gitea.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index be4d38719785..6fd4183bd6b4 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -8,6 +8,7 @@ let
-   pg = config.services.postgresql;
-   useMysql = cfg.database.type == "mysql";
-   usePostgresql = cfg.database.type == "postgres";
-+  useSqlite = cfg.database.type == "sqlite3";
-   configFile = pkgs.writeText "app.ini" ''
-     APP_NAME = ${cfg.appName}
-     RUN_USER = ${cfg.user}
-@@ -15,11 +16,15 @@ let
- 
-     [database]
-     DB_TYPE = ${cfg.database.type}
--    HOST = ${if cfg.database.socket != null then cfg.database.socket else cfg.database.host + ":" + toString cfg.database.port}
--    NAME = ${cfg.database.name}
--    USER = ${cfg.database.user}
--    PASSWD = #dbpass#
--    PATH = ${cfg.database.path}
-+    ${optionalString (usePostgresql || useMysql) ''
-+      HOST = ${if cfg.database.socket != null then cfg.database.socket else cfg.database.host + ":" + toString cfg.database.port}
-+      NAME = ${cfg.database.name}
-+      USER = ${cfg.database.user}
-+      PASSWD = #dbpass#
-+    ''}
-+    ${optionalString useSqlite ''
-+      PATH = ${cfg.database.path}
-+    ''}
-     ${optionalString usePostgresql ''
-       SSL_MODE = disable
-     ''}
+@GrahamcOfBorg build nixosTests.gitea
