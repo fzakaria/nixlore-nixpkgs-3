@@ -1,38 +1,33 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mergerfs: fix for nixos systemd.mounts
-Date: Thu, 25 Apr 2019 05:03:32 +0000
-Message-ID: <60196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mergerfs: fix for nixos systemd.mounts
+Date: Thu, 25 Apr 2019 05:03:33 +0000
+Message-ID: <60196.patch.d602b15d819a@nixpkgs.nixlore.dev>
+In-Reply-To: <60196@nixpkgs.nixlore.dev>
+References: <60196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60196/commits/d602b15d819a41235c9ea8353e054ac0215d24ff
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-makes `mergerfs` available for use in `systemd.mounts.<foo>...` usage.
-see: https://github.com/NixOS/nixpkgs/pull/14302
-
-I'm using it in such a way right now, this should be relatively safe to just merge.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/mergerfs/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60196
-base-commit: e89fc19b97b3dc3f86e3aee38dd20f198d8f3e8c
+diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
+index d84855ebb305..3a8d1d646be8 100644
+--- a/pkgs/tools/filesystems/mergerfs/default.nix
++++ b/pkgs/tools/filesystems/mergerfs/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(out)" "XATTR_AVAILABLE=1" ];
+ 
++  postFixup = ''
++    ln -s $out/bin/mergerfs $out/bin/mount.fuse.mergerfs
++  '';
++
+   meta = {
+     description = "A FUSE based union filesystem";
+     homepage = https://github.com/trapexit/mergerfs;
