@@ -1,21 +1,35 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
-Date: Thu, 25 Apr 2019 13:21:38 +0000
-Message-ID: <60079.c486670090@nixpkgs.nixlore.dev>
-In-Reply-To: <60079@nixpkgs.nixlore.dev>
-References: <60079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.google-auth-oauthlib: fix python3 build
+Date: Thu, 25 Apr 2019 13:21:53 +0000
+Message-ID: <60209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-486670090
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60209
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah okay, that is actually great. I thought the error was introduced with 1.1.3-1 :see_no_evil: 
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/60203
+cc: @memberbetty
 
-> Thank you for your reply @GRBurst, changing `LC_ALL` gives me the same crash but also this extra line of output: `/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)`
+###### Things done
 
-so I there is an issue with locales on other systems, see https://github.com/NixOS/nixpkgs/issues/32848
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-it may be possible to fix this issue by adding `glibcLocales` to the package.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60209
+base-commit: 5d2775156b5fe781895528ffa08513a22822127d
