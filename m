@@ -1,39 +1,15 @@
-From: "mtrsk" <marcos.schonfinkel@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 2018-11-04 -> 2019-04-23
-Date: Thu, 25 Apr 2019 15:52:27 +0000
-Message-ID: <60221.patch.7843f44025e9@nixpkgs.nixlore.dev>
-In-Reply-To: <60221@nixpkgs.nixlore.dev>
-References: <60221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.google-auth-oauthlib: fix python3 build
+Date: Thu, 25 Apr 2019 16:09:03 +0000
+Message-ID: <60209.c486737459@nixpkgs.nixlore.dev>
+In-Reply-To: <60209@nixpkgs.nixlore.dev>
+References: <60209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60221/commits/7843f44025e9fb2606a7228ed7a500be0ed129b7
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60209#issuecomment-486737459
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/home-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/package-management/home-manager/default.nix b/pkgs/tools/package-management/home-manager/default.nix
-index 2b50e81dfc4f..0da55e888406 100644
---- a/pkgs/tools/package-management/home-manager/default.nix
-+++ b/pkgs/tools/package-management/home-manager/default.nix
-@@ -6,13 +6,13 @@
- stdenv.mkDerivation rec {
- 
-   name = "home-manager-${version}";
--  version = "2018-11-04";
-+  version = "2019-04-23";
- 
-   src = fetchFromGitHub {
-     owner = "rycee";
-     repo = "home-manager";
--    rev = "05c93ff3ae13f1a2d90a279a890534cda7dc8ad6";
--    sha256 = "0ymfvjnnz98ynws3v6dcil1cmp7x2cmm6zy8yqgkn8z7wyrrqq0v";
-+    rev = "ba0375bf06e0e0c3b2377edf913b7fddfd5a0b40";
-+    sha256 = "1ksr8fw5p5ai2a02whppc0kz9b3m5363hvfjghkzkd623kfh9073";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+@GrahamcOfBorg build python2.pkgs.google-auth-oauthlib python36.pkgs.google-auth-oauthlib python37.pkgs.google-auth-oauthlib
