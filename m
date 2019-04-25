@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: fix regression in zarith-dependent libraries
-Date: Thu, 25 Apr 2019 06:58:11 +0000
-Message-ID: <60094.c486543912@nixpkgs.nixlore.dev>
-In-Reply-To: <60094@nixpkgs.nixlore.dev>
-References: <60094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xkcd-font: init at 2017-08-24
+Date: Thu, 25 Apr 2019 07:14:23 +0000
+Message-ID: <60195.r230481183@nixpkgs.nixlore.dev>
+In-Reply-To: <60195@nixpkgs.nixlore.dev>
+References: <60195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60094#issuecomment-486543912
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60195#pullrequestreview-230481183
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice that this breaks `zarith` on OCaml 4.08.
+Approved.
+
+Cool! :D
+Tried it, shows up in `fc-list` and works in LibreOffice.
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
