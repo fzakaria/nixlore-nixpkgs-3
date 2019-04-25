@@ -1,41 +1,35 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openjdk11: Update source hashes for aarch64
-Date: Thu, 25 Apr 2019 17:14:17 +0000
-Message-ID: <60224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adoptopenjdk-jre-bin: Update source hashes for aarch64
+Date: Thu, 25 Apr 2019 17:14:18 +0000
+Message-ID: <60224.patch.b67f792793eb@nixpkgs.nixlore.dev>
+In-Reply-To: <60224@nixpkgs.nixlore.dev>
+References: <60224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60224/commits/b67f792793ebe49fbaf0fe63fe946d69cd05f742
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Seems like they replaced the release file.
-See: https://github.com/NixOS/nixpkgs/pull/59179#issuecomment-486742706
-and: https://hydra.nixos.org/eval/1516026?filter=jdk&compare=1516009&full=
-
-I haven't tested it as I don't have an aarch64 build machine and we don't have anything to bootstrap the cross compilation.
-But I updated with `pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py` so it should be reasonably safe.
-
-Question: Why does the `jre` on `aarch64` default to `adoptopenjdk` while the `jdk` defaults to Oracle? See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L7459
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Updated with
+pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py
+so should be reasonably safe.
 ---
+ pkgs/development/compilers/adoptopenjdk-bin/sources.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60224
-base-commit: fc48e74127c08ac44f56f3535dc09648ba5ef57d
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/sources.json b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
+index 32ace2a817a0..e68ff4b6b265 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/sources.json
++++ b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
+@@ -33,7 +33,7 @@
+         "hotspot": {
+           "aarch64": {
+             "build": "7",
+-            "sha256": "4af5b7d6678d03f2207029a7c610d81b1f016462c1dfcd8153a227b1df973a42",
++            "sha256": "de31fab70640c6d5099de5fc8fa8b4d6b484a7352fa48a9fafbdc088ca708564",
+             "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.3%2B7/OpenJDK11U-jre_aarch64_linux_hotspot_11.0.3_7.tar.gz",
+             "version": "11.0.3"
+           },
