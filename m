@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.serversyncstorage: disable if cornice.version != 0.17
-Date: Thu, 25 Apr 2019 11:18:45 +0000
-Message-ID: <59884.rc278505185@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2019 11:23:04 +0000
+Message-ID: <59884.rc278506395@nixpkgs.nixlore.dev>
 In-Reply-To: <59884.rc278482179@nixpkgs.nixlore.dev>
 References: <59884@nixpkgs.nixlore.dev> <59884.rc278482179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59884#discussion_r278505185
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59884#discussion_r278506395
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >    meta = with stdenv.lib; {
 > +    broken = !(isPy27 && cornice.version == "0.17");
 
-I have no way to test syncserver. It would be nice if you could do so with version 0.20.0 of cornice.
+Ah, I found the original reason: `serversyncstorage` required cornice v0.17 and did not work with any later version (see https://github.com/NixOS/nixpkgs/pull/54739).
+And [it looks like it is still the case](https://github.com/mozilla-services/server-syncstorage/blob/e7946d1f73369a431e8743d8e10387385f7d812a/requirements.txt#L6)
