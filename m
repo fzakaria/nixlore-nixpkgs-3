@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rls: 1.31.7 -> 1.34.0
-Date: Thu, 25 Apr 2019 07:37:30 +0000
-Message-ID: <60181.c486554732@nixpkgs.nixlore.dev>
-In-Reply-To: <60181@nixpkgs.nixlore.dev>
-References: <60181@nixpkgs.nixlore.dev>
+Subject: Re: Can't install Jupyterlab with python 3.7
+Date: Thu, 25 Apr 2019 07:41:53 +0000
+Message-ID: <60154.closed.1556178113@nixpkgs.nixlore.dev>
+In-Reply-To: <60154@nixpkgs.nixlore.dev>
+References: <60154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60181#issuecomment-486554732
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60154
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rls
+Closed.
