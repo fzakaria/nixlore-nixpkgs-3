@@ -1,30 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: disable tests on darwin
-Date: Thu, 25 Apr 2019 13:13:55 +0000
-Message-ID: <60193.c486667328@nixpkgs.nixlore.dev>
-In-Reply-To: <60193@nixpkgs.nixlore.dev>
-References: <60193@nixpkgs.nixlore.dev>
+Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
+Date: Thu, 25 Apr 2019 13:21:38 +0000
+Message-ID: <60079.c486670090@nixpkgs.nixlore.dev>
+In-Reply-To: <60079@nixpkgs.nixlore.dev>
+References: <60079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60193#issuecomment-486667328
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-486670090
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a long-term solution this doesn't look like a good idea to me but I don't mind merging it as a quick fix for the meantime :)
+ah okay, that is actually great. I thought the error was introduced with 1.1.3-1 :see_no_evil: 
 
-Looking at the end of the log it seems to fail due to `pinentry`:
-```
-COMPONENT
-=========
-  Name: pinentry
-  Desc: Passphrase Entry
-  Path: /nix/store/p3nkk485h969d94aqqrp4q5ni08rf7x5-pinentry-mac-0.9.4/Applications/pinentry-mac.app/Contents/MacOS/pinentry-mac
-[...]
-building of [...] timed out after 7200 seconds of silence
-```
+> Thank you for your reply @GRBurst, changing `LC_ALL` gives me the same crash but also this extra line of output: `/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)`
 
-I'm assuming that the `pinentry` version vor Mac waits for some user input instead of running non-interactively for this test.
+so I there is an issue with locales on other systems, see https://github.com/NixOS/nixpkgs/issues/32848
 
-cc @matthewbauer (as the maintainer of `pinentry-mac`) - could you have a quick look at this?
+it may be possible to fix this issue by adding `glibcLocales` to the package.
