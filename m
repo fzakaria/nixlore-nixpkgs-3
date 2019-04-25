@@ -1,35 +1,60 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pwsafe: 1.06 -> 1.07
-Date: Thu, 25 Apr 2019 17:51:31 +0000
-Message-ID: <60225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pwsafe: 1.06 -> 1.07
+Date: Thu, 25 Apr 2019 17:51:32 +0000
+Message-ID: <60225.patch.680251bca59e@nixpkgs.nixlore.dev>
+In-Reply-To: <60225@nixpkgs.nixlore.dev>
+References: <60225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60225/commits/680251bca59e7c7a9bb818877cc57ca95e14df96
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/pwsafe/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60225
-base-commit: 622fb286354257abe1ab6ee920f33f2d099c9bb1
+diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
+index 25b3a6b4e7af..1ae97ec37179 100644
+--- a/pkgs/applications/misc/pwsafe/default.nix
++++ b/pkgs/applications/misc/pwsafe/default.nix
+@@ -1,26 +1,29 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, zip, gettext, perl
+-, wxGTK31, libXi, libXt, libXtst, xercesc, xorgproto
+-, qrencode, libuuid, libyubikey, yubikey-personalization
++, wxGTK31, libXext, libXi, libXt, libXtst, xercesc
++, libqrencode, libuuid, libyubikey, yubikey-personalization
++, curl, openssl
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pwsafe";
+-  version = "1.06";
+-  name = "${pname}-${version}";
++  version = "1.07";
+ 
+   src = fetchFromGitHub {
+     owner = "${pname}";
+     repo = "${pname}";
+     rev = "${version}BETA";
+-    sha256 = "1q3xi7i4r3nmz3hc79lx8l15sr1nqhwbi3lrnfqr356nv6aaf03y";
++    sha256 = "0syxmliybgvm9j6d426l7j12ryrl42azy80m66jc56fv9nkqwaya";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkgconfig zip ];
++  nativeBuildInputs = [ 
++  	cmake gettext perl pkgconfig zip
++  ];
+   buildInputs = [
+-    gettext perl qrencode libuuid
+-    libXi libXt libXtst wxGTK31 xercesc xorgproto
++    libXext libXi libXt libXtst wxGTK31
++    curl libqrencode libuuid openssl xercesc
+     libyubikey yubikey-personalization
+   ];
++
+   cmakeFlags = [
+     "-DNO_GTEST=ON"
+     "-DCMAKE_CXX_FLAGS=-I${yubikey-personalization}/include/ykpers-1"
