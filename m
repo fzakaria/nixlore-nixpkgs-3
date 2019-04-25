@@ -1,60 +1,40 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pwsafe: 1.06 -> 1.07
-Date: Thu, 25 Apr 2019 17:51:32 +0000
-Message-ID: <60225.patch.680251bca59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pwsafe: inputs cleanup
+Date: Thu, 25 Apr 2019 17:51:33 +0000
+Message-ID: <60225.patch.d31e6a53922b@nixpkgs.nixlore.dev>
 In-Reply-To: <60225@nixpkgs.nixlore.dev>
 References: <60225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60225/commits/680251bca59e7c7a9bb818877cc57ca95e14df96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60225/commits/d31e6a53922be666dbbe936fac65ed8186832c13
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+'qrencode' should be used instead of 'libqrencode' alias
 ---
- pkgs/applications/misc/pwsafe/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/pwsafe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
-index 25b3a6b4e7af..1ae97ec37179 100644
+index 1ae97ec37179..82b8f2cf8471 100644
 --- a/pkgs/applications/misc/pwsafe/default.nix
 +++ b/pkgs/applications/misc/pwsafe/default.nix
-@@ -1,26 +1,29 @@
+@@ -1,6 +1,6 @@
  { stdenv, fetchFromGitHub, cmake, pkgconfig, zip, gettext, perl
--, wxGTK31, libXi, libXt, libXtst, xercesc, xorgproto
--, qrencode, libuuid, libyubikey, yubikey-personalization
-+, wxGTK31, libXext, libXi, libXt, libXtst, xercesc
-+, libqrencode, libuuid, libyubikey, yubikey-personalization
-+, curl, openssl
+ , wxGTK31, libXext, libXi, libXt, libXtst, xercesc
+-, libqrencode, libuuid, libyubikey, yubikey-personalization
++, qrencode, libuuid, libyubikey, yubikey-personalization
+ , curl, openssl
  }:
  
- stdenv.mkDerivation rec {
-   pname = "pwsafe";
--  version = "1.06";
--  name = "${pname}-${version}";
-+  version = "1.07";
- 
-   src = fetchFromGitHub {
-     owner = "${pname}";
-     repo = "${pname}";
-     rev = "${version}BETA";
--    sha256 = "1q3xi7i4r3nmz3hc79lx8l15sr1nqhwbi3lrnfqr356nv6aaf03y";
-+    sha256 = "0syxmliybgvm9j6d426l7j12ryrl42azy80m66jc56fv9nkqwaya";
-   };
- 
--  nativeBuildInputs = [ cmake pkgconfig zip ];
-+  nativeBuildInputs = [ 
-+  	cmake gettext perl pkgconfig zip
-+  ];
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   ];
    buildInputs = [
--    gettext perl qrencode libuuid
--    libXi libXt libXtst wxGTK31 xercesc xorgproto
-+    libXext libXi libXt libXtst wxGTK31
-+    curl libqrencode libuuid openssl xercesc
+     libXext libXi libXt libXtst wxGTK31
+-    curl libqrencode libuuid openssl xercesc
++    curl qrencode libuuid openssl xercesc
      libyubikey yubikey-personalization
    ];
-+
-   cmakeFlags = [
-     "-DNO_GTEST=ON"
-     "-DCMAKE_CXX_FLAGS=-I${yubikey-personalization}/include/ykpers-1"
+ 
