@@ -1,40 +1,40 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "Dan Callahan" <dan.callahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugo: 0.55.3 -> 0.55.4
-Date: Thu, 25 Apr 2019 11:23:32 +0000
-Message-ID: <60205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: 0.55.3 -> 0.55.4
+Date: Thu, 25 Apr 2019 11:23:33 +0000
+Message-ID: <60205.patch.c14905dc5eea@nixpkgs.nixlore.dev>
+In-Reply-To: <60205@nixpkgs.nixlore.dev>
+References: <60205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60205/commits/c14905dc5eeaf073fb03fb659f6d047e0cee1481
 X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-- Release notes: https://gohugo.io/news/0.55.4-relnotes/
-- Commit diff: https://github.com/gohugoio/hugo/compare/v0.55.3...release-0.55.4
-
-###### Things done
-
-Built and ran. Compiled my site. It works.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/hugo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60205
-base-commit: 1a0098042d8475730b33055afcaaaa699bfa0bcb
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index f9f67b6cdaae..0bb3f15fdc18 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   name = "hugo-${version}";
+-  version = "0.55.3";
++  version = "0.55.4";
+ 
+   goPackagePath = "github.com/gohugoio/hugo";
+ 
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner  = "gohugoio";
+     repo   = "hugo";
+     rev    = "v${version}";
+-    sha256 = "0hpyaxfjgfm04fcw3qha2rdx93fr326mw5aiw95vnj5i0x1xbs3x";
++    sha256 = "0hbkl8dhhdic0admrkvlp1h1bmfrrwfnvipx27clyk0f88jcvb7y";
+   };
+ 
+   modSha256 = "0yrwkaaasj9ihjjfbywnzkppix1y2znagg3dkyikk21sl5n0nz23";
