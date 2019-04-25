@@ -1,34 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesos: fix build by forcing protobuf 3.6
-Date: Thu, 25 Apr 2019 00:37:26 +0000
-Message-ID: <60188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesos: fix build by forcing protobuf 3.6
+Date: Thu, 25 Apr 2019 00:37:27 +0000
+Message-ID: <60188.patch.a6febf3eaa93@nixpkgs.nixlore.dev>
+In-Reply-To: <60188@nixpkgs.nixlore.dev>
+References: <60188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60188/commits/a6febf3eaa9353727a0d824023119682d0518499
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-mesos really seems to want protobuf 3.3, as dictated by maven. 3.4 is the closest we have, but appears to do the job.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+mesos really seems to want protobuf 3.3, as dictated by maven. 3.6 does
+seem to work though.
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60188
-base-commit: 6602f322f94ef10f38e5638361ef8614b8a013ff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ac5d6cece1f..f405167562ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8224,7 +8224,7 @@ in
+   mesos = callPackage ../applications/networking/cluster/mesos {
+     sasl = cyrus_sasl;
+     inherit (pythonPackages) python boto setuptools wrapPython;
+-    pythonProtobuf = pythonPackages.protobuf;
++    pythonProtobuf = pythonPackages.protobuf.override { protobuf = protobuf3_6; };
+     perf = linuxPackages.perf;
+   };
+ 
