@@ -1,13 +1,13 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.serversyncstorage: disable if cornice.version != 0.17
-Date: Thu, 25 Apr 2019 10:06:06 +0000
-Message-ID: <59884.rc278483033@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2019 11:18:45 +0000
+Message-ID: <59884.rc278505185@nixpkgs.nixlore.dev>
 In-Reply-To: <59884.rc278482179@nixpkgs.nixlore.dev>
 References: <59884@nixpkgs.nixlore.dev> <59884.rc278482179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59884#discussion_r278483033
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59884#discussion_r278505185
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    meta = with stdenv.lib; {
 > +    broken = !(isPy27 && cornice.version == "0.17");
 
-I don't quite remember. I think it clashed with some other dependency of syncserver. If you can build and run syncserver without this constraint then you can definitely remove it
+I have no way to test syncserver. It would be nice if you could do so with version 0.20.0 of cornice.
