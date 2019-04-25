@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Siilwyn" <Siilwyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xkcd-font: init at 2017-08-24
-Date: Thu, 25 Apr 2019 19:50:05 +0000
-Message-ID: <60195.merged.1556221805@nixpkgs.nixlore.dev>
-In-Reply-To: <60195@nixpkgs.nixlore.dev>
-References: <60195@nixpkgs.nixlore.dev>
+Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
+Date: Thu, 25 Apr 2019 19:50:24 +0000
+Message-ID: <60079.c486814000@nixpkgs.nixlore.dev>
+In-Reply-To: <60079@nixpkgs.nixlore.dev>
+References: <60079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60195
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-486814000
+X-GitHub-Login: Siilwyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1746dc22e6db8fdf840717ea7800bacfc2f3f199.
+@GRBurst yes I still get the error & crash with both, also when setting both `LC_ALL` plus `LANG` at the same time. :/
+
+Any other ideas?
