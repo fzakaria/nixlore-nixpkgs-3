@@ -1,33 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.pg8000: does not support Python 2.7
-Date: Thu, 25 Apr 2019 15:44:05 +0000
-Message-ID: <60220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.pg8000: does not support Python 2.7
+Date: Thu, 25 Apr 2019 15:44:06 +0000
+Message-ID: <60220.patch.c72f85f19cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <60220@nixpkgs.nixlore.dev>
+References: <60220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60220/commits/c72f85f19cc771065100bbd780760d7b0de29c90
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pg8000/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60220
-base-commit: 0dffbcd17864cbc5955a2bbf5276987ecf49287a
+diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
+index d8e04f56146e..7bd2874897d0 100644
+--- a/pkgs/development/python-modules/pg8000/default.nix
++++ b/pkgs/development/python-modules/pg8000/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, isPy3k
+ , pytz
+ , six
+ }:
+@@ -9,6 +10,8 @@ buildPythonPackage rec {
+   pname = "pg8000";
+   version = "1.13.1";
+ 
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "2208c7aaffe8d61f5c4ccbefeb74ba033003899e64aee37c0eb98aadae8b9c6b";
