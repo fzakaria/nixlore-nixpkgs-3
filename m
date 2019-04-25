@@ -1,15 +1,47 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchShebangs: create timestamp in tmp dir
-Date: Thu, 25 Apr 2019 16:50:17 +0000
-Message-ID: <60215.merged.1556211017@nixpkgs.nixlore.dev>
-In-Reply-To: <60215@nixpkgs.nixlore.dev>
-References: <60215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/window-managers/i3: write config file to `/etc/i3/config`
+Date: Thu, 25 Apr 2019 16:57:46 +0000
+Message-ID: <60223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60215
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60223
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a682d720c729235b287bf1d4136e3bbd910ebd6c.
+###### Motivation for this change
+
+The default config of i3 provides a key binding to reload, so changes
+take effect immediately:
+```
+bindsym $mod+Shift+c reload
+```
+Unfortunately the current module uses the store path of the `configFile`
+option. So when I change the config in NixOS, a store path will be
+created, but the current i3 process will continue to use the old one,
+hence a restart of i3 is required currently.
+
+This change links the config to `/etc/i3/config` and alters the X
+startup script accordingly so after each rebuild, the config can be
+reloaded.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60223
+base-commit: 58c473985c14801d4c3cf36fa8d2b3ef9020b709
