@@ -1,13 +1,13 @@
-From: "monsieurp" <monsieurp@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pydf: init at 12
-Date: Thu, 25 Apr 2019 22:29:58 +0000
-Message-ID: <60236.rc278755394@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2019 22:32:22 +0000
+Message-ID: <60236.rc278755873@nixpkgs.nixlore.dev>
 In-Reply-To: <60236.rc278754699@nixpkgs.nixlore.dev>
 References: <60236@nixpkgs.nixlore.dev> <60236.rc278754699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60236#discussion_r278755394
-X-GitHub-Login: monsieurp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60236#discussion_r278755873
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.publicDomain;
 > +    maintainers = with maintainers; [ monsieurp ];
 
-come on ;) I know how to perform a rebase :) what should be the commit message?
+Something like `maintainers: add monsieurp`. Your entry should look something like:
+
+```
+monsieurp = {
+     ...
+}
+```
+
+_(not everybody knows how to rebase, is why I said that :))_
