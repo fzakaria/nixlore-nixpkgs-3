@@ -1,20 +1,17 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
-Date: Thu, 25 Apr 2019 13:24:30 +0000
-Message-ID: <60079.c486671123@nixpkgs.nixlore.dev>
-In-Reply-To: <60079@nixpkgs.nixlore.dev>
-References: <60079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: disable tests on darwin
+Date: Thu, 25 Apr 2019 13:36:37 +0000
+Message-ID: <60193.c486675655@nixpkgs.nixlore.dev>
+In-Reply-To: <60193@nixpkgs.nixlore.dev>
+References: <60193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-486671123
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60193#issuecomment-486675655
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you try the following:
-- clone https://github.com/GRBurst/nixpkgs.git using git, lets say into "nixpkgs-protonmail"
-- `cd nixpkgs-protonmail`
-- `git checkout protonmail-bridge`
-- `nix-env -i protonmail-bridge -f .`
-- try to run `protonmail-bridge` again
+Yeah these tests usually assume we aren’t headless. This should override it but i’m not sure if it works:
+
+https://github.com/GPGTools/pinentry-mac/blob/master/Source/main.m#L71
