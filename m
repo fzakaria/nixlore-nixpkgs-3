@@ -1,15 +1,22 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragonfly-reverb: 1.0.0 -> 1.1.4
-Date: Fri, 26 Apr 2019 19:33:56 +0000
-Message-ID: <60275.c487175383@nixpkgs.nixlore.dev>
-In-Reply-To: <60275@nixpkgs.nixlore.dev>
-References: <60275@nixpkgs.nixlore.dev>
+Subject: Package request: manim
+Date: Fri, 26 Apr 2019 19:38:14 +0000
+Message-ID: <60284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60275#issuecomment-487175383
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60284
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The license was changed to GPL3: https://github.com/michaelwillis/dragonfly-reverb/commit/819696245495c9e6696d13c3fd16cf36342f68ef#diff-9879d6db96fd29134fc802214163b95a
+# Manim - Mathematical Animation Engine
+
+Manim is an animation engine for explanatory math videos. It's used to create precise animations programmatically, as seen in the videos at [3Blue1Brown](https://www.3blue1brown.com/).
+
+Upstream repository: https://github.com/3b1b/manim
+
+This is a state-of-the-art mathematics animation utility installed with Python.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60284
