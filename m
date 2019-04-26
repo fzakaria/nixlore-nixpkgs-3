@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 19.03: Awesome Window Manager exposes lgi incorrectly in its LUA_PATH (regression)
-Date: Fri, 26 Apr 2019 00:46:47 +0000
-Message-ID: <60232.c486886231@nixpkgs.nixlore.dev>
-In-Reply-To: <60232@nixpkgs.nixlore.dev>
-References: <60232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8821au: update for Linux 5.0
+Date: Fri, 26 Apr 2019 00:48:42 +0000
+Message-ID: <60072.c486886529@nixpkgs.nixlore.dev>
+In-Reply-To: <60072@nixpkgs.nixlore.dev>
+References: <60072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60232#issuecomment-486886231
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60072#issuecomment-486886529
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the best way would be to use lua environments I had some code somewhere I could push for you to test.
+`This branch is 41 commits ahead, 6 commits behind astsam:v5.1.5.`
+
+Maybe we can have the version be `5.1.5+41`? That would be semver-compatible.
