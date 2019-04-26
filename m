@@ -1,15 +1,39 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Don't include not needed database options depending on type
-Date: Fri, 26 Apr 2019 22:06:25 +0000
-Message-ID: <60197.c487215856@nixpkgs.nixlore.dev>
-In-Reply-To: <60197@nixpkgs.nixlore.dev>
-References: <60197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kexec-tools: use depsBuildBuild to get the right compiler
+Date: Fri, 26 Apr 2019 22:06:36 +0000
+Message-ID: <60291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60197#issuecomment-487215856
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60291
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, sorry I'm late. I still don't understand why this is necessary. As far as I can tell, the path is already (properly) ignored for other databases. How do I reproduce any issue that makes this PR necessary?
+Need this to avoid this issue in pkgsStatic:
+
+  ld: cannot find -lc
+
+/cc @ericson2314 @nh2
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60291
+base-commit: 3567860a2776431c0eaa6b578642695fdb01fffc
