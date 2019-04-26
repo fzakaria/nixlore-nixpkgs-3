@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: fix darwin build
-Date: Fri, 26 Apr 2019 15:04:55 +0000
-Message-ID: <60257.c487090399@nixpkgs.nixlore.dev>
-In-Reply-To: <60257@nixpkgs.nixlore.dev>
-References: <60257@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: nginx configuration test fails during nixos-rebuild switch when you have an existing virtualhost and add a new one
+Date: Fri, 26 Apr 2019 15:05:27 +0000
+Message-ID: <60180.c487090598@nixpkgs.nixlore.dev>
+In-Reply-To: <60180@nixpkgs.nixlore.dev>
+References: <60180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60257#issuecomment-487090399
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60180#issuecomment-487090598
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a patch that's likely correct on all platforms, but only necessary on Darwin. I've set it to be Darwin-only, but don't know the idiom here.
+I have misinterpreted what `path` units do. I don't think we can use them in this way
