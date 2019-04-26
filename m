@@ -1,45 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libobjc2: pname, cmake as nativeBuildInput
-Date: Fri, 26 Apr 2019 22:43:13 +0000
-Message-ID: <60295.patch.74273c47ef64@nixpkgs.nixlore.dev>
-In-Reply-To: <60295@nixpkgs.nixlore.dev>
-References: <60295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libobjc: 1.8.1 -> 1.9 -> 2.0
+Date: Fri, 26 Apr 2019 22:47:33 +0000
+Message-ID: <60296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60295/commits/74273c47ef644de459fd969a039c9d39ed14f668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60296
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnustep/libobjc2/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
-index cb4a609a4c1c..b238623eb09a 100644
---- a/pkgs/desktops/gnustep/libobjc2/default.nix
-+++ b/pkgs/desktops/gnustep/libobjc2/default.nix
-@@ -1,11 +1,8 @@
- { stdenv, lib, fetchFromGitHub, cmake }:
- 
--let
--  version = "1.9";
--in
--
- stdenv.mkDerivation rec {
--  name = "libobjc2-${version}";
-+  pname = "libobjc2";
-+  version = "1.9";
- 
-   src = fetchFromGitHub {
-     owner = "gnustep";
-@@ -14,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "00pscl3ly3rv6alf9vk70kxnnxq2rfgpc1ylcv6cgjs9jxdnrqmn";
-   };
- 
--  buildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
- 
+Builds on #60295, moving to 2.0!
+
+I'm not sure if we want to stick with 1.x or not, hence the two PR's.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60296
+base-commit: 3da5f976a5e6a545a225dfe0272bb98127370c16
