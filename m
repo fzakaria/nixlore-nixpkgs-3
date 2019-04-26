@@ -1,15 +1,15 @@
-From: "DanielFabian" <DanielFabian@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
-Date: Mon, 15 Apr 2019 17:53:29 +0000
-Message-ID: <47009.c483353733@nixpkgs.nixlore.dev>
-In-Reply-To: <47009@nixpkgs.nixlore.dev>
-References: <47009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Replace overridePythonAttrs with overrideArgs, add for Rust and Go as well
+Date: Fri, 26 Apr 2019 06:41:14 +0000
+Message-ID: <46842.c486944635@nixpkgs.nixlore.dev>
+In-Reply-To: <46842@nixpkgs.nixlore.dev>
+References: <46842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#issuecomment-483353733
-X-GitHub-Login: DanielFabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46842#issuecomment-486944635
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status on this? Is there anything I could do to help getting this merged?
+Why stop at python, go and rust. I want this in Haskell too and everything else.
