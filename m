@@ -1,35 +1,32 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: Introduce markUnbroken
-Date: Fri, 26 Apr 2019 02:47:40 +0000
-Message-ID: <60240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell/lib: Introduce markUnbroken helper
+Date: Fri, 26 Apr 2019 02:47:41 +0000
+Message-ID: <60240.patch.cdf1a522cacf@nixpkgs.nixlore.dev>
+In-Reply-To: <60240@nixpkgs.nixlore.dev>
+References: <60240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60240/commits/cdf1a522cacfb209e340af9d51c2ac4dd84e7124
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mark it easier to mark packages thought to be broken due only to version bounds as unbroken. See #59409.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As discussed in #59409, this is quite useful now since we mark things as
+broken so liberally.
 ---
+ pkgs/development/haskell-modules/lib.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60240
-base-commit: 3bc04b576ac75058c6def3003e9ef376aec425bc
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index 35f56a12560a..aebab7b6f040 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -163,6 +163,7 @@ rec {
+   markBroken = drv: overrideCabal drv (drv: { broken = true; hydraPlatforms = []; });
+   unmarkBroken = drv: overrideCabal drv (drv: { broken = false; });
+   markBrokenVersion = version: drv: assert drv.version == version; markBroken drv;
++  markUnbroken = drv: overrideCabal drv (drv: { broken = false; });
+ 
+   enableLibraryProfiling = drv: overrideCabal drv (drv: { enableLibraryProfiling = true; });
+   disableLibraryProfiling = drv: overrideCabal drv (drv: { enableLibraryProfiling = false; });
