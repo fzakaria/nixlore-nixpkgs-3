@@ -1,17 +1,35 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "BenBals" <BenBals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: General problems with environment variable wrappers
-Date: Fri, 26 Apr 2019 15:24:29 +0000
-Message-ID: <60260.c487097643@nixpkgs.nixlore.dev>
-In-Reply-To: <60260@nixpkgs.nixlore.dev>
-References: <60260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] GeoGebra: 472 -> 535
+Date: Fri, 26 Apr 2019 16:03:38 +0000
+Message-ID: <60272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-487097643
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60272
+X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Remember we also need to support users outside of NixOS. They could be running the binary with any environment.
+###### Motivation for this change
 
-Yeah, that is indeed one aspect of the problem. Wrappers do directly address this, but at the expense of creating a mess with environment variables, including when running in NixOS where this may be unneeded if suitable stuff is included in the profile. I'm wondering if we could, in the long term, drop support for running GUI apps "directly", outside of an environment, and provide a practical solution to encapsulate them in an environment. Like, the environment could be the one that generates correct wrappers, not the package itself.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The main motivation for this update is that the old version is not available from GeoGebra-Servers anymore.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60272
+base-commit: 6c28c29e643d36ea89a488d5cfb8241891846d86
