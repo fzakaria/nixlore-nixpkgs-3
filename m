@@ -1,35 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kfind: was not mentioned in all-packages.nix
-Date: Fri, 26 Apr 2019 05:36:45 +0000
-Message-ID: <60244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kfind: was not referenced in all-packages.nix
+Date: Fri, 26 Apr 2019 05:36:46 +0000
+Message-ID: <60244.patch.e90723b3cb8e@nixpkgs.nixlore.dev>
+In-Reply-To: <60244@nixpkgs.nixlore.dev>
+References: <60244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60244/commits/e90723b3cb8edda86041b325e64c71c106a2fe65
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-kfind was all there - just not mentioned in ```all-packages.nix```.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60244
-base-commit: b601046305c3670305506c0606484363bf7166bb
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c39fafb320e7..ce7c732d19ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18311,7 +18311,7 @@ in
+   inherit (kdeApplications)
+     akonadi akregator ark dolphin dragon ffmpegthumbs filelight gwenview k3b
+     kaddressbook kate kcachegrind kcalc kcharselect kcolorchooser kcontacts kdenlive kdf kdialog
+-    keditbookmarks kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole
++    keditbookmarks kfind kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole
+     kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular spectacle;
+ 
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
