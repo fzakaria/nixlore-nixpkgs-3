@@ -1,22 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: manim
-Date: Fri, 26 Apr 2019 19:38:14 +0000
-Message-ID: <60284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: fix regression in zarith-dependent libraries
+Date: Fri, 26 Apr 2019 19:38:57 +0000
+Message-ID: <60094.c487176758@nixpkgs.nixlore.dev>
+In-Reply-To: <60094@nixpkgs.nixlore.dev>
+References: <60094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60284
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60094#issuecomment-487176758
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Manim - Mathematical Animation Engine
+> Notice that this breaks `zarith` on OCaml 4.08.
 
-Manim is an animation engine for explanatory math videos. It's used to create precise animations programmatically, as seen in the videos at [3Blue1Brown](https://www.3blue1brown.com/).
-
-Upstream repository: https://github.com/3b1b/manim
-
-This is a state-of-the-art mathematics animation utility installed with Python.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60284
+Hmm, I haven't tested this yet (don't have much time this week), but why would that be?
