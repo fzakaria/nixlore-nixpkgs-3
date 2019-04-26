@@ -1,49 +1,24 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ezdxf: 0.8.8 -> 0.9
-Date: Fri, 26 Apr 2019 22:53:02 +0000
-Message-ID: <60297.patch.d1f64b3706e7@nixpkgs.nixlore.dev>
-In-Reply-To: <60297@nixpkgs.nixlore.dev>
-References: <60297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: disable tests on darwin
+Date: Fri, 26 Apr 2019 22:55:39 +0000
+Message-ID: <60193.c487225576@nixpkgs.nixlore.dev>
+In-Reply-To: <60193@nixpkgs.nixlore.dev>
+References: <60193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60297/commits/d1f64b3706e78a92f7c1db83553708d66d66f7b7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60193#issuecomment-487225576
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also disable for python <3.5 as upstream has dropped support
----
- pkgs/development/python-modules/ezdxf/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ezdxf/default.nix b/pkgs/development/python-modules/ezdxf/default.nix
-index 317c16d52754..94fca96b455b 100644
---- a/pkgs/development/python-modules/ezdxf/default.nix
-+++ b/pkgs/development/python-modules/ezdxf/default.nix
-@@ -1,18 +1,20 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, pyparsing, pytest }:
-+{ stdenv, buildPythonPackage, pythonOlder, fetchFromGitHub, pyparsing, pytest }:
- 
- buildPythonPackage rec {
--  version = "0.8.8";
-+  version = "0.9";
-   pname = "ezdxf";
- 
-+  disabled = pythonOlder "3.5";
-+
-   src = fetchFromGitHub {
-     owner = "mozman";
-     repo = "ezdxf";
-     rev = "v${version}";
--    sha256 = "0ap6f6vy71s3y0a048r5ca98i7p8nc9l0mx3mngvvpvjij7j3fcf";
-+    sha256 = "1ggimjd9060b696sgzgxy9j9sl45wh9qbxnf0035qclafshprlzl";
-   };
- 
--  buildInputs = [ pytest ];
--  checkPhase = "python -m unittest discover -s tests";
-+  checkInputs = [ pytest ];
-+  checkPhase = "pytest tests integration_tests";
- 
-   propagatedBuildInputs = [ pyparsing ];
- 
+I get `filename too long` errors in the tests when installing this locally.
+```
+GNUPGHOME=/private/var/folders/8k/bl8cjsgx2hn19vwkwg467s0j29fd1k/T/nix-build-gpgme-1.13.0.drv-0/gpgme-1.13.0/tests/gpg LC_ALL=C GPG_AGENT_INFO= top_srcdir=../.. gpg --batch --no-permission-warning \
+               --import ./pubdemo.asc
+gpg: keybox '/private/var/folders/8k/bl8cjsgx2hn19vwkwg467s0j29fd1k/T/nix-build-gpgme-1.13.0.drv-0/gpgme-1.13.0/tests/gpg/pubring.kbx' created
+gpg: /private/var/folders/8k/bl8cjsgx2hn19vwkwg467s0j29fd1k/T/nix-build-gpgme-1.13.0.drv-0/gpgme-1.13.0/tests/gpg/trustdb.gpg: trustdb created
+gpg: key 2D727CC768697734: public key "Alfa Test (demo key) <alfa@example.net>" imported
+gpg: can't connect to the agent: File name too long
+```
+There is a limit to the length of `GNUPGHOME`. Here is a relevant bug report in Debian: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=847206
