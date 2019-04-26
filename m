@@ -1,17 +1,27 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google Cloud image breaks sudo on upgrade to 19.03
-Date: Fri, 26 Apr 2019 05:00:46 +0000
-Message-ID: <60177.c486926226@nixpkgs.nixlore.dev>
-In-Reply-To: <60177@nixpkgs.nixlore.dev>
-References: <60177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd: init at 0.5.0
+Date: Fri, 26 Apr 2019 05:02:26 +0000
+Message-ID: <60241.rc278808946@nixpkgs.nixlore.dev>
+In-Reply-To: <60241.patch.3679d1b17e1e@nixpkgs.nixlore.dev>
+References: <60241@nixpkgs.nixlore.dev> <60241.patch.3679d1b17e1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60177#issuecomment-486926226
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60241#discussion_r278808946
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens Have you enabled [Google OS Login](https://cloud.google.com/compute/docs/instances/managing-instance-access) on your instance?
+> diff --git a/pkgs/tools/text/sd/default.nix b/pkgs/tools/text/sd/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner =  "chmln";
+> +    repo =  pname;
+> +    rev = version;
+> +    sha256 =  "1y44qizciir75d1srwm1mlskhflab2b6153d19vblw410in82f5d";
+> +  };
+> +
+> +  cargoSha256 = "1gls68lw8a2c3gsav70l2wasrgav68q5w1nf50jsrbqq9kb4i7nb";
 
-@matthewbauer I think, in this case, `security.googleOsLogin.enable` is set to true after an upgrade. So it will be a good try to add `enable-oslogin: true` to instance metadata in order to unlock the instance.
+I get `0lg8lm4rv9ai61621l6pm19hnj7xzbiaj9v46ihfij1bw7ii54v4` instead.
