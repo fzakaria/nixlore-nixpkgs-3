@@ -1,41 +1,58 @@
-From: "mtrsk" <marcos.schonfinkel@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Added new deps and install script
-Date: Fri, 26 Apr 2019 12:43:54 +0000
-Message-ID: <60265.patch.cbc482d64497@nixpkgs.nixlore.dev>
-In-Reply-To: <60265@nixpkgs.nixlore.dev>
-References: <60265@nixpkgs.nixlore.dev>
+Subject: Re: docbook_xsl: path URL is no longer valid
+Date: Fri, 26 Apr 2019 12:45:36 +0000
+Message-ID: <60259.c487043906@nixpkgs.nixlore.dev>
+In-Reply-To: <60259@nixpkgs.nixlore.dev>
+References: <60259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60265/commits/cbc482d644979f49f28d53505326f500c64c3b86
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60259#issuecomment-487043906
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/home-manager/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+```ShellSession
+$ git log docbook-style-xsl-non-recursive-string-subst.patch 
+commit e3ae7a97ed1d185594dd35954e1a02196afb205a
+Author: Ondřej Vašík <ovasik@redhat.com>
+Date:   Fri Oct 6 11:04:17 2017 +0200
 
-diff --git a/pkgs/tools/package-management/home-manager/default.nix b/pkgs/tools/package-management/home-manager/default.nix
-index 0da55e888406..43a8c4644639 100644
---- a/pkgs/tools/package-management/home-manager/default.nix
-+++ b/pkgs/tools/package-management/home-manager/default.nix
-@@ -1,7 +1,7 @@
- #Adapted from
--#https://github.com/rycee/home-manager/blob/9c1b3735b402346533449efc741f191d6ef578dd/home-manager/default.nix
-+#https://github.com/rycee/home-manager/blob/2c07829be2bcae55e04997b19719ff902a44016d/home-manager/default.nix
+    Fix the patch
+
+commit bf9e5d16fdcf7597e223264edc87c671e2a7c09a
+Author: Alexander Bokovoy <abokovoy@redhat.com>
+Date:   Wed Sep 13 16:25:32 2017 +0300
+
+    Use non-recursive string.subst
+    
+    The patch comes from Debian:
+    https://anonscm.debian.org/cgit/collab-maint/docbook-xsl.git/tree/debian/patches/765567_non-recursive_string_subst.patch
+
+$ git show e3ae7a97ed 
+commit e3ae7a97ed1d185594dd35954e1a02196afb205a
+Author: Ondřej Vašík <ovasik@redhat.com>
+Date:   Fri Oct 6 11:04:17 2017 +0200
+
+    Fix the patch
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+modified: docbook-style-xsl-non-recursive-string-subst.patch
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+@ docbook-style-xsl-non-recursive-string-subst.patch:10 @ Bug-Debian: https://bugs.debian.org/750593
+--- docbook-xsl-1.78.1+dfsg.orig/docbook-xsl/lib/lib.xsl
++++ docbook-xsl-1.78.1+dfsg/docbook-xsl/lib/lib.xsl
+@@ -10,7 +10,10 @@
  
--{ bash, coreutils, less, stdenv, makeWrapper, fetchFromGitHub }:
-+{ bash, coreutils, findutils, gnused, less, stdenv, makeWrapper, fetchFromGitHub }:
+      This module implements DTD-independent functions
  
- stdenv.mkDerivation rec {
- 
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/bin/home-manager \
-       --subst-var-by bash "${bash}" \
-       --subst-var-by coreutils "${coreutils}" \
-+      --subst-var-by findutils "${findutils}" \
-+      --subst-var-by gnused "${gnused}" \
-       --subst-var-by less "${less}" \
-       --subst-var-by HOME_MANAGER_PATH '${src}'
-   '';
+      ******************************************************************** -->
+-<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
++<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+-     ******************************************************************** --><xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
++     ******************************************************************** --><xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
++                xmlns:str="http://exslt.org/strings"
++                exclude-result-prefixes="str"
++                version="1.0">
+
+```
