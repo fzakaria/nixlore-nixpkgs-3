@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.vim-tmux-navigator: fix runtimepath
-Date: Fri, 26 Apr 2019 15:12:20 +0000
-Message-ID: <60165.merged.1556291540@nixpkgs.nixlore.dev>
-In-Reply-To: <60165@nixpkgs.nixlore.dev>
-References: <60165@nixpkgs.nixlore.dev>
+Subject: Re: General problems with environment variable wrappers
+Date: Fri, 26 Apr 2019 15:24:29 +0000
+Message-ID: <60260.c487097643@nixpkgs.nixlore.dev>
+In-Reply-To: <60260@nixpkgs.nixlore.dev>
+References: <60260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60165
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-487097643
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c28c29e643d36ea89a488d5cfb8241891846d86.
+> Remember we also need to support users outside of NixOS. They could be running the binary with any environment.
+
+Yeah, that is indeed one aspect of the problem. Wrappers do directly address this, but at the expense of creating a mess with environment variables, including when running in NixOS where this may be unneeded if suitable stuff is included in the profile. I'm wondering if we could, in the long term, drop support for running GUI apps "directly", outside of an environment, and provide a practical solution to encapsulate them in an environment. Like, the environment could be the one that generates correct wrappers, not the package itself.
