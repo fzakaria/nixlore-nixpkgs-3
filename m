@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "faho" <faho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> unstable-2019-04-08
-Date: Fri, 26 Apr 2019 13:07:22 +0000
-Message-ID: <59258.c487050078@nixpkgs.nixlore.dev>
-In-Reply-To: <59258@nixpkgs.nixlore.dev>
-References: <59258@nixpkgs.nixlore.dev>
+Subject: Re: fish shell segfaults trying to run script in a NixOS docker
+Date: Fri, 26 Apr 2019 18:11:51 +0000
+Message-ID: <59357.c487150960@nixpkgs.nixlore.dev>
+In-Reply-To: <59357@nixpkgs.nixlore.dev>
+References: <59357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59258#issuecomment-487050078
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59357#issuecomment-487150960
+X-GitHub-Login: faho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> some of the test failures are due to some test files not being installed
+>The fact that it segfaults sounds liker a fish bug to me
 
-we don't want to install those as they are just for testing
+@matthewbauer: The important part is that there's an infinite recursion here, which is bogus and needs to be removed.
+
+How fish handles this form of infinite recursion is a secondary issue - even if it just errored, it would still be a bug in the nix package to have it in the first place.
