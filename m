@@ -1,27 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd: init at 0.5.0
-Date: Fri, 26 Apr 2019 18:08:15 +0000
-Message-ID: <60241.rc279051514@nixpkgs.nixlore.dev>
-In-Reply-To: <60241.patch.3679d1b17e1e@nixpkgs.nixlore.dev>
-References: <60241@nixpkgs.nixlore.dev> <60241.patch.3679d1b17e1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
+Date: Fri, 26 Apr 2019 18:11:10 +0000
+Message-ID: <60151.rc279052467@nixpkgs.nixlore.dev>
+In-Reply-To: <60151.patch.ea3ec8f39e2b@nixpkgs.nixlore.dev>
+References: <60151@nixpkgs.nixlore.dev> <60151.patch.ea3ec8f39e2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60241#discussion_r279051514
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r279052467
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/sd/default.nix b/pkgs/tools/text/sd/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    repo = pname;
-> +    rev = "sd-${version}";
-> +    sha256 = "1y44qizciir75d1srwm1mlskhflab2b6153d19vblw410in82f5d";
-> +  };
 > +
-> +  cargoSha256 = "1gls68lw8a2c3gsav70l2wasrgav68q5w1nf50jsrbqq9kb4i7nb";
+> +in
+> +{
+> +  options.services.mautrix-telegram = {
+> +    enable = mkEnableOption "Mautrix-telegram, a bridge between Matrix and Telegram";
 > +
-> +  doCheck = true;
+> +    configOptions = mkOption {
+> +      type = types.attrs;
 
-`doCheck = true;` is the default for `buildRustPackage`
+(feel free to ignore) Another candidate for NixOS/rfcs#42
