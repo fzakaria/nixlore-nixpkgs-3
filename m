@@ -1,15 +1,27 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinear: 2.21 -> 2.30
-Date: Fri, 26 Apr 2019 17:59:07 +0000
-Message-ID: <60277.c487146885@nixpkgs.nixlore.dev>
-In-Reply-To: <60277@nixpkgs.nixlore.dev>
-References: <60277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd: init at 0.5.0
+Date: Fri, 26 Apr 2019 18:08:15 +0000
+Message-ID: <60241.rc279051514@nixpkgs.nixlore.dev>
+In-Reply-To: <60241.patch.3679d1b17e1e@nixpkgs.nixlore.dev>
+References: <60241@nixpkgs.nixlore.dev> <60241.patch.3679d1b17e1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60277#issuecomment-487146885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60241#discussion_r279051514
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build liblinear
+> diff --git a/pkgs/tools/text/sd/default.nix b/pkgs/tools/text/sd/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = pname;
+> +    rev = "sd-${version}";
+> +    sha256 = "1y44qizciir75d1srwm1mlskhflab2b6153d19vblw410in82f5d";
+> +  };
+> +
+> +  cargoSha256 = "1gls68lw8a2c3gsav70l2wasrgav68q5w1nf50jsrbqq9kb4i7nb";
+> +
+> +  doCheck = true;
+
+`doCheck = true;` is the default for `buildRustPackage`
