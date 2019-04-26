@@ -1,35 +1,31 @@
-From: "BenBals" <BenBals@users.noreply.github.com>
+From: "Ben" <benbals+accounts@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GeoGebra: 472 -> 535
-Date: Fri, 26 Apr 2019 16:03:38 +0000
-Message-ID: <60272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update GeoGebra
+Date: Fri, 26 Apr 2019 16:03:39 +0000
+Message-ID: <60272.patch.20dfd9de3fa7@nixpkgs.nixlore.dev>
+In-Reply-To: <60272@nixpkgs.nixlore.dev>
+References: <60272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60272/commits/20dfd9de3fa777fc3cb13bb895979f7026f18533
 X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/geogebra/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The main motivation for this update is that the old version is not available from GeoGebra-Servers anymore.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60272
-base-commit: 6c28c29e643d36ea89a488d5cfb8241891846d86
+diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
+index 755a60940388..71af752e61df 100644
+--- a/pkgs/applications/science/math/geogebra/default.nix
++++ b/pkgs/applications/science/math/geogebra/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "geogebra-${version}";
+-  version = "5-0-472-0";
++  version = "5-0-535-0";
+ 
+   preferLocalBuild = true;
+ 
