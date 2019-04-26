@@ -1,25 +1,33 @@
-From: "psychon" <psychon@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 19.03: Awesome Window Manager exposes lgi incorrectly in its LUA_PATH (regression)
-Date: Fri, 26 Apr 2019 05:40:41 +0000
-Message-ID: <60232.c486932745@nixpkgs.nixlore.dev>
-In-Reply-To: <60232@nixpkgs.nixlore.dev>
-References: <60232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libva: 2.4.0 -> 2.4.1
+Date: Fri, 26 Apr 2019 05:43:22 +0000
+Message-ID: <60245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60232#issuecomment-486932745
-X-GitHub-Login: psychon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60245
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cc @psychon and @blueyed who might have some insights in regard
+###### Motivation for this change
 
-Well... I wrote  5465d6f so that one looks fine to me, of course. ;-)
-No idea what changed so that 17d3eb2 is necessary or why things would fail without it. Especially the `?.lua` that it adds to `LUA_PATH` during the build seems fishy to me. Does this perhaps simply want to append `;;` to the env var instead? This is interpreted by Lua as "add the default search path here" (which does indeed contain `?.lua`, but also contains more).
-Also no idea why 17d3eb2 has to add `LUA_PATH` and `LUA_CPATH` to the wrapper to make things work. `--search` is supposed to handle this and from the top of my head, the only difference should be in `awesome --version` (this tries to `require("lgi.version")`, but does not honor `--search`, so this `require` could fail; everything else is "normal startup" and that definitely honors `--search`).
+###### Things done
 
-> the best way would be to use lua environments I had some code somewhere I could push for you to test.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Uhm. So what exactly does `lua.withPackages` do?
-https://github.com/NixOS/nixpkgs/blob/e52396ce2c046014314749dc77f695f5c9d8eb47/pkgs/development/interpreters/lua-5/with-packages.nix
-Does it simply add something to the env during build? If so, I do not understand what difference that could make here.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60245
+base-commit: 5340c05e04419acf01ac3753d138c14639628340
