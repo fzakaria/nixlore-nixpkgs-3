@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pandoc-imagine: init at unstable-2018-11-19
-Date: Fri, 26 Apr 2019 10:02:08 +0000
-Message-ID: <59816.merged.1556272928@nixpkgs.nixlore.dev>
-In-Reply-To: <59816@nixpkgs.nixlore.dev>
-References: <59816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipenv: add virualenv to propagatedBuildInputs.
+Date: Fri, 26 Apr 2019 10:05:26 +0000
+Message-ID: <60045.merged.1556273126@nixpkgs.nixlore.dev>
+In-Reply-To: <60045@nixpkgs.nixlore.dev>
+References: <60045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59816
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60045
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0c46a21e6e431b52be286ed113073fd018c5bfc.
+Merged into master as a08252919a0c4c2b69bbb7c735e1990cb490956c.
