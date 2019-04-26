@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notable: init at 1.4.0
-Date: Fri, 26 Apr 2019 05:18:27 +0000
-Message-ID: <60136.merged.1556255907@nixpkgs.nixlore.dev>
-In-Reply-To: <60136@nixpkgs.nixlore.dev>
-References: <60136@nixpkgs.nixlore.dev>
+Subject: Re: [19.03] buildPythonPackage/buildPythonApplication no longer provides pip nor other CLI executables in buildInputs or propagatedBuildInputs
+Date: Fri, 26 Apr 2019 05:19:14 +0000
+Message-ID: <60243.c486929207@nixpkgs.nixlore.dev>
+In-Reply-To: <60243@nixpkgs.nixlore.dev>
+References: <60243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60136
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60243#issuecomment-486929207
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 020e850774ca8c8b4be8f994ee1a183c69b7e408.
+This might be related: https://github.com/NixOS/nixpkgs/issues/28325
+
+But that issue hasn't been closed yet. Does that mean that change has already been applied to the python utilities in Nix but not to `mkDerivation` by default?
