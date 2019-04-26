@@ -1,32 +1,37 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
-Date: Fri, 26 Apr 2019 12:31:14 +0000
-Message-ID: <60228.rc278927227@nixpkgs.nixlore.dev>
-In-Reply-To: <60228.rc278896548@nixpkgs.nixlore.dev>
-References: <60228@nixpkgs.nixlore.dev> <60228.rc278896548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update home manager 2019 04 23
+Date: Fri, 26 Apr 2019 12:43:52 +0000
+Message-ID: <60265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#discussion_r278927227
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60265
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  doCheck = false;
-> +  propagatedBuildInputs = [
-> +    six
-> +    future
-> +    decorator
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
+###### Motivation for this change
 
-I currently pushed this change. Sorry for my ignorance but when I change this and try to build with:
-```
-nix-build -I ~/devel/nixpkgs -E "with import <nixpkgs> {}; python3Packages.callPackage ~/devel/nixpkgs/pkgs/development/python-modules/pysnooper/default.nix { }"
-```
-I get: "error: undefined variable 'lib' at ..."
-Am I missing something?
+Sorry for the [double commit](https://github.com/NixOS/nixpkgs/pull/60221), I've seen the previous ones (just updating versions) and missed out that the [install script also changed](https://github.com/rycee/home-manager/blob/2c07829be2bcae55e04997b19719ff902a44016d/home-manager/default.nix), some new deps were also needed for it to work.
+
+###### Things done
+
+Added `gnused` and `findutils` as arguments, modified the install script.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60265
+base-commit: 2b9caf8896f319ca6d4b40d1f1a7b70931bf23f1
