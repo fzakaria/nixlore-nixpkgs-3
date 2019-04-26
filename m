@@ -1,15 +1,34 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] you-get: 0.4.1270 -> 0.4.1295
-Date: Fri, 26 Apr 2019 14:08:54 +0000
-Message-ID: <60252.c487070279@nixpkgs.nixlore.dev>
-In-Reply-To: <60252@nixpkgs.nixlore.dev>
-References: <60252@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Jetbrains updates
+Date: Fri, 26 Apr 2019 14:12:54 +0000
+Message-ID: <60267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60252#issuecomment-487070279
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60267
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer @worldofpeace Thank you!
+###### Motivation for this change
+Update via script. Tested (only) idea together with #60208.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60267
+base-commit: b63c99659e6b18771c734be0d320008d4b548929
