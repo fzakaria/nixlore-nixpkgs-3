@@ -1,16 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk11: Update source hashes for aarch64
-Date: Fri, 26 Apr 2019 23:16:43 +0000
-Message-ID: <60224.c487229120@nixpkgs.nixlore.dev>
-In-Reply-To: <60224@nixpkgs.nixlore.dev>
-References: <60224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8: Try to remove host kernel version impurity
+Date: Fri, 26 Apr 2019 23:29:38 +0000
+Message-ID: <60292.r231393310@nixpkgs.nixlore.dev>
+In-Reply-To: <60292@nixpkgs.nixlore.dev>
+References: <60292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60224#issuecomment-487229120
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60292#pullrequestreview-231393310
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build adoptopenjdk-bin
-@GrahamcOfBorg build adoptopenjdk-jre-bin
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
