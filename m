@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
-Date: Fri, 26 Apr 2019 13:05:46 +0000
-Message-ID: <60228.r231143844@nixpkgs.nixlore.dev>
-In-Reply-To: <60228@nixpkgs.nixlore.dev>
-References: <60228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/packagekit: make it not error out + test
+Date: Fri, 26 Apr 2019 13:06:40 +0000
+Message-ID: <60146.c487049869@nixpkgs.nixlore.dev>
+In-Reply-To: <60146@nixpkgs.nixlore.dev>
+References: <60146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#pullrequestreview-231143844
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60146#issuecomment-487049869
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank you for fixing this @peterhoeg
