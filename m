@@ -1,40 +1,46 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] icu: 59 -> 64
-Date: Fri, 26 Apr 2019 07:20:47 +0000
-Message-ID: <60250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] icu64: init at 64.2
+Date: Fri, 26 Apr 2019 07:20:48 +0000
+Message-ID: <60250.patch.01d805a43204@nixpkgs.nixlore.dev>
+In-Reply-To: <60250@nixpkgs.nixlore.dev>
+References: <60250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60250/commits/01d805a432048c8f7da870e971c7993781761c9d
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/unicode-org/icu/releases/tag/release-64-2
-
-They say updates can go smoothly so let's try! (http://userguide.icu-project.org/icufaq)
-
-We should probably get rid of the old versions that are not needed anymore if everything builds after this. It doesn't look like they have any LTS versions - they're just releasing new versions.
-
-Obsoletes or resolves: #39388 and #52632
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/icu/64.nix | 4 ++++
+ pkgs/top-level/all-packages.nix       | 5 +++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/development/libraries/icu/64.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60250
-base-commit: 8cc761c606a07c20546c803f4300bd626aeded9f
+diff --git a/pkgs/development/libraries/icu/64.nix b/pkgs/development/libraries/icu/64.nix
+new file mode 100644
+index 000000000000..c7bdd22c1793
+--- /dev/null
++++ b/pkgs/development/libraries/icu/64.nix
+@@ -0,0 +1,4 @@
++import ./base.nix {
++  version = "64.2";
++  sha256 = "0v0xsf14xwlj125y9fd8lrhsaych4d8liv8gr746zng6g225szb2";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29733e3887c3..206ba8d8857a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10764,6 +10764,11 @@ in
+   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
++  icu64 = callPackage ../development/libraries/icu/64.nix ({
++    nativeBuildRoot = buildPackages.icu64.override { buildRootOnly = true; };
++  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
++    }));
+ 
+   icu = icu59;
+ 
