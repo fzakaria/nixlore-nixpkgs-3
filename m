@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fortune: 1.99.1 -> 2.6.2
-Date: Thu, 25 Apr 2019 08:28:00 +0000
-Message-ID: <55171.c486570727@nixpkgs.nixlore.dev>
-In-Reply-To: <55171@nixpkgs.nixlore.dev>
-References: <55171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Fri, 26 Apr 2019 16:57:59 +0000
+Message-ID: <55422.c487127528@nixpkgs.nixlore.dev>
+In-Reply-To: <55422@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#issuecomment-486570727
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#issuecomment-487127528
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens It's a bug on old version. And it has been fixed on  2.6.2. Please check your fortune version. It can work on my NixOS system with LOCFORTDIR.
+@Infinisil ready_for_review
