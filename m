@@ -1,19 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Amar1729" <Amar1729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-mgmt-* packages don't build
-Date: Mon, 15 Apr 2019 16:52:38 +0000
-Message-ID: <52547.c483332258@nixpkgs.nixlore.dev>
-In-Reply-To: <52547@nixpkgs.nixlore.dev>
-References: <52547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] (wip) init infer at v0.15.0
+Date: Fri, 26 Apr 2019 04:43:06 +0000
+Message-ID: <52408.c486923571@nixpkgs.nixlore.dev>
+In-Reply-To: <52408@nixpkgs.nixlore.dev>
+References: <52408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52547#issuecomment-483332258
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408#issuecomment-486923571
+X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also confused, given how https://github.com/NixOS/nixpkgs/commit/5c52b25283a6cccca443ffb7a358de6fe14b4a81 is 6 days old and is in the channel.
-
----
-
-*EDIT*: Oh I see, it has only actually landed in the `release-19.03` branch [4 days ago](https://github.com/NixOS/nixpkgs/commit/d638b10c39a73fde5a76b09c17704520988ac6e0).
+Noting here - infer released `0.16.0` about a month ago. I'm leaving this PR up for now, but will try to get `0.16` working instead, since it looks like it may be easier to get working in package managers (upgrades to opam2, and clang 7.0.0, among other changes)
