@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Thu, 25 Apr 2019 11:12:57 +0000
-Message-ID: <44086.c486629926@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2019 11:53:05 +0000
+Message-ID: <44086.rc278915895@nixpkgs.nixlore.dev>
+In-Reply-To: <44086.patch.80c3ddbad814@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev> <44086.patch.80c3ddbad814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-486629926
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r278915895
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can understand if the review and maintanence burden of this feature seems unreasonable to you. I'd be fine with moving it to [NUR](https://github.com/nix-community/NUR) then.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +        fi
+> +      '';
+> +    in
+> +      {
+> +        systemd.services.paperless-consumer = {
+> +          description = "Paperless document consumer";
+> +          serviceConfig = {
+> +            PermissionsStartOnly = true;
 
-Oh no, I think this is perfectly suitable to have in nixpkgs.
+In the future, this should be replaced by tmpfiles.d: https://github.com/NixOS/nixpkgs/pull/56265. But let's leave that for a future PR.
