@@ -1,17 +1,17 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [19.03] python3.pkgs.joblib fails to build due to test failure
-Date: Fri, 26 Apr 2019 09:22:55 +0000
-Message-ID: <60248.c486990443@nixpkgs.nixlore.dev>
-In-Reply-To: <60248@nixpkgs.nixlore.dev>
-References: <60248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo.map: fix URL
+Date: Fri, 26 Apr 2019 09:23:13 +0000
+Message-ID: <60201.r231059142@nixpkgs.nixlore.dev>
+In-Reply-To: <60201@nixpkgs.nixlore.dev>
+References: <60201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60248#issuecomment-486990443
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60201#pullrequestreview-231059142
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I also reported and fixed these test failures in PR #57176 (never merged), so I would consider them reproducible, at least when running NixOS on BTRFS (or a LUKS volume).
+Changes requested.
 
-@CMCDragonkai What file system are you using? Do you encrypt your hard drive or have file system level compression enabled?
+What @teto said
