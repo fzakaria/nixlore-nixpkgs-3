@@ -1,29 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xlayoutdisplay: limit to linux
-Date: Fri, 26 Apr 2019 22:41:29 +0000
-Message-ID: <60294.patch.313b1def6a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <60294@nixpkgs.nixlore.dev>
-References: <60294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnustep.libobjc: 1.8.1 -> 1.9
+Date: Fri, 26 Apr 2019 22:43:11 +0000
+Message-ID: <60295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60294/commits/313b1def6a6e300b02fec79710feb517fe4da40b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60295
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xlayoutdisplay/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/xlayoutdisplay/default.nix b/pkgs/tools/X11/xlayoutdisplay/default.nix
-index c8cef8d5cb3d..30903e448563 100644
---- a/pkgs/tools/X11/xlayoutdisplay/default.nix
-+++ b/pkgs/tools/X11/xlayoutdisplay/default.nix
-@@ -31,5 +31,6 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/alex-courtis/xlayoutdisplay;
-     maintainers = with maintainers; [ dtzWill ];
-     license = licenses.asl20;
-+    platforms = platforms.linux;
-   };
- }
+https://github.com/gnustep/libobjc2/releases/tag/v1.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60295
+base-commit: 3da5f976a5e6a545a225dfe0272bb98127370c16
