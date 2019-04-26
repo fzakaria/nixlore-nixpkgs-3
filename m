@@ -1,35 +1,50 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xlayoutdisplay: 1.0.2 -> 1.1.0
-Date: Fri, 26 Apr 2019 22:41:27 +0000
-Message-ID: <60294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xlayoutdisplay: 1.0.2 -> 1.1.0
+Date: Fri, 26 Apr 2019 22:41:28 +0000
+Message-ID: <60294.patch.3efeae33bb87@nixpkgs.nixlore.dev>
+In-Reply-To: <60294@nixpkgs.nixlore.dev>
+References: <60294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60294/commits/3efeae33bb875c9cf7241480bcd90f20cbe574d0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/alex-courtis/xlayoutdisplay/releases/tag/v1.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/xlayoutdisplay/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60294
-base-commit: 6a73992cfac4f2ab22d346c00228c3c224422865
+diff --git a/pkgs/tools/X11/xlayoutdisplay/default.nix b/pkgs/tools/X11/xlayoutdisplay/default.nix
+index 5983cd3e663a..c8cef8d5cb3d 100644
+--- a/pkgs/tools/X11/xlayoutdisplay/default.nix
++++ b/pkgs/tools/X11/xlayoutdisplay/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, xorg, boost, cmake, gtest }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xlayoutdisplay-${version}";
+-  version = "1.0.2";
++  pname = "xlayoutdisplay";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alex-courtis";
+-    repo = "xlayoutdisplay";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "1cqn98lpx9rkfhavbqalaaljw351hvqsrszgqnwvcyq05vq26dwx";
++    sha256 = "0wm6a48ym0wn2w0872mfq40ghajfrg1bccj1g342w899qh5x3bc4";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+       --replace 'fprintf(lidStateFile, contents);' \
+                 'fputs(contents, lidStateFile);'
+ 
++    substituteInPlace CMakeLists.txt --replace "set(Boost_USE_STATIC_LIBS ON)" ""
+   '';
+ 
+   meta = with stdenv.lib; {
