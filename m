@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.jinja2: 2.10 -> 2.10.1
-Date: Fri, 26 Apr 2019 09:10:14 +0000
-Message-ID: <60251.c486986484@nixpkgs.nixlore.dev>
-In-Reply-To: <60251@nixpkgs.nixlore.dev>
-References: <60251@nixpkgs.nixlore.dev>
+Subject: Re: [19.03] python3.pkgs.joblib fails to build due to test failure
+Date: Fri, 26 Apr 2019 09:22:55 +0000
+Message-ID: <60248.c486990443@nixpkgs.nixlore.dev>
+In-Reply-To: <60248@nixpkgs.nixlore.dev>
+References: <60248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60251#issuecomment-486986484
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60248#issuecomment-486990443
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It being a mass-rebuild I suggest waiting for the staging commit. We can backport, though probably to staging-19.03.
+@dotlambda I also reported and fixed these test failures in PR #57176 (never merged), so I would consider them reproducible, at least when running NixOS on BTRFS (or a LUKS volume).
+
+@CMCDragonkai What file system are you using? Do you encrypt your hard drive or have file system level compression enabled?
