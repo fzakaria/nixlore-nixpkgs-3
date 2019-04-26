@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kexec-tools: use depsBuildBuild to get the right compiler
-Date: Fri, 26 Apr 2019 22:06:36 +0000
-Message-ID: <60291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kexec-tools: use depsBuildBuild to get the right compiler
+Date: Fri, 26 Apr 2019 22:06:37 +0000
+Message-ID: <60291.patch.c1287a4b9c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <60291@nixpkgs.nixlore.dev>
+References: <60291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60291/commits/c1287a4b9c4fb4a3c2ec9ff3e044bd378573fc2e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,21 @@ Need this to avoid this issue in pkgsStatic:
 
   ld: cannot find -lc
 
-/cc @ericson2314 @nh2
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+/cc @ericson2314
 ---
+ pkgs/os-specific/linux/kexectools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60291
-base-commit: 3567860a2776431c0eaa6b578642695fdb01fffc
+diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
+index d68e538d6714..bb96e5dea576 100644
+--- a/pkgs/os-specific/linux/kexectools/default.nix
++++ b/pkgs/os-specific/linux/kexectools/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "format" "pic" "relro" "pie" ];
+ 
+   configureFlags = [ "BUILD_CC=${buildPackages.stdenv.cc.targetPrefix}cc" ];
+-  nativeBuildInputs = [ buildPackages.stdenv.cc ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   buildInputs = [ zlib ];
+ 
+   meta = with stdenv.lib; {
