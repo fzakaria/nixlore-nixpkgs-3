@@ -1,17 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
-Date: Fri, 19 Apr 2019 09:14:15 +0000
-Message-ID: <42075.c484821888@nixpkgs.nixlore.dev>
-In-Reply-To: <42075@nixpkgs.nixlore.dev>
-References: <42075@nixpkgs.nixlore.dev>
+Subject: Re: Systemd units associated with packages don't get picked up
+Date: Fri, 26 Apr 2019 11:19:51 +0000
+Message-ID: <42434.c487022597@nixpkgs.nixlore.dev>
+In-Reply-To: <42434@nixpkgs.nixlore.dev>
+References: <42434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-484821888
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42434#issuecomment-487022597
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tycho01 that might come from a version mismatch, you can fetch a requests from master or patch the setup.py with the hope it works.
-The latest lutris allows to access the epic store which has made a few interesting games free in the upcoming weeks (thinking about Assassin's Creed Unity where you can jump from Notre Dame):
-https://www.gamingonlinux.com/articles/you-can-now-easily-run-the-epic-store-on-linux-with-lutris-epic-suggests-applying-for-a-grant.13964
+Is this on NixOS? we use a patched systemd that looks for  unit files in non-standard locations.
+And it even already looks for units in the profile, just only in the **default profile**
+https://github.com/systemd/systemd/commit/9cfa7fb2cf17818f64e73c39f9389ca2d1462440
+
+So, if you install as `sudo nix-env -iA evince` instead of `nix-env -iA evince` then systemd _should_ pick it up. Given
+we already have a precedent of looking for unit files in the **default** profile, I don't see
+why we wouldn't allow looking them up in different profiles as well.
+
+Though, I'm pretty sure this part of our systemd fork is heavily undocumented and seems to be
+mostly superseded by new nixos code that builds the `/etc/systemd/system` folder instead
