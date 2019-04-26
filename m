@@ -1,25 +1,17 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 3.5.3 -> 3.6.0
-Date: Fri, 26 Apr 2019 20:13:59 +0000
-Message-ID: <60273.rc279089191@nixpkgs.nixlore.dev>
-In-Reply-To: <60273.rc279088393@nixpkgs.nixlore.dev>
-References: <60273@nixpkgs.nixlore.dev> <60273.rc279088393@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 19.03: Awesome Window Manager exposes lgi incorrectly in its LUA_PATH (regression)
+Date: Fri, 26 Apr 2019 20:21:31 +0000
+Message-ID: <60232.c487188987@nixpkgs.nixlore.dev>
+In-Reply-To: <60232@nixpkgs.nixlore.dev>
+References: <60232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60273#discussion_r279089191
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60232#issuecomment-487188987
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -25,7 +25,10 @@ stdenv.mkDerivation rec {
->      ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ]
->      ++ stdenv.lib.optional javaSupport jdk;
->  
-> -  patches = [ ./no-usr-local-search-paths.patch ];
-> +  patches = [
-> +    ./no-usr-local-search-paths.patch
-> +    ./isSymmetric-is-not-S4-generic-without-Matrix.patch
-
-Sure. I got it from https://github.com/wch/r-source/commit/aeb75e12863019be06fe6c762ab705bf5ed8b38c.patch because I couldn't find a way to browse R's source (which is on subversion somewhere). Is that fine or do you want me to try to download it from R's official source?
+That would be great, yes! I expect accepting it to be no problem, but will want to take a look at it first ;).
+The `?.lua` added during the build was my non-lua-expert attempt to fix build failure that occurred without it re:finding files in the awesome source itself.
+It's possible I was overestimating the significance of awesome's self-diagnostics as you mention, sorry.  Fixes welcome, thanks!
