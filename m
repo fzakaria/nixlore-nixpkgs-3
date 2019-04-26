@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dex-oidc: 2.4.1 -> 2.16.0
-Date: Fri, 26 Apr 2019 22:27:48 +0000
-Message-ID: <60234.merged.1556317668@nixpkgs.nixlore.dev>
-In-Reply-To: <60234@nixpkgs.nixlore.dev>
-References: <60234@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 66: openssl-1.1.1b: 2 advisories
+Date: Fri, 26 Apr 2019 22:30:42 +0000
+Message-ID: <60107.c487220772@nixpkgs.nixlore.dev>
+In-Reply-To: <60107@nixpkgs.nixlore.dev>
+References: <60107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60234
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60107#issuecomment-487220772
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3da5f976a5e6a545a225dfe0272bb98127370c16.
+CVE-2019-0190 is actually fixed with Apache httpd v2.4.38 which is already in master and 19.03 and 18.09
