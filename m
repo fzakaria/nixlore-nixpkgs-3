@@ -1,35 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnustep.libobjc: 1.8.1 -> 1.9
-Date: Fri, 26 Apr 2019 22:43:11 +0000
-Message-ID: <60295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnustep.libobjc: 1.8.1 -> 1.9
+Date: Fri, 26 Apr 2019 22:43:12 +0000
+Message-ID: <60295.patch.0ecfae7c0f38@nixpkgs.nixlore.dev>
+In-Reply-To: <60295@nixpkgs.nixlore.dev>
+References: <60295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60295/commits/0ecfae7c0f3800e03756aadea5fda043e4cab3fa
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/gnustep/libobjc2/releases/tag/v1.9
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnustep/libobjc2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60295
-base-commit: 3da5f976a5e6a545a225dfe0272bb98127370c16
+diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
+index 3aba235b3a79..cb4a609a4c1c 100644
+--- a/pkgs/desktops/gnustep/libobjc2/default.nix
++++ b/pkgs/desktops/gnustep/libobjc2/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, cmake }:
+ 
+ let
+-  version = "1.8.1";
++  version = "1.9";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "gnustep";
+     repo = "libobjc2";
+     rev = "v${version}";
+-    sha256 = "12v9pjg97h56mb114cqd22q1pdwhmxrgdw5hal74ddlrhiq1nzvi";
++    sha256 = "00pscl3ly3rv6alf9vk70kxnnxq2rfgpc1ylcv6cgjs9jxdnrqmn";
+   };
+ 
+   buildInputs = [ cmake ];
