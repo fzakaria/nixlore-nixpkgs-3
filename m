@@ -1,27 +1,25 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
-Date: Fri, 26 Apr 2019 20:59:09 +0000
-Message-ID: <60151.rc279101951@nixpkgs.nixlore.dev>
-In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
-References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: 3.5.3 -> 3.6.0
+Date: Fri, 26 Apr 2019 21:11:50 +0000
+Message-ID: <60273.rc279105167@nixpkgs.nixlore.dev>
+In-Reply-To: <60273.rc279088393@nixpkgs.nixlore.dev>
+References: <60273@nixpkgs.nixlore.dev> <60273.rc279088393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r279101951
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60273#discussion_r279105167
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      after = [ "network.target" "matrix-synapse.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        StateDirectory = "mautrix-telegram";
-> +        ExecStart = ''
-> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
+> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+> @@ -25,7 +25,10 @@ stdenv.mkDerivation rec {
+>      ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ]
+>      ++ stdenv.lib.optional javaSupport jdk;
+>  
+> -  patches = [ ./no-usr-local-search-paths.patch ];
+> +  patches = [
+> +    ./no-usr-local-search-paths.patch
+> +    ./isSymmetric-is-not-S4-generic-without-Matrix.patch
 
-I merged just your commit on my branch and use a nix-shell to generated it so I think it should be the right packet, isn't ?
+Downloading it from github would be fine!
