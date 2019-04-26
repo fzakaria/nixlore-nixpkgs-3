@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnulib: 20180226 -> 20190326
-Date: Thu, 25 Apr 2019 21:09:15 +0000
-Message-ID: <58416.merged.1556226555@nixpkgs.nixlore.dev>
-In-Reply-To: <58416@nixpkgs.nixlore.dev>
-References: <58416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-{gmmlib,media-{driver,sdk}}: 18.4.1 -> ~19.1
+Date: Fri, 26 Apr 2019 04:43:45 +0000
+Message-ID: <58546.merged.1556253825@nixpkgs.nixlore.dev>
+In-Reply-To: <58546@nixpkgs.nixlore.dev>
+References: <58546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58416
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58546
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f3558ac51e1f776d347d09dbfa77e836a2d8f56f.
+Merged into master as b6309d6930d517adf23437b0529f2aa91a410d1c.
