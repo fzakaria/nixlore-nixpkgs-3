@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client asks to connect accounts after each reboot
-Date: Fri, 26 Apr 2019 11:33:37 +0000
-Message-ID: <60012.c487025763@nixpkgs.nixlore.dev>
-In-Reply-To: <60012@nixpkgs.nixlore.dev>
-References: <60012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant: 2.7 -> 2.8
+Date: Fri, 26 Apr 2019 13:07:52 +0000
+Message-ID: <60055.r231145284@nixpkgs.nixlore.dev>
+In-Reply-To: <60055@nixpkgs.nixlore.dev>
+References: <60055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60012#issuecomment-487025763
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60055#pullrequestreview-231145284
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a VM config?
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
