@@ -1,27 +1,29 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd: init at 0.5.0
-Date: Fri, 26 Apr 2019 19:08:50 +0000
-Message-ID: <60241.rc279071151@nixpkgs.nixlore.dev>
-In-Reply-To: <60241.rc278808946@nixpkgs.nixlore.dev>
-References: <60241@nixpkgs.nixlore.dev> <60241.rc278808946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
+Date: Fri, 26 Apr 2019 19:09:04 +0000
+Message-ID: <60151.rc279071183@nixpkgs.nixlore.dev>
+In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
+References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60241#discussion_r279071151
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r279071183
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/sd/default.nix b/pkgs/tools/text/sd/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner =  "chmln";
-> +    repo =  pname;
-> +    rev = version;
-> +    sha256 =  "1y44qizciir75d1srwm1mlskhflab2b6153d19vblw410in82f5d";
-> +  };
+> +      after = [ "network.target" "matrix-synapse.service" ];
+> +      wantedBy = [ "multi-user.target" ];
 > +
-> +  cargoSha256 = "1gls68lw8a2c3gsav70l2wasrgav68q5w1nf50jsrbqq9kb4i7nb";
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        StateDirectory = "mautrix-telegram";
+> +        ExecStart = ''
+> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
 
-Hmm, yeah it does work now. I wonder what I had changed.
+Have you used `mautrix-telegram.alembic` or `python3Packages.alembic`? As described in the PR you need a `alembic` with `mautrix-telegram` available which is why I added the `passthru` expression.
+
+I just checked it locally whether it creates a sqlite db successfully in my `mautrix-telegram` checkout.
