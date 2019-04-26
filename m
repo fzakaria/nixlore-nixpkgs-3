@@ -1,52 +1,37 @@
-From: "Kier Davis" <kierdavis@gmail.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckb-next service: apply udev rules provided by package
-Date: Fri, 26 Apr 2019 11:58:05 +0000
-Message-ID: <60263.patch.0817815c6d71@nixpkgs.nixlore.dev>
-In-Reply-To: <60263@nixpkgs.nixlore.dev>
-References: <60263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] minecraft-server: 1.13.2 -> 1.14
+Date: Fri, 26 Apr 2019 12:03:26 +0000
+Message-ID: <60264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60263/commits/0817815c6d71d43a6ecce7c8c7854fecaaaaeefe
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60264
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/ckb-next.nix  | 1 +
- pkgs/tools/misc/ckb-next/default.nix | 5 ++++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/hardware/ckb-next.nix b/nixos/modules/hardware/ckb-next.nix
-index fe0ca9f26d54..1346d8243aed 100644
---- a/nixos/modules/hardware/ckb-next.nix
-+++ b/nixos/modules/hardware/ckb-next.nix
-@@ -36,6 +36,7 @@ in
- 
-     config = mkIf cfg.enable {
-       environment.systemPackages = [ cfg.package ];
-+      services.udev.packages = [ cfg.package ];
- 
-       systemd.services.ckb-next = {
-         description = "Corsair Keyboards and Mice Daemon";
-diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
-index 8189a07c214b..c46e59a2004d 100644
---- a/pkgs/tools/misc/ckb-next/default.nix
-+++ b/pkgs/tools/misc/ckb-next/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, mkDerivation, fetchFromGitHub, substituteAll, udev
--, pkgconfig, qtbase, cmake, zlib, kmod }:
-+, pkgconfig, qtbase, cmake, zlib, kmod, gnused }:
- 
- mkDerivation rec {
-   version = "0.4.2";
-@@ -38,6 +38,9 @@ mkDerivation rec {
-       inherit kmod;
-     })
-   ];
-+  postPatch = ''
-+    sed -i 's:/usr/bin/env sed:${gnused}/bin/sed:g' linux/udev/99-ckb-next-daemon.rules
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Driver and configuration tool for Corsair keyboards and mice";
+Add latest version of minecraft-server.
+
+###### Things done
+
+Added `minecraft-server_1_14`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60264
+base-commit: 2b9caf8896f319ca6d4b40d1f1a7b70931bf23f1
