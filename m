@@ -1,24 +1,17 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-bindgen: 0.42.2 -> 0.49.0
-Date: Fri, 26 Apr 2019 09:53:54 +0000
-Message-ID: <60168.rc278882893@nixpkgs.nixlore.dev>
-In-Reply-To: <60168.rc278871853@nixpkgs.nixlore.dev>
-References: <60168@nixpkgs.nixlore.dev> <60168.rc278871853@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2019 09:55:59 +0000
+Message-ID: <60168.r231073646@nixpkgs.nixlore.dev>
+In-Reply-To: <60168@nixpkgs.nixlore.dev>
+References: <60168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60168#discussion_r278882893
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60168#pullrequestreview-231073646
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-> @@ -56,7 +56,7 @@ rustPlatform.buildRustPackage rec {
->        As with most compiler related software, this will only work
->        inside a nix-shell with the required libraries as buildInputs.
->      '';
-> -    homepage = https://github.com/rust-lang-nursery/rust-bindgen;
-> +    homepage = https://github.com/rust-lang/rust-bindgen;
+Approved.
 
-The commit message has been updated.
-Thank you!
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
