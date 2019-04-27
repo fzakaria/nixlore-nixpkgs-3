@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: turn off AVX512 optimizations
-Date: Sat, 27 Apr 2019 08:43:29 +0000
-Message-ID: <60092.c487267912@nixpkgs.nixlore.dev>
-In-Reply-To: <60092@nixpkgs.nixlore.dev>
-References: <60092@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: nginx configuration test fails during nixos-rebuild switch when you have an existing virtualhost and add a new one
+Date: Sat, 27 Apr 2019 08:54:43 +0000
+Message-ID: <60180.c487268626@nixpkgs.nixlore.dev>
+In-Reply-To: <60180@nixpkgs.nixlore.dev>
+References: <60180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60092#issuecomment-487267912
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60180#issuecomment-487268626
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh thanks! Can we also backport this to 19.03 staging somehow?
+We can instead use a target unit per certificate. I'll WIP up a PR today
