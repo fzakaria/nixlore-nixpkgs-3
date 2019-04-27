@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
-Date: Sat, 27 Apr 2019 21:36:53 +0000
-Message-ID: <59731.merged.1556401013@nixpkgs.nixlore.dev>
-In-Reply-To: <59731@nixpkgs.nixlore.dev>
-References: <59731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libsForQt5.qca-qt5: 2.1.3 -> 2.2.1
+Date: Sat, 27 Apr 2019 22:18:08 +0000
+Message-ID: <60043.c487324007@nixpkgs.nixlore.dev>
+In-Reply-To: <60043@nixpkgs.nixlore.dev>
+References: <60043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60043#issuecomment-487324007
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77fb90d27ef7162c4e0651ead1157de8a796205d.
+@GrahamcOfBorg eval
+@GrahamcOfBorg build libsForQt5.qca-qt5
