@@ -1,21 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: fix broken service, as well as some improvements
-Date: Sat, 27 Apr 2019 14:08:56 +0000
-Message-ID: <60019.c487289032@nixpkgs.nixlore.dev>
-In-Reply-To: <60019@nixpkgs.nixlore.dev>
-References: <60019@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client asks to connect accounts after each reboot
+Date: Sat, 27 Apr 2019 14:26:29 +0000
+Message-ID: <60012.c487290409@nixpkgs.nixlore.dev>
+In-Reply-To: <60012@nixpkgs.nixlore.dev>
+References: <60012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60019#issuecomment-487289032
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60012#issuecomment-487290409
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure I'll get to it later today. Given this is broken in 19.03 is the plan still to backport? If so is the 19.09 release notes the most appropriate place?
+I had to add
 
-I'm not sure if we decided on a process for that. I'd say if it'll be backported to 19.03 too, it should be in the 19.03 changelog.
+```nix
+  services.nextcloud = {
+    enable = true;
+    nginx.enable = true;
+    hostName = "nextcloud";
+    config = {
+      adminuser = "admin";
+      adminpass = "password";
+    };
+  };
+```
 
-Problem is that we already released 19.03, so theoretically somebody who already updated to 19.03, had nzbget running, and updates the channel after this is backported, might run into problems.
+I run `strace` on nextcloud and can confirm that it does not try to load `libsecret.so`, only `libgnome-keyring.so`. Which is weird, as we seem to compile `qtkeychain` with `libsecret` support.
 
-However, given `nzbget` is pretty broken in 19.03 anyways, I doubt anybody uses it currently, and unbreaking it is fine - but I think we should get some decision from @samueldr or @lheckemann…
+I am not very familiar with Qt ecosystem but at a glance, nothing looks like it is choosing which backends to use in:
+
+https://github.com/nextcloud/desktop/blob/68983c54bbdb522df5c12dea321e57508d1b49ab/src/libsync/creds/httpcredentials.cpp
