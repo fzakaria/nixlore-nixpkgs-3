@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lua: merge lua5.X interpreters
-Date: Sat, 27 Apr 2019 06:29:04 +0000
-Message-ID: <59919.c487259891@nixpkgs.nixlore.dev>
-In-Reply-To: <59919@nixpkgs.nixlore.dev>
-References: <59919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nlopt: 2.5.0 -> 2.6.1
+Date: Sat, 27 Apr 2019 06:32:50 +0000
+Message-ID: <59607.merged.1556346770@nixpkgs.nixlore.dev>
+In-Reply-To: <59607@nixpkgs.nixlore.dev>
+References: <59607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#issuecomment-487259891
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59607
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems fine to me. `a grep a` is a FIXME marker? Does that part work now?
+Merged into master as 5c5b887f1e7195a0c10df709109d81668e3f90a7.
