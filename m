@@ -1,31 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.grafana: fix docstring typo
-Date: Sat, 27 Apr 2019 17:20:06 +0000
-Message-ID: <60334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.grafana: fix docstring typo
+Date: Sat, 27 Apr 2019 17:20:07 +0000
+Message-ID: <60334.patch.d084937fe7c0@nixpkgs.nixlore.dev>
+In-Reply-To: <60334@nixpkgs.nixlore.dev>
+References: <60334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60334/commits/d084937fe7c0f0923a869d2c9585a2bc751cd479
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple typo fix to improve the docs!
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/grafana.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60334
-base-commit: 22348f951cd8dd4f6ba93442db5946b8f11ba1ed
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 85879cfe0b33..5d3f2e6ac28f 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -177,7 +177,7 @@ let
+       folder = mkOption {
+         type = types.str;
+         default = "";
+-        description = "Add dashboards to the speciied folder";
++        description = "Add dashboards to the specified folder";
+       };
+       type = mkOption {
+         type = types.str;
