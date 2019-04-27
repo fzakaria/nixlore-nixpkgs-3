@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Sat, 27 Apr 2019 14:42:50 +0000
-Message-ID: <59211.c487291699@nixpkgs.nixlore.dev>
-In-Reply-To: <59211@nixpkgs.nixlore.dev>
-References: <59211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] journalwatch: fix broken package, general maintenance
+Date: Sat, 27 Apr 2019 14:58:46 +0000
+Message-ID: <59424.merged.1556377126@nixpkgs.nixlore.dev>
+In-Reply-To: <59424@nixpkgs.nixlore.dev>
+References: <59424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#issuecomment-487291699
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59424
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we can't really cover this in a nixos vm test, as mautrix-webapp might fail on startup if there's no network connection, right?
-
-@Ma27, did you give this a test run?
+Merged into master as 8d64ec7a17a14f16073578c9e56d42b457e17d0d.
