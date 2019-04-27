@@ -1,15 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "vielmetti" <vielmetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: init at 0.7.6
-Date: Sat, 27 Apr 2019 17:36:22 +0000
-Message-ID: <60336.c487305480@nixpkgs.nixlore.dev>
-In-Reply-To: <60336@nixpkgs.nixlore.dev>
-References: <60336@nixpkgs.nixlore.dev>
+Subject: Re: bind update (9.12.4-P1) build failure on aarch64
+Date: Sat, 27 Apr 2019 17:41:50 +0000
+Message-ID: <60301.c487305892@nixpkgs.nixlore.dev>
+In-Reply-To: <60301@nixpkgs.nixlore.dev>
+References: <60301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60336#issuecomment-487305480
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60301#issuecomment-487305892
+X-GitHub-Login: vielmetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chrilves if you want to give it a try, there it is
+I've reported this back to an open source team at Arm, in the hopes of further sharing any fixes or getting a point release out that has been tested on other architectures before it gets shipped.
