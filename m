@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphite-web: use django-2.0
-Date: Thu, 25 Apr 2019 16:04:01 +0000
-Message-ID: <52799.c486735610@nixpkgs.nixlore.dev>
-In-Reply-To: <52799@nixpkgs.nixlore.dev>
-References: <52799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert firmware-linux-nonfree to fix broken Ath10k/QCA9377 wlan adapters [18.09]
+Date: Sat, 27 Apr 2019 22:25:53 +0000
+Message-ID: <52645.c487324403@nixpkgs.nixlore.dev>
+In-Reply-To: <52645@nixpkgs.nixlore.dev>
+References: <52645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52799#issuecomment-486735610
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52645#issuecomment-487324403
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk Any updates?
+Hm, what is to be done for this issue? I see that `linux-firmware-nonfree` has been updated several times since this was filed, and is now at 2019-04-16. Does that mean this is fixed?
