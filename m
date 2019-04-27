@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: 1.1.0-M10 -> 1.1.0-M14.1
-Date: Sat, 27 Apr 2019 20:19:33 +0000
-Message-ID: <60338.c487316607@nixpkgs.nixlore.dev>
-In-Reply-To: <60338@nixpkgs.nixlore.dev>
-References: <60338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dico: 2.7 -> 2.9
+Date: Sat, 27 Apr 2019 20:19:34 +0000
+Message-ID: <60160.c487316610@nixpkgs.nixlore.dev>
+In-Reply-To: <60160@nixpkgs.nixlore.dev>
+References: <60160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60338#issuecomment-487316607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60160#issuecomment-487316610
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
