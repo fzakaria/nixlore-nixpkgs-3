@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeradius: 3.0.17 -> 3.0.19
-Date: Sat, 27 Apr 2019 05:36:34 +0000
-Message-ID: <59498.merged.1556343394@nixpkgs.nixlore.dev>
-In-Reply-To: <59498@nixpkgs.nixlore.dev>
-References: <59498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugin: 2018.0.0 -> 2019.0.0
+Date: Sat, 27 Apr 2019 05:36:54 +0000
+Message-ID: <59538.merged.1556343414@nixpkgs.nixlore.dev>
+In-Reply-To: <59538@nixpkgs.nixlore.dev>
+References: <59538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59538
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
