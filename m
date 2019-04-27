@@ -1,31 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mate.{marco,mate-session-manager,mate-system-monitor}: 1.22.0 -> 1.22.1
-Date: Sat, 27 Apr 2019 12:10:09 +0000
-Message-ID: <60318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mate.marco: 1.22.0 -> 1.22.1
+Date: Sat, 27 Apr 2019 12:10:10 +0000
+Message-ID: <60318.patch.87e816c97536@nixpkgs.nixlore.dev>
+In-Reply-To: <60318@nixpkgs.nixlore.dev>
+References: <60318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60318/commits/87e816c97536b9b9fc0ce4265373d5f6e309e8c8
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/60318
-base-commit: 3c874c4f4e6879df4e212be1b5f1c4b07b40be49
+ pkgs/desktops/mate/marco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+index c9dfb37d7676..3719225fe8f7 100644
+--- a/pkgs/desktops/mate/marco/default.nix
++++ b/pkgs/desktops/mate/marco/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "marco-${version}";
+-  version = "1.22.0";
++  version = "1.22.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1i1pi1z9mrb6564mxcwb93jqpdppfv58c2viwmicsixis62hv5wx";
++    sha256 = "1j7pvq8ndyl2x8jmh95sj69cnf0q9qsjn7lkr3jz6hk103mga82f";
+   };
+ 
+   nativeBuildInputs = [
