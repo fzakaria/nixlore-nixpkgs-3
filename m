@@ -1,60 +1,34 @@
-From: "dawidsowa" <dawid_sowa@posteo.net>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gallery-dl: init at 1.8.2
-Date: Sat, 27 Apr 2019 14:10:32 +0000
-Message-ID: <60322.patch.f8628b920229@nixpkgs.nixlore.dev>
-In-Reply-To: <60322@nixpkgs.nixlore.dev>
-References: <60322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.asana: 0.7.1 -> 0.8.2, disable for py3.7
+Date: Sat, 27 Apr 2019 14:33:32 +0000
+Message-ID: <60323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60322/commits/f8628b9202292e113ac2aad13e32b18eb0497403
-X-GitHub-Login: dawidsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60323
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/misc/gallery-dl/default.nix
+###### Motivation for this change
+Bump and "fix" python 3.7 package by disabling it for 3.7 (upstream reportedly doesn't support 3.7 yet, blocked on https://bugs.python.org/issue34226)
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-new file mode 100644
-index 000000000000..48290bfbd2f8
---- /dev/null
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, python3Packages }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "gallery_dl";
-+  version = "1.8.2";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "6c5995b7d24dfaae7bdf71b9261e5044b01adbd5d5302aaff9ac4a30bbceedb6";
-+  };
-+
-+  doCheck = false;
-+  propagatedBuildInputs = with python3Packages; [ requests ];
-+
-+  meta = {
-+    description = "Command-line program to download image-galleries and -collections from several image hosting sites";
-+    homepage = https://github.com/mikf/gallery-dl;
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ dawidsowa ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 451219c3c35c..7fe03f5bcc5f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2984,6 +2984,8 @@ in
- 
-   galen = callPackage ../development/tools/galen {};
- 
-+  gallery-dl = callPackage ../applications/misc/gallery-dl { };
-+
-   gandi-cli = callPackage ../tools/networking/gandi-cli { };
- 
-   gandom-fonts = callPackage ../data/fonts/gandom-fonts { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60323
+base-commit: d15be447c4a42f334798c7c31ea0e7a40df80f24
