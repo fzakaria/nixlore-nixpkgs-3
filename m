@@ -1,15 +1,15 @@
 From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubicsdr: init at 0.2.5
-Date: Sat, 27 Apr 2019 17:42:53 +0000
-Message-ID: <60337.c487305974@nixpkgs.nixlore.dev>
-In-Reply-To: <60337@nixpkgs.nixlore.dev>
-References: <60337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxwidgets 3.1.0 -> 3.1.2
+Date: Sat, 27 Apr 2019 17:46:17 +0000
+Message-ID: <60331.c487306235@nixpkgs.nixlore.dev>
+In-Reply-To: <60331@nixpkgs.nixlore.dev>
+References: <60331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60337#issuecomment-487305974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60331#issuecomment-487306235
 X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to resolve #60331 before merging this. Without wxWidgets 3.1.2, it gets an OpenGL error at startup ~~and does not function~~ [seems to still work in spite of that error].
+Looks like it's going to break things, unfortunately. I had to work around the fact that there was no `--enable-compat26` flag in 3.1.2. Also looks like there is some error with `--enable-universal-binaries` missing on x86_64-darwin.
