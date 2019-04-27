@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmwareLinuxNonfree: 20190312 -> 20190416
-Date: Sat, 27 Apr 2019 12:36:56 +0000
-Message-ID: <59748.merged.1556368616@nixpkgs.nixlore.dev>
-In-Reply-To: <59748@nixpkgs.nixlore.dev>
-References: <59748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Sat, 27 Apr 2019 12:46:40 +0000
+Message-ID: <60035.c487283334@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59748
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-487283334
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f0ffce77b0875fe835b23b963af84f7c9a2a3aa.
+Is there still something blocking the merge ?
