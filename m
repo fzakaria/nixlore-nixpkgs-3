@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: 1.17.0 -> 1.18.1
-Date: Sat, 27 Apr 2019 10:21:31 +0000
-Message-ID: <60098.c487273902@nixpkgs.nixlore.dev>
-In-Reply-To: <60098@nixpkgs.nixlore.dev>
-References: <60098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wol: fix manpage generation
+Date: Sat, 27 Apr 2019 10:23:00 +0000
+Message-ID: <60310.merged.1556360580@nixpkgs.nixlore.dev>
+In-Reply-To: <60310@nixpkgs.nixlore.dev>
+References: <60310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60098#issuecomment-487273902
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60310
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sondr3 @Mic92 Thank you!
+Merged into master as 2a72ad4462bad500b2403cf1349b8a9ceb73261e.
