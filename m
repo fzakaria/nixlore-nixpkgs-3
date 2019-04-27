@@ -1,23 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bind update (9.12.4-P1) build failure on aarch64
-Date: Sat, 27 Apr 2019 21:39:11 +0000
-Message-ID: <60301.c487321887@nixpkgs.nixlore.dev>
-In-Reply-To: <60301@nixpkgs.nixlore.dev>
-References: <60301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.03] bind: 9.12.3-P1 -> 9.12.4-P1
+Date: Sat, 27 Apr 2019 21:48:08 +0000
+Message-ID: <60341.merged.1556401688@nixpkgs.nixlore.dev>
+In-Reply-To: <60341@nixpkgs.nixlore.dev>
+References: <60341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60301#issuecomment-487321887
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60341
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for tracking down and the backports! <3
-
-On Sat, 27 Apr 2019 13:23:04 -0700, Andreas Rammhold <notifications@github.com> wrote:
-> Closed #60301.
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/60301#event-2304910265Non-text part: text/html
+Merged into release-19.03 as f5e5318ef6aac3523df1ff505070d5259c186452.
