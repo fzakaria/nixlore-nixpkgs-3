@@ -1,52 +1,37 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bind: apply atomics to refcount patch
-Date: Sat, 27 Apr 2019 19:10:05 +0000
-Message-ID: <60341.patch.3a04df6fb923@nixpkgs.nixlore.dev>
-In-Reply-To: <60341@nixpkgs.nixlore.dev>
-References: <60341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.09] bind: 9.12.3-P4 -> 9.12.4-P1
+Date: Sat, 27 Apr 2019 19:19:32 +0000
+Message-ID: <60342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60341/commits/3a04df6fb92365ea5b60e9ce5a77f14ff6649157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60342
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added a commit [1] right after the release that fixes the
-aarch64 atomic operation linker issue we have been seeing [2].
+###### Motivation for this change
 
-[1] https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f
-[2] https://github.com/NixOS/nixpkgs/issues/60301#issue-437896459
+Backport of #60249 & #60330
 
-(cherry picked from commit 37dd347cd31c9eeecf991bc062c00ca6f8b9dee4)
+cc @dtzWill @samueldr
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/dns/bind/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index a0c4b8c56316..99ca93133fd9 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -1,4 +1,4 @@
--{ config, stdenv, lib, fetchurl
-+{ config, stdenv, lib, fetchurl, fetchpatch
- , perl
- , libcap, libtool, libxml2, openssl
- , enablePython ? config.bind.enablePython or false, python3 ? null
-@@ -21,6 +21,16 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
- 
-   patches = [ ./dont-keep-configure-flags.patch ./remove-mkdir-var.patch ] ++
-+    [
-+      # Workaround for missing atomic operations on aarch64. Upstream added the
-+      # below patch after the release. Can probably be dropped with the next
-+      # version.
-+      (fetchpatch {
-+        name = "client-atomics-as-refcount.patch";
-+        url = https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f.diff;
-+        sha256 = "0sidlab9wcv21751fbq3h9m4wy6hk7frag9ar2jndw8rn3axr2qy";
-+      })
-+    ] ++
-     stdenv.lib.optional stdenv.isDarwin ./darwin-openssl-linking-fix.patch;
- 
-   nativeBuildInputs = [ perl ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60342
+base-commit: 28c541dc9af880a90801e9b4bea528b7bf402ca1
