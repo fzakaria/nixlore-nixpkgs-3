@@ -1,15 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pazi: init
-Date: Sat, 27 Apr 2019 14:58:02 +0000
-Message-ID: <60324.c487292809@nixpkgs.nixlore.dev>
-In-Reply-To: <60324@nixpkgs.nixlore.dev>
-References: <60324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.fastpair: force use of pytest_3
+Date: Sat, 27 Apr 2019 15:02:29 +0000
+Message-ID: <60326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60324#issuecomment-487292809
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60326
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer to see thing slike `install -D misc/__khal $out/share/zsh/site-functions/__khal`(as in the khal program). Calling the binary to generate the script as is done here is slower (?)! maybe you can save the completion in the package or upstream this. Or drop everything if this is too much work :)
+###### Motivation for this change
+Fix build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60326
+base-commit: 24f15a7f9e0ffef4e388d101aeec9a6ac0e5728a
