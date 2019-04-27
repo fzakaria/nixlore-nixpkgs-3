@@ -1,44 +1,52 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bind: 9.12.3-P4 -> 9.12.4-P1
-Date: Sat, 27 Apr 2019 19:19:33 +0000
-Message-ID: <60342.patch.872e1ced4580@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bind: apply atomics to refcount patch
+Date: Sat, 27 Apr 2019 19:19:34 +0000
+Message-ID: <60342.patch.6a8325bcb00c@nixpkgs.nixlore.dev>
 In-Reply-To: <60342@nixpkgs.nixlore.dev>
 References: <60342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60342/commits/872e1ced458013a075e3b85366982f744c3d961b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60342/commits/6a8325bcb00c75d3934c9f4adb96403b502d889d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2019/04/25/1
+Upstream added a commit [1] right after the release that fixes the
+aarch64 atomic operation linker issue we have been seeing [2].
 
-CVE-2018-5743, CVE-2019-6467, and CVE-2019-6468
+[1] https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f
+[2] https://github.com/NixOS/nixpkgs/issues/60301#issue-437896459
 
-(cherry picked from commit f0f081d3b485f350134bef994fb9dbb0490bad09)
+(cherry picked from commit 37dd347cd31c9eeecf991bc062c00ca6f8b9dee4)
 ---
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/dns/bind/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 0e576fb55fce..953c49291d40 100644
+index 953c49291d40..0f0bd0812e05 100644
 --- a/pkgs/servers/dns/bind/default.nix
 +++ b/pkgs/servers/dns/bind/default.nix
-@@ -8,14 +8,14 @@
- assert enableSeccomp -> libseccomp != null;
- assert enablePython -> python3 != null;
- 
--let version = "9.12.3-P4"; in
-+let version = "9.12.4-P1"; in
- 
- stdenv.mkDerivation rec {
-   name = "bind-${version}";
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/bind9/${version}/${name}.tar.gz";
--    sha256 = "01pj47z5582rd538dmbzf1msw4jc8j4zr0zx4ciy88r6qr9l80fi";
-+    sha256 = "1if7zc5gzrfd28csc63v9bjwrc0rgvm1x9yx058946hc5gp5lyp2";
-   };
- 
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl
++{ stdenv, lib, fetchurl, fetchpatch
+ , perl
+ , libcap, libtool, libxml2, openssl
+ , enablePython ? false, python3 ? null
+@@ -21,6 +21,16 @@ stdenv.mkDerivation rec {
    outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+ 
+   patches = [ ./dont-keep-configure-flags.patch ./remove-mkdir-var.patch ] ++
++    [
++      # Workaround for missing atomic operations on aarch64. Upstream added the
++      # below patch after the release. Can probably be dropped with the next
++      # version.
++      (fetchpatch {
++        name = "client-atomics-as-refcount.patch";
++        url = https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f.diff;
++        sha256 = "0sidlab9wcv21751fbq3h9m4wy6hk7frag9ar2jndw8rn3axr2qy";
++      })
++    ] ++
+     stdenv.lib.optional stdenv.isDarwin ./darwin-openssl-linking-fix.patch;
+ 
+   nativeBuildInputs = [ perl ];
