@@ -1,47 +1,36 @@
-From: "elseym" <elseym@me.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] documize-community: 2.2.1 -> 2.4.1
-Date: Sat, 27 Apr 2019 09:15:40 +0000
-Message-ID: <60308.patch.e1bf0c96d032@nixpkgs.nixlore.dev>
-In-Reply-To: <60308@nixpkgs.nixlore.dev>
-References: <60308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documize-module: refactor and add more options
+Date: Sat, 27 Apr 2019 09:16:28 +0000
+Message-ID: <60309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60308/commits/e1bf0c96d032736d926f1937e091a4a67a2d3b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60309
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/documize-community/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+adds all available [command line switches](https://github.com/documize/community/blob/v2.4.1/core/env/flags.go#L79-L87) and [some more documentation](https://docs.documize.com/s/VzO9ZqMOCgABGyfW/installation-guides/d/VzSL8cVZ4QAB2B4Y/environment-variables-and-command-lines-switches)
 
-diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
-index 4f1a420c9109..2df905463117 100644
---- a/pkgs/servers/documize-community/default.nix
-+++ b/pkgs/servers/documize-community/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "documize-community";
--  version = "2.2.1";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "documize";
-     repo = "community";
-     rev = "v${version}";
--    sha256 = "09s5js0zb3mh3g5qz8f3l2cqjn01kjb35kinfv932nf2rfyrmyqz";
-+    sha256 = "1spj8awyv37gmrm49py3wz7590r7rz63qizgifdzjbvacadavm0c";
-   };
- 
-   goPackagePath = "github.com/documize/community";
-@@ -37,7 +37,7 @@ buildGoPackage rec {
-   meta = with lib; {
-     description = "Open source Confluence alternative for internal & external docs built with Golang + EmberJS";
-     license = licenses.agpl3;
--    maintainers = with maintainers; [ ma27 ];
-+    maintainers = with maintainers; [ ma27 elseym ];
-     homepage = https://www.documize.com/;
-   };
- }
+/cc @Ma27
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60309
+base-commit: 6a73992cfac4f2ab22d346c00228c3c224422865
