@@ -1,34 +1,40 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "Alberto Berti" <alberto@metapensiero.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana_reporter: 2.0.1 -> 2.1.0
-Date: Sat, 27 Apr 2019 17:23:14 +0000
-Message-ID: <60335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana_reporter: 2.0.1 -> 2.1.0
+Date: Sat, 27 Apr 2019 17:23:15 +0000
+Message-ID: <60335.patch.a94bbd12364f@nixpkgs.nixlore.dev>
+In-Reply-To: <60335@nixpkgs.nixlore.dev>
+References: <60335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60335/commits/a94bbd12364f5360351b92d33be84338612c1688
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade `grafana_reporter` package from version 2.0.1 to 2.1.0.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/grafana-reporter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60335
-base-commit: 753e1e0babd1d22677f08ae59c9322cd63de24d5
+diff --git a/pkgs/servers/monitoring/grafana-reporter/default.nix b/pkgs/servers/monitoring/grafana-reporter/default.nix
+index 03ed37b8b3f5..1004947d5b12 100644
+--- a/pkgs/servers/monitoring/grafana-reporter/default.nix
++++ b/pkgs/servers/monitoring/grafana-reporter/default.nix
+@@ -4,7 +4,7 @@ with stdenv.lib;
+ 
+ buildGoPackage rec {
+   name = "reporter-${version}";
+-  version = "2.0.1";
++  version = "2.1.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/IzakMarais/reporter";
+@@ -15,7 +15,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "IzakMarais";
+     repo = "reporter";
+-    sha256 = "0yi7nx8ig5xgkwizddl0gdicnmcdp4qgg1fdxyq04l2y3qs176sg";
++    sha256 = "1zindyypf634l4dd2rsvp67ryz9mmzq779x9d01apd04wivd9yf1";
+   };
+ 
+   postInstall = ''
