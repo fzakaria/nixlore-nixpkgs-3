@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: fix darwin build
-Date: Sat, 27 Apr 2019 06:34:53 +0000
-Message-ID: <60257.merged.1556346893@nixpkgs.nixlore.dev>
-In-Reply-To: <60257@nixpkgs.nixlore.dev>
-References: <60257@nixpkgs.nixlore.dev>
+Subject: Re: Package request: manim
+Date: Sat, 27 Apr 2019 06:35:36 +0000
+Message-ID: <60284.c487260240@nixpkgs.nixlore.dev>
+In-Reply-To: <60284@nixpkgs.nixlore.dev>
+References: <60284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60257
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60284#issuecomment-487260240
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7d8743e20df36fae7c1cfed2bd98d166ae3cc09.
+It's not trivial... I'm trying.
+They don't have a `setup.py` and it tries to write to the installation location, which is not possible in the nix-store.
+
+In the meantime you can get a nix-shell with the dependencies like this:
+`nix-shell -p cairo sox ffmpeg xdg_utils "python3.withPackages(ps: with ps; [ colour opencv numpy pillow progressbar scipy tqdm pycairo pydub ])"`
