@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lua: merge lua5.X interpreters
-Date: Sat, 27 Apr 2019 07:16:08 +0000
-Message-ID: <59919.rc279146251@nixpkgs.nixlore.dev>
-In-Reply-To: <59919.patch.002a4a30a14c@nixpkgs.nixlore.dev>
-References: <59919@nixpkgs.nixlore.dev> <59919.patch.002a4a30a14c@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2019 07:21:45 +0000
+Message-ID: <59919.rc279146386@nixpkgs.nixlore.dev>
+In-Reply-To: <59919.rc279146251@nixpkgs.nixlore.dev>
+References: <59919@nixpkgs.nixlore.dev> <59919.rc279146251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#discussion_r279146251
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#discussion_r279146386
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 >      postBuild = stdenv.lib.optionalString (!stdenv.isDarwin) ''
 >        set -x
 
-Is there a reason to keep verbosity here?
+absolutely none sorry :/
