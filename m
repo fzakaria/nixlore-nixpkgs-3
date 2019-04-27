@@ -1,73 +1,19 @@
-From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Default kernel in nixos-19.03 doesn't find luks volume
-Date: Sat, 27 Apr 2019 04:57:38 +0000
-Message-ID: <60305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httplz: init at 1.5.0
+Date: Sat, 27 Apr 2019 04:58:49 +0000
+Message-ID: <60304.c487255205@nixpkgs.nixlore.dev>
+In-Reply-To: <60304@nixpkgs.nixlore.dev>
+References: <60304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60305
-X-GitHub-Login: pasunboneleve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60304#issuecomment-487255205
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> "http" collides with the very popular httpie's "http" so I named the package "httplz" and I only build the "httplz" binary.
 
-After switching from channel nixos-18.09 to nixos-19.03 and issuing 
-```bash
-sudo nixos-rebuild switch --upgrade
-```
-udev can't find the volume where my operating system is.
+Good catch! Well we could include the `http` binary and change the priorities so that httpie overrides this. But I think that adds an unnecessary maintenance burden for us. A user who wants the shorter name can just add an alias for themself.
 
-### Steps to reproduce
-
-configuration.nix
-```
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  
-  # decrypt LUKS partition
-  boot.initrd.luks.devices = [
-    {
-      name = "root";
-      device = "/dev/nvme0n1p2";
-      preLVM = true;
-    }
-  ];
-
-  boot.extraModulePackages = [
-    config.boot.kernelPackages.broadcom_sta
-  ];
-  boot.initrd.kernelModules = [
-    "wl"
-  ];
-```
-command
-```bash
-sudo nixos-rebuild switch --upgrade
-```
-Note that the problem was solved by pinning the kernel to an older version
-```nix
-  # Pin kernel
-  boot.kernelPackages = pkgs.linuxPackages_4_14;
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.113, NixOS, 19.03.172361.cf3e277dd0b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(dmvianna): `""`
- - channels(root): `"nixos-19.03.172361.cf3e277dd0b, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-The kernel that doesn't boot is Linux kernel 4.19.36. On 18.09 I was using Linux kernel 4.14.105.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60305
+Built and tested it - works fine :)
