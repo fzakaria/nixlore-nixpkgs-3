@@ -1,35 +1,34 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gallery-dl: init at 1.8.2
-Date: Sat, 27 Apr 2019 14:10:30 +0000
-Message-ID: <60322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dawidsowa
+Date: Sat, 27 Apr 2019 14:10:31 +0000
+Message-ID: <60322.patch.6e41c1310929@nixpkgs.nixlore.dev>
+In-Reply-To: <60322@nixpkgs.nixlore.dev>
+References: <60322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60322/commits/6e41c131092977b6dbd8320bcad7aaaf5ad206d0
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add  https://github.com/mikf/gallery-dl
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60322
-base-commit: ebbeae56bdce0226ca66414160345ccdf457284b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 921000bd71ee..168ef3795570 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1134,6 +1134,11 @@
+     github = "davorb";
+     name = "Davor Babic";
+   };
++  dawidsowa = {
++    email = "dawid_sowa@posteo.net";
++    github = "dawidsowa";
++    name = "Dawid Sowa";
++  };
+   dbohdan = {
+     email = "dbohdan@dbohdan.com";
+     github = "dbohdan";
