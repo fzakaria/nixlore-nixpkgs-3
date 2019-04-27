@@ -1,33 +1,43 @@
-From: "livnev" <livnev@users.noreply.github.com>
+From: "Lev Livnev" <lev@liv.nev.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oraclejdk8cpu: 8u201 -> 8u211, oracledjdk8psu: 8u202 -> 8u212
-Date: Sat, 27 Apr 2019 10:49:46 +0000
-Message-ID: <60314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oraclejdk/jdk8cpu: 8u201 -> 8u211
+Date: Sat, 27 Apr 2019 10:49:47 +0000
+Message-ID: <60314.patch.55fa699b0b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <60314@nixpkgs.nixlore.dev>
+References: <60314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60314/commits/55fa699b0b1b7d993127e45382089d98cf4b356e
 X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update (the old versions are no longer available for download). This also updates the PSU versions as requested in #60222. Thanks to the fix in #59947 all of the downloads work correctly, without manual prefetch (though to discover the hashes and token I needed to log in with an oracle account 😬 )
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/60314
-base-commit: 7ba9b0a41b8b72ef8ac263b6d4601432f6a41891
+ .../compilers/oraclejdk/jdk8cpu-linux.nix          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix b/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix
+index 81f4ef3c7dba..d9ee5010f7cf 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix
+@@ -2,13 +2,13 @@
+ # jce download url: http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html;
+ import ./jdk-linux-base.nix {
+   productVersion = "8";
+-  patchVersion = "201";
+-  buildVersion = "09";
+-  sha256.i686-linux = "1f9n93zmkggchaxkchp4bqasvxznn96zjci34f52h7v392jkzqac";
+-  sha256.x86_64-linux = "0w730v2q0iaxf2lprabwmy7129byrs0hhdbwas575p1xmk00qw6b";
+-  sha256.armv7l-linux = "0y6bvq93lsf21v6ca536dpfhkk5ljsj7c6di0qzkban37bivj0si";
+-  sha256.aarch64-linux = "1bybysgg9llqzllsmdszmmb73v5az2l1shxn6lxwv3wwiazpf47q";
+-  releaseToken = "42970487e3af4f5aa5bca3f542482c60";
++  patchVersion = "211";
++  buildVersion = "12";
++  sha256.i686-linux = "0mdrljs0rw9s4pvaa3sn791nqgdrp8749z3qn80y7hhad74kvsnp";
++  sha256.x86_64-linux = "13b6qk4sn8jdhxa22na9d2aazm4yjh6yxrlxr189gxy3619y9dy0";
++  sha256.armv7l-linux = "1ij1x925k7lyp5f98gy8r0xfr41qhczf2rb74plwwmrccc1k00p5";
++  sha256.aarch64-linux = "041r615qj9qy34a9gxm8968qlmf060ba2as5w97v86mbik4rca05";
++  releaseToken = "478a62b7d4e34b78b671c754eaaf38ab";
+   jceName = "jce_policy-8.zip";
+   sha256JCE = "0n8b6b8qmwb14lllk2lk1q1ahd3za9fnjigz5xn65mpg48whl0pk";
+ }
