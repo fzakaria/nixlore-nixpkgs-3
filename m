@@ -1,50 +1,17 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: apply atomics to refcount patch
-Date: Sat, 27 Apr 2019 15:55:01 +0000
-Message-ID: <60330.patch.37dd347cd31c@nixpkgs.nixlore.dev>
-In-Reply-To: <60330@nixpkgs.nixlore.dev>
-References: <60330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: add libsecret support
+Date: Sat, 27 Apr 2019 15:55:03 +0000
+Message-ID: <60327.c487297267@nixpkgs.nixlore.dev>
+In-Reply-To: <60327@nixpkgs.nixlore.dev>
+References: <60327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60330/commits/37dd347cd31c9eeecf991bc062c00ca6f8b9dee4
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60327#issuecomment-487297267
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added a commit [1] right after the release that fixes the
-aarch64 atomic operation linker issue we have been seeing [2].
+I am not sure if [setting `LD_LIBRARY_PATH` in `nextcloud-client`](https://github.com/NixOS/nixpkgs/blob/028119189dbebef0563afa73352ac96e75232c3b/pkgs/applications/networking/nextcloud-client/default.nix#L39) is necessary anymore. The qtkeychain source code [looks like `dlopen`](https://github.com/frankosterfeld/qtkeychain/blob/e7118623a44485c173cc43e7386725c8cfec0842/libsecret.cpp#L308) but it [links against the library](https://github.com/frankosterfeld/qtkeychain/blob/e7118623a44485c173cc43e7386725c8cfec0842/CMakeLists.txt#L160) and `libsecret` is in its closure.
 
-[1] https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f
-[2] https://github.com/NixOS/nixpkgs/issues/60301#issue-437896459
----
- pkgs/servers/dns/bind/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 683eacee61a3..068834140048 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -1,4 +1,4 @@
--{ config, stdenv, lib, fetchurl
-+{ config, stdenv, lib, fetchurl, fetchpatch
- , perl
- , libcap, libtool, libxml2, openssl
- , enablePython ? config.bind.enablePython or false, python3 ? null
-@@ -21,6 +21,16 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
- 
-   patches = [ ./dont-keep-configure-flags.patch ./remove-mkdir-var.patch ] ++
-+    [
-+      # Workaround for missing atomic operations on aarch64. Upstream added the
-+      # below patch after the release. Can probably be dropped with the next
-+      # version.
-+      (fetchpatch {
-+        name = "client-atomics-as-refcount.patch";
-+        url = https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f.diff;
-+        sha256 = "0sidlab9wcv21751fbq3h9m4wy6hk7frag9ar2jndw8rn3axr2qy";
-+      })
-+    ] ++
-     stdenv.lib.optional stdenv.isDarwin ./darwin-openssl-linking-fix.patch;
- 
-   nativeBuildInputs = [ perl ];
+@ma27 do you think you could try it without the wrapper?
