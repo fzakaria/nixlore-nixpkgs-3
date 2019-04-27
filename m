@@ -1,64 +1,41 @@
-From: "Luke Sandell" <lasandell@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxwidgets: 3.1.0 -> 3.1.2
-Date: Sat, 27 Apr 2019 16:25:25 +0000
-Message-ID: <60331.patch.8cf10600353e@nixpkgs.nixlore.dev>
-In-Reply-To: <60331@nixpkgs.nixlore.dev>
-References: <60331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/switch-to-configuration: Never stop system.slice"
+Date: Sat, 27 Apr 2019 16:36:48 +0000
+Message-ID: <60332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60331/commits/8cf10600353ec733e0080019c51403dadc2e105d
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60332
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wxwidgets/3.0/default.nix | 8 ++++----
- pkgs/development/libraries/wxwidgets/3.1/default.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+This change was only a temporary workaround and isn't required anymore,
+since /etc/systemd/system/system.slice should not be present on any
+recent NixOS system (which makes this change a no-op).
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.0/default.nix b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-index 948b261fe45e..6660d4a0eafb 100644
---- a/pkgs/development/libraries/wxwidgets/3.0/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-@@ -3,7 +3,7 @@
- , xorgproto, gstreamer, gst-plugins-base, GConf, setfile
- , libGLSupported
- , withMesa ? libGLSupported, libGLU ? null, libGL ? null
--, compat24 ? false, compat26 ? true, unicode ? true
-+, compat26 ? false, compat28 ? true, unicode ? true
- , withGtk2 ? true
- , withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk ? null
- , AGL ? null, Carbon ? null, Cocoa ? null, Kernel ? null, QTKit ? null
-@@ -46,9 +46,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   configureFlags =
--    [ "--disable-precomp-headers" "--enable-mediactrl"
--      (if compat24 then "--enable-compat24" else "--disable-compat24")
--      (if compat26 then "--enable-compat26" else "--disable-compat26") ]
-+    [ "--disable-precomp-headers" "--enable-mediactrl" ]
-+    ++ optional compat26 "--enable-compat26"
-+    ++ optional (!compat28) "--disable-compat28"
-     ++ optional unicode "--enable-unicode"
-     ++ optional withMesa "--with-opengl"
-     ++ optionals stdenv.isDarwin
-diff --git a/pkgs/development/libraries/wxwidgets/3.1/default.nix b/pkgs/development/libraries/wxwidgets/3.1/default.nix
-index 4b410a307bb4..a70ce13cba59 100644
---- a/pkgs/development/libraries/wxwidgets/3.1/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.1/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
- 
- wxGTK30.overrideAttrs (oldAttrs : rec {
-     name = "wxwidgets-${version}";
--    version = "3.1.0";
-+    version = "3.1.2";
-     src = fetchFromGitHub {
-         owner = "wxWidgets";
-         repo = "wxWidgets";
-         rev = "v${version}";
--        sha256 = "14kl1rsngm70v3mbyv1mal15iz2b18k97avjx8jn7s81znha1c7f";
-+        sha256 = "0gfdhb7xq5vzasm7s1di39nchv42zsp0dmn4v6knzb7mgsb107wb";
-     };
- })
-\ No newline at end of file
+This reverts commit 7098b0fcdfd7fa4b82c036d8116b60b78f497316.
+
+###### Motivation for this change
+
+###### Things done
+
+Tested it on my NixOS system - not extensively but the change is so trivial that it shouldn't cause any problems (apart from **very** old systems that still have `/etc/systemd/system/system.slice`).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60332
+base-commit: 1a1662599ceb38898baea46b2470885a6a5c434c
