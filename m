@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] folly: support macOS
-Date: Sat, 27 Apr 2019 19:20:18 +0000
-Message-ID: <59846.c487312571@nixpkgs.nixlore.dev>
-In-Reply-To: <59846@nixpkgs.nixlore.dev>
-References: <59846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ejabberd: refactor module, add test
+Date: Sat, 27 Apr 2019 21:04:52 +0000
+Message-ID: <59731.c487319617@nixpkgs.nixlore.dev>
+In-Reply-To: <59731@nixpkgs.nixlore.dev>
+References: <59731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59846#issuecomment-487312571
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59731#issuecomment-487319617
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patches to disable tests might require more work to maintain. Do you think we could do it cleaner with just `substituteInPlace`?
+@GrahamcOfBorg test ejabberd
+@GrahamcOfBorg test prosody
