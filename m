@@ -1,48 +1,46 @@
-From: "kevingriffin" <kevingriffin@users.noreply.github.com>
+From: "Kevin Griffin" <me@kevin.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 1password: Update SHA256
-Date: Sat, 27 Apr 2019 11:17:12 +0000
-Message-ID: <60316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 1password: Update SHA256 hashes
+Date: Sat, 27 Apr 2019 11:17:13 +0000
+Message-ID: <60316.patch.cbf4bea1accb@nixpkgs.nixlore.dev>
+In-Reply-To: <60316@nixpkgs.nixlore.dev>
+References: <60316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60316/commits/cbf4bea1accb6bff15a9ef2db552fa4105991000
 X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-AgileBits, the distributor of 1Password, recently started reporting a different SHA256 for their Darwin and 386 Linux builds. Their support person reports the following:
-
-> Yes we did indeed rebuild the CLI release as part of upgrades to our release infrastructure. The sig file shipped with the binaries is always re-generated along with those binaries, so validating that signature is the best way to ensure the builds are valid and safe.
->
-> Please let me know if you have any further questions!
-
-This would imply all three builds references in the nix package would see their signatures changed, but I could only find different signatures for the i686-linux and x86_64darwin builds.
-
-Edit: I received the changed signature for amd64, so I've updated my commit to include all three new signatures.
-
-My contact is Connor Hicks at support@1password.com
-
-If further action is required to verify these signatures, I'd like to hear about it. It seems odd to me to resign the same version.
-
-A list of builds can be found at https://app-updates.agilebits.com/product_history/CLI
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Follows upstream re-signing from infrastructure change.
 ---
+ pkgs/applications/misc/1password/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60316
-base-commit: 2c71b340910d140f4fcdf0f8cf23d213dc173eea
+diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+index 6de7c3daed19..d1c54efe89d5 100644
+--- a/pkgs/applications/misc/1password/default.nix
++++ b/pkgs/applications/misc/1password/default.nix
+@@ -7,19 +7,19 @@ stdenv.mkDerivation rec {
+     if stdenv.hostPlatform.system == "i686-linux" then
+       fetchzip {
+         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_386_v${version}.zip";
+-        sha256 = "14qx69fq1a3h93h167nhwp6gxka8r34295p82kim9grijrx5zz5f";
++        sha256 = "1jwkvj6xxfgn08j6wzwcra3p1dp04vblzr2g5s1y3bj4r7gs4gax";
+         stripRoot = false;
+       }
+     else if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchzip {
+         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
+-        sha256 = "1jh1sk07k3whbr0rvc4kf221wskcdbk0zpxaj49qbwq1d89cjnpg";
++        sha256 = "1svic2b2msbwzfx3qxfglxp0jjzy3p3v78273wab942zh822ld8b";
+         stripRoot = false;
+       }
+     else if stdenv.hostPlatform.system == "x86_64-darwin" then
+       fetchzip {
+         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.zip";
+-        sha256 = "1s6gw2qwsbhj4z9nrwrxs776y45ingpfp9533qz0gc1pk7ia99js";
++        sha256 = "03bnwn06066hvp0n30260mhvkjr60dl93nj9l7p6a0ndcv7w77r8";
+         stripRoot = false;
+       }
+     else throw "Architecture not supported";
