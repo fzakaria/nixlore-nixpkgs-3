@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixbox: init at unstable-2019-04-20
-Date: Sat, 27 Apr 2019 09:39:14 +0000
-Message-ID: <59967.c487271365@nixpkgs.nixlore.dev>
-In-Reply-To: <59967@nixpkgs.nixlore.dev>
-References: <59967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsp-plugins: 1.1.5 -> 1.1.9
+Date: Sat, 27 Apr 2019 09:39:44 +0000
+Message-ID: <59578.c487271400@nixpkgs.nixlore.dev>
+In-Reply-To: <59578@nixpkgs.nixlore.dev>
+References: <59578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59967#issuecomment-487271365
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59578#issuecomment-487271400
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/12
+@FRidh Not yet, I'm afraid.
