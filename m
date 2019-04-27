@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httplz: init at 1.5.0
-Date: Sat, 27 Apr 2019 06:59:41 +0000
-Message-ID: <60304.r231412057@nixpkgs.nixlore.dev>
-In-Reply-To: <60304@nixpkgs.nixlore.dev>
-References: <60304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xlayoutdisplay: 1.0.2 -> 1.1.0
+Date: Sat, 27 Apr 2019 07:04:54 +0000
+Message-ID: <60294.c487261883@nixpkgs.nixlore.dev>
+In-Reply-To: <60294@nixpkgs.nixlore.dev>
+References: <60294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60304#pullrequestreview-231412057
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60294#issuecomment-487261883
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+interesting software, maybe fix the platforms to prevent the darwin failure ?
