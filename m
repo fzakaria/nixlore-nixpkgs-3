@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Sat, 27 Apr 2019 15:06:23 +0000
-Message-ID: <60035.c487293488@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client asks to connect accounts after each reboot
+Date: Sat, 27 Apr 2019 15:44:26 +0000
+Message-ID: <60012.c487296427@nixpkgs.nixlore.dev>
+In-Reply-To: <60012@nixpkgs.nixlore.dev>
+References: <60012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-487293488
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60012#issuecomment-487296427
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I just haven't had a chance to test things @nyanloutre.
-
-Have you runtime tested the applications?
+I was a bit busy recently, thanks a lot @jtojnar for tracing this down!
