@@ -1,67 +1,43 @@
-From: "Stefano Mazzucco" <stefano@curso.re>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awesome: refactor LUA_PATH env var and don't expose it at runtime
-Date: Sat, 27 Apr 2019 15:51:38 +0000
-Message-ID: <60329.patch.c973e15fb6f5@nixpkgs.nixlore.dev>
-In-Reply-To: <60329@nixpkgs.nixlore.dev>
-References: <60329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bind: apply atomics to refcount patch
+Date: Sat, 27 Apr 2019 15:55:00 +0000
+Message-ID: <60330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60329/commits/c973e15fb6f54f5d1bc783dddfeddd59ba664226
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60330
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit partly reinstates changes from 5465d6f that had been somehow
-reverted in 17d3eb2.  Also, a comment has been added in the hope that future
-changes won't do the same.
+###### Motivation for this change
 
-Additionally, refactor the LUA_PATH env var to ensure that the internal lgi lua
-files can't be required explicitly and to avoid possible name clashes (this
-fixes issue #60232).
+Fixing #60301
 
-Finally, rather than using prepending `?.lua` append `;;` to LUA_PATH. Quoting
-@psychon:
+Upstream added a commit [1] right after the release that fixes the
+aarch64 atomic operation linker issue we have been seeing [2].
 
-> This is interpreted by Lua as "add the default search path here" (which does
-> indeed contain ?.lua, but also contains more).
+[1] https://gitlab.isc.org/isc-projects/bind9/commit/d72f436b7d7c697b262968c48c2d7643069ab17f
+[2] https://github.com/NixOS/nixpkgs/issues/60301#issue-437896459
 
-Testing done:
+cc @samueldr @grahamc
 
-- Build with `nix-build -I /path/to/repo -A awesome`
-- Start an X session with xterm only
-- Start xephyr, e.g. `Xephyr :1 -name xephyr -screen 512x384 -ac -br -noreset &`
-- Run awesome like `DISPLAY=:1.0 ./result/bin/awesome`. Additionally, add
-  `--search` options to expose lua modules that have a name clash with lgi's
-  internal ones (see #60232 for more details) and `require` them in `rc.lua` to
-  prove that they are loaded correctly
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS (aarch64 & amd64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/window-managers/awesome/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-index 364771de80fd..fa86257a1a95 100644
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ b/pkgs/applications/window-managers/awesome/default.nix
-@@ -42,17 +42,17 @@ with luaPackages; stdenv.mkDerivation rec {
-   cmakeFlags = "-DOVERRIDE_VERSION=${version}";
- 
-   GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
-+  # LUA_CPATH and LUA_PATH are used only for *building*, see the --search flags
-+  # below for how awesome finds the libraries it needs at runtime.
-   LUA_CPATH = "${lgi}/lib/lua/${lua.luaversion}/?.so";
--  LUA_PATH  = "?.lua;${lgi}/share/lua/${lua.luaversion}/?.lua;${lgi}/share/lua/${lua.luaversion}/lgi/?.lua";
-+  LUA_PATH  = "${lgi}/share/lua/${lua.luaversion}/?.lua;;";
- 
-   postInstall = ''
-     wrapProgram $out/bin/awesome \
-       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-       --add-flags '--search ${lgi}/lib/lua/${lua.luaversion}' \
-       --add-flags '--search ${lgi}/share/lua/${lua.luaversion}' \
--      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
--      --prefix LUA_PATH ';'  "${lgi}/share/lua/${lua.luaversion}/?.lua;${lgi}/share/lua/${lua.luaversion}/lgi/?.lua" \
--      --prefix LUA_CPATH ';' "${lgi}/lib/lua/${lua.luaversion}/?.so"
-+      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
- 
-     wrapProgram $out/bin/awesome-client \
-       --prefix PATH : "${which}/bin"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60330
+base-commit: 028119189dbebef0563afa73352ac96e75232c3b
