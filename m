@@ -1,34 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.asana: 0.7.1 -> 0.8.2, disable for py3.7
-Date: Sat, 27 Apr 2019 14:33:32 +0000
-Message-ID: <60323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.asana: 0.7.1 -> 0.8.2, disable for py3.7
+Date: Sat, 27 Apr 2019 14:33:33 +0000
+Message-ID: <60323.patch.0ffe8864b941@nixpkgs.nixlore.dev>
+In-Reply-To: <60323@nixpkgs.nixlore.dev>
+References: <60323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60323/commits/0ffe8864b941de88fbfbbe380e383fc04f3d4f99
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump and "fix" python 3.7 package by disabling it for 3.7 (upstream reportedly doesn't support 3.7 yet, blocked on https://bugs.python.org/issue34226)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/asana/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60323
-base-commit: d15be447c4a42f334798c7c31ea0e7a40df80f24
+diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+index 19140925595b..26a667bea4d1 100644
+--- a/pkgs/development/python-modules/asana/default.nix
++++ b/pkgs/development/python-modules/asana/default.nix
+@@ -1,16 +1,20 @@
+-{ buildPythonPackage, pytest, requests, requests_oauthlib, six
++{ buildPythonPackage, pythonAtLeast, pytest, requests, requests_oauthlib, six
+ , fetchFromGitHub, responses, stdenv
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "asana";
+-  version = "0.7.1";
++  version = "0.8.2";
++
++  # upstream reportedly doesn't support 3.7 yet, blocked on
++  # https://bugs.python.org/issue34226
++  disabled = pythonAtLeast "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "asana";
+     repo = "python-asana";
+     rev = "v${version}";
+-    sha256 = "0vmpy4j1n54gkkg0l8bhw0xf4yby5kqzxnsv07cjc2w38snj5vy1";
++    sha256 = "113zwnrpim1pdw8dzid2wpp5gzr2zk26jjl4wrwhgj0xk1cw94yi";
+   };
+ 
+   checkInputs = [ pytest responses ];
