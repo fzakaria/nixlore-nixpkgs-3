@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to run tests for neovim
-Date: Thu, 11 Apr 2019 07:01:06 +0000
-Message-ID: <11009.c481991973@nixpkgs.nixlore.dev>
-In-Reply-To: <11009@nixpkgs.nixlore.dev>
-References: <11009@nixpkgs.nixlore.dev>
+Subject: Re: flash plugin via PPAPI -> NPAPI: how should I add this package?
+Date: Sat, 27 Apr 2019 15:57:33 +0000
+Message-ID: <10591.closed.1556380653@nixpkgs.nixlore.dev>
+In-Reply-To: <10591@nixpkgs.nixlore.dev>
+References: <10591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11009#issuecomment-481991973
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10591
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as a complement, I have 3 tests failing in nix-shell, the xclip one (I suppose it wouid succeed in a --pure environment) and 2 TERM related ones. But the tests can be run :)
+Closed.
