@@ -1,141 +1,158 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] enchant: 1.6.1 -> 2.2.3
-Date: Sat, 27 Apr 2019 23:46:09 +0000
-Message-ID: <60348.patch.3e96aebf4ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] treewide: handle enchant = enchant2
+Date: Sat, 27 Apr 2019 23:46:10 +0000
+Message-ID: <60348.patch.ba76fa91c762@nixpkgs.nixlore.dev>
 In-Reply-To: <60348@nixpkgs.nixlore.dev>
 References: <60348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60348/commits/3e96aebf4ed7176acb5e94e9dcf62b64b0c1cf22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60348/commits/ba76fa91c762160e0d75a4cba74b44a0c3f911e7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moves default enchant to 2.2.3. Release url:
-
-https://github.com/AbiWord/enchant/releases/tag/v2.0.0
-
-Mostly need to verify no breakage occurs for packages using enchant.
+patch or provide backup to enchant1 where necessary
 ---
- .../networking/irc/hexchat/default.nix        |  4 ++--
- pkgs/development/libraries/enchant/1.x.nix    | 23 +++++++++++++++++++
- .../development/libraries/enchant/default.nix | 23 -------------------
- .../python-modules/pyenchant/default.nix      |  4 ++--
- pkgs/top-level/all-packages.nix               |  3 ++-
- 5 files changed, 29 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/libraries/enchant/1.x.nix
- delete mode 100644 pkgs/development/libraries/enchant/default.nix
+ pkgs/desktops/gnome-2/default.nix              | 4 ++--
+ pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix | 4 ++--
+ pkgs/desktops/gnome-3/default.nix              | 2 +-
+ pkgs/desktops/gnome-3/misc/gtkhtml/default.nix | 2 +-
+ pkgs/development/libraries/gtkspell/3.nix      | 6 +++---
+ pkgs/tools/inputmethods/fcitx/unwrapped.nix    | 4 ++--
+ pkgs/top-level/all-packages.nix                | 9 ++++++---
+ 7 files changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
-index f03e4c4e9e34..34c4fcf0c88c 100644
---- a/pkgs/applications/networking/irc/hexchat/default.nix
-+++ b/pkgs/applications/networking/irc/hexchat/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, gtk2, lua, perl, python2
- , libtool, pciutils, dbus-glib, libcanberra-gtk2, libproxy
--, libsexy, enchant, libnotify, openssl, intltool
-+, libsexy, enchant1, libnotify, openssl, intltool
- , desktop-file-utils, hicolor-icon-theme
- , autoconf, automake, autoconf-archive
- }:
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+index b1a2d6ae7faf..95e6d0f12b03 100644
+--- a/pkgs/desktops/gnome-2/default.nix
++++ b/pkgs/desktops/gnome-2/default.nix
+@@ -47,9 +47,9 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   #hexchat and heachat-text loads enchant spell checking library at run time and so it needs to have route to the path
-   patchPhase = ''
--    sed -i "s,libenchant.so.1,${enchant}/lib/libenchant.so.1,g" src/fe-gtk/sexy-spell-entry.c
-+    sed -i "s,libenchant.so.1,${enchant1}/lib/libenchant.so.1,g" src/fe-gtk/sexy-spell-entry.c
-   '';
+   libbonoboui = callPackage ./platform/libbonoboui { };
  
-   preConfigure = ''
-diff --git a/pkgs/development/libraries/enchant/1.x.nix b/pkgs/development/libraries/enchant/1.x.nix
-new file mode 100644
-index 000000000000..b7303468cbaf
---- /dev/null
-+++ b/pkgs/development/libraries/enchant/1.x.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, aspell, pkgconfig, glib, hunspell, hspell }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  version = "1.6.1";
-+  pname = "enchant";
-+
-+  src = fetchurl {
-+    url = "https://github.com/AbiWord/${pname}/releases/download/${pname}-1-6-1/${name}.tar.gz";
-+    sha256 = "1xg3m7mniyqyff8qv46jbfwgchb6di6qxdjnd5sfir7jzv0dkw5y";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ aspell glib hunspell hspell ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Generic spell checking library";
-+    homepage = https://abiword.github.io/enchant;
-+    platforms = platforms.unix;
-+    badPlatforms = [ "x86_64-darwin" ];
-+    license = licenses.lgpl21;
-+  };
-+}
-diff --git a/pkgs/development/libraries/enchant/default.nix b/pkgs/development/libraries/enchant/default.nix
-deleted file mode 100644
-index b7303468cbaf..000000000000
---- a/pkgs/development/libraries/enchant/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ stdenv, fetchurl, aspell, pkgconfig, glib, hunspell, hspell }:
--
--stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--  version = "1.6.1";
--  pname = "enchant";
--
--  src = fetchurl {
--    url = "https://github.com/AbiWord/${pname}/releases/download/${pname}-1-6-1/${name}.tar.gz";
--    sha256 = "1xg3m7mniyqyff8qv46jbfwgchb6di6qxdjnd5sfir7jzv0dkw5y";
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ aspell glib hunspell hspell ];
--
--  meta = with stdenv.lib; {
--    description = "Generic spell checking library";
--    homepage = https://abiword.github.io/enchant;
--    platforms = platforms.unix;
--    badPlatforms = [ "x86_64-darwin" ];
--    license = licenses.lgpl21;
--  };
--}
-diff --git a/pkgs/development/python-modules/pyenchant/default.nix b/pkgs/development/python-modules/pyenchant/default.nix
-index 40ac257cad10..8c240261463a 100644
---- a/pkgs/development/python-modules/pyenchant/default.nix
-+++ b/pkgs/development/python-modules/pyenchant/default.nix
-@@ -13,10 +13,10 @@ buildPythonPackage rec {
-     sha256 = "fc31cda72ace001da8fe5d42f11c26e514a91fa8c70468739216ddd8de64e2a0";
+-  gtkhtml = callPackage ./platform/gtkhtml { };
++  gtkhtml = callPackage ./platform/gtkhtml { enchant = pkgs.enchant1; };
+ 
+-  gtkhtml4 = callPackage ./platform/gtkhtml/4.x.nix { };
++  gtkhtml4 = callPackage ./platform/gtkhtml/4.x.nix { enchant = pkgs.enchant1; };
+ 
+   gtkglext = callPackage ./platform/gtkglext { };
+ 
+diff --git a/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix b/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix
+index 493f88290f3a..f38ad7f24911 100644
+--- a/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix
++++ b/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, pkgconfig, gtk3, intltool,
+-GConf, enchant, isocodes, gnome_icon_theme, gsettings-desktop-schemas }:
++{ stdenv, fetchurl, pkgconfig, gtk3, intltool, fetchpatch
++, GConf, enchant, isocodes, gnome_icon_theme, gsettings-desktop-schemas }:
+ 
+ stdenv.mkDerivation rec {
+   version = "4.10.0";
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index 8680e3ed81da..151581b73eb9 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -347,7 +347,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   pidgin-im-gnome-shell-extension = callPackage ./misc/pidgin { };
+ 
+-  gtkhtml = callPackage ./misc/gtkhtml { };
++  gtkhtml = callPackage ./misc/gtkhtml { enchant = pkgs.enchant1; };
+ 
+   pomodoro = callPackage ./misc/pomodoro { };
+ 
+diff --git a/pkgs/desktops/gnome-3/misc/gtkhtml/default.nix b/pkgs/desktops/gnome-3/misc/gtkhtml/default.nix
+index 543453a2bd31..b8cce222f939 100644
+--- a/pkgs/desktops/gnome-3/misc/gtkhtml/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gtkhtml/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, gtk3, intltool
++{ stdenv, fetchurl, pkgconfig, gtk3, intltool, fetchpatch
+ , gnome3, enchant, isocodes, gsettings-desktop-schemas }:
+ 
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/gtkspell/3.nix b/pkgs/development/libraries/gtkspell/3.nix
+index 6d4288376800..f0baecb19904 100644
+--- a/pkgs/development/libraries/gtkspell/3.nix
++++ b/pkgs/development/libraries/gtkspell/3.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, gtk3, aspell, pkgconfig, enchant2, isocodes, intltool, gobject-introspection, vala}:
++{stdenv, fetchurl, gtk3, aspell, pkgconfig, enchant, isocodes, intltool, gobject-introspection, vala}:
+ 
+ stdenv.mkDerivation rec {
+   name = "gtkspell-${version}";
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
    };
  
--  propagatedBuildInputs = [ pkgs.enchant ];
-+  propagatedBuildInputs = [ pkgs.enchant1 ];
+   nativeBuildInputs = [ pkgconfig intltool gobject-introspection vala ];
+-  buildInputs = [ aspell gtk3 enchant2 isocodes ];
+-  propagatedBuildInputs = [ enchant2 ];
++  buildInputs = [ aspell gtk3 enchant isocodes ];
++  propagatedBuildInputs = [ enchant ];
  
-   patchPhase = let
--    path_hack_script = "s|LoadLibrary(e_path)|LoadLibrary('${pkgs.enchant}/lib/' + e_path)|";
-+    path_hack_script = "s|LoadLibrary(e_path)|LoadLibrary('${pkgs.enchant1}/lib/' + e_path)|";
-   in ''
-     sed -i "${path_hack_script}" enchant/_enchant.py
+   configureFlags = [
+     "--enable-introspection"
+diff --git a/pkgs/tools/inputmethods/fcitx/unwrapped.nix b/pkgs/tools/inputmethods/fcitx/unwrapped.nix
+index 50cc06d20593..b32368c93d3c 100644
+--- a/pkgs/tools/inputmethods/fcitx/unwrapped.nix
++++ b/pkgs/tools/inputmethods/fcitx/unwrapped.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, cmake, intltool, gettext
+-, libxml2, enchant, isocodes, icu, libpthreadstubs
++, libxml2, enchant1, isocodes, icu, libpthreadstubs
+ , pango, cairo, libxkbfile, libXau, libXdmcp, libxkbcommon
+ , dbus, gtk2, gtk3, qt4, extra-cmake-modules
+ , xkeyboard_config, pcre, libuuid
+@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake extra-cmake-modules intltool pkgconfig pcre ];
+ 
+   buildInputs = [
+-    xkeyboard_config enchant gettext isocodes icu libpthreadstubs libXau libXdmcp libxkbfile
++    xkeyboard_config enchant1 gettext isocodes icu libpthreadstubs libXau libXdmcp libxkbfile
+     libxkbcommon libxml2 dbus cairo gtk2 gtk3 pango qt4 libuuid
+   ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3af78b9f552d..63a906f97c5c 100644
+index 63a906f97c5c..67b5a0d62052 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10201,9 +10201,10 @@ in
+@@ -10802,7 +10802,7 @@ in
  
-   elastix = callPackage ../development/libraries/science/biology/elastix { };
+   gtksourceviewmm4 = callPackage ../development/libraries/gtksourceviewmm/4.x.nix { };
  
--  enchant = callPackage ../development/libraries/enchant { };
-+  enchant1 = callPackage ../development/libraries/enchant/1.x.nix { };
+-  gtkspell2 = callPackage ../development/libraries/gtkspell { };
++  gtkspell2 = callPackage ../development/libraries/gtkspell { enchant = enchant1; };
  
-   enchant2 = callPackage ../development/libraries/enchant/2.x.nix { };
-+  enchant = enchant2;
+   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
  
-   enet = callPackage ../development/libraries/enet { };
+@@ -13282,7 +13282,7 @@ in
  
+   subdl = callPackage ../applications/video/subdl { };
+ 
+-  subtitleeditor = callPackage ../applications/video/subtitleeditor { };
++  subtitleeditor = callPackage ../applications/video/subtitleeditor { enchant = enchant1; };
+ 
+   suil = callPackage ../development/libraries/audio/suil { };
+ 
+@@ -20992,7 +20992,9 @@ in
+ 
+   xmind = callPackage ../applications/misc/xmind { };
+ 
+-  xneur = callPackage ../applications/misc/xneur { };
++  xneur = callPackage ../applications/misc/xneur {
++    enchant = enchant1;
++  };
+ 
+   gxneur = callPackage ../applications/misc/gxneur  {
+     inherit (gnome2) libglade GConf;
+@@ -21003,6 +21005,7 @@ in
+     inherit (gnome2) libglade scrollkeeper;
+     gtkhtml = gnome2.gtkhtml4;
+     python = python27;
++    enchant = enchant1;
+   };
+ 
+   xournal = callPackage ../applications/graphics/xournal {
