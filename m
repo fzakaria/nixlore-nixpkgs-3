@@ -1,19 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nginx: 1.14.2 -> 1.16.0
-Date: Sat, 27 Apr 2019 20:35:51 +0000
-Message-ID: <60102.r231437079@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2019 20:36:06 +0000
+Message-ID: <60102.c487317671@nixpkgs.nixlore.dev>
 In-Reply-To: <60102@nixpkgs.nixlore.dev>
 References: <60102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60102#pullrequestreview-231437079
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60102#issuecomment-487317671
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-builds/runs on Ubuntu. Basic runtime functions look good, but I'd prefer a few more diverse runtime checks by others as well.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/12
