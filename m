@@ -1,19 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httplz: init at 1.5.0
-Date: Sat, 27 Apr 2019 04:58:49 +0000
-Message-ID: <60304.c487255205@nixpkgs.nixlore.dev>
-In-Reply-To: <60304@nixpkgs.nixlore.dev>
-References: <60304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlite: 3.27.2 -> 3.28.0 / patches for gnupatch and libxslt
+Date: Sat, 27 Apr 2019 05:00:30 +0000
+Message-ID: <60298.merged.1556341230@nixpkgs.nixlore.dev>
+In-Reply-To: <60298@nixpkgs.nixlore.dev>
+References: <60298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60304#issuecomment-487255205
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60298
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "http" collides with the very popular httpie's "http" so I named the package "httplz" and I only build the "httplz" binary.
-
-Good catch! Well we could include the `http` binary and change the priorities so that httpie overrides this. But I think that adds an unnecessary maintenance burden for us. A user who wants the shorter name can just add an alias for themself.
-
-Built and tested it - works fine :)
+Merged into staging as 6a2a4e82c9b399e5c4f6362797eb91bd23b75d1d.
