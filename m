@@ -1,17 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: reserve attribute name
-Date: Sat, 27 Apr 2019 13:21:26 +0000
-Message-ID: <60268.c487285759@nixpkgs.nixlore.dev>
-In-Reply-To: <60268@nixpkgs.nixlore.dev>
-References: <60268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pazi: init at 0.2.0
+Date: Sat, 27 Apr 2019 13:36:48 +0000
+Message-ID: <60303.c487286783@nixpkgs.nixlore.dev>
+In-Reply-To: <60303@nixpkgs.nixlore.dev>
+References: <60303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60268#issuecomment-487285759
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60303#issuecomment-487286783
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that message has a very confusing "we" -- "we" as in nixpkgs maintainers, or "we" as in lorri authors?
+> looks good. Do you plan to add the shell completion scripts ?
 
-I'm sorry to harp on this, and maybe we should indeed special case this as you suggest, but in that case I'd like it to have at least been explicitly discussed, so it doesn't just look like preferential treatment of some company's project by virtue solely of them having nixpkgs maintainers on board. :)
+@teto I forgot about that but yes.
