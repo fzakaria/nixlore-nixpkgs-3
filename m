@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: add libsecret support
-Date: Sat, 27 Apr 2019 19:58:54 +0000
-Message-ID: <60327.c487315287@nixpkgs.nixlore.dev>
-In-Reply-To: <60327@nixpkgs.nixlore.dev>
-References: <60327@nixpkgs.nixlore.dev>
+Subject: Re: kwin_x11 crashes when switching virtual desktop
+Date: Sat, 27 Apr 2019 19:59:35 +0000
+Message-ID: <60312.c487315316@nixpkgs.nixlore.dev>
+In-Reply-To: <60312@nixpkgs.nixlore.dev>
+References: <60312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60327#issuecomment-487315287
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312#issuecomment-487315316
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I tried without it and it did not work. Not sure why they are linking. (Edit: they seem to use types from the library, though I am not sure why would that require linking.)
+There's this open issue on problems mixing different qt versions from different profiles: https://github.com/NixOS/nixpkgs/issues/47552. That sounds like the second problem you've encountered.
 
-Keeping the `LD_LIBRARY_PATH` saves the token to keyring.
+Not sure about the kwin crash, cc @bkchr
