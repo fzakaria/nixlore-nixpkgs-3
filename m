@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: 1.1.0-M10 -> 1.1.0-M14.1
-Date: Sat, 27 Apr 2019 21:49:34 +0000
-Message-ID: <60338.merged.1556401774@nixpkgs.nixlore.dev>
-In-Reply-To: <60338@nixpkgs.nixlore.dev>
-References: <60338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documize-community: 2.2.1 -> 2.4.1
+Date: Sat, 27 Apr 2019 22:04:58 +0000
+Message-ID: <60308.c487323304@nixpkgs.nixlore.dev>
+In-Reply-To: <60308@nixpkgs.nixlore.dev>
+References: <60308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60338
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60308#issuecomment-487323304
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea841230b710ad259b8c5c1f919316fc79db999d.
+Built and deployed to my documize setup :+1:
