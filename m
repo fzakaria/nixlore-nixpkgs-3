@@ -1,96 +1,53 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kwalletcli: fix pinentry-kwallet
-Date: Sat, 27 Apr 2019 09:24:59 +0000
-Message-ID: <60311.patch.899e95582eef@nixpkgs.nixlore.dev>
-In-Reply-To: <60311@nixpkgs.nixlore.dev>
-References: <60311@nixpkgs.nixlore.dev>
+Subject: kwin_x11 crashes when switching virtual desktop
+Date: Sat, 27 Apr 2019 09:36:17 +0000
+Message-ID: <60312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60311/commits/899e95582eefcfdaef156723f825a94c267de5f2
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kwalletcli/default.nix | 50 +++++++++++-----------
- 1 file changed, 25 insertions(+), 25 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/security/kwalletcli/default.nix b/pkgs/tools/security/kwalletcli/default.nix
-index 52e8ab8cf570..fedf3421fb1c 100644
---- a/pkgs/tools/security/kwalletcli/default.nix
-+++ b/pkgs/tools/security/kwalletcli/default.nix
-@@ -1,48 +1,48 @@
--{
--  mkDerivation, fetchurl, lib,
--  pkgconfig,
--  kcoreaddons, ki18n, kwallet,
--  mksh
--}:
--
--let
-+{ mkDerivation, fetchFromGitHub, lib, makeWrapper, pkgconfig
-+, kcoreaddons, ki18n, kwallet, mksh, pinentry_qt5 }:
-+
-+mkDerivation rec {
-   pname = "kwalletcli";
-   version = "3.02";
--in
--mkDerivation rec {
--  name = "${pname}-${version}";
- 
--  src = fetchurl {
--    url = "https://www.mirbsd.org/MirOS/dist/hosted/kwalletcli/${name}.tar.gz";
--    sha256 = "05njayi07996ljfl8a6frlk2s60grk5w27f0f445nmvd5n0bzgpn";
-+  src = fetchFromGitHub {
-+    owner = "MirBSD";
-+    repo = pname;
-+    rev = "${pname}-${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    sha256 = "1gq45afb5nmmjfqxglv7wvcxcjd9822pc7nysq0350jmmmqwb474";
-   };
- 
-   postPatch = ''
-     substituteInPlace GNUmakefile \
--      --replace '-I/usr/include/KF5/KCoreAddons' '-I${kcoreaddons.dev}/include/KF5/KCoreAddons' \
--      --replace '-I/usr/include/KF5/KI18n'       '-I${ki18n.dev}/include/KF5/KI18n' \
--      --replace '-I/usr/include/KF5/KWallet'     '-I${kwallet.dev}/include/KF5/KWallet' \
--      --replace /usr/bin                         $out/bin \
--      --replace /usr/share/man                   $out/share/man
-+      --replace -I/usr/include/KF5/KCoreAddons -I${kcoreaddons.dev}/include/KF5/KCoreAddons \
-+      --replace -I/usr/include/KF5/KI18n       -I${ki18n.dev}/include/KF5/KI18n \
-+      --replace -I/usr/include/KF5/KWallet     -I${kwallet.dev}/include/KF5/KWallet \
-+      --replace /usr/bin                       $out/bin \
-+      --replace /usr/share/man                 $out/share/man
-+
-+    substituteInPlace pinentry-kwallet \
-+      --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
-   '';
- 
-   makeFlags = [ "KDE_VER=5" ];
- 
--  # we need this when building against qt 5.8+
--  NIX_CFLAGS_COMPILE = [ "-std=c++11" ];
--
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ makeWrapper pkgconfig ];
-   # if using just kwallet, cmake will be added as a buildInput and fail the build
-   propagatedBuildInputs = [ kcoreaddons ki18n (lib.getLib kwallet) ];
--  propagatedUserEnvPkgs = [ mksh ];
- 
-   preInstall = ''
-     mkdir -p $out/bin $out/share/man/man1
-   '';
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/pinentry-kwallet \
-+      --prefix PATH : $out/bin:${lib.makeBinPath [ pinentry_qt5 ]} \
-+      --set-default PINENTRY pinentry-qt
-+  '';
-+
-   meta = with lib; {
-     description = "Command-Line Interface to the KDE Wallet";
--    homepage = http://www.mirbsd.org/kwalletcli.htm;
-+    homepage = https://www.mirbsd.org/kwalletcli.htm;
-     license = licenses.miros;
-     maintainers = with maintainers; [ peterhoeg ];
-   };
+On current nixos-unstable, KDE isn't working properly. Many animations seem to be somewhat broken, but most importantly, kwin_x11 crashes when switching from one virtual desktop to another if "Show on-screen display when switching" is enabled.
+
+This is what I can see in journalctl logs between two consecutive crashes:
+
+```
+Apr 26 11:38:11 leevi xsession[2802]: KCrash: Application 'kwin_x11' crashing...
+Apr 26 11:38:11 leevi xsession[2802]: qt.qpa.xcb: QXcbConnection: XCB error: 3 (BadWindow), sequence: 178, resource id: 56623111, major code: 20 (GetProperty), minor code: 0
+Apr 26 11:38:11 leevi xsession[2802]: qt.qpa.xcb: QXcbConnection: XCB error: 3 (BadWindow), sequence: 179, resource id: 56623111, major code: 20 (GetProperty), minor code: 0
+Apr 26 11:38:11 leevi X[2653]: (II) modeset(0): EDID vendor "LGD", prod id 803
+Apr 26 11:38:11 leevi X[2653]: (II) modeset(0): Printing DDC gathered Modelines:
+Apr 26 11:38:11 leevi X[2653]: (II) modeset(0): Modeline "1920x1080"x0.0  138.00  1920 1952 1988 2088  1080 1085 1090 1102 -hsync -vsync (66.1 kHz eP)
+Apr 26 11:38:11 leevi xsession[2802]: qt.qpa.xcb: QXcbConnection: XCB error: 3 (BadWindow), sequence: 1242, resource id: 56623127, major code: 3 (GetWindowAttributes), minor code: 0
+Apr 26 11:38:11 leevi xsession[2802]: qt.qpa.xcb: QXcbConnection: XCB error: 9 (BadDrawable), sequence: 1243, resource id: 56623127, major code: 14 (GetGeometry), minor code: 0
+Apr 26 11:38:12 leevi xsession[2802]: Application::crashHandler() called with signal 11; recent crashes: 2
+Apr 26 11:38:13 leevi xsession[2802]: KCrash: Application 'kwin_x11' crashing...
+```
+
+I don't know if this is an upstream or NixOS issue. I'm trying to find the breaking commit but it takes a lot of time because nix apparently needs to build quite a lot of stuff although I've tried to make as minimal system as possible.
+
+### Steps to reproduce
+
+- Use, for instance, nixpkgs commit 2fed7f2a72bec221e738e61549e7a736292844ff.
+- Use KDE as your desktop manager.
+- System settings -> Desktop behaviour -> Virtual desktops -> Enable "Show on-screen display when switching".
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 19.09.git.0df8ae8 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60312
