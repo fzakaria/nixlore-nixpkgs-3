@@ -1,31 +1,34 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos.grafana: fix docstring typo
-Date: Sat, 27 Apr 2019 17:20:07 +0000
-Message-ID: <60334.patch.d084937fe7c0@nixpkgs.nixlore.dev>
-In-Reply-To: <60334@nixpkgs.nixlore.dev>
-References: <60334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana_reporter: 2.0.1 -> 2.1.0
+Date: Sat, 27 Apr 2019 17:23:14 +0000
+Message-ID: <60335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60334/commits/d084937fe7c0f0923a869d2c9585a2bc751cd479
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60335
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Upgrade `grafana_reporter` package from version 2.0.1 to 2.1.0.
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 85879cfe0b33..5d3f2e6ac28f 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -177,7 +177,7 @@ let
-       folder = mkOption {
-         type = types.str;
-         default = "";
--        description = "Add dashboards to the speciied folder";
-+        description = "Add dashboards to the specified folder";
-       };
-       type = mkOption {
-         type = types.str;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60335
+base-commit: 753e1e0babd1d22677f08ae59c9322cd63de24d5
