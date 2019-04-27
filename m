@@ -1,18 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] journalwatch: fix broken package, general maintenance
-Date: Sat, 27 Apr 2019 14:36:59 +0000
-Message-ID: <59424.c487291197@nixpkgs.nixlore.dev>
-In-Reply-To: <59424@nixpkgs.nixlore.dev>
-References: <59424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Sat, 27 Apr 2019 14:42:50 +0000
+Message-ID: <59211.c487291699@nixpkgs.nixlore.dev>
+In-Reply-To: <59211@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59424#issuecomment-487291197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#issuecomment-487291699
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse `system-sendmail` looks nice - didn't know it so far.
-I guess it makes sense to use it in journalwatch, too :-)
+I guess we can't really cover this in a nixos vm test, as mautrix-webapp might fail on startup if there's no network connection, right?
 
-Maybe we want to change other places referencing `/run/wrappers/bin/sendmail` directly too? (in a followup PR)
+@Ma27, did you give this a test run?
