@@ -1,19 +1,36 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwin_x11 crashes when switching virtual desktop
-Date: Sat, 27 Apr 2019 11:03:58 +0000
-Message-ID: <60312.c487276511@nixpkgs.nixlore.dev>
-In-Reply-To: <60312@nixpkgs.nixlore.dev>
-References: <60312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: 33.0.0 -> 33.1.0
+Date: Sat, 27 Apr 2019 11:04:46 +0000
+Message-ID: <60315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312#issuecomment-487276511
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60315
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I now tried using a bit older commits in nixos-unstable and rebooting to that system, but now KDE is even more broken. System settings -> Virtual desktops says: "The shared library was not found. Possible reasons: An error occurred during your last KDE upgrade leaving an orphaned control module. ...".
+###### Motivation for this change
 
-So, perhaps it's not a good idea to go back and forth over different KDE versions?
+Update `mkvtoolnix` to the latest release.
+https://gitlab.com/mbunkus/mkvtoolnix/blob/release-33.1.0/NEWS.md
 
-Any other ideas how to find what has broken it?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60315
+base-commit: 238d4fb941f68e32bfcf1071ffa703cba93215e5
