@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd: init at 0.5.0
-Date: Sat, 27 Apr 2019 06:07:55 +0000
-Message-ID: <60241.merged.1556345275@nixpkgs.nixlore.dev>
-In-Reply-To: <60241@nixpkgs.nixlore.dev>
-References: <60241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] accountsservice: 0.6.54 -> 0.6.55
+Date: Sat, 27 Apr 2019 06:14:50 +0000
+Message-ID: <60293.r231410947@nixpkgs.nixlore.dev>
+In-Reply-To: <60293@nixpkgs.nixlore.dev>
+References: <60293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60241
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60293#pullrequestreview-231410947
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f96bf5bb2e80fe371b30374ca4aaa9ffc371a048.
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
