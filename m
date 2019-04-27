@@ -1,19 +1,25 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Don't include not needed database options depending on type
-Date: Sat, 27 Apr 2019 16:53:22 +0000
-Message-ID: <60197.c487301859@nixpkgs.nixlore.dev>
-In-Reply-To: <60197@nixpkgs.nixlore.dev>
-References: <60197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: apply atomics to refcount patch
+Date: Sat, 27 Apr 2019 16:58:59 +0000
+Message-ID: <60330.c487302482@nixpkgs.nixlore.dev>
+In-Reply-To: <60330@nixpkgs.nixlore.dev>
+References: <60330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60197#issuecomment-487301859
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60330#issuecomment-487302482
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't found a really good reproducer yet, but one (potentially big) difference between the test and my deployment is that I don't explicitly set `services.gitea.database.socket`. That shouldn't lead to the error I was seeing, though.
++1
 
-And now it looks like I can't reproduce it anymore on my own setup, great.
+Sent from my iPhone
 
-I'd still say that it's cleaner this way, but it looks like it might not be necessary, after all.
+> On Apr 27, 2019, at 12:24, Andreas Rammhold <notifications@github.com> wrote:
+>
+> @GrahamcOfBorg test bind
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub, or mute the thread.
