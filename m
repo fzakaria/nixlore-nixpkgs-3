@@ -1,41 +1,76 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pazi: init
-Date: Sat, 27 Apr 2019 14:39:59 +0000
-Message-ID: <60324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pazi: init
+Date: Sat, 27 Apr 2019 14:40:00 +0000
+Message-ID: <60324.patch.4cc097ba8411@nixpkgs.nixlore.dev>
+In-Reply-To: <60324@nixpkgs.nixlore.dev>
+References: <60324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60324/commits/4cc097ba8411f10dfc20f6e562770841e52bf282
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Shell integration.
-
-@teto
-
-###### Things done
-
-I'm still running `nixos-build` but the module seems pretty simple. I'll update after testing.
-
-I manually tested that eval works for bash and zsh. And `pazi init fish | source` for fish.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+mentioned in the #60303 PR
 ---
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/programs/pazi.nix | 37 +++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/modules/programs/pazi.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60324
-base-commit: d15be447c4a42f334798c7c31ea0e7a40df80f24
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fca4a20eee63..deb0a7189186 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -117,6 +117,7 @@
+   ./programs/nm-applet.nix
+   ./programs/npm.nix
+   ./programs/oblogout.nix
++  ./programs/pazi.nix
+   ./programs/plotinus.nix
+   ./programs/qt5ct.nix
+   ./programs/screen.nix
+diff --git a/nixos/modules/programs/pazi.nix b/nixos/modules/programs/pazi.nix
+new file mode 100644
+index 000000000000..0f26d6222d3e
+--- /dev/null
++++ b/nixos/modules/programs/pazi.nix
+@@ -0,0 +1,37 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.programs.pazi;
++  prg = config.programs;
++
++  initScript = shell: ''
++    eval $(${pkgs.pazi}/bin/pazi init ${shell})
++  '';
++in
++{
++  options = {
++    programs.pazi = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to enable pazi.
++        '';
++      };
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.pazi ];
++
++    programs.bash.interactiveShellInit = initScript "bash";
++    programs.zsh.interactiveShellInit = mkIf prg.zsh.enable initScript "zsh";
++    programs.fish.interactiveShellInit = mkIf prg.fish.enable ''
++      ${pkgs.pazi}/bin/pazi init fish | source
++    '';
++  };
++}
