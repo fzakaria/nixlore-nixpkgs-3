@@ -1,15 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "monsieurp" <monsieurp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calf: 0.90.0 -> 0.90.2
-Date: Sun, 28 Apr 2019 19:58:13 +0000
-Message-ID: <60389.merged.1556481493@nixpkgs.nixlore.dev>
-In-Reply-To: <60389@nixpkgs.nixlore.dev>
-References: <60389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux-xpanes: init at 4.1.0
+Date: Sun, 28 Apr 2019 20:03:19 +0000
+Message-ID: <60390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60389
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60390
+X-GitHub-Login: monsieurp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4e3ceed7fdaa98f55d05124ef64d2effbcca5d9.
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60390
+base-commit: 5d09420337fb3792f6313ac45ecf921241129b2b
