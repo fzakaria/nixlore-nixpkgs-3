@@ -1,19 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 33.0.0 -> 33.1.0
-Date: Sun, 28 Apr 2019 02:48:55 +0000
-Message-ID: <60315.r231445488@nixpkgs.nixlore.dev>
-In-Reply-To: <60315@nixpkgs.nixlore.dev>
-References: <60315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peco: fix incorrect termbox-go rev in deps.nix
+Date: Sun, 28 Apr 2019 02:49:07 +0000
+Message-ID: <60281.c487336539@nixpkgs.nixlore.dev>
+In-Reply-To: <60281@nixpkgs.nixlore.dev>
+References: <60281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60315#pullrequestreview-231445488
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60281#issuecomment-487336539
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-builds, runs, functions on ubuntu
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/12
