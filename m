@@ -1,67 +1,39 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] rustup: 1.18.1 -> 1.18.2
-Date: Sun, 28 Apr 2019 10:49:42 +0000
-Message-ID: <60366.patch.26c0c3178d50@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_21/23]_gnomeExtensions.gsconnect:_21_=E2=86=92_23?=
+Date: Sun, 28 Apr 2019 10:49:43 +0000
+Message-ID: <60366.patch.5543eef25850@nixpkgs.nixlore.dev>
 In-Reply-To: <60366@nixpkgs.nixlore.dev>
 References: <60366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60366/commits/26c0c3178d506578b40d9e69b060bdccf06d7a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60366/commits/5543eef258507b04a62b24e52c2cb9da3a2344b5
 X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/andyholmes/gnome-shell-extension-gsconnect/releases/tag/v22
 ---
- pkgs/development/tools/rust/rustup/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/desktops/gnome-3/extensions/gsconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index 3eb0760b2220..d6c5718d3ec6 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -1,25 +1,25 @@
- { stdenv, lib, runCommand, patchelf
- , fetchFromGitHub, rustPlatform
--, pkgconfig, curl, Security }:
-+, pkgconfig, curl, Security, CoreServices }:
+diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
+index 75c34b4b99d3..dd2a02b6be85 100644
+--- a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
+@@ -4,13 +4,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rustup";
--  version = "1.18.1";
-+  version = "1.18.2";
+ stdenv.mkDerivation rec {
+   name = "gnome-shell-gsconnect-${version}";
+-  version = "21";
++  version = "23";
  
    src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rustup.rs";
-     rev = version;
--    sha256 = "0932n708ikxzjv7y78zcrnnnps3rgimsnpaximhm9vmjjnkdgm7x";
-+    sha256 = "0lyn06vzp5406sjng7msifigkal2lafppqjbdnigx8yvgxqgd06f";
+     owner = "andyholmes";
+     repo = "gnome-shell-extension-gsconnect";
+     rev = "v${version}";
+-    sha256 = "0ikkb2rly3h4qglswn15vs8f2kl727gpri5c9x3jiy27ylag7yav";
++    sha256 = "011asrhkly9zhvnng2mh9v06yw39fx244pmqz5yk9rd9m4c32xid";
    };
  
--  cargoSha256 = "0kw8a9prqjf939g0h8ryyhlm1n84fwdycvl0nkykkwlfqd6hh9hb";
-+  cargoSha256 = "0yxjy1kls80fcpwskklmihkqva16s6mawa8rdxc3zz8g588am03c";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-   buildInputs = [
-     curl
--  ] ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security ];
- 
-   cargoBuildFlags = [ "--features no-self-update" ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 156cead253eb..76025ab7f4b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7854,7 +7854,7 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-   rustup = callPackage ../development/tools/rust/rustup {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-   };
- 
-   sbclBootstrap = callPackage ../development/compilers/sbcl/bootstrap.nix {};
+   patches = [
