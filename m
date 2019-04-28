@@ -1,42 +1,38 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zola: 0.6.0 -> 0.7.0
-Date: Sun, 28 Apr 2019 10:33:33 +0000
-Message-ID: <60364.patch.19e978e8471a@nixpkgs.nixlore.dev>
-In-Reply-To: <60364@nixpkgs.nixlore.dev>
-References: <60364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildEnv: Don't warn about collisions if contents match when ignoreCollisions=true.
+Date: Sun, 28 Apr 2019 10:43:54 +0000
+Message-ID: <60365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60364/commits/19e978e8471aca590860a1f95180d5fef0a1e789
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60365
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zola/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This prevents giving many false-positive collision warnings to NixOS users and makes it easier to see real collisions that should be addressed.
 
-diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
-index 6fc7de1d4d57..f945da612748 100644
---- a/pkgs/applications/misc/zola/default.nix
-+++ b/pkgs/applications/misc/zola/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zola";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "getzola";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11y5gb6lx040ax4b16fr3whkj4vmv8hlkvb50h58gs77payglf6l";
-+    sha256 = "02lr1n3gf0agj8x451ndyvv16lq7rccazp4nz9zy0pzwxwrlwhra";
-   };
- 
--  cargoSha256 = "19hqkj27dbsy4pi0i8mjjlhi4351yifvc6zln6scc2nd60p251h6";
-+  cargoSha256 = "003dhh41fh337k3djibpj6hyd16xprbgws3lbp7x37p4lx7qlnfy";
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices cf-private ];
+Looking at the history, @aszlig at one time committed a version that behaved like this but then immediately [changed it](https://github.com/NixOS/nixpkgs/commit/bfb11fd0301c1c583319bd2e8211ef434e078792) to how it currently works, that is it warns for every collision without checking contents when ignoreCollision=true (as it is for the NixOS system path). While the resulting environment is indeed the same, I think it is worth doing the content check so that users are warned only about real collisions.
+
+This reduced the number of collision warnings on my desktop system from 388 to 56.
+
+###### Things done
+I tested this with the NixOS system path in a hacky way so that it only affected that (the change as-is causes a mass rebuild because lots of things make use of buildEnv).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60365
+base-commit: 02c823a541782d8263b365513af5f31c247bd1db
