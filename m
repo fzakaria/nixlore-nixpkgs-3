@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/switch-to-configuration: Never stop system.slice"
-Date: Sun, 28 Apr 2019 05:21:35 +0000
-Message-ID: <60332.merged.1556428895@nixpkgs.nixlore.dev>
-In-Reply-To: <60332@nixpkgs.nixlore.dev>
-References: <60332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.PyChromecast: 3.2.0 -> 3.2.1
+Date: Sun, 28 Apr 2019 05:22:39 +0000
+Message-ID: <60353.c487345098@nixpkgs.nixlore.dev>
+In-Reply-To: <60353@nixpkgs.nixlore.dev>
+References: <60353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60332
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60353#issuecomment-487345098
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 698388bc61ae5c1436925caa4eeb0171a87ab1d0.
+Okay! Sorry about that, this can wait AFAIK! :)
