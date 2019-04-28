@@ -1,70 +1,67 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] liburing: bump, fix version (1.0.0pre92_7b989f3)
-Date: Sun, 28 Apr 2019 10:49:41 +0000
-Message-ID: <60366.patch.681cb29fca22@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] rustup: 1.18.1 -> 1.18.2
+Date: Sun, 28 Apr 2019 10:49:42 +0000
+Message-ID: <60366.patch.26c0c3178d50@nixpkgs.nixlore.dev>
 In-Reply-To: <60366@nixpkgs.nixlore.dev>
 References: <60366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60366/commits/681cb29fca2290e01d02cff65e225b27f271e65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60366/commits/26c0c3178d506578b40d9e69b060bdccf06d7a59
 X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally got the number of commits wrong in the previous
-prerelease version string. This is now fixed.
-
-Generally, this would result in functions like builtins.compareVersions
-to give incorrect results, so 'nix-env -u' doesn't work. But I'm
-justifying it here, because: most people use it as a library, so the
-hash change is all that matters. Plus, I only authored this a week or
-so ago in upstream, so this change is fast enough that I think people
-will be fine with it and can work around, especially since it's
-unreleased in any stable channel.
-
-This also bumps the library to the newest version, which contains some
-bugfixes, and now installs the manpages into the $man output for us.
-
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/libraries/liburing/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/tools/rust/rustup/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-index 143919d148e5..c90e0ee009e8 100644
---- a/pkgs/development/libraries/liburing/default.nix
-+++ b/pkgs/development/libraries/liburing/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+index 3eb0760b2220..d6c5718d3ec6 100644
+--- a/pkgs/development/tools/rust/rustup/default.nix
++++ b/pkgs/development/tools/rust/rustup/default.nix
+@@ -1,25 +1,25 @@
+ { stdenv, lib, runCommand, patchelf
+ , fetchFromGitHub, rustPlatform
+-, pkgconfig, curl, Security }:
++, pkgconfig, curl, Security, CoreServices }:
  
- stdenv.mkDerivation rec {
-   name = "liburing-${version}";
--  version = "1.0.0pre821_${builtins.substring 0 7 src.rev}";
-+  version = "1.0.0pre92_${builtins.substring 0 7 src.rev}";
+ rustPlatform.buildRustPackage rec {
+   pname = "rustup";
+-  version = "1.18.1";
++  version = "1.18.2";
  
-   src = fetchgit {
-     url    = "http://git.kernel.dk/liburing";
--    rev    = "39e0ebd4fc66046bf733a47aaa899a556093ebc6";
--    sha256 = "00c72fizxmwxd2jzmlzi4l82cw7h75lfpkkwzwcjpw9zdg9w0ci7";
-+    rev    = "7b989f34191302011b5b49bf5b26b36862d54056";
-+    sha256 = "12kfqvwzxksmsm8667a1g4vxr6xsaq63cz9wrfhwq6hrsv3ynydc";
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rustup.rs";
+     rev = version;
+-    sha256 = "0932n708ikxzjv7y78zcrnnnps3rgimsnpaximhm9vmjjnkdgm7x";
++    sha256 = "0lyn06vzp5406sjng7msifigkal2lafppqjbdnigx8yvgxqgd06f";
    };
  
-   enableParallelBuilding = true;
-@@ -19,13 +19,12 @@ stdenv.mkDerivation rec {
-     [ "prefix=$(out)"
-       "includedir=$(dev)/include"
-       "libdir=$(lib)/lib"
-+      "mandir=$(man)/share/man"
-     ];
+-  cargoSha256 = "0kw8a9prqjf939g0h8ryyhlm1n84fwdycvl0nkykkwlfqd6hh9hb";
++  cargoSha256 = "0yxjy1kls80fcpwskklmihkqva16s6mawa8rdxc3zz8g588am03c";
  
--  # Copy the examples into $out and man pages into $man. This should be handled
--  # by the build system in the future and submitted upstream.
-+  # Copy the examples into $out.
-   postInstall = ''
--    mkdir -p $out/bin $man/share/man/man2/
--    cp -R ./man/* $man/share/man/man2
-+    mkdir -p $out/bin
-     cp ./examples/io_uring-cp examples/io_uring-test $out/bin
-   '';
+   nativeBuildInputs = [ pkgconfig ];
  
+   buildInputs = [
+     curl
+-  ] ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security ];
+ 
+   cargoBuildFlags = [ "--features no-self-update" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 156cead253eb..76025ab7f4b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7854,7 +7854,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+   rustup = callPackage ../development/tools/rust/rustup {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
+   sbclBootstrap = callPackage ../development/compilers/sbcl/bootstrap.nix {};
