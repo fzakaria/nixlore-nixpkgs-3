@@ -1,34 +1,65 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "linarcx" <linarcx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monaco: init at unstable-2012-06-03
-Date: Sun, 28 Apr 2019 08:31:01 +0000
-Message-ID: <60359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monaco: init at unstable-2012-06-03
+Date: Sun, 28 Apr 2019 08:31:02 +0000
+Message-ID: <60359.patch.ed4fdd317d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <60359@nixpkgs.nixlore.dev>
+References: <60359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60359/commits/ed4fdd317d5abf1cbc2a9a7362003d84351c413c
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A monospaced sans-serif typeface by Apple Inc.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/monaco/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/data/fonts/monaco/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60359
-base-commit: d0bac7debccb6600cdda57c7242304d81655f8e6
+diff --git a/pkgs/data/fonts/monaco/default.nix b/pkgs/data/fonts/monaco/default.nix
+new file mode 100644
+index 000000000000..4bd447171572
+--- /dev/null
++++ b/pkgs/data/fonts/monaco/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "monaco";
++  version = "unstable-2012-06-03";
++
++  src = fetchFromGitHub {
++    owner = "todylu";
++    repo = "monaco.ttf";
++    rev = "d258639b562cab674da79e9e3316998e709e8960";
++    sha256 = "0kdnn01gb08j0cdmnv8l7xym8fm7mz2jpwk3yvihbmq92pq0hjb9";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/monaco
++    cp -v $( find . -name '*.ttf') $out/share/fonts/monaco
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/todylu/monaco.ttf;
++    description = "A monospaced sans-serif typeface by Apple Inc";
++    license = licenses.unfree;
++    platforms = platforms.all;
++    maintainers = [ maintainers.linarcx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c048f4431612..1e402916fcf9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3934,6 +3934,8 @@ in
+ 
+   mmv = callPackage ../tools/misc/mmv { };
+ 
++  monaco = callPackage ../data/fonts/monaco {};
++
+   most = callPackage ../tools/misc/most { };
+ 
+   motion = callPackage ../applications/video/motion { };
