@@ -1,22 +1,27 @@
-From: "jackTaw88" <jackTaw88@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Opera web browser is outdated
-Date: Sun, 28 Apr 2019 11:44:57 +0000
-Message-ID: <60369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernelshark: init at 0.9.8 & trace-cmd: 2.6 -> 2.8.3
+Date: Sun, 28 Apr 2019 11:46:46 +0000
+Message-ID: <60367.rc279190999@nixpkgs.nixlore.dev>
+In-Reply-To: <60367.rc279189673@nixpkgs.nixlore.dev>
+References: <60367@nixpkgs.nixlore.dev> <60367.rc279189673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60369
-X-GitHub-Login: jackTaw88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60367#discussion_r279190999
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/os-specific/linux/trace-cmd/default.nix b/pkgs/os-specific/linux/trace-cmd/default.nix
+> @@ -1,25 +1,39 @@
+> [...]
+> -  installPhase   = "make prefix=$out install install_doc";
+> +  outputs = [ "out" "lib" "dev" "man" ];
+> +
+> +  MANPAGE_DOCBOOK_XSL="${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl";
+> +
+> +  buildPhase = "make trace-cmd libs doc";
+> +
+> +  installPhase = ''
 
-Opera web browser is outdated. Thus it's vpn does not work. The vpn API has been changed on new years. I am reading from reddit: https://www.reddit.com/r/operabrowser/comments/bfk1ba/vpn_not_working_to_anyone_else/
-
-I will be happy if someone will update it.
-
-Thank you
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60369
+Will do
