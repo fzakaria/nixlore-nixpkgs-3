@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix lua53Packages.lua
-Date: Sun, 28 Apr 2019 07:48:39 +0000
-Message-ID: <60340.merged.1556437719@nixpkgs.nixlore.dev>
-In-Reply-To: <60340@nixpkgs.nixlore.dev>
-References: <60340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: refactor LUA_PATH env var and don't expose it at runtime
+Date: Sun, 28 Apr 2019 07:52:45 +0000
+Message-ID: <60329.c487354890@nixpkgs.nixlore.dev>
+In-Reply-To: <60329@nixpkgs.nixlore.dev>
+References: <60329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60340
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60329#issuecomment-487354890
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0bac7debccb6600cdda57c7242304d81655f8e6.
+Thanks @dtzWill. Is there anything I can do to port this to the 19.03 branch?
