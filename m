@@ -1,15 +1,15 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubicsdr: init at 0.2.5
-Date: Sun, 28 Apr 2019 17:44:27 +0000
-Message-ID: <60337.c487400667@nixpkgs.nixlore.dev>
-In-Reply-To: <60337@nixpkgs.nixlore.dev>
-References: <60337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Changelog meta entry
+Date: Sun, 28 Apr 2019 17:49:00 +0000
+Message-ID: <60371.c487400979@nixpkgs.nixlore.dev>
+In-Reply-To: <60371@nixpkgs.nixlore.dev>
+References: <60371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60337#issuecomment-487400667
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60371#issuecomment-487400979
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa Yes, the wxGTK update gets rid of the error. I vote we go ahead and merge it, since I don't know if/when that update will be merged due to all the dependencies.
+My current plan is indeed to squash-merge.
