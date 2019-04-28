@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmobar: Add xmobar toplevel (backport to 19.03)
-Date: Sun, 28 Apr 2019 14:50:46 +0000
-Message-ID: <60362.merged.1556463046@nixpkgs.nixlore.dev>
-In-Reply-To: <60362@nixpkgs.nixlore.dev>
-References: <60362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: 0.6.0 -> 0.7.0
+Date: Sun, 28 Apr 2019 14:51:48 +0000
+Message-ID: <60364.merged.1556463108@nixpkgs.nixlore.dev>
+In-Reply-To: <60364@nixpkgs.nixlore.dev>
+References: <60364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60362
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60364
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 88d9ce6b6a3d0dc1a8a47047c0748144326ce78a.
+Merged into master as 0d203bb280767732758b8a025750e46501950d21.
