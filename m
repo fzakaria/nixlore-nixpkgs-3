@@ -1,31 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mousetweaks: init at 3.32.0
-Date: Sun, 28 Apr 2019 18:00:17 +0000
-Message-ID: <60176.rc279205350@nixpkgs.nixlore.dev>
-In-Reply-To: <60176.rc278285920@nixpkgs.nixlore.dev>
-References: <60176@nixpkgs.nixlore.dev> <60176.rc278285920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: Don't warn about collisions if contents match when ignoreCollisions=true.
+Date: Sun, 28 Apr 2019 18:03:31 +0000
+Message-ID: <60365.rc279205478@nixpkgs.nixlore.dev>
+In-Reply-To: <60365.rc279203982@nixpkgs.nixlore.dev>
+References: <60365@nixpkgs.nixlore.dev> <60365.rc279203982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60176#discussion_r279205350
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60365#discussion_r279205478
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/mousetweaks/default.nix b/pkgs/applications/accessibility/mousetweaks/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      The features can be activated and configured through the Universal Access
-> +      panel of the GNOME Control Center.
-> +    '';
-> +    homepage = https://wiki.gnome.org/Projects/Mousetweaks;
-> +    license = licenses.gpl2;
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.johnazoidberg ];
-> +    repositories.git = https://gitlab.gnome.org/GNOME/mousetweaks;
+> diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+> @@ -123,7 +123,12 @@ sub findFiles {
+>  
+>      unless (-d $target && ($oldTarget eq "" || -d $oldTarget)) {
+>          if ($ignoreCollisions) {
+> -            warn "collision between `$target' and `$oldTarget'\n" if $ignoreCollisions == 1;
+> +            # Warn only if the contents differ. This reduces performance but prevents
+> +            # spamming users with false-positive warnings. It also allows developers
+> +            # to find real collisions that should be addressed.
+> +            if (!checkCollision($oldTarget, $target)) {
 
-Most of GNOME's wiki pages have a mention of the git repository, and even in this case where it's an old
-url `https://git.gnome.org/browse/mousetweaks` it still redirects to GitLab.
-
-There's not a lot of references to this attribute and I don't even see it documented anywhere. I'd say it's safe to not
-use it, though I do see a place for it being useful as you mentioned @JohnAZoidberg.
+Okay, I will update. This is the default so NixOS system-path would not even need to be changed.
