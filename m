@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fastpair: force use of pytest_3
-Date: Sun, 28 Apr 2019 12:00:50 +0000
-Message-ID: <60326.c487372576@nixpkgs.nixlore.dev>
-In-Reply-To: <60326@nixpkgs.nixlore.dev>
-References: <60326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernelshark: init at 0.9.8 & trace-cmd: 2.6 -> 2.8.3
+Date: Sun, 28 Apr 2019 12:01:19 +0000
+Message-ID: <60367.c487372612@nixpkgs.nixlore.dev>
+In-Reply-To: <60367@nixpkgs.nixlore.dev>
+References: <60367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60326#issuecomment-487372576
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60367#issuecomment-487372612
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you also change the `py.test` command in the `checkPhase` to `pytest`?
-
-Done
+@GrahamcOfBorg build trace-cmd kernelshark
