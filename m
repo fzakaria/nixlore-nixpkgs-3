@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matterbridge service does not allow package to be overriden
-Date: Sun, 28 Apr 2019 22:17:37 +0000
-Message-ID: <60269.c487420215@nixpkgs.nixlore.dev>
-In-Reply-To: <60269@nixpkgs.nixlore.dev>
-References: <60269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added support for python caldav package
+Date: Sun, 28 Apr 2019 22:21:09 +0000
+Message-ID: <60374.rc279214881@nixpkgs.nixlore.dev>
+In-Reply-To: <60374.patch.d4a123273307@nixpkgs.nixlore.dev>
+References: <60374@nixpkgs.nixlore.dev> <60374.patch.d4a123273307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60269#issuecomment-487420215
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60374#discussion_r279214881
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure @sbourdeauducq a tested patch like would be a good PR.
+> diff --git a/pkgs/development/python-modules/caldav/default.nix b/pkgs/development/python-modules/caldav/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1ll9knpc50yxx858hrvfnapdi2a6g1pz9cnjhwffry2x7r4ckarz";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "This project is a CalDAV (RFC4791) client library for Python.";
+> +    homepage = "http://pythonhosted.org/caldav/";
+
+Use the HTTPS version
