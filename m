@@ -1,40 +1,37 @@
-From: "Christopher Williamson" <christopher@previ.se>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] Fixed package name - no idea what I was thinking here!
-Date: Sun, 28 Apr 2019 16:50:28 +0000
-Message-ID: <60380.patch.d564150ef00a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] Replace patch with postPatch script
+Date: Sun, 28 Apr 2019 16:50:29 +0000
+Message-ID: <60380.patch.da8626982093@nixpkgs.nixlore.dev>
 In-Reply-To: <60380@nixpkgs.nixlore.dev>
 References: <60380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380/commits/d564150ef00aa033da271c4e343ef8477cb6d9b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380/commits/da86269820931fd879dca5a2c8a70beea4d6ece7
 X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: cawilliamson <home@chrisaw.com>
 ---
- .../applications/networking/instant-messengers/rambox/pro.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/rambox/pro.nix           | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/rambox/pro.nix b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
-index 711ed508fef2..bdbedc5251e2 100644
+index bdbedc5251e2..2054f4cea196 100644
 --- a/pkgs/applications/networking/instant-messengers/rambox/pro.nix
 +++ b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
-@@ -1,7 +1,7 @@
- { autoPatchelfHook, electron, fetchurl, makeDesktopItem, makeWrapper, nodePackages, nss, stdenv, xdg_utils, xorg }:
+@@ -15,7 +15,12 @@ stdenv.mkDerivation rec {
+     sha256 = "0rrfpl371hp278b02b9b6745ax29yrdfmxrmkxv6d158jzlv0dlr";
+   };
  
- stdenv.mkDerivation rec {
--  pname = "rambox";
-+  pname = "rambox-pro";
-   version = "1.1.2";
+-  patches = [ ./fix-bash-args.patch ];
++  postPatch = ''
++    substituteInPlace resources/app.asar.unpacked/node_modules/ad-block/vendor/depot_tools/create-chromium-git-src \
++      --replace "/usr/bin/env -S bash -e" "${stdenv.shell}"
++    substituteInPlace resources/app.asar.unpacked/node_modules/ad-block/node_modules/bloom-filter-cpp/vendor/depot_tools/create-chromium-git-src \
++      --replace "/usr/bin/env -S bash -e" "${stdenv.shell}"
++  '';
  
-   dontBuild = true;
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Messaging and emailing app that combines common web applications into one";
--    homepage = http://rambox.pro;
-+    homepage = https://rambox.pro;
-     license = licenses.unfree;
-     maintainers = with maintainers; [ chrisaw ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
+   installPhase = ''
+     mkdir -p $out/bin $out/opt/RamboxPro $out/share/applications
