@@ -1,18 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fastpair: force use of pytest_3
-Date: Sun, 28 Apr 2019 09:57:42 +0000
-Message-ID: <60326.r231459466@nixpkgs.nixlore.dev>
-In-Reply-To: <60326@nixpkgs.nixlore.dev>
-References: <60326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] taskell: 1.3.2 -> 1.4.2
+Date: Sun, 28 Apr 2019 10:20:35 +0000
+Message-ID: <60363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60326#pullrequestreview-231459466
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60363
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks correct, see above comment though.
+###### Motivation for this change
 
-Can you also change the `py.test` command in the `checkPhase` to `pytest`?
-It's the old command.
+https://github.com/smallhadroncollider/taskell/issues/33
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60363
+base-commit: ebc9db29d757dfb83c0bd7c6af3ef773e70f399f
