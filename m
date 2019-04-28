@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej-bin: init at 414
-Date: Sun, 28 Apr 2019 14:58:10 +0000
-Message-ID: <59718.r231472109@nixpkgs.nixlore.dev>
-In-Reply-To: <59718@nixpkgs.nixlore.dev>
-References: <59718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tyxml: 4.2.0 -> 4.3.0 and related updates
+Date: Sun, 28 Apr 2019 15:42:37 +0000
+Message-ID: <59892.merged.1556466157@nixpkgs.nixlore.dev>
+In-Reply-To: <59892@nixpkgs.nixlore.dev>
+References: <59892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59718#pullrequestreview-231472109
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59892
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for deciding to contribute to nixpkgs! A few small things I noticed that we can work through. I'll take a more in depth look when I get a chance. Let me know if you need any clarification on points raised so far.
+Merged into master as 2406c06ae0b3717c7b95c480900647bda4c42fde.
