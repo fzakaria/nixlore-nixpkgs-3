@@ -1,39 +1,42 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmobar: Add xmobar toplevel (backport to 19.03)
-Date: Sun, 28 Apr 2019 09:24:32 +0000
-Message-ID: <60362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmobar: add to all-packages so it shows up in search
+Date: Sun, 28 Apr 2019 09:24:33 +0000
+Message-ID: <60362.patch.43cd1c78089a@nixpkgs.nixlore.dev>
+In-Reply-To: <60362@nixpkgs.nixlore.dev>
+References: <60362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60362/commits/43cd1c78089a3372ca17e3c1dd8bab4f55d19617
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+People are confused when they "nix search" for xmobar (a standalone
+application which just happens to be written in Haskell) and don't
+find it; they assume xmobar is not actually packaged. They have to
+have special Nix knowledge to know that they should look in
+haskellPackages for xmobar.
 
-This backports https://github.com/NixOS/nixpkgs/pull/56425 to 19.03.
+Let's just put xmobar in all-packages.nix so it shows up in search,
+and people can install it straightforwardly without knowing about
+haskellPackages.
 
-#56425 adds `xmobar` to `pkgs/top-level/all-packages.nix`.  The justification is on that PR.
-
-Pinging @catern (the author of the original PR) and @srhb (the committer for the original PR).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8e530a43e99122c148f9c3004c1fb4cba2c93baa)
 ---
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60362
-base-commit: f5e5318ef6aac3523df1ff505070d5259c186452
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac5b753071ae..de8c533e20f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20352,6 +20352,8 @@ in
+ 
+   xkblayout-state = callPackage ../applications/misc/xkblayout-state { };
+ 
++  xmobar = haskellPackages.xmobar;
++
+   xmonad-log = callPackage ../tools/misc/xmonad-log { };
+ 
+   xmonad-with-packages = callPackage ../applications/window-managers/xmonad/wrapper.nix {
