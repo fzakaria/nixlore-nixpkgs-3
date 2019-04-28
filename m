@@ -1,77 +1,70 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] systems: remove forMeta
-Date: Sun, 28 Apr 2019 00:39:25 +0000
-Message-ID: <60349.patch.40271ae1382b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] systems: allow passing in string for cross/localSystem
+Date: Sun, 28 Apr 2019 00:39:26 +0000
+Message-ID: <60349.patch.635b7625690d@nixpkgs.nixlore.dev>
 In-Reply-To: <60349@nixpkgs.nixlore.dev>
 References: <60349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60349/commits/40271ae1382b14673b7b3f9edb6c1f9bba1bbe47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60349/commits/635b7625690d9f8f61da0a187e7ed4a7ec274fdc
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is unused now.
+This makes things a little bit more convenient. Just pass in like:
+
+$ nix-build ’<nixpkgs>’ -A hello --argstr localSystem x86_64-linux --argstr crossSystem aarch64-linux
 ---
- lib/systems/default.nix  |  1 -
- lib/systems/for-meta.nix | 38 --------------------------------------
- 2 files changed, 39 deletions(-)
- delete mode 100644 lib/systems/for-meta.nix
+ lib/systems/default.nix    | 4 +++-
+ pkgs/top-level/default.nix | 4 ++--
+ pkgs/top-level/impure.nix  | 5 +++--
+ 3 files changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 5e6d277be7d5..ea18904cc635 100644
+index ea18904cc635..8aa413f53817 100644
 --- a/lib/systems/default.nix
 +++ b/lib/systems/default.nix
-@@ -3,7 +3,6 @@
+@@ -14,7 +14,9 @@ rec {
+   # `parsed` is inferred from args, both because there are two options with one
+   # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
+   # always just used `final.*` would fail on both counts.
+-  elaborate = args: let
++  elaborate = args': let
++    args = if lib.isString args' then { system = args'; }
++           else args';
+     final = {
+       # Prefer to parse `config` as it is strictly more informative.
+       parsed = parse.mkSystemFromString (if args ? config then args.config else args.system);
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index b6de076a570c..904ef8d39796 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -57,11 +57,11 @@ in let
  
- rec {
-   doubles = import ./doubles.nix { inherit lib; };
--  forMeta = import ./for-meta.nix { inherit lib; };
-   parse = import ./parse.nix { inherit lib; };
-   inspect = import ./inspect.nix { inherit lib; };
-   platforms = import ./platforms.nix { inherit lib; };
-diff --git a/lib/systems/for-meta.nix b/lib/systems/for-meta.nix
-deleted file mode 100644
-index 17ae94deb7d1..000000000000
---- a/lib/systems/for-meta.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib }:
--let
--  inherit (lib.systems) parse;
--  inherit (lib.systems.inspect) patterns;
--
--  abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) parse.abis;
--
--in rec {
--  all     = [ {} ]; # `{}` matches anything
--  none    = [];
--
--  arm     = [ patterns.isAarch32 ];
--  aarch64 = [ patterns.isAarch64 ];
--  x86     = [ patterns.isx86 ];
--  i686    = [ patterns.isi686 ];
--  x86_64  = [ patterns.isx86_64 ];
--  mips    = [ patterns.isMips ];
--  riscv   = [ patterns.isRiscV ];
--
--  cygwin  = [ patterns.isCygwin ];
--  darwin  = [ patterns.isDarwin ];
--  freebsd = [ patterns.isFreeBSD ];
--  # Should be better, but MinGW is unclear.
--  gnu     = [
--    { kernel = parse.kernels.linux; abi = abis.gnu; }
--    { kernel = parse.kernels.linux; abi = abis.gnueabi; }
--    { kernel = parse.kernels.linux; abi = abis.gnueabihf; }
--  ];
--  illumos = [ patterns.isSunOS ];
--  linux   = [ patterns.isLinux ];
--  netbsd  = [ patterns.isNetBSD ];
--  openbsd = [ patterns.isOpenBSD ];
--  unix    = patterns.isUnix; # Actually a list
--  windows = [ patterns.isWindows ];
--  wasi    = [ patterns.isWasi ];
--
--  inherit (lib.systems.doubles) mesaPlatforms;
--}
+   # From a minimum of `system` or `config` (actually a target triple, *not*
+   # nixpkgs configuration), infer the other one and platform as needed.
+-  localSystem = lib.systems.elaborate (
++  localSystem = lib.systems.elaborate (if builtins.isAttrs args.localSystem then (
+     # Allow setting the platform in the config file. This take precedence over
+     # the inferred platform, but not over an explicitly passed-in one.
+     builtins.intersectAttrs { platform = null; } config1
+-    // args.localSystem);
++    // args.localSystem) else args.localSystem);
+ 
+   crossSystem = if crossSystem0 == null then localSystem
+                 else lib.systems.elaborate crossSystem0;
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index da288f15d2e2..3ba6c08a140b 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -85,6 +85,7 @@ import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
+   inherit config overlays crossSystem crossOverlays;
+   # Fallback: Assume we are building packages on the current (build, in GNU
+   # Autotools parlance) system.
+-  localSystem = (if args ? localSystem then {}
+-                 else { system = builtins.currentSystem; }) // localSystem;
++  localSystem = if builtins.isString localSystem then localSystem
++                else (if args ? localSystem then {}
++                      else { system = builtins.currentSystem; }) // localSystem;
+ })
