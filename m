@@ -1,29 +1,34 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mousetweaks: init at 3.32.0
-Date: Sun, 28 Apr 2019 18:21:59 +0000
-Message-ID: <60176.rc279206250@nixpkgs.nixlore.dev>
-In-Reply-To: <60176.rc278285920@nixpkgs.nixlore.dev>
-References: <60176@nixpkgs.nixlore.dev> <60176.rc278285920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotools: 2019-03-05 -> 2019-05-24
+Date: Sun, 28 Apr 2019 18:22:41 +0000
+Message-ID: <60385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60176#discussion_r279206250
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60385
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/mousetweaks/default.nix b/pkgs/applications/accessibility/mousetweaks/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      The features can be activated and configured through the Universal Access
-> +      panel of the GNOME Control Center.
-> +    '';
-> +    homepage = https://wiki.gnome.org/Projects/Mousetweaks;
-> +    license = licenses.gpl2;
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.johnazoidberg ];
-> +    repositories.git = https://gitlab.gnome.org/GNOME/mousetweaks;
+###### Motivation for this change
+Upstream update
 
-Well it is kind of formal, it's been a part of the valid `meta` attributes for quite a while.
-@copumpkin added it here: https://github.com/NixOS/nixpkgs/commit/1a4ca220e15480818b78041d46bf0ca438671d33#diff-3c8a88619c3ca3d61eb0ce8794d9bb74R228
-He added the check probably after realizing that lots of people started to use it.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60385
+base-commit: 53b7e136e5d12729d7258f18f88a10f4c5d0369d
