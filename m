@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: fix for nixos systemd.mounts
-Date: Sun, 28 Apr 2019 17:26:04 +0000
-Message-ID: <60196.merged.1556472364@nixpkgs.nixlore.dev>
-In-Reply-To: <60196@nixpkgs.nixlore.dev>
-References: <60196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] staruml: fix dependency libexpat.so.1
+Date: Sun, 28 Apr 2019 17:28:53 +0000
+Message-ID: <60370.r231478371@nixpkgs.nixlore.dev>
+In-Reply-To: <60370@nixpkgs.nixlore.dev>
+References: <60370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60196
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60370#pullrequestreview-231478371
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f2ff11143c5e96be44180392f39237ce082c4b.
+Approved.
+
+Thanks for the contribution to nixpkgs :ok_hand:
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
