@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adoptopenjdk: add version 12
-Date: Sun, 28 Apr 2019 00:44:03 +0000
-Message-ID: <59386.c487330445@nixpkgs.nixlore.dev>
-In-Reply-To: <59386@nixpkgs.nixlore.dev>
-References: <59386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Jellyfin module
+Date: Sun, 28 Apr 2019 09:09:30 +0000
+Message-ID: <59465.c487360561@nixpkgs.nixlore.dev>
+In-Reply-To: <59465@nixpkgs.nixlore.dev>
+References: <59465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59386#issuecomment-487330445
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59465#issuecomment-487360561
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This again conflicts with #60224. I will update when it is merged.
-
-Good to go :+1:
+Finally had some time to finish this! This should should solve all of your Jellyfin worries @aanderse, but let me know if I've missed things ^^
