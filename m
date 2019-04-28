@@ -1,27 +1,16 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernelshark: init at 0.9.8 & trace-cmd: 2.6 -> 2.8.3
-Date: Sun, 28 Apr 2019 11:30:39 +0000
-Message-ID: <60367.rc279190344@nixpkgs.nixlore.dev>
-In-Reply-To: <60367.rc279189404@nixpkgs.nixlore.dev>
-References: <60367@nixpkgs.nixlore.dev> <60367.rc279189404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carla: init at 2.0.0
+Date: Sun, 28 Apr 2019 11:35:22 +0000
+Message-ID: <60346.c487370925@nixpkgs.nixlore.dev>
+In-Reply-To: <60346@nixpkgs.nixlore.dev>
+References: <60346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60367#discussion_r279190344
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60346#issuecomment-487370925
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trace-cmd/fix-Makefiles.patch b/pkgs/os-specific/linux/trace-cmd/fix-Makefiles.patch
-> @@ -0,0 +1,71 @@
-> [...]
-> ++++ b/Makefile
-> +@@ -42,8 +42,8 @@ DESTDIR_SQ = '$(subst ','\'',$(DESTDIR))'
-> + 
-> + prefix ?= /usr/local
-> + bindir_relative = bin
-> +-bindir = $(prefix)/$(bindir_relative)
-> +-man_dir = $(prefix)/share/man
-> ++bindir ?= $(prefix)/$(bindir_relative)
-
-Nice, I didn't know that. I will remove those.
+All working now; great!
+I'll test some more tonight.
