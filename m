@@ -1,40 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] systems: add riscv double
-Date: Sun, 28 Apr 2019 00:39:23 +0000
-Message-ID: <60349.patch.e500bb84090d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] unix-tools: get platforms from doubles
+Date: Sun, 28 Apr 2019 00:39:24 +0000
+Message-ID: <60349.patch.accfd7ca0832@nixpkgs.nixlore.dev>
 In-Reply-To: <60349@nixpkgs.nixlore.dev>
 References: <60349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60349/commits/e500bb84090ddca3e213f4d6ced1f1647be486d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60349/commits/accfd7ca0832dd7c3b4568f7835d2637910be99b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was never listed in doubles.nix! Not sure why?
 ---
- lib/systems/doubles.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/top-level/unix-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index c6877ebef0bc..ff071c182d4f 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -19,6 +19,8 @@ let
-     "x86_64-windows" "i686-windows"
- 
-     "wasm64-wasi" "wasm32-wasi"
-+
-+    "riscv32-linux" "riscv64-linux"
-   ];
- 
-   allParsed = map parse.mkSystemFromString all;
-@@ -36,6 +38,7 @@ in rec {
-   i686    = filterDoubles predicates.isi686;
-   x86_64  = filterDoubles predicates.isx86_64;
-   mips    = filterDoubles predicates.isMips;
-+  riscv   = filterDoubles predicates.isRiscV;
- 
-   cygwin  = filterDoubles predicates.isCygwin;
-   darwin  = filterDoubles predicates.isDarwin;
+diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+index 00edb7c09072..beb2a996a5ef 100644
+--- a/pkgs/top-level/unix-tools.nix
++++ b/pkgs/top-level/unix-tools.nix
+@@ -22,7 +22,7 @@ let
+     in runCommand "${cmd}-${version}" {
+       meta = {
+         priority = 10;
+-        platforms = map (n: { kernel.name = n; }) (attrNames providers);
++        platforms = lib.platforms.${stdenv.hostPlatform.parsed.kernel.name} or lib.platforms.all;
+       };
+       passthru = { inherit provider; };
+       preferLocalBuild = true;
