@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: fix cross-build
-Date: Sat, 27 Apr 2019 22:31:21 +0000
-Message-ID: <51842.c487324686@nixpkgs.nixlore.dev>
-In-Reply-To: <51842@nixpkgs.nixlore.dev>
-References: <51842@nixpkgs.nixlore.dev>
+Subject: Re: Emby license change, now proprietary
+Date: Sun, 28 Apr 2019 18:55:33 +0000
+Message-ID: <51832.c487406028@nixpkgs.nixlore.dev>
+In-Reply-To: <51832@nixpkgs.nixlore.dev>
+References: <51832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51842#issuecomment-487324686
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51832#issuecomment-487406028
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks very much — that gives me a much better place to start. I’ll look into this when I have a chance.
+Now that Jellyfin is packaged and has a module, I think it's safe to close this issue ^^
