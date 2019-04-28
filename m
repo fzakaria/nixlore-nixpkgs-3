@@ -1,15 +1,21 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monaco: init at unstable-2012-06-03
-Date: Sun, 28 Apr 2019 18:43:21 +0000
-Message-ID: <60359.closed.1556477001@nixpkgs.nixlore.dev>
-In-Reply-To: <60359@nixpkgs.nixlore.dev>
-References: <60359@nixpkgs.nixlore.dev>
+Subject: Re: libmtp error: Error getting friendlyname.
+Date: Sun, 28 Apr 2019 18:46:56 +0000
+Message-ID: <60384.c487405376@nixpkgs.nixlore.dev>
+In-Reply-To: <60384@nixpkgs.nixlore.dev>
+References: <60384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60359
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60384#issuecomment-487405376
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+>That is the files which are videos that you tried to copy, correct?
+
+ yes
+
+>If so that sounds like a pretty dangerous issue.
+
+why dangerous? i think since they are broken, it's not a big deal that i can't copy them. but i think it should be possible in general to copy even broken files
