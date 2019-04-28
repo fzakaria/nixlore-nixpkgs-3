@@ -1,28 +1,35 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update echoip, switch to buildGoModule
-Date: Sun, 28 Apr 2019 20:12:59 +0000
-Message-ID: <60386.rc279210347@nixpkgs.nixlore.dev>
-In-Reply-To: <60386.rc279209507@nixpkgs.nixlore.dev>
-References: <60386@nixpkgs.nixlore.dev> <60386.rc279209507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghq: 0.8.0 -> 0.10.2
+Date: Sun, 28 Apr 2019 20:24:35 +0000
+Message-ID: <60391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60386#discussion_r279210347
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60391
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
-> @@ -1,21 +1,17 @@
-> [...]
->    };
->  
-> -  goDeps = ./deps.nix;
-> -
-> -  outputs = [ "bin" "out" ];
-> +  modSha256 = "025p891klwpid5fw4z39fimgfkwgkcwqpn5276hflzdp1hfv35ly";
->  
->    postInstall = ''
+###### Motivation for this change
 
-What is the issue here?
-The only reason there was `out` output defined(originally) was to put `index.html` there. This PR does not modify that behavior.
+To use newer version of `ghq`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60391
+base-commit: f4e3ceed7fdaa98f55d05124ef64d2effbcca5d9
