@@ -1,16 +1,33 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "marenz2569" <marenz2569@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] staruml: fix dependency libexpat.so.1
-Date: Sun, 28 Apr 2019 15:08:38 +0000
-Message-ID: <60370.c487387799@nixpkgs.nixlore.dev>
-In-Reply-To: <60370@nixpkgs.nixlore.dev>
-References: <60370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Added support for python caldav package
+Date: Sun, 28 Apr 2019 15:09:20 +0000
+Message-ID: <60374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60370#issuecomment-487387799
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60374
+X-GitHub-Login: marenz2569
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also move `dpkg` to `nativeBuildInputs` please?
-It's only needed to unpack the source .deb
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60374
+base-commit: 36587a587ab191eddd868179d63c82cdd5dee21b
