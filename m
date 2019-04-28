@@ -1,34 +1,47 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calf: 0.90.0 -> 0.90.2
-Date: Sun, 28 Apr 2019 19:15:06 +0000
-Message-ID: <60389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calf: 0.90.0 -> 0.90.2
+Date: Sun, 28 Apr 2019 19:15:07 +0000
+Message-ID: <60389.patch.9cb3a30652d3@nixpkgs.nixlore.dev>
+In-Reply-To: <60389@nixpkgs.nixlore.dev>
+References: <60389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60389/commits/9cb3a30652d3b3679a13516565b8216c9d30266c
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/60383
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/calf/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60389
-base-commit: 5f14e83bd6b9ef1c83b035011267dd3d40278476
+diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
+index 94b43fc544ac..ba49682e7ead 100644
+--- a/pkgs/applications/audio/calf/default.nix
++++ b/pkgs/applications/audio/calf/default.nix
+@@ -3,21 +3,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "calf-${version}";
+-  version = "0.90.0";
++  version = "0.90.2";
+ 
+   src = fetchurl {
+     url = "https://calf-studio-gear.org/files/${name}.tar.gz";
+-    sha256 = "0dijv2j7vlp76l10s4v8gbav26ibaqk8s24ci74vrc398xy00cib";
++    sha256 = "0bn4j1klw2yfxz8clbmasaydifq25rdfsv0n6iisxrzcj1lx7sgh";
+   };
+ 
+-  patches = [
+-    # Fix memory leak in limiter
+-    # https://github.com/flathub/com.github.wwmm.pulseeffects/issues/12
+-    (fetchpatch {
+-      url = https://github.com/calf-studio-gear/calf/commit/7afdefc0d0489a6227fd10f15843d81dc82afd62.patch;
+-      sha256 = "056662iw6hp4ykwk4jyrzg5yarcn17ni97yc060y5kcnzy29ddg6";
+-    })
+-  ];
++  enableParallelBuilding = true;
+ 
+   buildInputs = [
+     cairo expat fftwSinglePrec fluidsynth glib gtk2 libjack2 ladspaH
