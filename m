@@ -1,34 +1,33 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gocode-gomod: 2019-02-12 -> 2019-03-27
-Date: Sun, 28 Apr 2019 18:26:32 +0000
-Message-ID: <60388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gocode-gomod: 2019-02-12 -> 2019-03-27
+Date: Sun, 28 Apr 2019 18:26:33 +0000
+Message-ID: <60388.patch.b60a8effbb39@nixpkgs.nixlore.dev>
+In-Reply-To: <60388@nixpkgs.nixlore.dev>
+References: <60388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60388/commits/b60a8effbb3926e29484ebb69eb0892292c7fcd6
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/gocode-gomod/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60388
-base-commit: 5f14e83bd6b9ef1c83b035011267dd3d40278476
+diff --git a/pkgs/development/tools/gocode-gomod/default.nix b/pkgs/development/tools/gocode-gomod/default.nix
+index 85e7c07b8cce..f93bd9d28c81 100644
+--- a/pkgs/development/tools/gocode-gomod/default.nix
++++ b/pkgs/development/tools/gocode-gomod/default.nix
+@@ -2,8 +2,8 @@
+ 
+ buildGoPackage rec {
+   name = "gocode-gomod-unstable-${version}";
+-  version = "2019-02-12";
+-  rev = "8cc90faaf4765d16de060350da41eadccc1a15d1";
++  version = "2019-03-27";
++  rev = "81059208699789f992bb4a4a3fedd734e335468d";
+ 
+   goPackagePath = "github.com/stamblerre/gocode";
+ 
