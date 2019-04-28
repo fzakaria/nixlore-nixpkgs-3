@@ -1,40 +1,34 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dep: 0.5.0 -> 0.5.1
-Date: Sun, 28 Apr 2019 18:26:12 +0000
-Message-ID: <60387.patch.9aa9ca6d2e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <60387@nixpkgs.nixlore.dev>
-References: <60387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocode-gomod: 2019-02-12 -> 2019-03-27
+Date: Sun, 28 Apr 2019 18:26:32 +0000
+Message-ID: <60388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60387/commits/9aa9ca6d2e0a2de0b853cec2701baa152a938fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60388
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upstream update
 
-diff --git a/pkgs/development/tools/dep/default.nix b/pkgs/development/tools/dep/default.nix
-index 283193a485cd..a486d786c374 100644
---- a/pkgs/development/tools/dep/default.nix
-+++ b/pkgs/development/tools/dep/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "dep-${version}";
--  version = "0.5.0";
-+  version = "0.5.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/golang/dep";
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "golang";
-     repo = "dep";
--    sha256 = "1p35995w2f8rp4cxhcwnhdv26ajx6gxx9pm2ijb5sjy2pwhw5c6j";
-+    sha256 = "1a5vq5v3ikg6iysbywxr5hcjnbv76nzhk50rd3iq3v2fnyq38dv2";
-   };
- 
-   buildFlagsArray = ("-ldflags=-s -w -X main.commitHash=${rev} -X main.version=${version}");
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60388
+base-commit: 5f14e83bd6b9ef1c83b035011267dd3d40278476
