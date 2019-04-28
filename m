@@ -1,34 +1,34 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "Christopher A. Williamson" <home@chrisaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] rambox-pro: init at 1.1.2
-Date: Sun, 28 Apr 2019 16:50:19 +0000
-Message-ID: <60380@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] Added myself to maintainer list
+Date: Sun, 28 Apr 2019 16:50:20 +0000
+Message-ID: <60380.patch.c3cbe0c91bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <60380@nixpkgs.nixlore.dev>
+References: <60380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380/commits/c3cbe0c91bd33cf4c7f84d7e1803490e9cd04b18
 X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I use Rambox Pro extensively for my communication needs and whilst open source Rambox is packaged - the pro variant is not. I'd like to address this.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60380
-base-commit: 7d558b2cdfe43f7bb90ee2f47890149181395d6f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 438349c6453e..39ded61cc093 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -925,6 +925,11 @@
+     github = "chris-martin";
+     name = "Chris Martin";
+   };
++  chrisaw = {
++    email = "home@chrisaw.com";
++    github = "cawilliamson";
++    name = "Christopher A. Williamson";
++  };
+   chrisjefferson = {
+     email = "chris@bubblescope.net";
+     github = "chrisjefferson";
