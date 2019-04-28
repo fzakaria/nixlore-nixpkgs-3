@@ -1,29 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carla: init at 2.0.0
-Date: Sun, 28 Apr 2019 16:36:13 +0000
-Message-ID: <60346.rc279202081@nixpkgs.nixlore.dev>
-In-Reply-To: <60346.patch.79b1a95200c9@nixpkgs.nixlore.dev>
-References: <60346@nixpkgs.nixlore.dev> <60346.patch.79b1a95200c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubicsdr: init at 0.2.5
+Date: Sun, 28 Apr 2019 16:38:22 +0000
+Message-ID: <60337.r231476385@nixpkgs.nixlore.dev>
+In-Reply-To: <60337@nixpkgs.nixlore.dev>
+References: <60337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60346#discussion_r279202081
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60337#pullrequestreview-231476385
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    file liblo alsaLib fluidsynth ffmpeg jack2 libpulseaudio libsndfile
-> +  ] ++ pythonPath
-> +    ++ optional withQt qtbase
-> +    ++ optional withGtk2 gtk2
-> +    ++ optional withGtk3 gtk3;
-> +
-> +  installPhase = ''
-> +    make PREFIX=$out install
+Approved.
 
-```
-installFlags = [ "PREFIX=$(out)" ];
-```
+I get the same OpenGL error, but it still works. Does the error disappear with the wxGTK update? Since it works, we could merge it independent of the wxGTK.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
