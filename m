@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 1password: Update SHA256
-Date: Mon, 29 Apr 2019 02:35:43 +0000
-Message-ID: <60316.merged.1556505343@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2019 02:35:46 +0000
+Message-ID: <60316.c487438396@nixpkgs.nixlore.dev>
 In-Reply-To: <60316@nixpkgs.nixlore.dev>
 References: <60316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60316#issuecomment-487438396
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862734670e7b362a12b75273e35f1bac97d39856.
+Thanks!
