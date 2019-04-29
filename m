@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kubernetes: Add preferredAddressTypes option to apiserver
-Date: Mon, 29 Apr 2019 15:57:16 +0000
-Message-ID: <57523.c487637513@nixpkgs.nixlore.dev>
-In-Reply-To: <57523@nixpkgs.nixlore.dev>
-References: <57523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad: fix #49089 by adding libraries files
+Date: Mon, 29 Apr 2019 16:39:45 +0000
+Message-ID: <57452.c487652754@nixpkgs.nixlore.dev>
+In-Reply-To: <57452@nixpkgs.nixlore.dev>
+References: <57452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57523#issuecomment-487637513
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57452#issuecomment-487652754
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, I would prefer to _get rid_ of all these NixOS options in favor of `*.extraOpts` -- we can add validations as needed in unexposed functions without increasing the number of options. There is some argument for retaining the options whose values we need to refer to from elsewhere in NixOS modules, but I don't think this is really the case here. I'm inclined to say that `extraOpts` should suffice in this case. any particular reason to prioritize this one specifically?
+I just successfully used this for a PCB.  It's a bit of a shame that we don't have 3D models without recompiling kicad, but at least we've got symbols and footprints now out of the box..
+
+@ThibautMarty I'd like to merge this soon.  Is there anything broken that I've missed?  We can do the 5.1.2 upgrade and documentation afterwards as well.
