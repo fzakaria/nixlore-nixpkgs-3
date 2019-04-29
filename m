@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] palemoon: 27.9.4 -> 28.2.1
-Date: Fri, 26 Apr 2019 08:28:40 +0000
-Message-ID: <51161.c486974086@nixpkgs.nixlore.dev>
-In-Reply-To: <51161@nixpkgs.nixlore.dev>
-References: <51161@nixpkgs.nixlore.dev>
+Subject: Re: bind: binaries missing in nix run vs nix-env
+Date: Mon, 29 Apr 2019 16:29:10 +0000
+Message-ID: <51522.c487649069@nixpkgs.nixlore.dev>
+In-Reply-To: <51522@nixpkgs.nixlore.dev>
+References: <51522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51161#issuecomment-486974086
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51522#issuecomment-487649069
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build palemoon 28.4.1 just fine on a machine with 8 threads and it was never using more than 8GB of RAM.
+Superseded by #56576?
