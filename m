@@ -1,29 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: rubygems 2.7.7 -> 3.0.3
-Date: Mon, 29 Apr 2019 16:40:25 +0000
-Message-ID: <60394.rc279443582@nixpkgs.nixlore.dev>
-In-Reply-To: <60394.rc279327808@nixpkgs.nixlore.dev>
-References: <60394@nixpkgs.nixlore.dev> <60394.rc279327808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtwebkit: fix path for libgdk-x11-2.0, it's in gtk2 apparently
+Date: Mon, 29 Apr 2019 16:41:07 +0000
+Message-ID: <60420.rc279443840@nixpkgs.nixlore.dev>
+In-Reply-To: <60420.patch.c29b17eecbeb@nixpkgs.nixlore.dev>
+References: <60420@nixpkgs.nixlore.dev> <60420.patch.c29b17eecbeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60394#discussion_r279443582
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60420#discussion_r279443840
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
-> +    sha256 = "0b6b9ads8522804xv8b8498gqwsv4qawv13f81kyc7g966y7lfmy";
-> +  };
-> +
-> +  patches = [
-> +    ./0001-add-post-extract-hook.patch
-> +    ./0002-binaries-with-env-shebang.patch
-> +    ./0003-gem-install-default-to-user.patch
+> diff --git a/pkgs/development/libraries/qt-4.x/4.8/dlopen-webkit-nsplugin.diff b/pkgs/development/libraries/qt-4.x/4.8/dlopen-webkit-nsplugin.diff
+> @@ -20,7 +20,7 @@ index 2fe69d1..b658e4a 100644
+>       // The code below has the same effect as this one:
+>       // Display *gdkDisplay = gdk_x11_display_get_xdisplay(gdk_display_get_default());
+>  -    QLibrary library(QLatin1String("libgdk-x11-2.0"), 0);
+> -+    QLibrary library(QLatin1String("@gdk_pixbuf@/lib/libgdk-x11-2.0"), 0);
+> ++    QLibrary library(QLatin1String("@gtk@/lib/libgdk-x11-2.0"), 0);
 
-To be fair I don't think we have a clear policy on that and it's probably not enforced consistently across nixpkgs.
+You should remove
 
-Patches should be cached by the binary cache so having them on a fork shouldn't really be a problem.
+https://github.com/NixOS/nixpkgs/blob/c29b17eecbeb0798ff3148c3a23978261f3348df/pkgs/development/libraries/qt-4.x/4.8/default.nix#L103
