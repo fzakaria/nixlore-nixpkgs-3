@@ -1,27 +1,26 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
-Date: Mon, 29 Apr 2019 15:23:01 +0000
-Message-ID: <60422.rc279412367@nixpkgs.nixlore.dev>
-In-Reply-To: <60422.rc279407159@nixpkgs.nixlore.dev>
-References: <60422@nixpkgs.nixlore.dev> <60422.rc279407159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termshark: init at 1.0.0
+Date: Mon, 29 Apr 2019 15:27:45 +0000
+Message-ID: <60417.rc279414700@nixpkgs.nixlore.dev>
+In-Reply-To: <60417.patch.1c10c6891975@nixpkgs.nixlore.dev>
+References: <60417@nixpkgs.nixlore.dev> <60417.patch.1c10c6891975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#discussion_r279412367
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60417#discussion_r279414700
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/device-tree.nix b/pkgs/os-specific/linux/device-tree.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +        outDtb=$out/$(realpath --relative-to "${base}" "$dtb")
-> +        mkdir -p "$(dirname "$outDtb")"
-> +        fdtoverlay -o "$outDtb" -i "$dtb" ${quotedDtbos};
-> +      done
-> +    '';
-> +  });
+> diff --git a/pkgs/tools/networking/termshark/default.nix b/pkgs/tools/networking/termshark/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchFromGitHub, buildGoModule }:
 > +
-> +  raspberryPiDtbs = stdenvNoCC.mkDerivation {
+> +buildGoModule rec {
+> +  pname = "termshark-${version}";
 
-I would probably put them in separate nix files in pkgs/os-specific/linux/overlays (or something like that), but I'd like a second opinion before I suggest you do that.
+If `name` is not set and `pname` is set, then set `name` to `${pname}-${version}`.
+
+```suggestion
+  pname = "termshark";
+```
