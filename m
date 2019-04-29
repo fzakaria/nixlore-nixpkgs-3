@@ -1,73 +1,29 @@
-From: "Albert Safin" <xzfcpw@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waifu2x-converter-cpp: init at 5.2.4
-Date: Mon, 29 Apr 2019 01:21:47 +0000
-Message-ID: <60399.patch.e8284c77c922@nixpkgs.nixlore.dev>
-In-Reply-To: <60399@nixpkgs.nixlore.dev>
-References: <60399@nixpkgs.nixlore.dev>
+Subject: Mate keybinding properties misses window management
+Date: Mon, 29 Apr 2019 01:36:22 +0000
+Message-ID: <60400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60399/commits/e8284c77c92240ee78533c06e6d98bf74dfd93a8
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60400
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../waifu2x-converter-cpp/default.nix         | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
+## Issue description
 
-diff --git a/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
-new file mode 100644
-index 000000000000..5537540382bf
---- /dev/null
-+++ b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
-@@ -0,0 +1,34 @@
-+{ cmake, fetchFromGitHub, opencv3, stdenv, opencl-headers
-+, cudaSupport ? false, cudatoolkit ? null
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "waifu2x-converter-cpp";
-+  version = "5.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "DeadSix27";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0r7xcjqbyaa20gsgmjj7645640g3nb2bn1pc1nlfplwlzjxmz213";
-+  };
-+
-+  patchPhase = ''
-+    # https://github.com/DeadSix27/waifu2x-converter-cpp/issues/123
-+    sed -i 's:{"PNG",  false},:{"PNG",  true},:' src/main.cpp
-+  '';
-+
-+  buildInputs = [
-+    opencv3 opencl-headers
-+  ] ++ stdenv.lib.optional cudaSupport cudatoolkit;
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = {
-+    description = "Improved fork of Waifu2X C++ using OpenCL and OpenCV";
-+    homepage = https://github.com/DeadSix27/waifu2x-converter-cpp;
-+    license = stdenv.lib.licenses.mit;
-+    maintainers = [ stdenv.lib.maintainers.xzfc ];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81eab30b55d0..30e94eea7052 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6342,6 +6342,8 @@ in
- 
-   vtun = callPackage ../tools/networking/vtun { };
- 
-+  waifu2x-converter-cpp = callPackage ../tools/graphics/waifu2x-converter-cpp { };
-+
-   wakatime = pythonPackages.callPackage ../tools/misc/wakatime { };
- 
-   weather = callPackage ../applications/misc/weather { };
+The mate keybinding properties does not include window management actions, provided by the marco (the mate window manager) package.
+![Screenshot from 2019-04-28 22-29-45](https://user-images.githubusercontent.com/1217934/56873028-b5dc3880-6a05-11e9-9142-a8d4fd935393.png)
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.9, NixOS, 19.09pre177249.dfd8f84aef1 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre177249.dfd8f84aef1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60400
