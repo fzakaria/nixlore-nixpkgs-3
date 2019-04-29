@@ -1,35 +1,62 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosh: upstream patch to fix w/newer clang/libcxx (c++17)
-Date: Mon, 29 Apr 2019 13:05:08 +0000
-Message-ID: <60419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosh: upstream patch to fix w/newer clang/libcxx (c++17)
+Date: Mon, 29 Apr 2019 13:05:09 +0000
+Message-ID: <60419.patch.208fbe20ad05@nixpkgs.nixlore.dev>
+In-Reply-To: <60419@nixpkgs.nixlore.dev>
+References: <60419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60419/commits/208fbe20ad05098d42457cb81b1cbddd67bd4509
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Remove special-casing no longer needed.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/mosh/default.nix | 12 ++++++++++--
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60419
-base-commit: a76e11a8c509f2db5871aced41b46077b66206a2
+diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+index 9f81e0d57211..98d2625aade9 100644
+--- a/pkgs/tools/networking/mosh/default.nix
++++ b/pkgs/tools/networking/mosh/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, zlib, protobuf, ncurses, pkgconfig
++{ lib, stdenv, fetchurl, fetchpatch, zlib, protobuf, ncurses, pkgconfig
+ , makeWrapper, perlPackages, openssl, autoreconfHook, openssh, bash-completion
+ , libutempter ? null, withUtempter ? stdenv.isLinux }:
+ 
+@@ -15,7 +15,15 @@ stdenv.mkDerivation rec {
+     ++ (with perlPackages; [ perl IOTty ])
+     ++ lib.optional withUtempter libutempter;
+ 
+-  patches = [ ./ssh_path.patch ./utempter_path.patch ];
++  patches = [
++    ./ssh_path.patch
++    ./utempter_path.patch
++    # Fix w/c++17, ::bind vs std::bind
++    (fetchpatch {
++      url = "https://github.com/mobile-shell/mosh/commit/e5f8a826ef9ff5da4cfce3bb8151f9526ec19db0.patch";
++      sha256 = "15518rb0r5w1zn4s6981bf1sz6ins6gpn2saizfzhmr13hw4gmhm";
++    })
++  ];
+   postPatch = ''
+     substituteInPlace scripts/mosh.pl \
+         --subst-var-by ssh "${openssh}/bin/ssh"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index daf9dd2a8b15..c290d549e792 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4486,9 +4486,7 @@ in
+     docbook-xsl = docbook_xsl;
+   };
+ 
+-  mosh = callPackage ../tools/networking/mosh {
+-    stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
+-  };
++  mosh = callPackage ../tools/networking/mosh { };
+ 
+   motuclient = callPackage ../applications/science/misc/motu-client { };
+ 
