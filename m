@@ -1,23 +1,15 @@
 From: "BenBals" <BenBals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GeoGebra: 472 -> 535
-Date: Mon, 29 Apr 2019 07:19:26 +0000
-Message-ID: <60272.rc279255456@nixpkgs.nixlore.dev>
-In-Reply-To: <60272.rc279043639@nixpkgs.nixlore.dev>
-References: <60272@nixpkgs.nixlore.dev> <60272.rc279043639@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2019 07:21:40 +0000
+Message-ID: <60272.c487474764@nixpkgs.nixlore.dev>
+In-Reply-To: <60272@nixpkgs.nixlore.dev>
+References: <60272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60272#discussion_r279255456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60272#issuecomment-487474764
 X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-> @@ -2,7 +2,7 @@
->  
->  stdenv.mkDerivation rec {
->    name = "geogebra-${version}";
-> -  version = "5-0-472-0";
-> +  version = "5-0-535-0";
-
-Jap, I updated it.
+@Ma27, any opinions on this?
