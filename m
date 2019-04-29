@@ -1,13 +1,13 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scriptcommunicator: init at 05.10
-Date: Sun, 28 Apr 2019 19:27:48 +0000
-Message-ID: <36747.rc279208669@nixpkgs.nixlore.dev>
-In-Reply-To: <36747.rc279207762@nixpkgs.nixlore.dev>
-References: <36747@nixpkgs.nixlore.dev> <36747.rc279207762@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2019 07:15:57 +0000
+Message-ID: <36747.rc279254775@nixpkgs.nixlore.dev>
+In-Reply-To: <36747.patch.477eac98482f@nixpkgs.nixlore.dev>
+References: <36747@nixpkgs.nixlore.dev> <36747.patch.477eac98482f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#discussion_r279208669
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#discussion_r279254775
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/scriptcommunicator/default.nix b/pkgs/tools/misc/scriptcommunicator/default.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +  '';
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share/scriptcommunicator,lib}
+> +  # we want QtDesigner available to create UI
+> +  propagatedBuildInputs = [ qttools ]; 
 > +
-> +    # Need to fix this - i don't populate with it for now.
-> +    #cp aardvarkI2cSpi/aardvark.so cheetahSpi/cheetah.so $out/lib/
-> +    cp -a ScriptEditor/apiFiles exampleScripts images templates test $out/share/scriptcommunicator
+> +  src = fetchFromGitHub {
+> +    owner = "szieke";
+> +    repo = "ScriptCommunicator_serial-terminal";
+> +    rev = "Release_05_10";
 
-Yeah, I noticed - it's rough...
-Sure, I'd be happy if you can confirm that the main functionality works.
-I'd change the commend to something like `# Cheetah and its wrapper are proprietary libraries and need special hardware`
+```suggestion
+    rev = "Release_${stdenv.lib.replaceStrings ["."] ["_"] version}";
+```
