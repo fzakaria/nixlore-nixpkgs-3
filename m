@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: add libsecret support
-Date: Mon, 29 Apr 2019 08:30:23 +0000
-Message-ID: <60327.c487491586@nixpkgs.nixlore.dev>
-In-Reply-To: <60327@nixpkgs.nixlore.dev>
-References: <60327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kexec: don't clobber existing kexec-loaded kernel
+Date: Mon, 29 Apr 2019 08:31:03 +0000
+Message-ID: <60237.rc279273882@nixpkgs.nixlore.dev>
+In-Reply-To: <60237.patch.6b6f25e92638@nixpkgs.nixlore.dev>
+References: <60237@nixpkgs.nixlore.dev> <60237.patch.6b6f25e92638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60327#issuecomment-487491586
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60237#discussion_r279273882
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! According to the reporter, `release-19.03` is also affected, so do we want to backport this?
+> diff --git a/nixos/modules/system/boot/kexec.nix b/nixos/modules/system/boot/kexec.nix
+> @@ -13,6 +13,9 @@
+>          path = [ pkgs.kexectools ];
+>          script =
+>            ''
+> +            # Don't load the current system profile if we already have a kernel loaded
+> +            [[ 1 = "$(</sys/kernel/kexec_loaded)" ]] && exit
+
+Not sure if that's important here, but the below uses `sh` style `if`s using `[ ]` instead of `bash` `[[ ]]`; you may want to use the same.
