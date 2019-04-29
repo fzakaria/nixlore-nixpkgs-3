@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: add libsecret support
-Date: Mon, 29 Apr 2019 06:57:13 +0000
-Message-ID: <60327.merged.1556521033@nixpkgs.nixlore.dev>
-In-Reply-To: <60327@nixpkgs.nixlore.dev>
-References: <60327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rambox-pro: init at 1.1.2
+Date: Mon, 29 Apr 2019 06:57:29 +0000
+Message-ID: <60380.rc279251226@nixpkgs.nixlore.dev>
+In-Reply-To: <60380.rc279217932@nixpkgs.nixlore.dev>
+References: <60380@nixpkgs.nixlore.dev> <60380.rc279217932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60327
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380#discussion_r279251226
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98922fecef2b52002745c258a4a4b78c3c52a24b.
+> diff --git a/pkgs/applications/networking/instant-messengers/rambox-pro/default.nix b/pkgs/applications/networking/instant-messengers/rambox-pro/default.nix
+> @@ -0,0 +1,46 @@
+> +{ autoPatchelfHook, electron, fetchurl, makeDesktopItem, makeWrapper, nodePackages, nss, stdenv, xdg_utils, xorg }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "rambox-pro-${version}";
+
+Ok, I've addressed this one. Thanks! :)
