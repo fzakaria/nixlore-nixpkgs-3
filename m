@@ -1,26 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termshark: init at 1.0.0
-Date: Mon, 29 Apr 2019 15:27:45 +0000
-Message-ID: <60417.rc279414700@nixpkgs.nixlore.dev>
-In-Reply-To: <60417.patch.1c10c6891975@nixpkgs.nixlore.dev>
-References: <60417@nixpkgs.nixlore.dev> <60417.patch.1c10c6891975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: fix control-plane-online prestart dependency
+Date: Mon, 29 Apr 2019 15:28:45 +0000
+Message-ID: <60415.c487626275@nixpkgs.nixlore.dev>
+In-Reply-To: <60415@nixpkgs.nixlore.dev>
+References: <60415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60417#discussion_r279414700
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60415#issuecomment-487626275
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/termshark/default.nix b/pkgs/tools/networking/termshark/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub, buildGoModule }:
-> +
-> +buildGoModule rec {
-> +  pname = "termshark-${version}";
+OK, discussed this out-of-band. My concern was that we left a defective kubeconfig in place, but that's not the case, since the defective one, generated just for this unit, no longer exists. I missed that line. Good!
 
-If `name` is not set and `pname` is set, then set `name` to `${pname}-${version}`.
-
-```suggestion
-  pname = "termshark";
-```
+Another thing we discussed, tangential to the issue at hand, is that both curl and kubectl of healthz is in fact insufficient to determine whether the control plane is up, since it's possible for several components to be missing. Should be fixed later.
