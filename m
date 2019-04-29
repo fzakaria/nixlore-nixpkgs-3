@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-control-center: look up keyboard shortcuts in system data dirs
-Date: Mon, 29 Apr 2019 02:10:28 +0000
-Message-ID: <60401.c487436139@nixpkgs.nixlore.dev>
-In-Reply-To: <60401@nixpkgs.nixlore.dev>
-References: <60401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 1password: Update SHA256
+Date: Mon, 29 Apr 2019 02:16:43 +0000
+Message-ID: <60316.c487436651@nixpkgs.nixlore.dev>
+In-Reply-To: <60316@nixpkgs.nixlore.dev>
+References: <60316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60401#issuecomment-487436139
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60316#issuecomment-487436651
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch has been submitted upstream: https://github.com/mate-desktop/mate-control-center/pull/434
+Thanks for computing that! I was still seeing the old signature on my machines. I've amended my commit to keep history clean, and will update the PR text as well.
