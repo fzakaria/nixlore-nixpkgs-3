@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cli-helpers: 1.1.0 -> 1.2.0
-Date: Mon, 29 Apr 2019 16:08:21 +0000
-Message-ID: <59647.merged.1556554101@nixpkgs.nixlore.dev>
-In-Reply-To: <59647@nixpkgs.nixlore.dev>
-References: <59647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tup: Let tup passthrough NIX_* env vars
+Date: Mon, 29 Apr 2019 16:38:38 +0000
+Message-ID: <60016.c487652380@nixpkgs.nixlore.dev>
+In-Reply-To: <60016@nixpkgs.nixlore.dev>
+References: <60016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59647
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60016#issuecomment-487652380
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14ee8fefd7e5cb11d3e429e48a8f1c71f7ff9be9.
+FYI, you can use `NIX_CC_WRAPPER_${stdenv.cc.infixSalt}_TARGET_HOST` for it to be platform-agnostic.
