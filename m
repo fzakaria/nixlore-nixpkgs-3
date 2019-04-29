@@ -1,15 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.7.13 -> 0.8.1
-Date: Mon, 29 Apr 2019 17:42:53 +0000
-Message-ID: <60412.c487675582@nixpkgs.nixlore.dev>
-In-Reply-To: <60412@nixpkgs.nixlore.dev>
-References: <60412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
+Date: Mon, 29 Apr 2019 17:51:16 +0000
+Message-ID: <60423.c487678630@nixpkgs.nixlore.dev>
+In-Reply-To: <60423@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60412#issuecomment-487675582
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#issuecomment-487678630
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tilt
+This is not a source build, so it does the same thing as `vscode`. Would be nice to deduplicate this with the original as much as possible.
+
+cc @eadwu 
+
+> Should the target branch be staging?
+
+Definitely no. There is no mass rebuild here, so this goes to master.
