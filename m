@@ -1,19 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "marenz2569" <marenz2569@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kexec: don't clobber existing kexec-loaded kernel
-Date: Mon, 29 Apr 2019 08:33:13 +0000
-Message-ID: <60237.r231560909@nixpkgs.nixlore.dev>
-In-Reply-To: <60237@nixpkgs.nixlore.dev>
-References: <60237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added support for python caldav package
+Date: Mon, 29 Apr 2019 08:52:00 +0000
+Message-ID: <60374.c487503868@nixpkgs.nixlore.dev>
+In-Reply-To: <60374@nixpkgs.nixlore.dev>
+References: <60374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60237#pullrequestreview-231560909
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60374#issuecomment-487503868
+X-GitHub-Login: marenz2569
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This change is very welcome; I did not even know until now that `systemctl kexec` on NixOS had thrown away all the kernels I had manually loaded with `kexec -l` before!
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+@Infinisil I made all the requested changes.
