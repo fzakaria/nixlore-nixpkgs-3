@@ -1,17 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: init at 5.2.4
-Date: Mon, 29 Apr 2019 20:14:57 +0000
-Message-ID: <60399.r231876228@nixpkgs.nixlore.dev>
-In-Reply-To: <60399@nixpkgs.nixlore.dev>
-References: <60399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kexec: don't clobber existing kexec-loaded kernel
+Date: Mon, 29 Apr 2019 20:32:58 +0000
+Message-ID: <60237.rc279527531@nixpkgs.nixlore.dev>
+In-Reply-To: <60237.rc279274267@nixpkgs.nixlore.dev>
+References: <60237@nixpkgs.nixlore.dev> <60237.rc279274267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60399#pullrequestreview-231876228
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60237#discussion_r279527531
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/boot/kexec.nix b/nixos/modules/system/boot/kexec.nix
+> @@ -13,6 +13,9 @@
+>          path = [ pkgs.kexectools ];
+>          script =
+>            ''
+> +            # Don't load the current system profile if we already have a kernel loaded
+> +            [[ 1 = "$(</sys/kernel/kexec_loaded)" ]] && exit
 
-Minor changes, otherwise LGTM
+I was thinking just stdout, so that it appears in `journalctl`.
