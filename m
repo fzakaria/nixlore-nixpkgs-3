@@ -1,20 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sway 1.1 and swaybg
-Date: Mon, 29 Apr 2019 19:18:42 +0000
-Message-ID: <60434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: 1.3.0 -> 2.0.7
+Date: Mon, 29 Apr 2019 19:29:52 +0000
+Message-ID: <60398.merged.1556566192@nixpkgs.nixlore.dev>
+In-Reply-To: <60398@nixpkgs.nixlore.dev>
+References: <60398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60434
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60398
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to this thread https://github.com/swaywm/sway/issues/3861, sway 1.1 will be messaging soon. One of the changes has been that swaybg will now be a standalone project but they have specified that unlike the other standalone projects, sway will depend upon swaybg.
-I have attempted to package swaybg on the nixpkgs-wayland overlay (https://github.com/colemickens/nixpkgs-wayland/pull/142) though we are wondering what the best way to package the dependency relation between the projects is. 
-Would be good to see if anyone has any ideas.
-
-@primeos @colemickens
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60434
+Merged into master as c5fa0214e9d93824211096e45e41fed5882613cd.
