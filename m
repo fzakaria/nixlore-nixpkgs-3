@@ -1,33 +1,40 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timemachine: 0.3.1 -> 0.3.3
-Date: Mon, 29 Apr 2019 21:59:38 +0000
-Message-ID: <60441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timemachine: 0.3.1 -> 0.3.3
+Date: Mon, 29 Apr 2019 21:59:39 +0000
+Message-ID: <60441.patch.80205ffac9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <60441@nixpkgs.nixlore.dev>
+References: <60441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60441/commits/80205ffac9caf870eaaf52821b08b02667422054
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/timemachine/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60441
-base-commit: 99e1612caca45cef2d5fc350579c18719d7976bd
+diff --git a/pkgs/applications/audio/timemachine/default.nix b/pkgs/applications/audio/timemachine/default.nix
+index 643f50752985..8c7ed20e7482 100644
+--- a/pkgs/applications/audio/timemachine/default.nix
++++ b/pkgs/applications/audio/timemachine/default.nix
+@@ -3,13 +3,13 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "timemachine-${version}";
+-  version = "0.3.1";
++  pname = "timemachine";
++  version = "0.3.3";
+   src = fetchFromGitHub {
+     owner = "swh";
+     repo = "timemachine";
+-    rev = "1966d8524d4e4c47c525473bab3b010a168adc98";
+-    sha256 = "0w5alysixnvlkfl79wf7vs5wsw2vgxl3gqxxcm0zbmhjdpmjpcal";
++    rev = "v${version}";
++    sha256 = "1jsvd29wiqigxyqxl2xjklla11fwyjy68vqivcnlr9f2af4ylym8";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
