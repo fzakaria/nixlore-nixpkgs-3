@@ -1,34 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.97.0 -> 0.98.0
-Date: Mon, 29 Apr 2019 02:22:01 +0000
-Message-ID: <60403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: 0.97.0 -> 0.98.0
+Date: Mon, 29 Apr 2019 02:22:02 +0000
+Message-ID: <60403.patch.f160eb05523f@nixpkgs.nixlore.dev>
+In-Reply-To: <60403@nixpkgs.nixlore.dev>
+References: <60403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60403/commits/f160eb05523ffb8c4b4d654e89431c68c83f3834
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/facebook/flow/releases/tag/v0.98.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/flow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60403
-base-commit: 2c71b340910d140f4fcdf0f8cf23d213dc173eea
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 5e3b001b6a08..8ab655bc4bd3 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flow";
+-  version = "0.97.0";
++  version = "0.98.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "facebook";
+     repo   = "flow";
+     rev    = "refs/tags/v${version}";
+-    sha256 = "1y6mdm7ph9k3vv8n8hzxr3rqa6bfkh4yn9bcxb7qq67v08dlvx6r";
++    sha256 = "13ry3bmgm3xy24kasx843dwd1nsv7nyd174696iaz2c64z46bbfm";
+   };
+ 
+   installPhase = ''
