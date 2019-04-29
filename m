@@ -1,19 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "monsieurp" <monsieurp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: fix control-plane-online prestart dependency
-Date: Mon, 29 Apr 2019 14:37:02 +0000
-Message-ID: <60415.c487605386@nixpkgs.nixlore.dev>
-In-Reply-To: <60415@nixpkgs.nixlore.dev>
-References: <60415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-xpanes: init at 4.1.0
+Date: Mon, 29 Apr 2019 14:38:44 +0000
+Message-ID: <60390.rc279392410@nixpkgs.nixlore.dev>
+In-Reply-To: <60390.rc279332505@nixpkgs.nixlore.dev>
+References: <60390@nixpkgs.nixlore.dev> <60390.rc279332505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60415#issuecomment-487605386
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60390#discussion_r279392410
+X-GitHub-Login: monsieurp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #60358, right?
+> diff --git a/pkgs/tools/misc/tmux-xpanes/default.nix b/pkgs/tools/misc/tmux-xpanes/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "tmux-xpanes";
+> +  version = "4.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "greymd";
+> +    repo = "${pname}";
+> +    rev = "v${version}";
 
-> The kubeconfig provided to the kubernetes-control-plane-online.service is invalid.
-
-Um, is this okay though?
+fixed!
