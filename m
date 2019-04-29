@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.7.13 -> 0.8.1
-Date: Mon, 29 Apr 2019 18:42:41 +0000
-Message-ID: <60412.merged.1556563361@nixpkgs.nixlore.dev>
-In-Reply-To: <60412@nixpkgs.nixlore.dev>
-References: <60412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 33.0.0 -> 33.1.0
+Date: Mon, 29 Apr 2019 18:57:21 +0000
+Message-ID: <60315.merged.1556564241@nixpkgs.nixlore.dev>
+In-Reply-To: <60315@nixpkgs.nixlore.dev>
+References: <60315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60412
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60315
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82cc827f662b6828ab8107d33285494fd0c01334.
+Merged into master as 3f6c29d79e1eae101b3ff174ff46a28938248051.
