@@ -1,17 +1,24 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: reserve attribute name
-Date: Mon, 29 Apr 2019 10:52:29 +0000
-Message-ID: <60268.c487535874@nixpkgs.nixlore.dev>
-In-Reply-To: <60268@nixpkgs.nixlore.dev>
-References: <60268@nixpkgs.nixlore.dev>
+Subject: Blueman should have a NixOS module service
+Date: Mon, 29 Apr 2019 10:59:45 +0000
+Message-ID: <60413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60268#issuecomment-487535874
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60413
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would adding a package named lorri-unstable (alpha/beta) be a solution?
+## Issue description
 
-I don’t think that makes any sense. We’ll push lorri into nixpkgs once we think it’s stable enough, until then people can go to the project page, installing it is just a simple `nix-env -i`.
+Blueman package cannot just be used from when installing it from user. It is expected to be an OS level service. See: https://github.com/rycee/home-manager/issues/84
+
+We should have a NixOS module for it: `services.blueman.enable = true;`.
+
+### Steps to reproduce
+
+Try installing blueman using nix-env and then run `blueman-applet`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60413
