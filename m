@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "evhan" <evhan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects: fix functionality for non-GNOME environments
-Date: Sun, 28 Apr 2019 17:59:04 +0000
-Message-ID: <53857.closed.1556474344@nixpkgs.nixlore.dev>
-In-Reply-To: <53857@nixpkgs.nixlore.dev>
-References: <53857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugarit: fix build by using chicken-4.x
+Date: Mon, 29 Apr 2019 09:14:12 +0000
+Message-ID: <53854.c487510528@nixpkgs.nixlore.dev>
+In-Reply-To: <53854@nixpkgs.nixlore.dev>
+References: <53854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53857
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53854#issuecomment-487510528
+X-GitHub-Login: evhan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased and simplified slightly, still tests OK. Any thoughts on this?
