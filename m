@@ -1,27 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
-Date: Mon, 29 Apr 2019 15:13:04 +0000
-Message-ID: <60422.rc279407910@nixpkgs.nixlore.dev>
-In-Reply-To: <60422.rc279407159@nixpkgs.nixlore.dev>
-References: <60422@nixpkgs.nixlore.dev> <60422.rc279407159@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox source and extension pack download site down
+Date: Mon, 29 Apr 2019 15:19:09 +0000
+Message-ID: <60350.c487622399@nixpkgs.nixlore.dev>
+In-Reply-To: <60350@nixpkgs.nixlore.dev>
+References: <60350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#discussion_r279407910
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60350#issuecomment-487622399
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/device-tree.nix b/pkgs/os-specific/linux/device-tree.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +        outDtb=$out/$(realpath --relative-to "${base}" "$dtb")
-> +        mkdir -p "$(dirname "$outDtb")"
-> +        fdtoverlay -o "$outDtb" -i "$dtb" ${quotedDtbos};
-> +      done
-> +    '';
-> +  });
-> +
-> +  raspberryPiDtbs = stdenvNoCC.mkDerivation {
-
-Nope, I'm not at all sure. Where would you suggest they go?
+Ok, they've fixed the certificate, this issue can be closed.
