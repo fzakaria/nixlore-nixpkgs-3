@@ -1,16 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
-Date: Sun, 28 Apr 2019 22:22:12 +0000
-Message-ID: <54582.c487420463@nixpkgs.nixlore.dev>
-In-Reply-To: <54582@nixpkgs.nixlore.dev>
-References: <54582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p11-kit: 0.23.14 -> 0.23.15
+Date: Mon, 29 Apr 2019 19:30:41 +0000
+Message-ID: <54750.r231859462@nixpkgs.nixlore.dev>
+In-Reply-To: <54750@nixpkgs.nixlore.dev>
+References: <54750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-487420463
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54750#pullrequestreview-231859462
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aforementioned RubyGems upgrade is #60394. After that's merged, this is
-good to go from my PoV.
+Approved.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
