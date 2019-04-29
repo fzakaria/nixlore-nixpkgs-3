@@ -1,35 +1,33 @@
-From: "reallynasty" <reallynasty@users.noreply.github.com>
+From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Teamviewer cannot be linked to an account
-Date: Mon, 29 Apr 2019 09:59:55 +0000
-Message-ID: <60411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilt: 0.7.13 -> 0.8.1
+Date: Mon, 29 Apr 2019 10:26:39 +0000
+Message-ID: <60412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60411
-X-GitHub-Login: reallynasty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60412
+X-GitHub-Login: anton-dessiatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-While the software installs correctly and starts, it always sais "Not ready, please check your connectivity", and doesn't allow be to link it with my TeamViewer account.
+###### Things done
 
-### Steps to reproduce
-
-nix run nixpkgs.teamviewer -c teamviewer
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.172361.cf3e277dd0b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172361.cf3e277dd0b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60411
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60412
+base-commit: 535c38dd7330a152cf56407602f8a2305f374bb8
