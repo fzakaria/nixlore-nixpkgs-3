@@ -1,37 +1,73 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waifu2x-converter-cpp: init at 5.2.4
-Date: Mon, 29 Apr 2019 01:21:46 +0000
-Message-ID: <60399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waifu2x-converter-cpp: init at 5.2.4
+Date: Mon, 29 Apr 2019 01:21:47 +0000
+Message-ID: <60399.patch.e8284c77c922@nixpkgs.nixlore.dev>
+In-Reply-To: <60399@nixpkgs.nixlore.dev>
+References: <60399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60399/commits/e8284c77c92240ee78533c06e6d98bf74dfd93a8
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add waifu2x-converter-cpp, an anime image superresolution tool.
-Tested on NVIDIA CUDA, and CPU. Not tested on OpenCL/AMDGPU.
-Previous PR: #50398.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../waifu2x-converter-cpp/default.nix         | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60399
-base-commit: f95a6c4f3c17b06a480b14e0389b5235b9bdac77
+diff --git a/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
+new file mode 100644
+index 000000000000..5537540382bf
+--- /dev/null
++++ b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
+@@ -0,0 +1,34 @@
++{ cmake, fetchFromGitHub, opencv3, stdenv, opencl-headers
++, cudaSupport ? false, cudatoolkit ? null
++}:
++
++stdenv.mkDerivation rec {
++  pname = "waifu2x-converter-cpp";
++  version = "5.2.4";
++
++  src = fetchFromGitHub {
++    owner = "DeadSix27";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0r7xcjqbyaa20gsgmjj7645640g3nb2bn1pc1nlfplwlzjxmz213";
++  };
++
++  patchPhase = ''
++    # https://github.com/DeadSix27/waifu2x-converter-cpp/issues/123
++    sed -i 's:{"PNG",  false},:{"PNG",  true},:' src/main.cpp
++  '';
++
++  buildInputs = [
++    opencv3 opencl-headers
++  ] ++ stdenv.lib.optional cudaSupport cudatoolkit;
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = {
++    description = "Improved fork of Waifu2X C++ using OpenCL and OpenCV";
++    homepage = https://github.com/DeadSix27/waifu2x-converter-cpp;
++    license = stdenv.lib.licenses.mit;
++    maintainers = [ stdenv.lib.maintainers.xzfc ];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81eab30b55d0..30e94eea7052 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6342,6 +6342,8 @@ in
+ 
+   vtun = callPackage ../tools/networking/vtun { };
+ 
++  waifu2x-converter-cpp = callPackage ../tools/graphics/waifu2x-converter-cpp { };
++
+   wakatime = pythonPackages.callPackage ../tools/misc/wakatime { };
+ 
+   weather = callPackage ../applications/misc/weather { };
