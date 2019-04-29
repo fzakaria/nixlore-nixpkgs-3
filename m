@@ -1,62 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosh: upstream patch to fix w/newer clang/libcxx (c++17)
-Date: Mon, 29 Apr 2019 13:05:09 +0000
-Message-ID: <60419.patch.208fbe20ad05@nixpkgs.nixlore.dev>
-In-Reply-To: <60419@nixpkgs.nixlore.dev>
-References: <60419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qtwebkit: fix path for libgdk-x11-2.0, it's in gtk2 apparently
+Date: Mon, 29 Apr 2019 13:12:23 +0000
+Message-ID: <60420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60419/commits/208fbe20ad05098d42457cb81b1cbddd67bd4509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60420
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove special-casing no longer needed.
----
- pkgs/tools/networking/mosh/default.nix | 12 ++++++++++--
- pkgs/top-level/all-packages.nix        |  4 +---
- 2 files changed, 11 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-index 9f81e0d57211..98d2625aade9 100644
---- a/pkgs/tools/networking/mosh/default.nix
-+++ b/pkgs/tools/networking/mosh/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, zlib, protobuf, ncurses, pkgconfig
-+{ lib, stdenv, fetchurl, fetchpatch, zlib, protobuf, ncurses, pkgconfig
- , makeWrapper, perlPackages, openssl, autoreconfHook, openssh, bash-completion
- , libutempter ? null, withUtempter ? stdenv.isLinux }:
- 
-@@ -15,7 +15,15 @@ stdenv.mkDerivation rec {
-     ++ (with perlPackages; [ perl IOTty ])
-     ++ lib.optional withUtempter libutempter;
- 
--  patches = [ ./ssh_path.patch ./utempter_path.patch ];
-+  patches = [
-+    ./ssh_path.patch
-+    ./utempter_path.patch
-+    # Fix w/c++17, ::bind vs std::bind
-+    (fetchpatch {
-+      url = "https://github.com/mobile-shell/mosh/commit/e5f8a826ef9ff5da4cfce3bb8151f9526ec19db0.patch";
-+      sha256 = "15518rb0r5w1zn4s6981bf1sz6ins6gpn2saizfzhmr13hw4gmhm";
-+    })
-+  ];
-   postPatch = ''
-     substituteInPlace scripts/mosh.pl \
-         --subst-var-by ssh "${openssh}/bin/ssh"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index daf9dd2a8b15..c290d549e792 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4486,9 +4486,7 @@ in
-     docbook-xsl = docbook_xsl;
-   };
- 
--  mosh = callPackage ../tools/networking/mosh {
--    stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
--  };
-+  mosh = callPackage ../tools/networking/mosh { };
- 
-   motuclient = callPackage ../applications/science/misc/motu-client { };
- 
+This seems like it would cause breakage as-is, but was looking
+for libgdk-x11-2.0 for something else and noticed that it apparently
+is not from `gdk_pixbuf` but from `gtk2`?
+
+Not sure if this changed for some reason, but seems strange
+to bake into the library a path to a file that doesn't exist o:).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60420
+base-commit: 1003fd58fb7cd436a30be521f6748dfaf22fbf1c
