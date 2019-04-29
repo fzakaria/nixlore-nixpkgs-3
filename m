@@ -1,53 +1,55 @@
-From: "phi-gamma" <phi-gamma@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29=E2=80=A631}?=
-Date: Mon, 29 Apr 2019 11:01:47 +0000
-Message-ID: <60414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kubernetes: fix control-plane-online prestart dependency
+Date: Mon, 29 Apr 2019 11:24:07 +0000
+Message-ID: <60415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414
-X-GitHub-Login: phi-gamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60415
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
 
-Affected package: *mutt*.
-The affected system is nixpkgs on Fedora 29 (Linux 5.0.9-200.fc29.x86_64).
+###### Motivation for this change
+This fixes a startup problem in the kubernetes module caused by some changes to the kubectl behavior introduced in version >=1.13.5.
 
-The problem manifests itself by Mutt not displaying properly encoded
-UTF-8 text.
+The kubeconfig provided to the kubernetes-control-plane-online.service is invalid.
+However, the apiserver /healthz endpoint can be accessed without auth so it's simpler to just use curl for that.
 
-Bisection identifies this commit as the culprit:
+Related discussion can be found in #56789.
 
-    $ git bisect good
-    d966f31f23b5cb37c0e6bd8553f8503c0465f205 is the first bad commit
-    commit d966f31f23b5cb37c0e6bd8553f8503c0465f205
-    Author: Jörg Thalheim <joerg@thalheim.io>
-    Date:   Tue Jan 22 22:08:44 2019 +0000
+cc @calbrecht @srhb
 
-        glibc: add support for C.utf-8
+Tests run clean locally:
+```
+nix-build nixos/release.nix \
+-A tests.kubernetes.dns.singlenode \
+-A tests.kubernetes.dns.multinode \
+-A tests.kubernetes.rbac.singlenode \
+-A tests.kubernetes.rbac.multinode
 
-    :040000 040000 99a9210dc0a37d097ca21f065780a715ba23c82a cf56ff55d0098e818517560fd85a51ab311187a5 Mpkgs
+/nix/store/5vjb7wyzhxls1nmm5vgj6bvbi4kbx5ls-vm-test-run-kubernetes-dns-singlenode
+/nix/store/38yfrsmrahp83p7h5zg76qiphjjb51jz-vm-test-run-kubernetes-dns-multinode
+/nix/store/jqa7yq08i4yxsqayix9dfdy1qjv0x2vm-vm-test-run-kubernetes-rbac-singlenode
+/nix/store/mmxswlv5clz5ac0q2h5wssbnzlak4vbn-vm-test-run-kubernetes-rbac-multinode
+```
+###### Things done
 
-Mutt up to that point handles UTF-8 just fine.
-
-### Steps to reproduce
-
-Install mutt via nix-env and run it in xterm under en_US.utf8 locale.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-    - system: `"x86_64-linux"`
-    - host os: `Linux 5.0.5-200.fc29.x86_64, Fedora, 29 (Twenty Nine)`
-    - multi-user?: `no`
-    - sandbox: `no`
-    - version: `nix-env (Nix) 2.1.3`
-    - channels(philipp): `"nixpkgs-18.09.1594.1a4498d1328"`
-    - nixpkgs: `/home/philipp/.nix-defexpr/channels/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60414
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60415
+base-commit: 51af10359324102d92b5cfef2d89ce994dee8c5e
