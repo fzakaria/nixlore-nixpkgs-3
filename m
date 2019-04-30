@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2_proxy: 20180325 -> 3.2.0
-Date: Tue, 30 Apr 2019 17:25:58 +0000
-Message-ID: <60233.c488041216@nixpkgs.nixlore.dev>
-In-Reply-To: <60233@nixpkgs.nixlore.dev>
-References: <60233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerApp: don't execute postBuild twice
+Date: Tue, 30 Apr 2019 17:32:01 +0000
+Message-ID: <60502.c488043180@nixpkgs.nixlore.dev>
+In-Reply-To: <60502@nixpkgs.nixlore.dev>
+References: <60502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60233#issuecomment-488041216
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60502#issuecomment-488043180
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam done
+maybe I'm stupid, but where is the second (not removed) execution of postBuild?
