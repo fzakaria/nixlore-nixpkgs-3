@@ -1,15 +1,27 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fllog: 1.2.5 -> 1.2.6
-Date: Tue, 30 Apr 2019 23:37:17 +0000
-Message-ID: <60531.merged.1556667437@nixpkgs.nixlore.dev>
-In-Reply-To: <60531@nixpkgs.nixlore.dev>
-References: <60531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: configurable system-wide malloc
+Date: Tue, 30 Apr 2019 23:42:37 +0000
+Message-ID: <60187.rc279975907@nixpkgs.nixlore.dev>
+In-Reply-To: <60187.patch.a84be28270fe@nixpkgs.nixlore.dev>
+References: <60187@nixpkgs.nixlore.dev> <60187.patch.a84be28270fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60187#discussion_r279975907
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06041661f88478e6ff67821819ab8803a5c67e16.
+> diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    rec {
+> +      preferLocalBuild = true;
+> +      allowSubstitutes = false;
+> +      origLibPath = providerConf.libPath;
+> +      libName = baseNameOf origLibPath;
+> +    }
+> +    ''
+> +    mkdir -p $out/lib
+
+please indent
