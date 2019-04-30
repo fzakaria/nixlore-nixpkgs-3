@@ -1,19 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-control-center: look up keyboard shortcuts in system data dirs
-Date: Tue, 30 Apr 2019 22:45:48 +0000
-Message-ID: <60401.r232441568@nixpkgs.nixlore.dev>
-In-Reply-To: <60401@nixpkgs.nixlore.dev>
-References: <60401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: init at 1.7.0
+Date: Tue, 30 Apr 2019 22:46:54 +0000
+Message-ID: <60519.rc279964639@nixpkgs.nixlore.dev>
+In-Reply-To: <60519.patch.d74e02bd801f@nixpkgs.nixlore.dev>
+References: <60519@nixpkgs.nixlore.dev> <60519.patch.d74e02bd801f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60401#pullrequestreview-232441568
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60519#discussion_r279964639
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      scripts=['scripts/ssh-audit'],
+> +      url='${meta.homepage}',
+> +      version='${version}',
+> +    )
+> +  '';
+> +
+> +  meta = {
+> +    description = "tool for ssh server auditing";
 
-LGTM, however I'm not sure if `patch-diff.githubusercontent.com` is a stable source.
+> Don’t include a period at the end. Don’t include newline characters. Capitalise the first character. For brevity, don’t repeat the name of package — just describe what it does.
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Please capitalise the first character.
