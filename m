@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Interactions of `restartIfChanged, reloadIfChanged, stopIfChanged` is fragile
-Date: Tue, 23 Apr 2019 08:33:20 +0000
-Message-ID: <49528.c485698146@nixpkgs.nixlore.dev>
-In-Reply-To: <49528@nixpkgs.nixlore.dev>
-References: <49528@nixpkgs.nixlore.dev>
+Subject: Re: KiCAD 5 missing modules
+Date: Tue, 30 Apr 2019 15:41:15 +0000
+Message-ID: <49089.c488003341@nixpkgs.nixlore.dev>
+In-Reply-To: <49089@nixpkgs.nixlore.dev>
+References: <49089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-485698146
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49089#issuecomment-488003341
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @edolstra as he has written most of the activation logic.  I still very much would like to see it fixed. Also happy to help with implementing. Just need feedback whether I am on the right track and not missing any edge cases.
+Mostly fixed by #57452.  Symbols and footprints are now included, and the variables point to the correct location.  We don't have the 3D models by default as they're five gigabytes, for that you need to use the `kicad-with-packages3d` derivation (which unfortunately means recompiling kicad for now).
