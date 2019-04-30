@@ -1,17 +1,26 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: rubygems 2.7.7 -> 3.0.3
-Date: Tue, 30 Apr 2019 09:55:15 +0000
-Message-ID: <60394.c487893549@nixpkgs.nixlore.dev>
-In-Reply-To: <60394@nixpkgs.nixlore.dev>
-References: <60394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
+Date: Tue, 30 Apr 2019 10:07:44 +0000
+Message-ID: <60422.rc279690706@nixpkgs.nixlore.dev>
+In-Reply-To: <60422.rc279574373@nixpkgs.nixlore.dev>
+References: <60422@nixpkgs.nixlore.dev> <60422.rc279574373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60394#issuecomment-487893549
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#discussion_r279690706
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais if the patches don't apply cleanly on the new branch then it's a bit easier to create a new branch and rebase the patches onto upstream's release in my experience. Assuming that the maintainer has access to the fork.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -75,9 +75,8 @@ addEntry() {
+>  
+>      copyToKernelsDir "$path/kernel"; kernel=$result
+>      copyToKernelsDir "$path/initrd"; initrd=$result
+> -    # XXX UGLY: maybe the system config should have a top-level "dtbs" entry?
+> -    dtbDir=$(readlink -m "$path/kernel/../dtbs")
+> -    if [ -d "$dtbDir" ]; then
+> +    dtbDir=$(readlink -m "$path/dtbs")
+> +    if [ -e "$dtbDir" ]; then
 
-Since you are the maintainer in that case, I think the minimum would be for you to get access to the fork, or relocate the fork in a good location. And if you prefer to inline the patches inside of nixpkgs then I'm happy to defer to your opinion as well.
+Initially I had planned that this might be a single dtb file - but then uboot wouldn't be able to find it so that might be pointless.
