@@ -1,17 +1,21 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facter: 3.13.1 -> 3.13.2
-Date: Tue, 30 Apr 2019 22:39:45 +0000
-Message-ID: <60522.r232439890@nixpkgs.nixlore.dev>
-In-Reply-To: <60522@nixpkgs.nixlore.dev>
-References: <60522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: init at 1.7.0
+Date: Tue, 30 Apr 2019 22:43:00 +0000
+Message-ID: <60519.rc279963703@nixpkgs.nixlore.dev>
+In-Reply-To: <60519.patch.d74e02bd801f@nixpkgs.nixlore.dev>
+References: <60519@nixpkgs.nixlore.dev> <60519.patch.d74e02bd801f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60522#pullrequestreview-232439890
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60519#discussion_r279963703
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
+> @@ -0,0 +1,55 @@
+> +{ fetchFromGitHub, python3Packages, stdenv }:
+> +
+> +python3Packages.buildPythonPackage rec {
 
-Builds and runs on Ubuntu. Requires some fixing for aarch64.
+From the looks this is simply an application and not a library, so you should use `buildPythonApplication` instead.
