@@ -1,34 +1,35 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s-tar: 1.5.3 -> 1.6
-Date: Tue, 30 Apr 2019 09:25:49 +0000
-Message-ID: <60468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s-tar: 1.5.3 -> 1.6
+Date: Tue, 30 Apr 2019 09:25:50 +0000
+Message-ID: <60468.patch.da284dbd465c@nixpkgs.nixlore.dev>
+In-Reply-To: <60468@nixpkgs.nixlore.dev>
+References: <60468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60468/commits/da284dbd465c0a35b6a8d29f7e5493b3d54ae8ae
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating the package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/s-tar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60468
-base-commit: 141d6930fa2d6a872114aeee298a3e9b068fb5ec
+diff --git a/pkgs/tools/archivers/s-tar/default.nix b/pkgs/tools/archivers/s-tar/default.nix
+index de25d00cf21a..d53499007569 100644
+--- a/pkgs/tools/archivers/s-tar/default.nix
++++ b/pkgs/tools/archivers/s-tar/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "s-tar-${version}";
+-  version = "1.5.3";
++  version = "1.6";
+   src = fetchurl {
+     url = "mirror://sourceforge/s-tar/star-${version}.tar.bz2";
+-    sha256 = "0nsg3adv8lwqsbizicgmyxx8w26d1f4almprkcb08cd87s1l40q7";
++    sha256 = "0xpp8gf0ghwdgncdwx17fpadxislwrj48gcm42851hz6p8p6c60v";
+   };
+ 
+   preConfigure = "rm configure";
