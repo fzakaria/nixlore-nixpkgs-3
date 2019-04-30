@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python: ecdsa: 0.13 -> 0.13.2
-Date: Tue, 30 Apr 2019 13:54:32 +0000
-Message-ID: <60491.patch.7b6b5291d00e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python: genanki: 0.6.3 -> 0.6.4
+Date: Tue, 30 Apr 2019 13:54:33 +0000
+Message-ID: <60491.patch.76c32df56499@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/7b6b5291d00ebf55ba00f5bf8ee73ff08d239fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/76c32df56499a472fb8bf9a7aaa886cb3e8ef2dc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ecdsa/default.nix | 4 ++--
+ pkgs/development/python-modules/genanki/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
-index 9b12119b9e9a..95e1835198e0 100644
---- a/pkgs/development/python-modules/ecdsa/default.nix
-+++ b/pkgs/development/python-modules/ecdsa/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/genanki/default.nix b/pkgs/development/python-modules/genanki/default.nix
+index af2f99289a30..a39d3e58733e 100644
+--- a/pkgs/development/python-modules/genanki/default.nix
++++ b/pkgs/development/python-modules/genanki/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "ecdsa";
--  version = "0.13";
-+  version = "0.13.2";
+   pname = "genanki";
+-  version = "0.6.3";
++  version = "0.6.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1yj31j0asmrx4an9xvsaj2icdmzy6pw0glfpqrrkrphwdpi1xkv4";
-+    sha256 = "5c034ffa23413ac923541ceb3ac14ec15a0d2530690413bff58c12b80e56d884";
+-    sha256 = "2408f7d9955c8963fd9b1ecbb873f5d18dee786e060dcb083aef5dd86c736773";
++    sha256 = "6d17761e06aca2d9acb588acfdce33fd3d05571338825760622c99fc7210f15a";
    };
  
-   # Only needed for tests
+   propagatedBuildInputs = [
