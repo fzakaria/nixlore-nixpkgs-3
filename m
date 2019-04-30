@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: 2.1.5 -> 2.1.6
-Date: Tue, 30 Apr 2019 19:09:40 +0000
-Message-ID: <60351.merged.1556651380@nixpkgs.nixlore.dev>
-In-Reply-To: <60351@nixpkgs.nixlore.dev>
-References: <60351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernkonzept ham
+Date: Tue, 30 Apr 2019 19:13:57 +0000
+Message-ID: <60425.merged.1556651637@nixpkgs.nixlore.dev>
+In-Reply-To: <60425@nixpkgs.nixlore.dev>
+References: <60425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60351
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60425
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb18ae5c8b53ed925c7c94983dcc6f6b2669b7f.
+Merged into master as c9d80de3bd0aa78598be9dd28b512c4e0902f9a7.
