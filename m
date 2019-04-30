@@ -1,39 +1,41 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtwebkit: fix path for libgdk-x11-2.0, it's in gtk2 apparently
-Date: Tue, 30 Apr 2019 02:37:12 +0000
-Message-ID: <60420.c487805647@nixpkgs.nixlore.dev>
-In-Reply-To: <60420@nixpkgs.nixlore.dev>
-References: <60420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] getopt: 1.1.4 -> 1.1.6, modernize a bit
+Date: Tue, 30 Apr 2019 02:53:19 +0000
+Message-ID: <60448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60420#issuecomment-487805647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60448
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 29 Apr 2019 10:07:34 -0700, Jan Tojnar <notifications@github.com> wrote:
-> The same issue seems to have been there from the time Qt 5 was added,
->
-> https://github.com/NixOS/nixpkgs/pull/1082/files#diff-985f9487cb048c1700c2b1383412c7f6R21
->
-> It was probably taken from Qt 4. Most likely, whoever did the Qt packaging is not very familiar with GLib ecosystem and confused `gdk` (which has always been part of `gtk`) with `gdk-pixbuf`.
->
-> Maybe even better would be removing the NSplugin support from qtwebkit, allowing us to drop the `gtk2` dependency. And we should do the same in webkitgtk – we [disabled it by default](https://github.com/NixOS/nixpkgs/commit/cfcb02214efccc1c4bdc5730b2b69f1b2953d395#diff-4f8047132dd1d49e3f9d07b835f7b163) a while ago.
+###### Motivation for this change
 
-Sounds good to me!
-I started putting together this change,
-but am unsure which bits you meant to have disabled.
+http://frodo.looijaard.name/project/getopt/release/1-1-6
+http://frodo.looijaard.name/project/getopt/release/1-1-5
 
-If you have an somewhat clear idea of how this'd look,
-(and assuming it's not any trouble!)
-could you make a commit implementing this
-and we can discuss/test from there?
+* don't rely on tarballs.nixos.org
+* no need for custom builder
 
-Thanks! No worries if you don't have time :)
+Unfortunately triggers rebuild-all-the-things.
 
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/60420#issuecomment-487662773Non-text part: text/html
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60448
+base-commit: 84a15876a3a9f92b6ba53a7ac18a7fd96f405bf9
