@@ -1,111 +1,39 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pythonPackages.asyncssh: 1.15.1 -> 1.16.1
-Date: Tue, 30 Apr 2019 13:54:18 +0000
-Message-ID: <60491.patch.a39bb0fd9953@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.pygobject3: 3.32.0 -> 3.32.1
+Date: Tue, 30 Apr 2019 13:54:19 +0000
+Message-ID: <60491.patch.de76c1b962fe@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/a39bb0fd995382f5fbd7547820af939bd4905759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/de76c1b962feb8f0415f2e1c19aabc70360b7b4b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ronf/asyncssh/blob/master/docs/changes.rst#release-1161-30-mar-2019
+https://gitlab.gnome.org/GNOME/pygobject/blob/3.32.1/NEWS
 ---
- .../python-modules/asyncssh/default.nix       | 36 ++++++++++++++-----
- .../asyncssh/fix-sftp-chmod-test-nixos.patch  | 15 ++++++++
- 2 files changed, 43 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch
+ pkgs/development/python-modules/pygobject/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index bea0857f0cf5..5320d5be1087 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -1,18 +1,35 @@
--{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, fetchpatch
- , cryptography
- , bcrypt, gssapi, libnacl, libsodium, nettle, pyopenssl
--, openssl }:
-+, openssl, openssh }:
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index 399fc6c7e3cc..8372adc9bdb1 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -3,13 +3,13 @@ pycairo, cairo, which, ncurses, meson, ninja, isPy3k, gnome3 }:
  
  buildPythonPackage rec {
-   pname = "asyncssh";
--  version = "1.15.1";
-+  version = "1.16.1";
-   disabled = pythonOlder "3.4";
+   pname = "pygobject";
+-  version = "3.32.0";
++  version = "3.32.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f2065a8b3af0c514c8de264e7b01f08df5213b707bacb7e7c080bd46c3e3bc35";
-+    sha256 = "0qia1ay2dhwps5sfh0hif7mrv7yxvykxs9l7cmfp4m6hmqnn3r5r";
+   format = "other";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0agg8nxgqp96wyw4qnjjpiczf0j8aw454plwsfqccsyykzjxgx43";
++    sha256 = "1n04dnvq3bx7vk7pgnxlg6kiwnc7xxv9bjabkv7abpmqjkprvj9j";
    };
  
-+  patches = [
-+    # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
-+    #
-+    # This changed the test to avoid setting the sticky bit
-+    # because that's not allowed for plain files in FreeBSD.
-+    # However that broke the test on NixOS, failing with
-+    # "Operation not permitted"
-+    ./fix-sftp-chmod-test-nixos.patch
-+
-+    # Restore libnacl support for curve25519/ed25519 as a fallback for PyCA
-+    # Fixes https://github.com/ronf/asyncssh/issues/206 with older openssl
-+    (fetchpatch {
-+      url = "https://github.com/ronf/asyncssh/commit/1dee113bb3e4a6888de562b0413e9abd6a0f0f04.patch";
-+      sha256 = "04bckdj7i6xk24lizkn3a8cj375pkz7yc57fc0vk222c6jzwzaml";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     bcrypt
-     cryptography
-@@ -23,17 +40,20 @@ buildPythonPackage rec {
-     pyopenssl
-   ];
- 
--  checkInputs = [ openssl ];
-+  checkInputs = [
-+    openssh
-+    openssl
-+  ];
- 
-   # Disables windows specific test (specifically the GSSAPI wrapper for Windows)
-   postPatch = ''
--    rm ./tests/sspi_stub.py
-+    rm tests/sspi_stub.py
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "Provides an asynchronous client and server implementation of the SSHv2 protocol on top of the Python asyncio framework";
--    homepage    = https://pypi.python.org/pypi/asyncssh;
--    license     = licenses.epl20;
-+    homepage = https://asyncssh.readthedocs.io/en/latest;
-+    license = licenses.epl20;
-     maintainers = with maintainers; [ worldofpeace ];
-   };
- }
-diff --git a/pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch b/pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch
-new file mode 100644
-index 000000000000..845139a4fecf
---- /dev/null
-+++ b/pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch
-@@ -0,0 +1,15 @@
-+diff --git a/tests/test_sftp.py b/tests/test_sftp.py
-+index db9cc88..234004b 100644
-+--- a/tests/test_sftp.py
-++++ b/tests/test_sftp.py
-+@@ -957,8 +957,8 @@ class _TestSFTP(_CheckSFTP):
-+ 
-+         try:
-+             self._create_file('file')
-+-            yield from sftp.chmod('file', 0o4321)
-+-            self.assertEqual(stat.S_IMODE(os.stat('file').st_mode), 0o4321)
-++            yield from sftp.chmod('file', 0o1234)
-++            self.assertEqual(stat.S_IMODE(os.stat('file').st_mode), 0o1234)
-+         finally:
-+             remove('file')
-+ 
+   outputs = [ "out" "dev" ];
