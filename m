@@ -1,51 +1,112 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Libsystem: add os/availability.h
-Date: Tue, 30 Apr 2019 13:55:31 +0000
-Message-ID: <60491.patch.565f28fba718@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] apple-sdk: update frameworks location
+Date: Tue, 30 Apr 2019 13:55:32 +0000
+Message-ID: <60491.patch.4903e825fad1@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/565f28fba718827251411f4b7868d84f81fd5f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/4903e825fad1cd62b9391117723f60ccd8ad4859
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../Libsystem/default.nix                     | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Some have been removed like:
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-index a0edfbbb3b59..89fc01c36f58 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-@@ -29,6 +29,28 @@ appleDerivation rec {
+- DrawSprocket
+- DVComponentGlue
+---
+ pkgs/os-specific/darwin/apple-sdk/default.nix    | 16 ++--------------
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix |  7 +++----
+ 2 files changed, 5 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 71574998885f..7c3e3e639679 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -40,12 +40,6 @@ let
+       pushd lib
+       ln -s -L /usr/lib/libcups*.dylib .
+       popd
+-
+-      cd Library/Frameworks/QuartzCore.framework/Versions/A/Headers
+-      for file in CI*.h; do
+-        rm $file
+-        ln -s ../Frameworks/CoreImage.framework/Headers/$file
+-      done
+     '';
  
-     (cd ${cctools.dev}/include/mach-o && find . -name '*.h' | cpio -pdm $out/include/mach-o)
+     meta = with stdenv.lib; {
+@@ -80,13 +74,12 @@ let
  
-+    mkdir -p $out/include/os
-+    cat <<EOF > $out/include/os/availability.h
-+    #ifndef __OS_AVAILABILITY__
-+    #define __OS_AVAILABILITY__
-+    #include <AvailabilityInternal.h>
-+
-+    #if defined(__has_feature) && defined(__has_attribute) && __has_attribute(availability)
-+      #define API_AVAILABLE(...) __API_AVAILABLE_GET_MACRO(__VA_ARGS__, __API_AVAILABLE4, __API_AVAILABLE3, __API_AVAILABLE2, __API_AVAILABLE1)(__VA_ARGS__)
-+      #define API_DEPRECATED(...) __API_DEPRECATED_MSG_GET_MACRO(__VA_ARGS__, __API_DEPRECATED_MSG5, __API_DEPRECATED_MSG4, __API_DEPRECATED_MSG3, __API_DEPRECATED_MSG2, __API_DEPRECATED_MSG1)(__VA_ARGS__)
-+      #define API_DEPRECATED_WITH_REPLACEMENT(...) __API_DEPRECATED_REP_GET_MACRO(__VA_ARGS__, __API_DEPRECATED_REP5, __API_DEPRECATED_REP4, __API_DEPRECATED_REP3, __API_DEPRECATED_REP2, __API_DEPRECATED_REP1)(__VA_ARGS__)
-+      #define API_UNAVAILABLE(...) __API_UNAVAILABLE_GET_MACRO(__VA_ARGS__, __API_UNAVAILABLE3, __API_UNAVAILABLE2, __API_UNAVAILABLE1)(__VA_ARGS__)
-+    #else
-+
-+      #define API_AVAILABLE(...)
-+      #define API_DEPRECATED(...)
-+      #define API_DEPRECATED_WITH_REPLACEMENT(...)
-+      #define API_UNAVAILABLE(...)
-+
-+    #endif
-+    #endif
-+    EOF
-+
-     cat <<EOF > $out/include/TargetConditionals.h
-     #ifndef __TARGETCONDITIONALS__
-     #define __TARGETCONDITIONALS__
+         # Keep track of if this is a child or a child rescue as with
+         # ApplicationServices in the 10.9 SDK
+-        local isChild
++        local isChild=0
+ 
+         if [ -d "${sdk.out}/Library/Frameworks/$path/Versions/$current/Headers" ]; then
+           isChild=1
+           cp -R "${sdk.out}/Library/Frameworks/$path/Versions/$current/Headers" .
+-        else
+-          isChild=0
++        elif [ -d "${sdk.out}/Library/Frameworks/$name.framework/Versions/$current/Headers" ]; then
+           current="$(readlink "/System/Library/Frameworks/$name.framework/Versions/Current")"
+           cp -R "${sdk.out}/Library/Frameworks/$name.framework/Versions/$current/Headers" .
+         fi
+@@ -103,11 +96,6 @@ let
+           pushd "${sdk.out}/Library/Frameworks/$name.framework/Versions/$current" >/dev/null
+         fi
+         local children=$(echo Frameworks/*.framework)
+-        if [ "$name" == "ApplicationServices" ]; then
+-          # Fixing up ApplicationServices which is missing
+-          # CoreGraphics in the 10.9 SDK
+-          children="$children Frameworks/CoreGraphics.framework"
+-        fi
+         popd >/dev/null
+ 
+         for child in $children; do
+diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+index aab2852c1689..603c7b32c55d 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+@@ -29,6 +29,7 @@ with frameworks; with libs; {
+   CoreAudioKit            = [ AudioUnit ];
+   CoreData                = [];
+   CoreGraphics            = [ Accelerate CF IOKit IOSurface SystemConfiguration ];
++  CoreImage               = [ ];
+   CoreLocation            = [];
+   CoreMIDI                = [ CF ];
+   CoreMIDIServer          = [];
+@@ -37,13 +38,11 @@ with frameworks; with libs; {
+   CoreText                = [ CF CoreGraphics ];
+   CoreVideo               = [ ApplicationServices CF CoreGraphics IOSurface OpenGL ];
+   CoreWLAN                = [ SecurityFoundation ];
+-  DVComponentGlue         = [ CoreServices QuickTime ];
+   DVDPlayback             = [];
+   DirectoryService        = [ CF ];
+   DiscRecording           = [ CF CoreServices IOKit ];
+   DiscRecordingUI         = [];
+   DiskArbitration         = [ CF IOKit ];
+-  DrawSprocket            = [ Carbon ];
+   EventKit                = [];
+   ExceptionHandling       = [];
+   FWAUserLib              = [];
+@@ -84,7 +83,6 @@ with frameworks; with libs; {
+   PubSub                  = [];
+   QTKit                   = [ CoreMediaIO CoreMedia MediaToolbox QuickTime VideoToolbox ];
+   QuickLook               = [ ApplicationServices CF ];
+-  QuickTime               = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
+   SceneKit                = [];
+   ScreenSaver             = [];
+   Scripting               = [];
+@@ -114,7 +112,8 @@ with frameworks; with libs; {
+   JavaVM              = [];
+   OpenDirectory       = [];
+   Quartz              = [ QuickLook QTKit ];
+-  QuartzCore          = [ ApplicationServices CF CoreVideo OpenCL ];
++  QuartzCore          = [ ApplicationServices CF CoreVideo OpenCL CoreImage ];
++  QuickTime           = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
+ 
+   vmnet = [];
+ }
