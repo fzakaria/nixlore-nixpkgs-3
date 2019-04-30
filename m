@@ -1,15 +1,33 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_virtualbox:_5.2.26_=E2=86=92_5.2.28?=
-Date: Tue, 30 Apr 2019 00:48:39 +0000
-Message-ID: <60397.c487791828@nixpkgs.nixlore.dev>
-In-Reply-To: <60397@nixpkgs.nixlore.dev>
-References: <60397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] speech-denoiser: init at unstable-07-10-2019
+Date: Tue, 30 Apr 2019 00:53:33 +0000
+Message-ID: <60445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60397#issuecomment-487791828
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60445
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VirtualBox 6.0 is having some trouble with nested virtualization. I may work on fixing that test, but I believe that this is useful as a stop-gap measure.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60445
+base-commit: da6ecbdbc851f057035563bbeed4bf43dead7b5a
