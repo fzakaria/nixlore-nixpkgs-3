@@ -1,44 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fluidsynth: fix on darwin
-Date: Tue, 30 Apr 2019 01:36:51 +0000
-Message-ID: <60447.patch.c0c1d74c15a4@nixpkgs.nixlore.dev>
-In-Reply-To: <60447@nixpkgs.nixlore.dev>
-References: <60447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: GPG Smartcard support for luks encrypted volumes in initrd
+Date: Tue, 30 Apr 2019 02:20:23 +0000
+Message-ID: <60372.rc279598232@nixpkgs.nixlore.dev>
+In-Reply-To: <60372.patch.fe7acaf4334d@nixpkgs.nixlore.dev>
+References: <60372@nixpkgs.nixlore.dev> <60372.patch.fe7acaf4334d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60447/commits/c0c1d74c15a4fa0e45ec3bba3a4448d01d149297
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60372#discussion_r279598232
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/fluidsynth/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -470,6 +571,37 @@ in
+> [...]
+>            };
+>  
+> +          gpgCard = mkOption {
+> +            default = null;
+> +            description = ''
+> +              The option to use this LUKS device with a GPG encrypted luks password by the GPG Smartcard.
+> +              If null (the default), GPG-Smartcard will be disabled for this device.
+> +              Yubikey and GPG Card may not be used at the same time.
 
-diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-index 195431898a6d..04b1dafe7e84 100644
---- a/pkgs/applications/audio/fluidsynth/default.nix
-+++ b/pkgs/applications/audio/fluidsynth/default.nix
-@@ -32,11 +32,11 @@ stdenv.mkDerivation  rec {
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
- 
--  buildInputs = [ glib libsndfile ]
--    ++ lib.optionals (!stdenv.isDarwin) [ alsaLib libpulseaudio libjack2 ]
-+  buildInputs = [ glib libsndfile libpulseaudio libjack2 ]
-+    ++ lib.optionals stdenv.isLinux [ alsaLib ]
-     ++ lib.optionals stdenv.isDarwin [ AudioUnit CoreAudio CoreMIDI CoreServices ];
- 
--  cmakeFlags = lib.optional stdenv.isDarwin "-Denable-framework=off";
-+  cmakeFlags = [ "-Denable-framework=off" ];
- 
-   meta = with lib; {
-     description = "Real-time software synthesizer based on the SoundFont 2 specifications";
-@@ -44,6 +44,5 @@ stdenv.mkDerivation  rec {
-     license     = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ goibhniu lovek323 ];
-     platforms   = platforms.unix;
--    badPlatforms = [ "x86_64-darwin" ];
-   };
- }
+If you can't use yubikey and gpg card at the same time, you may want to add an assertion to `config.assertions`.
