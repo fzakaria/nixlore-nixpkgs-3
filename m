@@ -1,27 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Tue, 30 Apr 2019 22:12:41 +0000
-Message-ID: <60436.rc279956531@nixpkgs.nixlore.dev>
-In-Reply-To: <60436.patch.976928daa2bf@nixpkgs.nixlore.dev>
-References: <60436@nixpkgs.nixlore.dev> <60436.patch.976928daa2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/znc: Fix config generator for certain null values
+Date: Tue, 30 Apr 2019 22:14:20 +0000
+Message-ID: <60543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r279956531
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60543
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tiddlywiki.nix b/nixos/modules/services/misc/tiddlywiki.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +in {
-> +
-> +  options.services.tiddlywiki = {
-> +
-> +    enable = mkEnableOption "TiddlyWiki nodejs server";
-> +
-> +    package = mkOption {
+The type of ZNC's config option specifies that a configuration like
+```
+config.User.paul = null;
+```
+should be valid, which is useful for clearing/disabling property sets
+like Users and Networks. However until now the config generator
+implementation didn't actually cover null values, meaning you'd get an
+error like
+```
+error: value is null while a set was expected, at /foo.nix:29:10
+```
+This fixes the implementation to correcly allow clearing of property
+sets.
 
-Is an explicit `package` option required?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested that `znc.configFile` can be evaluated and generates a valid znc config file for such `null` values.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60543
+base-commit: 9db70b6a2ad49e68893a8039cd2f3fd1446063b2
