@@ -1,124 +1,100 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Awesome 4.3: beautiful.gtk is not supported
-Date: Tue, 30 Apr 2019 21:35:33 +0000
-Message-ID: <60538@nixpkgs.nixlore.dev>
+Subject: Re: LuaJIT: cannot override version & packages
+Date: Tue, 30 Apr 2019 21:36:21 +0000
+Message-ID: <60469.c488124131@nixpkgs.nixlore.dev>
+In-Reply-To: <60469@nixpkgs.nixlore.dev>
+References: <60469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60538
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60469#issuecomment-488124131
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @dtzWill
-
-## Issue description
-
-First of all, thanks to everyone for working on NixOS.
-
-Awesome 4.3 has a module called [beautiful.gtk](https://awesomewm.org/doc/api/libraries/beautiful.gtk.html), it allows
-
-> Querying current GTK+ 3 theme via GtkStyleContext.
-
-It can be used for theming, as shown in [Awesome's example gtk theme](https://github.com/awesomeWM/awesome/blob/v4.3/themes/gtk/theme.lua).
-
-However, the current build does not include the typelib files needed by the module making it unusable.
-
-#### Investigation
-
-The [beautiful.gtk implementation](
-https://github.com/awesomeWM/awesome/blob/5da5d36178250335f748eed43551daad9e5af694/lib/beautiful/gtk.lua#L121) uses lgi to obtain `Gtk` via gobject-introspec
-
-        return require('lgi').Gtk
-
-Since the current build does not include the typelib files needed, the above call fails.
-
-After some experimentation, I found out that both `gtk3-x11` and `atk` are needed.
-
-For example:
-
-1. run `lua` and try to load Gtk: fails with `Typelib file for namespace 'Gtk' (any version) not found`
+Yes, it shouldn't pull both versions, here is the better test case:
+default.nix:
 ```
-$ lua
-Lua 5.2.4  Copyright (C) 1994-2015 Lua.org, PUC-Rio
-> Gtk = require('lgi').Gtk
-...26fkq-lua5.2-lgi-0.9.2-1/share/lua/5.2/lgi/namespace.lua:158: Typelib file for namespace 'Gtk' (any version) not found
-stack traceback:
-        [C]: in function 'assert'
-        ...26fkq-lua5.2-lgi-0.9.2-1/share/lua/5.2/lgi/namespace.lua:158: in function <...26fkq-lua5.2-lgi-0.9.2-1/share/lua/5.2/lgi/namespace.lua:155>
-        (...tail calls...)
-        stdin:1: in main chunk
-        [C]: in ?
->
+with import (fetchTarball https://github.com/NixOS/nixpkgs/archive/master.tar.gz) {};
+
+let myluajit = (luajit.overrideAttrs (old: rec {
+    name = "luajit-${version}";
+    version = "2.1.0-beta3-${rev}";
+    rev = "4589430";
+
+    preBuild = ''
+      buildFlagsArray+=(CFLAGS+=" -fPIC -O2 -msse4.2" XCFLAGS+=" -DLUAJIT_ENABLE_GC64" LDFLAGS+="-pthread")
+    '';
+    
+    src = fetchFromGitHub {
+      inherit rev;
+      owner = "openresty";
+      repo = "luajit2";
+      sha256 = "15fkmkn3fv26vzic594xq2pcdx0wkyr8qksa3rj3nxkdwrndcx0k";
+    };
+    
+    postInstall = ''
+      ( cd "$out/include"; ln -s luajit-*/* . )
+      ln -s "$out"/bin/luajit-* "$out"/bin/lua
+      ln -s "$out/share/luajit-2.1.0-beta3/jit" "$out/share/lua/5.1/jit"
+    '';
+  })).override {                        
+    packageOverrides = self: super: rec {
+      rapidjson = super.callPackage ./pkgs/development/lua-modules/rapidjson { };
+    };
+  };
+in stdenv.mkDerivation {
+ name = "luaapp";
+ buildInputs = [ myluajit myluajit.pkgs.luaposix ];
+}
 ```
-2. install `gtk3-x11` (the package that actually includes the typelib file) and add the `girepository-1.0` folder to the `GI_TYPELIB_PATH` environment variable: fails with `Typelib file for namespace 'Atk', version '1.0' not found`
+
+```bash
+$ nix-shell default.nix
+[nix-shell:~]$ luajit -e 'print("LUA MODULES:\n",(package.path:gsub("%;","\n\t")),"\n\nC MODULES:\n",(package.cpath:gsub("%;","\n\t")))'
+LUA MODULES:
+        /nix/store/376df992f3wix6calys1zqijh7y9syxk-luajit-2.1.0-beta3-4589430/share/lua/5.1/?.lua
+        /nix/store/376df992f3wix6calys1zqijh7y9syxk-luajit-2.1.0-beta3-4589430/share/lua/5.1/?/init.lua
+        /nix/store/5saniaxzy1gcplrsln0sgdc5n7sq0nc5-lua5.1-posix-34.0.4/share/lua/5.1/?.lua
+        /nix/store/5saniaxzy1gcplrsln0sgdc5n7sq0nc5-lua5.1-posix-34.0.4/share/lua/5.1/?/init.lua
+        /nix/store/qfwfj6zkmdr15y5rl9k5ixdw67ywcl7n-lua5.1-std.normalize-2.0.2-1/share/lua/5.1/?.lua
+        /nix/store/qfwfj6zkmdr15y5rl9k5ixdw67ywcl7n-lua5.1-std.normalize-2.0.2-1/share/lua/5.1/?/init.lua
+        /nix/store/s186vyibgdzpd3p09vmgxnm2m9aazb9v-luajit-2.1.0-beta3/share/lua/5.1/?.lua
+        /nix/store/s186vyibgdzpd3p09vmgxnm2m9aazb9v-luajit-2.1.0-beta3/share/lua/5.1/?/init.lua
+        /nix/store/14bxy3iw4z2fazw14djgay91yfxw8ya6-lua5.1-std._debug-1.0.1-1/share/lua/5.1/?.lua
+        /nix/store/14bxy3iw4z2fazw14djgay91yfxw8ya6-lua5.1-std._debug-1.0.1-1/share/lua/5.1/?/init.lua  
+
+C MODULES:
+        /nix/store/376df992f3wix6calys1zqijh7y9syxk-luajit-2.1.0-beta3-4589430/lib/lua/5.1/?.so
+        /nix/store/5saniaxzy1gcplrsln0sgdc5n7sq0nc5-lua5.1-posix-34.0.4/lib/lua/5.1/?.so
+        /nix/store/s186vyibgdzpd3p09vmgxnm2m9aazb9v-luajit-2.1.0-beta3/lib/lua/5.1/?.so
+        /nix/store/12k0zm5ggwc3rw06k7fwy0zj12cj68rw-lua5.1-bit32-5.3.0/lib/lua/5.1/?.so
 ```
-$ nix-env -iA nixpkgs.gtk3-x11
-$ export GI_TYPELIB_PATH=/nix/store/nav1j5p1ac814y47ngiapwzdk75hzly5-gtk+3-3.24.5/lib/girepository-1.0:$GI_TYPELIB_PATH
-$ lua
-Lua 5.2.4  Copyright (C) 1994-2015 Lua.org, PUC-Rio
->
-> g = require('lgi').Gtk
-...26fkq-lua5.2-lgi-0.9.2-1/share/lua/5.2/lgi/namespace.lua:158: Typelib file for namespace 'Atk', version '1.0' not found
-stack traceback:
-        [C]: in function 'assert'
-        ...26fkq-lua5.2-lgi-0.9.2-1/share/lua/5.2/lgi/namespace.lua:158: in function <...26fkq-lua5.2-lgi-0.9.2-1/share/lua/5.2/lgi/namespace.lua:155>
-        (...tail calls...)
-        stdin:1: in main chunk
-        [C]: in ?
->
+Here we can see that myluajit.pkgs.luaposix is pulling original (not overridden) luajit.
+
+If we take random recent commit before #59919
+
+default.nix:
 ```
-3. install `atk` and add it to `GI_TYPELIB_PATH` and finally `Gtk` loads.
-
-### Steps to reproduce
-
-1. start Awesome as window manager
-2. modify `~/.config/awesome/rc.lua` to load the example gtk theme
-```lua
-beautiful.init(
-  gears.filesystem.get_themes_dir() .. "gtk/theme.lua"
-)
+with import (fetchTarball https://github.com/NixOS/nixpkgs/archive/5d27751.tar.gz) {};
+...
 ```
-3. restart awesome
-4. observe the warnings issues by Awesome:
 ```
-$ journalctl --user --since=today | grep 'GTK'
-xsession[28002]: W: awesome: Can't load GTK+3 introspection. Seems like GTK+3 is not installed or `lua-lgi` was built with an incompatible GTK+3 version.
-xsession[28002]: W: awesome: Can't load GTK+3 theme. Using 'xresources' theme as a fallback.
+$ nix-shell default.nix
+[nix-shell:~]$ luajit -e 'print("LUA MODULES:\n",(package.path:gsub("%;","\n\t")),"\n\nC MODULES:\n",(package.cpath:gsub("%;","\n\t")))'
+LUA MODULES:
+        /nix/store/sfq7n5kfqn05j68zgbs0ricv6gfg983y-luajit-2.1.0-beta3-4589430/share/lua/5.1/?.lua
+        /nix/store/sfq7n5kfqn05j68zgbs0ricv6gfg983y-luajit-2.1.0-beta3-4589430/share/lua/5.1/?/init.lua
+        /nix/store/nnswprczbn8hq5nc1vlsb3f8ik95w5hv-lua5.1-posix-34.0.4/share/lua/5.1/?.lua
+        /nix/store/nnswprczbn8hq5nc1vlsb3f8ik95w5hv-lua5.1-posix-34.0.4/share/lua/5.1/?/init.lua
+        /nix/store/qamig0q4ynrg49a0gwzrshpawfhrb7bv-lua5.1-std.normalize-2.0.1/share/lua/5.1/?.lua
+        /nix/store/qamig0q4ynrg49a0gwzrshpawfhrb7bv-lua5.1-std.normalize-2.0.1/share/lua/5.1/?/init.lua
+        /nix/store/wx3zl6hz9p9n4ilajcjfs50fahfqwhi0-lua5.1-std._debug-1.0/share/lua/5.1/?.lua
+        /nix/store/wx3zl6hz9p9n4ilajcjfs50fahfqwhi0-lua5.1-std._debug-1.0/share/lua/5.1/?/init.lua      
+
+C MODULES:
+        /nix/store/sfq7n5kfqn05j68zgbs0ricv6gfg983y-luajit-2.1.0-beta3-4589430/lib/lua/5.1/?.so
+        /nix/store/nnswprczbn8hq5nc1vlsb3f8ik95w5hv-lua5.1-posix-34.0.4/lib/lua/5.1/?.so
+        /nix/store/x817q3rnifg56lnq9pfgnacd5z2qlq2s-lua5.1-bit32-5.3.0/lib/lua/5.1/?.so
 ```
-### Possible solution
-
-I suggest that both `atk` and `gtk-x11` are added as build inputs to the awesome package, I tried this out and it actually works. The catch is that the closure size increases by 123.9M:
-
-- build awesome **without** gtk3-x11 and atk
-`nix path-info ./result | grep awesome`-> 99.6M
-
-- build awesome **with** gtk3-x11 and atk
-`nix path-info ./result | grep awesome` -> 223.4M
-
-So, instead of adding the packages unconditionally, we could add an optional flag, like e.g. `withGtkSupport`, defaulting to false. In this way, one could always build awesome and add it to `services.xserver.windowManager.awesome.package`. Ideally one could even add something like `awesome-gtk3` to the top level `nixpkgs`, a bit like `gtk3-x11`:
-
-https://github.com/NixOS/nixpkgs/blob/6d7ed964296202023f72f18b964dc18d74a34f42/pkgs/top-level/all-packages.nix#L10312-L10314
-
-If a decision is made, I'd be happy to submit a PR.
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.19.36-hardened, NixOS, 19.03.172361.cf3e277dd0b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172361.cf3e277dd0b"`
- - channels(user): `"unstable-19.09pre177249.dfd8f84aef1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-awesome 4.3 (Too long)
- - Compiled against Lua 5.2.4 (running with Lua 5.2)
- - D-Bus support: ✔
- - execinfo support: ✔
- - xcb-randr version: 1.6
- - LGI version: 0.9.2
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60538
+It works as expected.
