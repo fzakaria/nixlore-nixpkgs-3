@@ -1,37 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] pycrypto: remove pre-10.12 patch
-Date: Tue, 30 Apr 2019 13:55:42 +0000
-Message-ID: <60491.patch.2a59d24387b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] libcdio: disable checks on darwin
+Date: Tue, 30 Apr 2019 13:55:43 +0000
+Message-ID: <60491.patch.32acda1b4d50@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/2a59d24387b7545d1a5d3b97b884da5a47b3f253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/32acda1b4d50152d9cb34bd0abda90e1caf1840f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Broken on macos 10.12 stuff
 ---
- pkgs/development/python-modules/cryptography/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/libraries/libcdio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index dfbb14eb7e65..6931212851a1 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -53,14 +53,6 @@ buildPythonPackage rec {
-     py.test --disable-pytest-warnings tests
-   '';
+diff --git a/pkgs/development/libraries/libcdio/default.nix b/pkgs/development/libraries/libcdio/default.nix
+index 5c50d093243c..531ca4102afe 100644
+--- a/pkgs/development/libraries/libcdio/default.nix
++++ b/pkgs/development/libraries/libcdio/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libcddb ncurses help2man ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Carbon IOKit ];
  
--  # The test assumes that if we're on Sierra or higher, that we use `getentropy`, but for binary
--  # compatibility with pre-Sierra for binary caches, we hide that symbol so the library doesn't
--  # use it. This boils down to them checking compatibility with `getentropy` in two different places,
--  # so let's neuter the second test.
--  postPatch = ''
--    substituteInPlace ./tests/hazmat/backends/test_openssl.py --replace '"16.0"' '"99.0"'
--  '';
--
-   # IOKit's dependencies are inconsistent between OSX versions, so this is the best we
-   # can do until nix 1.11's release
-   __impureHostDeps = [ "/usr/lib" ];
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+ 
+   meta = with stdenv.lib; {
+     description = "A library for OS-independent CD-ROM and CD image access";
