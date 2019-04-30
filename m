@@ -1,35 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dovecot: 2.3.5.2 -> 2.3.6
-Date: Tue, 30 Apr 2019 13:49:27 +0000
-Message-ID: <60490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dovecot: 2.3.5.2 -> 2.3.6
+Date: Tue, 30 Apr 2019 13:49:28 +0000
+Message-ID: <60490.patch.427dfadfa965@nixpkgs.nixlore.dev>
+In-Reply-To: <60490@nixpkgs.nixlore.dev>
+References: <60490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60490/commits/427dfadfa965a0431a3c8a2bd06e723b3a50332b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 fixes CVE-2019-11494 and CVE-2019-11499
 https://dovecot.org/pipermail/dovecot-news/2019-April/000408.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/dovecot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60490
-base-commit: d6b866e52bd5bb9bff75e0592b37a46f0f649ef7
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 466cd5314e68..c639a9a26cb3 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dovecot-2.3.5.2";
++  name = "dovecot-2.3.6";
+ 
+   nativeBuildInputs = [ perl pkgconfig ];
+   buildInputs =
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dovecot.org/releases/2.3/${name}.tar.gz";
+-    sha256 = "1whvyg087sjhkd8r0xnk4ij105j135acnfxq6n58c6nqxwdf855s";
++    sha256 = "1irnalplb47nlc26dn7zzdi95zhrxxi3miza7p3wdsgapv0qs7gd";
+   };
+ 
+   enableParallelBuilding = true;
