@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python: pyrr: 0.10.2 -> 0.10.3
-Date: Tue, 30 Apr 2019 13:54:48 +0000
-Message-ID: <60491.patch.4157f6e23b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python: pyspark: 2.4.1 -> 2.4.2
+Date: Tue, 30 Apr 2019 13:54:49 +0000
+Message-ID: <60491.patch.a4643e9e6f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/4157f6e23b4a98b0ae731a7757a054267aeba8d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/a4643e9e6f7a0d115929807842c6f07c2b238387
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrr/default.nix | 4 ++--
+ pkgs/development/python-modules/pyspark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrr/default.nix b/pkgs/development/python-modules/pyrr/default.nix
-index 10e9781b3ab1..3380cf1205c3 100644
---- a/pkgs/development/python-modules/pyrr/default.nix
-+++ b/pkgs/development/python-modules/pyrr/default.nix
-@@ -7,12 +7,12 @@
- }:
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+index 3687f1a33efa..7c35ffda8850 100644
+--- a/pkgs/development/python-modules/pyspark/default.nix
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "0.10.2";
-+  version = "0.10.3";
-   pname = "pyrr";
+   pname = "pyspark";
+-  version = "2.4.1";
++  version = "2.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1q9i4qa6ygr8hlpnw55s58naynxzwm0sc1m54wyy1ghbf8m8d2f0";
-+    sha256 = "3c0f7b20326e71f706a610d58f2190fff73af01eef60c19cb188b186f0ec7e1d";
+-    sha256 = "923cc4075d586074f68b722f5ed029b0d25396828441b5ed421a0e40fe14e749";
++    sha256 = "5ab07ed12c3c9035bfaad93921887736abf89130130b38de7dfa985e50542438";
    };
  
-   buildInputs = [ setuptools ];
+   # pypandoc is broken with pandoc2, so we just lose docs.
