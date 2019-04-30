@@ -1,39 +1,57 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] thanos: init at 0.6.0 & NixOS module
-Date: Tue, 30 Apr 2019 16:30:17 +0000
-Message-ID: <60500@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] buildGoModule: support overriding the go-modules derivation
+Date: Tue, 30 Apr 2019 16:30:18 +0000
+Message-ID: <60500.patch.8d6fbef92a36@nixpkgs.nixlore.dev>
+In-Reply-To: <60500@nixpkgs.nixlore.dev>
+References: <60500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60500/commits/8d6fbef92a3684d5de4c09535b98d6e93be2f669
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~**Please don't merge since this is work-in-progress.**~ EDIT: this is now ready for review.
-
-###### Motivation for this change
-
-I would like to use [Thanos](https://github.com/improbable-eng/thanos/blob/master/README.md) in NixOS.
-
-[0.4.0 Release notes](https://github.com/improbable-eng/thanos/releases/tag/v0.4.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/go-modules/generic/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60500
-base-commit: df1eb63ae59bcf01af237ca909ccf17539cfaa65
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index cd98aa1fa9a6..55fda78b03e3 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -7,6 +7,9 @@
+ , passthru ? {}
+ , patches ? []
+ 
++# A function to override the go-modules derivation
++, overrideModAttrs ? (_oldAttrs : {})
++
+ # modSha256 is the sha256 of the vendored dependencies
+ , modSha256
+ 
+@@ -27,13 +30,13 @@
+ with builtins;
+ 
+ let
+-  args = removeAttrs args' [ "modSha256" "disabled" ];
++  args = removeAttrs args' [ "overrideModAttrs" "modSha256" "disabled" ];
+ 
+   removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
+ 
+   removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
+ 
+-  go-modules = go.stdenv.mkDerivation {
++  go-modules = go.stdenv.mkDerivation (let modArgs = {
+     name = "${name}-go-modules";
+ 
+     nativeBuildInputs = [ go git cacert ];
+@@ -79,7 +82,7 @@ let
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+     outputHash = modSha256;
+-  };
++  }; in modArgs // overrideModAttrs modArgs);
+ 
+   package = go.stdenv.mkDerivation (args // {
+     nativeBuildInputs = [ removeReferencesTo go ] ++ nativeBuildInputs;
