@@ -1,21 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-modes: replace melpa-generated with json format + updater in emacs lisp
-Date: Tue, 30 Apr 2019 09:48:01 +0000
-Message-ID: <59189.c487891523@nixpkgs.nixlore.dev>
-In-Reply-To: <59189@nixpkgs.nixlore.dev>
-References: <59189@nixpkgs.nixlore.dev>
+Subject: Re: Significant number of Haskell packages unnecessarily marked as broken in 19.03
+Date: Tue, 30 Apr 2019 09:55:17 +0000
+Message-ID: <59409.c487893561@nixpkgs.nixlore.dev>
+In-Reply-To: <59409@nixpkgs.nixlore.dev>
+References: <59409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59189#issuecomment-487891523
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59409#issuecomment-487893561
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel thanks for your response. This PR isn't ready, yet, and as far as I'm concerned, it won't be before we can generate elpa and org packages as well. Now with your confirmation, I'll be glad to cherry-pick relevant commits into this PR.
+> @peti How do patches get created? I think they may be causing some of the packages to get marked as broken when they are not.
+> 
+> For example, in unstable, `beam-core-0.8.0.0` is marked as broken. However if you override it and set `broken=true; patches=[];` it builds just fine.
 
-> I don't really like maintaining such a large set of generated packages in Nixpkgs itself.
-
-This is a good point. The generator could have black-/whitelist capability, in order to maintain only a couple of necessary packages within nixpkgs and have the rest in overlays. Would this serve your purpose?
-
-It sounds like you might still keep working on emacs2nix, if we were to make the switch ... would you consider adopting the .json format in that case?
+These patches were added by @endgame in https://github.com/NixOS/nixpkgs/pull/53680.
