@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Kernkonzept ham
-Date: Tue, 30 Apr 2019 20:53:41 +0000
-Message-ID: <60425.c488111771@nixpkgs.nixlore.dev>
-In-Reply-To: <60425@nixpkgs.nixlore.dev>
-References: <60425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: init at 5.2.4
+Date: Tue, 30 Apr 2019 20:55:00 +0000
+Message-ID: <60399.r232401155@nixpkgs.nixlore.dev>
+In-Reply-To: <60399@nixpkgs.nixlore.dev>
+References: <60399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60425#issuecomment-488111771
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60399#pullrequestreview-232401155
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes we always accept new packages to stable releases @herrwiese.
+Approved.
 
-The procedure is outlined in https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches
-So just base your pr off `release-19.03` and cherry-pick the commits from master.
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
