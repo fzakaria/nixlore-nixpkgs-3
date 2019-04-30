@@ -1,87 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_cmake:_don=E2=80=99t_use_cf-private?=
-Date: Tue, 30 Apr 2019 13:55:24 +0000
-Message-ID: <60491.patch.eaadbdf1c3e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] stdenv/darwin: use libxml2-nopython for building llvm
+Date: Tue, 30 Apr 2019 13:55:25 +0000
+Message-ID: <60491.patch.2b0b63c22986@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/eaadbdf1c3e4c2350bad0077593b6b90bfb1c0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/2b0b63c22986f0465fd5cee3772f18335f34c845
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cf-private is not necessary here. cmake just needs the CoreFoundation
-framework to be used. swift-corefoundation seems to work fine in this case.
-
-/cc @lnl7
 ---
- .../build-managers/cmake/application-services.patch  | 12 ++++++------
- .../tools/build-managers/cmake/default.nix           |  3 +--
- pkgs/top-level/all-packages.nix                      |  4 +---
- 3 files changed, 8 insertions(+), 11 deletions(-)
+ pkgs/stdenv/darwin/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/application-services.patch b/pkgs/development/tools/build-managers/cmake/application-services.patch
-index 78077f9eaa52..2107dcdfbc66 100644
---- a/pkgs/development/tools/build-managers/cmake/application-services.patch
-+++ b/pkgs/development/tools/build-managers/cmake/application-services.patch
-@@ -2,16 +2,16 @@ diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
- index 8aff8f6..af1852d 100644
- --- a/Source/CMakeLists.txt
- +++ b/Source/CMakeLists.txt
--@@ -791,12 +791,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "sparc"
-+@@ -791,12 +791,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "sparc"
-    endif()
-  endif()
-  
---# On Apple we need CoreFoundation and CoreServices
---if(APPLE)
---  target_link_libraries(CMakeLib "-framework CoreFoundation")
-+ # On Apple we need CoreFoundation and CoreServices
-+ if(APPLE)
-+   target_link_libraries(CMakeLib "-framework CoreFoundation")
- -  target_link_libraries(CMakeLib "-framework CoreServices")
---endif()
---
-+ endif()
-+ 
-  if(WIN32 AND NOT UNIX)
-    # We need the rpcrt4 library on Windows.
-    # We need the crypt32 library on Windows for crypto/cert APIs.
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 54fe8e4af5a0..721015f0c7c4 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -2,7 +2,7 @@
- , bzip2, curl, expat, libarchive, xz, zlib, libuv, rhash
- , buildPackages
- # darwin attributes
--, cf-private, ps
-+, ps
- , isBootstrap ? false
- , useSharedLibraries ? (!isBootstrap && !stdenv.isCygwin)
- , useNcurses ? false, ncurses
-@@ -52,7 +52,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 2fc9c8ceb04a..3c3917c827e2 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -318,7 +318,8 @@ in rec {
  
-   buildInputs =
-     [ setupHook pkgconfig ]
--    ++ optional stdenv.isDarwin cf-private  # needed for CFBundleCopyExecutableURL
-     ++ optionals useSharedLibraries [ bzip2 curl expat libarchive xz zlib libuv rhash ]
-     ++ optional useNcurses ncurses
-     ++ optional useQt4 qt4
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d544b451ffa..268345aa4106 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8758,9 +8758,7 @@ in
- 
-   cmake_2_8 = callPackage ../development/tools/build-managers/cmake/2.8.nix { };
- 
--  cmake = libsForQt5.callPackage ../development/tools/build-managers/cmake {
--    inherit (darwin) cf-private;
--  };
-+  cmake = libsForQt5.callPackage ../development/tools/build-managers/cmake { };
- 
-   cmakeCurses = cmake.override { useNcurses = true; };
- 
+       llvmPackages_7 = super.llvmPackages_7 // (let
+         tools = super.llvmPackages_7.tools.extend (llvmSelf: _: {
+-          inherit (llvmPackages_7) llvm clang-unwrapped;
++          clang-unwrapped = llvmPackages_7.clang-unwrapped.override { llvm = llvmSelf.llvm; };
++          llvm = llvmPackages_7.llvm.override { libxml2 = self.darwin.libxml2-nopython; };
+         });
+         libraries = super.llvmPackages_7.libraries.extend (llvmSelf: _: {
+           inherit (llvmPackages_7) libcxx libcxxabi compiler-rt;
