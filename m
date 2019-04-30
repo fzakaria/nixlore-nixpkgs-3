@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idrisPackages.build-idris-package: Install binaries
-Date: Tue, 30 Apr 2019 22:28:36 +0000
-Message-ID: <60373.merged.1556663316@nixpkgs.nixlore.dev>
-In-Reply-To: <60373@nixpkgs.nixlore.dev>
-References: <60373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fllog: 1.2.5 -> 1.2.6
+Date: Tue, 30 Apr 2019 22:30:58 +0000
+Message-ID: <60531.r232437258@nixpkgs.nixlore.dev>
+In-Reply-To: <60531@nixpkgs.nixlore.dev>
+References: <60531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60373
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60531#pullrequestreview-232437258
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7d89c5eac7b1f68b3bfa90d9c1c1a5fab093bf0.
+Approved.
+
+Builds, runs, functions on Ubuntu. No reverse dependencies.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
