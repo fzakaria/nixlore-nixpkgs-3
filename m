@@ -1,23 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gallery-dl: init at 1.8.2
-Date: Tue, 30 Apr 2019 17:39:17 +0000
-Message-ID: <60322.rc279860952@nixpkgs.nixlore.dev>
-In-Reply-To: <60322.patch.6e41c1310929@nixpkgs.nixlore.dev>
-References: <60322@nixpkgs.nixlore.dev> <60322.patch.6e41c1310929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oauth2_proxy: 20180325 -> 3.2.0
+Date: Tue, 30 Apr 2019 17:54:31 +0000
+Message-ID: <60233.r232317044@nixpkgs.nixlore.dev>
+In-Reply-To: <60233@nixpkgs.nixlore.dev>
+References: <60233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60322#discussion_r279860952
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60233#pullrequestreview-232317044
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1133,6 +1133,11 @@
->      email = "davor@davor.se";
->      github = "davorb";
->      name = "Davor Babic";
-> +  };
-> +   dawidsowa = {
+Approved.
 
-so close! but please remove 1 space before your name
+Reviewed-by: marsam <marsam@users.noreply.github.com>
