@@ -1,38 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add common packages to Nixpkgs
-Date: Tue, 30 Apr 2019 16:11:55 +0000
-Message-ID: <60005.c488015178@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2019 17:03:32 +0000
+Message-ID: <60005.c488033496@nixpkgs.nixlore.dev>
 In-Reply-To: <60005@nixpkgs.nixlore.dev>
 References: <60005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60005#issuecomment-488015178
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60005#issuecomment-488033496
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my opinion, the Nixpkgs mission statement should be:
-
 > to package the latest, stable version of all of the world’s open source software with a living maintainer
 
-Everything else requires some consensus that it is generally useful. Valid exceptions include:
-
-  - Popular closed-source applications without a good alternative.
-
-  - Older software that is required as a dependency of other packages.
-
-  - Unstable versions of software
-
-    - commonly used and packaged by other package sets.
-
-    - where no stable version exists.
-
-    - where the stable version is over 18 months old.
-
-    - that is depended on by another package and no stable version
-      will work.
-
-I've outlined this in the doc here:
-
-https://gist.github.com/matthewbauer/f8e36468b0dd84caff6a0d3ce3fd2b85
+In `nixos-stable` or in `nixpkgs-stable`? The reason I am asking this is that the former is an actual stable release that has seen more testing whether the latter is rolling, which requires asymptotically an infinite amount of work to stay at the latest. I would much rather we spend time on say quarterly releases than rolling, because all the integration testing that is needed takes away from time that could be spend on actual improvements.
