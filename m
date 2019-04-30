@@ -1,23 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtwebkit: fix path for libgdk-x11-2.0, it's in gtk2 apparently
-Date: Tue, 30 Apr 2019 10:34:37 +0000
-Message-ID: <60420.c487903656@nixpkgs.nixlore.dev>
-In-Reply-To: <60420@nixpkgs.nixlore.dev>
-References: <60420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: 2.32.0 -> 2.32.1
+Date: Tue, 30 Apr 2019 10:36:24 +0000
+Message-ID: <60457.c487904093@nixpkgs.nixlore.dev>
+In-Reply-To: <60457@nixpkgs.nixlore.dev>
+References: <60457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60420#issuecomment-487903656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60457#issuecomment-487904093
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but am unsure which bits you meant to have disabled.
+Fixes meson 0.50 compatibility:
 
-I meant removing all the bits conditional on `enableGtk2Plugins` being `true`, and making the bits conditional on `enableGtk2Plugins` being `false` always available.
-
-For QtWebkit, I would assume it has a similar flag for not building plug-in support.
-
-> No worries if you don't have time :)
-
-Not at the moment. But there is no hurry.
+https://gitlab.gnome.org/GNOME/at-spi2-core/blob/AT_SPI2_CORE_2_32_1/NEWS#L1-4
