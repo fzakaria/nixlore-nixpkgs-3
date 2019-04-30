@@ -1,41 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] pythonPackages.pycairo: 1.18.0 -> 1.18.1
-Date: Tue, 30 Apr 2019 13:54:20 +0000
-Message-ID: <60491.patch.6be3f7f5cab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] Merge pull request #60164 from worldofpeace/pygobject-bump
+Date: Tue, 30 Apr 2019 13:54:21 +0000
+Message-ID: <60491.patch.6be5aa4f5b58@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/6be3f7f5cab7b3f599f490a30e20280d2fd14c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/6be5aa4f5b58e59c0c1adc8250bb1d3737e26f1e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pycairo.readthedocs.io/en/latest/changelog.html#v1-18-1
----
- pkgs/development/python-modules/pycairo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
-index 126ec15e0534..ca6f72847158 100644
---- a/pkgs/development/python-modules/pycairo/default.nix
-+++ b/pkgs/development/python-modules/pycairo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycairo";
--  version = "1.18.0";
-+  version = "1.18.1";
- 
-   format = "other";
- 
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-     owner = "pygobject";
-     repo = "pycairo";
-     rev = "v${version}";
--    sha256 = "0k266cf477j74v7mv0d4jxaq3wx8b7qa85qgh68cn094gzaasqd9";
-+    sha256 = "0f4l7d1ibkk8xdspyv5zx8fah9z3x775bd91zirnp37vlgqds7xj";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 6be5aa4f5b58e59c0c1adc8250bb1d3737e26f1e is a merge and has no patch of its own.]
