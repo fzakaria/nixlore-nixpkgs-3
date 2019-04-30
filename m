@@ -1,19 +1,33 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
-Date: Tue, 30 Apr 2019 10:09:15 +0000
-Message-ID: <60422.c487897367@nixpkgs.nixlore.dev>
-In-Reply-To: <60422@nixpkgs.nixlore.dev>
-References: <60422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nanum-gothic-coding: init at VER2.5
+Date: Tue, 30 Apr 2019 10:13:15 +0000
+Message-ID: <60471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#issuecomment-487897367
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60471
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spoiler alert: the example suggested doesn't work as-is.
+###### Motivation for this change
 
-The initial problem is that the .dtb file in `raspberrypifw` is not named according to the uboot convention. I will fix this for the `raspberryPiDtbs` derivation (see `pkgs/os-specific/linux/kernel/linux-rpi.nix` for similar). EDIT: In fact, this should probably be fixed in `uboot-builder.nix`, not `linux-rpi.nix`, since it's a uboot specific problem.
+###### Things done
 
-Secondly, once the `w1-gpio` overlay is enabled, the boot process hangs after loading the kernel. This could be a hardware issue though, I haven't confirmed that my 1-wire device works on stock raspbian.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60471
+base-commit: 10c671ff7c287fc25929760e91d397f8606ca26a
