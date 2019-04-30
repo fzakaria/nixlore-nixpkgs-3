@@ -1,281 +1,104 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] Revert "Revert "cctools: bump to latest commit""
-Date: Tue, 30 Apr 2019 13:55:18 +0000
-Message-ID: <60491.patch.7f08b28bbfa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] stdenv/darwin: move secure-format patch to gnum4
+Date: Tue, 30 Apr 2019 13:55:19 +0000
+Message-ID: <60491.patch.2ecc1d1599f4@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/7f08b28bbfa628efd5b3529802b4587d73f5f36b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/2ecc1d1599f446579e0ba6e34fbb83296cc21ed4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0e78f2bd10df60c78144073a9f8dcd6086f046cf.
+This is the only derivation that needs it anymore.
 ---
- .../darwin/cctools/ld-tbd-v2.patch            | 98 -------------------
- pkgs/os-specific/darwin/cctools/port.nix      | 50 +++-------
- .../darwin/cctools/support-ios.patch          | 13 ---
- .../darwin/cctools/undo-unknown-triple.patch  | 17 ----
- pkgs/top-level/all-packages.nix               |  5 -
- 5 files changed, 12 insertions(+), 171 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/cctools/ld-tbd-v2.patch
- delete mode 100644 pkgs/os-specific/darwin/cctools/support-ios.patch
- delete mode 100644 pkgs/os-specific/darwin/cctools/undo-unknown-triple.patch
+ .../tools/misc/gnum4/darwin-secure-format.patch   | 15 +++++++++++++++
+ pkgs/development/tools/misc/gnum4/default.nix     |  3 ++-
+ pkgs/stdenv/darwin/darwin-secure-format.patch     | 15 ---------------
+ pkgs/stdenv/darwin/default.nix                    |  6 ------
+ 4 files changed, 17 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/tools/misc/gnum4/darwin-secure-format.patch
+ delete mode 100644 pkgs/stdenv/darwin/darwin-secure-format.patch
 
-diff --git a/pkgs/os-specific/darwin/cctools/ld-tbd-v2.patch b/pkgs/os-specific/darwin/cctools/ld-tbd-v2.patch
+diff --git a/pkgs/development/tools/misc/gnum4/darwin-secure-format.patch b/pkgs/development/tools/misc/gnum4/darwin-secure-format.patch
+new file mode 100644
+index 000000000000..b14d8be6ef16
+--- /dev/null
++++ b/pkgs/development/tools/misc/gnum4/darwin-secure-format.patch
+@@ -0,0 +1,15 @@
++With format string strictness, High Sierra also enforces that %n isn't used
++in dynamic format strings, but we should just disable its use on darwin in
++general.
++
++--- a/lib/vasnprintf.c	2017-06-22 15:19:15.000000000 -0700
+++++ b/lib/vasnprintf.c	2017-06-22 15:20:20.000000000 -0700
++@@ -4869,7 +4869,7 @@ VASNPRINTF (DCHAR_T *resultbuf, size_t *
++ #endif
++                   *fbp = dp->conversion;
++ #if USE_SNPRINTF
++-# if !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
+++# if !defined(__APPLE__) && !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
++                 fbp[1] = '%';
++                 fbp[2] = 'n';
++                 fbp[3] = '\0';
+diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
+index f477d42fcf14..afe9b59e012d 100644
+--- a/pkgs/development/tools/misc/gnum4/default.nix
++++ b/pkgs/development/tools/misc/gnum4/default.nix
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-syscmd-shell=${stdenv.shell}" ];
+ 
+   # Upstream is aware of it; it may be in the next release.
+-  patches = [ ./s_isdir.patch ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin stdenv.secure-format-patch;
++  patches = [ ./s_isdir.patch ]
++    ++ stdenv.lib.optional stdenv.isDarwin ./darwin-secure-format.patch;
+ 
+   meta = {
+     homepage = https://www.gnu.org/software/m4/;
+diff --git a/pkgs/stdenv/darwin/darwin-secure-format.patch b/pkgs/stdenv/darwin/darwin-secure-format.patch
 deleted file mode 100644
-index 9aae2be1d033..000000000000
---- a/pkgs/os-specific/darwin/cctools/ld-tbd-v2.patch
+index b14d8be6ef16..000000000000
+--- a/pkgs/stdenv/darwin/darwin-secure-format.patch
 +++ /dev/null
-@@ -1,98 +0,0 @@
--diff --git a/cctools/ld64/src/ld/parsers/textstub_dylib_file.cpp b/cctools/ld64/src/ld/parsers/textstub_dylib_file.cpp
--index 09c0e12..ac6b085 100644
----- a/cctools/ld64/src/ld/parsers/textstub_dylib_file.cpp
--+++ b/cctools/ld64/src/ld/parsers/textstub_dylib_file.cpp
--@@ -187,6 +187,7 @@ struct DynamicLibrary {
-- 	ld::File::ObjcConstraint _objcConstraint;
-- 	Options::Platform _platform;
-- 	std::vector<Token> _allowedClients;
--+	std::vector<Token> _allowableClients;
-- 	std::vector<Token> _reexportedLibraries;
-- 	std::vector<Token> _symbols;
-- 	std::vector<Token> _classes;
--@@ -246,6 +247,14 @@ class TBDFile {
-- 		});
-- 	}
-- 
--+	void parseAllowableClients(DynamicLibrary& lib) {
--+		if ( !hasOptionalToken("allowable-clients") )
--+			return;
--+		parseFlowSequence([&](Token name) {
--+			lib._allowableClients.emplace_back(name);
--+		});
--+	}
--+
-- 	void parseReexportedDylibs(DynamicLibrary& lib) {
-- 		if ( !hasOptionalToken("re-exports") )
-- 			return;
--@@ -306,6 +315,21 @@ class TBDFile {
-- 		return false;
-- 	}
-- 
--+	void skipUUIDs(DynamicLibrary& lib) {
--+		expectToken("uuids");
--+		while ( true ) {
--+			auto token = next();
--+			if ( token == "]" )
--+				break;
--+		}
--+	}
--+
--+	void skipParentUmbrella(DynamicLibrary& lib) {
--+		if (!hasOptionalToken("parent-umbrella"))
--+			return;
--+		next();
--+	}
--+
-- 	void parsePlatform(DynamicLibrary& lib) {
-- 		expectToken("platform");
-- 
--@@ -410,6 +434,7 @@ class TBDFile {
-- 			}
-- 
-- 			parseAllowedClients(lib);
--+			parseAllowableClients(lib);
-- 			parseReexportedDylibs(lib);
-- 			parseSymbols(lib);
-- 			if ( !hasOptionalToken("-") )
--@@ -455,17 +480,21 @@ class TBDFile {
-- 			return result.front();
-- 	}
-- 
---	void parseDocument(DynamicLibrary& lib, std::string &requestedArchName) {
--+	void parseDocument(DynamicLibrary& lib, std::string &requestedArchName, bool isTbdV2) {
-- 		auto selectedArchName = parseAndSelectArchitecture(requestedArchName);
-- 		if (selectedArchName.empty())
-- 			throwf("invalid arch");
-- 
--+		if(isTbdV2)
--+			skipUUIDs(lib);
-- 		parsePlatform(lib);
-- 		parseInstallName(lib);
-- 		parseCurrentVersion(lib);
-- 		parseCompatibilityVersion(lib);
-- 		parseSwiftVersion(lib);
-- 		parseObjCConstraint(lib);
--+		if(isTbdV2)
--+			skipParentUmbrella(lib);
-- 		parseExportsBlock(lib, selectedArchName);
-- 	}
-- 
--@@ -476,7 +505,8 @@ public:
-- 		_tokenizer.reset();
-- 		DynamicLibrary lib;
-- 		expectToken("---");
---		parseDocument(lib, requestedArchName);
--+		auto isTbdV2 = hasOptionalToken("!tapi-tbd-v2");
--+		parseDocument(lib, requestedArchName, isTbdV2);
-- 		expectToken("...");
-- 		return lib;
-- 	}
--@@ -486,6 +516,7 @@ public:
-- 		auto token = next();
-- 		if ( token != "---" )
-- 			return false;
--+		hasOptionalToken("!tapi-tbd-v2");
-- 		return !parseAndSelectArchitecture(requestedArchName).empty();
-- 	}
-- 
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index a1aa601d2383..fcab00163a63 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -1,19 +1,11 @@
--{ stdenv, fetchFromGitHub, autoconf, automake, libtool_2, autoreconfHook
-+{ stdenv, fetchFromGitHub, autoconf, automake, libtool, autoreconfHook
- , libcxxabi, libuuid, llvm
- , libobjc ? null, maloader ? null
--, enableDumpNormalizedLibArgs ? false
- , enableTapiSupport ? true, libtapi
- }:
- 
- let
- 
--  # We need to use an old version of cctools-port to support linking TBD files
--  # in the iOS SDK. Note that this only provides support for SDK versions up to
--  # 10.x. For 11.0 and higher we will need to upgrade to a newer cctools than the
--  # default version here, which can support the new TBD format via Apple's
--  # libtapi.
--  useOld = stdenv.targetPlatform.isiOS;
+@@ -1,15 +0,0 @@
+-With format string strictness, High Sierra also enforces that %n isn't used
+-in dynamic format strings, but we should just disable its use on darwin in
+-general.
 -
-   # The targetPrefix prepended to binary names to allow multiple binuntils on the
-   # PATH to both be usable.
-   targetPrefix = stdenv.lib.optionalString
-@@ -24,48 +16,28 @@ in
- # Non-Darwin alternatives
- assert (!stdenv.hostPlatform.isDarwin) -> maloader != null;
- 
--assert enableDumpNormalizedLibArgs -> (!useOld);
+---- a/lib/vasnprintf.c	2017-06-22 15:19:15.000000000 -0700
+-+++ b/lib/vasnprintf.c	2017-06-22 15:20:20.000000000 -0700
+-@@ -4869,7 +4869,7 @@ VASNPRINTF (DCHAR_T *resultbuf, size_t *
+- #endif
+-                   *fbp = dp->conversion;
+- #if USE_SNPRINTF
+--# if !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
+-+# if !defined(__APPLE__) && !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
+-                 fbp[1] = '%';
+-                 fbp[2] = 'n';
+-                 fbp[3] = '\0';
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index edbc84b9a68a..3102b255c0a6 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -132,9 +132,6 @@ in rec {
+         extraAttrs = {
+           inherit platform;
+           parent = last;
 -
- let
-   baseParams = rec {
-     name = "${targetPrefix}cctools-port-${version}";
--    version = if useOld then "886" else "895";
-+    version = "895";
- 
--    src = fetchFromGitHub (if enableDumpNormalizedLibArgs then {
--      owner  = "tpoechtrager";
--      repo   = "cctools-port";
--      # master with https://github.com/tpoechtrager/cctools-port/pull/34
--      rev    = "8395d4b2c3350356e2fb02f5e04f4f463c7388df";
--      sha256 = "10vbf1cfzx02q8chc77s84fp2kydjpx2y682mr6mrbb7sq5rwh8f";
--    } else if useOld then {
-+    src = fetchFromGitHub {
-       owner  = "tpoechtrager";
-       repo   = "cctools-port";
--      rev    = "02f0b8ecd87a3951653d838a321ae744815e21a5";
--      sha256 = "0bzyabzr5dvbxglr74d0kbrk2ij5x7s5qcamqi1v546q1had1wz1";
--    } else {
--      owner  = "tpoechtrager";
--      repo   = "cctools-port";
--      rev    = "2e569d765440b8cd6414a695637617521aa2375b"; # From branch 895-ld64-274.2
--      sha256 = "0l45mvyags56jfi24rawms8j2ihbc45mq7v13pkrrwppghqrdn52";
--    });
-+      rev    = "07619027f8311fa61b4a549c75994b88739a82d8";
-+      sha256 = "12g94hhz5v5bmy2w0zb6fb4bjlmn992gygc60h9nai15kshj2spi";
-+    };
- 
-     outputs = [ "out" "dev" ];
- 
--    nativeBuildInputs = [ autoconf automake libtool_2 autoreconfHook ];
-+    nativeBuildInputs = [ autoconf automake libtool autoreconfHook ];
-     buildInputs = [ libuuid ]
-       ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi libobjc ]
-       ++ stdenv.lib.optional enableTapiSupport libtapi;
- 
--    patches = [
--      ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch
--    ] ++ stdenv.lib.optionals useOld [
--      # See https://github.com/tpoechtrager/cctools-port/issues/24. Remove when that's fixed.
--      ./undo-unknown-triple.patch
--      ./ld-tbd-v2.patch
--      ./support-ios.patch
--    ];
-+    patches = [ ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch ];
- 
--    __propagatedImpureHostDeps = stdenv.lib.optionals (!useOld) [
-+    __propagatedImpureHostDeps = [
-       # As far as I can tell, otool from cctools is the only thing that depends on these two, and we should fix them
-       "/usr/lib/libobjc.A.dylib"
-       "/usr/lib/libobjc.dylib"
-@@ -82,7 +54,9 @@ let
-         "--with-libtapi=${libtapi}"
-       ];
- 
--    postPatch = ''
-+    postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      substituteInPlace cctools/Makefile.am --replace libobjc2 ""
-+    '' + ''
-       sed -i -e 's/addStandardLibraryDirectories = true/addStandardLibraryDirectories = false/' cctools/ld64/src/ld/Options.cpp
- 
-       # FIXME: there are far more absolute path references that I don't want to fix right now
-diff --git a/pkgs/os-specific/darwin/cctools/support-ios.patch b/pkgs/os-specific/darwin/cctools/support-ios.patch
-deleted file mode 100644
-index f78c6b63ac80..000000000000
---- a/pkgs/os-specific/darwin/cctools/support-ios.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/cctools/configure.ac b/cctools/configure.ac
--index 56e8f24..0b4b3ff 100644
----- a/cctools/configure.ac
--+++ b/cctools/configure.ac
--@@ -39,7 +39,7 @@ EXTRACXXFLAGS=""
-- WARNINGS=""
-- 
-- case $host_os in
---  darwin* )
--+  darwin* | ios*)
--     isdarwin=yes
--     AM_CONDITIONAL([ISDARWIN], [true])
--   ;;
-diff --git a/pkgs/os-specific/darwin/cctools/undo-unknown-triple.patch b/pkgs/os-specific/darwin/cctools/undo-unknown-triple.patch
-deleted file mode 100644
-index 7df9bdd16dab..000000000000
---- a/pkgs/os-specific/darwin/cctools/undo-unknown-triple.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/cctools/as/driver.c b/cctools/as/driver.c
--index b06d085..c03397a 100644
----- a/cctools/as/driver.c
--+++ b/cctools/as/driver.c
--@@ -363,12 +363,6 @@ char **envp)
-- 	    /* Add -c or clang will run ld(1). */
-- 	    new_argv[j] = "-c";
-- 	    j++;
---	    /* cctools-port start */
---	    new_argv[j] = "-target";
---	    j++;
---	    new_argv[j] = "unknown-apple-darwin";
---	    j++;
---	    /* cctools-port end */
-- 	    new_argv[j] = NULL;
-- 	    if(execute(new_argv, verbose))
-- 		exit(0);
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5087400460bd..6d544b451ffa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6880,11 +6880,6 @@ in
-     name = "clang-wrapper-with-reexport-hack";
-     bintools = darwin.binutils.override {
-       useMacosReexportHack = true;
--      bintools = darwin.binutils.bintools.override {
--        cctools = darwin.cctools.override {
--          enableDumpNormalizedLibArgs = true;
--        };
--      };
+-          # This is used all over the place so I figured I'd just leave it here for now
+-          secure-format-patch = ./darwin-secure-format.patch;
+         };
+         overrides  = self: super: (overrides self super) // { fetchurl = thisStdenv.fetchurlBoot; };
+       };
+@@ -420,9 +417,6 @@ in rec {
+       inherit platform bootstrapTools;
+       libc         = pkgs.darwin.Libsystem;
+       shellPackage = pkgs.bash;
+-
+-      # This is used all over the place so I figured I'd just leave it here for now
+-      secure-format-patch = ./darwin-secure-format.patch;
      };
-   };
-   llvm-polly = llvmPackages_latest.llvm-polly;
+ 
+     allowedRequisites = (with pkgs; [
