@@ -1,61 +1,58 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] cctools: add patch for apfs
-Date: Tue, 30 Apr 2019 13:55:38 +0000
-Message-ID: <60491.patch.4faa8d023877@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Libsystem: get os/{log,trace,activity}.h from darling
+Date: Tue, 30 Apr 2019 13:55:39 +0000
+Message-ID: <60491.patch.9d2326c622ec@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/4faa8d0238777055ec49e002c3f0300f4d014c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/9d2326c622ec57e7f8da7f7d5a9ec6286a4583fe
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is the only place I can find the headers.
 ---
- pkgs/os-specific/darwin/cctools/apfs.patch | 22 ++++++++++++++++++++++
- pkgs/os-specific/darwin/cctools/port.nix   |  2 +-
- 2 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/darwin/cctools/apfs.patch
+ .../darwin/apple-source-releases/Libsystem/default.nix     | 7 ++++++-
+ .../darwin/apple-source-releases/xnu/default.nix           | 2 --
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/cctools/apfs.patch b/pkgs/os-specific/darwin/cctools/apfs.patch
-new file mode 100644
-index 000000000000..8c6b3c0d2738
---- /dev/null
-+++ b/pkgs/os-specific/darwin/cctools/apfs.patch
-@@ -0,0 +1,22 @@
-+diff --git a/cctools/ld64/src/ld/OutputFile.cpp b/cctools/ld64/src/ld/OutputFile.cpp
-+index 8859882..158c7d2 100644
-+--- a/cctools/ld64/src/ld/OutputFile.cpp
-++++ b/cctools/ld64/src/ld/OutputFile.cpp
-+@@ -2786,7 +2786,7 @@ void OutputFile::writeOutputFile(ld::Internal& state)
-+ #ifdef __APPLE__ // ld64-port
-+ 			struct statfs fsInfo;
-+ 			if ( statfs(_options.outputFilePath(), &fsInfo) != -1 ) {
-+-				if ( strcmp(fsInfo.f_fstypename, "hfs") == 0) {
-++				if ( (strcmp(fsInfo.f_fstypename, "hfs") == 0) || (strcmp(fsInfo.f_fstypename, "apfs") == 0) ) {
-+ 					(void)unlink(_options.outputFilePath());
-+ 					outputIsMappableFile = true;
-+ 				}
-+@@ -2814,7 +2814,7 @@ void OutputFile::writeOutputFile(ld::Internal& state)
-+ #ifdef __APPLE__ // ld64-port
-+ 			struct statfs fsInfo;
-+ 			if ( statfs(dirPath, &fsInfo) != -1 ) {
-+-				if ( strcmp(fsInfo.f_fstypename, "hfs") == 0) {
-++				if ( (strcmp(fsInfo.f_fstypename, "hfs") == 0) || (strcmp(fsInfo.f_fstypename, "apfs") == 0) ) {
-+ 					outputIsMappableFile = true;
-+ 				}
-+ 			}
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index fcab00163a63..43a9495c3ab8 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -35,7 +35,7 @@ let
-       ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi libobjc ]
-       ++ stdenv.lib.optional enableTapiSupport libtapi;
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index 89fc01c36f58..7b19194be96e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, appleDerivation, cpio, xnu, Libc, Libm, libdispatch, cctools, Libinfo
+ , dyld, Csu, architecture, libclosure, CarbonHeaders, ncurses, CommonCrypto
+ , copyfile, removefile, libresolv, Libnotify, libplatform, libpthread
+-, mDNSResponder, launchd, libutil, hfs }:
++, mDNSResponder, launchd, libutil, hfs, darling }:
  
--    patches = [ ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch ];
-+    patches = [ ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch ./apfs.patch ];
+ appleDerivation rec {
+   dontBuild = true;
+@@ -30,6 +30,11 @@ appleDerivation rec {
+     (cd ${cctools.dev}/include/mach-o && find . -name '*.h' | cpio -pdm $out/include/mach-o)
  
-     __propagatedImpureHostDeps = [
-       # As far as I can tell, otool from cctools is the only thing that depends on these two, and we should fix them
+     mkdir -p $out/include/os
++
++    cp ${darling.src}/src/libc/os/activity.h $out/include/os
++    cp ${darling.src}/src/libc/os/log.h $out/include/os
++    cp ${darling.src}/src/duct/include/os/trace.h $out/include/os
++
+     cat <<EOF > $out/include/os/availability.h
+     #ifndef __OS_AVAILABILITY__
+     #define __OS_AVAILABILITY__
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+index 75e81656dcc2..aaa3a1ebe327 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+@@ -114,8 +114,6 @@ appleDerivation ({
+     # Get rid of some junk lying around
+     rm -rf $out/internal_hdr $out/usr $out/local
+ 
+-    mv $out/include/libkern/os/log.h $out/include/os/log.h
+-
+     # Add some symlinks
+     ln -s $out/Library/Frameworks/System.framework/Versions/B \
+           $out/Library/Frameworks/System.framework/Versions/Current
