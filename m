@@ -1,67 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getopt: 1.1.4 -> 1.1.6, modernize a bit
-Date: Tue, 30 Apr 2019 02:53:20 +0000
-Message-ID: <60448.patch.19c2e9092bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <60448@nixpkgs.nixlore.dev>
-References: <60448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 0.0.3 -> 0.0.4
+Date: Tue, 30 Apr 2019 03:01:03 +0000
+Message-ID: <60404.merged.1556593263@nixpkgs.nixlore.dev>
+In-Reply-To: <60404@nixpkgs.nixlore.dev>
+References: <60404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60448/commits/19c2e9092bcc56f4dcae4b62abd07fcd197a4673
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60404
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://frodo.looijaard.name/project/getopt/release/1-1-6
-http://frodo.looijaard.name/project/getopt/release/1-1-5
-
-* don't rely on tarballs.nixos.org
-* no need for custom builder
----
- pkgs/tools/misc/getopt/builder.sh  |  4 ----
- pkgs/tools/misc/getopt/default.nix | 20 ++++++++++++--------
- 2 files changed, 12 insertions(+), 12 deletions(-)
- delete mode 100644 pkgs/tools/misc/getopt/builder.sh
-
-diff --git a/pkgs/tools/misc/getopt/builder.sh b/pkgs/tools/misc/getopt/builder.sh
-deleted file mode 100644
-index a220ad0c66fb..000000000000
---- a/pkgs/tools/misc/getopt/builder.sh
-+++ /dev/null
-@@ -1,4 +0,0 @@
--source $stdenv/setup
--installFlags="prefix=$out"
--makeFlags="CFLAGS=-DWITHOUT_GETTEXT LIBCGETOPT=0"
--genericBuild
-diff --git a/pkgs/tools/misc/getopt/default.nix b/pkgs/tools/misc/getopt/default.nix
-index 8221bec6ccab..62414a604756 100644
---- a/pkgs/tools/misc/getopt/default.nix
-+++ b/pkgs/tools/misc/getopt/default.nix
-@@ -1,15 +1,19 @@
- {stdenv, fetchurl}:
- 
--stdenv.mkDerivation {
--  name = "getopt-1.1.4";
--  builder = ./builder.sh;
-+stdenv.mkDerivation rec {
-+  pname = "getopt";
-+  version = "1.1.6";
-   src = fetchurl {
--    url = http://tarballs.nixos.org/getopt-1.1.4.tar.gz;
--    sha256 = "1arvjfzw6p310zbgv629w5hkyslrj44imf3r3s2r4ry2jfcks221";
-+    url = "http://frodo.looijaard.name/system/files/software/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "1zn5kp8ar853rin0ay2j3p17blxy16agpp8wi8wfg4x98b31vgyh";
-   };
--  preBuild = ''
--    export buildFlags=CC="$CC" # for darwin
--  '';
-+
-+  makeFlags = [
-+    "WITHOUT_GETTEXT=1"
-+    "LIBCGETOPT=0"
-+    "prefix=${placeholder "out"}"
-+    "CC:=$(CC)"
-+  ];
- 
-   meta = {
-     platforms = stdenv.lib.platforms.unix;
+Merged into master as 00361eece32480071fab54bf53d57b8d81dd57f5.
