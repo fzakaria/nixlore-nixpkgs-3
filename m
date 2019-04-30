@@ -1,17 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: rubygems 2.7.7 -> 3.0.3
-Date: Tue, 30 Apr 2019 14:11:17 +0000
-Message-ID: <60394.c487967771@nixpkgs.nixlore.dev>
-In-Reply-To: <60394@nixpkgs.nixlore.dev>
-References: <60394@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_virtualbox:_5.2.26_=E2=86=92_5.2.28?=
+Date: Tue, 30 Apr 2019 14:17:17 +0000
+Message-ID: <60397.merged.1556633837@nixpkgs.nixlore.dev>
+In-Reply-To: <60397@nixpkgs.nixlore.dev>
+References: <60397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60394#issuecomment-487967771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60397
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've merged my larger package updates (like git) in staging and this seems to be approaching the "mass rebuild" category.
-
-This is nowhere near the size of a git upgrade, but if there's any question about whether something should go to staging, that's probably a good sign it should go to staging. :)
+Merged into master as c9fd6099b49854e5c74f920a6d8c8b3abf90a22d.
