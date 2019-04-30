@@ -1,37 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python: atomman: 1.2.5 -> 1.2.6
-Date: Tue, 30 Apr 2019 13:54:26 +0000
-Message-ID: <60491.patch.534ee3320d6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python: azure-common: 1.1.18 -> 1.1.19
+Date: Tue, 30 Apr 2019 13:54:27 +0000
+Message-ID: <60491.patch.fa83291a86ff@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/534ee3320d6c25eee10c2f8f45493f58fc876661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/fa83291a86fff6b26d4cb641412d10410d2e4226
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/atomman/default.nix | 4 ++--
+ pkgs/development/python-modules/azure-common/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atomman/default.nix b/pkgs/development/python-modules/atomman/default.nix
-index 07757d5304b0..a2f6cd721b72 100644
---- a/pkgs/development/python-modules/atomman/default.nix
-+++ b/pkgs/development/python-modules/atomman/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/azure-common/default.nix b/pkgs/development/python-modules/azure-common/default.nix
+index d6d1ba832d64..f0d5f8833921 100644
+--- a/pkgs/development/python-modules/azure-common/default.nix
++++ b/pkgs/development/python-modules/azure-common/default.nix
+@@ -7,14 +7,14 @@
  }:
  
  buildPythonPackage rec {
--  version = "1.2.5";
-+  version = "1.2.6";
-   pname = "atomman";
+-  version = "1.1.18";
++  version = "1.1.19";
+   pname = "azure-common";
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "10eca8c6fc890f2ee2e30f65178c618175529e9998be449e276f7c3d1dce0e95";
-+    sha256 = "19501bfdf7e66090764a0ccbecf85a128b46333ea232c2137fa4345512b8b502";
+     extension = "zip";
+-    sha256 = "5fd62ae10b1add97d3c69af970328ec3bd869184396bcf6bfa9c7bc94d688424";
++    sha256 = "622d9360a1b61172b4c0d1cc58f939c68402aa19ca44872ab3d224d913aa6d0c";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ azure-nspkg ];
