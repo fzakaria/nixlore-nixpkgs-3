@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-audit: init at 1.7.0
-Date: Tue, 30 Apr 2019 22:45:19 +0000
-Message-ID: <60519.rc279964251@nixpkgs.nixlore.dev>
-In-Reply-To: <60519.patch.d74e02bd801f@nixpkgs.nixlore.dev>
-References: <60519@nixpkgs.nixlore.dev> <60519.patch.d74e02bd801f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-control-center: look up keyboard shortcuts in system data dirs
+Date: Tue, 30 Apr 2019 22:45:48 +0000
+Message-ID: <60401.r232441568@nixpkgs.nixlore.dev>
+In-Reply-To: <60401@nixpkgs.nixlore.dev>
+References: <60401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60519#discussion_r279964251
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60401#pullrequestreview-232441568
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  meta = {
-> +    description = "tool for ssh server auditing";
-> +    homepage = "https://github.com/arthepsy/ssh-audit";
-> +    license = stdenv.lib.licenses.mit;
-> +    maintainers = [
-> +      stdenv.lib.maintainers.tv
-> +    ];
-> +    version = "1.7.0";
+Approved.
 
-The `version` attribute belongs in the derivation itself, not `meta`.
+LGTM, however I'm not sure if `patch-diff.githubusercontent.com` is a stable source.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
