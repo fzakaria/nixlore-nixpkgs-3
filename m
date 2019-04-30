@@ -1,61 +1,37 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] boost167: patch for macOS 10.12
-Date: Tue, 30 Apr 2019 13:55:41 +0000
-Message-ID: <60491.patch.a2e8e6ffc900@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] pycrypto: remove pre-10.12 patch
+Date: Tue, 30 Apr 2019 13:55:42 +0000
+Message-ID: <60491.patch.2a59d24387b7@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/a2e8e6ffc90066a447db50a04599bcabd7f9485b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/2a59d24387b7545d1a5d3b97b884da5a47b3f253
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost/1.67.nix | 32 +++++++++++++++++++----
- 1 file changed, 27 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cryptography/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/1.67.nix b/pkgs/development/libraries/boost/1.67.nix
-index 938892ef3554..406e63b9622b 100644
---- a/pkgs/development/libraries/boost/1.67.nix
-+++ b/pkgs/development/libraries/boost/1.67.nix
-@@ -3,11 +3,33 @@
- callPackage ./generic.nix (args // rec {
-   version = "1.67.0";
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index dfbb14eb7e65..6931212851a1 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -53,14 +53,6 @@ buildPythonPackage rec {
+     py.test --disable-pytest-warnings tests
+   '';
  
--  patches = [ (fetchpatch {
--    url = "https://github.com/boostorg/lockfree/commit/12726cda009a855073b9bedbdce57b6ce7763da2.patch";
--    sha256 = "0x65nkwzv8fdacj8sw5njl3v63jj19dirrpklbwy6qpsncw7fc7h";
--    stripLen = 1;
--  })];
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/boostorg/lockfree/commit/12726cda009a855073b9bedbdce57b6ce7763da2.patch";
-+      sha256 = "0x65nkwzv8fdacj8sw5njl3v63jj19dirrpklbwy6qpsncw7fc7h";
-+      stripLen = 1;
-+    })
-+  ] ++ stdenv.lib.optionals stdenv.cc.isClang [
-+    # Fixes https://github.com/boostorg/atomic/issues/15
-+    (fetchpatch {
-+      url = https://github.com/boostorg/atomic/commit/6e14ca24dab50ad4c1fa8c27c7dd6f1cb791b534.patch;
-+      sha256 = "102g35ygvv8cxagp9651284xk4vybk93q2fm577y4mdxf5k46b7a";
-+      stripLen = 1;
-+    })
-+
-+    # Needed for the next patch
-+    (fetchpatch {
-+      url = https://github.com/boostorg/asio/commit/38cb19719748ad56b14d73ca1fff5828f36e5894.patch;
-+      sha256 = "0cj9cxz9rfbsx8p8f5alxx00dq3r7g0vh23j68bbxbs9gq1arq2n";
-+      stripLen = 1;
-+    })
-+    # Fixes https://github.com/boostorg/asio/pull/91
-+    (fetchpatch {
-+      url = https://github.com/boostorg/asio/commit/43874d5497414c67655d901e48c939ef01337edb.patch;
-+      sha256 = "1c2ds164s2ygvpb4785p4ncv8ywbpm08cphirb99xp4mqvb693is";
-+      stripLen = 1;
-+    })
-+  ];
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/boost/boost_1_67_0.tar.bz2";
+-  # The test assumes that if we're on Sierra or higher, that we use `getentropy`, but for binary
+-  # compatibility with pre-Sierra for binary caches, we hide that symbol so the library doesn't
+-  # use it. This boils down to them checking compatibility with `getentropy` in two different places,
+-  # so let's neuter the second test.
+-  postPatch = ''
+-    substituteInPlace ./tests/hazmat/backends/test_openssl.py --replace '"16.0"' '"99.0"'
+-  '';
+-
+   # IOKit's dependencies are inconsistent between OSX versions, so this is the best we
+   # can do until nix 1.11's release
+   __impureHostDeps = [ "/usr/lib" ];
