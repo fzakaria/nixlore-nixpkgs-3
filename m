@@ -1,54 +1,111 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] nodejs-12_x: init at 12.0.0
-Date: Tue, 30 Apr 2019 13:54:17 +0000
-Message-ID: <60491.patch.4ddbac703724@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.asyncssh: 1.15.1 -> 1.16.1
+Date: Tue, 30 Apr 2019 13:54:18 +0000
+Message-ID: <60491.patch.a39bb0fd9953@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/4ddbac703724b4ad0ad066da94691b0c501786e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/a39bb0fd995382f5fbd7547820af939bd4905759
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ronf/asyncssh/blob/master/docs/changes.rst#release-1161-30-mar-2019
 ---
- pkgs/development/web/nodejs/v12.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix     |  7 +++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/web/nodejs/v12.nix
+ .../python-modules/asyncssh/default.nix       | 36 ++++++++++++++-----
+ .../asyncssh/fix-sftp-chmod-test-nixos.patch  | 15 ++++++++
+ 2 files changed, 43 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch
 
-diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-new file mode 100644
-index 000000000000..c8f7c1dc9309
---- /dev/null
-+++ b/pkgs/development/web/nodejs/v12.nix
-@@ -0,0 +1,10 @@
-+{ stdenv, callPackage, lib, openssl, enableNpm ? true }:
-+
-+let
-+  buildNodejs = callPackage ./nodejs.nix { inherit openssl; };
-+in
-+  buildNodejs {
-+    inherit enableNpm;
-+    version = "12.0.0";
-+    sha256 = "0y7wrf7id3zawfgqcscbbxmll4h1ij7mwxms14wcywfswm88bi4k";
-+  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad0db5707740..7cace542104d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4064,6 +4064,13 @@ in
-     enableNpm = false;
-     openssl = openssl_1_1;
-   };
-+  nodejs-12_x = callPackage ../development/web/nodejs/v12.nix {
-+    openssl = openssl_1_1;
-+  };
-+  nodejs-slim-12_x = callPackage ../development/web/nodejs/v12.nix {
-+    enableNpm = false;
-+    openssl = openssl_1_1;
-+  };
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index bea0857f0cf5..5320d5be1087 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -1,18 +1,35 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, fetchpatch
+ , cryptography
+ , bcrypt, gssapi, libnacl, libsodium, nettle, pyopenssl
+-, openssl }:
++, openssl, openssh }:
  
-   nodePackages_10_x = dontRecurseIntoAttrs (callPackage ../development/node-packages/default-v10.nix {
-     nodejs = pkgs.nodejs-10_x;
+ buildPythonPackage rec {
+   pname = "asyncssh";
+-  version = "1.15.1";
++  version = "1.16.1";
+   disabled = pythonOlder "3.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f2065a8b3af0c514c8de264e7b01f08df5213b707bacb7e7c080bd46c3e3bc35";
++    sha256 = "0qia1ay2dhwps5sfh0hif7mrv7yxvykxs9l7cmfp4m6hmqnn3r5r";
+   };
+ 
++  patches = [
++    # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
++    #
++    # This changed the test to avoid setting the sticky bit
++    # because that's not allowed for plain files in FreeBSD.
++    # However that broke the test on NixOS, failing with
++    # "Operation not permitted"
++    ./fix-sftp-chmod-test-nixos.patch
++
++    # Restore libnacl support for curve25519/ed25519 as a fallback for PyCA
++    # Fixes https://github.com/ronf/asyncssh/issues/206 with older openssl
++    (fetchpatch {
++      url = "https://github.com/ronf/asyncssh/commit/1dee113bb3e4a6888de562b0413e9abd6a0f0f04.patch";
++      sha256 = "04bckdj7i6xk24lizkn3a8cj375pkz7yc57fc0vk222c6jzwzaml";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     bcrypt
+     cryptography
+@@ -23,17 +40,20 @@ buildPythonPackage rec {
+     pyopenssl
+   ];
+ 
+-  checkInputs = [ openssl ];
++  checkInputs = [
++    openssh
++    openssl
++  ];
+ 
+   # Disables windows specific test (specifically the GSSAPI wrapper for Windows)
+   postPatch = ''
+-    rm ./tests/sspi_stub.py
++    rm tests/sspi_stub.py
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "Provides an asynchronous client and server implementation of the SSHv2 protocol on top of the Python asyncio framework";
+-    homepage    = https://pypi.python.org/pypi/asyncssh;
+-    license     = licenses.epl20;
++    homepage = https://asyncssh.readthedocs.io/en/latest;
++    license = licenses.epl20;
+     maintainers = with maintainers; [ worldofpeace ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch b/pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch
+new file mode 100644
+index 000000000000..845139a4fecf
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncssh/fix-sftp-chmod-test-nixos.patch
+@@ -0,0 +1,15 @@
++diff --git a/tests/test_sftp.py b/tests/test_sftp.py
++index db9cc88..234004b 100644
++--- a/tests/test_sftp.py
+++++ b/tests/test_sftp.py
++@@ -957,8 +957,8 @@ class _TestSFTP(_CheckSFTP):
++ 
++         try:
++             self._create_file('file')
++-            yield from sftp.chmod('file', 0o4321)
++-            self.assertEqual(stat.S_IMODE(os.stat('file').st_mode), 0o4321)
+++            yield from sftp.chmod('file', 0o1234)
+++            self.assertEqual(stat.S_IMODE(os.stat('file').st_mode), 0o1234)
++         finally:
++             remove('file')
++ 
