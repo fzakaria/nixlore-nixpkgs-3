@@ -1,15 +1,15 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-media-player: remove custom desktopItem
-Date: Tue, 30 Apr 2019 21:41:15 +0000
-Message-ID: <60444.c488125464@nixpkgs.nixlore.dev>
-In-Reply-To: <60444@nixpkgs.nixlore.dev>
-References: <60444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.3.3 -> 0.3.4
+Date: Tue, 30 Apr 2019 22:01:09 +0000
+Message-ID: <60461.merged.1556661669@nixpkgs.nixlore.dev>
+In-Reply-To: <60461@nixpkgs.nixlore.dev>
+References: <60461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60444#issuecomment-488125464
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60461
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for helping out! :bowing_man:
+Merged into master as 9db70b6a2ad49e68893a8039cd2f3fd1446063b2.
