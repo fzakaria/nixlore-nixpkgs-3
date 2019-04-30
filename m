@@ -1,20 +1,40 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-media-player: remove custom desktopItem
-Date: Tue, 30 Apr 2019 08:44:04 +0000
-Message-ID: <60444.rc279662048@nixpkgs.nixlore.dev>
-In-Reply-To: <60444.rc279589176@nixpkgs.nixlore.dev>
-References: <60444@nixpkgs.nixlore.dev> <60444.rc279589176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua: add rapidjson, lua-toml and lua-messagepack to generated packages
+Date: Tue, 30 Apr 2019 08:46:34 +0000
+Message-ID: <60465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60444#discussion_r279662048
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60465
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/plex-media-player/default.nix b/pkgs/applications/video/plex-media-player/default.nix
-> @@ -72,7 +62,6 @@ in stdenv.mkDerivation rec {
->    postInstall = ''
->      mkdir -p $out/share/{applications,pixmaps}
+Add few lua packages:
+  - lua-rapidjson (removed unneeded extra CXX/C flags https://github.com/xpol/lua-rapidjson/blob/master/CMakeLists.txt#L34)
+  - lua-messagepack
+  - lua-toml
 
-Thanks!
+Tested on Lua 5.1/5.2/5.3/Luajit
+
+@teto please merge
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60465
+base-commit: 5d09420337fb3792f6313ac45ecf921241129b2b
