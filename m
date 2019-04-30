@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python: s3fs: 0.2.0 -> 0.2.1
-Date: Tue, 30 Apr 2019 13:54:52 +0000
-Message-ID: <60491.patch.ee9b28dca94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python: setuptools: 41.0.0 -> 41.0.1
+Date: Tue, 30 Apr 2019 13:54:53 +0000
+Message-ID: <60491.patch.58dba9ee3e51@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/ee9b28dca94ff2e161d26d3c893a19e67cce2a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/58dba9ee3e51e3d8b5473cbe54aa2750a200f2d2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
+ pkgs/development/python-modules/setuptools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 77aafc1c94d5..0a974133252e 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "s3fs";
--  version = "0.2.0";
-+  version = "0.2.1";
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index d4573a2bc431..a849dad54aa9 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -8,13 +8,13 @@
+ # Should use buildPythonPackage here somehow
+ stdenv.mkDerivation rec {
+   pname = "setuptools";
+-  version = "41.0.0";
++  version = "41.0.1";
+   name = "${python.libPrefix}-${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1p14sm3lbkwz2fidiinmyfyxwkh58ymjb0c0bsv5i0zfv0fy87x3";
-+    sha256 = "2146aae91ba3a06d7bfa7130688219599f8696d2825fb00f62923bb56f6e7ed3";
+     extension = "zip";
+-    sha256 = "79d30254b6fe7a8e672e43cd85f13a9f3f2a50080bc81d851143e2219ef0dcb1";
++    sha256 = "a222d126f5471598053c9a77f4b5d4f26eaa1f150ad6e01dcf1a42e185d05613";
    };
  
-   buildInputs = [ docutils ];
+   nativeBuildInputs = [ unzip wrapPython python.pythonForBuild ];
