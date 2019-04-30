@@ -1,39 +1,61 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] apple-sdk: add Metal framework for QuartzCore
-Date: Tue, 30 Apr 2019 13:55:40 +0000
-Message-ID: <60491.patch.43cda1b854f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] boost167: patch for macOS 10.12
+Date: Tue, 30 Apr 2019 13:55:41 +0000
+Message-ID: <60491.patch.a2e8e6ffc900@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/43cda1b854f034ccb2a9dda64ed7279b25a44b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/a2e8e6ffc90066a447db50a04599bcabd7f9485b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/boost/1.67.nix | 32 +++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-index 0de28a50c623..2a8c2e89204e 100644
---- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -73,6 +73,7 @@ with frameworks; with libs; {
-   MapKit                  = [];
-   MediaAccessibility      = [ CF CoreGraphics CoreText QuartzCore ];
-   MediaToolbox            = [ AudioToolbox CF CoreMedia ];
-+  Metal                   = [];
-   NetFS                   = [ CF ];
-   OSAKit                  = [ Carbon ];
-   OpenAL                  = [];
-@@ -112,7 +113,7 @@ with frameworks; with libs; {
-   JavaVM              = [];
-   OpenDirectory       = [];
-   Quartz              = [ QuickLook QTKit ];
--  QuartzCore          = [ ApplicationServices CF CoreVideo OpenCL CoreImage ];
-+  QuartzCore          = [ ApplicationServices CF CoreVideo OpenCL CoreImage Metal ];
-   QuickTime           = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
+diff --git a/pkgs/development/libraries/boost/1.67.nix b/pkgs/development/libraries/boost/1.67.nix
+index 938892ef3554..406e63b9622b 100644
+--- a/pkgs/development/libraries/boost/1.67.nix
++++ b/pkgs/development/libraries/boost/1.67.nix
+@@ -3,11 +3,33 @@
+ callPackage ./generic.nix (args // rec {
+   version = "1.67.0";
  
-   vmnet = [];
+-  patches = [ (fetchpatch {
+-    url = "https://github.com/boostorg/lockfree/commit/12726cda009a855073b9bedbdce57b6ce7763da2.patch";
+-    sha256 = "0x65nkwzv8fdacj8sw5njl3v63jj19dirrpklbwy6qpsncw7fc7h";
+-    stripLen = 1;
+-  })];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/boostorg/lockfree/commit/12726cda009a855073b9bedbdce57b6ce7763da2.patch";
++      sha256 = "0x65nkwzv8fdacj8sw5njl3v63jj19dirrpklbwy6qpsncw7fc7h";
++      stripLen = 1;
++    })
++  ] ++ stdenv.lib.optionals stdenv.cc.isClang [
++    # Fixes https://github.com/boostorg/atomic/issues/15
++    (fetchpatch {
++      url = https://github.com/boostorg/atomic/commit/6e14ca24dab50ad4c1fa8c27c7dd6f1cb791b534.patch;
++      sha256 = "102g35ygvv8cxagp9651284xk4vybk93q2fm577y4mdxf5k46b7a";
++      stripLen = 1;
++    })
++
++    # Needed for the next patch
++    (fetchpatch {
++      url = https://github.com/boostorg/asio/commit/38cb19719748ad56b14d73ca1fff5828f36e5894.patch;
++      sha256 = "0cj9cxz9rfbsx8p8f5alxx00dq3r7g0vh23j68bbxbs9gq1arq2n";
++      stripLen = 1;
++    })
++    # Fixes https://github.com/boostorg/asio/pull/91
++    (fetchpatch {
++      url = https://github.com/boostorg/asio/commit/43874d5497414c67655d901e48c939ef01337edb.patch;
++      sha256 = "1c2ds164s2ygvpb4785p4ncv8ywbpm08cphirb99xp4mqvb693is";
++      stripLen = 1;
++    })
++  ];
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/boost/boost_1_67_0.tar.bz2";
