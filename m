@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs: 1.3.3 -> 1.4
-Date: Tue, 30 Apr 2019 16:20:13 +0000
-Message-ID: <60474.r232271076@nixpkgs.nixlore.dev>
-In-Reply-To: <60474@nixpkgs.nixlore.dev>
-References: <60474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: do not capture build environment details for a reproducible build
+Date: Tue, 30 Apr 2019 16:23:58 +0000
+Message-ID: <60407.merged.1556641438@nixpkgs.nixlore.dev>
+In-Reply-To: <60407@nixpkgs.nixlore.dev>
+References: <60407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60474#pullrequestreview-232271076
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60407
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Linking fails on Darwin. This failed in the past as well, so it is not a regression. 1.4 seems to be fully functional in MacPorts, so it seems it should be possible for us to fix Darwin support.
+Merged into master as 0a2bf3b0a60de64d2c75d179c702ec76e30ac94f.
