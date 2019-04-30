@@ -1,38 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] llvmPackages: keep darwin at llvm5
-Date: Tue, 30 Apr 2019 13:54:09 +0000
-Message-ID: <60491.patch.dd649a09c333@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] all-packages.nix: remove llvm7 overrides, this is now the default
+Date: Tue, 30 Apr 2019 13:54:10 +0000
+Message-ID: <60491.patch.564bf8da2bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/dd649a09c333c5a9b6091ef7835ac46dec68b8f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/564bf8da2bb2c0f0813b41edd2255b9886f2c373
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My previous attempts to bump the Darwin stdenv version didn't
-seem to work, but AFAIK doing so should be straightforward
-for anyone with a Darwin builder and the interest in tackling this.
-
-While not the preferred solution, adding a conditional lets us move on,
-as we missed 6 entirely due to no one getting around to resolving the
-Darwin bootstrap accordingly.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df5ba4d79186..54d5849d3ed7 100644
+index 54d5849d3ed7..1acea30d4f04 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7544,7 +7544,7 @@ in
-   llvm_37 = llvmPackages_37.llvm;
-   llvm_35 = llvmPackages_35.llvm;
+@@ -8793,9 +8793,7 @@ in
  
--  llvmPackages = recurseIntoAttrs llvmPackages_7;
-+  llvmPackages = recurseIntoAttrs (if stdenv.isDarwin then llvmPackages_5 else llvmPackages_7);
+   cpplint = callPackage ../development/tools/analysis/cpplint { };
  
-   llvmPackages_35 = callPackage ../development/compilers/llvm/3.5 ({
-     isl = isl_0_14;
+-  cquery = callPackage ../development/tools/misc/cquery {
+-    llvmPackages = llvmPackages_latest;
+-  };
++  cquery = callPackage ../development/tools/misc/cquery { };
+ 
+   ccls = callPackage ../development/tools/misc/ccls {
+     llvmPackages = llvmPackages_7;
