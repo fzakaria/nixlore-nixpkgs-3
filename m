@@ -1,34 +1,36 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] vala updates
-Date: Tue, 30 Apr 2019 22:35:56 +0000
-Message-ID: <60548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vala_0_36: 0.36.18 -> 0.36.19
+Date: Tue, 30 Apr 2019 22:35:57 +0000
+Message-ID: <60548.patch.86c0ca9cc24d@nixpkgs.nixlore.dev>
+In-Reply-To: <60548@nixpkgs.nixlore.dev>
+References: <60548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60548/commits/86c0ca9cc24d469fd32f152eac9c208e64345b10
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See News in commit msg's.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/vala/raw/0.36/NEWS
 ---
+ pkgs/development/compilers/vala/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60548
-base-commit: 2797e33faec4b646ddde25f9cc05349a8b5d53ee
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index dfd40c92ecfa..a8c74f256ffb 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -102,9 +102,9 @@ let
+ 
+ in rec {
+   vala_0_36 = generic {
+-    major   = "0.36";
+-    minor   = "18";
+-    sha256  = "0csb9skgy663y05kl813dsarzjbfcdsmx5fvz13p8gas3hycciq9";
++    major = "0.36";
++    minor = "19";
++    sha256 = "05si2f4zjvq0q3wqfh1wxdq20jy1xqxq2skqh8vfh2jyp355lwar";
+   };
+ 
+   vala_0_38 = generic {
