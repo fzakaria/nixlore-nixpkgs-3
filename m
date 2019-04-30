@@ -1,32 +1,34 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] libcdio: disable checks on darwin
-Date: Tue, 30 Apr 2019 13:55:43 +0000
-Message-ID: <60491.patch.32acda1b4d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] go1.12: remove dsymutil patch
+Date: Tue, 30 Apr 2019 13:55:44 +0000
+Message-ID: <60491.patch.1b5021771b5d@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/32acda1b4d50152d9cb34bd0abda90e1caf1840f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/1b5021771b5d0e7ca675f96fda2d3e5775c14230
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken on macos 10.12 stuff
+stdenv provides dsymutil for us. Already done for other compilers but
+not this one.
 ---
- pkgs/development/libraries/libcdio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/go/1.12.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcdio/default.nix b/pkgs/development/libraries/libcdio/default.nix
-index 5c50d093243c..531ca4102afe 100644
---- a/pkgs/development/libraries/libcdio/default.nix
-+++ b/pkgs/development/libraries/libcdio/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libcddb ncurses help2man ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Carbon IOKit ];
+diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
+index 44304006f6b4..496206b0f15b 100644
+--- a/pkgs/development/compilers/go/1.12.nix
++++ b/pkgs/development/compilers/go/1.12.nix
+@@ -141,9 +141,6 @@ stdenv.mkDerivation rec {
  
--  doCheck = true;
-+  doCheck = !stdenv.isDarwin;
+   postPatch = ''
+     find . -name '*.orig' -exec rm {} ';'
+-  '' + optionalString stdenv.isDarwin ''
+-    echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
+-    substituteInPlace "src/cmd/link/internal/ld/lib.go" --replace dsymutil ${llvm}/bin/llvm-dsymutil
+   '';
  
-   meta = with stdenv.lib; {
-     description = "A library for OS-independent CD-ROM and CD image access";
+   GOOS = stdenv.targetPlatform.parsed.kernel.name;
