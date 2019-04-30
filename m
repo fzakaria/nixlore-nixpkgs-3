@@ -1,15 +1,19 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-media-player: remove custom desktopItem
-Date: Tue, 30 Apr 2019 21:18:27 +0000
-Message-ID: <60444.c488119281@nixpkgs.nixlore.dev>
-In-Reply-To: <60444@nixpkgs.nixlore.dev>
-References: <60444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btfs: 2.18 -> 2.19
+Date: Tue, 30 Apr 2019 21:19:06 +0000
+Message-ID: <60478.r232411720@nixpkgs.nixlore.dev>
+In-Reply-To: <60478@nixpkgs.nixlore.dev>
+References: <60478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60444#issuecomment-488119281
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60478#pullrequestreview-232411720
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be good now, I hope :slightly_smiling_face:
+Approved.
+
+Looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
