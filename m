@@ -1,63 +1,46 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] setup.sh: make sure initialPath goes at end of HOST_PATH
-Date: Tue, 30 Apr 2019 13:55:22 +0000
-Message-ID: <60491.patch.ec7d72a57d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] stdenv/darwin: put bash in extraBuildInputs
+Date: Tue, 30 Apr 2019 13:55:23 +0000
+Message-ID: <60491.patch.037f62bbadb9@nixpkgs.nixlore.dev>
 In-Reply-To: <60491@nixpkgs.nixlore.dev>
 References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/ec7d72a57d5ba18a35451b174e2f3c8d4a425b94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491/commits/037f62bbadb96c3587054613a9f107e34f6011c9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We want initialPath to have lowest precedence.
-
-In addition, unset _PATH and _HOST_PATH as they shouldn’t be needed
-after final PATH and HOST_PATH are set.
+patch-shebangs should pick these up as they are runtime dependencies.
+This avoids bootstrap-tools leaking into the outputs.
 ---
- pkgs/stdenv/generic/setup.sh | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/stdenv/darwin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 8dff35578071..6f1a654a38ac 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -182,10 +182,8 @@ addToSearchPathWithCustomDelimiter() {
-     fi
- }
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 3102b255c0a6..2fc9c8ceb04a 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -280,8 +280,8 @@ in rec {
+     # enables patchShebangs above. Unfortunately, patchShebangs ignores our $SHELL setting
+     # and instead goes by $PATH, which happens to contain bootstrapTools. So it goes and
+     # patches our shebangs back to point at bootstrapTools. This makes sure bash comes first.
+-    extraNativeBuildInputs = with pkgs; [ xz pkgs.bash ];
+-    extraBuildInputs = [ pkgs.darwin.CF ];
++    extraNativeBuildInputs = with pkgs; [ xz ];
++    extraBuildInputs = [ pkgs.darwin.CF pkgs.bash ];
+     libcxx = pkgs.libcxx;
  
--PATH_DELIMITER=':'
--
- addToSearchPath() {
--    addToSearchPathWithCustomDelimiter "${PATH_DELIMITER}" "$@"
-+    addToSearchPathWithCustomDelimiter ":" "$@"
- }
+     extraPreHook = ''
+@@ -338,8 +338,8 @@ in rec {
+     };
+   in with prevStage; stageFun 4 prevStage {
+     shell = "${pkgs.bash}/bin/bash";
+-    extraNativeBuildInputs = with pkgs; [ xz pkgs.bash ];
+-    extraBuildInputs = [ pkgs.darwin.CF ];
++    extraNativeBuildInputs = with pkgs; [ xz ];
++    extraBuildInputs = [ pkgs.darwin.CF pkgs.bash ];
+     libcxx = pkgs.libcxx;
  
- # Add $1/lib* into rpaths.
-@@ -508,7 +506,7 @@ activatePackage() {
-     fi
- 
-     if [[ "$hostOffset" -eq 0 && -d "$pkg/bin" ]]; then
--        addToSearchPath HOST_PATH "$pkg/bin"
-+        addToSearchPath _HOST_PATH "$pkg/bin"
-     fi
- 
-     if [[ -f "$pkg/nix-support/setup-hook" ]]; then
-@@ -617,10 +615,15 @@ fi
- 
- 
- PATH="${_PATH-}${_PATH:+${PATH:+:}}$PATH"
-+HOST_PATH="${_HOST_PATH-}${_HOST_PATH:+${HOST_PATH:+:}}$HOST_PATH"
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
-     echo "final path: $PATH"
-+    echo "final host path: $HOST_PATH"
- fi
- 
-+unset _PATH
-+unset _HOST_PATH
-+
- 
- # Make GNU Make produce nested output.
- export NIX_INDENT_MAKE=1
+     extraPreHook = ''
