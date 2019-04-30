@@ -1,29 +1,35 @@
-From: "Michael Fellinger" <michael.fellinger@xing.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundlerApp: don't execute postBuild twice
-Date: Tue, 30 Apr 2019 16:57:46 +0000
-Message-ID: <60502.patch.5e1e055817db@nixpkgs.nixlore.dev>
-In-Reply-To: <60502@nixpkgs.nixlore.dev>
-References: <60502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pt: 0.7.3 -> 0.10.0, use bundlerApp
+Date: Tue, 30 Apr 2019 16:59:17 +0000
+Message-ID: <60503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60502/commits/5e1e055817db90e11963c31a124af3500513018b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60503
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler-app/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ruby-modules/bundler-app/default.nix b/pkgs/development/ruby-modules/bundler-app/default.nix
-index a269e7195644..d1b8e87aaebe 100644
---- a/pkgs/development/ruby-modules/bundler-app/default.nix
-+++ b/pkgs/development/ruby-modules/bundler-app/default.nix
-@@ -59,6 +59,4 @@ in
-       find -L ${basicEnv}/${ruby.gemPath}/gems/${basicEnv.name} \( -wholename "*/man/*.$section" -o -wholename "*/man/man$section/*.$section" \) -print -execdir mkdir -p $mandir \; -execdir cp '{}' $mandir \;
-     done
-     ''}
--
--    ${postBuild}
-   ''
+Exposed more executables than needed and was outdated.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60503
+base-commit: 366f70e3455297ea4f0c9eafea08b8df4bd4bed6
