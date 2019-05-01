@@ -1,39 +1,41 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stlink: fix Darwin build
-Date: Wed, 01 May 2019 10:26:44 +0000
-Message-ID: <60621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libusb1: optionally enable static library
+Date: Wed, 01 May 2019 10:26:45 +0000
+Message-ID: <60621.patch.638838dc25d3@nixpkgs.nixlore.dev>
+In-Reply-To: <60621@nixpkgs.nixlore.dev>
+References: <60621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60621/commits/638838dc25d39f1c9428f0ebf8397f00863a1cff
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make it build on Darwin.
-
-The packaging assumes a static `.a` file for libusb, which nixpkgs does not provide. ~If we remove this special case for Darwin, it can successfully find libusb's `.dylib`.~
-
-**Update**: make nixpkgs provide the static `.a` instead.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libusb1/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60621
-base-commit: 1a490fecab908fda61a6ce40516cde592b999063
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index ac5c38a34f11..0620163bb320 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit }:
++{ stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit, withStatic ? false }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (rec {
+   name = "libusb-1.0.22";
+ 
+   src = fetchurl {
+@@ -32,4 +32,8 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     maintainers = [ ];
+   };
+-}
++} // stdenv.lib.optionalAttrs withStatic {
++  # Carefully added here to avoid a mass rebuild.
++  # Inline this the next time this package changes.
++  dontDisableStatic = withStatic;
++})
