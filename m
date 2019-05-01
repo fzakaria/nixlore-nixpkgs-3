@@ -1,33 +1,43 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nss: move CPU_ARCH and OS_TEST to cross comp
-Date: Wed, 01 May 2019 15:45:41 +0000
-Message-ID: <60649.patch.5adcac75db3f@nixpkgs.nixlore.dev>
-In-Reply-To: <60649@nixpkgs.nixlore.dev>
-References: <60649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: nixos/cron: force restart when the declarative crontab has changed
+Date: Wed, 01 May 2019 15:47:19 +0000
+Message-ID: <60650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/5adcac75db3fbc524b02f722b7c40c18ce6010f7
-X-GitHub-Login: rydnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60650
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+**WIP: do not merge**
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index a66020f83851..f3fc4caf3154 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -59,9 +59,9 @@ in stdenv.mkDerivation rec {
-     "USE_SYSTEM_ZLIB=1"
-     "NSS_USE_SYSTEM_SQLITE=1"
-     "NATIVE_CC=${buildPackages.stdenv.cc}/bin/cc"
-+  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "OS_TEST=${cpu}"
-     "CPU_ARCH=${cpu}"
--  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "CROSS_COMPILE=1"
-     "NSS_DISABLE_GTESTS=1" # don't want to build tests when cross-compiling
-   ] ++ stdenv.lib.optional stdenv.is64bit "USE_64=1"
+NixOS doesn't restart `cron` when make changes to `services.cron.systemCronJobs`.
+
+As a test case you could create a cronjob like so and deploy:
+`services.cron.systemCronJobs = [ "* * * * * root echo test_1" ];`
+Change to this and deploy:
+`services.cron.systemCronJobs = [ "* * * * * root echo test_2" ];`
+
+Note that the `cron` service is not reloaded. The first time after you have deployed the second cronjob it will execute the first cronjob, and then subsequent executions will be correct.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60650
+base-commit: ef5a977a53453dceebc3879f481ea79cd1014a04
