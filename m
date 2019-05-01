@@ -1,16 +1,24 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/geoclue2: restructure module made by worldofpeace
-Date: Wed, 01 May 2019 22:58:10 +0000
-Message-ID: <60681.c488474975@nixpkgs.nixlore.dev>
-In-Reply-To: <60681@nixpkgs.nixlore.dev>
-References: <60681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
+Date: Wed, 01 May 2019 23:02:44 +0000
+Message-ID: <60646.rc280246019@nixpkgs.nixlore.dev>
+In-Reply-To: <60646.patch.f9c90eb1f64b@nixpkgs.nixlore.dev>
+References: <60646@nixpkgs.nixlore.dev> <60646.patch.f9c90eb1f64b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60681#issuecomment-488474975
-X-GitHub-Login: leotaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#discussion_r280246019
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I would appreciate if somebody could help me with finding a fix for the following problem:
-When the service configuration is changed, the `/etc/geoclue/geoclue.conf` file gets changed, but the geoclue service does not restart. (because nixos does not know that this service depends on the file)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -442,10 +437,10 @@ in
+>          ";
+>        };
+>  
+> -      stateDir = mkOption {
+> -        default = "/var/spool/nginx";
+> +      stateDirName = mkOption {
+
+Is hard coding the state directory to `/var/lib/nginx` a bad idea?
