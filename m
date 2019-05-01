@@ -1,38 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thin-provisioning-tools: fix patch url
-Date: Wed, 01 May 2019 17:53:59 +0000
-Message-ID: <60659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thin-provisioning-tools: fix patch url
+Date: Wed, 01 May 2019 17:54:00 +0000
+Message-ID: <60659.patch.898f34a059d8@nixpkgs.nixlore.dev>
+In-Reply-To: <60659@nixpkgs.nixlore.dev>
+References: <60659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60659/commits/898f34a059d843d0421cc7d7670d19ff77867496
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Void Linux changed its github organization from "voidlinux" to "void-linux"
 See: https://voidlinux.org/news/2018/06/GitHub-Organisation-is-moving.html
-
-Fixes https://github.com/NixOS/nixpkgs/issues/60654
-
-cc: @nixbitcoin
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/thin-provisioning-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60659
-base-commit: f5be1fc8493b1f81ba1a6cecd766e072d4054c30
+diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
+index b4683167f334..9b587c271546 100644
+--- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
++++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+       #    dynamically using sysconf(_SC_PAGE_SIZE) instead of hardcoded value that hopefully is correct.
+       # [1] http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/limits.h.html
+       # [2] http://www.openwall.com/lists/musl/2015/09/11/8
+-      url = "https://raw.githubusercontent.com/voidlinux/void-packages/a0ece13ad7ab2aae760e09e41e0459bd999a3695/srcpkgs/thin-provisioning-tools/patches/musl.patch";
++      url = "https://raw.githubusercontent.com/void-linux/void-packages/a0ece13ad7ab2aae760e09e41e0459bd999a3695/srcpkgs/thin-provisioning-tools/patches/musl.patch";
+       sha256 = "1m8r3vhrnsy8drgs0svs3fgpi3mmxzdcqsv6bmvc0j52cvfqvhvy";
+       extraPrefix = ""; # empty means add 'a/' and 'b/'
+     })
