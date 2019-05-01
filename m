@@ -1,27 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: make compatible with latest dtc
-Date: Wed, 01 May 2019 04:26:53 +0000
-Message-ID: <59804.rc280003442@nixpkgs.nixlore.dev>
-In-Reply-To: <59804.rc280002839@nixpkgs.nixlore.dev>
-References: <59804@nixpkgs.nixlore.dev> <59804.rc280002839@nixpkgs.nixlore.dev>
+Subject: Re: how to input and display unicode character on tty?
+Date: Wed, 01 May 2019 05:14:39 +0000
+Message-ID: <59869.c488212404@nixpkgs.nixlore.dev>
+In-Reply-To: <59869@nixpkgs.nixlore.dev>
+References: <59869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59804#discussion_r280003442
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59869#issuecomment-488212404
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15644,35 +15644,13 @@ in
-> [...]
-> -      };
-> -    }) buildUBoot;
-> -  in {
-> -    ubootRock64 = callPackage ../misc/uboot/rock64.nix {
-> -      inherit buildUBoot;
-> -    };
-> +  ubootRock64 = callPackage ../misc/uboot/rock64.nix {
-> +    inherit buildUBoot;
-
-Fixed
+fbterm solve it
