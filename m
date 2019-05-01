@@ -1,38 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: 0.3.5 -> 0.3.6
-Date: Wed, 01 May 2019 03:22:49 +0000
-Message-ID: <60573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: 0.3.5 -> 0.3.6
+Date: Wed, 01 May 2019 03:22:50 +0000
+Message-ID: <60573.patch.a7b673a85b10@nixpkgs.nixlore.dev>
+In-Reply-To: <60573@nixpkgs.nixlore.dev>
+References: <60573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60573/commits/a7b673a85b101ede032d92028134bfc1aefbb2d7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/xianyi/OpenBLAS/releases/tag/v0.3.6
-
-We probably no longer need to explicitly disable AVX512 support (#60092)
-but it doesn't hurt so leaving it as-is.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/science/math/openblas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60573
-base-commit: 24465d7d2194a216f5b6a42b34aa3916860e5bc4
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 489883e644c7..4090c28ca7ee 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -86,12 +86,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "openblas-${version}";
+-  version = "0.3.5";
++  version = "0.3.6";
+   src = fetchFromGitHub {
+     owner = "xianyi";
+     repo = "OpenBLAS";
+     rev = "v${version}";
+-    sha256 = "0hwfplr6ciqjvfqkya5vz92z2rx8bhdg5mkh923z246ylhs6d94k";
++    sha256 = "12vg0g3s4m49fr8z04j15yrgscqnaaflnkckjbffqxnrf90fcav1";
+   };
+ 
+   inherit blas64;
