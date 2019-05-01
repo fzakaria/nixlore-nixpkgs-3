@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [wip] Rely on propagated findXMLCatalogs hook
-Date: Wed, 01 May 2019 00:38:27 +0000
-Message-ID: <31952.r232466227@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 13:47:46 +0000
+Message-ID: <31952.c488286622@nixpkgs.nixlore.dev>
 In-Reply-To: <31952@nixpkgs.nixlore.dev>
 References: <31952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31952#pullrequestreview-232466227
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31952#issuecomment-488286622
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Looks good to me, can it be merged now (since it's still marked as [wip])?
