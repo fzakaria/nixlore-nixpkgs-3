@@ -1,24 +1,23 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox-cli: replace python by python3
-Date: Wed, 01 May 2019 01:07:24 +0000
-Message-ID: <59115.c488167567@nixpkgs.nixlore.dev>
-In-Reply-To: <59115@nixpkgs.nixlore.dev>
-References: <59115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: 1.1.21 -> 1.1.22
+Date: Wed, 01 May 2019 01:16:28 +0000
+Message-ID: <59417.c488169354@nixpkgs.nixlore.dev>
+In-Reply-To: <59417@nixpkgs.nixlore.dev>
+References: <59417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59115#issuecomment-488167567
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59417#issuecomment-488169354
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this update,
+I'm getting this error from the update:
 ```
-> nix-shell -p dropbox-cli --run 'dropbox start -i'
-Starting Dropbox...Traceback (most recent call last):
-  File "/nix/store/b4k8y53y9lk6avgqbpavm188vqmx1hxs-dropbox-cli-2019.02.14/bin/dropbox", line 1443, in start
-    download()
-  File "/nix/store/b4k8y53y9lk6avgqbpavm188vqmx1hxs-dropbox-cli-2019.02.14/bin/dropbox", line 294, in download
-    import gi
-ModuleNotFoundError: No module named 'gi'
+/nix/store/rw0x0lq40ai06v9sqnm4z59qm140ayac-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld:INSTALL: file format not recognized; treating as linker script
+/nix/store/rw0x0lq40ai06v9sqnm4z59qm140ayac-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld:INSTALL:2: syntax error
+collect2: error: ld returned 1 exit status
 ```
+This is from:
+```
+$ nix build -f '<nixpkgs>' pkgsStatic.busybox
