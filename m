@@ -1,27 +1,34 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "royneary" <royneary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
-Date: Wed, 01 May 2019 21:45:58 +0000
-Message-ID: <60640.rc280228108@nixpkgs.nixlore.dev>
-In-Reply-To: <60640.rc280215352@nixpkgs.nixlore.dev>
-References: <60640@nixpkgs.nixlore.dev> <60640.rc280215352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitAndTools.git-bug: 0.4.0 -> 0.5.0
+Date: Wed, 01 May 2019 21:50:21 +0000
+Message-ID: <60677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280228108
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60677
+X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "0.9.3";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0i0prgwrmm157h6fa5bx9wm0m70qq2nhzp743374a94p9s766rpp";
-> +  };
-> +
-> +  doCheck = false;
+###### Motivation for this change
+Update to version 0.5.0
 
-https://github.com/barseghyanartur/tld/tree/master/requirements too much works i look earlier. that failed on pytest-cov
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60677
+base-commit: ecf59492c75220e37caf533d09087349ab7e5577
