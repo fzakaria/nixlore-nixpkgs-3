@@ -1,66 +1,39 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] jgmenu: 1.1 -> 3.0
-Date: Wed, 01 May 2019 15:44:47 +0000
-Message-ID: <60649.patch.2bbb594ed7eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] grab-site: 2.1.15 -> 2.1.16
+Date: Wed, 01 May 2019 15:44:48 +0000
+Message-ID: <60649.patch.8685d9ea6f97@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/2bbb594ed7eb379557309f9f261b235b49c41136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/8685d9ea6f97c013f5b8ab0ec5c2d73ded373729
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/jgmenu/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/tools/backup/grab-site/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/jgmenu/default.nix b/pkgs/applications/misc/jgmenu/default.nix
-index b868808ec3dc..6ba0bed78476 100644
---- a/pkgs/applications/misc/jgmenu/default.nix
-+++ b/pkgs/applications/misc/jgmenu/default.nix
-@@ -1,18 +1,19 @@
--{ stdenv, fetchFromGitHub, pkgconfig, python3Packages, pango, librsvg, libxml2, menu-cache, xorg }:
-+{ stdenv, fetchFromGitHub, pkgconfig, python3Packages, pango, librsvg, libxml2, menu-cache, xorg, makeWrapper }:
+diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
+index 2947c5fc1b47..e30b0af45a52 100644
+--- a/pkgs/tools/backup/grab-site/default.nix
++++ b/pkgs/tools/backup/grab-site/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, python3Packages, fetchFromGitHub }:
  
- stdenv.mkDerivation rec {
--  name = "jgmenu-${version}";
--  version = "1.1";
-+  pname = "jgmenu";
-+  version = "3.0";
+ python3Packages.buildPythonApplication rec {
+-  version = "2.1.15";
++  version = "2.1.16";
+   name = "grab-site-${version}";
  
    src = fetchFromGitHub {
-     owner = "johanmalm";
--    repo = "jgmenu";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "0hnxzy5mm5z6r9gaimfsf7kbpr23khck2fhh3j8bk2lkp53420fz";
-+    sha256 = "01r92nili4v4pdmw4g5z0rsg1q7m7q3a5hjc47mnchgibdiissvl";
+     rev = "${version}";
+     owner = "ArchiveTeam";
+     repo = "grab-site";
+-    sha256 = "1h3ajsj1c2wlxji1san97vmjd9d97dv0rh0jw1p77irkcvhzfpj8";
++    sha256 = "01n3mi9q593sd2bbmbbp5pn2c3pkwj7iqmy02zbh8ciqskraja4z";
    };
  
-   nativeBuildInputs = [
-     pkgconfig
-+    makeWrapper
-     python3Packages.wrapPython
-   ];
- 
-@@ -22,12 +23,17 @@ stdenv.mkDerivation rec {
-     libxml2
-     menu-cache
-     xorg.libXinerama
-+    xorg.libXrandr
-+    python3Packages.python
-   ];
- 
--  makeFlags = [ "prefix=$(out)" ];
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
- 
-   postFixup = ''
-     wrapPythonProgramsIn "$out/lib/jgmenu"
-+    for f in $out/bin/jgmenu{,_run}; do
-+      wrapProgram $f --prefix PATH : $out/bin
-+    done
-   '';
- 
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = with python3Packages; [
