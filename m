@@ -1,35 +1,32 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: Unbreak the gitea-dump module
-Date: Wed, 01 May 2019 20:20:43 +0000
-Message-ID: <60669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: Unbreak the gitea-dump module
+Date: Wed, 01 May 2019 20:20:44 +0000
+Message-ID: <60669.patch.a4c0918fc416@nixpkgs.nixlore.dev>
+In-Reply-To: <60669@nixpkgs.nixlore.dev>
+References: <60669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60669/commits/a4c0918fc416af2f62f4ec05f72fda5bd158a0ac
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It tries to create /nix/store/hash-gitea/bin/custom when executed if
 we don't define which directory to use.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitea.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60669
-base-commit: e334a3047ac78de6857aed4be640aaef7dada255
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 6fd4183bd6b4..2c674ae1eedf 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -397,6 +397,7 @@ in
+          USER = cfg.user;
+          HOME = cfg.stateDir;
+          GITEA_WORK_DIR = cfg.stateDir;
++         GITEA_CUSTOM = "${cfg.stateDir}/custom";
+        };
+ 
+        serviceConfig = {
