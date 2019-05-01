@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "burke" <burke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Wed, 01 May 2019 19:47:35 +0000
-Message-ID: <60436.rc280191298@nixpkgs.nixlore.dev>
-In-Reply-To: <60436.patch.976928daa2bf@nixpkgs.nixlore.dev>
-References: <60436@nixpkgs.nixlore.dev> <60436.patch.976928daa2bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [wip] Bump most apple-source-releases to macOS 10.14.1
+Date: Wed, 01 May 2019 19:49:29 +0000
+Message-ID: <60439.c488394504@nixpkgs.nixlore.dev>
+In-Reply-To: <60439@nixpkgs.nixlore.dev>
+References: <60439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r280191298
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60439#issuecomment-488394504
+X-GitHub-Login: burke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tiddlywiki.nix b/nixos/modules/services/misc/tiddlywiki.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +      type = types.attrs;
-> +      default = {};
-> +      example = {
-> +        credentials = "../credentials.csv";
-> +        readers="(authenticated)";
-> +        port = 3456;
-> +      };
-> +      description = "Parameters passed to '--lisen' command.";
+Hey, 10.12's Libc actually has the header that led me down this whole path in the first place, so that's great. I definitely underestimated the complexity here 🤯.
 
-Is there a link to documentation that can be included here? See https://nixos.org/nixos/options.html#services.davmail.config source for a nice example.
+I might continue to plug away at this just to learn the system better—it's looking like we're likely to be deploying nix to 500–1000 macbooks and I'd like to have a handle on how this part of it works.
