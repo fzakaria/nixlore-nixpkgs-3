@@ -1,19 +1,17 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Awesome 4.3: beautiful.gtk is not supported
-Date: Wed, 01 May 2019 08:25:33 +0000
-Message-ID: <60538.c488234297@nixpkgs.nixlore.dev>
-In-Reply-To: <60538@nixpkgs.nixlore.dev>
-References: <60538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.41.3 -> 3.42.0
+Date: Wed, 01 May 2019 08:58:00 +0000
+Message-ID: <60483.r232518189@nixpkgs.nixlore.dev>
+In-Reply-To: <60483@nixpkgs.nixlore.dev>
+References: <60483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60538#issuecomment-488234297
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60483#pullrequestreview-232518189
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'll have a look. For the record, I used `gtk3-x11` because that's where `nix-locate` told be the typelib files where.
+Approved.
 
-I am still keen on hearing what the correct solution would be regarding how to add support (closure size, optional arguments etc.).
-
-Thanks.
+Reviewed-by: pSub <pSub@users.noreply.github.com>
