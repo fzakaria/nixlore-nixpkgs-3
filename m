@@ -1,45 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LightDM GTK greeter doesn't switch to greeter VT
-Date: Wed, 01 May 2019 16:26:35 +0000
-Message-ID: <60651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pythonocc-core: init at 0.18.1
+Date: Wed, 01 May 2019 16:27:59 +0000
+Message-ID: <60643.rc280127126@nixpkgs.nixlore.dev>
+In-Reply-To: <60643.rc280086805@nixpkgs.nixlore.dev>
+References: <60643@nixpkgs.nixlore.dev> <60643.rc280086805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60651
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60643#discussion_r280127126
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -782,6 +782,8 @@ in {
+>  
+>    python-mnist = callPackage ../development/python-modules/python-mnist { };
+>  
+> +  pythonocc-core = callPackage ../development/python-modules/pythonocc-core { };
 
-Setup: Thinkpad X230 with no external display
-
-I'm not able to reactivate the screen to login.
-
-I tried moving finger on touchpad, clicking touchpad, hitting many buttons on keyboard including power button...
-
-You hopefully find hints in the log at around 17:30 to 18:00. Then i pressed the ALT key and screen went on.
-
-[syslog_today.txt](https://github.com/NixOS/nixpkgs/files/3135165/syslog_today.txt)
-
-@worldofpeace 
-
-### Steps to reproduce
-
-0. leave computer running and go away for some time
-1. session get's locked
-2. i'm not able to unlock. the screen remains dark but i can ping the system, so it seems running
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.36, NixOS, 19.03.172361.cf3e277dd0b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(davidak): `""`
- - channels(root): `"nixos-19.03.172361.cf3e277dd0b, nixos-hardware, nixos-unstable-19.09pre177249.dfd8f84aef1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60651
+Thanks! Done.
