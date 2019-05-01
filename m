@@ -1,74 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] acme-tiny: 2016-03-26 -> 4.0.4
-Date: Wed, 01 May 2019 15:45:07 +0000
-Message-ID: <60649.patch.920fefbe046e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] insync: 1.5.5.37367 -> 1.5.7.37371
+Date: Wed, 01 May 2019 15:45:08 +0000
+Message-ID: <60649.patch.03ba4e44f260@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/920fefbe046efe8d47c4abba7984085c0e27d62d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/03ba4e44f2605e849668ce01899b95f8165aa995
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* fetch from pypi
-* nearly fix tests,
-  but they seem to hang so leaving disabled for now
 ---
- .../python-modules/acme-tiny/default.nix      | 36 ++++++++-----------
- 1 file changed, 14 insertions(+), 22 deletions(-)
+ pkgs/applications/networking/insync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/acme-tiny/default.nix b/pkgs/development/python-modules/acme-tiny/default.nix
-index 759ed2086fce..e212e83c2708 100644
---- a/pkgs/development/python-modules/acme-tiny/default.nix
-+++ b/pkgs/development/python-modules/acme-tiny/default.nix
-@@ -1,34 +1,26 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub
--, python, openssl }:
-+{ stdenv, buildPythonPackage, fetchPypi, setuptools_scm, fusepy, fuse
-+, openssl }:
+diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
+index 9c1aa8f86f69..3719a69138c6 100644
+--- a/pkgs/applications/networking/insync/default.nix
++++ b/pkgs/applications/networking/insync/default.nix
+@@ -2,12 +2,12 @@
  
- buildPythonPackage rec {
-   pname = "acme-tiny";
--  version = "2016-03-26";
-+  version = "4.0.4";
- 
--  src = fetchFromGitHub {
--    sha256 = "0ngmr3kxcvlqa9mrv3gx0rg4r67xvdjplqfminxliri3ipak853g";
--    rev = "7a5a2558c8d6e5ab2a59b9fec9633d9e63127971";
--    repo = "acme-tiny";
--    owner = "diafygi";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0vqlmvk34jgvgx3qdsh50q7m4aiy02786jyjjcq45dcws7a4f9f1";
-   };
- 
--  # source doesn't have any python "packaging" as such
--  configurePhase = " ";
--  buildPhase = " ";
--  # the tests are... complex
--  doCheck = false;
--
-   patchPhase = ''
--    substituteInPlace acme_tiny.py --replace "openssl" "${openssl.bin}/bin/openssl"
-+    substituteInPlace acme_tiny.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
-+    substituteInPlace tests/monkey.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
-+    substituteInPlace tests/test_module.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
-+    substituteInPlace tests/monkey.py --replace /etc/ssl/openssl.cnf ${openssl.out}/etc/ssl/openssl.cnf
-   '';
- 
--  installPhase = ''
--    mkdir -p $out/${python.sitePackages}/
--    cp acme_tiny.py $out/${python.sitePackages}/
--    mkdir -p $out/bin
--    ln -s $out/${python.sitePackages}/acme_tiny.py $out/bin/acme_tiny
--    chmod +x $out/bin/acme_tiny
--  '';
-+  buildInputs = [ setuptools_scm ];
-+  checkInputs = [ fusepy fuse ];
-+
-+  doCheck = false; # seems to hang, not sure
- 
-   meta = with stdenv.lib; {
-     description = "A tiny script to issue and renew TLS certs from Let's Encrypt";
+ stdenv.mkDerivation rec {
+   name = "insync-${version}";
+-  version = "1.5.5.37367";
++  version = "1.5.7.37371";
+   src =
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+         url = "http://s.insynchq.com/builds/insync-portable_${version}_amd64.tar.bz2";
+-        sha256 = "1yz8l8xjr0pm30hvv4w59wzs569xzkpn8lv12pyl82r1l16h5zp3";
++        sha256 = "1cm3q6y2crw6pcsvh21sbkmh1hin7xl4fyslc96nbyql8rxsky5n";
+       }
+     else
+       throw "${name} is not supported on ${stdenv.hostPlatform.system}";
