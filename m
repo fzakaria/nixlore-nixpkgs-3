@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-control-center: look up keyboard shortcuts in system data dirs
-Date: Wed, 01 May 2019 16:24:57 +0000
-Message-ID: <60401.c488331939@nixpkgs.nixlore.dev>
-In-Reply-To: <60401@nixpkgs.nixlore.dev>
-References: <60401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gita: 0.8.2 -> 0.9.2
+Date: Wed, 01 May 2019 16:29:01 +0000
+Message-ID: <60212.c488333126@nixpkgs.nixlore.dev>
+In-Reply-To: <60212@nixpkgs.nixlore.dev>
+References: <60212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60401#issuecomment-488331939
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60212#issuecomment-488333126
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Local patch is fine also because there's an upstream PR (so eventually fetching can happen).
-
-Opted for a local patch file.
+@GrahamcOfBorg build gitAndTools.gita
