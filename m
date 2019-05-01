@@ -1,96 +1,42 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_llvm:_don=E2=80=99t_use_targetPlatform?=
-Date: Wed, 01 May 2019 14:40:04 +0000
-Message-ID: <60645.patch.2529c0ccda94@nixpkgs.nixlore.dev>
-In-Reply-To: <60645@nixpkgs.nixlore.dev>
-References: <60645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
+Date: Wed, 01 May 2019 14:46:22 +0000
+Message-ID: <60646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60645/commits/2529c0ccda944e0cf06499ec4823430a206d42d4
-X-GitHub-Login: kmicklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM should be target independent because it will work with all
-machine types. This is different from GCC where it needs to know what
-target to build ahead of time.
----
- pkgs/development/compilers/llvm/3.8/llvm.nix | 4 ++--
- pkgs/development/compilers/llvm/3.9/llvm.nix | 4 ++--
- pkgs/development/compilers/llvm/4/llvm.nix   | 4 ++--
- pkgs/development/compilers/llvm/6/llvm.nix   | 2 +-
- pkgs/development/compilers/llvm/7/llvm.nix   | 2 +-
- 5 files changed, 8 insertions(+), 8 deletions(-)
+- nginx is not running as root anymore (Closes #56255)
+- Prevents nginx from accessing the filesystem
+- Enables most sandboxing options systemd offers
+- Moves the state directory to /var/lib
 
-diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-index ca6723172d7a..261a1d0f94ca 100644
---- a/pkgs/development/compilers/llvm/3.8/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
-@@ -79,8 +79,8 @@ in stdenv.mkDerivation rec {
-     "-DLLVM_ENABLE_RTTI=ON"
- 
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
-+    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
-   ] ++ stdenv.lib.optional enableSharedLibraries [
-     "-DLLVM_LINK_LLVM_DYLIB=ON"
-   ] ++ stdenv.lib.optional (!isDarwin)
-diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-index 678ec759425d..6c935fd88de5 100644
---- a/pkgs/development/compilers/llvm/3.9/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.9/llvm.nix
-@@ -120,8 +120,8 @@ in stdenv.mkDerivation rec {
-     "-DCOMPILER_RT_INCLUDE_TESTS=OFF" # FIXME: requires clang source code
- 
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
-+    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
-   ] ++ stdenv.lib.optional enableSharedLibraries [
-     "-DLLVM_LINK_LLVM_DYLIB=ON"
-   ] ++ stdenv.lib.optional (!isDarwin)
-diff --git a/pkgs/development/compilers/llvm/4/llvm.nix b/pkgs/development/compilers/llvm/4/llvm.nix
-index aac9c4275ad4..5cd7901fe22c 100644
---- a/pkgs/development/compilers/llvm/4/llvm.nix
-+++ b/pkgs/development/compilers/llvm/4/llvm.nix
-@@ -100,8 +100,8 @@ in stdenv.mkDerivation (rec {
-     "-DCOMPILER_RT_INCLUDE_TESTS=OFF" # FIXME: requires clang source code
- 
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
-+    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
-   ]
-   ++ stdenv.lib.optional enableSharedLibraries
-     "-DLLVM_LINK_LLVM_DYLIB=ON"
-diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
-index f16f3f721379..16a716d32fa6 100644
---- a/pkgs/development/compilers/llvm/6/llvm.nix
-+++ b/pkgs/development/compilers/llvm/6/llvm.nix
-@@ -94,7 +94,7 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_ENABLE_FFI=ON"
-     "-DLLVM_ENABLE_RTTI=ON"
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
-     "-DLLVM_ENABLE_DUMP=ON"
-   ] ++ optionals enableSharedLibraries [
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index fa5c48ec3eae..34f8a5478d1b 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -106,7 +106,7 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_ENABLE_FFI=ON"
-     "-DLLVM_ENABLE_RTTI=ON"
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
-     "-DLLVM_ENABLE_DUMP=ON"
-   ] ++ optionals enableSharedLibraries [
+The only downside is that the worker processes are now able to read the certificates.
+
+###### Motivation for this change
+
+nginx is running on most of my servers on a well-known port and is therefore a great attack vector. Restricting it as much as possible should help around some zero-day exploits.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60646
+base-commit: 83e8638fe9ad273d017cf5c23922958654232051
