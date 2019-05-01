@@ -1,17 +1,26 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pplatex- tex error pretty printer
-Date: Wed, 01 May 2019 21:07:14 +0000
-Message-ID: <60666.r232756515@nixpkgs.nixlore.dev>
-In-Reply-To: <60666@nixpkgs.nixlore.dev>
-References: <60666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
+Date: Wed, 01 May 2019 21:09:19 +0000
+Message-ID: <60640.rc280217368@nixpkgs.nixlore.dev>
+In-Reply-To: <60640.rc280215770@nixpkgs.nixlore.dev>
+References: <60640@nixpkgs.nixlore.dev> <60640.rc280215770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60666#pullrequestreview-232756515
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280217368
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/networking/photon/default.nix b/pkgs/tools/networking/photon/default.nix
+> @@ -1,32 +1,27 @@
+> -{ stdenv, pythonPackages, fetchurl, makeWrapper }:
+> +{ stdenv, python3Packages, fetchFromGitHub, makeWrapper }:
+>  
+> -with pythonPackages;
+> -buildPythonApplication rec {
+> -  pname = "photon";
+> -  version = "1.0.7";
+> +python3Packages.buildPythonPackage rec {
 
-Thanks for your contribution! I have added some comments to improve the expression (notably you are not allowed to import nixpkgs within nixpkgs), I hope this will help.
+no but i need python3.
