@@ -1,37 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bubblewrap: 0.3.1 -> 0.3.3
-Date: Wed, 01 May 2019 22:43:34 +0000
-Message-ID: <60685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bubblewrap: 0.3.1 -> 0.3.3
+Date: Wed, 01 May 2019 22:43:35 +0000
+Message-ID: <60685.patch.75425e0067ff@nixpkgs.nixlore.dev>
+In-Reply-To: <60685@nixpkgs.nixlore.dev>
+References: <60685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60685/commits/75425e0067ff72939e13c089e28eef2f2acfa03b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/projectatomic/bubblewrap/releases/tag/v0.3.3
-
-> This release fixes a mostly theoretical security issue in unusual/broken setups where $XDG_RUNTIME_DIR is unset.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/bubblewrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60685
-base-commit: 65a49dabde0251eb1c75ab7cbab73f98c41d7c6f
+diff --git a/pkgs/tools/admin/bubblewrap/default.nix b/pkgs/tools/admin/bubblewrap/default.nix
+index ba07f75bb36d..3ac9e3c0e946 100644
+--- a/pkgs/tools/admin/bubblewrap/default.nix
++++ b/pkgs/tools/admin/bubblewrap/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bubblewrap-${version}";
+-  version = "0.3.1";
++  version = "0.3.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/projectatomic/bubblewrap/releases/download/v${version}/${name}.tar.xz";
+-    sha256 = "1y2bdlxnlr84xcbf31lzirc292c5ak9bd2wvcvh4ppsliih6pjny";
++    sha256 = "1zsd6rxryg97dkkhibr0fvq16x3s75qj84rvhdv8p42ag58mz966";
+   };
+ 
+   nativeBuildInputs = [ libcap libxslt docbook_xsl ];
