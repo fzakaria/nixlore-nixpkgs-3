@@ -1,160 +1,160 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "risson" <18313093+rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] xpra: 2.3.4 -> 2.5, unbreak
-Date: Wed, 01 May 2019 15:44:52 +0000
-Message-ID: <60649.patch.74796240d333@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] perlPackages.Carton: init at 1.0.34 (#60702)
+Date: Wed, 01 May 2019 15:44:53 +0000
+Message-ID: <60649.patch.fec371a6fec6@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/74796240d3335c5870389ceb1e78ac8434043245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/fec371a6fec69ea231659a42dba158a30b9c45a8
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xpra/default.nix     | 29 +++++++++++++++++++----------
- pkgs/tools/X11/xpra/fix-paths.patch | 29 +++++++++++++++--------------
- 2 files changed, 34 insertions(+), 24 deletions(-)
+ pkgs/top-level/perl-packages.nix | 96 ++++++++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
 
-diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index 1d6ea45c9c5e..efafbb3692ed 100644
---- a/pkgs/tools/X11/xpra/default.nix
-+++ b/pkgs/tools/X11/xpra/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, callPackage, substituteAll, python3, pkgconfig
- , xorg, gtk3, glib, pango, cairo, gdk_pixbuf, atk
- , wrapGAppsHook, xorgserver, getopt, xauth, utillinux, which
--, ffmpeg, x264, libvpx, libwebp
-+, ffmpeg_4, x264, libvpx, libwebp, x265
- , libfakeXinerama
- , gst_all_1, pulseaudio, gobject-introspection
- , pam }:
-@@ -14,11 +14,11 @@ let
-   xf86videodummy = callPackage ./xf86videodummy { };
- in buildPythonApplication rec {
-   pname = "xpra";
--  version = "2.3.4";
-+  version = "2.5";
- 
-   src = fetchurl {
-     url = "https://xpra.org/src/${pname}-${version}.tar.xz";
--    sha256 = "0wa3kx54himy3i1b2801hlzfilh3cf4kjk40k1cjl0ds28m5hija";
-+    sha256 = "0q6c7ijgpp2wk6jlh0pzqki1w60i36wyl2zfwkg0gpdh40ypab3x";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 62a48c52d703..4e7f134c9d33 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1157,6 +1157,20 @@ let
+     };
    };
  
-   patches = [
-@@ -28,7 +28,11 @@ in buildPythonApplication rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ pkgconfig gobject-introspection wrapGAppsHook ];
-+  postPatch = ''
-+    substituteInPlace setup.py --replace '/usr/include/security' '${pam}/include/security'
-+  '';
++  Carton = buildPerlPackage rec {
++    name = "Carton-v1.0.34";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
++      sha256 = "77d42b92732bcfc18a59d341e56ce476205b1c4d380eab3a07224f5745c23e45";
++    };
++    propagatedBuildInputs = [ ClassTiny MenloLegacy ModuleCPANfile PathTiny TryTiny ];
++    meta = {
++      homepage = https://github.com/perl-carton/carton;
++      description = "Perl module dependency manager (aka Bundler for Perl)";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
 +
-+  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
-   buildInputs = with xorg; [
-     libX11 xorgproto libXrender libXi
-     libXtst libXfixes libXcomposite libXdamage
-@@ -36,9 +40,9 @@ in buildPythonApplication rec {
-     ] ++ [
-     cython
- 
--    pango cairo gdk_pixbuf atk gtk3 glib
-+    pango cairo gdk_pixbuf atk.out gtk3 glib
- 
--    ffmpeg libvpx x264 libwebp
-+    ffmpeg_4 libvpx x264 libwebp x265
- 
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-@@ -47,11 +51,13 @@ in buildPythonApplication rec {
-     gst_all_1.gst-libav
- 
-     pam
-+    gobject-introspection
-   ];
--
-   propagatedBuildInputs = with python3.pkgs; [
-     pillow rencode pycrypto cryptography pycups lz4 dbus-python
--    netifaces numpy websockify pygobject3 pycairo gst-python pam
-+    netifaces numpy pygobject3 pycairo gst-python pam
-+    pyopengl paramiko opencv python-uinput pyxdg
-+    ipaddress idna
-   ];
- 
-   NIX_CFLAGS_COMPILE = [
-@@ -64,6 +70,9 @@ in buildPythonApplication rec {
-     "--without-strict"
-     "--with-gtk3"
-     "--without-gtk2"
-+    # Override these, setup.py checks for headers in /usr/* paths
-+    "--with-pam"
-+    "--with-vsock"
-   ];
- 
-   preFixup = ''
-@@ -76,6 +85,8 @@ in buildPythonApplication rec {
- 
-   doCheck = false;
- 
-+  enableParallelBuilding = true;
-+
-   passthru = { inherit xf86videodummy; };
- 
-   meta = {
-@@ -85,8 +96,6 @@ in buildPythonApplication rec {
-     description = "Persistent remote applications for X";
-     platforms = platforms.linux;
-     license = licenses.gpl2;
--    # https://github.com/NixOS/nixpkgs/pull/48872#issuecomment-433559636
--    broken = true;
-     maintainers = with maintainers; [ tstrobel offline numinit ];
+   CatalystActionRenderView = buildPerlPackage rec {
+     name = "Catalyst-Action-RenderView-0.16";
+     src = fetchurl {
+@@ -2779,6 +2793,21 @@ let
+     };
    };
- }
-diff --git a/pkgs/tools/X11/xpra/fix-paths.patch b/pkgs/tools/X11/xpra/fix-paths.patch
-index c50ec28c35e2..ac8107235be5 100644
---- a/pkgs/tools/X11/xpra/fix-paths.patch
-+++ b/pkgs/tools/X11/xpra/fix-paths.patch
-@@ -9,25 +9,26 @@
-      cython_add(Extension("xpra.client.gtk3.cairo_workaround",
-                  ["xpra/client/gtk3/cairo_workaround.pyx"],
-                  **pkgconfig(pycairo)
----- a/xpra/client/gtk3/cairo_workaround.pyx
--+++ b/xpra/client/gtk3/cairo_workaround.pyx
--@@ -65,7 +65,7 @@
--     void cairo_surface_flush (cairo_surface_t *surface)
--     void cairo_surface_mark_dirty (cairo_surface_t *surface)
-- 
---cdef extern from "pycairo/pycairo.h":
--+cdef extern from "py3cairo.h":
--     ctypedef struct Pycairo_CAPI_t:
--         pass
--     ctypedef struct PycairoSurface:
-+@@ -2363,10 +2363,7 @@
-+     v4l2_pkgconfig = pkgconfig()
-+     #fuly warning: cython makes this difficult,
-+     #we have to figure out if "device_caps" exists in the headers:
-+-    ENABLE_DEVICE_CAPS = False
-+-    if os.path.exists("/usr/include/linux/videodev2.h"):
-+-        hdata = open("/usr/include/linux/videodev2.h").read()
-+-        ENABLE_DEVICE_CAPS = hdata.find("device_caps")>=0
-++    ENABLE_DEVICE_CAPS = True
-+     kwargs = {"ENABLE_DEVICE_CAPS" : ENABLE_DEVICE_CAPS}
-+     make_constants("xpra", "codecs", "v4l2", "constants", **kwargs)
-+     cython_add(Extension("xpra.codecs.v4l2.pusher",
- --- a/xpra/x11/bindings/keyboard_bindings.pyx
- +++ b/xpra/x11/bindings/keyboard_bindings.pyx
- @@ -19,7 +19,7 @@
-  
-  DEF PATH_MAX = 1024
-- DEF DFLT_XKB_RULES_FILE = "base"
---DEF DFLT_XKB_CONFIG_ROOT = "/usr/share/X11/xkb"
--+DEF DFLT_XKB_CONFIG_ROOT = "@xkeyboardconfig@/share/X11/xkb"
-+ DEF DFLT_XKB_RULES_FILE = b"base"
-+-DEF DFLT_XKB_CONFIG_ROOT = b"/usr/share/X11/xkb"
-++DEF DFLT_XKB_CONFIG_ROOT = b"@xkeyboardconfig@/share/X11/xkb"
-  
-  ###################################
-  # Headers, python magic
+ 
++  CPANCommonIndex = buildPerlPackage rec {
++    name = "CPAN-Common-Index-0.010";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
++      sha256 = "c43ddbb22fd42b06118fe6357f53700fbd77f531ba3c427faafbf303cbf4eaf0";
++    };
++    buildInputs = [ TestDeep TestFailWarnings TestFatal ];
++    propagatedBuildInputs = [ CPANDistnameInfo ClassTiny TieHandleOffset URI ];
++    meta = {
++      homepage = https://github.com/Perl-Toolchain-Gang/CPAN-Common-Index;
++      description = "Common library for searching CPAN modules, authors and distributions";
++      license = stdenv.lib.licenses.asl20;
++    };
++  };
++
+   CPANDistnameInfo = buildPerlPackage rec {
+      name = "CPAN-DistnameInfo-0.12";
+      src = fetchurl {
+@@ -7566,6 +7595,20 @@ let
+      };
+   };
+ 
++  HTTPTinyish = buildPerlPackage rec {
++    name = "HTTP-Tinyish-0.15";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
++      sha256 = "5d65f0ee20a9e4744acdb3ef12edae78c121f53dcbc9cf00867c5725c4513aa5";
++    };
++    propagatedBuildInputs = [ FileWhich IPCRun3 ];
++    meta = {
++      homepage = https://github.com/miyagawa/HTTP-Tinyish;
++      description = "HTTP::Tiny compatible HTTP client wrappers";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   iCalParser = buildPerlPackage rec {
+     name = "iCal-Parser-1.21";
+     src = fetchurl {
+@@ -9608,6 +9651,34 @@ let
+      };
+   };
+ 
++  Menlo = buildPerlPackage rec {
++    name = "Menlo-1.9019";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
++      sha256 = "3b573f68e7b3a36a87c860be258599330fac248b518854dfb5657ac483dca565";
++    };
++    propagatedBuildInputs = [ CPANCommonIndex CPANDistnameInfo CPANMetaCheck CaptureTiny ClassTiny ExtUtilsConfig ExtUtilsHelpers ExtUtilsInstallPaths FileWhich Filepushd HTTPTinyish ModuleCPANfile ParsePMFile StringShellQuote URI Win32ShellQuote locallib ];
++    meta = {
++      homepage = https://github.com/miyagawa/cpanminus;
++      description = "A CPAN client";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
++  MenloLegacy = buildPerlPackage rec {
++    name = "Menlo-Legacy-1.9022";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
++      sha256 = "a6acac3fee318a804b439de54acbc7c27f0b44cfdad8551bbc9cd45986abc201";
++    };
++    propagatedBuildInputs = [ Menlo ];
++    meta = {
++      homepage = https://github.com/miyagawa/cpanminus;
++      description = "Legacy internal and client support for Menlo";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   MetaBuilder = buildPerlModule {
+     name = "Meta-Builder-0.004";
+     src = fetchurl {
+@@ -16884,6 +16955,19 @@ let
+     };
+   };
+ 
++  TieHandleOffset = buildPerlPackage rec {
++    name = "Tie-Handle-Offset-0.004";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
++      sha256 = "ee9f39055dc695aa244a252f56ffd37f8be07209b337ad387824721206d2a89e";
++    };
++    meta = {
++      homepage = https://github.com/dagolden/tie-handle-offset;
++      description = "Tied handle that hides the beginning of a file";
++      license = stdenv.lib.licenses.asl20;
++    };
++  };
++
+   TieHashIndexed = buildPerlPackage {
+     name = "Tie-Hash-Indexed-0.05";
+     src = fetchurl {
+@@ -17510,6 +17594,18 @@ let
+     };
+   };
+ 
++  Win32ShellQuote = buildPerlPackage rec {
++    name = "Win32-ShellQuote-0.003001";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/H/HA/HAARG/${name}.tar.gz";
++      sha256 = "aa74b0e3dc2d41cd63f62f853e521ffd76b8d823479a2619e22edb4049b4c0dc";
++    };
++    meta = {
++      description = "Quote argument lists for Win32";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   Workflow = buildPerlModule rec {
+     name = "Workflow-1.45";
+     src = fetchurl {
