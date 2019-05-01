@@ -1,22 +1,34 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
-Date: Wed, 01 May 2019 20:38:25 +0000
-Message-ID: <60661.rc280207338@nixpkgs.nixlore.dev>
-In-Reply-To: <60661.patch.794cf0a8ffdc@nixpkgs.nixlore.dev>
-References: <60661@nixpkgs.nixlore.dev> <60661.patch.794cf0a8ffdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tetra-gtk-theme: 201903 -> 201905
+Date: Wed, 01 May 2019 20:38:38 +0000
+Message-ID: <60671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#discussion_r280207338
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60671
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5540,4 +5540,9 @@
->      github = "tesq0";
->      name = "Mikolaj Galkowski";
->  	};
-> +  thiagokokada = {
+###### Motivation for this change
 
-It would be nice if you added the maintainership as a separate commit so they are independent of each other.
+- Update to version [201905](https://github.com/hrdwrrsk/tetra-gtk-theme/releases/tag/201905).
+- Move to `pkgs/data/themes`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60671
+base-commit: c68124b5f0cab07284eb01d7454ceeda18573a2d
