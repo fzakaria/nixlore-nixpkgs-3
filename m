@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scriptcommunicator: init at 05.10
-Date: Mon, 29 Apr 2019 07:23:11 +0000
-Message-ID: <36747.r231537490@nixpkgs.nixlore.dev>
-In-Reply-To: <36747@nixpkgs.nixlore.dev>
-References: <36747@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 19:58:22 +0000
+Message-ID: <36747.rc280194695@nixpkgs.nixlore.dev>
+In-Reply-To: <36747.rc279207176@nixpkgs.nixlore.dev>
+References: <36747@nixpkgs.nixlore.dev> <36747.rc279207176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#pullrequestreview-231537490
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#discussion_r280194695
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/scriptcommunicator/default.nix b/pkgs/tools/misc/scriptcommunicator/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    rev = "Release_05_10";
+> +    sha256 = "0v6lh5di5pxkqklp3iyvdqmr7w66c7xdd1r8lkk43sh7w7jnbvc9";
+> +  };
+> +
+> +  sourceRoot = "source/ScriptCommunicator";
+> +
+> +  buildPhase = ''
+> +    cd DeleteFolder/DeleteFolder
+
+No way, i don't success to do that.
