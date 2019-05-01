@@ -1,74 +1,84 @@
-From: "Joel Thompson" <joel@jthompson.io>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] botocore, boto3, awscli: 1.12.152->1.12.160, 1.9.152->1.9.160, 1.16.162->1.16.170
-Date: Wed, 01 May 2019 15:44:13 +0000
-Message-ID: <60649.patch.7d9beac23831@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] docear: init at 1.2.0
+Date: Wed, 01 May 2019 15:44:14 +0000
+Message-ID: <60649.patch.dd3dc7f2b173@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/7d9beac238313029bd5731dcc36671d3e16f9f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/dd3dc7f2b173a096bed11aca0c9da2d66904defa
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Stable URLs are only provided for older versions.
 ---
- pkgs/development/python-modules/boto3/default.nix    | 4 ++--
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
- pkgs/tools/admin/awscli/default.nix                  | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/office/docear/default.nix | 44 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/office/docear/default.nix
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index c5d51e56fc64..203ef9a4355d 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/applications/office/docear/default.nix b/pkgs/applications/office/docear/default.nix
+new file mode 100644
+index 000000000000..0d2341113b48
+--- /dev/null
++++ b/pkgs/applications/office/docear/default.nix
+@@ -0,0 +1,44 @@
++{stdenv, fetchurl, runtimeShell, makeWrapper
++, oraclejre
++, antialiasFont ? true
++}:
++
++stdenv.mkDerivation rec {
++  pname = "docear";
++  version = "1.2";
++
++  src = fetchurl {
++    url = "http://docear.org/downloads/docear_linux.tar.gz";
++    sha256 = "1g5n7r2x4gas6dl2fbyh7v9yxdcb6bzml8n3ldmpzv1rncgjcdp4";
++  };
++
++  buildInputs = [ oraclejre makeWrapper ];
++
++  buildPhase = "";
++  installPhase = ''
++    mkdir -p $out/bin
++    mkdir -p $out/share
++    cp -R * $out/share
++    chmod 0755 $out/share/ -R
++
++    # The wrapper ensures oraclejre is used
++    makeWrapper ${runtimeShell} $out/bin/docear \
++      --set _JAVA_OPTIONS "${stdenv.lib.optionalString antialiasFont ''-Dswing.aatext=TRUE -Dawt.useSystemAAFontSettings=on''}" \
++      --set JAVA_HOME ${oraclejre.home} \
++      --add-flags "$out/share/docear.sh"
++
++    chmod 0755 $out/bin/docear
++    '';
++
++  meta = with stdenv.lib; {
++    description = "A unique solution to academic literature management";
++    homepage = "http://www.docear.org/";
++    # Licenses at: http://www.docear.org/software/download/
++    license = with licenses; [
++      gpl2 # for the main software and some dependencies
++      bsd3 # for one of its dependencies
++    ];
++    maintainers = with maintainers; [ unode ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c2d02c8e35a..81e12bb5f843 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2525,6 +2525,8 @@ in
  
- buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.9.152"; # N.B: if you change this, change botocore too
-+  version = "1.9.160"; # N.B: if you change this, change botocore too
+   docbook2mdoc = callPackage ../tools/misc/docbook2mdoc { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0qspp97rddshjfqmmnqbvrszr66wq0ag05j8lcfsb9rj6ymz5s5s";
-+    sha256 = "1qxhdmv58k2ipk47fbnpdg6jmbp7dca86s6c6gdm3d79aw17391f";
-   };
++  docear = callPackage ../applications/office/docear { };
++
+   dockbarx = callPackage ../applications/misc/dockbarx { };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 77b28bc12600..e3bbdf22ddf1 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.12.152"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.12.160"; # N.B: if you change this, change boto3 and awscli to a matching version
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1pj9k3x82f9cgr0flg0m5n6fh8rkxy3c0z1qgx5nqvyidswn793r";
-+    sha256 = "18jhc6v2xcd20hlq69ykapmxgd9k7szjbp1ndmgxi4g8w37fvcqp";
-   };
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 87805b25a1c7..44eb3731d379 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -33,11 +33,11 @@ let
- 
- in py.pkgs.buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.16.162"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.16.170"; # N.B: if you change this, change botocore to a matching version too
- 
-   src = py.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "1v5n1klzkysshp73mhrminvkqqqw9mskdaw7xjhpqfrvcdnp60vv";
-+    sha256 = "12kh62imdfy8whvqzdrmdq4zw70gj1g3smqldf4lqpjfzss7cy92";
-   };
- 
-   # No tests included
+   dog = callPackage ../tools/system/dog { };
