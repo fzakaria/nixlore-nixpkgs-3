@@ -1,49 +1,43 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <laszlo.vasko@outlook.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: backport hunspell 1.7.0 support from upstream
-Date: Wed, 01 May 2019 00:57:32 +0000
-Message-ID: <60558.patch.d8b084194e3f@nixpkgs.nixlore.dev>
-In-Reply-To: <60558@nixpkgs.nixlore.dev>
-References: <60558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] patchShebangs: Allow multiple args
+Date: Wed, 01 May 2019 01:22:46 +0000
+Message-ID: <60559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60558/commits/d8b084194e3f2ded7385c830231ce1e9d093ef84
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 19.03 has hunspell 1.7.0 which is incompatible with emacs 26.1.
-This issue has been fixed in upstream and we should drop this patch
-after emacs is updated too.
+###### Motivation for this change
+It's tempting to think patchShebangs supports multiple arguments.
+Without this patch it just silently ignores all but the first. Now it
+patches the shebangs in all of its arguments.
 
-(cherry picked from commit 4952378a8749aabf75c33e73f31b6e93fbf2656d)
+Fixes: #57695
+
+Obviously I haven't tested it on nixpkgs because it rebuilds *everything*. Please check whether there might be some edge cases that I forgot which could break with these changes.
+I tried the function on its own (copied tothe `patchPhase` of a derivation) and it seems to work as intended.
+
+Seems like there's no docbook documentation for this function. I think I'll do that next.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/emacs/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-index 6f56ba6cf492..0d13bb516961 100644
---- a/pkgs/applications/editors/emacs/default.nix
-+++ b/pkgs/applications/editors/emacs/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, lib, fetchurl, ncurses, xlibsWrapper, libXaw, libXpm, Xaw3d, libXcursor
--, pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
-+{ stdenv, lib, fetchpatch, fetchurl, ncurses, xlibsWrapper, libXaw, libXpm
-+, Xaw3d, libXcursor,  pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
- , libtiff, librsvg, gconf, libxml2, imagemagick, gnutls, libselinux
- , alsaLib, cairo, acl, gpm, cf-private, AppKit, GSS, ImageIO, m17n_lib, libotf
- , systemd ? null
-@@ -43,6 +43,13 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./clean-env.patch
-     ./tramp-detect-wrapped-gvfsd.patch
-+
-+    # should drop this at next package update
-+    (fetchpatch {
-+      name = "support-hunspell-1.7.0-in-ispell.el.patch";
-+      url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=2925ce5a7ec1424cfaea9f2f86bd3cab27832584";
-+      sha256 = "0w7cgw6zgr7phbivb98innps1rlqf5q2lhwkrwdmai8sbca5bd11";
-+    })
-   ];
- 
-   postPatch = lib.optionalString srcRepo ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60559
+base-commit: 846b12b772b28fbe4cabd5c6b18a04eefa5a91f5
