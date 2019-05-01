@@ -1,25 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocksdb: 5.11.3 -> 6.1.2
-Date: Tue, 30 Apr 2019 17:17:52 +0000
-Message-ID: <58834.rc279852610@nixpkgs.nixlore.dev>
-In-Reply-To: <58834.patch.e3690077c515@nixpkgs.nixlore.dev>
-References: <58834@nixpkgs.nixlore.dev> <58834.patch.e3690077c515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: 5.16.0.220 -> 5.18.1.0
+Date: Wed, 01 May 2019 00:56:50 +0000
+Message-ID: <58797.c488166110@nixpkgs.nixlore.dev>
+In-Reply-To: <58797@nixpkgs.nixlore.dev>
+References: <58797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58834#discussion_r279852610
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58797#issuecomment-488166110
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12621,7 +12621,7 @@ in
->  
->    rlog = callPackage ../development/libraries/rlog { };
->  
-> -  rocksdb = callPackage ../development/libraries/rocksdb { jemalloc = jemalloc450; };
-> +  rocksdb = callPackage ../development/libraries/rocksdb { };
->  
->    rocksdb_lite = rocksdb.override { enableLite = true; };
+LGTM, although at this point we can update to a newer version.
 
-I guess you can remove this also, since this isn't supported anymore
+> I am unable to build my .NET 4.7.2 projects using the mono-bundled xbuild because it is too old. We would need to package msbuild, like in #43680.
+
+msbuild is available from the `dotnet-sdk` package under `dotnet build` command.
