@@ -1,22 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] addic7ed-cli: init at 1.4.5
-Date: Wed, 01 May 2019 20:41:31 +0000
-Message-ID: <60667.r232747026@nixpkgs.nixlore.dev>
-In-Reply-To: <60667@nixpkgs.nixlore.dev>
-References: <60667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
+Date: Wed, 01 May 2019 20:41:39 +0000
+Message-ID: <60661.rc280208369@nixpkgs.nixlore.dev>
+In-Reply-To: <60661.rc280207338@nixpkgs.nixlore.dev>
+References: <60661@nixpkgs.nixlore.dev> <60661.rc280207338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60667#pullrequestreview-232747026
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#discussion_r280208369
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5540,4 +5540,9 @@
+>      github = "tesq0";
+>      name = "Mikolaj Galkowski";
+>  	};
+> +  thiagokokada = {
 
-Homepage is not the GH repo of the Pypi pkg you are fetching
-
-addic7ed -> https://github.com/adrian-maurin/addic7ed
-addic7ed-cli -> https://github.com/BenoitZugmeyer/addic7ed-cli/
-
-It seems you intend to package the first one.
+Does the same apply to all-packages.nix?
