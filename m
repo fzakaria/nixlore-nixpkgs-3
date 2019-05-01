@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinear: 2.21 -> 2.30
-Date: Wed, 01 May 2019 13:51:45 +0000
-Message-ID: <60277.merged.1556718705@nixpkgs.nixlore.dev>
-In-Reply-To: <60277@nixpkgs.nixlore.dev>
-References: <60277@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29?= =?utf-8?q?=E2=80=A631}?=
+Date: Wed, 01 May 2019 14:18:33 +0000
+Message-ID: <60414.c488294517@nixpkgs.nixlore.dev>
+In-Reply-To: <60414@nixpkgs.nixlore.dev>
+References: <60414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60277
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414#issuecomment-488294517
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16e5ce4058185b860bf586a1283f44141443e46e.
+cc @Mic92
