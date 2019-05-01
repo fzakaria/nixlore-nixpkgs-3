@@ -1,27 +1,41 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
-Date: Wed, 01 May 2019 21:09:50 +0000
-Message-ID: <60640.rc280217523@nixpkgs.nixlore.dev>
-In-Reply-To: <60640.rc280215824@nixpkgs.nixlore.dev>
-References: <60640@nixpkgs.nixlore.dev> <60640.rc280215824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] thin-provisioning-tools: fix patch url
+Date: Wed, 01 May 2019 21:10:32 +0000
+Message-ID: <60672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280217523
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60672
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/photon/default.nix b/pkgs/tools/networking/photon/default.nix
-> @@ -1,32 +1,27 @@
-> [...]
-> +python3Packages.buildPythonPackage rec {
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/s0md3v/Photon/archive/v${version}.tar.gz";
-> -    sha256 = "0c5l1sbkkagfxmh8v7yvi6z58mhqbwjyr7fczb5qwxm7la42ah9y";
-> -  };
-> +  version = "1.3.0";
-> +  name = "photon-${version}";
+Void Linux changed its github organization from "voidlinux" to "void-linux"
+See: https://voidlinux.org/news/2018/06/GitHub-Organisation-is-moving.html
 
-agree :)
+(cherry picked from commit 898f34a059d843d0421cc7d7670d19ff77867496)
+
+###### Motivation for this change
+
+Backport of #60659
+/cc @marsam @globin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60672
+base-commit: 0eff475b6c41e1338c9e9de0f77581311f647310
