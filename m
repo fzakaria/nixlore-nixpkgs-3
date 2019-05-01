@@ -1,15 +1,26 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: cargo-vendor upgrade broke cargoSha256 hashes
-Date: Wed, 01 May 2019 21:29:51 +0000
-Message-ID: <60668.c488437670@nixpkgs.nixlore.dev>
-In-Reply-To: <60668@nixpkgs.nixlore.dev>
-References: <60668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
+Date: Wed, 01 May 2019 21:33:31 +0000
+Message-ID: <60640.rc280224610@nixpkgs.nixlore.dev>
+In-Reply-To: <60640.rc280215770@nixpkgs.nixlore.dev>
+References: <60640@nixpkgs.nixlore.dev> <60640.rc280215770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60668#issuecomment-488437670
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280224610
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed something similar on macOS in https://github.com/NixOS/nixpkgs/pull/60561. Could some recent change have caused this? Perhaps https://github.com/NixOS/nixpkgs/pull/57017 ?
+> diff --git a/pkgs/tools/networking/photon/default.nix b/pkgs/tools/networking/photon/default.nix
+> @@ -1,32 +1,27 @@
+> -{ stdenv, pythonPackages, fetchurl, makeWrapper }:
+> +{ stdenv, python3Packages, fetchFromGitHub, makeWrapper }:
+>  
+> -with pythonPackages;
+> -buildPythonApplication rec {
+> -  pname = "photon";
+> -  version = "1.0.7";
+> +python3Packages.buildPythonPackage rec {
+
+And why can't you use `pythonPackages.buildPythonApplication`?
