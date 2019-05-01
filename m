@@ -1,26 +1,27 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
-Date: Wed, 01 May 2019 21:34:32 +0000
-Message-ID: <60640.rc280224906@nixpkgs.nixlore.dev>
-In-Reply-To: <60640.rc280215770@nixpkgs.nixlore.dev>
-References: <60640@nixpkgs.nixlore.dev> <60640.rc280215770@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 21:34:41 +0000
+Message-ID: <60640.rc280224952@nixpkgs.nixlore.dev>
+In-Reply-To: <60640.rc280215352@nixpkgs.nixlore.dev>
+References: <60640@nixpkgs.nixlore.dev> <60640.rc280215352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280224906
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280224952
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/photon/default.nix b/pkgs/tools/networking/photon/default.nix
-> @@ -1,32 +1,27 @@
-> -{ stdenv, pythonPackages, fetchurl, makeWrapper }:
-> +{ stdenv, python3Packages, fetchFromGitHub, makeWrapper }:
->  
-> -with pythonPackages;
-> -buildPythonApplication rec {
-> -  pname = "photon";
-> -  version = "1.0.7";
-> +python3Packages.buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "0.9.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0i0prgwrmm157h6fa5bx9wm0m70qq2nhzp743374a94p9s766rpp";
+> +  };
+> +
+> +  doCheck = false;
 
-i did finally. was a mistake.
+You mean, the tld tests are broken upstream as well? If yes, please open an issue there and add a comment with a link to it next to this line.
