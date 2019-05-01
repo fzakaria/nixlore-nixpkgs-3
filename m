@@ -1,71 +1,41 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] d2coding: init at 1.3.2 (coding font)
-Date: Wed, 01 May 2019 00:57:26 +0000
-Message-ID: <60557.patch.8f7c7f90f784@nixpkgs.nixlore.dev>
-In-Reply-To: <60557@nixpkgs.nixlore.dev>
-References: <60557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: backport hunspell 1.7.0 support from upstream
+Date: Wed, 01 May 2019 00:57:31 +0000
+Message-ID: <60558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60557/commits/8f7c7f90f7843fed975607774f797bca4b0a8fe8
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60558
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/d2coding/default.nix | 32 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/fonts/d2coding/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/d2coding/default.nix b/pkgs/data/fonts/d2coding/default.nix
-new file mode 100644
-index 000000000000..abc0dba81654
---- /dev/null
-+++ b/pkgs/data/fonts/d2coding/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchzip, unzip }:
-+
-+let
-+  version = "1.3.2";
-+  pname = "d2codingfont";
-+
-+in fetchzip rec {
-+  name = "${pname}-${version}";
-+  url = "https://github.com/naver/${pname}/releases/download/VER${version}/D2Coding-Ver${version}-20180524.zip";
-+
-+  postFetch = ''
-+    mkdir -p $out/share/fonts
-+    unzip -j $downloadedFile \*-all.ttc -d $out/share/fonts/truetype/
-+  '';
-+
-+  sha256 = "1812r82530wzfki7k9cm35fy6k2lvis7j6w0w8svc784949m1wwj";
-+
-+  meta = with stdenv.lib; {
-+    description = "Monospace font with support for Korean and latin characters";
-+    longDescription = ''
-+      D2Coding is a monospace font developed by a Korean IT Company called Naver.
-+      Font is good for displaying both Korean characters and latin characters,
-+      as sometimes these two languages could share some similar strokes.
-+      Since verion 1.3, D2Coding font is officially supported by the font
-+      creator, with symbols for Powerline.
-+    '';
-+    homepage = https://github.com/naver/d2codingfont;
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ dtzWill ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 962fcd90f08b..795330f2767c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15965,6 +15965,8 @@ in
- 
-   cooper-hewitt = callPackage ../data/fonts/cooper-hewitt { };
- 
-+  d2coding = callPackage ../data/fonts/d2coding { };
-+
-   dosis = callPackage ../data/fonts/dosis { };
- 
-   dosemu_fonts = callPackage ../data/fonts/dosemu-fonts { };
+Backport of #57237
+
+NixOS 19.03 has hunspell 1.7.0 which is incompatible with emacs 26.1.
+This issue has been fixed in upstream and we should drop this patch
+after emacs is updated too.
+
+(cherry picked from commit 4952378a8749aabf75c33e73f31b6e93fbf2656d)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60558
+base-commit: 6d7ed964296202023f72f18b964dc18d74a34f42
