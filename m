@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitlab-ce: 11.9.8 -> 11.9.11
-Date: Wed, 01 May 2019 12:53:44 +0000
-Message-ID: <60637.patch.b9df035cb7ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gitlab-ee: 11.9.8 -> 11.9.11
+Date: Wed, 01 May 2019 12:53:45 +0000
+Message-ID: <60637.patch.5d6f6d5d945d@nixpkgs.nixlore.dev>
 In-Reply-To: <60637@nixpkgs.nixlore.dev>
 References: <60637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60637/commits/b9df035cb7ba76897589f2dba42f09a5eec52cce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60637/commits/5d6f6d5d945d2cd11286307ab7079c243843b15e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../version-management/gitlab/data.json       | 12 ++--
- .../gitlab/rubyEnv-ce/Gemfile                 |  2 +-
- .../gitlab/rubyEnv-ce/Gemfile.lock            | 70 +++++++++---------
- .../gitlab/rubyEnv-ce/gemset.nix              | 72 ++++++++++++-------
+ .../gitlab/rubyEnv-ee/Gemfile                 |  2 +-
+ .../gitlab/rubyEnv-ee/Gemfile.lock            | 70 +++++++++---------
+ .../gitlab/rubyEnv-ee/gemset.nix              | 72 ++++++++++++-------
  4 files changed, 90 insertions(+), 66 deletions(-)
 
 diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 7536e9c47d88..299a6a99bca0 100644
+index 299a6a99bca0..376e00a3da87 100644
 --- a/pkgs/applications/version-management/gitlab/data.json
 +++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
-   "ce": {
+@@ -15,15 +15,15 @@
+     }
+   },
+   "ee": {
 -    "version": "11.9.8",
--    "repo_hash": "10xlabp7ziw1vpyy9dvhaiwf5l340d3yzvlh2aq6ly3xlqr5ip07",
--    "deb_hash": "0apw0w5grhpfxwl76w7as5xb6injr7ka8wwk2azllamrxrnn30dv",
--    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.9.8-ce.0_amd64.deb/download.deb",
+-    "repo_hash": "0h6lpaiwsvyn5cdga08zbgr6cwp3k6xi5jpb7n37hc6y4c7b36ry",
+-    "deb_hash": "1bsy8qrr2sjvavzv4nslx14x4cx5xjx55d2v7zz6fvjzmgb98hgv",
+-    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.9.8-ee.0_amd64.deb/download.deb",
 +    "version": "11.9.11",
-+    "repo_hash": "08f824y6zla4076axdjwcn59hnybps2zvqjhrznfwnhwmak7zqr6",
-+    "deb_hash": "17cp3vr8pq0l7pgrcmwrmlsygk7ggdvjhh71vjcdlmngaffmv5hm",
-+    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.9.11-ce.0_amd64.deb/download.deb",
++    "repo_hash": "0nsp3lxxh8gmkafa5a5jxi78n9w8v7gij4l4lka2d1wzfkhgzjph",
++    "deb_hash": "1qr8zbwlj99gqxj0cziy5z9hnaxb5lilgf46k4przkd2lhg5s0c0",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.9.11-ee.0_amd64.deb/download.deb",
      "owner": "gitlab-org",
-     "repo": "gitlab-ce",
--    "rev": "v11.9.8",
-+    "rev": "v11.9.11",
+     "repo": "gitlab-ee",
+-    "rev": "v11.9.8-ee",
++    "rev": "v11.9.11-ee",
      "passthru": {
 -      "GITALY_SERVER_VERSION": "1.27.1",
 +      "GITALY_SERVER_VERSION": "1.27.2",
        "GITLAB_PAGES_VERSION": "1.5.0",
        "GITLAB_SHELL_VERSION": "8.7.1",
        "GITLAB_WORKHORSE_VERSION": "8.3.3"
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
-index da005d40499d..1fd519d8be41 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
+index b2e42dc696c6..894832dac171 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
 @@ -1,6 +1,6 @@
  source 'https://rubygems.org'
  
@@ -56,10 +57,10 @@ index da005d40499d..1fd519d8be41 100644
  gem 'rails-deprecated_sanitizer', '~> 1.0.3'
  
  # Improves copy-on-write performance for MRI
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
-index 5de32fba5d90..27a2821cedb2 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
+index 4cd35f7555df..16be6ab2d663 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
 @@ -4,41 +4,41 @@ GEM
      RedCloth (4.3.2)
      abstract_type (0.0.7)
@@ -121,7 +122,7 @@ index 5de32fba5d90..27a2821cedb2 100644
        concurrent-ruby (~> 1.0, >= 1.0.2)
        i18n (>= 0.7, < 2)
        minitest (~> 5.1)
-@@ -296,7 +296,7 @@ GEM
+@@ -321,7 +321,7 @@ GEM
        omniauth (~> 1.3)
        pyu-ruby-sasl (>= 0.0.3.3, < 0.1)
        rubyntlm (~> 0.5)
@@ -130,7 +131,7 @@ index 5de32fba5d90..27a2821cedb2 100644
        activesupport (>= 4.2.0)
      gon (6.2.0)
        actionpack (>= 3.0)
-@@ -386,7 +386,7 @@ GEM
+@@ -413,7 +413,7 @@ GEM
        json (~> 1.8)
        multi_xml (>= 0.5.2)
      httpclient (2.8.3)
@@ -139,7 +140,7 @@ index 5de32fba5d90..27a2821cedb2 100644
        concurrent-ruby (~> 1.0)
      icalendar (2.4.1)
      ice_nine (0.11.2)
-@@ -637,17 +637,17 @@ GEM
+@@ -667,17 +667,17 @@ GEM
        rack
      rack-test (0.6.3)
        rack (>= 1.0)
@@ -167,7 +168,7 @@ index 5de32fba5d90..27a2821cedb2 100644
        sprockets-rails (>= 2.0.0)
      rails-controller-testing (1.0.2)
        actionpack (~> 5.x, >= 5.0.1)
-@@ -663,9 +663,9 @@ GEM
+@@ -693,9 +693,9 @@ GEM
      rails-i18n (5.1.1)
        i18n (>= 0.7, < 2)
        railties (>= 5.0, < 6)
@@ -180,7 +181,7 @@ index 5de32fba5d90..27a2821cedb2 100644
        method_source
        rake (>= 0.8.7)
        thor (>= 0.18.1, < 2.0)
-@@ -1111,7 +1111,7 @@ DEPENDENCIES
+@@ -1150,7 +1150,7 @@ DEPENDENCIES
    rack-cors (~> 1.0.0)
    rack-oauth2 (~> 1.2.1)
    rack-proxy (~> 0.6.0)
@@ -189,10 +190,10 @@ index 5de32fba5d90..27a2821cedb2 100644
    rails-controller-testing
    rails-deprecated_sanitizer (~> 1.0.3)
    rails-i18n (~> 5.1)
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
-index a60334eb3c27..123fa70678e3 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
+index 7fcada47777f..0116da7ca943 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
 @@ -17,66 +17,80 @@
    };
    actioncable = {
@@ -305,7 +306,7 @@ index a60334eb3c27..123fa70678e3 100644
    };
    acts-as-taggable-on = {
      dependencies = ["activerecord"];
-@@ -1163,12 +1179,14 @@
+@@ -1259,12 +1275,14 @@
    };
    globalid = {
      dependencies = ["activesupport"];
@@ -322,7 +323,7 @@ index a60334eb3c27..123fa70678e3 100644
    };
    gon = {
      dependencies = ["actionpack" "multi_json" "request_store"];
-@@ -1444,12 +1462,14 @@
+@@ -1549,12 +1567,14 @@
    };
    i18n = {
      dependencies = ["concurrent-ruby"];
@@ -339,7 +340,7 @@ index a60334eb3c27..123fa70678e3 100644
    };
    icalendar = {
      source = {
-@@ -2423,12 +2443,14 @@
+@@ -2552,12 +2572,14 @@
    };
    rails = {
      dependencies = ["actioncable" "actionmailer" "actionpack" "actionview" "activejob" "activemodel" "activerecord" "activesupport" "railties" "sprockets-rails"];
@@ -356,7 +357,7 @@ index a60334eb3c27..123fa70678e3 100644
    };
    rails-controller-testing = {
      dependencies = ["actionpack" "actionview" "activesupport"];
-@@ -2477,12 +2499,14 @@
+@@ -2606,12 +2628,14 @@
    };
    railties = {
      dependencies = ["actionpack" "activesupport" "method_source" "rake" "thor"];
