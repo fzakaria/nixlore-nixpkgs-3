@@ -1,41 +1,36 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Revert "Revert "alsaLib: 1.1.8 -> 1.1.9" (#62895)"
-Date: Wed, 01 May 2019 15:44:28 +0000
-Message-ID: <60649.patch.6e886fe62376@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] postgresqlPackages.pgroonga: 2.1.9 -> 2.2.0
+Date: Wed, 01 May 2019 15:44:29 +0000
+Message-ID: <60649.patch.e459e62764d0@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/6e886fe62376916c8d6d873edd1be2d69a440293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/e459e62764d04ad063fc656ed5d046d4b5ce591f
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bbb380114190c91454e4c0dd7acecf6ddecf1902.
-
-The issue in pulseaudio was fixed by dacc02faa541741c5ed11f6403ebf3fef0a54a32.
-
-cc #62895
 ---
- pkgs/os-specific/linux/alsa-lib/default.nix | 4 ++--
+ pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-lib/default.nix
-index 3c3fbc6e7972..8dcddf4baf9b 100644
---- a/pkgs/os-specific/linux/alsa-lib/default.nix
-+++ b/pkgs/os-specific/linux/alsa-lib/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
+index 114c16d297b8..db9cafd7af57 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  name = "alsa-lib-1.1.8";
-+  name = "alsa-lib-1.1.9";
+   pname = "pgroonga";
+-  version = "2.1.9";
++  version = "2.2.0";
  
    src = fetchurl {
-     url = "mirror://alsa/lib/${name}.tar.bz2";
--    sha256 = "1pxf0zkmps03l3zzd0fr828xhkg6a8hxljmbxzc2cyj2ls9kmp1w";
-+    sha256 = "0jwr9g4yxg9gj6xx0sb2r6wrdl8amrjd19hilkrq4rirynp770s8";
+     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "15bix7gqi45nf1ah0sxmlg3aqqrkacn19slp43jiirfnpp74dbnw";
++    sha256 = "1cankcprikx8nf72yg4h8542gqqlfgww6d63kg7l8l8sz962d28b";
    };
  
-   patches = [
+   nativeBuildInputs = [ pkgconfig ];
