@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.7.6 -> 1.8.0
-Date: Tue, 30 Apr 2019 20:25:43 +0000
-Message-ID: <60014.c488102043@nixpkgs.nixlore.dev>
-In-Reply-To: <60014@nixpkgs.nixlore.dev>
-References: <60014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: make compatible with latest dtc
+Date: Wed, 01 May 2019 04:20:29 +0000
+Message-ID: <59804.rc280002839@nixpkgs.nixlore.dev>
+In-Reply-To: <59804.patch.1cb85dce07da@nixpkgs.nixlore.dev>
+References: <59804@nixpkgs.nixlore.dev> <59804.patch.1cb85dce07da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60014#issuecomment-488102043
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59804#discussion_r280002839
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I support a backport as @etu does. It might be worth enabling the dump option by default given how frequently important updates occur. This might save some grief for anyone misguided enough to run gitea without proper backups (what was I thinking?!)...
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15644,35 +15644,13 @@ in
+> [...]
+> -      };
+> -    }) buildUBoot;
+> -  in {
+> -    ubootRock64 = callPackage ../misc/uboot/rock64.nix {
+> -      inherit buildUBoot;
+> -    };
+> +  ubootRock64 = callPackage ../misc/uboot/rock64.nix {
+> +    inherit buildUBoot;
+
+Is this necessary? It looks like it should be provided by `callPackage`.
