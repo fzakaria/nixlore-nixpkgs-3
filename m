@@ -1,15 +1,38 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] gitea: 1.7.6 -> 1.8.0
-Date: Wed, 01 May 2019 17:44:07 +0000
-Message-ID: <60658.c488355276@nixpkgs.nixlore.dev>
-In-Reply-To: <60658@nixpkgs.nixlore.dev>
-References: <60658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thin-provisioning-tools: fix patch url
+Date: Wed, 01 May 2019 17:53:59 +0000
+Message-ID: <60659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60658#issuecomment-488355276
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60659
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitea nixosTests.gitea
+###### Motivation for this change
+Void Linux changed its github organization from "voidlinux" to "void-linux"
+See: https://voidlinux.org/news/2018/06/GitHub-Organisation-is-moving.html
+
+Fixes https://github.com/NixOS/nixpkgs/issues/60654
+
+cc: @nixbitcoin
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60659
+base-commit: f5be1fc8493b1f81ba1a6cecd766e072d4054c30
