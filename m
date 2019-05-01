@@ -1,27 +1,33 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
-Date: Wed, 01 May 2019 01:26:57 +0000
-Message-ID: <60559.rc279989751@nixpkgs.nixlore.dev>
-In-Reply-To: <60559.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
-References: <60559@nixpkgs.nixlore.dev> <60559.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: fix hash
+Date: Wed, 01 May 2019 01:28:22 +0000
+Message-ID: <60561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r279989751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60561
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -29,75 +32,76 @@ patchShebangs() {
-> [...]
-> +                  timestamp=$(mktemp)
-> +                  touch -r "$f" "$timestamp"
-> +                  sed -i -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
-> +                  touch -r "$timestamp" "$f"
-> +                  rm "$timestamp"
-> +              fi
-> +          fi
-> +      done < <(find "$dir" -type f -perm -0100 -print0)
+###### Motivation for this change
 
-Could you just put ```find "$@"``` here? I think that could be more efficient
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60561
+base-commit: 06041661f88478e6ff67821819ab8803a5c67e16
