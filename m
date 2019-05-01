@@ -1,43 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: nixos/cron: force restart when the declarative crontab has changed
-Date: Wed, 01 May 2019 15:47:19 +0000
-Message-ID: <60650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cron: force restart when the declarative crontab has changed
+Date: Wed, 01 May 2019 15:47:20 +0000
+Message-ID: <60650.patch.53bf46e972a9@nixpkgs.nixlore.dev>
+In-Reply-To: <60650@nixpkgs.nixlore.dev>
+References: <60650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60650/commits/53bf46e972a9e80393a130a6a1debaaa97a86bc1
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-**WIP: do not merge**
-
-NixOS doesn't restart `cron` when make changes to `services.cron.systemCronJobs`.
-
-As a test case you could create a cronjob like so and deploy:
-`services.cron.systemCronJobs = [ "* * * * * root echo test_1" ];`
-Change to this and deploy:
-`services.cron.systemCronJobs = [ "* * * * * root echo test_2" ];`
-
-Note that the `cron` service is not reloaded. The first time after you have deployed the second cronjob it will execute the first cronjob, and then subsequent executions will be correct.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/scheduling/cron.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60650
-base-commit: ef5a977a53453dceebc3879f481ea79cd1014a04
+diff --git a/nixos/modules/services/scheduling/cron.nix b/nixos/modules/services/scheduling/cron.nix
+index 3bc31832946b..fa7563ac680f 100644
+--- a/nixos/modules/services/scheduling/cron.nix
++++ b/nixos/modules/services/scheduling/cron.nix
+@@ -122,7 +122,7 @@ in
+               fi
+             '';
+ 
+-          restartTriggers = [ config.time.timeZone ];
++          restartTriggers = [ config.time.timeZone config.environment.etc.crontab.source ];
+           serviceConfig.ExecStart = "${cronNixosPkg}/bin/cron -n";
+         };
+ 
