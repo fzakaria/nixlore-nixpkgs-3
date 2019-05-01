@@ -1,15 +1,28 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs: fix cargoSha256
-Date: Wed, 01 May 2019 13:30:14 +0000
-Message-ID: <60521.c488282388@nixpkgs.nixlore.dev>
-In-Reply-To: <60521@nixpkgs.nixlore.dev>
-References: <60521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine{unstable,staging}: 4.6 -> 4.7
+Date: Wed, 01 May 2019 13:32:44 +0000
+Message-ID: <60320.r232572149@nixpkgs.nixlore.dev>
+In-Reply-To: <60320@nixpkgs.nixlore.dev>
+References: <60320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60521#issuecomment-488282388
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60320#pullrequestreview-232572149
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elseym thanks!
+Approved.
+
+I completed a local nix-review
+```shell
+14 package were build:
+pipelight playonlinux wine wineStaging wineMinimal wineStable winePackages.staging
+wineUnstable wineWowPackages.base wineWowPackages.full wineWowPackages.minimal
+wineWowPackages.staging wineWowPackages.unstable winetricks
+
+$ ./results/playonlinux/bin/playonlinux --version
+PlayOnLinux 4.3.4
+```
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
