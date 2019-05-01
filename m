@@ -1,15 +1,38 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Unbreak the gitea-dump module
-Date: Wed, 01 May 2019 20:29:23 +0000
-Message-ID: <60669.c488409250@nixpkgs.nixlore.dev>
-In-Reply-To: <60669@nixpkgs.nixlore.dev>
-References: <60669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/factorio: sandbox service using systemd
+Date: Wed, 01 May 2019 20:30:49 +0000
+Message-ID: <60670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60669#issuecomment-488409250
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60670
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this change by adding `systemd.services.gitea-dump.environment.GITEA_CUSTOM = "${config.services.gitea.stateDir}/custom";` to my production gitea system that still runs on 18.09 where it's also dead.
+- DynamicUser enabled instead of static uid/gid
+- Enables most sandboxing options systemd offers
+
+###### Motivation for this change
+
+Tested on my system without problems
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60670
+base-commit: 15eb98dceced918c336599730548e289375b3929
