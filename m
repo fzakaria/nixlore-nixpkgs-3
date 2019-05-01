@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] thin-provisioning-tools: fix patch url
-Date: Wed, 01 May 2019 22:18:21 +0000
-Message-ID: <60673.merged.1556749101@nixpkgs.nixlore.dev>
-In-Reply-To: <60673@nixpkgs.nixlore.dev>
-References: <60673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
+Date: Wed, 01 May 2019 22:22:57 +0000
+Message-ID: <60640.rc280237554@nixpkgs.nixlore.dev>
+In-Reply-To: <60640.rc280215352@nixpkgs.nixlore.dev>
+References: <60640@nixpkgs.nixlore.dev> <60640.rc280215352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60673
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280237554
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 41245517a981989d5356d6e11f891988e36895f1.
+> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "0.9.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0i0prgwrmm157h6fa5bx9wm0m70qq2nhzp743374a94p9s766rpp";
+> +  };
+> +
+> +  doCheck = false;
+
+I enabled the tests, had to add the required testing libraries to `checkInputs`, and exclude some tests that seem to try to use networking.
