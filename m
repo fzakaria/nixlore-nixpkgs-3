@@ -1,15 +1,19 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildRustCrate: overridable stdenv, and propagatedBuildInputs
-Date: Wed, 01 May 2019 11:44:30 +0000
-Message-ID: <58212.c488263357@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 11:59:34 +0000
+Message-ID: <58212.c488265641@nixpkgs.nixlore.dev>
 In-Reply-To: <58212@nixpkgs.nixlore.dev>
 References: <58212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-488263357
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-488265641
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I don't think there's anything really requiring work besides nettle, but I noticed a few problems when I started packaging the latest Pijul, due to the fact that Rust doesn't generate the same Cargo.lock for all featuresets (due to optional dependencies). I've published Carnix 0.10.1 onto crates.io last week, but haven't yet had the time to package it to nixpkgs yet. Also, I believe we need a giant common Cargo.lock in nixpkgs itself, which could be parsed more easily, and from which we could regenerate the nix expression.
+the HEAD of my modified branch is at a89441cd584ff459469f7c75b0e02d32b57949e. I'm leaving PR untouched for now.
+
+**EDIT**: just saw that you replied while I was typing. Parts of the below message are no longer relevant.
+
+We really need a mechanism to keep the crates.io package list smaller and thus should document  / automate the process on how to generate the current list. If packages drop out of nixpkgs and those dependencies are no longer used we shouldn't carry it on forever.
