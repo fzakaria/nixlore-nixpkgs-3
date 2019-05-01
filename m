@@ -1,61 +1,33 @@
-From: "Eugene" <aethelz@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docui: init at 1.0.3
-Date: Wed, 01 May 2019 09:55:39 +0000
-Message-ID: <60616.patch.dde2a4a176f7@nixpkgs.nixlore.dev>
-In-Reply-To: <60616@nixpkgs.nixlore.dev>
-References: <60616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jellyfin: 10.3.1 -> 10.3.2
+Date: Wed, 01 May 2019 09:57:55 +0000
+Message-ID: <60617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60616/commits/dde2a4a176f788583dc2f2b0d20e84e717955765
-X-GitHub-Login: eugenezastrogin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60617
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/docui/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/misc/docui/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/docui/default.nix b/pkgs/tools/misc/docui/default.nix
-new file mode 100644
-index 000000000000..979b3be04933
---- /dev/null
-+++ b/pkgs/tools/misc/docui/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  name = "docui-${version}";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "skanehira";
-+    repo = "docui";
-+    rev = version;
-+    sha256 = "1kbap36hccwlj273is98cvgf5z5cl2c3s6p46nh6bnykz3zqzs71";
-+  };
-+
-+  modSha256 = "1qma9bnd4k594cr5dcv74xns53mhfyl4jsm01chf85dxywjjd9vd";
-+
-+  meta = with stdenv.lib; {
-+    description = "TUI Client for Docker";
-+    homepage = https://github.com/skanehira/docui;
-+    license = licenses.mit;
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4517eebcfa3..58975a6f7b1f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -177,6 +177,8 @@ in
- 
-   docker-sync = callPackage ../tools/misc/docker-sync { };
- 
-+  docui = callPackage ../tools/misc/docui { };
-+
-   dotfiles = callPackage ../applications/misc/dotfiles { };
- 
-   dotnetenv = callPackage ../build-support/dotnetenv {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60617
+base-commit: a381d42221b9fcd171fd892c75b6ea83eda36adb
