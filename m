@@ -1,130 +1,92 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] tetra-gtk-theme: 201905 -> 201905r1
-Date: Wed, 01 May 2019 15:44:07 +0000
-Message-ID: <60649.patch.f78a3b5dc39f@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] sile: leverage lua environments
+Date: Wed, 01 May 2019 15:44:08 +0000
+Message-ID: <60649.patch.8f02c3555a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/f78a3b5dc39f69b8dccf9040dd2e836e675b88b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/8f02c3555a4d5339cb9545ee2fbc2abbb8b98782
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rename to adementary-theme, following upstream
-- Update to version 201905r1
+allows to simplify the implementation quite a bit
 ---
- pkgs/data/themes/adementary/default.nix | 36 +++++++++++++++++++++++++
- pkgs/data/themes/tetra/default.nix      | 36 -------------------------
- pkgs/top-level/all-packages.nix         |  4 +--
- 3 files changed, 38 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/data/themes/adementary/default.nix
- delete mode 100644 pkgs/data/themes/tetra/default.nix
+ pkgs/tools/typesetting/sile/default.nix | 20 +++-----------------
+ pkgs/top-level/all-packages.nix         |  4 +---
+ 2 files changed, 4 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/data/themes/adementary/default.nix b/pkgs/data/themes/adementary/default.nix
-new file mode 100644
-index 000000000000..40190d65d5ed
---- /dev/null
-+++ b/pkgs/data/themes/adementary/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, gtk3, sassc }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "adementary-theme";
-+  version = "201905r1";
-+
-+  src = fetchFromGitHub {
-+    owner  = "hrdwrrsk";
-+    repo   = pname;
-+    rev    = version;
-+    sha256 = "14y5s18g9r2c1ciw1skfksn09gvqgy8vjvwbr0z8gacf0jc2apqk";
-+  };
-+
-+  preBuild = ''
-+    # Shut up inkscape's warnings
-+    export HOME="$NIX_BUILD_ROOT"
-+  '';
-+
-+  nativeBuildInputs = [ sassc ];
-+  buildInputs = [ gtk3 ];
-+
-+  postPatch = "patchShebangs .";
-+
-+  installPhase = ''
-+    mkdir -p $out/share/themes
-+    ./install.sh -d $out/share/themes
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Adwaita-based gtk+ theme with design influence from elementary OS and Vertex gtk+ theme";
-+    homepage    = https://github.com/hrdwrrsk/adementary-theme;
-+    license     = licenses.gpl3;
-+    maintainers = with maintainers; [ dtzWill ];
-+    platforms   = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/data/themes/tetra/default.nix b/pkgs/data/themes/tetra/default.nix
-deleted file mode 100644
-index 2a7b6e595c45..000000000000
---- a/pkgs/data/themes/tetra/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, fetchFromGitHub, gtk3, sassc }:
+diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+index 71c2131e57d6..966d657ae7d0 100644
+--- a/pkgs/tools/typesetting/sile/default.nix
++++ b/pkgs/tools/typesetting/sile/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, darwin, fetchurl, makeWrapper, pkgconfig
+-, harfbuzz, icu, lpeg, luaexpat, lua-zlib, luafilesystem, luasocket, luasec
++, harfbuzz, icu
+ , fontconfig, lua, libiconv
+ , makeFontsConf, gentium, gentium-book-basic, dejavu_fonts
+ }:
+@@ -7,13 +7,7 @@
+ with stdenv.lib;
+ 
+ let
 -
--stdenv.mkDerivation rec {
--  pname = "tetra-gtk-theme";
--  version = "201905";
+-  libs          = [ lpeg luaexpat lua-zlib luafilesystem luasocket luasec ];
+-  getPath       = lib : type : "${lib}/lib/lua/${lua.luaversion}/?.${type};${lib}/share/lua/${lua.luaversion}/?.${type}";
+-  getLuaPath    = lib : getPath lib "lua";
+-  getLuaCPath   = lib : getPath lib "so";
+-  luaPath       = concatStringsSep ";" (map getLuaPath libs);
+-  luaCPath      = concatStringsSep ";" (map getLuaCPath libs);
++  luaEnv = lua.withPackages(ps: with ps;[ lpeg luaexpat lua-zlib luafilesystem luasocket luasec]);
+ 
+ in
+ 
+@@ -27,8 +21,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [pkgconfig makeWrapper];
+-  buildInputs = [ harfbuzz icu lua fontconfig libiconv ]
+-  ++ libs
++  buildInputs = [ harfbuzz icu fontconfig libiconv luaEnv ]
+   ++ optional stdenv.isDarwin darwin.apple_sdk.frameworks.AppKit
+   ;
+ 
+@@ -38,9 +31,6 @@ stdenv.mkDerivation rec {
+ 
+   NIX_LDFLAGS = optionalString stdenv.isDarwin "-framework AppKit";
+ 
+-  LUA_PATH = luaPath;
+-  LUA_CPATH = luaCPath;
 -
--  src = fetchFromGitHub {
--    owner  = "hrdwrrsk";
--    repo   = pname;
--    rev    = version;
--    sha256 = "1j2w8na564f5yjm5am7843hq5qk28h1rq8rcbak4xsygdc3lbsfi";
--  };
+   FONTCONFIG_FILE = makeFontsConf {
+     fontDirectories = [
+       gentium
+@@ -60,10 +50,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/sile \
+-      --set LUA_PATH "${luaPath};" \
+-      --set LUA_CPATH "${luaCPath};" \
 -
--  preBuild = ''
--    # Shut up inkscape's warnings
--    export HOME="$NIX_BUILD_ROOT"
--  '';
--
--  nativeBuildInputs = [ sassc ];
--  buildInputs = [ gtk3 ];
--
--  postPatch = "patchShebangs .";
--
--  installPhase = ''
--    mkdir -p $out/share/themes
--    ./install.sh -d $out/share/themes
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Adwaita-based gtk+ theme with design influence from elementary OS and Vertex gtk+ theme";
--    homepage    = https://github.com/hrdwrrsk/tetra-gtk-theme;
--    license     = licenses.gpl3;
--    maintainers = with maintainers; [ dtzWill ];
--    platforms   = platforms.linux;
--  };
--}
+     install -D -t $out/share/doc/sile documentation/*.pdf
+   '';
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11c9a70ea26c..1a6e18507265 100644
+index 1a6e18507265..f05513b69e2b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16084,6 +16084,8 @@ in
+@@ -5859,9 +5859,7 @@ in
  
-   adapta-backgrounds = callPackage ../data/misc/adapta-backgrounds { };
+   silc_server = callPackage ../servers/silc-server { };
  
-+  adementary-theme = callPackage ../data/themes/adementary { };
-+
-   agave = callPackage ../data/fonts/agave { };
+-  sile = callPackage ../tools/typesetting/sile {
+-  inherit (lua52Packages) lua luaexpat lua-zlib luafilesystem lpeg luasocket luasec;
+-  };
++  sile = callPackage ../tools/typesetting/sile { };
  
-   aileron = callPackage ../data/fonts/aileron { };
-@@ -16662,8 +16664,6 @@ in
+   silver-searcher = callPackage ../tools/text/silver-searcher { };
  
-   termtekst = callPackage ../misc/emulators/termtekst { };
- 
--  tetra-gtk-theme = callPackage ../data/themes/tetra { };
--
-   tex-gyre = callPackages ../data/fonts/tex-gyre { };
- 
-   tex-gyre-math = callPackages ../data/fonts/tex-gyre-math { };
