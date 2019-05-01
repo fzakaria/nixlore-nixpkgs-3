@@ -1,39 +1,87 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "Benjamin Smith" <polynomial@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Flume module
-Date: Wed, 01 May 2019 22:13:09 +0000
-Message-ID: <60680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Apache Flume Initial Package 1.9.0
+Date: Wed, 01 May 2019 22:13:10 +0000
+Message-ID: <60680.patch.293a050488ae@nixpkgs.nixlore.dev>
+In-Reply-To: <60680@nixpkgs.nixlore.dev>
+References: <60680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60680/commits/293a050488ae2b74c7c1d4e9f1c9413bb8883ba0
 X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We have recently moved to NixOS and have converted most of our production services over to it (as well as many of our developers desktops! (: ) I have contributed to the nginx and tomcat modules. I found that we use flume internally for data routing, and there was no flume NixOS Package, so I created that here: https://github.com/NixOS/nixpkgs/pull/58728
-
-This is the NixOS Module to go with that package, after this I can finally move my last system over to NixOS!
-
-###### Things done
-
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/apache-flume/default.nix | 47 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  3 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/servers/apache-flume/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60680
-base-commit: 19195b212e78326f4308fd71914ce180c7553259
+diff --git a/pkgs/servers/apache-flume/default.nix b/pkgs/servers/apache-flume/default.nix
+new file mode 100644
+index 000000000000..75d9d93d76b9
+--- /dev/null
++++ b/pkgs/servers/apache-flume/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv, fetchurl, jre, makeWrapper, hadoop, majorVersion ? "1.9.0" }:
++
++let
++  versionMap = {
++    "1.9.0" = {
++      flumeVersion = "1.9.0";
++      sha256 = "069nnakibv4pdra06fnq08nb7qypzx8j586r4fmw8kflpxdfswq3";
++    };
++  };
++in
++
++with versionMap.${majorVersion};
++
++stdenv.mkDerivation rec {
++  version = "${flumeVersion}";
++  name = "apache-flume-${version}";
++
++  src = fetchurl {
++    url = "mirror://apache/flume/${version}/apache-flume-${version}-bin.tar.gz";
++    inherit sha256;
++  };
++
++  buildInputs = [ hadoop jre makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out
++    cp -R tools conf lib $out
++
++    mkdir -p $out/bin
++    cp bin/flume-ng $out/bin
++
++    wrapProgram $out/bin/flume-ng \
++      --set JAVA_HOME "${jre}" \
++      --set FLUME_HOME "$out" \
++      --set FLUME_JAVA_LIBRARY_PATH "${hadoop}/lib/native"
++    chmod +x $out/bin\/*
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://flume.apache.org;
++    description = "Flume is a distributed, reliable, and available service for efficiently collecting, aggregating, and moving large amounts of log data.";
++    license = licenses.asl20;
++    maintainers = [ ];
++    platforms = platforms.unix;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3888fe8dda3..6238fbc97064 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8743,6 +8743,9 @@ in
+   apacheKafka_2_1 = callPackage ../servers/apache-kafka { majorVersion = "2.1"; };
+   apacheKafka_2_2 = callPackage ../servers/apache-kafka { majorVersion = "2.2"; };
+ 
++  apacheFlume = apacheFlume_1_9_0;
++  apacheFlume_1_9_0 = callPackage ../servers/apache-flume { majorVersion = "1.9.0"; };
++
+   kt = callPackage ../tools/misc/kt {};
+ 
+   arpa2cm = callPackage ../development/tools/build-managers/arpa2cm { };
