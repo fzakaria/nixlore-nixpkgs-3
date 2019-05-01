@@ -1,25 +1,32 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP - Init Solo5
-Date: Sat, 27 Apr 2019 00:08:39 +0000
-Message-ID: <25041.rc279134051@nixpkgs.nixlore.dev>
-In-Reply-To: <25041.patch.89014bd48d69@nixpkgs.nixlore.dev>
-References: <25041@nixpkgs.nixlore.dev> <25041.patch.89014bd48d69@nixpkgs.nixlore.dev>
+Subject: Re: LLD linker does not have required nixpkgs wrapper script and flags
+Date: Wed, 01 May 2019 01:18:53 +0000
+Message-ID: <24744.c488169652@nixpkgs.nixlore.dev>
+In-Reply-To: <24744@nixpkgs.nixlore.dev>
+References: <24744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25041#discussion_r279134051
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-488169652
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/solo5/default.nix b/pkgs/applications/virtualization/solo5/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, fetchFromGitHub }:
-> +  stdenv.mkDerivation { 
-> +    name = "solo5";
-> +    hardeningDisable = [ "stackprotector" ];
-> +    installPhase = ''
-> +      PREFIX=$out
+I have now added the ```lldClang``` stdenv. We could expose this better as needed if people want lld to be installable. Otherwise, without anything actionable I think this can be closed?
 
-Why not use `$out` directly?
-And why not use the Makefile's install?
+for instance, you can run llvm linker:
+```
+with import <nixpkgs> { system = "x86_64-linux"; };
+let stdenv' = overrideCC stdenv llvmPackages_8.lldClang;
+in stdenv'.mkDerivation {
+  name = "test";
+  buildCommand = ''
+  cc ${./test.c} -o test
+  ./test
+  '';
+}
+```
+Also install lld using:
+```
+nix-env -iA nixpkgs.llvmPackages_8.lldClang.bintools
+```
