@@ -1,46 +1,51 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] aerc: 0.1.0 -> 0.1.1
-Date: Wed, 01 May 2019 15:45:19 +0000
-Message-ID: <60649.patch.50a036ec9e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] gitlab-runner: 11.11.0 -> 11.11.2
+Date: Wed, 01 May 2019 15:45:20 +0000
+Message-ID: <60649.patch.df6ab73af4cf@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/50a036ec9e2d653842e0e07fa3ce09546d8adbc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/df6ab73af4cf686035557f6e40d3b59fb86b4665
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/networking/mailreaders/aerc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
-index e4585f345ea2..e5d8c728a196 100644
---- a/pkgs/applications/networking/mailreaders/aerc/default.nix
-+++ b/pkgs/applications/networking/mailreaders/aerc/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 42e8f26970f5..07be22ae43f5 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
  
- buildGoModule rec {
-   pname = "aerc";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchurl {
-     url = "https://git.sr.ht/~sircmpwn/aerc/archive/${version}.tar.gz";
--    sha256 = "0wx9l097s51ih4khk231f9fs3vw55an8l2jx3q13v7y20522wgnk";
-+    sha256 = "0rpwjjnaq8mj619ajzyl3kad7sysbz87qz2ds0jyy7kvyzv6r7zb";
+ let
+-  version = "11.11.0";
++  version = "11.11.2";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "0h35y3ifqqsirkbgg75jj30n1ggyyncbwjnnxwdhc3r9hbbc545y";
++    sha256 = "0q5i9517jsz3mw7hglbnjih7q114350dfd9nyzv7xfk56kc0172w";
    };
  
-   nativeBuildInputs = [
-@@ -43,7 +43,7 @@ buildGoModule rec {
-       ${stdenv.lib.makeBinPath [ w3m dante ]}
-   '';
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "1lphzy5xxyc4qgmnf7rrplida2zdn2mfl9p9fr3gyjs7gbcr92d7";
++    sha256 = "0q7g0ggaxg6akda06an867vbdqjrfcxf4c81b1cxfhbk7whxgxhv";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "0i45p4z8f7ggdh7624473d8qhz7d75hlhz98p3z69dggx38vv49y";
++    sha256 = "0bnn89z7p2mrjjlq7i9yfr6ra903vr278qhhy2i126w56dlac6vf";
+   };
  
--  modSha256 = "1h0vr01s2y0k3jjigz0h8ngjv1mhk6kw8mdisp5pr017jbhijfsi";
-+  modSha256 = "0p8lp6xwg6jacrnxzw3q73mqxy9wzj5vs0k1saa48ardqd2f7b00";
- 
-   meta = with stdenv.lib; {
-     description = "aerc is an email client for your terminal";
+   patches = [ ./fix-shell-path.patch ];
