@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd: 2.7 -> 2.8
-Date: Wed, 01 May 2019 04:12:20 +0000
-Message-ID: <60565.c488206884@nixpkgs.nixlore.dev>
-In-Reply-To: <60565@nixpkgs.nixlore.dev>
-References: <60565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Explain the nginx ETag patch
+Date: Wed, 01 May 2019 04:14:53 +0000
+Message-ID: <60578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60565#issuecomment-488206884
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60578
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill sorry. Probably I can add a feature to look for existing open PRs with exactly the right name. I'll try to do that soon!
+Added a section to the manual describing the patch made in https://github.com/NixOS/nixpkgs/issues/25485 because I think it's something that users need to be aware of.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60578
+base-commit: 9d71cd052015ea4bbd7eb3e9785b6c88b32d1716
