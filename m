@@ -1,15 +1,15 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox-cli: replace python by python3
-Date: Wed, 01 May 2019 09:50:19 +0000
-Message-ID: <59115.c488246505@nixpkgs.nixlore.dev>
-In-Reply-To: <59115@nixpkgs.nixlore.dev>
-References: <59115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.8.0 -> 0.8.3
+Date: Wed, 01 May 2019 12:29:29 +0000
+Message-ID: <59456.c488270567@nixpkgs.nixlore.dev>
+In-Reply-To: <59456@nixpkgs.nixlore.dev>
+References: <59456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59115#issuecomment-488246505
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59456#issuecomment-488270567
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When this commit is reverted the issue is still present. I think it came from version `2019.012.14` since other distro have the same issue https://aur.archlinux.org/packages/nautilus-dropbox/. You should open a new issue.
+So, rebased on today's master it comes to the same conclusion as the hash sum in the PR suggests.. I guess we can merge this. It might have been flaky before and most likely isn't the fault of the `rust-cbindgen` package.
