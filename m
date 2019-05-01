@@ -1,40 +1,258 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "LeOtaku" <leo.gaskin@brg-feldkirchen.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/geoclue2: restructure module made by worldofpeace
-Date: Wed, 01 May 2019 22:35:00 +0000
-Message-ID: <60681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/geoclue2: make configurable, can whitelist applications
+Date: Wed, 01 May 2019 22:35:01 +0000
+Message-ID: <60681.patch.09bb5f068a17@nixpkgs.nixlore.dev>
+In-Reply-To: <60681@nixpkgs.nixlore.dev>
+References: <60681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60681/commits/09bb5f068a17a0ed45381186b79a3c0107b8ccfe
 X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+All options within geoclue.conf[0] have been made configurable.
 
-Changes to pull request #45306, motivations discussed there.
+Additonally, we can now specify whether or not GeoClue
+should ask the agent to authorize an application like so:
+```
+services.geoclue2.appConfig."redshift" = {
+  isAllowed = true;
+  isSystem = true;
+};
+```
 
-Restructured the module to use the `generators.toINI` function.
-I hope this fits what @michaelpj had in mind, please give me some feedback.
+[0]: https://gitlab.freedesktop.org/geoclue/geoclue/blob/2.5.2/data/geoclue.conf.in
 
-Also, if I understand everything correctly, the still-active review by @Infinisil has already been addressed in the initial pr.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
 ---
+ nixos/modules/services/desktops/geoclue2.nix | 188 ++++++++++++++++++-
+ 1 file changed, 183 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60681
-base-commit: e2bbc6fb469a43384b593f3018920a0f2a090a5e
+diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+index 840aa5294ed0..a16dbc04a5f7 100644
+--- a/nixos/modules/services/desktops/geoclue2.nix
++++ b/nixos/modules/services/desktops/geoclue2.nix
+@@ -7,6 +7,56 @@ with lib;
+ let
+   # the demo agent isn't built by default, but we need it here
+   package = pkgs.geoclue2.override { withDemoAgent = config.services.geoclue2.enableDemoAgent; };
++
++  cfg = config.services.geoclue2;
++
++  defaultWhitelist = [ "gnome-shell" "io.elementary.desktop.agent-geoclue2" ];
++
++  appConfigModule = types.submodule ({ name, ... }: {
++    options = {
++      desktopID = mkOption {
++        type = types.str;
++        description = "Desktop ID of the application.";
++      };
++
++      isAllowed = mkOption {
++        type = types.bool;
++        default = null;
++        description = ''
++          Whether the application will be allowed access to location information.
++        '';
++      };
++
++      isSystem = mkOption {
++        type = types.bool;
++        default = null;
++        description = ''
++          Whether the application is a system component or not.
++        '';
++      };
++
++      users = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        description = ''
++          List of UIDs of all users for which this application is allowed location
++          info access, Defaults to an empty string to allow it for all users.
++        '';
++      };
++    };
++
++    config.desktopID = mkDefault name;
++  });
++
++  appConfigToINICompatible = _: { desktopID, isAllowed, isSystem, users, ... }: {
++    name = desktopID;
++    value = {
++      allowed = isAllowed;
++      system = isSystem;
++      users = concatStringsSep ";" users;
++    };
++  };
++
+ in
+ {
+ 
+@@ -35,23 +85,117 @@ in
+         '';
+       };
+ 
++      enableNmea = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to fetch location from NMEA sources on local network.
++        '';
++      };
++
++      enable3G = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable 3G source.
++        '';
++      };
++
++      enableCDMA = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable CDMA source.
++        '';
++      };
++
++      enableModemGPS = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable Modem-GPS source.
++        '';
++      };
++
++      enableWifi = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable WiFi source.
++        '';
++      };
++
++      geoProviderUrl = mkOption {
++        type = types.str;
++        default = "https://location.services.mozilla.com/v1/geolocate?key=geoclue";
++        example = "https://www.googleapis.com/geolocation/v1/geolocate?key=YOUR_KEY";
++        description = ''
++          The url to the wifi GeoLocation Service.
++        '';
++      };
++
++      submitData = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to submit data to a GeoLocation Service.
++        '';
++      };
++
++      submissionUrl = mkOption {
++        type = types.str;
++        default = "https://location.services.mozilla.com/v1/submit?key=geoclue";
++        description = ''
++          The url to submit data to a GeoLocation Service.
++        '';
++      };
++
++      submissionNick = mkOption {
++        type = types.str;
++        default = "geoclue";
++        description = ''
++          A nickname to submit network data with.
++          Must be 2-32 characters long.
++        '';
++      };
++
++      appConfig = mkOption {
++        type = types.loaOf appConfigModule;
++        default = {};
++        example = literalExample ''
++          "com.github.app" = {
++            isAllowed = true;
++            isSystem = true;
++            users = [ "300" ];
++          };
++        '';
++        description = ''
++          Specify extra settings per application.
++        '';
++      };
++
+     };
+ 
+   };
+ 
+ 
+   ###### implementation
+-  config = mkIf config.services.geoclue2.enable {
++  config = mkIf cfg.enable {
+ 
+     environment.systemPackages = [ package ];
+ 
+     services.dbus.packages = [ package ];
+ 
+     systemd.packages = [ package ];
+-  
++
++    # restart geoclue service when the configuration changes
++    systemd.services."geoclue".restartTriggers = [
++      config.environment.etc."geoclue/geoclue.conf".source
++    ];
++
+     # this needs to run as a user service, since it's associated with the
+     # user who is making the requests
+-    systemd.user.services = mkIf config.services.geoclue2.enableDemoAgent { 
++    systemd.user.services = mkIf cfg.enableDemoAgent {
+       "geoclue-agent" = {
+         description = "Geoclue agent";
+         script = "${package}/libexec/geoclue-2.0/demos/agent";
+@@ -62,7 +206,41 @@ in
+       };
+     };
+ 
+-    environment.etc."geoclue/geoclue.conf".source = "${package}/etc/geoclue/geoclue.conf";
+-  };
++    services.geoclue2.appConfig."epiphany" = {
++      isAllowed = true;
++      isSystem = false;
++    };
+ 
++    services.geoclue2.appConfig."firefox" = {
++      isAllowed = true;
++      isSystem = false;
++    };
++
++    environment.etc."geoclue/geoclue.conf".text =
++      generators.toINI {} ({
++        agent = {
++          whitelist = concatStringsSep ";"
++            (optional cfg.enableDemoAgent "geoclue-demo-agent" ++ defaultWhitelist);
++        };
++        network-nmea = {
++          enable = cfg.enableNmea;
++        };
++        "3g" = {
++          enable = cfg.enable3G;
++        };
++        cdma = {
++          enable = cfg.enableCDMA;
++        };
++        modem-gps = {
++          enable = cfg.enableModemGPS;
++        };
++        wifi = {
++          enable = cfg.enableWifi;
++          url = cfg.geoProviderUrl;
++          submit-data = boolToString cfg.submitData;
++          submission-url = cfg.submissionUrl;
++          submission-nick = cfg.submissionNick;
++        };
++      } // mapAttrs' appConfigToINICompatible cfg.appConfig);
++  };
+ }
