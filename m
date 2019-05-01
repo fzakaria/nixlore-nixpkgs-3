@@ -1,19 +1,21 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildRustCrate: overridable stdenv, and propagatedBuildInputs
-Date: Wed, 01 May 2019 11:59:34 +0000
-Message-ID: <58212.c488265641@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 12:06:16 +0000
+Message-ID: <58212.c488266877@nixpkgs.nixlore.dev>
 In-Reply-To: <58212@nixpkgs.nixlore.dev>
 References: <58212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-488265641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-488266877
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the HEAD of my modified branch is at a89441cd584ff459469f7c75b0e02d32b57949e. I'm leaving PR untouched for now.
+Regarding requiring a giant Cargo.lock:
 
-**EDIT**: just saw that you replied while I was typing. Parts of the below message are no longer relevant.
+Not sure if you saw my idea in one of the previous carnix bumps that we could just iterate through all the packages that we know are using buildRustCrate (on a high-level, not all the crates-io.nix packages) and then re-generate the index with those.
 
-We really need a mechanism to keep the crates.io package list smaller and thus should document  / automate the process on how to generate the current list. If packages drop out of nixpkgs and those dependencies are no longer used we shouldn't carry it on forever.
+I hacked a very simple & error proune PoC https://gist.github.com/andir/c637c78450e6ae7815d98e7fa08d45dd
+
+We could probably eliminate the `getSource` hack there if we would provide the `Cargo.toml` and `Cargo.lock` files as additional outputs of each of the crates. We would then just need the part where we iterate (and probably harder list) all the relevant packages.
