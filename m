@@ -1,23 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emby: Drop package and module and refer to jellyfin
-Date: Wed, 01 May 2019 12:49:23 +0000
-Message-ID: <60630.rc280062412@nixpkgs.nixlore.dev>
-In-Reply-To: <60630.rc280052925@nixpkgs.nixlore.dev>
-References: <60630@nixpkgs.nixlore.dev> <60630.rc280052925@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 12:53:32 +0000
+Message-ID: <60630.r232560891@nixpkgs.nixlore.dev>
+In-Reply-To: <60630@nixpkgs.nixlore.dev>
+References: <60630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60630#discussion_r280062412
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60630#pullrequestreview-232560891
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1437,7 +1437,7 @@ in
->  
->    elm-github-install = callPackage ../tools/package-management/elm-github-install { };
->  
-> -  emby = callPackage ../servers/emby { };
-> +  emby = throw "The Emby derivation has been removed, see jellyfin instead for a free software fork.";
+Approved.
 
-Oh no, we can put `throw` in `aliases.nix`.
+I believe that Emby has paid features which differentiate it from Jellyfin. It is possible that some of our users are Emby customers and want to remain that way.
+
+I support removing Emby from master because the new proprietary version of Emby would require a new package and maintainer. I don't see anyone volunteering to do so. *IF* someone wants to package and maintain the new proprietary Emby then they are free to do so in a follow up PR.
+
+Always better to promote free software alternatives :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
