@@ -1,44 +1,66 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.spglib: add patch fixing darwin/py27 build, enabling assertions on all platforms
-Date: Wed, 01 May 2019 15:44:46 +0000
-Message-ID: <60649.patch.799adceff818@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] jgmenu: 1.1 -> 3.0
+Date: Wed, 01 May 2019 15:44:47 +0000
+Message-ID: <60649.patch.2bbb594ed7eb@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/799adceff818fad4e2aadacf191632020bf34c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/2bbb594ed7eb379557309f9f261b235b49c41136
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spglib/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/jgmenu/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spglib/default.nix b/pkgs/development/python-modules/spglib/default.nix
-index 7428e6e9e915..73af5d7b00c6 100644
---- a/pkgs/development/python-modules/spglib/default.nix
-+++ b/pkgs/development/python-modules/spglib/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, numpy, nose, pyyaml }:
-+{ stdenv, buildPythonPackage, fetchPypi, fetchpatch, numpy, nose, pyyaml }:
+diff --git a/pkgs/applications/misc/jgmenu/default.nix b/pkgs/applications/misc/jgmenu/default.nix
+index b868808ec3dc..6ba0bed78476 100644
+--- a/pkgs/applications/misc/jgmenu/default.nix
++++ b/pkgs/applications/misc/jgmenu/default.nix
+@@ -1,18 +1,19 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, python3Packages, pango, librsvg, libxml2, menu-cache, xorg }:
++{ stdenv, fetchFromGitHub, pkgconfig, python3Packages, pango, librsvg, libxml2, menu-cache, xorg, makeWrapper }:
  
- buildPythonPackage rec {
-   pname = "spglib";
-@@ -9,6 +9,15 @@ buildPythonPackage rec {
-     sha256 = "15b02b74c0f06179bc3650c43a710a5200abbba387c6eda3105bfd9236041443";
+ stdenv.mkDerivation rec {
+-  name = "jgmenu-${version}";
+-  version = "1.1";
++  pname = "jgmenu";
++  version = "3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "johanmalm";
+-    repo = "jgmenu";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "0hnxzy5mm5z6r9gaimfsf7kbpr23khck2fhh3j8bk2lkp53420fz";
++    sha256 = "01r92nili4v4pdmw4g5z0rsg1q7m7q3a5hjc47mnchgibdiissvl";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-assertions.patch";
-+      url = https://github.com/atztogo/spglib/commit/d57070831585a6f02dec0a31d25b375ba347798c.patch;
-+      stripLen = 1;
-+      sha256 = "0crmkc498rbrawiy9zbl39qis2nmsbfr4s6kk6k3zhdy8z2ppxw7";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ numpy ];
+   nativeBuildInputs = [
+     pkgconfig
++    makeWrapper
+     python3Packages.wrapPython
+   ];
  
-   checkInputs = [ nose pyyaml ];
+@@ -22,12 +23,17 @@ stdenv.mkDerivation rec {
+     libxml2
+     menu-cache
+     xorg.libXinerama
++    xorg.libXrandr
++    python3Packages.python
+   ];
+ 
+-  makeFlags = [ "prefix=$(out)" ];
++  makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
+   postFixup = ''
+     wrapPythonProgramsIn "$out/lib/jgmenu"
++    for f in $out/bin/jgmenu{,_run}; do
++      wrapProgram $f --prefix PATH : $out/bin
++    done
+   '';
+ 
+   meta = with stdenv.lib; {
