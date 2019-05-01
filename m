@@ -1,35 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thin-provisioning-tools: fix patch url
-Date: Wed, 01 May 2019 21:21:56 +0000
-Message-ID: <60673.patch.19b90303a001@nixpkgs.nixlore.dev>
-In-Reply-To: <60673@nixpkgs.nixlore.dev>
-References: <60673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.papis: fix build by disabling over-specific yaml output tests
+Date: Wed, 01 May 2019 21:28:09 +0000
+Message-ID: <60674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60673/commits/19b90303a0019c9f6cf17194df07d6828a63b780
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60674
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Void Linux changed its github organization from "voidlinux" to "void-linux"
-See: https://voidlinux.org/news/2018/06/GitHub-Organisation-is-moving.html
+###### Motivation for this change
+The tests in question will fail when built against `pyyaml` 5.x, an issue which appears to have been addressed upstream but not released yet.
 
-(cherry picked from commit 898f34a059d843d0421cc7d7670d19ff77867496)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/thin-provisioning-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-index b4683167f334..9b587c271546 100644
---- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
-+++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-       #    dynamically using sysconf(_SC_PAGE_SIZE) instead of hardcoded value that hopefully is correct.
-       # [1] http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/limits.h.html
-       # [2] http://www.openwall.com/lists/musl/2015/09/11/8
--      url = "https://raw.githubusercontent.com/voidlinux/void-packages/a0ece13ad7ab2aae760e09e41e0459bd999a3695/srcpkgs/thin-provisioning-tools/patches/musl.patch";
-+      url = "https://raw.githubusercontent.com/void-linux/void-packages/a0ece13ad7ab2aae760e09e41e0459bd999a3695/srcpkgs/thin-provisioning-tools/patches/musl.patch";
-       sha256 = "1m8r3vhrnsy8drgs0svs3fgpi3mmxzdcqsv6bmvc0j52cvfqvhvy";
-       extraPrefix = ""; # empty means add 'a/' and 'b/'
-     })
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60674
+base-commit: ecf59492c75220e37caf533d09087349ab7e5577
