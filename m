@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-settings-daemon: fix #14168
-Date: Tue, 30 Apr 2019 17:14:19 +0000
-Message-ID: <57620.merged.1556644459@nixpkgs.nixlore.dev>
-In-Reply-To: <57620@nixpkgs.nixlore.dev>
-References: <57620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hy: 0.15 -> 0.16
+Date: Wed, 01 May 2019 15:02:56 +0000
+Message-ID: <57882.c488307373@nixpkgs.nixlore.dev>
+In-Reply-To: <57882@nixpkgs.nixlore.dev>
+References: <57882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57620
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57882#issuecomment-488307373
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44bf322dfb1ff5a12e43849dc4c10a4aa5dbda01.
+@GrahamcOfBorg eval
