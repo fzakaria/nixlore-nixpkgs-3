@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 1.9.6 -> 1.9.7
-Date: Wed, 01 May 2019 09:14:00 +0000
-Message-ID: <60560.merged.1556702040@nixpkgs.nixlore.dev>
-In-Reply-To: <60560@nixpkgs.nixlore.dev>
-References: <60560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] DESCRIPTION CHANGE ONLY- NO CHECKS NEEDED.
+Date: Wed, 01 May 2019 09:17:34 +0000
+Message-ID: <60610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60560
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60610
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e7d8a0ba6893e839fffde80b62e430011d68d56.
+I feel like there is a scope for tags in meta.
+Only edited descriptions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60610
+base-commit: cc82f81d9addaf1290169a84e3c55e13d4aeca67
