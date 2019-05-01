@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: 0.27.2 -> 0.28.0
-Date: Wed, 01 May 2019 09:35:04 +0000
-Message-ID: <60479.merged.1556703304@nixpkgs.nixlore.dev>
-In-Reply-To: <60479@nixpkgs.nixlore.dev>
-References: <60479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: 2.2.103 -> 2.2.203 (core 2.2.1 -> 2.2.4)
+Date: Wed, 01 May 2019 09:48:23 +0000
+Message-ID: <60163.c488246196@nixpkgs.nixlore.dev>
+In-Reply-To: <60163@nixpkgs.nixlore.dev>
+References: <60163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60479
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60163#issuecomment-488246196
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a381d42221b9fcd171fd892c75b6ea83eda36adb.
+If you rebase your PR on ab9378980a8a2bf8cffb71c62aff630e87013149 you could run nixosTests.jellyfin
