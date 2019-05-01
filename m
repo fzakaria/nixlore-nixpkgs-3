@@ -1,22 +1,37 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: py: Could not find a version that satisfies the requirement pluggy
-Date: Wed, 01 May 2019 22:42:29 +0000
-Message-ID: <60684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bubblewrap: 0.3.1 -> 0.3.3
+Date: Wed, 01 May 2019 22:43:34 +0000
+Message-ID: <60685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60684
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60685
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to packaging python on nix and have a WIP here: https://github.com/tbenst/nixpkgs/blob/01d32d962f25b0b7f6751c81eab819f0ed0bcbdc/pkgs/development/python-modules/deeplabcut/default.nix. The problem I'm seeing is,
-```
-Collecting pluggy<0.7,>=0.5 (from pytest==3.3.1)
-  Could not find a version that satisfies the requirement pluggy<0.7,>=0.5 (from pytest==3.3.1) (from versions: )
-No matching distribution found for pluggy<0.7,>=0.5 (from pytest==3.3.1)
-```
-Any tips on how in general to handle such restrictive version requirements on Nix? Thanks!
+###### Motivation for this change
+
+https://github.com/projectatomic/bubblewrap/releases/tag/v0.3.3
+
+> This release fixes a mostly theoretical security issue in unusual/broken setups where $XDG_RUNTIME_DIR is unset.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60684
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60685
+base-commit: 65a49dabde0251eb1c75ab7cbab73f98c41d7c6f
