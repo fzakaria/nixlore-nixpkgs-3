@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: 2.2.103 -> 2.2.203 (core 2.2.1 -> 2.2.4)
-Date: Wed, 01 May 2019 09:48:23 +0000
-Message-ID: <60163.c488246196@nixpkgs.nixlore.dev>
-In-Reply-To: <60163@nixpkgs.nixlore.dev>
-References: <60163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-control-center: look up keyboard shortcuts in system data dirs
+Date: Wed, 01 May 2019 10:38:29 +0000
+Message-ID: <60401.c488253606@nixpkgs.nixlore.dev>
+In-Reply-To: <60401@nixpkgs.nixlore.dev>
+References: <60401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60163#issuecomment-488246196
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60401#issuecomment-488253606
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you rebase your PR on ab9378980a8a2bf8cffb71c62aff630e87013149 you could run nixosTests.jellyfin
+> LGTM, however I'm not sure if `patch-diff.githubusercontent.com` is a stable source.
+
+@worldofpeace, would it be better to use a local patch file?
