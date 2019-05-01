@@ -1,42 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] miniflux: 2.0.15 -> 2.0.16 (#62918)
-Date: Wed, 01 May 2019 15:45:22 +0000
-Message-ID: <60649.patch.57c414fa1b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] pulseview: 0.4.0 -> 0.4.1
+Date: Wed, 01 May 2019 15:45:23 +0000
+Message-ID: <60649.patch.b394432339c6@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/57c414fa1b90239e7c9269dd9d6816408f4b1adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/b394432339c68870a87031df5fb248674d8e395b
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://sigrok.org/gitweb/?p=pulseview.git;a=blob;f=NEWS;h=69c7ac5d418bbae896906b8c6b64c6719b1912db;hb=05a4de8abd5810cf8219077259ffa44adb08043e
 ---
- pkgs/servers/miniflux/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/electronics/pulseview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-index b7770019f859..1ebd852380c4 100644
---- a/pkgs/servers/miniflux/default.nix
-+++ b/pkgs/servers/miniflux/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+index 4e86d1d917f8..c91443bf64a5 100644
+--- a/pkgs/applications/science/electronics/pulseview/default.nix
++++ b/pkgs/applications/science/electronics/pulseview/default.nix
+@@ -4,11 +4,11 @@
+ }:
  
- buildGoModule rec {
-   pname = "miniflux";
--  version = "2.0.15";
-+  version = "2.0.16";
+ stdenv.mkDerivation rec {
+-  name = "pulseview-0.4.0";
++  name = "pulseview-0.4.1";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1k53dkmd41x5h81arb2fs5s9yb6sy6113nbbzls6dc179slfg9zj";
-+    sha256 = "09fwhbcpp84l5lw4zizm46ssri6irzvjx2w7507a1xhp6iq73p2d";
+   src = fetchurl {
+     url = "https://sigrok.org/download/source/pulseview/${name}.tar.gz";
+-    sha256 = "1f8f2342d5yam98mmcb8f9g2vslcwv486bmi4x45pxn68l82ky3q";
++    sha256 = "0bvgmkgz37n2bi9niskpl05hf7rsj1lj972fbrgnlz25s4ywxrwy";
    };
  
--  modSha256 = "0n5j4rns2w1klgrf5jz0bng9cih9aifjx55hhkf4dfj1x4wsxjdj";
-+  modSha256 = "0060px0av7l9x4xgmkci9d8yl4lgxzqrikqagnz0f17a944p9xdr";
- 
-   doCheck = true;
- 
+   nativeBuildInputs = [ cmake pkgconfig ];
