@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_7: 7.0.1 -> 7.1.0
-Date: Wed, 01 May 2019 22:09:05 +0000
-Message-ID: <60068.c488451009@nixpkgs.nixlore.dev>
-In-Reply-To: <60068@nixpkgs.nixlore.dev>
-References: <60068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Changelog meta entry
+Date: Wed, 01 May 2019 22:31:04 +0000
+Message-ID: <60371.c488463397@nixpkgs.nixlore.dev>
+In-Reply-To: <60371@nixpkgs.nixlore.dev>
+References: <60371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60068#issuecomment-488451009
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60371#issuecomment-488463397
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're seeing this failure on aarch64:
+OK, the current plan us to assume that as `homepage` and `changelog` can be lists of alternatives, `[]` means that we looked for a page but found nothing. Right now there is no need to document it; once some tooling starts demanding these attributes, we will document it in a place that makes the most sense in the new context.
 
-https://hydra.nixos.org/job/nixpkgs/staging-next/llvm_7.aarch64-linux
+(The current PR will be squash-merged as-is)
