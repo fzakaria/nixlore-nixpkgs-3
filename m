@@ -1,32 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
-Date: Wed, 01 May 2019 21:03:52 +0000
-Message-ID: <60151.rc280215755@nixpkgs.nixlore.dev>
-In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
-References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [wip] Bump most apple-source-releases to macOS 10.14.1
+Date: Wed, 01 May 2019 21:05:53 +0000
+Message-ID: <60439.c488426911@nixpkgs.nixlore.dev>
+In-Reply-To: <60439@nixpkgs.nixlore.dev>
+References: <60439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r280215755
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60439#issuecomment-488426911
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      after = [ "network.target" "matrix-synapse.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        StateDirectory = "mautrix-telegram";
-> +        ExecStart = ''
-> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
-
-Something like this should work
-```
-preStart = ''
-  ${pkgs.mautrix-telegram.alembic}/bin/alembic -x config=${configFile}/config.yaml upgrade head
-'';
-```
+Yeah we definitely need more visibility and documentation. The difference between "bootstrapping" things like Libsystem and the others are not clearly marked from the less critical apps.
