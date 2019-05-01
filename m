@@ -1,34 +1,41 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tetra-gtk-theme: 201903 -> 201905
-Date: Wed, 01 May 2019 20:38:38 +0000
-Message-ID: <60671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tetra-gtk-theme: 201903 -> 201905
+Date: Wed, 01 May 2019 20:38:39 +0000
+Message-ID: <60671.patch.9fc607d9fe93@nixpkgs.nixlore.dev>
+In-Reply-To: <60671@nixpkgs.nixlore.dev>
+References: <60671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60671/commits/9fc607d9fe93052363b00a2ec02c2a9d18d2efd6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to version [201905](https://github.com/hrdwrrsk/tetra-gtk-theme/releases/tag/201905).
-- Move to `pkgs/data/themes`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/60671
-base-commit: c68124b5f0cab07284eb01d7454ceeda18573a2d
+ pkgs/misc/themes/tetra/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/themes/tetra/default.nix b/pkgs/misc/themes/tetra/default.nix
+index 3f36ea8f01b9..2a7b6e595c45 100644
+--- a/pkgs/misc/themes/tetra/default.nix
++++ b/pkgs/misc/themes/tetra/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, gtk3, sassc }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "tetra-gtk-theme-${version}";
+-  version = "201903";
++  pname = "tetra-gtk-theme";
++  version = "201905";
+ 
+   src = fetchFromGitHub {
+     owner  = "hrdwrrsk";
+-    repo   = "tetra-gtk-theme";
++    repo   = pname;
+     rev    = version;
+-    sha256 = "0ycxvz16gg8rjlg71dzbfnqlh0y62v35j8dvgs8rckfb48xm0xvs";
++    sha256 = "1j2w8na564f5yjm5am7843hq5qk28h1rq8rcbak4xsygdc3lbsfi";
+   };
+ 
+   preBuild = ''
