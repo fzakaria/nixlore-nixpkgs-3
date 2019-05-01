@@ -1,39 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] z-lua: 1.7.0 -> 1.7.1
-Date: Wed, 01 May 2019 15:45:00 +0000
-Message-ID: <60649.patch.4613d9962e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/pulseaudio: Set speex-float-5 as default resample-method
+Date: Wed, 01 May 2019 15:45:01 +0000
+Message-ID: <60649.patch.e7f2afbbd77a@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/4613d9962e3edd4c21d3aebf693fbe98d7c2db4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/e7f2afbbd77aed84c70ca1dcb479fae1b7cc33e2
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/skywind3000/z.lua/releases/tag/v1.7.1
+The upstream default (speex-float-1) results in audible artifacts
 ---
- pkgs/tools/misc/z-lua/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/pulseaudio.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/misc/z-lua/default.nix b/pkgs/tools/misc/z-lua/default.nix
-index 495ea3925fd6..9b0f5e477a1c 100644
---- a/pkgs/tools/misc/z-lua/default.nix
-+++ b/pkgs/tools/misc/z-lua/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index e61a3a731201..5c3e39302583 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -245,6 +245,9 @@ in {
+       # Disable flat volumes to enable relative ones
+       hardware.pulseaudio.daemon.config.flat-volumes = mkDefault "no";
  
- stdenv.mkDerivation rec {
-   pname = "z-lua";
--  version = "1.7.0";
-+  version = "1.7.1";
++      # Upstream defaults to speex-float-1 which results in audible artifacts
++      hardware.pulseaudio.daemon.config.resample-method = mkDefault "speex-float-5";
++
+       # Allow PulseAudio to get realtime priority using rtkit.
+       security.rtkit.enable = true;
  
-   src = fetchFromGitHub {
-     owner = "skywind3000";
-     repo = "z.lua";
-     rev = "v${version}";
--    sha256 = "1f8iafv81xsypa78prazq6k2xz8az09kjhl97vn330drxkcpj7i7";
-+    sha256 = "01n4x84rpmyjyfga90s2s63gdk17z944hz35fk95qnshc5fapfq8";
-   };
- 
-   dontBuild = true;
