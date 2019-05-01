@@ -1,17 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stlink: fix Darwin build
-Date: Wed, 01 May 2019 13:49:37 +0000
-Message-ID: <60621.c488287087@nixpkgs.nixlore.dev>
-In-Reply-To: <60621@nixpkgs.nixlore.dev>
-References: <60621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd: update libftdi dependency, fix Darwin build
+Date: Wed, 01 May 2019 13:51:45 +0000
+Message-ID: <60623.r232578717@nixpkgs.nixlore.dev>
+In-Reply-To: <60623@nixpkgs.nixlore.dev>
+References: <60623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60621#issuecomment-488287087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60623#pullrequestreview-232578717
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried submitting the patch upstream?
+Approved.
 
-Please explain stuff in the commit message, not only the PR message. (The latter does not become part of the git history.)
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
