@@ -1,24 +1,27 @@
-From: "eugenezastrogin" <eugenezastrogin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] addic7ed-cli: init at 1.4.5
-Date: Wed, 01 May 2019 21:00:09 +0000
-Message-ID: <60667.c488424287@nixpkgs.nixlore.dev>
-In-Reply-To: <60667@nixpkgs.nixlore.dev>
-References: <60667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
+Date: Wed, 01 May 2019 21:02:31 +0000
+Message-ID: <60640.rc280215352@nixpkgs.nixlore.dev>
+In-Reply-To: <60640.patch.7a22dc48156a@nixpkgs.nixlore.dev>
+References: <60640@nixpkgs.nixlore.dev> <60640.patch.7a22dc48156a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60667#issuecomment-488424287
-X-GitHub-Login: eugenezastrogin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280215352
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Homepage is not the GH repo of the Pypi pkg you are fetching
-> 
-> addic7ed -> https://github.com/adrian-maurin/addic7ed
-> addic7ed-cli -> https://github.com/BenoitZugmeyer/addic7ed-cli/
-> 
-> It seems you intend to package the first one.
+> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "0.9.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0i0prgwrmm157h6fa5bx9wm0m70qq2nhzp743374a94p9s766rpp";
+> +  };
+> +
+> +  doCheck = false;
 
-Wow! Cannot believe I missed that. Sorry for the confusion.
-I actually wanted to package the second one. It is newer and still works.
-I made changes accordingly.
+can we run the tests?
