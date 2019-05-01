@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
-Date: Wed, 01 May 2019 21:40:14 +0000
-Message-ID: <60640.rc280226532@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 21:45:58 +0000
+Message-ID: <60640.rc280228108@nixpkgs.nixlore.dev>
 In-Reply-To: <60640.rc280215352@nixpkgs.nixlore.dev>
 References: <60640@nixpkgs.nixlore.dev> <60640.rc280215352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280226532
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280228108
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-So these modules would be a candidate for `checkInputs`.
-
-Running unit tests for interpreted languages like python are important to catch breakages when dependencies are bumped, even more than with compiled languages.
+https://github.com/barseghyanartur/tld/tree/master/requirements too much works i look earlier. that failed on pytest-cov
