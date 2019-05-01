@@ -1,13 +1,13 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
-Date: Wed, 01 May 2019 01:36:35 +0000
-Message-ID: <60559.rc279990705@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 01:37:53 +0000
+Message-ID: <60559.rc279990798@nixpkgs.nixlore.dev>
 In-Reply-To: <60559.rc279989751@nixpkgs.nixlore.dev>
 References: <60559@nixpkgs.nixlore.dev> <60559.rc279989751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r279990705
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r279990798
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          fi
 > +      done < <(find "$dir" -type f -perm -0100 -print0)
 
-Oh, that would remove the need for my loop, right?
+Yeah would just have to remove the ```[ -e "$dir" ] || return 0``` part as well.
