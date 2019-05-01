@@ -1,61 +1,66 @@
 From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.tld: init at 0.9.3
-Date: Wed, 01 May 2019 13:38:44 +0000
-Message-ID: <60640.patch.688f61b018fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] photon: 1.0.7 -> 1.3.0
+Date: Wed, 01 May 2019 13:38:45 +0000
+Message-ID: <60640.patch.3a1792e7a14a@nixpkgs.nixlore.dev>
 In-Reply-To: <60640@nixpkgs.nixlore.dev>
 References: <60640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640/commits/688f61b018faf7daa508db63cb166404512a4c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640/commits/3a1792e7a14a1a74615c19c7fcf262e39b715a26
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tld/default.nix            | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/tld/default.nix
+ pkgs/tools/networking/photon/default.nix | 28 ++++++++++--------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-new file mode 100644
-index 000000000000..85991af4ba13
---- /dev/null
-+++ b/pkgs/development/python-modules/tld/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage, six }:
-+
-+buildPythonPackage rec {
-+  pname   = "tld";
-+  version = "0.9.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0i0prgwrmm157h6fa5bx9wm0m70qq2nhzp743374a94p9s766rpp";
-+  };
-+
-+  doCheck = false;
-+  propagatedBuildInputs = [ six ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/barseghyanartur/tld;
-+    description = "Extracts the top level domain (TLD) from the URL given";
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ genesis ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85c961a40e94..049d1c85335c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5396,6 +5396,8 @@ in {
+diff --git a/pkgs/tools/networking/photon/default.nix b/pkgs/tools/networking/photon/default.nix
+index aa5a3e9f6f11..5b923748c673 100644
+--- a/pkgs/tools/networking/photon/default.nix
++++ b/pkgs/tools/networking/photon/default.nix
+@@ -1,32 +1,26 @@
+-{ stdenv, pythonPackages, fetchurl, makeWrapper }:
++{ stdenv, python3Packages, fetchFromGitHub, makeWrapper }:
  
-   textacy = callPackage ../development/python-modules/textacy { };
+-with pythonPackages;
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "photon";
+-  version = "1.0.7";
++  version = "1.3.0";
  
-+  tld = callPackage ../development/python-modules/tld { };
+-  src = fetchurl {
+-    url = "https://github.com/s0md3v/Photon/archive/v${version}.tar.gz";
+-    sha256 = "0c5l1sbkkagfxmh8v7yvi6z58mhqbwjyr7fczb5qwxm7la42ah9y";
++  src = fetchFromGitHub {
++    owner = "s0md3v";
++    repo = "Photon";
++    rev = "v${version}";
++    sha256 = "02z1xj72bq35dilr4b6njry4kixz6j2a3ag02nla98q0fvgmgnvy";
+   };
+ 
+-  patches = [ ./destdir.patch ];
+-  postPatch = ''
+-       substituteInPlace photon.py --replace DESTDIR $out/share/photon 
+-  '';
+-
+   dontBuild = true;
+   doCheck = false;
+-  propagatedBuildInputs = [
+-    requests
+-    urllib3
+-  ];
 +
-   tldextract = callPackage ../development/python-modules/tldextract { };
++  propagatedBuildInputs = with python3Packages; [ requests urllib3 tld ];
  
-   pyemd  = callPackage ../development/python-modules/pyemd { };
+   installPhase = ''
+     mkdir -p "$out"/{bin,share/photon}
+     cp -R photon.py core plugins $out/share/photon
+  
+-    makeWrapper ${python.interpreter} $out/bin/photon \
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/photon \
+       --set PYTHONPATH "$PYTHONPATH:$out/share/photon" \
+       --add-flags "-O $out/share/photon/photon.py"
+   '';
