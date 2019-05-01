@@ -1,43 +1,96 @@
-From: "Ken Micklas" <ken.micklas@obsidian.systems>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] androidndk-pkgs: Remove -mfloat flag
-Date: Wed, 01 May 2019 14:40:03 +0000
-Message-ID: <60645.patch.f07df17b74a1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/6]_llvm:_don=E2=80=99t_use_targetPlatform?=
+Date: Wed, 01 May 2019 14:40:04 +0000
+Message-ID: <60645.patch.2529c0ccda94@nixpkgs.nixlore.dev>
 In-Reply-To: <60645@nixpkgs.nixlore.dev>
 References: <60645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60645/commits/f07df17b74a1d47549d310cb2f50d3627be3030c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60645/commits/2529c0ccda944e0cf06499ec4823430a206d42d4
 X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+LLVM should be target independent because it will work with all
+machine types. This is different from GCC where it needs to know what
+target to build ahead of time.
 ---
- lib/systems/platforms.nix                            | 1 -
- pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 1 -
- 2 files changed, 2 deletions(-)
+ pkgs/development/compilers/llvm/3.8/llvm.nix | 4 ++--
+ pkgs/development/compilers/llvm/3.9/llvm.nix | 4 ++--
+ pkgs/development/compilers/llvm/4/llvm.nix   | 4 ++--
+ pkgs/development/compilers/llvm/6/llvm.nix   | 2 +-
+ pkgs/development/compilers/llvm/7/llvm.nix   | 2 +-
+ 5 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 92de30162666..a2b43c970a41 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -258,7 +258,6 @@ rec {
-     name = "armeabi-v7a";
-     gcc = {
-       arch = "armv7-a";
--      float = "hard";
-       float-abi = "softfp";
-       fpu = "vfpv3-d16";
-     };
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index fbd4fdf3d6bd..b62dc2def7f1 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -99,7 +99,6 @@ rec {
-           (lib.optional (p ? cpu) "-mcpu=${p.cpu}")
-           (lib.optional (p ? abi) "-mabi=${p.abi}")
-           (lib.optional (p ? fpu) "-mfpu=${p.fpu}")
--          (lib.optional (p ? float) "-mfloat=${p.float}")
-           (lib.optional (p ? float-abi) "-mfloat-abi=${p.float-abi}")
-           (lib.optional (p ? mode) "-mmode=${p.mode}")
-         ];
+diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
+index ca6723172d7a..261a1d0f94ca 100644
+--- a/pkgs/development/compilers/llvm/3.8/llvm.nix
++++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
+@@ -79,8 +79,8 @@ in stdenv.mkDerivation rec {
+     "-DLLVM_ENABLE_RTTI=ON"
+ 
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
+   ] ++ stdenv.lib.optional enableSharedLibraries [
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
+   ] ++ stdenv.lib.optional (!isDarwin)
+diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
+index 678ec759425d..6c935fd88de5 100644
+--- a/pkgs/development/compilers/llvm/3.9/llvm.nix
++++ b/pkgs/development/compilers/llvm/3.9/llvm.nix
+@@ -120,8 +120,8 @@ in stdenv.mkDerivation rec {
+     "-DCOMPILER_RT_INCLUDE_TESTS=OFF" # FIXME: requires clang source code
+ 
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
+   ] ++ stdenv.lib.optional enableSharedLibraries [
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
+   ] ++ stdenv.lib.optional (!isDarwin)
+diff --git a/pkgs/development/compilers/llvm/4/llvm.nix b/pkgs/development/compilers/llvm/4/llvm.nix
+index aac9c4275ad4..5cd7901fe22c 100644
+--- a/pkgs/development/compilers/llvm/4/llvm.nix
++++ b/pkgs/development/compilers/llvm/4/llvm.nix
+@@ -100,8 +100,8 @@ in stdenv.mkDerivation (rec {
+     "-DCOMPILER_RT_INCLUDE_TESTS=OFF" # FIXME: requires clang source code
+ 
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
+   ]
+   ++ stdenv.lib.optional enableSharedLibraries
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index f16f3f721379..16a716d32fa6 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -94,7 +94,7 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_ENABLE_RTTI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
+     "-DLLVM_ENABLE_DUMP=ON"
+   ] ++ optionals enableSharedLibraries [
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index fa5c48ec3eae..34f8a5478d1b 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -106,7 +106,7 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_ENABLE_RTTI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
+     "-DLLVM_ENABLE_DUMP=ON"
+   ] ++ optionals enableSharedLibraries [
