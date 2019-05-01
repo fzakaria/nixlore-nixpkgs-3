@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gstreamer-1.16.0
-Date: Wed, 01 May 2019 17:34:55 +0000
-Message-ID: <54398.rc280148002@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 17:45:34 +0000
+Message-ID: <54398.rc280151301@nixpkgs.nixlore.dev>
 In-Reply-To: <54398.rc280125735@nixpkgs.nixlore.dev>
 References: <54398@nixpkgs.nixlore.dev> <54398.rc280125735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54398#discussion_r280148002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54398#discussion_r280151301
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-Dfaac=${if faacSupport then "enabled" else "disabled"}"
 > +    "-Dgsm=disabled" # as of writing, with `gsm` in `buildInputs` we get "GSM plugin is enabled: found libgsm but no headers"; gsm packaging problem?
 
-Yes looks like it.
-
-Even when fixing it (see my [upstream PR](https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/merge_requests/312) I made based on your comment), it still fails to compile because of:
-
-https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/merge_requests/312#note_155041
+Fixed that too now: https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/merge_requests/312#note_155052
