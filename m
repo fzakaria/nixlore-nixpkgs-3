@@ -1,15 +1,15 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Pharo VM (64b) for Pharo 7 and Pharo 8 images
-Date: Wed, 01 May 2019 17:35:28 +0000
-Message-ID: <60649.c488352668@nixpkgs.nixlore.dev>
-In-Reply-To: <60649@nixpkgs.nixlore.dev>
-References: <60649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] testssl: 2.9.5-7 -> 2.9.5-8
+Date: Wed, 01 May 2019 17:37:03 +0000
+Message-ID: <60657.c488353159@nixpkgs.nixlore.dev>
+In-Reply-To: <60657@nixpkgs.nixlore.dev>
+References: <60657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649#issuecomment-488352668
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60657#issuecomment-488353159
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work!
+@GrahamcOfBorg build testssl
