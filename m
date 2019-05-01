@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin.core-big: fix build
-Date: Wed, 01 May 2019 15:37:22 +0000
-Message-ID: <60628.merged.1556725042@nixpkgs.nixlore.dev>
-In-Reply-To: <60628@nixpkgs.nixlore.dev>
-References: <60628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: add gettext
+Date: Wed, 01 May 2019 15:39:49 +0000
+Message-ID: <60570.c488318589@nixpkgs.nixlore.dev>
+In-Reply-To: <60570@nixpkgs.nixlore.dev>
+References: <60570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60628
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60570#issuecomment-488318589
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c6ecba31ee935dabdaccbc15bd3b33dc2be2543.
+Yeah github bug. It only refreshes the base commit when you change base branches.
