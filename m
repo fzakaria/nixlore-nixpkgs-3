@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] testssl: 2.9.5-7 -> 2.9.5-8
-Date: Wed, 01 May 2019 18:09:21 +0000
-Message-ID: <60657.r232684799@nixpkgs.nixlore.dev>
-In-Reply-To: <60657@nixpkgs.nixlore.dev>
-References: <60657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: fix hash
+Date: Wed, 01 May 2019 18:09:38 +0000
+Message-ID: <60561.merged.1556734178@nixpkgs.nixlore.dev>
+In-Reply-To: <60561@nixpkgs.nixlore.dev>
+References: <60561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60657#pullrequestreview-232684799
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60561
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 590bfda39057456aac3c492d58b0bb63dbc7a4d6.
