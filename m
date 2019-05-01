@@ -1,17 +1,27 @@
 From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] now-cli: 15.0.4 -> 15.0.10
-Date: Wed, 01 May 2019 18:19:32 +0000
-Message-ID: <60642.r232689126@nixpkgs.nixlore.dev>
-In-Reply-To: <60642@nixpkgs.nixlore.dev>
-References: <60642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
+Date: Wed, 01 May 2019 18:27:21 +0000
+Message-ID: <60646.rc280165671@nixpkgs.nixlore.dev>
+In-Reply-To: <60646.patch.f9c90eb1f64b@nixpkgs.nixlore.dev>
+References: <60646@nixpkgs.nixlore.dev> <60646.patch.f9c90eb1f64b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60642#pullrequestreview-232689126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#discussion_r280165671
 X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -640,14 +635,38 @@ in
+> [...]
+>          Restart = "always";
+>          RestartSec = "10s";
+>          StartLimitInterval = "1min";
+> +        # User and group
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        # Filesystem access
+> +        ProtectSystem = "strict";
 
-Reviewed-by: angristan <angristan@users.noreply.github.com>
+If all the filesystem is read-only, how to handle caching? http://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_path
