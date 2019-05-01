@@ -1,51 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.nltk: 3.4 -> 3.4.3
-Date: Wed, 01 May 2019 15:44:59 +0000
-Message-ID: <60649.patch.eda3bb496645@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] z-lua: 1.7.0 -> 1.7.1
+Date: Wed, 01 May 2019 15:45:00 +0000
+Message-ID: <60649.patch.4613d9962e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/eda3bb49664514001d386e398bc12c7994239ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/4613d9962e3edd4c21d3aebf693fbe98d7c2db4f
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/skywind3000/z.lua/releases/tag/v1.7.1
 ---
- pkgs/development/python-modules/nltk/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/tools/misc/z-lua/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
-index 9ae4f00b495b..2c6858915ce9 100644
---- a/pkgs/development/python-modules/nltk/default.nix
-+++ b/pkgs/development/python-modules/nltk/default.nix
-@@ -1,26 +1,17 @@
- { fetchPypi, buildPythonPackage, lib, six, singledispatch, isPy3k, fetchpatch }:
+diff --git a/pkgs/tools/misc/z-lua/default.nix b/pkgs/tools/misc/z-lua/default.nix
+index 495ea3925fd6..9b0f5e477a1c 100644
+--- a/pkgs/tools/misc/z-lua/default.nix
++++ b/pkgs/tools/misc/z-lua/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
--  version = "3.4";
-+  version = "3.4.3";
-   pname = "nltk";
+ stdenv.mkDerivation rec {
+   pname = "z-lua";
+-  version = "1.7.0";
++  version = "1.7.1";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "286f6797204ffdb52525a1d21ec0a221ec68b8e3fa4f2d25f412ac8e63c70e8d";
-+    sha256 = "1cjkv4jmmlr0w4qi399ncgb6lp41mb9i352934288wh9xad15mqj";
+   src = fetchFromGitHub {
+     owner = "skywind3000";
+     repo = "z.lua";
+     rev = "v${version}";
+-    sha256 = "1f8iafv81xsypa78prazq6k2xz8az09kjhl97vn330drxkcpj7i7";
++    sha256 = "01n4x84rpmyjyfga90s2s63gdk17z944hz35fk95qnshc5fapfq8";
    };
  
-   propagatedBuildInputs = [ six ] ++ lib.optional (!isPy3k) singledispatch;
- 
--  # TODO: remove patch during update to new version
--  patches = [
--    (fetchpatch {
--      url = https://github.com/nltk/nltk/commit/3966111cbf2f35fb86082b2f12acd90d75e9b8bb.patch;
--      includes = [ "setup.py" ];
--      sha256 = "1sxafnvf6nzv6d996xc1rys06x62s36swgpfqhsyh6l1lj7y38jw";
--    })
--  ];
--
-   # Tests require some data, the downloading of which is impure. It would
-   # probably make sense to make the data another derivation, but then feeding
-   # that into the tests (given that we need nltk itself to download the data,
+   dontBuild = true;
