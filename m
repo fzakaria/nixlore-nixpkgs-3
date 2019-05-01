@@ -1,21 +1,18 @@
-From: "diamondburned" <diamondburned@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nautilus returns Operation not supported when connecting (s)ftp with gvfs.enable = true
-Date: Wed, 01 May 2019 04:18:31 +0000
-Message-ID: <60449.c488207406@nixpkgs.nixlore.dev>
-In-Reply-To: <60449@nixpkgs.nixlore.dev>
-References: <60449@nixpkgs.nixlore.dev>
+Subject: Re: joplin-desktop is not installable
+Date: Wed, 01 May 2019 06:02:04 +0000
+Message-ID: <60533.c488216998@nixpkgs.nixlore.dev>
+In-Reply-To: <60533@nixpkgs.nixlore.dev>
+References: <60533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60449#issuecomment-488207406
-X-GitHub-Login: diamondburned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60533#issuecomment-488216998
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixx at https://github.com/NixOS/nixpkgs/issues/50254#issuecomment-472432604 sadly didn't fix it for me. 
+Do you have a channel for your user?
+What does `nix-channel --list` show?
 
-![](https://media.discordapp.net/attachments/361910177961738244/572995192299192330/unknown.png)
-
-(same error)
-
-I've also tried running `systemctl --user stop gvfs-daemon` and `systemctl --user start gvfs-daemon`, though that didn't work either (worth noting that I have not rebooted yet)
+Does `nix-shell -p joplin-desktop` work?
