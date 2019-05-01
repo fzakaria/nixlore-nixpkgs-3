@@ -1,50 +1,33 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stlink: fix Darwin build
-Date: Wed, 01 May 2019 10:26:46 +0000
-Message-ID: <60621.patch.f4d505c1db1b@nixpkgs.nixlore.dev>
-In-Reply-To: <60621@nixpkgs.nixlore.dev>
-References: <60621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altcoins.bitcoin-abc: 0.18.2 -> 0.19.4
+Date: Wed, 01 May 2019 10:32:34 +0000
+Message-ID: <60622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60621/commits/f4d505c1db1b86c4fe101a3fd224fcc6131574ef
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60622
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream supports various Unixes, so optimistically set platforms to
-`unix` even though we're only going to build it on Linux and Darwin.
----
- pkgs/development/tools/misc/stlink/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                | 5 ++++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/stlink/default.nix b/pkgs/development/tools/misc/stlink/default.nix
-index de13f6709b2b..90f901e51125 100644
---- a/pkgs/development/tools/misc/stlink/default.nix
-+++ b/pkgs/development/tools/misc/stlink/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     description = "In-circuit debug and programming for ST-Link devices";
-     license = licenses.bsd3;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.bjornfor maintainers.rongcuid ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 904fc2a01a7b..e5d5e2e04c54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13069,7 +13069,10 @@ in
- 
-   stfl = callPackage ../development/libraries/stfl { };
- 
--  stlink = callPackage ../development/tools/misc/stlink { };
-+  stlink = callPackage ../development/tools/misc/stlink {
-+    # The Darwin build of stlink explicitly refers to static libusb.
-+    libusb1 = if stdenv.isDarwin then libusb1.override { withStatic = true; } else libusb1;
-+  };
- 
-   steghide = callPackage ../tools/security/steghide {};
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60622
+base-commit: ebbeae56bdce0226ca66414160345ccdf457284b
