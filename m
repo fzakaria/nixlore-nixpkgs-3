@@ -1,38 +1,49 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gdb: patch to use mach-o.h instead of bfd/mach-o.h
-Date: Wed, 01 May 2019 15:44:54 +0000
-Message-ID: <60649.patch.cd6eb929c7da@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixos/release-notes: document changed CargoSha256 hashes
+Date: Wed, 01 May 2019 15:44:55 +0000
+Message-ID: <60649.patch.df4e73a1e095@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/cd6eb929c7daac2c73df82f8532b51dba0fe870b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/df4e73a1e0955cf2922bc4c818533807d5895469
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For unclear reasons, this doesn’t seem to work anymore. bfd/mach-o.h
-is not accessible but mach-o.h is.
-
-https://hydra.nixos.org/build/94542582
+cargoSha256 hashes change as result of changes in cargo-vendor, as
+discussed in #60668.
 ---
- pkgs/development/tools/misc/gdb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/doc/manual/release-notes/rl-1909.xml | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 97657075d463..05e0b1cd96f6 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -29,6 +29,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0bnpzz0rl672xg5547q5qck2sxi6cnyixmk8bbb4gifw17ipwbw0";
-   };
- 
-+  postPatch = if stdenv.isDarwin then ''
-+    substituteInPlace gdb/darwin-nat.c \
-+      --replace '#include "bfd/mach-o.h"' '#include "mach-o.h"'
-+  '' else null;
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 951040a0648f..c0de8b4d2fd3 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -211,6 +211,24 @@
+       RuntimeDirectory and tmpfiles.
+     </para>
+    </listitem>
++  <listitem>
++    <para>
++      Since version 0.1.19, <literal>cargo-vendor</literal> honors package
++      includes that are specified in the <filename>Cargo.toml</filename>
++      file of Rust crates. <literal>rustPlatform.buildRustPackage</literal> uses
++      <literal>cargo-vendor</literal> to collect and build dependent crates.
++      Since this change in <literal>cargo-vendor</literal> changes the set of
++      vendored files for most Rust packages, the hash that use used to verify
++      the dependencies, <literal>cargoSha256</literal>, also changes.
++    </para>
 +
-   patches = [
-     ./debug-info-from-env.patch
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
++    <para>
++      The <literal>cargoSha256</literal> hashes of all in-tree derivations that
++      use <literal>buildRustPackage</literal> have been updated to reflect this
++      change. However, third-party derivations that use
++      <literal>buildRustPackage</literal> may have to be updated as well.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
