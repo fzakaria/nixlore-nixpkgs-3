@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rambox-pro: init at 1.1.2
-Date: Wed, 01 May 2019 17:57:40 +0000
-Message-ID: <60380.rc280155381@nixpkgs.nixlore.dev>
-In-Reply-To: <60380.patch.da8626982093@nixpkgs.nixlore.dev>
-References: <60380@nixpkgs.nixlore.dev> <60380.patch.da8626982093@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 18:00:46 +0000
+Message-ID: <60380.rc280156376@nixpkgs.nixlore.dev>
+In-Reply-To: <60380.rc280155381@nixpkgs.nixlore.dev>
+References: <60380@nixpkgs.nixlore.dev> <60380.rc280155381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380#discussion_r280155381
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60380#discussion_r280156376
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./fix-bash-args.patch ];
 
-```suggestion
-  postPatch = ''
-    substituteInPlace resources/app.asar.unpacked/node_modules/ad-block/vendor/depot_tools/create-chromium-git-src \
-      --replace "/usr/bin/env -S bash -e" "${stdenv.shell}"
-    substituteInPlace resources/app.asar.unpacked/node_modules/ad-block/node_modules/bloom-filter-cpp/vendor/depot_tools/create-chromium-git-src \
-      --replace "/usr/bin/env -S bash -e" "${stdenv.shell}"
-  '';
-```
-is what I could come up with. This is not totally a blocker though.
+Looks sensible - nope - I see no reason to add unnecessarily complexity if it can just be patched out with a string replace.
 
-This hotfixing does not carry the `set -e` of your patch, but I could build and run the app properly without it (on NixOS). Is it really necessary? Maybe on Darwin?
+Looks good! 👍
