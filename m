@@ -1,33 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime: fix hash
-Date: Wed, 01 May 2019 01:28:22 +0000
-Message-ID: <60561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime: fix hash
+Date: Wed, 01 May 2019 01:28:23 +0000
+Message-ID: <60561.patch.bfaebc3647bc@nixpkgs.nixlore.dev>
+In-Reply-To: <60561@nixpkgs.nixlore.dev>
+References: <60561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60561/commits/bfaebc3647bc80137c51185e2a5a332d3420831d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/wasmtime/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60561
-base-commit: 06041661f88478e6ff67821819ab8803a5c67e16
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 882de562114a..33d00afd9e70 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "17k8n5xar4pvvi4prhm6c51vlim9xqwkkhysbnss299mm3fyh36h";
++  cargoSha256 = "0xy8vazb4nc4q1098ws92j1yfwp9w7q30z0yk2gindkn898603bc";
+ 
+   cargoPatches = [ ./cargo-lock.patch ];
+ 
