@@ -1,55 +1,54 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] readline: add android patch
-Date: Wed, 01 May 2019 14:40:01 +0000
-Message-ID: <60645.patch.54b18fff9ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] systems: remove android armv5te platform
+Date: Wed, 01 May 2019 14:40:02 +0000
+Message-ID: <60645.patch.9e1dd3b7c645@nixpkgs.nixlore.dev>
 In-Reply-To: <60645@nixpkgs.nixlore.dev>
 References: <60645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60645/commits/54b18fff9ab833e334bd76366606251e20ef4b1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60645/commits/9e1dd3b7c6453728792eb4adebd3fa4282d7f24d
 X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this isn’t useful any more because the ndk we use no longer supports it.
 ---
- pkgs/development/libraries/readline/6.3.nix      |  2 +-
- .../development/libraries/readline/android.patch | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/readline/android.patch
+ lib/systems/platforms.nix                            | 10 ----------
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix |  2 +-
+ 2 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-index cbe6c083cb44..f9a20a535cb3 100644
---- a/pkgs/development/libraries/readline/6.3.nix
-+++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   patches =
-     [ ./link-against-ncurses.patch
-       ./no-arch_only-6.3.patch
--    ]
-+    ] ++ stdenv.lib.optional stdenv.hostPlatform.useAndroidPrebuilt ./android.patch
-     ++
-     (let
-        patch = nr: sha256:
-diff --git a/pkgs/development/libraries/readline/android.patch b/pkgs/development/libraries/readline/android.patch
-new file mode 100644
-index 000000000000..7e81774be369
---- /dev/null
-+++ b/pkgs/development/libraries/readline/android.patch
-@@ -0,0 +1,16 @@
-+diff --git histlib.h histlib.h
-+index c938a10..925ab72 100644
-+--- histlib.h
-++++ histlib.h
-+@@ -51,9 +51,9 @@
-+ #endif
-+ 
-+ #ifndef member
-+-#  ifndef strchr
-++#  if !defined (strchr) && !defined (__STDC__)
-+ extern char *strchr ();
-+-#  endif
-++#  endif /* !strchr && !__STDC__ */
-+ #define member(c, s) ((c) ? ((char *)strchr ((s), (c)) != (char *)NULL) : 0)
-+ #endif
-+ 
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 03bfce256103..92de30162666 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -253,16 +253,6 @@ rec {
+     kernelTarget = "zImage";
+   };
+ 
+-  # https://developer.android.com/ndk/guides/abis#armeabi
+-  armv5te-android = {
+-    name = "armeabi";
+-    gcc = {
+-      arch = "armv5te";
+-      float = "soft";
+-      float-abi = "soft";
+-    };
+-  };
+-
+   # https://developer.android.com/ndk/guides/abis#v7a
+   armv7a-android =  {
+     name = "armeabi-v7a";
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index ab206158959d..fbd4fdf3d6bd 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -27,7 +27,7 @@ let
+     "x86_64-unknown-linux-android" = {
+       triple = "x86_64-linux-android";
+       arch = "x86_64";
+-      toolchain = "x86";
++      toolchain = "x86_64";
+       gccVer = "4.9";
+     };
+     "armv7a-unknown-linux-androideabi" = {
