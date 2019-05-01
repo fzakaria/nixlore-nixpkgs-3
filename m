@@ -1,23 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: Drop package and module and refer to jellyfin
-Date: Wed, 01 May 2019 12:53:32 +0000
-Message-ID: <60630.r232560891@nixpkgs.nixlore.dev>
-In-Reply-To: <60630@nixpkgs.nixlore.dev>
-References: <60630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitlab: 11.9.8 -> 11.9.11
+Date: Wed, 01 May 2019 12:53:43 +0000
+Message-ID: <60637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60630#pullrequestreview-232560891
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60637
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+ - https://about.gitlab.com/2019/04/24/gitlab-11-5-11-released/
+ - https://about.gitlab.com/2019/04/29/security-release-gitlab-11-dot-10-dot-2-released/ (CVE-2019-11545)
+ - https://about.gitlab.com/2019/04/30/security-release-gitlab-11-dot-10-dot-3-released/ (CVE-2019-11605)
 
-I believe that Emby has paid features which differentiate it from Jellyfin. It is possible that some of our users are Emby customers and want to remain that way.
+###### Things done
 
-I support removing Emby from master because the new proprietary version of Emby would require a new package and maintainer. I don't see anyone volunteering to do so. *IF* someone wants to package and maintain the new proprietary Emby then they are free to do so in a follow up PR.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Always better to promote free software alternatives :+1:
+---
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60637
+base-commit: 5036d028551754f8935458c8347bdbe158a76899
