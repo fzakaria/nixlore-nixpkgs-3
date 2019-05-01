@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] gitea: 1.7.6 -> 1.8.0
-Date: Wed, 01 May 2019 20:22:21 +0000
-Message-ID: <60658.c488405828@nixpkgs.nixlore.dev>
-In-Reply-To: <60658@nixpkgs.nixlore.dev>
-References: <60658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] softether: 4.25 -> 4.29
+Date: Wed, 01 May 2019 20:27:04 +0000
+Message-ID: <60665.c488408231@nixpkgs.nixlore.dev>
+In-Reply-To: <60665@nixpkgs.nixlore.dev>
+References: <60665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60658#issuecomment-488405828
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60665#issuecomment-488408231
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I threw #60669 in there as well...
+@GrahamcOfBorg build softether_4_29
