@@ -1,33 +1,34 @@
-From: "eugenezastrogin" <eugenezastrogin@users.noreply.github.com>
+From: "Eugene" <aethelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] addic7ed-cli: init at 1.4.5
-Date: Wed, 01 May 2019 19:38:22 +0000
-Message-ID: <60667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aethelz
+Date: Wed, 01 May 2019 19:38:23 +0000
+Message-ID: <60667.patch.fea949f523a1@nixpkgs.nixlore.dev>
+In-Reply-To: <60667@nixpkgs.nixlore.dev>
+References: <60667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60667/commits/fea949f523a1712c0529f81da19545a3f04096c1
 X-GitHub-Login: eugenezastrogin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60667
-base-commit: 5f368c4e07984c5fc686d06eaed5c2047d8f7cf6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bad913b74560..1b96c12cab58 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -157,6 +157,11 @@
+     github = "aespinosa";
+     name = "Allan Espinosa";
+   };
++  aethelz = {
++    email = "aethelz@protonmail.com";
++    github = "aethelz";
++    name = "Eugene";
++  };
+   aflatter = {
+     email = "flatter@fastmail.fm";
+     github = "aflatter";
