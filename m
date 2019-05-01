@@ -1,39 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] detect-secrets: 0.11.4 -> 0.12.4
-Date: Wed, 01 May 2019 15:44:30 +0000
-Message-ID: <60649.patch.3efb6127cade@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] linux: 4.14.123 -> 4.14.124
+Date: Wed, 01 May 2019 15:44:31 +0000
+Message-ID: <60649.patch.3cd34d68b2c0@nixpkgs.nixlore.dev>
 In-Reply-To: <60649@nixpkgs.nixlore.dev>
 References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/3efb6127cade3cf30c63966d3bc6f209dadce9a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/3cd34d68b2c09775a061f684dfe2f37e09925ca0
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/detect-secrets/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/detect-secrets/default.nix b/pkgs/development/tools/detect-secrets/default.nix
-index 76bdb6bb6ba4..6e9e1596b131 100644
---- a/pkgs/development/tools/detect-secrets/default.nix
-+++ b/pkgs/development/tools/detect-secrets/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index b8dcaaeb5afb..8c39bc9ee1b1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- buildPythonApplication rec {
-   pname = "detect-secrets";
--  version = "0.11.4";
-+  version = "0.12.4";
+ buildLinux (args // rec {
+-  version = "4.14.123";
++  version = "4.14.124";
  
-   # PyPI tarball doesn't ship tests
-   src = fetchFromGitHub {
-     owner = "Yelp";
-     repo = "detect-secrets";
-     rev = "v${version}";
--    sha256 = "1ydigridkjirrfhyfr8barw0yrd4hw6w0k9g7mbd0gdqng6gpmgc";
-+    sha256 = "01y5xd0irxxib4wnf5834gwa7ibb81h5y4dl8b26gyzgvm5zfpk1";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "11avfbkd0bsv3ynr4sxgm2q9980c5mglz67fpk4qlf6ydfsqrx95";
++    sha256 = "1fdwbj26pcnl23n6yw55j5yif6fkka7kvkdh31c8wczc3rw5h3bx";
    };
- 
-   propagatedBuildInputs = [ pyyaml ]
+ } // (args.argsOverride or {}))
