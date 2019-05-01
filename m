@@ -1,33 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Tue, 30 Apr 2019 22:26:00 +0000
-Message-ID: <56265.c488137908@nixpkgs.nixlore.dev>
-In-Reply-To: <56265@nixpkgs.nixlore.dev>
-References: <56265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WiP] gtk-doc: patch the on-line DocBook XSL paths to the local
+Date: Wed, 01 May 2019 00:58:58 +0000
+Message-ID: <56504.c488166392@nixpkgs.nixlore.dev>
+In-Reply-To: <56504@nixpkgs.nixlore.dev>
+References: <56504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-488137908
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56504#issuecomment-488166392
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if I properly understand the problem outlined in the commit message of our [systemd patch](https://github.com/NixOS/systemd/commit/d046688224cfc49a584bda0415b710d90649ab52).
+The URI is, in the first place, an identifier of the stylesheet; the method the stylesheet will be obtained is independent of this. The primary source for locating the resources is the XML catalog; the fact that the URI can be used as a web URL is secondary and should not bother us – we, as packagers, are responsible for making the proper catalogs available.
 
-The commit message describes the problem as `sshd.service` depending indirectly on `sysinit.target`, and `systemd-tmpfiles-setup.service` pulling in `local-fs.target` (by setting `Before=local-fs.target`).
+I like the idea of limiting the scope where docbook-xsl is available to gtk-doc. In nixpkgs, sometimes the runtime dependencies of build tools are made available through dependencies of the depending package. This is usually done when the dependency is only used for a specific subsystem of the build tool (e.g. PDF generation) and we do not want to increase the closure of the tool for people who only need HTML export. However, since DocBook support will almost always be used, adding the stylesheet as a direct dependency to gtk-doc makes sense.
 
-Please correct me if I'm wrong:
-I can only guess the practical issue that we wanted to workaround was `sshd.service` not starting, because systemd was still waiting for filesystems to be mounted, while these filesystems needed keyfiles, which should be provisioned through nixops `send-keys` (over ssh).
-
-
-First of all, `sshd.service`, and a dependency on `sysinit.target` isn't really special. systemd automatically adds `sysinit.target` to the `Requires=` and `After=` of all services not explicitly setting `DefaultDependencies=no` (which is meant for pre-sysinit services that declare all their dependencies explicitly)
-
-In general, having `systemd-tmpfiles-setup.service` setting `Before=sysinit.target` makes sense, because we can then be sure tmpfiles are set up before any "regular unit" is started (and don't have to explicitly let services relying on tmpfiles.d depend on `systemd-tmpfiles-setup.service`).
-
-On the other hand, `After=local-fs.target` being set for `systemd-tmpfiles-setup.service` also is a good thing, because we normally only want to create tmpfiles after filesystems are mounted, as we'd otherwise create tmpfiles too early, and mount the filesystem over the (now shadowed) tmpfiles structure.
-
-So I really think the upstream behaviour is reasonable.
-
-If that whole patch is just to unblock sshd in case of keyfiles provisioned through nixops, can't we recommend adding the `_netdev` fstab option to all mountpoints needing such keyfiles, or describe them through `systemd.mount` or `systemd.automount` files for these volumes (instead of adding them to `/etc/fstab`)?
-
-In both ways, they should not become part of `local-fs.target`, and not block tmpfiles.d and sshd startup.
+I am not very fond of patching over the URI with store path directly, though. I would rather rely on the catalogs still (perhaps using `wrapProgram`). The path you used is no longer the [correct one](https://github.com/NixOS/nixpkgs/pull/60270).
