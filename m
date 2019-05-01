@@ -1,29 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pplatex- tex error pretty printer
-Date: Wed, 01 May 2019 21:04:16 +0000
-Message-ID: <60666.rc280215882@nixpkgs.nixlore.dev>
-In-Reply-To: <60666.patch.53a6cabf33dd@nixpkgs.nixlore.dev>
-References: <60666@nixpkgs.nixlore.dev> <60666.patch.53a6cabf33dd@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: cargo-vendor upgrade broke cargoSha256 hashes
+Date: Wed, 01 May 2019 21:04:28 +0000
+Message-ID: <60668.c488426273@nixpkgs.nixlore.dev>
+In-Reply-To: <60668@nixpkgs.nixlore.dev>
+References: <60668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60666#discussion_r280215882
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60668#issuecomment-488426273
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/pplatex/default.nix b/pkgs/tools/typesetting/tex/pplatex/default.nix
-> @@ -0,0 +1,40 @@
-> +with
-> +  import <nixpkgs> {}
-> +;
+x86_64 build produces same output for me:
 
-Instead of these three lines, use:
 ```
-{ cmake, stdenv, pkgconfig, pcre, texlive, fetchFromGitHub }:
+hash mismatch in fixed-output derivation '/nix/store/101dawfkl5y7da9pw4h8qvs1b0xpq7vv-rainicorn-1.0.0-vendor':
+  wanted: sha256:14kd25mw6m20blqcr221cclcqxw0j229zxq8hsaay6q7jgv0c7a0
+  got:    sha256:07zsj12g4ff0cdb9pwz302vxvajr8g6nl3bpz4vdyi84csfvmahz
+[0 built (1 failed)]
+error: build of '/nix/store/4xrqi96dq60143cb8swsmlp00dd265ks-rainicorn-1.0.0-vendor.drv' failed
 ```
-And then add a line for you package in `pkgs/top-level/all-packages.nix` like:
-```
-pplatex = callPackage ../tools/typesetting/tex/pplatex {};
-```
-To test you package, run `nix-build /path/to/nixpkgs/clone -A pplatex`.
+------
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.9, NixOS, 19.09pre177249.dfd8f84aef1 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre177249.dfd8f84aef1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
