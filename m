@@ -1,15 +1,17 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to mapping buildInputs nix package to cabal extra-libraries
-Date: Wed, 01 May 2019 05:15:43 +0000
-Message-ID: <59948.closed.1556687743@nixpkgs.nixlore.dev>
-In-Reply-To: <59948@nixpkgs.nixlore.dev>
-References: <59948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.7.6 -> 1.8.0
+Date: Wed, 01 May 2019 11:30:32 +0000
+Message-ID: <60014.c488261354@nixpkgs.nixlore.dev>
+In-Reply-To: <60014@nixpkgs.nixlore.dev>
+References: <60014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59948
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60014#issuecomment-488261354
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> It might be worth enabling the dump option by default given how frequently important updates occur.
+
+That change would not be backported though... :-)
