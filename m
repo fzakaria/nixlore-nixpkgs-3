@@ -1,32 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matterbridge service does not allow package to be overriden
-Date: Wed, 01 May 2019 21:03:33 +0000
-Message-ID: <60269.c488425841@nixpkgs.nixlore.dev>
-In-Reply-To: <60269@nixpkgs.nixlore.dev>
-References: <60269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
+Date: Wed, 01 May 2019 21:03:52 +0000
+Message-ID: <60151.rc280215755@nixpkgs.nixlore.dev>
+In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
+References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60269#issuecomment-488425841
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r280215755
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was https://github.com/NixOS/nixpkgs/issues/50476
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      after = [ "network.target" "matrix-synapse.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        StateDirectory = "mautrix-telegram";
+> +        ExecStart = ''
+> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
 
-There were a lot of people who were for *always* adding such an option. Some people agreed with it having to have at least a good reason (including me).
-
-In this particular case you could just use an overlay to change the package:
-```nix
-{
-  nixpkgs.overlays = [(self: super: {
-    matterbridge = super.matterbridge.overrideAttrs (old: {
-      patches = old.patches or [] ++ [ ... ];
-    });
-  })];
-}
+Something like this should work
 ```
-
-And because nothing other than the service depends on that package, this won't cause any rebuilds other than for matterbridge itself.
-
-But if you feel like an option would be worthwhile, feel free to PR it.
+preStart = ''
+  ${pkgs.mautrix-telegram.alembic}/bin/alembic -x config=${configFile}/config.yaml upgrade head
+'';
+```
