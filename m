@@ -1,35 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanum-gothic-coding: move to where most fonts are (NFCI)
-Date: Wed, 01 May 2019 00:40:02 +0000
-Message-ID: <60554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanum-gothic-coding: move to where most fonts are (NFCI)
+Date: Wed, 01 May 2019 00:40:03 +0000
+Message-ID: <60554.patch.e76466aca378@nixpkgs.nixlore.dev>
+In-Reply-To: <60554@nixpkgs.nixlore.dev>
+References: <60554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60554/commits/e76466aca378f86c36541efb9d007b654f4bb915
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trivial change, nothing to see here :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60554
-base-commit: 06041661f88478e6ff67821819ab8803a5c67e16
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 962fcd90f08b..2d3b9ea7f414 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4025,8 +4025,6 @@ in
+     pythonPackages = python3Packages;
+   };
+ 
+-  nanum-gothic-coding = callPackage ../data/fonts/nanum-gothic-coding {  };
+-
+   nbench = callPackage ../tools/misc/nbench { };
+ 
+   netdata = callPackage ../tools/system/netdata {
+@@ -16185,6 +16183,8 @@ in
+ 
+   nafees = callPackage ../data/fonts/nafees { };
+ 
++  nanum-gothic-coding = callPackage ../data/fonts/nanum-gothic-coding {  };
++
+   nordic = callPackage ../data/themes/nordic { };
+ 
+   nordic-polar = callPackage ../data/themes/nordic-polar { };
