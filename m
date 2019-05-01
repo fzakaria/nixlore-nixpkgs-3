@@ -1,27 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docui: init at 1.0.3
-Date: Wed, 01 May 2019 16:24:01 +0000
-Message-ID: <60616.rc280125806@nixpkgs.nixlore.dev>
-In-Reply-To: <60616.rc280094427@nixpkgs.nixlore.dev>
-References: <60616@nixpkgs.nixlore.dev> <60616.rc280094427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mixxx: 2.2.0 -> 2.2.1
+Date: Wed, 01 May 2019 16:25:35 +0000
+Message-ID: <60632.r232642242@nixpkgs.nixlore.dev>
+In-Reply-To: <60632@nixpkgs.nixlore.dev>
+References: <60632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60616#discussion_r280125806
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60632#pullrequestreview-232642242
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/docui/default.nix b/pkgs/tools/misc/docui/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  meta = with stdenv.lib; {
-> +    description = "TUI Client for Docker";
-> +    homepage = https://github.com/skanehira/docui;
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.aethelz ];
-> +    platforms = platforms.linux;
-> +  };
-> +}
+Approved.
 
-`meta.maintainers` is a required field. Although, `buildGoModule` itself sets it to me + the value you set yourself. So even if you leave it off, it'll get set by `buildGoModule` itself.
+Builds and runs on my end
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
