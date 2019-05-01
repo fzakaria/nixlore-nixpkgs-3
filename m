@@ -1,55 +1,48 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] signing-party: 2.9 -> 2.10 (security, CVE-2019-11627)
-Date: Wed, 01 May 2019 14:58:51 +0000
-Message-ID: <60647.patch.430e81467376@nixpkgs.nixlore.dev>
-In-Reply-To: <60647@nixpkgs.nixlore.dev>
-References: <60647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] nixos/modules/networking/wg-quick Add wg-quick options support
+Date: Wed, 01 May 2019 14:59:42 +0000
+Message-ID: <60648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60647/commits/430e81467376519cd3199a524f898b18fc6110b0
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60648
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to fetchFromGitLab for more transparency and because 2.10 is
-not yet available on any Debian mirrors.
-A drawback is that any dates in the man pages will now always be
-set to 1970-01-01, because fetchFromGitLab removes the timestamps from
-$src (not manually but by unpacking the archive).
+Backport `wg-quick` module from https://github.com/NixOS/nixpkgs/pull/53043.
 
-(cherry picked from commit 3b3a6367c86aa8c8d472c5d83acead14419d2330)
+This is an implementation of wireguard support using wg-quick config
+generation.
+
+This seems preferrable to the existing wireguard support because
+it handles many more routing and resolvconf edge cases than the
+current wireguard support.
+
+It also includes work-arounds to make key files work.
+
+This has one quirk:
+We need to set reverse path checking in the firewall to false because
+it interferes with the way wg-quick sets up its routing.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/signing-party/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/signing-party/default.nix b/pkgs/tools/security/signing-party/default.nix
-index b3ec973368ca..29af5a5cc0a7 100644
---- a/pkgs/tools/security/signing-party/default.nix
-+++ b/pkgs/tools/security/signing-party/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoconf, automake, makeWrapper
-+{ stdenv, fetchFromGitLab, autoconf, automake, makeWrapper
- , python3, perl, perlPackages
- , libmd, gnupg1, which, getopt, libpaper, nettools, qprint
- , sendmailPath ? "/run/wrappers/bin/sendmail" }:
-@@ -13,12 +13,15 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "signing-party";
--  version = "2.9";
-+  version = "2.10";
-   name = "${pname}-${version}";
- 
--  src = fetchurl {
--    url = "mirror://debian/pool/main/s/${pname}/${pname}_${version}.orig.tar.gz";
--    sha256 = "14pgi45zqa0zd1ldfj9mnf9jgv5kfrhl78lr8iy7k88p9h6b9n7n";
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "signing-party-team";
-+    repo = "signing-party";
-+    rev = "v${version}";
-+    sha256 = "0lq8nmwjmysry0n4jg6vb7bh0lagbyb9pa11ii3s41p1mhzchf2r";
-   };
- 
-   # TODO: Get this patch upstream...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60648
+base-commit: ca0a44d3041998ec2cd9175c8dcdd79c601a942c
