@@ -1,27 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] photon: 1.0.7 -> 1.3.0
-Date: Wed, 01 May 2019 22:22:57 +0000
-Message-ID: <60640.rc280237554@nixpkgs.nixlore.dev>
-In-Reply-To: <60640.rc280215352@nixpkgs.nixlore.dev>
-References: <60640@nixpkgs.nixlore.dev> <60640.rc280215352@nixpkgs.nixlore.dev>
+Subject: Re: Some gems can not be built with ruby 2.6
+Date: Wed, 01 May 2019 22:26:09 +0000
+Message-ID: <60676.c488461428@nixpkgs.nixlore.dev>
+In-Reply-To: <60676@nixpkgs.nixlore.dev>
+References: <60676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60640#discussion_r280237554
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60676#issuecomment-488461428
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "0.9.3";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0i0prgwrmm157h6fa5bx9wm0m70qq2nhzp743374a94p9s766rpp";
-> +  };
-> +
-> +  doCheck = false;
-
-I enabled the tests, had to add the required testing libraries to `checkInputs`, and exclude some tests that seem to try to use networking.
+This seems to be a general problem with ruby 2.6 also affecting for example the Fedora packaging process:
+https://github.com/rubygems/rubygems/issues/2587 # the upstream issue
+https://github.com/rubygems/rubygems/pull/2204 # the PR introducing the issue
+https://github.com/rubygems/rubygems/pull/2596 # the PR fixing the issue for rubygems 3.0.3
