@@ -1,27 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lua*Packages improvements
-Date: Wed, 01 May 2019 10:00:22 +0000
-Message-ID: <60614.rc280038193@nixpkgs.nixlore.dev>
-In-Reply-To: <60614.rc280037395@nixpkgs.nixlore.dev>
-References: <60614@nixpkgs.nixlore.dev> <60614.rc280037395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.pyasn1-modules: fix python2 tests
+Date: Wed, 01 May 2019 10:06:28 +0000
+Message-ID: <60618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60614#discussion_r280038193
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60618
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-> @@ -75,26 +75,24 @@ unwrapped = stdenv.mkDerivation rec {
-> [...]
->    ''
-> -    mkdir -p "$out/sbin" "$out/share"
-> -    makeWrapper '${unwrapped}/sbin/kresd' "$out"/sbin/kresd \
-> -      --set LUA_PATH  '${concatStringsSep ";" (map getLuaPath  luaPkgs)}' \
-> -      --set LUA_CPATH '${concatStringsSep ";" (map getLuaCPath luaPkgs)}'
-> +    mkdir -p "$out"/{bin,share}
-> +    makeWrapper '${unwrapped}/bin/kresd' "$out"/bin/kresd \
-> +      --set LUA_PATH  "$LUA_PATH" \
 
-Not by itself.  Someone has to set the variables in the wrapper.  Maybe I misunderstand you?
+###### Motivation for this change
+
+Broken by the update in e03d55130fbf50563322fe5ad6fe76fe17a508ac.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60618
+base-commit: f13778392713bca1aca3b9252c727cf0556d6b2b
