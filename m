@@ -1,15 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testssl: 2.9.5-7 -> 3.0rc5
-Date: Wed, 01 May 2019 18:07:51 +0000
-Message-ID: <60183.merged.1556734071@nixpkgs.nixlore.dev>
-In-Reply-To: <60183@nixpkgs.nixlore.dev>
-References: <60183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [wip] Bump most apple-source-releases to macOS 10.14.1
+Date: Wed, 01 May 2019 18:08:18 +0000
+Message-ID: <60439.c488362720@nixpkgs.nixlore.dev>
+In-Reply-To: <60439@nixpkgs.nixlore.dev>
+References: <60439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60183
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60439#issuecomment-488362720
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175f25d0c49ef0efb3c5f520dbb3f45ba0fa913e.
+Hey, thanks for working on this! Some things are okay to update, like command line tools, but other things are important to leave older, like libdispatch or Libsystem. We want to support older macOS systems and that means using the older headers.
+
+There are some major changes to this that are included in https://github.com/NixOS/nixpkgs/pull/56744 and now in staging-next. It might be a good idea to base off of those.
