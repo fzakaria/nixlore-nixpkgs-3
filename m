@@ -1,37 +1,57 @@
-From: "rydnr" <rydnr@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Pharo VM (64b) for Pharo 7 and Pharo 8 images
-Date: Wed, 01 May 2019 15:44:01 +0000
-Message-ID: <60649@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] re2: 20140304 -> 20190401
+Date: Wed, 01 May 2019 15:44:02 +0000
+Message-ID: <60649.patch.c672da45c020@nixpkgs.nixlore.dev>
+In-Reply-To: <60649@nixpkgs.nixlore.dev>
+References: <60649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649/commits/c672da45c0206bf0e836523f6db225185a950af2
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current Pharo package (specifically, spur64) contains a Smalltalk VM that doesn't work correctly with Pharo 7 and Pharo 8 images. It shows a blank screen. Also, some recent Pharo distributions (such as GToolkit https://github.com/feenkcom/gtoolkit) require libmoz2d to be installed.
-
-This PR includes the work from @lukego for spur64. For 32b there's still some work to be done, so it's left as is.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/re2/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60649
-base-commit: ef5a977a53453dceebc3879f481ea79cd1014a04
+diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
+index aeab7b2a040c..2f2cb10cce7f 100644
+--- a/pkgs/development/libraries/re2/default.nix
++++ b/pkgs/development/libraries/re2/default.nix
+@@ -1,24 +1,24 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   name = "re2-${version}";
+-  version = "20140304";
++  version = "20190401";
+ 
+-  src = fetchurl {
+-    url = "https://re2.googlecode.com/files/${name}.tgz";
+-    sha256 = "19wn0472c9dsxp35d0m98hlwhngx1f2xhxqgr8cb5x72gnjx3zqb";
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "re2";
++    rev = "2019-04-01";
++    sha256 = "018b8z3fgcr02rmhxdz80r363k40938cbgmk1c9b46k6xkc4q0hd";
+   };
+ 
+   preConfigure = ''
+     substituteInPlace Makefile --replace "/usr/local" "$out"
+-  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+-    # Fixed in https://github.com/google/re2/commit/b2c9765b4a7afbea8b6be1dae548b6f4d5f39e42
+-    substituteInPlace Makefile \
+-        --replace '-dynamiclib' '-dynamiclib -Wl,-install_name,$(libdir)/libre2.so.$(SONAME)'
++    # we're using gnu sed, even on darwin
++    substituteInPlace Makefile  --replace "SED_INPLACE=sed -i '''" "SED_INPLACE=sed -i"
+   '';
+ 
+   meta = {
+-    homepage = https://code.google.com/p/re2/;
++    homepage = https://github.com/google/re2;
+     description = "An efficient, principled regular expression library";
+     license = stdenv.lib.licenses.bsd3;
+     platforms = with stdenv.lib.platforms; all;
