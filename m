@@ -1,13 +1,13 @@
-From: "nbardiuk" <nbardiuk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Wed, 01 May 2019 18:41:41 +0000
-Message-ID: <60436.rc280170610@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2019 18:47:39 +0000
+Message-ID: <60436.rc280172710@nixpkgs.nixlore.dev>
 In-Reply-To: <60436.rc279957149@nixpkgs.nixlore.dev>
 References: <60436@nixpkgs.nixlore.dev> <60436.rc279957149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r280170610
-X-GitHub-Login: nbardiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r280172710
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        username = "RJW7RG9qbc8i9yhTVgqT";
 > +        password = "rS8Y4LSgxJKxdhU9hvod";
 
-good point, made some investigation in tiddlywiki auth, looks like user can pass csv file with credentials. I've updated example configuration and test
+Awesome!
