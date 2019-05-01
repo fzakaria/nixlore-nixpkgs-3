@@ -1,36 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.bin.core-big: fix build
-Date: Wed, 01 May 2019 11:12:20 +0000
-Message-ID: <60628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.core-big: add libX11 to buildInputs
+Date: Wed, 01 May 2019 11:12:21 +0000
+Message-ID: <60628.patch.2c6ecba31ee9@nixpkgs.nixlore.dev>
+In-Reply-To: <60628@nixpkgs.nixlore.dev>
+References: <60628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60628/commits/2c6ecba31ee935dabdaccbc15bd3b33dc2be2543
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 metafont requires libX11
-
-###### Motivation for this change
-metafont requires libX11
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60628
-base-commit: ebbeae56bdce0226ca66414160345ccdf457284b
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 04461a825ee1..18fb45dbfe67 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -190,7 +190,7 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+   hardeningDisable = [ "format" ];
+ 
+   inherit (core) nativeBuildInputs;
+-  buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 ];
++  buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 libX11 ];
+ 
+   configureFlags = common.configureFlags
+     ++ withSystemLibs [ "kpathsea" "ptexenc" "cairo" "harfbuzz" "icu" "graphite2" ]
