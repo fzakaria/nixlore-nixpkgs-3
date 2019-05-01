@@ -1,31 +1,27 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: cargo-vendor upgrade broke cargoSha256 hashes
-Date: Wed, 01 May 2019 21:04:28 +0000
-Message-ID: <60668.c488426273@nixpkgs.nixlore.dev>
-In-Reply-To: <60668@nixpkgs.nixlore.dev>
-References: <60668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pplatex- tex error pretty printer
+Date: Wed, 01 May 2019 21:04:33 +0000
+Message-ID: <60666.rc280215953@nixpkgs.nixlore.dev>
+In-Reply-To: <60666.patch.53a6cabf33dd@nixpkgs.nixlore.dev>
+References: <60666@nixpkgs.nixlore.dev> <60666.patch.53a6cabf33dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60668#issuecomment-488426273
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60666#discussion_r280215953
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64 build produces same output for me:
+> diff --git a/pkgs/tools/typesetting/tex/pplatex/default.nix b/pkgs/tools/typesetting/tex/pplatex/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    rev = "25bf7e121178f1fee2452b4fa9961248a045a387";
+> +    sha256 = "0xw7nvi2l15iyp9sm8vmmqghi54v99bcivqvx89f5v2gw0kw47k3";
+> +  };
+> +
+> +  buildInputs =
+> +  [
+> +    pkgs.cmake
+> +    pkgs.gnumake
 
-```
-hash mismatch in fixed-output derivation '/nix/store/101dawfkl5y7da9pw4h8qvs1b0xpq7vv-rainicorn-1.0.0-vendor':
-  wanted: sha256:14kd25mw6m20blqcr221cclcqxw0j229zxq8hsaay6q7jgv0c7a0
-  got:    sha256:07zsj12g4ff0cdb9pwz302vxvajr8g6nl3bpz4vdyi84csfvmahz
-[0 built (1 failed)]
-error: build of '/nix/store/4xrqi96dq60143cb8swsmlp00dd265ks-rainicorn-1.0.0-vendor.drv' failed
-```
-------
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.9, NixOS, 19.09pre177249.dfd8f84aef1 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre177249.dfd8f84aef1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+make already part of stdenv
