@@ -1,35 +1,43 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [19.03] ham: init at (unstable-)2019-01-22
-Date: Thu, 02 May 2019 19:43:44 +0000
-Message-ID: <60797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] perlPackages.GitVersionCompare: init at 1.004
+Date: Thu, 02 May 2019 19:43:45 +0000
+Message-ID: <60797.patch.09a5be4b45c9@nixpkgs.nixlore.dev>
+In-Reply-To: <60797@nixpkgs.nixlore.dev>
+References: <60797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60797/commits/09a5be4b45c9f2df9d60b9fa6f638d40d3ac2422
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This recently got into master. I'm using it on a daily basis and hence would love to also have it in stable...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 877a62d05eec5f18db130535899e28d76fb9d928)
 ---
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60797
-base-commit: a5a715e6bb3d1f97c3eef2133a6f7787c0305d0a
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index bbfa8289c0e6..18f36535d355 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6396,6 +6396,19 @@ let
+     };
+   };
+ 
++  GitVersionCompare = buildPerlPackage rec {
++    name = "Git-Version-Compare-1.004";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/B/BO/BOOK/${name}.tar.gz";
++      sha256 = "63e8264ed351cb2371b47852a72366214164b5f3fad9dbd68309c7fc63d06491";
++    };
++    buildInputs = [ TestNoWarnings ];
++    meta = {
++      description = "Functions to compare Git versions";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   Glib = buildPerlPackage rec {
+     name = "Glib-1.328";
+     src = fetchurl {
