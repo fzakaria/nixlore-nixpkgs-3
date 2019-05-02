@@ -1,61 +1,60 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] pythonPackages.rules: init at 2.0.1
-Date: Thu, 02 May 2019 16:23:58 +0000
-Message-ID: <60775.patch.c2a20c7e2913@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] pythonPackages.retype: init at 17.12.0
+Date: Thu, 02 May 2019 16:23:59 +0000
+Message-ID: <60775.patch.f5c411bf6c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <60775@nixpkgs.nixlore.dev>
 References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/c2a20c7e2913a3746d0d992027f3f773dda281b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/f5c411bf6c3cb5abe478c0cb30f878a07fba0ee4
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rules/default.nix          | 22 +++++++++++++++++++
+ .../python-modules/retype/default.nix         | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/rules/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/retype/default.nix
 
-diff --git a/pkgs/development/python-modules/rules/default.nix b/pkgs/development/python-modules/rules/default.nix
+diff --git a/pkgs/development/python-modules/retype/default.nix b/pkgs/development/python-modules/retype/default.nix
 new file mode 100644
-index 000000000000..876a3947f3d9
+index 000000000000..b27c85858eb0
 --- /dev/null
-+++ b/pkgs/development/python-modules/rules/default.nix
-@@ -0,0 +1,22 @@
-+{ buildPythonPackage, fetchPypi, django, lib, coverage }:
++++ b/pkgs/development/python-modules/retype/default.nix
+@@ -0,0 +1,21 @@
++{ buildPythonPackage, fetchPypi
++, click, typed-ast, lib
++}:
 +
 +buildPythonPackage rec {
-+  pname = "rules";
-+  version = "2.0.1";
++  pname = "retype";
++  version = "17.12.0";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1bixkim9a15ddrbispznrbd96j7dbibvd3v502jsabxgw43w8iys";
++    sha256 = "09xkr6h7fmhr3r3jzbhv8d6gq1zzpgbbffk033cmyvxyxxxpcjxn";
 +  };
 +
-+  propagatedBuildInputs = [ django ];
-+
-+  checkInputs = [ coverage ];
-+  checkPhase = "coverage run tests/manage.py test testsuite";
++  propagatedBuildInputs = [ click typed-ast ];
 +
 +  meta = with lib; {
-+    description = "Awesome Django authorization, without the database";
++    description = "Re-apply type annotations from .pyi stubs to your codebase";
 +    license = licenses.mit;
-+    homepage = https://github.com/dfunckt/django-rules;
++    homepage = https://github.com/ambv/retype;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c68d34ec940..181ab38c4106 100644
+index 181ab38c4106..3e8982d8ebcf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4522,6 +4522,8 @@ in {
+@@ -2348,6 +2348,8 @@ in {
  
-   ruamel_yaml = callPackage ../development/python-modules/ruamel_yaml { };
+   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
  
-+  rules = callPackage ../development/python-modules/rules { };
++  retype = callPackage ../development/python-modules/retype { };
 +
-   runsnakerun = callPackage ../development/python-modules/runsnakerun { };
+   roman = callPackage ../development/python-modules/roman { };
  
-   pysendfile = callPackage ../development/python-modules/pysendfile { };
+   librosa = callPackage ../development/python-modules/librosa { };
