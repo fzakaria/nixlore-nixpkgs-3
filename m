@@ -1,15 +1,34 @@
-From: "marenz2569" <marenz2569@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry: update patch url
-Date: Thu, 02 May 2019 20:39:25 +0000
-Message-ID: <60699.c488824252@nixpkgs.nixlore.dev>
-In-Reply-To: <60699@nixpkgs.nixlore.dev>
-References: <60699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cocoapods-beta: 1.7.0.beta.3 -> 1.7.0.rc.1
+Date: Thu, 02 May 2019 20:39:59 +0000
+Message-ID: <60802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60699#issuecomment-488824252
-X-GitHub-Login: marenz2569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60802
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I have changed the url to salsa.debian.org.
+###### Motivation for this change
+https://github.com/CocoaPods/CocoaPods/releases/tag/1.7.0.rc.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60802
+base-commit: bd941433d052f336ccde6b20c8a722abda3fb78f
