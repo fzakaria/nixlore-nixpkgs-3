@@ -1,56 +1,59 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] pythonPackages.docx2txt: init at 0.7
-Date: Thu, 02 May 2019 16:23:49 +0000
-Message-ID: <60775.patch.0dbdc1980b36@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] pythonPackages.cfscrape: init at 1.9.7
+Date: Thu, 02 May 2019 16:23:50 +0000
+Message-ID: <60775.patch.83f76c61b543@nixpkgs.nixlore.dev>
 In-Reply-To: <60775@nixpkgs.nixlore.dev>
 References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/0dbdc1980b36d142119511641701634e5f0bdac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/83f76c61b543cdcb90b15cbca3e6ba1f5397e867
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/docx2txt/default.nix         | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/python-modules/docx2txt/default.nix
+ .../python-modules/cfscrape/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cfscrape/default.nix
 
-diff --git a/pkgs/development/python-modules/docx2txt/default.nix b/pkgs/development/python-modules/docx2txt/default.nix
+diff --git a/pkgs/development/python-modules/cfscrape/default.nix b/pkgs/development/python-modules/cfscrape/default.nix
 new file mode 100644
-index 000000000000..297327525ca9
+index 000000000000..b7590ba59446
 --- /dev/null
-+++ b/pkgs/development/python-modules/docx2txt/default.nix
-@@ -0,0 +1,17 @@
-+{ buildPythonPackage, fetchPypi, lib }:
++++ b/pkgs/development/python-modules/cfscrape/default.nix
+@@ -0,0 +1,20 @@
++{ buildPythonPackage, fetchPypi, requests, lib }:
 +
 +buildPythonPackage rec {
-+  pname = "docx2txt";
-+  version = "0.7";
++  pname = "cfscrape";
++  version = "1.9.7";
++
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "03vzd774nhlnq4i41vqx647w19dr6989zrps70ldwzc2xgjn6lrk";
++    sha256 = "0fh97spqv69r0amcbjhhkl5nbjc2dmddsv91fw9lcbw7wrrc2zzs";
 +  };
 +
++  propagatedBuildInputs = [ requests ];
++
 +  meta = with lib; {
-+    description = "A pure python based utility to extract text and images from docx files";
++    description = "A Python module to bypass Cloudflare's anti-bot page";
 +    license = licenses.mit;
-+    homepage = https://github.com/ankushshah89/python-docx2txt;
++    homepage = https://github.com/Anorov/cloudflare-scrape;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e1ca6714b291..8057db69bdfd 100644
+index 8057db69bdfd..2f83b517b01a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -350,6 +350,8 @@ in {
+@@ -1403,6 +1403,8 @@ in {
+   else
+     callPackage ../development/python-modules/cherrypy/17.nix { };
  
-   docrep = callPackage ../development/python-modules/docrep { };
- 
-+  docxtotxt = callPackage ../development/python-modules/docx2txt { };
++  cfscrape = callPackage ../development/python-modules/cfscrape { };
 +
-   dominate = callPackage ../development/python-modules/dominate { };
+   cfgv = callPackage ../development/python-modules/cfgv { };
  
-   emcee = callPackage ../development/python-modules/emcee { };
+   cftime = callPackage ../development/python-modules/cftime {};
