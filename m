@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsampler: 0.5.4 -> 0.5.5
-Date: Thu, 02 May 2019 21:15:00 +0000
-Message-ID: <60758.merged.1556831700@nixpkgs.nixlore.dev>
-In-Reply-To: <60758@nixpkgs.nixlore.dev>
-References: <60758@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes control-plane-online won't start... again
+Date: Thu, 02 May 2019 21:32:10 +0000
+Message-ID: <60687.c488839930@nixpkgs.nixlore.dev>
+In-Reply-To: <60687@nixpkgs.nixlore.dev>
+References: <60687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60758
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60687#issuecomment-488839930
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 083176a6e6d652532dc12dbdcae5d007ef76213c.
+Digging a little more on this, I found out that while `curl --cacert /var/lib/kubernetes/secrets/ca.pem https://apiserver_fqdn:6443`  doesn't validate the server certificate and outputs the complain I posted before, trying with `wget --ca-certificate=/var/lib/kubernetes/secrets/ca.pem https://apiserver_fqdn:6443` validates it, so I'm trying to figure out if there's the chance that maybe my CA certificates is missing some flags that curl cares about but wget doesn't
