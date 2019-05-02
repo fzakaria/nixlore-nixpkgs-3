@@ -1,28 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLD linker does not have required nixpkgs wrapper script and flags
-Date: Wed, 01 May 2019 01:44:03 +0000
-Message-ID: <24744.c488172404@nixpkgs.nixlore.dev>
-In-Reply-To: <24744@nixpkgs.nixlore.dev>
-References: <24744@nixpkgs.nixlore.dev>
+Subject: Re: Failing nixops deployment when using `boot.initrd.network.ssh`
+Date: Thu, 02 May 2019 06:32:18 +0000
+Message-ID: <24727.c488565951@nixpkgs.nixlore.dev>
+In-Reply-To: <24727@nixpkgs.nixlore.dev>
+References: <24727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-488172404
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24727#issuecomment-488565951
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Otherwise, without anything actionable I think this can be closed?
-
-@matthewbauer The actionable part from the issue description was:
-
-> Executables that it produces have entries in `lld` being `not found` (rpaths are missing).
-> But `lld` currently doesn't have such a wrapper [that fixes the rpaths].
-
-Concretely, we want to be able to:
-
-* Use a nix-provided `lld` in `nix-build` and `nix-shell` to link executables, also on non-NixOS platforms like Ubuntu
-  * `nix-shell` support means it should work without sandbox, without `lld` picking up some global paths that it has hardcoded; it should be patched or wrapped to not do that, like binutils `ld` is
-* Use lld for general nix builds of specific or all packages (`lddClang` sounds like it does exactly that)
-
-If your `lldClang` env fixes all those points, then this can be closed; if it does not fix/wrap/patch `lld` so that the nix-shell-on-Ubuntu use case works, then we still have to do that.
+Hi! I’ve just hit this issue during a NixOS 19.03 install from the installation media (not using NixOps). The script building the `initrd` keeped saying the file did not exist, where I would `cat` it by just copy-pasting the “missing” path. Not sure it has the exact same cause, but the error message is the very same.
