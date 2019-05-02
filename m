@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes control-plane-online won't start... again
-Date: Thu, 02 May 2019 16:49:55 +0000
-Message-ID: <60687.c488747673@nixpkgs.nixlore.dev>
-In-Reply-To: <60687@nixpkgs.nixlore.dev>
-References: <60687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monetdb: 11.31.13 -> 11.33.3
+Date: Thu, 02 May 2019 16:51:08 +0000
+Message-ID: <60764.merged.1556815868@nixpkgs.nixlore.dev>
+In-Reply-To: <60764@nixpkgs.nixlore.dev>
+References: <60764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60687#issuecomment-488747673
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60764
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works if I point --cacert to the right ca, but who's to say it exists.
+Merged into master as 6ed059662abd99024ae20b5115b86861dea9015d.
