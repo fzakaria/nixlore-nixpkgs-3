@@ -1,37 +1,40 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] twemoji-color-font: 11.2.0 -> 12.0.1 + refactor
-Date: Thu, 02 May 2019 09:56:40 +0000
-Message-ID: <60742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] twemoji-color-font: 11.2.0 -> 12.0.1
+Date: Thu, 02 May 2019 09:56:41 +0000
+Message-ID: <60742.patch.4cd1ee93ab53@nixpkgs.nixlore.dev>
+In-Reply-To: <60742@nixpkgs.nixlore.dev>
+References: <60742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60742/commits/4cd1ee93ab53b367eb0c5befcf38fc9090bce6b2
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unicode 12 \o/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/twemoji-color-font/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Not tested since I'm on an underpowered machine and this is fairly heavy to build. Let's see what ofborg says.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60742
-base-commit: cd5b868a11f8c29476aca3b649286f6f2c93cc99
+diff --git a/pkgs/data/fonts/twemoji-color-font/default.nix b/pkgs/data/fonts/twemoji-color-font/default.nix
+index d7963f6395ad..009aab0c1bed 100644
+--- a/pkgs/data/fonts/twemoji-color-font/default.nix
++++ b/pkgs/data/fonts/twemoji-color-font/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+     owner = "eosrei";
+     repo = "twemoji-color-font";
+     rev = "v${meta.version}";
+-    sha256 = "07yawvbdkk15d7ac9dj7drs1rqln9sba1fd6jx885ms7ww2sfm7r";
++    sha256 = "00pbgqpkq21wl8fs0q1xp49xb10m48b9sz8cdc58flkd2vqfssw2";
+   };
+ 
+   nativeBuildInputs = [ inkscape imagemagick potrace svgo scfbuild ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    version = "11.2.0";
++    version = "12.0.1";
+     description = "Color emoji SVGinOT font using Twitter Unicode 10 emoji with diversity and country flags";
+     longDescription = ''
+       A color and B&W emoji SVGinOT font built from the Twitter Emoji for
