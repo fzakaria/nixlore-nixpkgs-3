@@ -1,15 +1,15 @@
-From: "nbardiuk" <nbardiuk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Thu, 02 May 2019 12:45:40 +0000
-Message-ID: <60436.c488658265@nixpkgs.nixlore.dev>
-In-Reply-To: <60436@nixpkgs.nixlore.dev>
-References: <60436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [soundkonverter] init at 3.0.1
+Date: Thu, 02 May 2019 13:42:30 +0000
+Message-ID: <60408.merged.1556804550@nixpkgs.nixlore.dev>
+In-Reply-To: <60408@nixpkgs.nixlore.dev>
+References: <60408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#issuecomment-488658265
-X-GitHub-Login: nbardiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60408
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch! I've made a mistake in the wiki initialization command. I've added test to make sure wiki is persisted between restarts properly
+Merged into release-19.03 as 915ce0f1e1a75adec7079ddb6cd3ffba5036b3fc.
