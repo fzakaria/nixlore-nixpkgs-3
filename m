@@ -1,27 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
-Date: Thu, 02 May 2019 00:38:14 +0000
-Message-ID: <60682.rc280263406@nixpkgs.nixlore.dev>
-In-Reply-To: <60682.patch.bfa2afb1f05f@nixpkgs.nixlore.dev>
-References: <60682@nixpkgs.nixlore.dev> <60682.patch.bfa2afb1f05f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gem-config: add idn-ruby, rpam2, cld3
+Date: Thu, 02 May 2019 00:41:04 +0000
+Message-ID: <60693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r280263406
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60693
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
-> @@ -0,0 +1,52 @@
-> [...]
-> +programs. The simplest way to mitigate this problem is exporting the
-> +`LOCALE_ARCHIVE` variable pointing to
-> +`${glibcLocales}/lib/locale/locale-archive`. The drawback (and the reason this
-> +is not the default) is the relatively large (a hundred MiB) size of the full
-> +set of locales. It is possible to build a custom set of locales by overriding
-> +parameters `allLocales` and `locales` of the package.
-> +
-> +## Unfree software
+###### Motivation for this change
 
-This is going to make a lot of new users, who struggle to figure this out, lives a lot easier :+1:
+Required for Mastodon
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60693
+base-commit: b726784d0d7536d0068ae7063808ad2e99193ae7
