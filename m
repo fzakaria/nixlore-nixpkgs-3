@@ -1,33 +1,39 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <florianengel39@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monetdb: 11.31.13 -> 11.33.3
-Date: Thu, 02 May 2019 13:25:49 +0000
-Message-ID: <60764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monetdb: 11.31.13 -> 11.33.3
+Date: Thu, 02 May 2019 13:25:50 +0000
+Message-ID: <60764.patch.baf9c7fa8508@nixpkgs.nixlore.dev>
+In-Reply-To: <60764@nixpkgs.nixlore.dev>
+References: <60764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60764/commits/baf9c7fa8508a25bdca00edc9b70a5096a533d73
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/monetdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60764
-base-commit: 676d292cefd8ea4f620dd6d16f571ff9d24f292d
+diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
+index a25f720c3c40..287054a750b4 100644
+--- a/pkgs/servers/sql/monetdb/default.nix
++++ b/pkgs/servers/sql/monetdb/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ let
+-  version = "11.31.13";
++  version = "11.33.3";
+ in stdenv.mkDerivation rec {
+ 
+   name = "monetdb-${version}";
+ 
+   src = fetchurl {
+     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
+-    sha256 = "1dvqhjxd2lmnqjzj14n4dnlflca0525kshl9abi7qjv0ipcc6a4l";
++    sha256 = "0k0xcm3b5qq2arjfn8f1h020sjkk97qfynsimn848bnl01vscqh8";
+   };
+ 
+   postPatch = ''
