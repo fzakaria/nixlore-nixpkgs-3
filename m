@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/deepin: use only one module for deepin services
-Date: Thu, 02 May 2019 19:54:32 +0000
-Message-ID: <59943.r233206194@nixpkgs.nixlore.dev>
-In-Reply-To: <59943@nixpkgs.nixlore.dev>
-References: <59943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lz4: 1.8.3 -> 1.9.1
+Date: Thu, 02 May 2019 22:10:51 +0000
+Message-ID: <59812.c488850589@nixpkgs.nixlore.dev>
+In-Reply-To: <59812@nixpkgs.nixlore.dev>
+References: <59812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59943#pullrequestreview-233206194
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59812#issuecomment-488850589
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like this looks right.
+It looks like this is hitting an issue in staging-next:
 
-However I'm not sure if the things around PAM are complete and configured correctly
-and that might block this getting merged.
+https://hydra.nixos.org/build/92960188/
