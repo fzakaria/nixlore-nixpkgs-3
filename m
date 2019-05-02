@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-protocol: 0.12.15 -> 0.14.0
-Date: Thu, 02 May 2019 19:25:13 +0000
-Message-ID: <60794.c488800601@nixpkgs.nixlore.dev>
-In-Reply-To: <60794@nixpkgs.nixlore.dev>
-References: <60794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdds: 1.3.1 -> 1.4.3
+Date: Thu, 02 May 2019 19:26:43 +0000
+Message-ID: <60780.c488801026@nixpkgs.nixlore.dev>
+In-Reply-To: <60780@nixpkgs.nixlore.dev>
+References: <60780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60794#issuecomment-488800601
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60780#issuecomment-488801026
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #60787
+I also believed it wasn't used by LO because of `--without-system-mdds` configure flags.
+I'm currently building both LO with this update and will confirm that it succeeds.
