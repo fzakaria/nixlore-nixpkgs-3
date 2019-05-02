@@ -1,20 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
-Date: Thu, 02 May 2019 19:56:21 +0000
-Message-ID: <60682.rc280572814@nixpkgs.nixlore.dev>
-In-Reply-To: <60682.rc280569169@nixpkgs.nixlore.dev>
-References: <60682@nixpkgs.nixlore.dev> <60682.rc280569169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-web: 1.0.7 -> 1.0.8
+Date: Thu, 02 May 2019 19:56:48 +0000
+Message-ID: <60767.merged.1556827008@nixpkgs.nixlore.dev>
+In-Reply-To: <60767@nixpkgs.nixlore.dev>
+References: <60767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r280572814
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60767
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
-> @@ -0,0 +1,52 @@
-> +---
-> +title: Package-specific notes
-
-Oops, I haven't read the manual since forever (yo can only trust source code!), so I skimmed the chapter list and missed that.
+Merged into master as 58d1128052a40ea51d58ff1302b4952474c59e03.
