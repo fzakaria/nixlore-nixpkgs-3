@@ -1,15 +1,17 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo.map: fix URL
-Date: Thu, 02 May 2019 22:00:59 +0000
-Message-ID: <60201.c488848049@nixpkgs.nixlore.dev>
-In-Reply-To: <60201@nixpkgs.nixlore.dev>
-References: <60201@nixpkgs.nixlore.dev>
+Subject: Re: Awesome 4.3: beautiful.gtk is not supported
+Date: Thu, 02 May 2019 22:11:38 +0000
+Message-ID: <60538.c488850772@nixpkgs.nixlore.dev>
+In-Reply-To: <60538@nixpkgs.nixlore.dev>
+References: <60538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60201#issuecomment-488848049
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60538#issuecomment-488850772
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running into same error while testing https://github.com/fort-nix/nix-bitcoin/pull/48 . Can I help fix this in any way?
+1. weird how could it shrink?
+2. You can use `gappsWrapperArgs` as described in the doc PR to add more options.
+3. Yeah, I am aware of that but other than hardcoding the typelibs like we do in GNOME Shell extensions, we do not have anything better at the moment. See https://github.com/NixOS/nixpkgs/issues/60260 for deeper analysis.
