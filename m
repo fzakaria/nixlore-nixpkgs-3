@@ -1,27 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
-Date: Thu, 02 May 2019 23:53:08 +0000
-Message-ID: <60661.rc280634273@nixpkgs.nixlore.dev>
-In-Reply-To: <60661.rc280261242@nixpkgs.nixlore.dev>
-References: <60661@nixpkgs.nixlore.dev> <60661.rc280261242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add mastodon package and module
+Date: Thu, 02 May 2019 23:55:55 +0000
+Message-ID: <60788.c488872820@nixpkgs.nixlore.dev>
+In-Reply-To: <60788@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#discussion_r280634273
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-488872820
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    harfbuzz
-> +    libxkbcommon
-> +    pango
-> +  ] ++ optionals ncursesSupport [ ncurses ]
-> +    ++ optionals waylandSupport [ wayland ]
-> +    ++ optionals x11Support [
-> +      xlibs.libX11 xlibs.libXinerama xlibs.libXft
-> +      xorg.libXdmcp xorg.libpthreadstubs xorg.libxcb
+Unfortunately it seems like this is a dead end:
+moretea/yarn2nix uses builtins.fetchGit, because the yarn.lock file does not contain hashes for git dependencies. builtins.fetchGit doesn't work on Hydra/OfBorg, because it runs at eval-time in restricted mode and network access is not allowed.
 
-Well, it really breaks eval when removing those null checks. I re-added them, I think the tests should pass now.
+I will try to use https://github.com/Profpatsch/yarn2nix tomorrow, which hashes the git dependencies when creating the nix expression, and then uses pkgs.fetchgit. Since we have to include a pregenerated Nix expression for the dependencies anyways (otherwise we get IFD problems), this is a small loss.
