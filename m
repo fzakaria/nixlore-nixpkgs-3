@@ -1,15 +1,15 @@
-From: "BenBals" <BenBals@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskell: 1.3.2 -> 1.4.2
-Date: Thu, 02 May 2019 09:26:18 +0000
-Message-ID: <60363.c488608331@nixpkgs.nixlore.dev>
-In-Reply-To: <60363@nixpkgs.nixlore.dev>
-References: <60363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
+Date: Thu, 02 May 2019 10:23:08 +0000
+Message-ID: <60436.c488622888@nixpkgs.nixlore.dev>
+In-Reply-To: <60436@nixpkgs.nixlore.dev>
+References: <60436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60363#issuecomment-488608331
-X-GitHub-Login: BenBals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#issuecomment-488622888
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current state of the PR builds and executes fine for me. (Though I have no actual taskell data to test it on. It creates a new file and edits it fine.)
+When I cycled the server my work was gone. I'm not sure the auto save is properly working.
