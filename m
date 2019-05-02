@@ -1,41 +1,72 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: improve DM error message when X off
-Date: Thu, 02 May 2019 16:26:16 +0000
-Message-ID: <60776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: improve DM error message when X off
+Date: Thu, 02 May 2019 16:26:17 +0000
+Message-ID: <60776.patch.7658c90f216f@nixpkgs.nixlore.dev>
+In-Reply-To: <60776@nixpkgs.nixlore.dev>
+References: <60776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60776/commits/7658c90f216f923ebad675f90836370e31de1097
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Previously, if you, for example, set `services.xserver.displayManager.sddm.enable`, but forgot to set `services.xserver.enable`, you would get an error message that looked like this:
+Previously, if you, for example, set
+services.xserver.displayManager.sddm.enable, but forgot to set
+services.xserver.enable, you would get an error message that looked like
+this:
 
     error: attribute 'display-manager' missing
 
 Which was not particularly helpful.
 
 Using assertions, we can make this message much better.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/display-managers/lightdm.nix | 5 +++++
+ nixos/modules/services/x11/display-managers/sddm.nix    | 9 +++++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60776
-base-commit: 10fefceb5781f19d21ce0db8a3ec6e96a93f9ca3
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 3ab4f26399f3..afa0cebbc527 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -189,6 +189,11 @@ in
+   config = mkIf cfg.enable {
+ 
+     assertions = [
++      { assertion = xcfg.enable;
++        message = ''
++          LightDM requires services.xserver.enable to be true
++        '';
++      }
+       { assertion = cfg.autoLogin.enable -> cfg.autoLogin.user != null;
+         message = ''
+           LightDM auto-login requires services.xserver.displayManager.lightdm.autoLogin.user to be set
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 05830e325d51..d1ed345ac579 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -195,6 +195,11 @@ in
+   config = mkIf cfg.enable {
+ 
+     assertions = [
++      { assertion = xcfg.enable;
++        message = ''
++          SDDM requires services.xserver.enable to be true
++        '';
++      }
+       { assertion = cfg.autoLogin.enable -> cfg.autoLogin.user != null;
+         message = ''
+           SDDM auto-login requires services.xserver.displayManager.sddm.autoLogin.user to be set
+@@ -264,8 +269,8 @@ in
+     };
+ 
+     environment.etc."sddm.conf".source = cfgFile;
+-    environment.pathsToLink = [ 
+-      "/share/sddm" 
++    environment.pathsToLink = [
++      "/share/sddm"
+     ];
+ 
+     users.groups.sddm.gid = config.ids.gids.sddm;
