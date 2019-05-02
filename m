@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "maxkrieger" <maxkrieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: abort -> throw where it makes sense
-Date: Sun, 28 Apr 2019 19:20:05 +0000
-Message-ID: <45637.closed.1556479205@nixpkgs.nixlore.dev>
-In-Reply-To: <45637@nixpkgs.nixlore.dev>
-References: <45637@nixpkgs.nixlore.dev>
+Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
+Date: Thu, 02 May 2019 20:57:47 +0000
+Message-ID: <45935.c488829676@nixpkgs.nixlore.dev>
+In-Reply-To: <45935@nixpkgs.nixlore.dev>
+References: <45935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45637
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-488829676
+X-GitHub-Login: maxkrieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For me, my issue was selecting GNOME instead of GNOME+Xorg on login (click the cog icon).
