@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: make compatible with latest dtc
-Date: Thu, 02 May 2019 00:07:48 +0000
-Message-ID: <59804.merged.1556755668@nixpkgs.nixlore.dev>
-In-Reply-To: <59804@nixpkgs.nixlore.dev>
-References: <59804@nixpkgs.nixlore.dev>
+Subject: Re: nano/nix highlighting barely legible under solarized light
+Date: Thu, 02 May 2019 00:37:29 +0000
+Message-ID: <59721.c488521015@nixpkgs.nixlore.dev>
+In-Reply-To: <59721@nixpkgs.nixlore.dev>
+References: <59721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59804
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59721#issuecomment-488521015
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b726784d0d7536d0068ae7063808ad2e99193ae7.
+Is this a nix issue or an upstream issue? You could install a different nano colour scheme: https://github.com/scopatz/nanorc
