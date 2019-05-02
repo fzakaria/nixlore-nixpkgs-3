@@ -1,43 +1,91 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] light: support brightness control keys
-Date: Thu, 02 May 2019 21:07:24 +0000
-Message-ID: <60804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] light: support brightness control keys
+Date: Thu, 02 May 2019 21:07:25 +0000
+Message-ID: <60804.patch.5e329241e8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <60804@nixpkgs.nixlore.dev>
+References: <60804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60804/commits/5e329241e8b5c25e17e3a852323890d25cd271d9
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`light` is a great program for managing display brightness. This pull request maps the brightness control keys in keyboards to commands for `light`. There are a few reasons:
-
-- Minimalistic desktop environments (e.g., i3) don't have built-in configuration for the keys. This configuration works for those without any need for configuration on the desktop/window manager side.
-
-- As far as I understand, KDE/GNOME/etc do handle the brightness keys, but then the brightness keys don't work in non-X ttys. This configuration makes the buttons work also in non-X ttys.
-
-- At least KDE has a "bug" that the brightness can be put to zero which causes the display to go totally black. In my opinion, the screen brightness shouldn't be allowed to go that low, because there are separate buttons/actions to turn on/off the display. So, this configuration uses a minimum brightness of 0.1 to avoid this issue.
-
-This configuration is similar to `sound.mediaKeys`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/light.nix | 50 ++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60804
-base-commit: cb57a83355ee93eb23c0c83981108434aff67421
+diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
+index 57cc925be465..1cdf22a7699d 100644
+--- a/nixos/modules/programs/light.nix
++++ b/nixos/modules/programs/light.nix
+@@ -9,6 +9,7 @@ in
+ {
+   options = {
+     programs.light = {
++
+       enable = mkOption {
+         default = false;
+         type = types.bool;
+@@ -17,11 +18,60 @@ in
+           and udev rules granting access to members of the "video" group.
+         '';
+       };
++
++      brightnessKeys = {
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Whether to enable brightness control with keyboard keys.
++
++            This is mainly useful for minimalistic (desktop) environments. You
++            may want to leave this disabled if you run a feature-rich desktop
++            environment such as KDE, GNOME or Xfce as those handle the
++            brightness keys themselves. However, enabling brightness control
++            with this setting makes the control independent of X, so the keys
++            work in non-graphical ttys, so you might want to consider using this
++            instead of the default offered by the desktop environment.
++
++            Enabling this will turn on {option}`services.actkbd`.
++          '';
++        };
++
++        step = mkOption {
++          type = types.int;
++          default = 10;
++          description = ''
++            The percentage value by which to increase/decrease brightness.
++          '';
++        };
++
++      };
++
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.light ];
+     services.udev.packages = [ pkgs.light ];
++    services.actkbd = mkIf cfg.brightnessKeys.enable {
++      enable = true;
++      bindings = let
++        light = "${pkgs.light}/bin/light";
++        step = toString cfg.brightnessKeys.step;
++      in [
++        {
++          keys = [ 224 ];
++          events = [ "key" ];
++          # Use minimum brightness 0.1 so the display won't go totally black.
++          command = "${light} -N 0.1 && ${light} -U ${step}";
++        }
++        {
++          keys = [ 225 ];
++          events = [ "key" ];
++          command = "${light} -A ${step}";
++        }
++      ];
++    };
+   };
+ }
