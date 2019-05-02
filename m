@@ -1,25 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Some python libraries, mostly scrapying-related
-Date: Thu, 02 May 2019 16:25:58 +0000
-Message-ID: <60775.rc280498016@nixpkgs.nixlore.dev>
-In-Reply-To: <60775.r233109482@nixpkgs.nixlore.dev>
-References: <60775@nixpkgs.nixlore.dev> <60775.r233109482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xserver: improve DM error message when X off
+Date: Thu, 02 May 2019 16:26:16 +0000
+Message-ID: <60776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775#discussion_r280498016
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60776
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langdetect/default.nix b/pkgs/development/python-modules/langdetect/default.nix
-> @@ -0,0 +1,18 @@
-> +{ buildPythonPackage, fetchzip, six, lib }:
-> +
-> +buildPythonPackage {
-> +  pname = "langdetect";
-> +  version = "1.0.7";
-> +  src = fetchzip {
+###### Motivation for this change
 
-`fetchPyPi`
-Maybe you need to pass in a different `pname` here?
+Previously, if you, for example, set `services.xserver.displayManager.sddm.enable`, but forgot to set `services.xserver.enable`, you would get an error message that looked like this:
+
+    error: attribute 'display-manager' missing
+
+Which was not particularly helpful.
+
+Using assertions, we can make this message much better.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60776
+base-commit: 10fefceb5781f19d21ce0db8a3ec6e96a93f9ca3
