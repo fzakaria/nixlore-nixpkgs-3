@@ -1,66 +1,43 @@
 From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] esqueleto: fix build by skipping tests and haddock
-Date: Thu, 02 May 2019 16:57:21 +0000
-Message-ID: <60779.patch.a3bedc41ea6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yesod-markdown: unbreak as it builds fine
+Date: Thu, 02 May 2019 16:57:22 +0000
+Message-ID: <60779.patch.11ac0c09a888@nixpkgs.nixlore.dev>
 In-Reply-To: <60779@nixpkgs.nixlore.dev>
 References: <60779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60779/commits/a3bedc41ea6f2219705ebda0578455f839a8a6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60779/commits/11ac0c09a88854b7d24024403630f79a0481a02d
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix.yaml           | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
- 3 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 1 -
+ 2 files changed, 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 50ee87f53b7b..5ef67abc017b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1249,4 +1249,9 @@ self: super: {
-   # Break out of pandoc >=2.0 && <2.7 (https://github.com/pbrisbin/yesod-markdown/pull/65)
-   yesod-markdown = doJailbreak super.yesod-markdown;
- 
-+  # Some tests depend on a postgresql instance
-+  # Haddock failure: https://github.com/haskell/haddock/issues/979
-+  esqueleto = dontHaddock (dontCheck super.esqueleto);
-+
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 4d588a83b6e5..f68539f630fd 100644
+index f68539f630fd..91f6a6a334be 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -4304,7 +4304,6 @@ broken-packages:
-   - esotericbot
-   - EsounD
-   - espial
--  - esqueleto
-   - ess
-   - estimators
-   - EstProgress
+@@ -9860,7 +9860,6 @@ broken-packages:
+   - yesod-links
+   - yesod-lucid
+   - yesod-mangopay
+-  - yesod-markdown
+   - yesod-paginate
+   - yesod-pagination
+   - yesod-paypal-rest
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 958c7096799d..eef60fbabcbe 100644
+index eef60fbabcbe..290f7b792692 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -75042,7 +75042,6 @@ self: {
-        description = "Type-safe EDSL for SQL queries on persistent backends";
-        license = stdenv.lib.licenses.bsd3;
+@@ -246163,7 +246163,6 @@ self: {
+        description = "Tools for using markdown in a yesod application";
+        license = stdenv.lib.licenses.gpl2;
         hydraPlatforms = stdenv.lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "esqueleto_2_7_0" = callPackage
-@@ -75072,7 +75071,6 @@ self: {
-        description = "Type-safe EDSL for SQL queries on persistent backends";
-        license = stdenv.lib.licenses.bsd3;
-        hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "ess" = callPackage
+   "yesod-media-simple" = callPackage
