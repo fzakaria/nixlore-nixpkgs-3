@@ -1,29 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error setting facl: Operation not permitted returned trying to USB redirect in GNOME Boxes
-Date: Thu, 02 May 2019 00:35:58 +0000
-Message-ID: <60594.c488520791@nixpkgs.nixlore.dev>
-In-Reply-To: <60594@nixpkgs.nixlore.dev>
-References: <60594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
+Date: Thu, 02 May 2019 00:38:14 +0000
+Message-ID: <60682.rc280263406@nixpkgs.nixlore.dev>
+In-Reply-To: <60682.patch.bfa2afb1f05f@nixpkgs.nixlore.dev>
+References: <60682@nixpkgs.nixlore.dev> <60682.patch.bfa2afb1f05f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60594#issuecomment-488520791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r280263406
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process outlined in that comment just needs to be turned into a module as mentioned in https://github.com/NixOS/nixpkgs/issues/39618
+> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
+> @@ -0,0 +1,52 @@
+> [...]
+> +programs. The simplest way to mitigate this problem is exporting the
+> +`LOCALE_ARCHIVE` variable pointing to
+> +`${glibcLocales}/lib/locale/locale-archive`. The drawback (and the reason this
+> +is not the default) is the relatively large (a hundred MiB) size of the full
+> +set of locales. It is possible to build a custom set of locales by overriding
+> +parameters `allLocales` and `locales` of the package.
+> +
+> +## Unfree software
 
-For people who want to use this now, they just need
-```
-environment.systemPackages = [ pkgs.spice-gtk ];
-security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
-```
-
-If they're using polkit.
-
-If not they'll have to do what's outlined in https://github.com/NixOS/nixpkgs/blob/3e950d584c8186239809e4d101e70e083ea9e9e0/pkgs/development/libraries/spice-gtk/default.nix#L17
-
-> Is there any ETA to a fix for this?
-
-Not really. Usually someone has to lead and correct the issue for themselves in cases like this.
+This is going to make a lot of new users, who struggle to figure this out, lives a lot easier :+1:
