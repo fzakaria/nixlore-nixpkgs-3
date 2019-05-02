@@ -1,146 +1,76 @@
 From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cataclysm-dda{,-git}: refactoring
-Date: Thu, 02 May 2019 17:50:56 +0000
-Message-ID: <60785.patch.c2987f1ba888@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cataclysm-dda-git: remove obsolete lua dependency
+Date: Thu, 02 May 2019 17:50:57 +0000
+Message-ID: <60785.patch.f7dacc3ae239@nixpkgs.nixlore.dev>
 In-Reply-To: <60785@nixpkgs.nixlore.dev>
 References: <60785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60785/commits/c2987f1ba88812911204574969785ca964118c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60785/commits/f7dacc3ae239155420339bb6dac52967e1ffb0a0
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cataclysm-dda/common.nix  | 18 +++++++++++++++---
- pkgs/games/cataclysm-dda/default.nix | 17 ++---------------
- pkgs/games/cataclysm-dda/git.nix     | 20 +++-----------------
- 3 files changed, 20 insertions(+), 35 deletions(-)
+ pkgs/games/cataclysm-dda/common.nix  | 6 +++---
+ pkgs/games/cataclysm-dda/default.nix | 8 +++++++-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/games/cataclysm-dda/common.nix b/pkgs/games/cataclysm-dda/common.nix
-index b39eb987e00d..5c2d94b3c0c0 100644
+index 5c2d94b3c0c0..3a7b410a04bd 100644
 --- a/pkgs/games/cataclysm-dda/common.nix
 +++ b/pkgs/games/cataclysm-dda/common.nix
-@@ -1,12 +1,13 @@
--{ stdenv, fetchFromGitHub, pkgconfig, gettext, lua, ncurses
-+{ stdenv, fetchFromGitHub, pkgconfig, gettext, lua, ncurses, CoreFoundation
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, gettext, lua, ncurses, CoreFoundation
++{ stdenv, fetchFromGitHub, pkgconfig, gettext, ncurses, CoreFoundation
  , tiles, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, freetype, Cocoa
  , debug, runtimeShell
  }:
- 
+@@ -6,7 +6,7 @@
  let
--  inherit (stdenv.lib) optionals;
-+  inherit (stdenv.lib) optionals optionalString;
+   inherit (stdenv.lib) optionals optionalString;
  
--  cursesDeps = [ gettext lua ncurses ];
-+  cursesDeps = [ gettext lua ncurses ]
-+    ++ optionals stdenv.isDarwin [ CoreFoundation ];
+-  cursesDeps = [ gettext lua ncurses ]
++  cursesDeps = [ gettext ncurses ]
+     ++ optionals stdenv.isDarwin [ CoreFoundation ];
  
    tilesDeps = [ SDL2 SDL2_image SDL2_mixer SDL2_ttf freetype ]
-     ++ optionals stdenv.isDarwin [ Cocoa ];
-@@ -30,8 +31,19 @@ let
-       "NATIVE=osx" "CLANG=1"
-     ];
+@@ -22,7 +22,7 @@ let
+     '';
  
-+    postInstall = optionalString tiles
-+    ( if !stdenv.isDarwin
-+      then utils.installXDGAppLauncher
-+      else utils.installMacOSAppLauncher
-+    );
-+
-     dontStrip = debug;
- 
-+    # https://hydra.nixos.org/build/65193254
-+    # src/weather_data.cpp:203:1: fatal error: opening dependency file obj/tiles/weather_data.d: No such file or directory
-+    # make: *** [Makefile:687: obj/tiles/weather_data.o] Error 1
-+    enableParallelBuilding = false;
-+
-     meta = with stdenv.lib; {
-       description = "A free, post apocalyptic, zombie infested rogue-like";
-       longDescription = ''
+     makeFlags = [
+-      "PREFIX=$(out)" "LUA=1" "USE_HOME_DIR=1" "LANGUAGES=all"
++      "PREFIX=$(out)" "USE_HOME_DIR=1" "LANGUAGES=all"
+     ] ++ optionals (!debug) [
+       "RELEASE=1"
+     ] ++ optionals tiles [
 diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
-index 0fac78829c06..30e82b0e4829 100644
+index 30e82b0e4829..84a70c275a2f 100644
 --- a/pkgs/games/cataclysm-dda/default.nix
 +++ b/pkgs/games/cataclysm-dda/default.nix
-@@ -4,9 +4,8 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, callPackage, CoreFoundation
++{ stdenv, callPackage, lua, CoreFoundation
+ , tiles ? true, Cocoa
+ , debug ? false
  }:
- 
- let
--  inherit (stdenv.lib) optionals optionalString;
--  inherit (callPackage ./common.nix { inherit tiles Cocoa debug; }) common utils;
--  inherit (utils) fetchFromCleverRaven installXDGAppLauncher installMacOSAppLauncher;
-+  inherit (callPackage ./common.nix { inherit tiles CoreFoundation Cocoa debug; }) common utils;
-+  inherit (utils) fetchFromCleverRaven;
- in
- 
- stdenv.mkDerivation (common // rec {
-@@ -18,24 +17,12 @@ stdenv.mkDerivation (common // rec {
+@@ -17,12 +17,18 @@ stdenv.mkDerivation (common // rec {
      sha256 = "00zzhx1mh1qjq668cga5nbrxp2qk6b82j5ak65skhgnlr6ii4ysc";
    };
  
--  buildInputs = common.buildInputs
--    ++ optionals stdenv.isDarwin [ CoreFoundation ];
--
++  buildInputs = common.buildInputs ++ [ lua ];
++
    patches = [ ./patches/fix_locale_dir.patch ];
  
    postPatch = common.postPatch + ''
      substituteInPlace lua/autoexec.lua --replace "/usr/share" "$out/share"
    '';
  
--  postInstall = optionalString tiles
--  ( if !stdenv.isDarwin
--    then installXDGAppLauncher
--    else installMacOSAppLauncher
--  );
--
--  # Disable, possible problems with hydra
--  #enableParallelBuilding = true;
--
++  makeFlags = common.makeFlags ++ [
++    "LUA=1"
++  ];
++
    meta = with stdenv.lib.maintainers; common.meta // {
      maintainers = common.meta.maintainers ++ [ skeidel ];
-   };
-diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
-index 189372547ce4..b872e95d5896 100644
---- a/pkgs/games/cataclysm-dda/git.nix
-+++ b/pkgs/games/cataclysm-dda/git.nix
-@@ -4,9 +4,9 @@
- }:
- 
- let
--  inherit (stdenv.lib) optionals optionalString substring;
--  inherit (callPackage ./common.nix { inherit tiles Cocoa debug; }) common utils;
--  inherit (utils) fetchFromCleverRaven installXDGAppLauncher installMacOSAppLauncher;
-+  inherit (stdenv.lib) substring;
-+  inherit (callPackage ./common.nix { inherit tiles CoreFoundation Cocoa debug; }) common utils;
-+  inherit (utils) fetchFromCleverRaven;
- in
- 
- stdenv.mkDerivation (common // rec {
-@@ -18,26 +18,12 @@ stdenv.mkDerivation (common // rec {
-     sha256 = "18yn0h6b4j9lx67sq1d886la3l6l7bqsnwj6mw2khidssiy18y0n";
-   };
- 
--  buildInputs = common.buildInputs
--    ++ optionals stdenv.isDarwin [ CoreFoundation ];
--
-   patches = [ ./patches/fix_locale_dir_git.patch ];
- 
-   makeFlags = common.makeFlags ++ [
-     "VERSION=git-${version}-${substring 0 8 src.rev}"
-   ];
- 
--  postInstall = optionalString tiles
--  ( if !stdenv.isDarwin
--    then installXDGAppLauncher
--    else installMacOSAppLauncher
--  );
--
--  # https://hydra.nixos.org/build/65193254
--  # src/weather_data.cpp:203:1: fatal error: opening dependency file obj/tiles/weather_data.d: No such file or directory
--  # make: *** [Makefile:687: obj/tiles/weather_data.o] Error 1
--  enableParallelBuilding = false;
--
-   meta = with stdenv.lib.maintainers; common.meta // {
-     maintainers = common.meta.maintainers ++ [ rardiol ];
    };
