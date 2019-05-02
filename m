@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.7.6 -> 1.8.0
-Date: Wed, 01 May 2019 11:30:32 +0000
-Message-ID: <60014.c488261354@nixpkgs.nixlore.dev>
-In-Reply-To: <60014@nixpkgs.nixlore.dev>
-References: <60014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: make compatible with latest dtc
+Date: Thu, 02 May 2019 00:07:48 +0000
+Message-ID: <59804.merged.1556755668@nixpkgs.nixlore.dev>
+In-Reply-To: <59804@nixpkgs.nixlore.dev>
+References: <59804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60014#issuecomment-488261354
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59804
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might be worth enabling the dump option by default given how frequently important updates occur.
-
-That change would not be backported though... :-)
+Merged into master as b726784d0d7536d0068ae7063808ad2e99193ae7.
