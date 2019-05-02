@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Thu, 02 May 2019 22:32:24 +0000
-Message-ID: <60788.c488855702@nixpkgs.nixlore.dev>
-In-Reply-To: <60788@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: cargo-vendor upgrade broke cargoSha256 hashes
+Date: Thu, 02 May 2019 22:35:29 +0000
+Message-ID: <60668.c488856487@nixpkgs.nixlore.dev>
+In-Reply-To: <60668@nixpkgs.nixlore.dev>
+References: <60668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-488855702
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60668#issuecomment-488856487
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course we are facing the same IFD issue with yarn2nix as with riot-desktop and #59111.
-It seems like the only solution for now is including yarn.nix and package.json in nixpkgs.
+Probably related: https://github.com/alexcrichton/cargo-vendor/commit/d019f1b93a77889659e47f247520368907e8fc48
