@@ -1,45 +1,40 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sublimetext3 fails to run
-Date: Thu, 02 May 2019 21:39:50 +0000
-Message-ID: <60807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mikutter: 3.5.13 -> 3.8.7
+Date: Thu, 02 May 2019 21:40:01 +0000
+Message-ID: <60808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60807
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60808
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The `sublime3` executable fails soon after startup with messages about symbols and libraries it cannot load.
+Mikutter was quite out of date, marked as broken, and with security issues.
+There was another attempt to update it at: https://github.com/NixOS/nixpkgs/pull/58966 but it didn't actually run.
 
-However, these are libraries loaded with `dlopen` because it is able to output some text when run with `--version`.
+While this version still raises an exception when trying to actually add a twitter account, I think it's a huge step forward, and the new failure seems to be due to an OAuth issue rather than something caused by the packaging (though not 100% certain).
 
-Using `git bisect` shows that it broke starting with commit 90f3a237eb51d7e3173f1502d468e99ff777d1b9 and this change seems to be interfering with Sublime's use of `dlopen`.
+At least it gives use something to further improve from.
 
-### Steps to reproduce
+###### Things done
 
-```shellsession
-$ sublime --version
-Unable to load cairo_clip from libcairo.so
-...
-Unable to load pango_font_description_free from libpango-1.0.so
-...
-Unable to load g_file_new_for_uri from libgio-2.0.so
-Sublime Text Build 3200
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.114, NixOS, 19.09pre178233.85d160e24b1 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre178233.85d160e24b1"`
- - channels($USER): `"nixpkgs-19.09pre178250.c2ac3f9f013"`
- - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/60807
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60808
+base-commit: 083176a6e6d652532dc12dbdcae5d007ef76213c
