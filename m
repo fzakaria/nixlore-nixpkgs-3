@@ -1,20 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
-Date: Thu, 02 May 2019 20:01:56 +0000
-Message-ID: <60682.rc280574652@nixpkgs.nixlore.dev>
-In-Reply-To: <60682.rc280569169@nixpkgs.nixlore.dev>
-References: <60682@nixpkgs.nixlore.dev> <60682.rc280569169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: 1.9.1 -> 1.9.2
+Date: Thu, 02 May 2019 20:02:47 +0000
+Message-ID: <60768.merged.1556827367@nixpkgs.nixlore.dev>
+In-Reply-To: <60768@nixpkgs.nixlore.dev>
+References: <60768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r280574652
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60768
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
-> @@ -0,0 +1,52 @@
-> +---
-> +title: Package-specific notes
-
-On the other hand, I think the package notes are a mess right now, as there is no separation between notes of type «this is how you update X.org» and «this is how you _use_ Steam»
+Merged into master as 43235b77f1b36237b04d27cfb519c21d5b3ff12d.
