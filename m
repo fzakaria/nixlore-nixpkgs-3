@@ -1,17 +1,22 @@
-From: "tavianator" <tavianator@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs: 1.3.3 -> 1.4
-Date: Thu, 02 May 2019 01:51:56 +0000
-Message-ID: <60474.c488532215@nixpkgs.nixlore.dev>
-In-Reply-To: <60474@nixpkgs.nixlore.dev>
-References: <60474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-dependency: fix build
+Date: Thu, 02 May 2019 02:41:03 +0000
+Message-ID: <60280.rc280277055@nixpkgs.nixlore.dev>
+In-Reply-To: <60280.patch.8d0e3ad603dd@nixpkgs.nixlore.dev>
+References: <60280@nixpkgs.nixlore.dev> <60280.patch.8d0e3ad603dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60474#issuecomment-488532215
-X-GitHub-Login: tavianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60280#discussion_r280277055
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is the Darwin failure is due to `make release` using LTO.  This looks like the same issue: "https://github.com/NixOS/nixpkgs/issues/19098"
+> diff --git a/pkgs/development/python-modules/pytest-dependency/default.nix b/pkgs/development/python-modules/pytest-dependency/default.nix
+> @@ -9,8 +9,19 @@ buildPythonPackage rec {
+>      sha256 = "bda0ef48e6a44c091399b12ab4a7e580d2dd8294c222b301f88d7d57f47ba142";
+>    };
+>  
+> +  patches = [
 
-I'm not sure how to fix the toolchain, but it could be worked around by just running plain `make`, which will pick up `CFLAGS` from the environment.
+What does this patch do? Please comment about it.
