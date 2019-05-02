@@ -1,34 +1,33 @@
-From: "marenz2569" <marenz2569@users.noreply.github.com>
+From: "Markus Schmidl" <markus.schmidl@ymail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry: update patch url
-Date: Thu, 02 May 2019 01:27:03 +0000
-Message-ID: <60699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry: update patch url
+Date: Thu, 02 May 2019 01:27:04 +0000
+Message-ID: <60699.patch.41e7d6da8e8b@nixpkgs.nixlore.dev>
+In-Reply-To: <60699@nixpkgs.nixlore.dev>
+References: <60699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60699/commits/41e7d6da8e8bf0ae588071feb4ec3abf9448edc0
 X-GitHub-Login: marenz2569
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The old url caused a HTTP 404.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pinentry/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60699
-base-commit: bd941433d052f336ccde6b20c8a722abda3fb78f
+diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+index 87df0ffd834d..9ee96568b0d9 100644
+--- a/pkgs/tools/security/pinentry/default.nix
++++ b/pkgs/tools/security/pinentry/default.nix
+@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
+ 
+   patches = lib.optionals (gtk2 != null) [
+     (fetchpatch {
+-      url = https://sources.debian.org/data/main/p/pinentry/1.1.0-1/debian/patches/0007-gtk2-When-X11-input-grabbing-fails-try-again-over-0..patch;
+-      sha256 = "15r1axby3fdlzz9wg5zx7miv7gqx2jy4immaw4xmmw5skiifnhfd";
++      url = https://salsa.debian.org/debian/pinentry/raw/debian/1.1.0-1/debian/patches/0007-gtk2-When-X11-input-grabbing-fails-try-again-over-0..patch;
++      sha256 = "0zv8pfvadqy26cc3cxlyva3zrk5ai4mdzmv3m9kiqxmbmn8v04fi";
+     })
+   ];
+ 
