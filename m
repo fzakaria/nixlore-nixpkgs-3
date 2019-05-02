@@ -1,15 +1,18 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing nixops deployment when using `boot.initrd.network.ssh`
-Date: Thu, 02 May 2019 06:32:18 +0000
-Message-ID: <24727.c488565951@nixpkgs.nixlore.dev>
-In-Reply-To: <24727@nixpkgs.nixlore.dev>
-References: <24727@nixpkgs.nixlore.dev>
+Subject: Re: Mastodon
+Date: Thu, 02 May 2019 07:46:38 +0000
+Message-ID: <24600.c488580370@nixpkgs.nixlore.dev>
+In-Reply-To: <24600@nixpkgs.nixlore.dev>
+References: <24600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24727#issuecomment-488565951
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24600#issuecomment-488580370
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I’ve just hit this issue during a NixOS 19.03 install from the installation media (not using NixOps). The script building the `initrd` keeped saying the file did not exist, where I would `cat` it by just copy-pasting the “missing” path. Not sure it has the exact same cause, but the error message is the very same.
+I have an instance runnng on https://social.pbb.lc
+The module I wrote is available at https://git.pbb.lc/petabyteboy/nixfiles/src/branch/master/pkgs/mastodon/default.nix
+https://git.pbb.lc/petabyteboy/nixfiles/src/branch/master/modules/mastodon.nix
+It will need a few changes for nixpkgs, I will open a PR soon.
