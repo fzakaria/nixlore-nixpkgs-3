@@ -1,35 +1,15 @@
-From: "nixbitcoin" <nixbitcoin@i2pmail.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Disable rednose test suite
-Date: Thu, 02 May 2019 21:12:08 +0000
-Message-ID: <60805.patch.e7fb926f348d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rednose: disable test suite
+Date: Thu, 02 May 2019 21:13:50 +0000
+Message-ID: <60805.c488834537@nixpkgs.nixlore.dev>
 In-Reply-To: <60805@nixpkgs.nixlore.dev>
 References: <60805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60805/commits/e7fb926f348d24f58692494baf2a2b06cf7abffc
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60805#issuecomment-488834537
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rednose/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rednose/default.nix b/pkgs/development/python-modules/rednose/default.nix
-index 8257ca87dd99..fa142cf87236 100644
---- a/pkgs/development/python-modules/rednose/default.nix
-+++ b/pkgs/development/python-modules/rednose/default.nix
-@@ -13,9 +13,9 @@ buildPythonPackage rec {
-     substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
-   '';
- 
--  # Do not test on Python 2 darwin because the tests suite gets stuck
--  # https://github.com/JBKahn/rednose/issues/23
--  doCheck = !(stdenv.isDarwin && isPy27);
-+  # Do not test on Python 2 because the tests suite gets stuck
-+  # https://github.com/NixOS/nixpkgs/issues/60786
-+  doCheck = !(isPy27);
- 
-   checkInputs = [ six ];
-   propagatedBuildInputs = [ nose colorama termstyle ];
+What does upstream say about this issue?
