@@ -1,15 +1,36 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix build of classy prelude yesod and esqueleto
-Date: Thu, 02 May 2019 16:58:16 +0000
-Message-ID: <60779.c488750512@nixpkgs.nixlore.dev>
-In-Reply-To: <60779@nixpkgs.nixlore.dev>
-References: <60779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdds: 1.3.1 -> 1.4.3
+Date: Thu, 02 May 2019 17:07:58 +0000
+Message-ID: <60780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60779#issuecomment-488750512
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60780
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think those fixes should be applied to master as well. However I haven't looked into the state of the master branch yet.
+###### Motivation for this change
+
+Changelog: https://gitlab.com/mdds/mdds/blob/1.4.3/CHANGELOG
+This update does not break LibreOffice builds anymore
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60780
+base-commit: 76fad4511050e36adbcc54b39034a4a082798f13
