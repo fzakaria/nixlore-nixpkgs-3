@@ -1,18 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] py-solc: init at 3.2.0
-Date: Mon, 29 Apr 2019 05:59:49 +0000
-Message-ID: <48323.c487459065@nixpkgs.nixlore.dev>
-In-Reply-To: <48323@nixpkgs.nixlore.dev>
-References: <48323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv; update to 1.13.9.5439
+Date: Thu, 02 May 2019 12:40:22 +0000
+Message-ID: <48506.c488656675@nixpkgs.nixlore.dev>
+In-Reply-To: <48506@nixpkgs.nixlore.dev>
+References: <48506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48323#issuecomment-487459065
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48506#issuecomment-488656675
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like they're not maintaining it anymore: https://github.com/ethereum/py-solc/pull/65#issuecomment-448729689
-Doesn't even support the newest version of solc.
-
-But he created a [fork](https://github.com/iamdefinitelyahuman/py-solc-x). Maybe you'd want to package that instead.
+I think this can be closed now that https://github.com/NixOS/nixpkgs/pull/56565 is merged
