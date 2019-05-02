@@ -1,64 +1,64 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] pythonPackages.sqlitedict: init at 1.6.0
-Date: Thu, 02 May 2019 16:23:54 +0000
-Message-ID: <60775.patch.b11d8a32d806@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] pythonPackages.backports-datetime-fromisoformat: init at 1.0.0
+Date: Thu, 02 May 2019 16:23:55 +0000
+Message-ID: <60775.patch.71522d18d361@nixpkgs.nixlore.dev>
 In-Reply-To: <60775@nixpkgs.nixlore.dev>
 References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/b11d8a32d806fb9847fc4078dbd137561ae6c428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/71522d18d3615814df8a168177b09adcb0785ebd
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlitedict/default.nix     | 25 +++++++++++++++++++
+ .../default.nix                               | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlitedict/default.nix
+ create mode 100644 pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlitedict/default.nix b/pkgs/development/python-modules/sqlitedict/default.nix
+diff --git a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
 new file mode 100644
-index 000000000000..243153c038b0
+index 000000000000..9d5b4300581a
 --- /dev/null
-+++ b/pkgs/development/python-modules/sqlitedict/default.nix
++++ b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
 @@ -0,0 +1,25 @@
-+{ buildPythonPackage, fetchPypi, lib, nose }:
++{ buildPythonPackage, fetchFromGitHub, lib, pytz, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "sqlitedict";
-+  version = "1.6.0";
++  pname = "backports-datetime-fromisoformat";
++  version = "1.0.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "096bh8pzqa3djbpb7p21hlgnd6a3yyfv4gj1ip3dwj267h36lga8";
++  # No tests in Pypi distribution
++  src = fetchFromGitHub {
++    owner = "movermeyer";
++    repo = "backports.datetime_fromisoformat";
++    rev = "v1.0.0";
++    sha256 = "0bj10ab5b15wdjhngi9hcmyy3y18dqi9c3x9573f8c9n145zs39p";
 +  };
 +
-+  checkInputs = [ nose ];
-+  checkPhase = ''
-+    rm -f -R tests/db/
-+    mkdir -p tests/db
-+    nosetests --cover-package=sqlitedict --verbosity=1 --cover-erase -l DEBUG
-+  '';
++  checkInputs = [ pytz nose ];
++  checkPhase = "nosetests";
 +
 +  meta = with lib; {
-+    description = "Persistent dict in Python, backed up by sqlite3 and pickle, multithread-safe";
-+    license = licenses.asl20;
-+    homepage = https://github.com/RaRe-Technologies/sqlitedict;
++    description = "A backport of Python 3.7's `datetime.fromisoformat` methods to earlier versions of Python";
++    license = licenses.mit;
++    homepage = https://github.com/movermeyer/backports.datetime_fromisoformat;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53dbeaf269c7..65b8a4767263 100644
+index 65b8a4767263..392a3906ef84 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4546,6 +4546,8 @@ in {
+@@ -268,6 +268,8 @@ in {
  
-   sqlite3dbm = callPackage ../development/python-modules/sqlite3dbm { };
+   backports_csv = callPackage ../development/python-modules/backports_csv {};
  
-+  sqlitedict = callPackage ../development/python-modules/sqlitedict { };
++  backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat {};
 +
-   sqlobject = callPackage ../development/python-modules/sqlobject { };
+   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
  
-   sqlmap = callPackage ../development/python-modules/sqlmap { };
+   bap = callPackage ../development/python-modules/bap {
