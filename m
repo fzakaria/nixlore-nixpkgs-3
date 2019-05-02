@@ -1,15 +1,36 @@
-From: "meditans" <meditans@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us segfaults at startup
-Date: Thu, 02 May 2019 17:50:28 +0000
-Message-ID: <60784.c488767965@nixpkgs.nixlore.dev>
-In-Reply-To: <60784@nixpkgs.nixlore.dev>
-References: <60784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cataclysm-dda{,-git}: bump version
+Date: Thu, 02 May 2019 17:50:53 +0000
+Message-ID: <60785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60784#issuecomment-488767965
-X-GitHub-Login: meditans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60785
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @flokli to continue the discussion ^
+###### Motivation for this change
+
+Version 0.D was released a while ago.
+The git version in nixpkgs seems too old.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60785
+base-commit: b1bd1854d0a7c19311d5f898f5e4780fe48b3fd5
