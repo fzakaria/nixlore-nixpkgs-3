@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Some python libraries, mostly scrapying-related
-Date: Thu, 02 May 2019 16:27:34 +0000
-Message-ID: <60775.r233109482@nixpkgs.nixlore.dev>
-In-Reply-To: <60775@nixpkgs.nixlore.dev>
-References: <60775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 0.6.6 -> 0.6.7
+Date: Thu, 02 May 2019 16:27:42 +0000
+Message-ID: <60769.c488740166@nixpkgs.nixlore.dev>
+In-Reply-To: <60769@nixpkgs.nixlore.dev>
+References: <60769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775#pullrequestreview-233109482
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60769#issuecomment-488740166
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg build rambox
