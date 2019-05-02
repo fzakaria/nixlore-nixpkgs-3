@@ -1,15 +1,35 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rednose: disable test suite
-Date: Thu, 02 May 2019 21:43:54 +0000
-Message-ID: <60805.c488843404@nixpkgs.nixlore.dev>
-In-Reply-To: <60805@nixpkgs.nixlore.dev>
-References: <60805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fpm: 1.9.3 -> 1.11.0, use bundlerApp
+Date: Thu, 02 May 2019 21:52:19 +0000
+Message-ID: <60809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60805#issuecomment-488843404
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60809
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rednose has an open issue https://github.com/JBKahn/rednose/issues/23 regarding this. Problem doesn't seem to occur on python 3. Might a better solution be using Python 3 instead of 2.7?
+###### Motivation for this change
+
+This package was old, insecure, and still using `bundlerEnv`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60809
+base-commit: 083176a6e6d652532dc12dbdcae5d007ef76213c
