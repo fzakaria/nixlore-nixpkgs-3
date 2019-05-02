@@ -1,19 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatterino2: init at unstable-2019-05-11
-Date: Thu, 02 May 2019 20:11:10 +0000
-Message-ID: <60747.rc280577671@nixpkgs.nixlore.dev>
-In-Reply-To: <60747@nixpkgs.nixlore.dev>
-References: <60747@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
+Date: Thu, 02 May 2019 20:16:40 +0000
+Message-ID: <60682.rc280579503@nixpkgs.nixlore.dev>
+In-Reply-To: <60682.rc280569169@nixpkgs.nixlore.dev>
+References: <60682@nixpkgs.nixlore.dev> <60682.rc280569169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60747#discussion_r280577671
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r280579503
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/chatterino2/default.nix b/pkgs/applications/networking/irc/chatterino2/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, pkgconfig, fetchFromGitHub, qt5, boost, openssl }:
+> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
+> @@ -0,0 +1,52 @@
+> +---
+> +title: Package-specific notes
 
-please use qtbase etc. as arguments instead of qt5: see https://nixos.org/nixpkgs/manual/#ssec-qt-applications for details.
+I can totally understand that, but the notes do have to go somewhere appropriate in the manual and it would be the best place their is currently. But a restructuring is needed as you said.
