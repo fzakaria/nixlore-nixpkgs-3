@@ -1,19 +1,40 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Awesome 4.3: beautiful.gtk is not supported
-Date: Thu, 02 May 2019 20:44:21 +0000
-Message-ID: <60538.c488825692@nixpkgs.nixlore.dev>
-In-Reply-To: <60538@nixpkgs.nixlore.dev>
-References: <60538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
+Date: Thu, 02 May 2019 21:12:56 +0000
+Message-ID: <60422.rc280598114@nixpkgs.nixlore.dev>
+In-Reply-To: <60422.patch.28cf80acf8ef@nixpkgs.nixlore.dev>
+References: <60422@nixpkgs.nixlore.dev> <60422.patch.28cf80acf8ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60538#issuecomment-488825692
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#discussion_r280598114
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar thanks for our suggestions. Here are my thoughts:
+> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +          '';
+> +        };
+> +      };
+> +  };
+> +
+> +  config = mkIf (cfg.enable) {
+> +    hardware.deviceTree.package = if (cfg.overlays != [])
+> +      then pkgs.deviceTree.applyOverlays cfg.base cfg.overlays else cfg.base;
 
-1. using `gtk3` seems to work as well, the closure size is 222.9M instead of 223.4M
-2. `wrapGAppsHook` seems quite conveniet, but awesome needs additional `--search` options in the wrapper and it's unclear to me whether we could do that after introducint `wrapGAppsHook`
-3. `wrapGAppsHook` uses `wrapProgram` that seems to have negative effects, see #60229 so we may have to look for alternative solutions anyway (Awesome does not seem to use much of GTK anyway as it's not a GTK app)
+This prevents you from setting package manually. I believe that if if `package` needs to be settable as an option there probably needs to be some kind of logic like
+
+```nix
+mkIf (cfg.enable) 
+  (mkIf (cfg.overlays != [] || cfg.base != null) 
+    { hardware.deviceTree.package = ...; })
+```
+
+
+I.e. With just `package` set I'm getting 
+
+```
+The unique option `hardware.deviceTree.package' is defined multiple times, in `...'  and `/nix/store/.../nixos/modules/hardware/device-tree.nix'
+```
