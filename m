@@ -1,21 +1,23 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
-Date: Thu, 02 May 2019 00:22:04 +0000
-Message-ID: <60661.rc280261310@nixpkgs.nixlore.dev>
-In-Reply-To: <60661.rc280252164@nixpkgs.nixlore.dev>
-References: <60661@nixpkgs.nixlore.dev> <60661.rc280252164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/geoclue2: restructure module made by worldofpeace
+Date: Thu, 02 May 2019 00:24:29 +0000
+Message-ID: <60681.c488516852@nixpkgs.nixlore.dev>
+In-Reply-To: <60681@nixpkgs.nixlore.dev>
+References: <60681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#discussion_r280261310
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60681#issuecomment-488516852
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
-> @@ -0,0 +1,45 @@
-> +{ stdenv, fetchFromGitHub, cairo, cmake, libxkbcommon
-> +, pango, fribidi, harfbuzz, pcre, pkgconfig
-> +, ncursesSupport ? true, ncurses ? null
+> Also, I would appreciate if somebody could help me with finding a fix for the following problem:
+> When the service configuration is changed, the `/etc/geoclue/geoclue.conf` file gets changed, but the geoclue service does not restart. (because nixos does not know that this service depends on the file)
 
-Checked this and don't see the need for the `? null` though I could be wrong
+maybe
+```
+systemd.services.geoclue.restartTriggers = [ "/etc/geoclue/geoclue.conf" ];
+```
+
+Though I don't know how geoclue handles changes to the config file, and just maybe reloads as expected?
