@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
-Date: Thu, 02 May 2019 18:06:20 +0000
-Message-ID: <60682.rc280535227@nixpkgs.nixlore.dev>
-In-Reply-To: <60682.rc280263406@nixpkgs.nixlore.dev>
-References: <60682@nixpkgs.nixlore.dev> <60682.rc280263406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] ntfs3g: remove obsolete CVE-2017-0358 patch
+Date: Thu, 02 May 2019 18:13:28 +0000
+Message-ID: <60783.merged.1556820808@nixpkgs.nixlore.dev>
+In-Reply-To: <60783@nixpkgs.nixlore.dev>
+References: <60783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r280535227
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60783
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
-> @@ -0,0 +1,52 @@
-> [...]
-> +programs. The simplest way to mitigate this problem is exporting the
-> +`LOCALE_ARCHIVE` variable pointing to
-> +`${glibcLocales}/lib/locale/locale-archive`. The drawback (and the reason this
-> +is not the default) is the relatively large (a hundred MiB) size of the full
-> +set of locales. It is possible to build a custom set of locales by overriding
-> +parameters `allLocales` and `locales` of the package.
-> +
-> +## Unfree software
-
-Hmm there's also some stuff about `allowUnfree` at https://nixos.org/nixpkgs/manual/#chap-packageconfig
+Merged into release-19.03 as a5a715e6bb3d1f97c3eef2133a6f7787c0305d0a.
