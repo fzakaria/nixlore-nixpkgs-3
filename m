@@ -1,25 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rexim" <rexim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox-cli: No module named 'gi'
-Date: Thu, 02 May 2019 11:05:38 +0000
-Message-ID: <60714.c488632534@nixpkgs.nixlore.dev>
-In-Reply-To: <60714@nixpkgs.nixlore.dev>
-References: <60714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chatterino2: init at unstable-2019-05-11
+Date: Thu, 02 May 2019 11:05:49 +0000
+Message-ID: <60747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60714#issuecomment-488632534
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60747
+X-GitHub-Login: rexim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```python
-def load_serialized_images():
-    global box_logo_pixbuf, window_icon
-    import gi
-    gi.require_version('GdkPixbuf', '2.0')
-    from gi.repository import GdkPixbuf
-    box_logo_pixbuf = "too-lazy-to-fix"
-    window_icon = "too-lazy-to-fix"
-```
+###### Motivation for this change
+Chatterino is a chat client for Twitch chat. It aims to be an improved/extended version of the Twitch web chat. It's actively used in the Twitch community.
 
-looks like an intentional bug in the program. Try running `dropbox` without `DISPLAY` variable in the environment to trigger the alternative branch.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @fourtf @pajlada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60747
+base-commit: 965b5a8aca19d91b80eab17ea87df60ea2a277ef
