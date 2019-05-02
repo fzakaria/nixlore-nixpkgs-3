@@ -1,35 +1,35 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: set CONFIG_DRM_VMWGFX_FBCON y
-Date: Thu, 02 May 2019 10:14:20 +0000
-Message-ID: <60743.patch.58d0134da072@nixpkgs.nixlore.dev>
-In-Reply-To: <60743@nixpkgs.nixlore.dev>
-References: <60743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] swift: 4.3.2 -> 5.0.1
+Date: Thu, 02 May 2019 10:14:57 +0000
+Message-ID: <60744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60743/commits/58d0134da072548eb66d9313ad629e4dffddfd9d
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60744
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/58070, and brings NixOS
-into line with Ubuntu/Fedora/Arch/etc.
+I updated Swift to version 5.0.1. This needed relatively minor changes, the biggest one is the addition of the `NIX_LDFLAGS_BEFORE` variable to help the internal clang that is being built during the Swift build process.
 
-Tested that all kernels in Nixpkgs that build before this change build
-after it.
+I also updated the patches and added two additional ones. One has been filed as an [upstream build issue](https://github.com/apple/swift-corelibs-libdispatch/pull/474), so it can be removed once this trickles down. The other causes the Swift build system not to create its own versions of libicu and libc++.
+
+Some older build tweaks could be removed, because they no longer appear to have an effect.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5711e019f95b..2f091b95cfca 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -184,6 +184,7 @@ let
-       VGA_SWITCHEROO         = yes; # Hybrid graphics support
-       DRM_GMA600             = yes;
-       DRM_GMA3600            = yes;
-+      DRM_VMWGFX_FBCON       = yes;
-       # necessary for amdgpu polaris support
-       DRM_AMD_POWERPLAY = whenBetween "4.5" "4.9" yes;
-       # (experimental) amdgpu support for verde and newer chipsets
+GitHub: https://github.com/NixOS/nixpkgs/pull/60744
+base-commit: c2ac3f9f013f85153c435a1ac1cbd2f80acb7556
