@@ -1,68 +1,58 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pythonPackages.monkeytype: init at 19.1.1
-Date: Thu, 02 May 2019 16:24:00 +0000
-Message-ID: <60775.patch.91bc3c8dfe47@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pythonPackages.python-datemath: init at 1.4.7
+Date: Thu, 02 May 2019 16:24:01 +0000
+Message-ID: <60775.patch.4f64e253586e@nixpkgs.nixlore.dev>
 In-Reply-To: <60775@nixpkgs.nixlore.dev>
 References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/91bc3c8dfe4756a79357c9d074c119e6dbda90cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/4f64e253586e7c4412b27c7cdc857ecd64e31bf2
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/monkeytype/default.nix     | 29 +++++++++++++++++++
+ .../python-datemath/default.nix               | 19 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/monkeytype/default.nix
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-datemath/default.nix
 
-diff --git a/pkgs/development/python-modules/monkeytype/default.nix b/pkgs/development/python-modules/monkeytype/default.nix
+diff --git a/pkgs/development/python-modules/python-datemath/default.nix b/pkgs/development/python-modules/python-datemath/default.nix
 new file mode 100644
-index 000000000000..dae8e00a4607
+index 000000000000..346a96d39cd5
 --- /dev/null
-+++ b/pkgs/development/python-modules/monkeytype/default.nix
-@@ -0,0 +1,29 @@
-+{ buildPythonPackage, fetchFromGitHub, retype
-+, pytest, django, pytestcov
-+, lib
-+}:
++++ b/pkgs/development/python-modules/python-datemath/default.nix
+@@ -0,0 +1,19 @@
++{ buildPythonPackage, fetchPypi, lib, arrow }:
 +
 +buildPythonPackage rec {
-+  pname = "monkeytype";
-+  version = "19.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Instagram";
-+    repo = "MonkeyType";
-+    rev = "v${version}";
-+    sha256 = "19pi7f3608hw9gmkb1z457ij8k0viw9j4j2b0p43gm000pihv3zv";
++  pname = "python-datemath";
++  version = "1.4.7";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0v2cdsb9wixbhnlkmhb0p24xrf3h2phjwm2dcws4b5f9pd72hqd6";
 +  };
 +
-+  propagatedBuildInputs = [ retype ];
-+
-+  # one test is failing, but I cannot figure out why
-+  checkPhase = "pytest -k 'not excludes_site_packages'";
-+  checkInputs = [ pytest django pytestcov retype ];
++  propagatedBuildInputs = [ arrow ];
 +
 +  meta = with lib; {
-+    description = "A system for Python that generates static type annotations by collecting runtime types";
-+    license = licenses.bsd3;
-+    homepage = https://github.com/Instagram/MonkeyType;
++    description = "A python module to emulate the date math used in SOLR and Elasticsearch";
++    license = licenses.mit;
++    homepage = https://github.com/nickmaccarthy/python-datemath;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e8982d8ebcf..f46bb0babbd9 100644
+index f46bb0babbd9..be07da404828 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3369,6 +3369,8 @@ in {
+@@ -3702,6 +3702,8 @@ in {
  
-   pymysqlsa = callPackage ../development/python-modules/pymysqlsa { };
+   python-jenkins = callPackage ../development/python-modules/python-jenkins { };
  
-+  monkeytype = callPackage ../development/python-modules/monkeytype { };
++  python-datemath = callPackage ../development/python-modules/python-datemath { };
 +
-   monosat = disabledIf (!isPy3k) (pkgs.monosat.python { inherit buildPythonPackage; inherit (self) cython; });
+   pystringtemplate = callPackage ../development/python-modules/stringtemplate { };
  
-   monotonic = callPackage ../development/python-modules/monotonic { };
+   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
