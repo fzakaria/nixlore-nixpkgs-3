@@ -1,43 +1,44 @@
 From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] perlPackages.SystemCommand: init at 1.119
-Date: Thu, 02 May 2019 19:43:47 +0000
-Message-ID: <60797.patch.8c0cf0715268@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] perlPackages.GitRepository: init at 1.323
+Date: Thu, 02 May 2019 19:43:48 +0000
+Message-ID: <60797.patch.9276cd20e0a6@nixpkgs.nixlore.dev>
 In-Reply-To: <60797@nixpkgs.nixlore.dev>
 References: <60797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60797/commits/8c0cf0715268a22dc4aa84b1a7a8057c04d851fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60797/commits/9276cd20e0a6ecb7bc447563fb7841c1d9c5efc0
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7abee46bc01d0c1f6d642aa163b177044f5a38ff)
+(cherry picked from commit 193b9743445c7212768fff1bd15d795e789e13c1)
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4155e9027f00..57ed1aad1241 100644
+index 57ed1aad1241..89faccfacad2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14398,6 +14398,19 @@ let
+@@ -6396,6 +6396,20 @@ let
      };
    };
  
-+  SystemCommand = buildPerlPackage rec {
-+    name = "System-Command-1.119";
++  GitRepository = buildPerlPackage rec {
++    name = "Git-Repository-1.323";
 +    src = fetchurl {
 +      url = "mirror://cpan/authors/id/B/BO/BOOK/${name}.tar.gz";
-+      sha256 = "c8c9fb1e527c52463cab1476500efea70396a0b62bea625d2d6faea994dc46e7";
++      sha256 = "966575fcecc9f56ab8739ea451b3825e278bc9179d785a20a9ae52473f33683e";
 +    };
-+    propagatedBuildInputs = [ IPCRun ];
++    buildInputs = [ TestRequiresGit ];
++    propagatedBuildInputs = [ GitVersionCompare SystemCommand namespaceclean ];
 +    meta = {
-+      description = "Object for running system commands";
++      description = "Perl interface to Git repositories";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   SysVirt = buildPerlModule rec {
-     version = "4.10.0";
-     name = "Sys-Virt-${version}";
+   GitVersionCompare = buildPerlPackage rec {
+     name = "Git-Version-Compare-1.004";
+     src = fetchurl {
