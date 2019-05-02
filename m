@@ -1,64 +1,69 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] pythonPackages.backports-datetime-fromisoformat: init at 1.0.0
-Date: Thu, 02 May 2019 16:23:55 +0000
-Message-ID: <60775.patch.71522d18d361@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] pythonPackages.rauth: init at 0.7.2
+Date: Thu, 02 May 2019 16:23:56 +0000
+Message-ID: <60775.patch.f3566cbe0d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <60775@nixpkgs.nixlore.dev>
 References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/71522d18d3615814df8a168177b09adcb0785ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/f3566cbe0d5d0f47ceadd02eaf676a020228b0c3
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 25 +++++++++++++++++++
+ .../python-modules/rauth/default.nix          | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rauth/default.nix
 
-diff --git a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+diff --git a/pkgs/development/python-modules/rauth/default.nix b/pkgs/development/python-modules/rauth/default.nix
 new file mode 100644
-index 000000000000..9d5b4300581a
+index 000000000000..45d0795ad386
 --- /dev/null
-+++ b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
-@@ -0,0 +1,25 @@
-+{ buildPythonPackage, fetchFromGitHub, lib, pytz, nose }:
++++ b/pkgs/development/python-modules/rauth/default.nix
+@@ -0,0 +1,30 @@
++{ buildPythonPackage, fetchFromGitHub, lib, requests
++, nose, mock, pycrypto
++}:
 +
 +buildPythonPackage rec {
-+  pname = "backports-datetime-fromisoformat";
-+  version = "1.0.0";
++  pname = "rauth";
++  version = "0.7.2";
 +
 +  # No tests in Pypi distribution
 +  src = fetchFromGitHub {
-+    owner = "movermeyer";
-+    repo = "backports.datetime_fromisoformat";
-+    rev = "v1.0.0";
-+    sha256 = "0bj10ab5b15wdjhngi9hcmyy3y18dqi9c3x9573f8c9n145zs39p";
++    owner = "litl";
++    repo = "rauth";
++    rev = version;
++    sha256 = "1bhxc2ys89k271fnq9caxw9hnzz37k4z4k5276hzh4a22rprj4n1";
 +  };
 +
-+  checkInputs = [ pytz nose ];
-+  checkPhase = "nosetests";
++  propagatedBuildInputs = [ requests ];
++
++  checkInputs = [ nose mock pycrypto ];
++  # work around module 'Crypto.PublicKey.RSA' has no attribute '_RSAobj'
++  checkPhase = "nosetests -e rsasha1";
 +
 +  meta = with lib; {
-+    description = "A backport of Python 3.7's `datetime.fromisoformat` methods to earlier versions of Python";
++    description = "A Python library for OAuth 1.0/a, 2.0, and Ofly";
 +    license = licenses.mit;
-+    homepage = https://github.com/movermeyer/backports.datetime_fromisoformat;
++    homepage = https://rauth.readthedocs.io/;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 65b8a4767263..392a3906ef84 100644
+index 392a3906ef84..efad74594941 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -268,6 +268,8 @@ in {
+@@ -4064,6 +4064,8 @@ in {
  
-   backports_csv = callPackage ../development/python-modules/backports_csv {};
+   radicale_infcloud = callPackage ../development/python-modules/radicale_infcloud {};
  
-+  backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat {};
++  rauth = callPackage ../development/python-modules/rauth {};
 +
-   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
+   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
  
-   bap = callPackage ../development/python-modules/bap {
+   rbtools = callPackage ../development/python-modules/rbtools { };
