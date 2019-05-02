@@ -1,15 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: set CONFIG_DRM_VMWGFX_FBCON y
-Date: Thu, 02 May 2019 13:09:51 +0000
-Message-ID: <60743.c488666276@nixpkgs.nixlore.dev>
-In-Reply-To: <60743@nixpkgs.nixlore.dev>
-References: <60743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.papis: fix build by disabling over-specific yaml output tests
+Date: Thu, 02 May 2019 13:12:21 +0000
+Message-ID: <60674.c488667134@nixpkgs.nixlore.dev>
+In-Reply-To: <60674@nixpkgs.nixlore.dev>
+References: <60674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60743#issuecomment-488666276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60674#issuecomment-488667134
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-having a similar config than other distros is good IMO. Ideally we should put some checks in place https://github.com/NixOS/nixpkgs/pull/55755
+A release to papis should be pretty close, there is only one PR left. Once we merge this, we will need to revert it afterwards. meanwhile people can disable the checkPhase in overlays. Not sure what to do.
