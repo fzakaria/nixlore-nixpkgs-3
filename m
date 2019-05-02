@@ -1,15 +1,28 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes control-plane-online won't start... again
-Date: Thu, 02 May 2019 21:32:10 +0000
-Message-ID: <60687.c488839930@nixpkgs.nixlore.dev>
-In-Reply-To: <60687@nixpkgs.nixlore.dev>
-References: <60687@nixpkgs.nixlore.dev>
+Subject: Re: UIDs are not assigned for all service module users
+Date: Thu, 02 May 2019 21:35:00 +0000
+Message-ID: <60732.c488840771@nixpkgs.nixlore.dev>
+In-Reply-To: <60732@nixpkgs.nixlore.dev>
+References: <60732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60687#issuecomment-488839930
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60732#issuecomment-488840771
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Digging a little more on this, I found out that while `curl --cacert /var/lib/kubernetes/secrets/ca.pem https://apiserver_fqdn:6443`  doesn't validate the server certificate and outputs the complain I posted before, trying with `wget --ca-certificate=/var/lib/kubernetes/secrets/ca.pem https://apiserver_fqdn:6443` validates it, so I'm trying to figure out if there's the chance that maybe my CA certificates is missing some flags that curl cares about but wget doesn't
+Hold on I wrote that a bit confusingly. Let me retry.
+
+### What problems do we have regarding id's
+1. There's nothing that checks conflicts between id's given out with `= null` and `= <number>` (this issue)
+    Solutions include:
+    1. Make the script that assigns id's check that there are no conflicts or error out otherwise
+    2. Reserve different ranges for `= null` and `= <number>`
+    3. (partial) Only use `= <number>` in nixpkgs (with number < 400), this would only solve the problem for `= null` in nixpkgs and `= <number>` outside nixpkgs, but the problem is still there for both outside nixpkgs
+2. Without changing our approach, we can only give out about 85 more `= <number>` id's in nixpkgs (because number < 400)
+    Solutions include:
+    1. Use `= null` instead, which is in conflict with 1.iii
+    2. Extend the id range to go beyond 400, this is ugly and probably only a temporary solution
+
+Because 1.iii stands in conflict with the best solution for 2 (2.i), I think we should use 1.i, and optimally 1.ii as well.
