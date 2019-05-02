@@ -1,76 +1,61 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] pythonPackages.betterreads: init at 0.4.2
-Date: Thu, 02 May 2019 16:23:57 +0000
-Message-ID: <60775.patch.3786c8d2bb09@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] pythonPackages.rules: init at 2.0.1
+Date: Thu, 02 May 2019 16:23:58 +0000
+Message-ID: <60775.patch.c2a20c7e2913@nixpkgs.nixlore.dev>
 In-Reply-To: <60775@nixpkgs.nixlore.dev>
 References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/3786c8d2bb096616817299d50ea5e5c8774ad82b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775/commits/c2a20c7e2913a3746d0d992027f3f773dda281b5
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/betterreads/default.nix    | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/betterreads/default.nix
+ .../python-modules/rules/default.nix          | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rules/default.nix
 
-diff --git a/pkgs/development/python-modules/betterreads/default.nix b/pkgs/development/python-modules/betterreads/default.nix
+diff --git a/pkgs/development/python-modules/rules/default.nix b/pkgs/development/python-modules/rules/default.nix
 new file mode 100644
-index 000000000000..11a2ac016c12
+index 000000000000..876a3947f3d9
 --- /dev/null
-+++ b/pkgs/development/python-modules/betterreads/default.nix
-@@ -0,0 +1,37 @@
-+{ buildPythonPackage, fetchFromGitHub, lib
-+, backports-datetime-fromisoformat
-+, rauth, requests, xmltodict
-+, pytest
-+}:
++++ b/pkgs/development/python-modules/rules/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage, fetchPypi, django, lib, coverage }:
 +
 +buildPythonPackage rec {
-+  pname = "betterreads";
-+  version = "0.4.2";
-+
-+  # No tests in Pypi distribution
-+  src = fetchFromGitHub {
-+    owner = "thejessleigh";
-+    repo = "betterreads";
-+    rev = version;
-+    sha256 = "1z8pzbail4zazw1g07s0lyqp4pa3cma03fl6y7c6734g06fn4b2w";
++  pname = "rules";
++  version = "2.0.1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bixkim9a15ddrbispznrbd96j7dbibvd3v502jsabxgw43w8iys";
 +  };
 +
-+  propagatedBuildInputs = [
-+    backports-datetime-fromisoformat
-+    rauth
-+    requests
-+    xmltodict
-+  ];
++  propagatedBuildInputs = [ django ];
 +
-+  checkInputs = [ pytest ];
-+  # Exclude network-based tests
-+  checkPhase = "pytest --deselect tests/integration";
++  checkInputs = [ coverage ];
++  checkPhase = "coverage run tests/manage.py test testsuite";
 +
 +  meta = with lib; {
-+    description = "A Python interface for the Goodreads API";
++    description = "Awesome Django authorization, without the database";
 +    license = licenses.mit;
-+    homepage = https://github.com/thejessleigh/betterreads;
++    homepage = https://github.com/dfunckt/django-rules;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index efad74594941..7c68d34ec940 100644
+index 7c68d34ec940..181ab38c4106 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1152,6 +1152,8 @@ in {
+@@ -4522,6 +4522,8 @@ in {
  
-   betamax-serializers = callPackage ../development/python-modules/betamax-serializers { };
+   ruamel_yaml = callPackage ../development/python-modules/ruamel_yaml { };
  
-+  betterreads = callPackage ../development/python-modules/betterreads { };
++  rules = callPackage ../development/python-modules/rules { };
 +
-   bibtexparser = callPackage ../development/python-modules/bibtexparser { };
+   runsnakerun = callPackage ../development/python-modules/runsnakerun { };
  
-   bidict = callPackage ../development/python-modules/bidict { };
+   pysendfile = callPackage ../development/python-modules/pysendfile { };
