@@ -1,27 +1,25 @@
 From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] add patchwork
-Date: Thu, 02 May 2019 12:00:22 +0000
-Message-ID: <59111.rc280387191@nixpkgs.nixlore.dev>
-In-Reply-To: <59111.rc272838402@nixpkgs.nixlore.dev>
-References: <59111@nixpkgs.nixlore.dev> <59111.rc272838402@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2019 13:13:35 +0000
+Message-ID: <59111.c488667544@nixpkgs.nixlore.dev>
+In-Reply-To: <59111@nixpkgs.nixlore.dev>
+References: <59111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280387191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#issuecomment-488667544
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/social/patchwork/default.nix b/pkgs/applications/social/patchwork/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, appimage-run, fetchurl, runtimeShell, gsettings-desktop-schemas, gtk3, gobject-introspection, wrapGAppsHook }:
-> +
-> +let
-> +  version = "3.11.6";
-> +in
-> +
-> +stdenv.mkDerivation rec {
+i tested `3.11.4` with `nix-env -f . -iA patchwork`
 
-@bricewge i've mirrored other examples so i don't think this is needed
+running this version has a lot fewer errors than newer version(s): https://github.com/ssbc/patchwork/issues/972
 
-https://github.com/NixOS/nixpkgs/pull/54693 my understanding of the conversation here is that `appimageTools` referenced in that PR is that it is for the build side, not the download and run side
+tried adding `git-ssb` but it didn't help (build time vs. run time path differences?), i don't think it is needed as it is debug info (check comment thread)
+
+moved the derivation to `networking/ssb/patchwork`
+
+fixed `maintainer-list.nix`
+
+don't think `appimageTools` is correct here as we are consuming not building an app image
