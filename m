@@ -1,40 +1,46 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: allow routes to overlap with other routes
-Date: Thu, 02 May 2019 23:44:06 +0000
-Message-ID: <60818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard: allow routes to overlap with other routes
+Date: Thu, 02 May 2019 23:44:07 +0000
+Message-ID: <60818.patch.194985b04fef@nixpkgs.nixlore.dev>
+In-Reply-To: <60818@nixpkgs.nixlore.dev>
+References: <60818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60818/commits/194985b04fefe946cd388e1198924312bb4495a3
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I like to use wireguard to maintain a constant connection to my office and my home network, but I'm frequently physically connected to those networks.  Without this patch, starting wireguard would fail for whichever network I was physically connected to, because `ip route replace` didn't play nicely with the (correct) overlapping local routes.
-
-This patch fixes this by explicitly deleting the routes for the wireguard interface, then re-adding the new ones (in case they have changed).  I didn't make an attempt to avoid deleting and re-adding unchanged routes, because I figure people will expect restarting wireguard to entail a short downtime (and this is very short).
-
-I also arbitrarily picked a metric of 10000 to ensure that traffic is directed to the local connection in preference to wireguard, when the local connection is available.  I'm sure there's a better way of choosing a metric, but this works 100% reliably for me, and I suspect it will also for most others.
-
-This is the kind of PR that often languishes, so if I don't get any pushback within the next week or so, I'll assume it's good and go ahead and merge.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [N/A] macOS
-   - [N/A] other Linux distributions
-- [N/A] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [N/A] Tested execution of all binary files (usually in `./result/bin/`)
-- [N/A] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [N/A] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previously, `ip route replace` was tripped-up by non-wireguard routes that overlap the wireguard routes.  This commit fixes that by using `ip route del` and `ip route add` separately, and also adds a metric of 10000 to avoid competing with local interfaces for traffic
 ---
+ nixos/modules/services/networking/wireguard.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60818
-base-commit: a1b30312328d80b3479c04d7cd784f03acccd9fd
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index dd3cb1af2716..e49f074f2120 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -276,11 +276,17 @@ let
+ 
+           ip link set up dev ${name}
+ 
+-          ${optionalString (values.allowedIPsAsRoutes != false) (concatStringsSep "\n" (concatMap (peer:
+-              (map (allowedIP:
+-                "ip route replace ${allowedIP} dev ${name} table ${values.table}"
+-              ) peer.allowedIPs)
+-            ) values.peers))}
++          ${optionalString (values.allowedIPsAsRoutes != false) ''
++            ip route show dev ${name} | while read ROUTE ; do
++              ip route del $ROUTE
++            done
++            ${concatStringsSep "\n" (concatMap (peer:
++                (map (allowedIP:
++                  "ip route add ${allowedIP} dev ${name} table ${values.table} metric 10000"
++                ) peer.allowedIPs)
++              ) values.peers)
++            }
++          ''}
+ 
+           ${values.postSetup}
+         '';
