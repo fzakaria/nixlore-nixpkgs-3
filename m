@@ -1,16 +1,22 @@
-From: "marenz2569" <marenz2569@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook-xsl: update patch
-Date: Thu, 02 May 2019 04:37:49 +0000
-Message-ID: <60696.c488551011@nixpkgs.nixlore.dev>
-In-Reply-To: <60696@nixpkgs.nixlore.dev>
-References: <60696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: refactor
+Date: Thu, 02 May 2019 04:38:32 +0000
+Message-ID: <60664.rc280287432@nixpkgs.nixlore.dev>
+In-Reply-To: <60664.patch.a1f6aacba022@nixpkgs.nixlore.dev>
+References: <60664@nixpkgs.nixlore.dev> <60664.patch.a1f6aacba022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60696#issuecomment-488551011
-X-GitHub-Login: marenz2569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60664#discussion_r280287432
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@artemist Yes it was my fault. I got an HTTP 404, because of other reasons.
-The current patch works, I will close this PR.
+> diff --git a/pkgs/tools/security/ghidra/doc/tests/gui-01.nix b/pkgs/tools/security/ghidra/doc/tests/gui-01.nix
+> @@ -0,0 +1,16 @@
+> +# Expected result:
+> +# A Ghidra GUI instance should start with the scala loader plugin listed under
+> +#  File -> Install Extensions
+> +let pkgs = import <nixpkgs> {}; in
+
+this would import nixpkgs from the user's NIX_PATH rather then the current repository.
