@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Fix Cassandra, improve config and tests
-Date: Thu, 02 May 2019 03:49:06 +0000
-Message-ID: <59179.c488545065@nixpkgs.nixlore.dev>
-In-Reply-To: <59179@nixpkgs.nixlore.dev>
-References: <59179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Thu, 02 May 2019 03:55:02 +0000
+Message-ID: <59211.rc280283658@nixpkgs.nixlore.dev>
+In-Reply-To: <59211@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179#issuecomment-488545065
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r280283658
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran the test locally and had success. I understand your reasoning on the options. You did a great job of making the commits digestible for a reviewer, much appreciated. At this point I just want to hear someone else with cassandra knowledge agree with the changes in this PR and state that they feel the test is representative+adequate.
+> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +            displayname_template = "{{if .Notify}}{{.Notify}}{{else}}{{.Jid}}{{end}} (WA)";
+> +            command_prefix = "!wa";
+> +            permissions = {
+> +              "@example:matrix.org" = 100;
+> +            };
+> +          };
+> +          logging = {
+> +            directory = "/var/lib/mautrix-whatsapp/logs";
+
+It's a bit neater to make this ```/var/log/mautrix-whatsapp``` instead and then change the unit below.
