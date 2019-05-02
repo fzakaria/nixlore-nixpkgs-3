@@ -1,25 +1,43 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UIDs are not assigned for all service module users
-Date: Thu, 02 May 2019 20:57:42 +0000
-Message-ID: <60732.c488829636@nixpkgs.nixlore.dev>
-In-Reply-To: <60732@nixpkgs.nixlore.dev>
-References: <60732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] light: support brightness control keys
+Date: Thu, 02 May 2019 21:07:24 +0000
+Message-ID: <60804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60732#issuecomment-488829636
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60804
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some time now I've started telling people to stop giving static uid's to users, because it's not needed anymore. NixOS can choose uid's on its own, while reusing previously deleted users uid's since https://github.com/NixOS/nixpkgs/commit/a57bcd38b49. There are only very few cases where it makes sense for a service to have a static uid, such as in multi-machine services that need matching uid's on their files or whatever.
+###### Motivation for this change
 
-If you look at the file that assigns static uid, you'll notice this comment here: https://github.com/NixOS/nixpkgs/blob/bd941433d052f336ccde6b20c8a722abda3fb78f/nixos/modules/misc/ids.nix#L340-L343
+`light` is a great program for managing display brightness. This pull request maps the brightness control keys in keyboards to commands for `light`. There are a few reasons:
 
-This means, we have about 85 uid's left in that range! Over the past years, people have been adding static uid's in this file, almost completely filling up our reserved range from 0-400, see https://github.com/NixOS/nixpkgs/blob/bd941433d052f336ccde6b20c8a722abda3fb78f/nixos/modules/programs/shadow.nix#L13-L16
+- Minimalistic desktop environments (e.g., i3) don't have built-in configuration for the keys. This configuration works for those without any need for configuration on the desktop/window manager side.
 
-Yes, we might be able to extend the ranges, but that's ugly and only temporarily solves the problem.
+- As far as I understand, KDE/GNOME/etc do handle the brightness keys, but then the brightness keys don't work in non-X ttys. This configuration makes the buttons work also in non-X ttys.
 
-I think there's two things we could do improve this situation:
-- Make the user/group modification script error out when there's a conflict.
-- Reserve different ranges of uid's for `uid = null` and `uid = <number>` in non-nixpkgs code. So perhaps uid's in the range 1000-20000 could be used by `uid = <number>`, so the user is free to choose any of those without fear of conflict, because `uid = null` will only give out uid's above 20000.
+- At least KDE has a "bug" that the brightness can be put to zero which causes the display to go totally black. In my opinion, the screen brightness shouldn't be allowed to go that low, because there are separate buttons/actions to turn on/off the display. So, this configuration uses a minimum brightness of 0.1 to avoid this issue.
+
+This configuration is similar to `sound.mediaKeys`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60804
+base-commit: cb57a83355ee93eb23c0c83981108434aff67421
