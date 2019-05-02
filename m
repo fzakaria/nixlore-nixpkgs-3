@@ -1,21 +1,29 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
-Date: Thu, 02 May 2019 00:25:42 +0000
-Message-ID: <60661.rc280261825@nixpkgs.nixlore.dev>
-In-Reply-To: <60661.rc280252164@nixpkgs.nixlore.dev>
-References: <60661@nixpkgs.nixlore.dev> <60661.rc280252164@nixpkgs.nixlore.dev>
+Subject: Re: Error setting facl: Operation not permitted returned trying to USB redirect in GNOME Boxes
+Date: Thu, 02 May 2019 00:35:58 +0000
+Message-ID: <60594.c488520791@nixpkgs.nixlore.dev>
+In-Reply-To: <60594@nixpkgs.nixlore.dev>
+References: <60594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#discussion_r280261825
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60594#issuecomment-488520791
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
-> @@ -0,0 +1,45 @@
-> +{ stdenv, fetchFromGitHub, cairo, cmake, libxkbcommon
-> +, pango, fribidi, harfbuzz, pcre, pkgconfig
-> +, ncursesSupport ? true, ncurses ? null
+The process outlined in that comment just needs to be turned into a module as mentioned in https://github.com/NixOS/nixpkgs/issues/39618
 
-my first comment was aimed at the `? null` bit and not the `ncursesSupport` bit if that wasn't clear as I'm not sure what you mean
+For people who want to use this now, they just need
+```
+environment.systemPackages = [ pkgs.spice-gtk ];
+security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
+```
+
+If they're using polkit.
+
+If not they'll have to do what's outlined in https://github.com/NixOS/nixpkgs/blob/3e950d584c8186239809e4d101e70e083ea9e9e0/pkgs/development/libraries/spice-gtk/default.nix#L17
+
+> Is there any ETA to a fix for this?
+
+Not really. Usually someone has to lead and correct the issue for themselves in cases like this.
