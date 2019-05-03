@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] add patchwork
-Date: Fri, 03 May 2019 11:10:15 +0000
-Message-ID: <59111.rc280736721@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2019 11:26:20 +0000
+Message-ID: <59111.rc280740114@nixpkgs.nixlore.dev>
 In-Reply-To: <59111.rc280532447@nixpkgs.nixlore.dev>
 References: <59111@nixpkgs.nixlore.dev> <59111.rc280532447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280736721
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280740114
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ thedavidmeister ];
 > +    platforms = [ "x86_64-linux" ];
 
-I would try with the most general possible and see if Hydra/ofBorg tests fail, and then shrink the scope if they do.
-
-Not sure this is the correct approach and maybe `with platforms; [ linux darwin ]` is enough.
+Looking at https://github.com/ssbc/patchwork/releases/, upstream only publishes x86_64 appimages. So if we don't compile from source, this will only work on "x86_64-linux".
