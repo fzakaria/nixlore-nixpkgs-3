@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 5.7.4 -> 5.7.5
-Date: Fri, 03 May 2019 12:00:23 +0000
-Message-ID: <60817.merged.1556884823@nixpkgs.nixlore.dev>
-In-Reply-To: <60817@nixpkgs.nixlore.dev>
-References: <60817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
+Date: Fri, 03 May 2019 12:01:08 +0000
+Message-ID: <60661.c489072205@nixpkgs.nixlore.dev>
+In-Reply-To: <60661@nixpkgs.nixlore.dev>
+References: <60661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60817
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#issuecomment-489072205
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c506060fd8de25243af245208a348b6833a08c8.
+Fair enough, It doesn't matter anyway I guess
