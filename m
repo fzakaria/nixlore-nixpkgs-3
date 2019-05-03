@@ -1,27 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Mon, 29 Apr 2019 16:59:34 +0000
-Message-ID: <44086.rc279450563@nixpkgs.nixlore.dev>
-In-Reply-To: <44086.rc279433469@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev> <44086.rc279433469@nixpkgs.nixlore.dev>
+Subject: Re: perf can't find docs
+Date: Fri, 03 May 2019 19:59:31 +0000
+Message-ID: <44393.c489221726@nixpkgs.nixlore.dev>
+In-Reply-To: <44393@nixpkgs.nixlore.dev>
+References: <44393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r279450563
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44393#issuecomment-489221726
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -18,17 +18,13 @@ let
-> [...]
->  {
->    options.services.paperless = {
-> -    enable = mkOption {
-> -      type = lib.types.bool;
-> -      default = false;
-> -      description = ''
-> -        Enable Paperless.
-> +    enable = mkEnableOption ''
-
-Alright, ditched it.
+This can be closed now, as 19.03 is out and this should be fixed. Please reopen if not.
