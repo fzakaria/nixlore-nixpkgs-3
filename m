@@ -1,37 +1,39 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gnome3.epiphany: 3.32.1.2 -> 3.32.2
-Date: Fri, 03 May 2019 23:38:24 +0000
-Message-ID: <60899.patch.b0d936025340@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gnome3.gnome-contacts: 3.32 -> 3.32.1
+Date: Fri, 03 May 2019 23:38:25 +0000
+Message-ID: <60899.patch.9457bc735ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <60899@nixpkgs.nixlore.dev>
 References: <60899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60899/commits/b0d93602534008d69d5e2d7b8fd6fcf57826f4a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60899/commits/9457bc735ac27b08f000008330f2fde130144e91
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/epiphany/blob/3.32.2/NEWS
+https://gitlab.gnome.org/GNOME/gnome-contacts/blob/3.32.1/data/org.gnome.Contacts.appdata.xml.in
 ---
- pkgs/desktops/gnome-3/core/epiphany/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-index 9abfd31b37d5..641cfa5236fd 100644
---- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+index 099bfebd9bbf..a405ca0f8082 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+@@ -5,13 +5,13 @@
+ , vala, meson, ninja, libhandy, gsettings-desktop-schemas }:
  
- stdenv.mkDerivation rec {
-   name = "epiphany-${version}";
--  version = "3.32.1.2";
-+  version = "3.32.2";
+ let
+-  version = "3.32";
++  version = "3.32.1";
+ in stdenv.mkDerivation rec {
+   name = "gnome-contacts-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/epiphany/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1gi6g519i0dldwa8bmp047j9mdf8k0asr3ja2m593dy8pfwlya58";
-+    sha256 = "1yhc8hpylj7i2i15nrbjldhi38xpz7pdwjdj7b358dxsxaghvrwa";
+     url = "mirror://gnome/sources/gnome-contacts/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "12vr75d5akhs0fzmjg6j21jrrlr8njdrf9dwhw94k8p73y1gjjgw";
++    sha256 = "17g1gh8yj58cfpdx69h2szivlbjgvv982kmhnkkh0i5bwj0zs2yy";
    };
  
-   # Tests need an X display
+   propagatedUserEnvPkgs = [ evolution-data-server ];
