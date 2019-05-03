@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 67: libsass-3.5.5: 4 advisories
-Date: Fri, 03 May 2019 05:56:34 +0000
-Message-ID: <60842.c488951922@nixpkgs.nixlore.dev>
-In-Reply-To: <60842@nixpkgs.nixlore.dev>
-References: <60842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: Drop package and module and refer to jellyfin
+Date: Fri, 03 May 2019 05:58:31 +0000
+Message-ID: <60630.merged.1556863111@nixpkgs.nixlore.dev>
+In-Reply-To: <60630@nixpkgs.nixlore.dev>
+References: <60630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60842#issuecomment-488951922
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60630
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #60840, #52973, #58266, #54804, #53571. libsass did not have a new release when we checked last time.
+Merged into master as 6698c37fe1301bd7c80697a1f9fba200d0bc593f.
