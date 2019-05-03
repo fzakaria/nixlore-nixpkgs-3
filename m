@@ -1,27 +1,40 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppl-address-book: delete
-Date: Fri, 03 May 2019 10:50:41 +0000
-Message-ID: <60795.rc280732573@nixpkgs.nixlore.dev>
-In-Reply-To: <60795@nixpkgs.nixlore.dev>
-References: <60795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc9: init at 9.1.0 (released today)
+Date: Fri, 03 May 2019 10:52:09 +0000
+Message-ID: <60860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60795#discussion_r280732573
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60860
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -491,6 +491,13 @@ in
-> [...]
->    };
->  
-> +  vpim = attrs: {
-> +    dontBuild = false;
-> +    postPatch = ''
-> +      sed 1i'# encoding: ISO-8859-1' -i lib/vpim/vcard.rb
-> +    '';
-> +  };
+It's just a trivial copy of whole gcc8 stuff, only with changed version string and hash.
 
-can you introduce this in another commit or PR? My future self would be confused in finding an addition like that in a deletion commit
+###### Motivation for this change
+
+https://gcc.gnu.org/gcc-9/changes.html
+I see nothing relevant to packaging in the changes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of **some** binary files (usually in `./result/bin/`)
+  [A small project](https://knot-resolver.cz) built fine with the resulting compiler.
+- [ ] _I'll post below._ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] N/A Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+/cc maintainer @Synthetica9.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60860
+base-commit: 9a0596ee9738d8e23f9b8d628604c3a6c2517613
