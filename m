@@ -1,63 +1,48 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nukeReferences: fix for store paths with special characters
-Date: Fri, 03 May 2019 17:12:58 +0000
-Message-ID: <60877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nukeReferences: fix for store paths with special characters (like '+' or '.')
+Date: Fri, 03 May 2019 17:12:59 +0000
+Message-ID: <60877.patch.fdada4a45fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <60877@nixpkgs.nixlore.dev>
+References: <60877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60877/commits/fdada4a45fcf8905b61448094f4de388a89fb444
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm running nix with store directory in a custom path containing a '+' character. This prevents nukeReferences from working properly because some characters in the path get interpreted as a regular expression special characters. Broken nukeReferences will prevent `python3` from building on my setup because it requires `disallowedReferences = [ openssl.dev ];`.
-
-The proposed fix implements escaping of the special characters in the store path.
-
-###### Things done
-
-Tested with
-```nix
-with import <nixpkgs> {};
-
-stdenvNoCC.mkDerivation {
-  name = "nuke-refs-test";
-
-  nativeBuildInputs = [ nukeReferences ];
-
-  buildCommand = ''
-    cat > $out <<EOF
-    out: $out
-    openssl: ${openssl}
-    python: ${python}
-    EOF
-    nuke-refs -e ${openssl} $out
-    echo
-    echo "> Only out and python should be nuked:"
-    cat "$out"
-
-    echo
-    echo "> This should fail:"
-    nuke-refs -e /not/a/path $out
-  '';
-}
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This introduces extra escaping for $NIX_STORE that gets interpolated
+into a PCRE. The escaping is performed using a standard Perl function
+"quotemeta" (see "perldoc -f quotemeta" for reference). The same value
+is also used in sed regex which uses POSIX basic regular expressions
+instead of PCRE, so it needs fewer characters to be escaped. It should
+not cause much problem to not change sed invocation, but I replace it
+with equivalent Perl expression (actually the behavior is changed to not
+output a newline character after the matched output).
 ---
+ pkgs/build-support/nuke-references/builder.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60877
-base-commit: 56b560942c7b567b1e3d6c48cce0e5891f4e72e6
+diff --git a/pkgs/build-support/nuke-references/builder.sh b/pkgs/build-support/nuke-references/builder.sh
+index 02eac664d437..7da322032185 100644
+--- a/pkgs/build-support/nuke-references/builder.sh
++++ b/pkgs/build-support/nuke-references/builder.sh
+@@ -7,7 +7,7 @@ cat > $out/bin/nuke-refs <<EOF
+ excludes=""
+ while getopts e: o; do
+     case "\$o" in
+-        e) storeId=\$(echo "\$OPTARG" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")
++        e) storeId=\$(echo "\$OPTARG" | $perl/bin/perl -ne "print \"\\\$1\" if m|^\Q$NIX_STORE\E/([a-z0-9]{32})-.*|")
+            if [ -z "\$storeId" ]; then
+                echo "-e argument must be a Nix store path"
+                exit 1
+@@ -20,7 +20,7 @@ shift \$((\$OPTIND-1))
+ 
+ for i in "\$@"; do
+     if test ! -L "\$i" -a -f "\$i"; then
+-        cat "\$i" | $perl/bin/perl -pe "s|$NIX_STORE/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
++        cat "\$i" | $perl/bin/perl -pe "s|\Q$NIX_STORE\E/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
+         if test -x "\$i"; then chmod +x "\$i.tmp"; fi
+         mv "\$i.tmp" "\$i"
+     fi
