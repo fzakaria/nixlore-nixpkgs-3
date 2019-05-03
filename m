@@ -1,39 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Mark some bad platforms
-Date: Fri, 03 May 2019 01:32:27 +0000
-Message-ID: <60828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] valgrind: mark broken platforms
+Date: Fri, 03 May 2019 01:32:28 +0000
+Message-ID: <60828.patch.4a9188a0b77b@nixpkgs.nixlore.dev>
+In-Reply-To: <60828@nixpkgs.nixlore.dev>
+References: <60828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60828/commits/4a9188a0b77bf923143e70ddd5c0ecae219053d5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marks broken platforms for:
-
-- valgrind
-- kexectools
-- libseccomp
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+taken from http://valgrind.org/info/platforms.html
 ---
+ pkgs/development/tools/analysis/valgrind/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60828
-base-commit: 0d2b66dff20609e9d8888558def28a173aa85099
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index 78f40913eb5f..88a53a7667ed 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -91,5 +91,11 @@ stdenv.mkDerivation rec {
+ 
+     maintainers = [ stdenv.lib.maintainers.eelco ];
+     platforms = stdenv.lib.platforms.unix;
++    badPlatforms = [
++      "armv5tel-linux" "armv6l-linux" "armv6m-linux"
++      "sparc-linux" "sparc64-linux"
++      "riscv32-linux" "riscv64-linux"
++      "alpha-linux"
++    ];
+   };
+ }
