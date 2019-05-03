@@ -1,12 +1,12 @@
 From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
-Date: Fri, 03 May 2019 23:34:38 +0000
-Message-ID: <60646.rc280956019@nixpkgs.nixlore.dev>
-In-Reply-To: <60646.patch.f9c90eb1f64b@nixpkgs.nixlore.dev>
-References: <60646@nixpkgs.nixlore.dev> <60646.patch.f9c90eb1f64b@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2019 23:36:50 +0000
+Message-ID: <60646.rc280956303@nixpkgs.nixlore.dev>
+In-Reply-To: <60646.rc280956019@nixpkgs.nixlore.dev>
+References: <60646@nixpkgs.nixlore.dev> <60646.rc280956019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#discussion_r280956019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#discussion_r280956303
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Filesystem access
 > +        ProtectSystem = "strict";
 
-This will break existing cache setups, including mine. I keep my cache in a folder under `/var/cache` (for no particular technical reason, but because it seemed like the proper place). One solution is to set `CacheDirectory="nginx"` and make users either place their caches in `/var/cache/nginx` or add another `CacheDirectory` to the service themselves. That seems better than putting caches in the state directory.
+I usually use socket files in `/var/run` to communicate with services that I am reverse proxying with nginx and I believe this will break this functionality.
