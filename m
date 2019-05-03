@@ -1,35 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccid: set platforms to unix
-Date: Fri, 03 May 2019 16:29:41 +0000
-Message-ID: <60871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccid: set platforms to unix
+Date: Fri, 03 May 2019 16:29:42 +0000
+Message-ID: <60871.patch.f51a9652f881@nixpkgs.nixlore.dev>
+In-Reply-To: <60871@nixpkgs.nixlore.dev>
+References: <60871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60871/commits/f51a9652f881b1f65c55c62c50f068862a3f9817
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Upstream supports Linux, macOS and various Unixes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ccid/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60871
-base-commit: d416b263cfa63d1b837b24421bc3dd5150fb8200
+diff --git a/pkgs/tools/security/ccid/default.nix b/pkgs/tools/security/ccid/default.nix
+index c5a0de0c75f6..6fbcffdae290 100644
+--- a/pkgs/tools/security/ccid/default.nix
++++ b/pkgs/tools/security/ccid/default.nix
+@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
+     description = "ccid drivers for pcsclite";
+     homepage = https://ccid.apdu.fr/;
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
