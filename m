@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: 0.3.5.7 -> 0.4.0.5
-Date: Fri, 03 May 2019 07:03:12 +0000
-Message-ID: <60847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.3.5.7 -> 0.4.0.5
+Date: Fri, 03 May 2019 07:03:13 +0000
+Message-ID: <60847.patch.0d5e0da42dca@nixpkgs.nixlore.dev>
+In-Reply-To: <60847@nixpkgs.nixlore.dev>
+References: <60847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60847/commits/0d5e0da42dcaeb6b8b88ae0dda15f5f013795e54
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-First stable release of 4.0.x series!
-
 https://gitweb.torproject.org/tor.git/plain/ChangeLog?h=tor-0.4.0.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/tor/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60847
-base-commit: f58482658eabf7d695f45904ecbc5f49c19fef98
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index 1bda80dab454..b3b71a16eb88 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -14,11 +14,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "tor-0.3.5.7";
++  pname = "tor";
++  version = "0.4.0.5";
+ 
+   src = fetchurl {
+-    url = "https://dist.torproject.org/${name}.tar.gz";
+-    sha256 = "17l31p58rsd30w4b6r4d8pbr84z3y7awahvjxbpmnlxc47y8f20v";
++    url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
++    sha256 = "0vk9j3ybz5dwwbmqrdj1bjcsxy76pc8frmfvflkdzwfkvkqcp8mm";
+   };
+ 
+   outputs = [ "out" "geoip" ];
