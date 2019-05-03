@@ -1,17 +1,15 @@
 From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solc: 0.5.7 -> 0.5.8
-Date: Fri, 03 May 2019 20:44:47 +0000
-Message-ID: <60539.c489233978@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2019 20:45:36 +0000
+Message-ID: <60539.c489234209@nixpkgs.nixlore.dev>
 In-Reply-To: <60539@nixpkgs.nixlore.dev>
 References: <60539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60539#issuecomment-489233978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60539#issuecomment-489234209
 X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically I focus on stack build with nix integration for experimental features.
-
-Thank you for your work @sifmelcara.
+@GrahamcOfBorg build solc
