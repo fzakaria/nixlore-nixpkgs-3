@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to reset password from Spotify app
-Date: Fri, 03 May 2019 08:06:16 +0000
-Message-ID: <60306.c488996845@nixpkgs.nixlore.dev>
-In-Reply-To: <60306@nixpkgs.nixlore.dev>
-References: <60306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
+Date: Fri, 03 May 2019 08:17:44 +0000
+Message-ID: <60228.c489001721@nixpkgs.nixlore.dev>
+In-Reply-To: <60228@nixpkgs.nixlore.dev>
+References: <60228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60306#issuecomment-488996845
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#issuecomment-489001721
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some bug with spotify for linux that makes some buttons inaccessible by mouse. The dropdown menu that gives access to settings is affected by this. That might also cause this issue, although I haven't tested it.
-
-One workaround is to instead navigate by keyboard: Highlight the button using the arrow keys, then press enter. There is already an issue somewhere that mentions the workaround, but I can't find it right now.
+Switched to `fetchFromGitHub` to get the latest release. Yet not sure how to test this :confused: I can't see the tests on pysnooper build when I try, since there is no way to say "force rebuild" on nix-shell or nix-build as far as I can find.
