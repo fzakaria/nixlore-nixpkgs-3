@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skypeforlinux: 8.42.76.54 -> 8.44.0.40
-Date: Fri, 03 May 2019 23:40:46 +0000
-Message-ID: <60862.merged.1556926846@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2019 23:40:58 +0000
+Message-ID: <60862.c489271631@nixpkgs.nixlore.dev>
 In-Reply-To: <60862@nixpkgs.nixlore.dev>
 References: <60862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60862#issuecomment-489271631
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 257bdb3a9a58ba105c1603f41a8c7342c4182185.
+Thanks for updating this @lightbulbjim
