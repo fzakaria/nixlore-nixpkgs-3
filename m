@@ -1,33 +1,37 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [19.03] php: 7.1.27 -> 7.1.29, 7.2.16 -> 7.2.18, 7.3.3 -> 7.3.5
-Date: Fri, 03 May 2019 17:42:58 +0000
-Message-ID: <60881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] php71: 7.1.27 -> 7.1.28
+Date: Fri, 03 May 2019 17:42:59 +0000
+Message-ID: <60881.patch.a42f3e833877@nixpkgs.nixlore.dev>
+In-Reply-To: <60881@nixpkgs.nixlore.dev>
+References: <60881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60881/commits/a42f3e833877d05658cfec408f6b6a4808bbd3af
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+security release:
+https://www.php.net/archive/2019.php#id2019-04-04-3
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b8446dcc57e0fb4d2eae3becd9c51ad77bcba0de)
 ---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60881
-base-commit: 959b5a13b9d7f71586ded5e15c8069b75c9e9008
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 46832f02e726..9394f429dc83 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -248,8 +248,8 @@ let
+ 
+ in {
+   php71 = generic {
+-    version = "7.1.27";
+-    sha256 = "0jzcyilvdy05w30vz5ln46lqm9hi36h5bibiwhl1b4a1179yrmys";
++    version = "7.1.28";
++    sha256 = "1jal5kr3h9krgb4x46l7wg9czfiigax6vni6cagfdi8zzqrqg7kk";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = optional stdenv.isDarwin ./php71-darwin-isfinite.patch;
