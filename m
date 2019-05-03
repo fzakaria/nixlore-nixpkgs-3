@@ -1,37 +1,75 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krunner-pass: fix the build
-Date: Fri, 03 May 2019 01:45:21 +0000
-Message-ID: <60829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krunner-pass: fix the build
+Date: Fri, 03 May 2019 01:45:22 +0000
+Message-ID: <60829.patch.bcff2e14e1b3@nixpkgs.nixlore.dev>
+In-Reply-To: <60829@nixpkgs.nixlore.dev>
+References: <60829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60829/commits/bcff2e14e1b3470e922ca6cf58bab179cf7607ac
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #59355
-
-Cc: @seqizz @worldofpeace
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/krunner-pass/default.nix | 29 ++++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60829
-base-commit: f58482658eabf7d695f45904ecbc5f49c19fef98
+diff --git a/pkgs/tools/security/krunner-pass/default.nix b/pkgs/tools/security/krunner-pass/default.nix
+index dac6df56a796..57174148160d 100644
+--- a/pkgs/tools/security/krunner-pass/default.nix
++++ b/pkgs/tools/security/krunner-pass/default.nix
+@@ -1,15 +1,10 @@
+-{ mkDerivation, stdenv,
+-  fetchFromGitHub,
+-  cmake, extra-cmake-modules, gnumake,
++{ mkDerivation, lib, fetchFromGitHub, fetchpatch, cmake, extra-cmake-modules
++, kauth, krunner
++, pass, pass-otp ? null }:
+ 
+-  pass, pass-otp ? null, krunner,
+-}:
+-let
++mkDerivation rec {
+   pname = "krunner-pass";
+   version = "1.3.0";
+-in
+-mkDerivation rec {
+-  name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "akermu";
+@@ -19,22 +14,26 @@ mkDerivation rec {
+   };
+ 
+   buildInputs  = [
+-    pass
+-    pass-otp
+-    krunner
++    kauth krunner
++    pass pass-otp
+   ];
+ 
+-  nativeBuildInputs = [cmake extra-cmake-modules gnumake];
++  nativeBuildInputs = [ cmake extra-cmake-modules ];
+ 
+   patches = [
++    (fetchpatch {
++      url = https://github.com/peterhoeg/krunner-pass/commit/be2695f4ae74b0cccec8294defcc92758583d96b.patch;
++      sha256 = "098dqnal57994p51p2srfzg4lgcd6ybp29h037llr9cdv02hdxvl";
++      name = "fix_build.patch";
++    })
+     ./pass-path.patch
+   ];
+ 
+   CXXFLAGS = [
+-    ''-DNIXPKGS_PASS=\"${stdenv.lib.getBin pass}/bin/pass\"''
++    ''-DNIXPKGS_PASS=\"${lib.getBin pass}/bin/pass\"''
+   ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Integrates krunner with pass the unix standard password manager (https://www.passwordstore.org/)";
+     homepage = https://github.com/akermu/krunner-pass;
+     license = licenses.gpl3;
