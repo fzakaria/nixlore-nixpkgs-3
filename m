@@ -1,15 +1,15 @@
-From: "neirenoir" <neirenoir@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan applications no longer work
-Date: Thu, 02 May 2019 22:41:40 +0000
-Message-ID: <57770.c488858019@nixpkgs.nixlore.dev>
-In-Reply-To: <57770@nixpkgs.nixlore.dev>
-References: <57770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] spotify: 1.0.96.181.gf6bc1b6b-12 -> 1.1.5.153.gf614956d-16
+Date: Fri, 03 May 2019 08:23:32 +0000
+Message-ID: <57800.c489003890@nixpkgs.nixlore.dev>
+In-Reply-To: <57800@nixpkgs.nixlore.dev>
+References: <57800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57770#issuecomment-488858019
-X-GitHub-Login: neirenoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57800#issuecomment-489003890
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ikervagyok Did you set the `-vulkan` parameter in `Dota 2`'s launch parameters? This is done by right-clicking on top of its entry in the Steam library, then going `Properties > General tab > Set launch options...`, and adding `-vulkan` to the dialog that pops up.
+1.1.5 is out (I feel like they use dice to determine their version numbers). Unfortunately it doesn't fix the issue. There is a [workaround](https://community.spotify.com/t5/Desktop-Linux/1-0-98-1-1-0-Crash-when-using-ALSA/m-p/4739587/highlight/true#M18051) using pulseaudio emulation for alsa which we may want to adapt if this remains unfixed much longer.
