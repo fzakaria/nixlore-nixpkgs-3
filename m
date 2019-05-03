@@ -1,36 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] biber: Fix eval
-Date: Fri, 03 May 2019 17:49:36 +0000
-Message-ID: <60883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] biber: Fix eval
+Date: Fri, 03 May 2019 17:49:37 +0000
+Message-ID: <60883.patch.04eddeb9696a@nixpkgs.nixlore.dev>
+In-Reply-To: <60883@nixpkgs.nixlore.dev>
+References: <60883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60883/commits/04eddeb9696aa3864808d30b794da49b01940225
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Remove UnicodeCollate dependency, which is part of Perl 5.28 and does not exist separately anymore.
+Remove UnicodeCollate dependency, which is part of Perl 5.28 and
+does not exist separately anymore.
 
-Add PerlIO::utf8_strict, which lack thereof Biber complains about during build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add PerlIO::utf8_strict, which lack thereof Biber complains about
+during build.
 ---
+ pkgs/tools/typesetting/biber/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60883
-base-commit: a602026454a0dd9ede658e4c75e251a21a0aa3aa
+diff --git a/pkgs/tools/typesetting/biber/default.nix b/pkgs/tools/typesetting/biber/default.nix
+index 4556bd8b639e..4b7d19b790dc 100644
+--- a/pkgs/tools/typesetting/biber/default.nix
++++ b/pkgs/tools/typesetting/biber/default.nix
+@@ -19,10 +19,7 @@ perlPackages.buildPerlModule rec {
+     UnicodeLineBreak URI XMLLibXMLSimple XMLLibXSLT XMLWriter
+     ClassAccessor TextCSV TextCSV_XS TextRoman DataUniqid LinguaTranslit SortKey
+     TestDifferences
+-  ];
+-
+-  checkInputs = with perlPackages; [
+-    UnicodeCollate
++    PerlIOutf8_strict
+   ];
+ 
+   meta = with stdenv.lib; {
