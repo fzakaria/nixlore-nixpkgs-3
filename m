@@ -1,15 +1,21 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
-Date: Thu, 02 May 2019 15:15:24 +0000
-Message-ID: <21166.c488713695@nixpkgs.nixlore.dev>
-In-Reply-To: <21166@nixpkgs.nixlore.dev>
-References: <21166@nixpkgs.nixlore.dev>
+Subject: Re: languagetool: desn't work with language other than english.
+Date: Fri, 03 May 2019 02:02:00 +0000
+Message-ID: <21283.c488892068@nixpkgs.nixlore.dev>
+In-Reply-To: <21283@nixpkgs.nixlore.dev>
+References: <21283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-488713695
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21283#issuecomment-488892068
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Any updates on this?
+`unstable.hunspellWithDicts [ unstable.hunspellDicts.en-us ];` still breaks on "isn't":
+```
+Hunspell 1.7.0
+isn't
+& isn 9 0: sin, ins, ism, is, in, inn, ion, isl, is n
+*
+```
