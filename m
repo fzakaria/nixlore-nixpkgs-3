@@ -1,15 +1,28 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.5.7 -> 0.5.8
-Date: Fri, 03 May 2019 11:18:50 +0000
-Message-ID: <60539.c489062975@nixpkgs.nixlore.dev>
-In-Reply-To: <60539@nixpkgs.nixlore.dev>
-References: <60539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 0.91.4 -> 0.92.2
+Date: Fri, 03 May 2019 12:23:53 +0000
+Message-ID: <60217.c489077471@nixpkgs.nixlore.dev>
+In-Reply-To: <60217@nixpkgs.nixlore.dev>
+References: <60217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60539#issuecomment-489062975
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60217#issuecomment-489077471
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my personal opinion linking is better than process spawning. Ok, if you want - do it. I’ll rewrite compiler module in the future.
+I ve tried to add:
+
+```
+sensor = [ {                   
+      platform = "darksky";         
+      api_key = "APIKEY";
+      monitored_conditions = [                                                
+        "temperature"  
+        "humidity"  
+      ]; 
+    } ]; 
+```
+
+but didnt install dependent packages (python-forecastio).
