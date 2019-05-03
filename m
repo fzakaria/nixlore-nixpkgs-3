@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_beta: stable -> 430.09
-Date: Fri, 03 May 2019 20:33:04 +0000
-Message-ID: <60121.merged.1556915584@nixpkgs.nixlore.dev>
-In-Reply-To: <60121@nixpkgs.nixlore.dev>
-References: <60121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.5.7 -> 0.5.8
+Date: Fri, 03 May 2019 20:44:47 +0000
+Message-ID: <60539.c489233978@nixpkgs.nixlore.dev>
+In-Reply-To: <60539@nixpkgs.nixlore.dev>
+References: <60539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60121
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60539#issuecomment-489233978
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f60936d14dedd437fc6574f5616b07fddc4058e9.
+Basically I focus on stack build with nix integration for experimental features.
+
+Thank you for your work @sifmelcara.
