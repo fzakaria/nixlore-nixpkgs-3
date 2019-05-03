@@ -1,30 +1,15 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android-Studio cannot GPG sign
-Date: Fri, 03 May 2019 07:31:07 +0000
-Message-ID: <60433.c488984780@nixpkgs.nixlore.dev>
-In-Reply-To: <60433@nixpkgs.nixlore.dev>
-References: <60433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] pythonPackages.pysonos: init at 0.0.11
+Date: Fri, 03 May 2019 07:42:08 +0000
+Message-ID: <60366.c488989082@nixpkgs.nixlore.dev>
+In-Reply-To: <60366@nixpkgs.nixlore.dev>
+References: <60366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60433#issuecomment-488984780
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60366#issuecomment-488989082
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tip. I started to look at the differences but didn't get
-very far. I might look at supplying a patch.
-
-On Thu, 2 May 2019, 22:28 Tad Fisher, <notifications@github.com> wrote:
-
-> Android Studio runs in an FHS environment, and IDEA doesn't. The
-> derivation needs gpg in its inputs in order to run it within the FHS env.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/60433#issuecomment-488838629>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ACXCXNQAG5XJTLXDL2AAUDLPTNMG7ANCNFSM4HJF53TA>
-> .
->
+Please delete this. I mess it.
