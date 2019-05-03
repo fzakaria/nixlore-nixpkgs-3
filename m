@@ -1,35 +1,36 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@xing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gem-config: add vpim
-Date: Fri, 03 May 2019 16:50:32 +0000
-Message-ID: <60874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gem-config: add vpim
+Date: Fri, 03 May 2019 16:50:33 +0000
+Message-ID: <60874.patch.07b43d5877ca@nixpkgs.nixlore.dev>
+In-Reply-To: <60874@nixpkgs.nixlore.dev>
+References: <60874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60874/commits/07b43d5877ca8c9a1be3aad44447b58d420d83ee
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Small patch to get vpim gem to work on modern Ruby.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60874
-base-commit: d30caa956a227e2564da122ab9d987d51265bc93
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index f9f1addd4c31..c2df319a1016 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -507,6 +507,13 @@ in
+         '';
+   };
+ 
++  vpim = attrs: {
++    dontBuild = false;
++    postPatch = ''
++      sed 1i'# encoding: ISO-8859-1' -i lib/vpim/vcard.rb
++    '';
++  };
++
+   uuid4r = attrs: {
+     buildInputs = [ which libossp_uuid ];
+   };
