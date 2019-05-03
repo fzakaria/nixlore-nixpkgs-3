@@ -1,35 +1,52 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Chris Rendle-Short" <chris@killred.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skypeforlinux: 8.42.76.54 -> 8.44.0.40
-Date: Fri, 03 May 2019 11:01:54 +0000
-Message-ID: <60862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skypeforlinux: 8.42.76.54 -> 8.44.0.40
+Date: Fri, 03 May 2019 11:01:55 +0000
+Message-ID: <60862.patch.b5770c0f772c@nixpkgs.nixlore.dev>
+In-Reply-To: <60862@nixpkgs.nixlore.dev>
+References: <60862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60862/commits/b5770c0f772cbaeb80187e6c808e4014f536fbad
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to latest version.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Note that the supplied .desktop file has changed, so `postFixup` has
+been tweaked accordingly.
 ---
+ .../instant-messengers/skypeforlinux/default.nix           | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60862
-base-commit: edc032b56e05337c93acc0ed3b619fca03035614
+diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+index 883258f71b1d..71deacecea0e 100644
+--- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+@@ -7,7 +7,7 @@ let
+ 
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.42.76.54";
++  version = "8.44.0.40";
+ 
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -58,7 +58,7 @@ let
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb";
+-        sha256 = "1r2wkaa4ss6b8289db3p012nlhvljbx57hp7jc9n0mp19yphd07l";
++        sha256 = "08b5nfx1c8czx5nga3zlg60rxnyg2iy627vnaq8cf9dv620vbrw8";
+       }
+     else
+       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+@@ -99,8 +99,7 @@ in stdenv.mkDerivation {
+ 
+     # Fix the desktop link
+     substituteInPlace $out/share/applications/skypeforlinux.desktop \
+-      --replace /usr/bin/ $out/bin/ \
+-      --replace /usr/share/ $out/share/
++      --replace /usr/bin/ $out/bin/
+   '';
+ 
+   meta = with stdenv.lib; {
