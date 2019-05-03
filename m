@@ -1,18 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: viu
-Date: Fri, 03 May 2019 02:32:18 +0000
-Message-ID: <60831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.18.1 -> 1.18.2
+Date: Fri, 03 May 2019 02:43:17 +0000
+Message-ID: <60792.c488902917@nixpkgs.nixlore.dev>
+In-Reply-To: <60792@nixpkgs.nixlore.dev>
+References: <60792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60831
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60792#issuecomment-488902917
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"command-line application to view images from the terminal written in Rust" https://github.com/atanunq/viu
-
-I tested it and it seems to be good and useful.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60831
+@GrahamcOfBorg build rustup
