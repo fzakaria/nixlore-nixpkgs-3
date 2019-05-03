@@ -1,15 +1,27 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-cash: enable tests
-Date: Fri, 03 May 2019 08:43:08 +0000
-Message-ID: <60816.merged.1556872988@nixpkgs.nixlore.dev>
-In-Reply-To: <60816@nixpkgs.nixlore.dev>
-References: <60816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extrace: init at 0.7
+Date: Fri, 03 May 2019 08:50:29 +0000
+Message-ID: <60851.rc280701899@nixpkgs.nixlore.dev>
+In-Reply-To: <60851.patch.73dde8e7c70a@nixpkgs.nixlore.dev>
+References: <60851@nixpkgs.nixlore.dev> <60851.patch.73dde8e7c70a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60851#discussion_r280701899
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07f53c71e8818c6cba5f32de1ebc5b00811c8f51.
+> diff --git a/pkgs/os-specific/linux/extrace/default.nix b/pkgs/os-specific/linux/extrace/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/leahneukirchen/extrace;
+> +    description = "Trace exec() calls system-wide";
+> +    license = with licenses; [ gpl2 bsd2 ];
+> +    platforms = platforms.linux;
+> +    maintainers = maintainers.leahneukirchen;
+
+shouldn't this be a list?
