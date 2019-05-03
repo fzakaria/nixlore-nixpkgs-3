@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krunner-pass: fix the build
-Date: Fri, 03 May 2019 07:51:23 +0000
-Message-ID: <60829.c488991671@nixpkgs.nixlore.dev>
-In-Reply-To: <60829@nixpkgs.nixlore.dev>
-References: <60829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdds: 1.3.1 -> 1.4.3
+Date: Fri, 03 May 2019 07:55:32 +0000
+Message-ID: <60780.merged.1556870132@nixpkgs.nixlore.dev>
+In-Reply-To: <60780@nixpkgs.nixlore.dev>
+References: <60780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60829#issuecomment-488991671
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60780
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer on patch-diff!
+Merged into master as 9dd83eb6577768da789589ff9826cd68e9b5ed0f.
