@@ -1,15 +1,36 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.42.76.54 -> 8.44.0.40
-Date: Fri, 03 May 2019 23:37:47 +0000
-Message-ID: <60862.c489271241@nixpkgs.nixlore.dev>
-In-Reply-To: <60862@nixpkgs.nixlore.dev>
-References: <60862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] GNOME apps updates
+Date: Fri, 03 May 2019 23:38:20 +0000
+Message-ID: <60899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60862#issuecomment-489271241
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60899
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good spot, updated. Everything else looks ok I believe. Thanks!
+###### Motivation for this change
+See news in commit msg's for the really trivial changes.
+
+All binaries were executed successfully on my machine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60899
+base-commit: edc032b56e05337c93acc0ed3b619fca03035614
