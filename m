@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: 0.38.0 -> 0.38.4
-Date: Fri, 03 May 2019 22:19:55 +0000
-Message-ID: <60695.c489257834@nixpkgs.nixlore.dev>
-In-Reply-To: <60695@nixpkgs.nixlore.dev>
-References: <60695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry: update patch url
+Date: Fri, 03 May 2019 22:24:01 +0000
+Message-ID: <60699.c489258704@nixpkgs.nixlore.dev>
+In-Reply-To: <60699@nixpkgs.nixlore.dev>
+References: <60699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60695#issuecomment-489257834
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60699#issuecomment-489258704
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any idea why we do not use meson here yet?
+Almost; see 0b9c4777.
