@@ -1,35 +1,32 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasm-pack: Update hash.
-Date: Fri, 03 May 2019 20:04:51 +0000
-Message-ID: <60892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-pack: Update hash.
+Date: Fri, 03 May 2019 20:04:52 +0000
+Message-ID: <60892.patch.bd78d55f5a66@nixpkgs.nixlore.dev>
+In-Reply-To: <60892@nixpkgs.nixlore.dev>
+References: <60892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60892/commits/bd78d55f5a6692ed7136c744a779e7ffb2a0a891
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The previous hash was generated on aarch64. Due to https://github.com/NixOS/nixpkgs/issues/60668 the hash is different on different platforms. I am updating to use the x86_64-linux hash to fix building on hydra.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/wasm-pack/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60892
-base-commit: 069aeee3b8d45e7730d51cdd99b095f643b02e4d
+diff --git a/pkgs/development/tools/wasm-pack/default.nix b/pkgs/development/tools/wasm-pack/default.nix
+index b2bee738344d..5827844c1b58 100644
+--- a/pkgs/development/tools/wasm-pack/default.nix
++++ b/pkgs/development/tools/wasm-pack/default.nix
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1z66m16n4r16zqmnv84a5jndr5x6mdqdq4b1wq929sablwqd2rl4";
+   };
+ 
+-  cargoSha256 = "1xdx0gjqd4zyhnp72hz88rdmgry1m7rcw2j73lh67vp08z74y54y";
++  cargoSha256 = "0hp68w5mvk725gzbmlgl8j6wa1dv2fydil7jvq0f09mzxxaqrwcs";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
