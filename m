@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tomvonclef" <tomvonclef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Thu, 02 May 2019 09:42:14 +0000
-Message-ID: <56265.c488612500@nixpkgs.nixlore.dev>
-In-Reply-To: <56265@nixpkgs.nixlore.dev>
-References: <56265@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Live media on Dell XPS 15 9570. 18.09 and 19.09pre won't boot. 17.09 boots but cannot start display manager.
+Date: Fri, 03 May 2019 16:47:23 +0000
+Message-ID: <56514.c489163218@nixpkgs.nixlore.dev>
+In-Reply-To: <56514@nixpkgs.nixlore.dev>
+References: <56514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-488612500
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56514#issuecomment-489163218
+X-GitHub-Login: tomvonclef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, can you shed some light on the exact issue that https://github.com/NixOS/systemd/commit/d046688224cfc49a584bda0415b710d90649ab52 was working around?
-
-If it is indeed cryptfiles referenced in fstab as I guessed, would adding `_netdev` to the fstab options be a viable alternative?
+I ended up putting 17.09 on my USB stick, installing that, then upgrading.
