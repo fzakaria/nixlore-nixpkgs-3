@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] thanos: init at 0.6.0 & NixOS module
-Date: Fri, 03 May 2019 04:32:31 +0000
-Message-ID: <60500.c488928028@nixpkgs.nixlore.dev>
-In-Reply-To: <60500@nixpkgs.nixlore.dev>
-References: <60500@nixpkgs.nixlore.dev>
+Subject: Re: kwin_x11 crashes when switching virtual desktop
+Date: Fri, 03 May 2019 04:54:31 +0000
+Message-ID: <60312.c488933992@nixpkgs.nixlore.dev>
+In-Reply-To: <60312@nixpkgs.nixlore.dev>
+References: <60312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60500#issuecomment-488928028
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312#issuecomment-488933992
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't like having more such huge modules in nixpkgs. Having options for every config setting has some serious downsides, check out NixOS/rfcs#42 if you haven't seen it already.
+Getting rid of ```~/.cache/kwin``` is probably enough. @jluttine, can you confirm it's OK on your side?
