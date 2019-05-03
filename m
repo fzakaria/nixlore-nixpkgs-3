@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] add patchwork
-Date: Fri, 03 May 2019 11:26:20 +0000
-Message-ID: <59111.rc280740114@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2019 11:28:32 +0000
+Message-ID: <59111.rc280740594@nixpkgs.nixlore.dev>
 In-Reply-To: <59111.rc280532447@nixpkgs.nixlore.dev>
 References: <59111@nixpkgs.nixlore.dev> <59111.rc280532447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280740114
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280740594
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ thedavidmeister ];
 > +    platforms = [ "x86_64-linux" ];
 
-Looking at https://github.com/ssbc/patchwork/releases/, upstream only publishes x86_64 appimages. So if we don't compile from source, this will only work on "x86_64-linux".
+Of course - AppImage is Linux only 🤦‍♂
