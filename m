@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pygal: fix build by forcing pytest_3
-Date: Fri, 03 May 2019 19:11:05 +0000
-Message-ID: <59431.c489208015@nixpkgs.nixlore.dev>
-In-Reply-To: <59431@nixpkgs.nixlore.dev>
-References: <59431@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Proposal: Engineering a Common "Plugin" Infrastructure
+Date: Fri, 03 May 2019 22:01:03 +0000
+Message-ID: <59344.c489253430@nixpkgs.nixlore.dev>
+In-Reply-To: <59344@nixpkgs.nixlore.dev>
+References: <59344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59431#issuecomment-489208015
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59344#issuecomment-489253430
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a `staging` rebase of this https://github.com/NixOS/nixpkgs/pull/60888
+Just noticed another item which might be of interest. `squirrel-sql` has database drivers that can be considered plugins. See `nixpkgs/pkgs/development/tools/database/squirrel-sql/default.nix` for details.
