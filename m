@@ -1,34 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kexectools: mark bad platforms
-Date: Fri, 03 May 2019 01:32:30 +0000
-Message-ID: <60828.patch.b7950c560af0@nixpkgs.nixlore.dev>
-In-Reply-To: <60828@nixpkgs.nixlore.dev>
-References: <60828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krunner-pass: fix the build
+Date: Fri, 03 May 2019 01:45:21 +0000
+Message-ID: <60829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60828/commits/b7950c560af055a87650eec265ab4bfd09144777
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60829
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kexectools/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
-index bb96e5dea576..8adb862a265f 100644
---- a/pkgs/os-specific/linux/kexectools/default.nix
-+++ b/pkgs/os-specific/linux/kexectools/default.nix
-@@ -22,7 +22,10 @@ stdenv.mkDerivation rec {
-     homepage = http://horms.net/projects/kexec/kexec-tools;
-     description = "Tools related to the kexec Linux feature";
-     platforms = platforms.linux;
-+    badPlatforms = [
-+      "riscv64-linux" "riscv32-linux"
-+      "sparc-linux" "sparc64-linux"
-+    ];
-     license = licenses.gpl2;
--    badPlatforms = platforms.riscv;
-   };
- }
+Fixes #59355
+
+Cc: @seqizz @worldofpeace
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60829
+base-commit: f58482658eabf7d695f45904ecbc5f49c19fef98
