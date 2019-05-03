@@ -1,37 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] php72: 7.2.16 -> 7.2.17
-Date: Fri, 03 May 2019 17:47:31 +0000
-Message-ID: <60882.patch.57d39230d5e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] php72: 7.2.17 -> 7.2.18
+Date: Fri, 03 May 2019 17:47:32 +0000
+Message-ID: <60882.patch.c57d980fd393@nixpkgs.nixlore.dev>
 In-Reply-To: <60882@nixpkgs.nixlore.dev>
 References: <60882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60882/commits/57d39230d5e7cad070bbb30314fae4d9dc1c4bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60882/commits/c57d980fd393093804bcaf0b8d9756eee67d0924
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security release, see announcement:
-https://www.php.net/archive/2019.php#id2019-04-04-2
-
-(cherry picked from commit 76394e36ec367b8d75cb1b4352687e3692ab2854)
+Changelog: https://www.php.net/ChangeLog-7.php#7.2.18
+(cherry picked from commit 6f3625a1c6f30a19788dbd3c444dadc1d295eb74)
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 8592ba37a4ff..1748ce2ec92b 100644
+index 1748ce2ec92b..98fd3cd1efdc 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
 @@ -235,8 +235,8 @@ in {
    };
  
    php72 = generic {
--    version = "7.2.16";
--    sha256 = "0f3zkv803banqdrhj5ixfg973fnrsvn4hcij2k6r91nmac0d22ic";
-+    version = "7.2.17";
-+    sha256 = "0xag1735q92kj8p09gyydxknisgz7h56pksr44qwnykddymi3a4i";
+-    version = "7.2.17";
+-    sha256 = "0xag1735q92kj8p09gyydxknisgz7h56pksr44qwnykddymi3a4i";
++    version = "7.2.18";
++    sha256 = "0wjb9j5slqjx1fn00ljwgy4vlxvz9a6s9677h5z20wqi5nqjf6ps";
  
      # https://bugs.php.net/bug.php?id=76826
      extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
