@@ -1,35 +1,46 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "klntsky" <klntsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [19.03] backport fixes from #59367, #60638, #60832
-Date: Fri, 03 May 2019 17:36:48 +0000
-Message-ID: <60880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pax-rs: fix missing Cargo.lock
+Date: Fri, 03 May 2019 17:36:49 +0000
+Message-ID: <60880.patch.5eee6de143f5@nixpkgs.nixlore.dev>
+In-Reply-To: <60880@nixpkgs.nixlore.dev>
+References: <60880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60880/commits/5eee6de143f5fb7b867cc74dba6316a69971dc50
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport fixes from #59367, #60638, #60832
-ping  @NixOS/backports
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b8c99fb0eb04b0f4cf921f2ee5ee1596cc41c136)
 ---
+ maintainers/maintainer-list.nix           | 2 +-
+ pkgs/development/tools/pax-rs/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60880
-base-commit: 959b5a13b9d7f71586ded5e15c8069b75c9e9008
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 99c448a51f2d..37c5fdd3c1e7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2475,7 +2475,7 @@
+   klntsky = {
+     email = "klntsky@gmail.com";
+     name = "Vladimir Kalnitsky";
+-    github = "8084";
++    github = "klntsky";
+   };
+   kmeakin = {
+     email = "karlwfmeakin@gmail.com";
+diff --git a/pkgs/development/tools/pax-rs/default.nix b/pkgs/development/tools/pax-rs/default.nix
+index 3a4f35c0412b..7c52a13b7e72 100644
+--- a/pkgs/development/tools/pax-rs/default.nix
++++ b/pkgs/development/tools/pax-rs/default.nix
+@@ -26,7 +26,7 @@ buildRustPackage rec {
+       };
+ 
+       cargo-lock = fetchurl {
+-        url = "https://gist.github.com/8084/c7863424d7df0c379782015f6bb3b399/raw/1cf7481e33984fd1510dc77ed677606d08fa8eb6/Cargo.lock";
++        url = "https://gist.github.com/klntsky/c7863424d7df0c379782015f6bb3b399/raw/1cf7481e33984fd1510dc77ed677606d08fa8eb6/Cargo.lock";
+         sha256 = "0ff1b64b99cbca1cc2ceabcd2e4f7bc3411e3a2a9fbb9db2204d9240fe38ddeb";
+       };
+     in
