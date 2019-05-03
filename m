@@ -1,37 +1,43 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] frei0r-plugins: enable on Darwin
-Date: Fri, 03 May 2019 21:36:58 +0000
-Message-ID: <60896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] frei0r-plugins: enable on Darwin
+Date: Fri, 03 May 2019 21:36:59 +0000
+Message-ID: <60896.patch.83997f916286@nixpkgs.nixlore.dev>
+In-Reply-To: <60896@nixpkgs.nixlore.dev>
+References: <60896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60896/commits/83997f916286ac1d7001701cbc17f82cc77b22b7
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Upstream support Darwin platform
-\+ brew formula for this is pretty straightforward
-(so it should build out-of-the-box)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
++ brew formula for this is pretty straightforward
 ---
+ pkgs/development/libraries/frei0r/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60896
-base-commit: f60936d14dedd437fc6574f5616b07fddc4058e9
+diff --git a/pkgs/development/libraries/frei0r/default.nix b/pkgs/development/libraries/frei0r/default.nix
+index b54c6d4e956f..5f591d15bbd8 100644
+--- a/pkgs/development/libraries/frei0r/default.nix
++++ b/pkgs/development/libraries/frei0r/default.nix
+@@ -9,15 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0pji26fpd0dqrx1akyhqi6729s394irl73dacnyxk58ijqq4dhp0";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ autoconf cairo opencv ];
++  nativeBuildInputs = [ autoconf pkgconfig ];
++  buildInputs = [ cairo opencv ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://frei0r.dyne.org;
+     description = "Minimalist, cross-platform, shared video plugins";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.goibhniu ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+ 
+   };
+ }
