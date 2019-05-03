@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: pick upstream fix for Darwin, move to pname
-Date: Fri, 03 May 2019 15:45:12 +0000
-Message-ID: <60849.c489141587@nixpkgs.nixlore.dev>
-In-Reply-To: <60849@nixpkgs.nixlore.dev>
-References: <60849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin: 0.17.3 -> 0.18.0, enable and run unit tests
+Date: Fri, 03 May 2019 15:46:51 +0000
+Message-ID: <60848.c489142135@nixpkgs.nixlore.dev>
+In-Reply-To: <60848@nixpkgs.nixlore.dev>
+References: <60848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60849#issuecomment-489141587
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60848#issuecomment-489142135
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's not, as it will cause a large rebuild again.
+Can you tell me how to verify the SHA256 hash?
+
+I have is `0ps0vw9iknz1b1sx74rabd1yhlxvwbd0aimjzn9hlqkvw286hkjy` which is presumably the same, but I don't know how to tell.
