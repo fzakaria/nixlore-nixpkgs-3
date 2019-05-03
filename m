@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc9: init at 9.1.0 (released today)
-Date: Fri, 03 May 2019 20:29:23 +0000
-Message-ID: <60860.c489229862@nixpkgs.nixlore.dev>
-In-Reply-To: <60860@nixpkgs.nixlore.dev>
-References: <60860@nixpkgs.nixlore.dev>
+Subject: Re: pygame-1.9.5 fails to build due to changed build scripts
+Date: Fri, 03 May 2019 20:31:14 +0000
+Message-ID: <60893.c489230336@nixpkgs.nixlore.dev>
+In-Reply-To: <60893@nixpkgs.nixlore.dev>
+References: <60893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60860#issuecomment-489229862
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60893#issuecomment-489230336
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can fix these, but in all the copies.  I see no reason to differ in this respect.
+Probably caused by 1196793183308521b92030a34ee375daa904e1ce
