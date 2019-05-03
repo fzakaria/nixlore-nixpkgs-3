@@ -1,38 +1,52 @@
-From: "Dema" <Dema@users.noreply.github.com>
+From: "Dmitry Olyenyov" <dmitry.olyenyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pygame: preConfigure fix
-Date: Fri, 03 May 2019 20:41:54 +0000
-Message-ID: <60895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pygame: preConfigure fix
+Date: Fri, 03 May 2019 20:41:55 +0000
+Message-ID: <60895.patch.e30c332014eb@nixpkgs.nixlore.dev>
+In-Reply-To: <60895@nixpkgs.nixlore.dev>
+References: <60895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60895/commits/e30c332014eb5fc04d01df43728d491b5dea97fe
 X-GitHub-Login: Dema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Upstream moved build scripts to buildconfig folder and added some checks
 for SDL locations. This breaks `sed` expression that was replacing library
 paths. Fixes #60893
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/pygame/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60895
-base-commit: f60936d14dedd437fc6574f5616b07fddc4058e9
+diff --git a/pkgs/development/python-modules/pygame/default.nix b/pkgs/development/python-modules/pygame/default.nix
+index ffd228d9fd17..893b251f7b5e 100644
+--- a/pkgs/development/python-modules/pygame/default.nix
++++ b/pkgs/development/python-modules/pygame/default.nix
+@@ -25,18 +25,19 @@ buildPythonPackage rec {
+ 
+   preConfigure = ''
+     sed \
+-      -e "s/^origincdirs = .*/origincdirs = []/" \
+-      -e "s/^origlibdirs = .*/origlibdirs = []/" \
++      -e "s/origincdirs = .*/origincdirs = []/" \
++      -e "s/origlibdirs = .*/origlibdirs = []/" \
++      -e "/'\/lib\/i386-linux-gnu', '\/lib\/x86_64-linux-gnu']/d" \
+       -e "/\/include\/smpeg/d" \
+-      -i config_unix.py
++      -i buildconfig/config_unix.py
+     ${lib.concatMapStrings (dep: ''
+       sed \
+-        -e "/^origincdirs =/aorigincdirs += ['${lib.getDev dep}/include']" \
+-        -e "/^origlibdirs =/aoriglibdirs += ['${lib.getLib dep}/lib']" \
+-        -i config_unix.py
++        -e "/origincdirs =/a\        origincdirs += ['${lib.getDev dep}/include']" \
++        -e "/origlibdirs =/a\        origlibdirs += ['${lib.getLib dep}/lib']" \
++        -i buildconfig/config_unix.py
+       '') buildInputs
+     }
+-    LOCALBASE=/ ${python.interpreter} config.py
++    LOCALBASE=/ ${python.interpreter} buildconfig/config.py
+   '';
+ 
+   meta = with lib; {
