@@ -1,42 +1,33 @@
-From: "Matthew Glazar" <strager.nds@gmail.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] microsoft_gsl: use fetchFromGitHub
-Date: Fri, 03 May 2019 18:11:28 +0000
-Message-ID: <60884.patch.4c305b73b6de@nixpkgs.nixlore.dev>
-In-Reply-To: <60884@nixpkgs.nixlore.dev>
-References: <60884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: 23.0.2 -> 23.1.0
+Date: Fri, 03 May 2019 18:19:32 +0000
+Message-ID: <60885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60884/commits/4c305b73b6de2e453d7c2e7e410f287837e7aa17
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60885
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fetchFromGitHub has friendlier ways to download sources. Use it instead
-of fetchgit for microsoft_gsl.
----
- pkgs/development/libraries/microsoft_gsl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/microsoft_gsl/default.nix b/pkgs/development/libraries/microsoft_gsl/default.nix
-index 0902c6b37c8b..b63de43fd9b1 100644
---- a/pkgs/development/libraries/microsoft_gsl/default.nix
-+++ b/pkgs/development/libraries/microsoft_gsl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, catch, cmake
-+{ stdenv, fetchFromGitHub, catch, cmake
- }:
- 
- let
-@@ -8,8 +8,9 @@ stdenv.mkDerivation rec {
-   name = "microsoft_gsl-${version}";
-   version = "2.0.0";
- 
--  src = fetchgit {
--    url = "https://github.com/Microsoft/GSL.git";
-+  src = fetchFromGitHub {
-+    owner = "Microsoft";
-+    repo = "GSL";
-     rev = "v${version}";
-     sha256 = "1kxfca9ik934nkzyn34ingkyvwpc09li81cg1yc6vqcrdw51l4ri";
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60885
+base-commit: 21112a7c169d8ebbd7a27d706fc287d6495a3a6d
