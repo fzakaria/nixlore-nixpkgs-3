@@ -1,32 +1,25 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-cross.nix: add mesa to platforms
-Date: Fri, 03 May 2019 01:01:58 +0000
-Message-ID: <60827.patch.94237b34524f@nixpkgs.nixlore.dev>
-In-Reply-To: <60827@nixpkgs.nixlore.dev>
-References: <60827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
+Date: Fri, 03 May 2019 01:32:08 +0000
+Message-ID: <60646.c488887525@nixpkgs.nixlore.dev>
+In-Reply-To: <60646@nixpkgs.nixlore.dev>
+References: <60646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60827/commits/94237b34524f40e5499e32a382419d9284e20b96
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#issuecomment-488887525
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mesa is very portable and useful. we should make sure these work on
-all of the platforms we support
----
- pkgs/top-level/release-cross.nix | 1 +
- 1 file changed, 1 insertion(+)
+As a quick example here are some of the things I would like to see tested for `apacheHttpd` to run as non root:
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 86864bb17a75..acccd155e08d 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -24,6 +24,7 @@ let
-     libcCross = nativePlatforms;
-     nix = nativePlatforms;
-     nixUnstable = nativePlatforms;
-+    mesa = nativePlatforms;
-   };
- 
-   gnuCommon = lib.recursiveUpdate common {
+- a wide variety of modules, both those included in nixpkgs and those not
+  * according to [wikipedia](https://en.wikipedia.org/wiki/List_of_Apache_modules) there are at least 157 modules
+   * ideally you would get a good spread of these, including some proprietary modules
+- all supported `mpm` types tested thoroughly
+- performance and load testing in heavy environments along with metrics
+
+While some of this might seem like overkill I think it is important to keep in mind that apache was designed to run as root and weird bugs can pop up in places you might never expect when you run software in ways which were not intended. We don't want to push a change like this into production and break a bunch of production machines when people upgrade to 19.09.
+
+Please consider what the `nginx` equivalents of my points would be, if applicable.
