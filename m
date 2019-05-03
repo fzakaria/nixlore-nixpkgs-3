@@ -1,18 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.42.76.54 -> 8.44.0.40
-Date: Fri, 03 May 2019 15:03:14 +0000
-Message-ID: <60862.r233519025@nixpkgs.nixlore.dev>
-In-Reply-To: <60862@nixpkgs.nixlore.dev>
-References: <60862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxinator: 0.13.0 -> 1.1.0
+Date: Fri, 03 May 2019 15:04:47 +0000
+Message-ID: <60858.r233519823@nixpkgs.nixlore.dev>
+In-Reply-To: <60858@nixpkgs.nixlore.dev>
+References: <60858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60862#pullrequestreview-233519025
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60858#pullrequestreview-233519823
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Looks good, but the desktop file no longer has anything that matches `/usr/share` so can drop
-`--replace /usr/share/ $out/share/` in `postFixup`?
+Seems to work fine.
+I've never used it before but `tmuxinator new foo` and `tmuxinator start foo` work fine.
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
