@@ -1,15 +1,15 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] add patchwork
-Date: Fri, 03 May 2019 12:37:00 +0000
-Message-ID: <59111.c489080788@nixpkgs.nixlore.dev>
-In-Reply-To: <59111@nixpkgs.nixlore.dev>
-References: <59111@nixpkgs.nixlore.dev>
+Subject: Re: Significant number of Haskell packages unnecessarily marked as broken in 19.03
+Date: Fri, 03 May 2019 13:44:08 +0000
+Message-ID: <59409.c489100099@nixpkgs.nixlore.dev>
+In-Reply-To: <59409@nixpkgs.nixlore.dev>
+References: <59409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#issuecomment-489080788
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59409#issuecomment-489100099
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the review @asymmetric i implemented what i could, how do you feel about it now?
+@pjones, thank you very much. :-)
