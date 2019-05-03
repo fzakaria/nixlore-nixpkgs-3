@@ -1,15 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: system units picked up from user path and user units picked up from system path
-Date: Fri, 03 May 2019 10:57:15 +0000
-Message-ID: <59473.c489058621@nixpkgs.nixlore.dev>
-In-Reply-To: <59473@nixpkgs.nixlore.dev>
-References: <59473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] add patchwork
+Date: Fri, 03 May 2019 11:08:45 +0000
+Message-ID: <59111.rc280736445@nixpkgs.nixlore.dev>
+In-Reply-To: <59111.rc280529038@nixpkgs.nixlore.dev>
+References: <59111@nixpkgs.nixlore.dev> <59111.rc280529038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59473#issuecomment-489058621
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280736445
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further inspection, this file seems purely informational and is actually not consulted anywhere in the rest of the systemd source code I think...  The patch that introduced the change _does_ do the ordering correctly in the systemd source code (The C Files).  but still doesn't hurt to flip them around =)
+> diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
+> @@ -0,0 +1,40 @@
+> +{ stdenv, appimage-run, fetchurl, runtimeShell, gsettings-desktop-schemas, gtk3, gobject-introspection, wrapGAppsHook }:
+
+https://discourse.nixos.org/t/job-implement-a-nix-fmt-formatter/2819
