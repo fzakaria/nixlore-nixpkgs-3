@@ -1,60 +1,15 @@
-From: "Jos van den Oever" <jos@vandenoever.info>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] Fix kmail compilation
-Date: Fri, 03 May 2019 19:39:55 +0000
-Message-ID: <60889.patch.2712547137da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] KDE / Plasma updates
+Date: Fri, 03 May 2019 19:49:28 +0000
+Message-ID: <60889.c489218804@nixpkgs.nixlore.dev>
 In-Reply-To: <60889@nixpkgs.nixlore.dev>
 References: <60889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60889/commits/2712547137dafb2b165bed8a15734062ba9d49a7
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60889#issuecomment-489218804
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kmail.nix   |  1 +
- pkgs/applications/kde/kmail.patch | 24 ++++++++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/applications/kde/kmail.patch
-
-diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
-index acb200c59708..a58b3b8c45d8 100644
---- a/pkgs/applications/kde/kmail.nix
-+++ b/pkgs/applications/kde/kmail.nix
-@@ -26,4 +26,5 @@ mkDerivation {
-     libksieve mailcommon messagelib pim-sieve-editor qtscript qtwebengine
-   ];
-   propagatedUserEnvPkgs = [ kdepim-runtime kwallet ];
-+  patches = [ ./kmail.patch ];
- }
-diff --git a/pkgs/applications/kde/kmail.patch b/pkgs/applications/kde/kmail.patch
-new file mode 100644
-index 000000000000..71a23be2d839
---- /dev/null
-+++ b/pkgs/applications/kde/kmail.patch
-@@ -0,0 +1,24 @@
-+diff --git a/agents/archivemailagent/CMakeLists.txt b/agents/archivemailagent/CMakeLists.txt
-+index 48ed076..9c56896 100644
-+--- a/agents/archivemailagent/CMakeLists.txt
-++++ b/agents/archivemailagent/CMakeLists.txt
-+@@ -22,6 +22,7 @@ ki18n_wrap_ui(libarchivemailagent_SRCS ui/archivemailwidget.ui )
-+ add_library(archivemailagent STATIC ${libarchivemailagent_SRCS})
-+ target_link_libraries(archivemailagent
-+     KF5::MailCommon
-++    KF5::Libkdepim
-+     KF5::I18n
-+     KF5::Notifications
-+     KF5::IconThemes
-+diff --git a/agents/followupreminderagent/CMakeLists.txt b/agents/followupreminderagent/CMakeLists.txt
-+index a56b730..83604cf 100644
-+--- a/agents/followupreminderagent/CMakeLists.txt
-++++ b/agents/followupreminderagent/CMakeLists.txt
-+@@ -23,6 +23,7 @@ target_link_libraries(followupreminderagent
-+     KF5::AkonadiMime
-+     KF5::AkonadiAgentBase
-+     KF5::DBusAddons
-++    KF5::FollowupReminder
-+     KF5::XmlGui
-+     KF5::KIOWidgets
-+     KF5::Notifications
+This should be based off of master. Once it's merged and no significant breakages occur, we may be able to backport it to release-19.03.
