@@ -1,27 +1,15 @@
 From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] add patchwork
-Date: Fri, 03 May 2019 14:18:53 +0000
-Message-ID: <59111.rc280792919@nixpkgs.nixlore.dev>
-In-Reply-To: <59111.rc280528935@nixpkgs.nixlore.dev>
-References: <59111@nixpkgs.nixlore.dev> <59111.rc280528935@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2019 14:19:35 +0000
+Message-ID: <59111.c489111557@nixpkgs.nixlore.dev>
+In-Reply-To: <59111@nixpkgs.nixlore.dev>
+References: <59111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r280792919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#issuecomment-489111557
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +let
-> +  # latest version that runs without errors
-> +  # https://github.com/ssbc/patchwork/issues/972
-> +  version = "3.11.4";
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "patchwork-${version}";
-
-You also need `inherit version;` below.
+Added a comment.
