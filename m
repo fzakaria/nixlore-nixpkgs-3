@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bemenu: init at 0.1.0
-Date: Fri, 03 May 2019 07:44:59 +0000
-Message-ID: <60661.rc280685490@nixpkgs.nixlore.dev>
-In-Reply-To: <60661.rc280261242@nixpkgs.nixlore.dev>
-References: <60661@nixpkgs.nixlore.dev> <60661.rc280261242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krunner-pass: fix the build
+Date: Fri, 03 May 2019 07:49:36 +0000
+Message-ID: <60829.merged.1556869776@nixpkgs.nixlore.dev>
+In-Reply-To: <60829@nixpkgs.nixlore.dev>
+References: <60829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60661#discussion_r280685490
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60829
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    harfbuzz
-> +    libxkbcommon
-> +    pango
-> +  ] ++ optionals ncursesSupport [ ncurses ]
-> +    ++ optionals waylandSupport [ wayland ]
-> +    ++ optionals x11Support [
-> +      xlibs.libX11 xlibs.libXinerama xlibs.libXft
-> +      xorg.libXdmcp xorg.libpthreadstubs xorg.libxcb
-
-I'm still not being clear, I can remove the dependencies starting with xorg from the nix file and build it with x11 support
+Merged into master as 4c56c1ce9ea25a86ea33f0b96445c533933a9c4c.
