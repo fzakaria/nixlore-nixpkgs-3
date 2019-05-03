@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Wed, 01 May 2019 23:29:10 +0000
-Message-ID: <55422.merged.1556753350@nixpkgs.nixlore.dev>
-In-Reply-To: <55422@nixpkgs.nixlore.dev>
-References: <55422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg-full: nvenc doesn't imply nonfree licensing
+Date: Fri, 03 May 2019 15:06:08 +0000
+Message-ID: <55442.c489127728@nixpkgs.nixlore.dev>
+In-Reply-To: <55442@nixpkgs.nixlore.dev>
+References: <55442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55442#issuecomment-489127728
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a6162919d2bf44a8ed87a17462f33d7e42f28d.
+In order to build ffmpeg with nvenv you have to bring in `nvidia-video-sdk` which is unfree.
+Moreover [official instructions](https://developer.nvidia.com/ffmpeg) to enable nVidia hardware acceleration in ffmpeg recommends using `--enable-cuda --enable-cuvid --enable-nvenc --enable-nonfree` configure flags.
+
+Even if the resulting built package is redistributable, it's still unfree.
