@@ -1,16 +1,21 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Add passthru.updateScript to gnome pkgs
-Date: Sat, 04 May 2019 14:03:16 +0000
-Message-ID: <60198.c489329800@nixpkgs.nixlore.dev>
-In-Reply-To: <60198@nixpkgs.nixlore.dev>
-References: <60198@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2019 14:05:26 +0000
+Message-ID: <60198.rc280982943@nixpkgs.nixlore.dev>
+In-Reply-To: <60198.patch.06fad89bd606@nixpkgs.nixlore.dev>
+References: <60198@nixpkgs.nixlore.dev> <60198.patch.06fad89bd606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#issuecomment-489329800
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#discussion_r280982943
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I went through each of them and removed the `updateScript` for abandoned packages and also checked whether they do use odd versions as regular releases.
-While I was at it I also corrected the URLs for their hompages and fixed some other meta attributes.
+> diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
+> @@ -5,13 +5,12 @@
+>    flex, wrapGAppsHook, shared-mime-info }:
+>  
+>  let
+
+Unnecessary `let`
