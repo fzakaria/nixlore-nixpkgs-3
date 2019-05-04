@@ -1,60 +1,71 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] deepin.dde-api: 3.18.1 -> 3.18.3
-Date: Sat, 04 May 2019 16:52:31 +0000
-Message-ID: <60926.patch.e4ba38da5354@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] deepin.dde-daemon: 3.24.1 -> 3.27.1
+Date: Sat, 04 May 2019 16:52:32 +0000
+Message-ID: <60926.patch.ceeded17a73f@nixpkgs.nixlore.dev>
 In-Reply-To: <60926@nixpkgs.nixlore.dev>
 References: <60926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926/commits/e4ba38da5354bf806526036de71590c599e64330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926/commits/ceeded17a73f0b1c03247d64fe2c10469133563a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-api/default.nix |  4 ++--
- pkgs/desktops/deepin/dde-api/deps.nix    | 16 ++++++++--------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/desktops/deepin/dde-daemon/default.nix |  5 +--
+ pkgs/desktops/deepin/dde-daemon/deps.nix    | 34 ++++++++++-----------
+ 2 files changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dde-api/default.nix b/pkgs/desktops/deepin/dde-api/default.nix
-index 8db376e01fd7..b0e908c847e1 100644
---- a/pkgs/desktops/deepin/dde-api/default.nix
-+++ b/pkgs/desktops/deepin/dde-api/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/desktops/deepin/dde-daemon/default.nix b/pkgs/desktops/deepin/dde-daemon/default.nix
+index 954d0971c250..4f6b0f4908b9 100644
+--- a/pkgs/desktops/deepin/dde-daemon/default.nix
++++ b/pkgs/desktops/deepin/dde-daemon/default.nix
+@@ -9,7 +9,7 @@
  buildGoPackage rec {
    name = "${pname}-${version}";
-   pname = "dde-api";
--  version = "3.18.1";
-+  version = "3.18.3";
+   pname = "dde-daemon";
+-  version = "3.24.1";
++  version = "3.27.1";
  
-   goPackagePath = "pkg.deepin.io/dde/api";
+   goPackagePath = "pkg.deepin.io/dde/daemon";
  
-@@ -34,7 +34,7 @@ buildGoPackage rec {
+@@ -17,7 +17,7 @@ buildGoPackage rec {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0y8v18f6l3ycysdn4qi7c93z805q7alji8wix4j4qh9x9r35d728";
-+    sha256 = "0sbzjpjy2d7j22v5sw3mf472lcnsy81n2rgly87k79r5gk9x89ar";
+-    sha256 = "1qxj0mqnl10qj8qidpc1sv8gm4gj5965i07d003yxlxcw9cqwx7y";
++    sha256 = "1rbv7fals2bwhalw1hh3swmrdzclqbhny782shnrwqv53235xda3";
    };
  
-   goDeps = ./deps.nix;
-diff --git a/pkgs/desktops/deepin/dde-api/deps.nix b/pkgs/desktops/deepin/dde-api/deps.nix
-index 03758f0d43e1..380f07d3d194 100644
---- a/pkgs/desktops/deepin/dde-api/deps.nix
-+++ b/pkgs/desktops/deepin/dde-api/deps.nix
-@@ -41,8 +41,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/fogleman/gg";
--      rev = "0403632d5b905943a1c2a5b2763aaecd568467ec";
--      sha256 = "1nkldjghbqnzj2djfaxhiv35kk341xhcrj9m2dwq65v684iqkk8n";
-+      rev = "72436a171bf31757dc87fb8fa9f7485307350307";
-+      sha256 = "116ysxj7nv9zw5ff75p2mriwf6fx4qzdik9za8cy0l0vih78qvjq";
+   patches = [
+@@ -87,6 +87,7 @@ buildGoPackage rec {
+   '';
+ 
+   buildPhase = ''
++    export PAM_MODULE_DIR="$out/lib/security"
+     # compilation of the nm module is failing
+     #make -C go/src/${goPackagePath}/network/nm_generator gen-nm-code
+     make -C go/src/${goPackagePath}
+diff --git a/pkgs/desktops/deepin/dde-daemon/deps.nix b/pkgs/desktops/deepin/dde-daemon/deps.nix
+index fab2f9f93b20..352a6c0e5193 100644
+--- a/pkgs/desktops/deepin/dde-daemon/deps.nix
++++ b/pkgs/desktops/deepin/dde-daemon/deps.nix
+@@ -36,13 +36,22 @@
+       sha256 = "18nyqv0ic35fs9fny8sj84c00vbxs8mnric6vr6yl42624fh5id6";
      };
    }
++  {
++    goPackagePath = "github.com/gosexy/gettext";
++    fetch = {
++      type = "git";
++      url = "https://github.com/gosexy/gettext";
++      rev = "74466a0a0c4a62fea38f44aa161d4bbfbe79dd6b";
++      sha256 = "0asphx8nd7zmp88wk6aakk5292np7yw73akvfdvlvs9q5r5ahkgi";
++    };
++  }
    {
-@@ -59,8 +59,8 @@
+     goPackagePath = "github.com/linuxdeepin/go-x11-client";
      fetch = {
        type = "git";
        url = "https://github.com/linuxdeepin/go-x11-client";
@@ -65,7 +76,7 @@ index 03758f0d43e1..380f07d3d194 100644
      };
    }
    {
-@@ -77,8 +77,8 @@
+@@ -68,8 +77,8 @@
      fetch = {
        type = "git";
        url = "https://go.googlesource.com/image";
@@ -76,7 +87,7 @@ index 03758f0d43e1..380f07d3d194 100644
      };
    }
    {
-@@ -86,8 +86,8 @@
+@@ -77,8 +86,8 @@
      fetch = {
        type = "git";
        url = "https://go.googlesource.com/net";
@@ -87,3 +98,28 @@ index 03758f0d43e1..380f07d3d194 100644
      };
    }
    {
+@@ -86,8 +95,8 @@
+     fetch = {
+       type = "git";
+       url = "https://go.googlesource.com/text";
+-      rev = "e3703dcdd614d2d7488fff034c75c551ea25da95";
+-      sha256 = "1xh106aslp04vbzb4hc7cc5fyg2ljwny8fwfwsp5mpbqr9ixkikv";
++      rev = "342b2e1fbaa52c93f31447ad2c6abc048c63e475";
++      sha256 = "0flv9idw0jm5nm8lx25xqanbkqgfiym6619w575p7nrdh0riqwqh";
+     };
+   }
+   {
+@@ -99,13 +108,4 @@
+       sha256 = "0mndnv3hdngr3bxp7yxfd47cas4prv98sqw534mx7vp38gd88n5r";
+     };
+   }
+-  {
+-    goPackagePath = "pkg.deepin.io/lib";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/linuxdeepin/go-lib.git";
+-      rev = "3558b2348565e983c7d4a57a0a21bbe716a55b83";
+-      sha256 = "0p9yrxa3x71n3jxffh03ahjgimdzvxzhny632k363lkha6glvbnc";
+-    };
+-  }
+ ]
