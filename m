@@ -1,15 +1,36 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: 0.17.3 -> 0.18.0, enable and run unit tests
-Date: Sat, 04 May 2019 04:02:20 +0000
-Message-ID: <60848.c489291417@nixpkgs.nixlore.dev>
-In-Reply-To: <60848@nixpkgs.nixlore.dev>
-References: <60848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] networkmanager: Stop using libredirect for building introspection
+Date: Sat, 04 May 2019 04:07:25 +0000
+Message-ID: <60909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60848#issuecomment-489291417
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60909
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 In case you wish to review.
+###### Motivation for this change
+A properer fix for https://github.com/NixOS/nixpkgs/issues/60807
+
+cc @worldofpeace @dtzWill
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60909
+base-commit: 3b481dfdf9e258b0354885c971a7d2edffd39292
