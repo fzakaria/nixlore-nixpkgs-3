@@ -1,19 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kupfer: fix broken build
-Date: Sat, 04 May 2019 15:17:51 +0000
-Message-ID: <60915.r233740116@nixpkgs.nixlore.dev>
-In-Reply-To: <60915@nixpkgs.nixlore.dev>
-References: <60915@nixpkgs.nixlore.dev>
+Subject: fortify hardening still overrides debug builds in many cases
+Date: Sat, 04 May 2019 15:18:07 +0000
+Message-ID: <60919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60915#pullrequestreview-233740116
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60919
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is in some way a continuation of #18995 [GCC has unwanted flags](https://github.com/NixOS/nixpkgs/issues/18995).
 
-lgtm
+Even though that one is marked as solved, I have over the last 2 years encountered many situations where silently `-O2 -D_FORTIFY_SOURCE=2` is added to builds where I have explicitly requested that a debug build be done (which should result in `-O0` / no `-O` flag being passed).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+For example, right now on meson-based builds (on Darwin, but I believe on Linux too), if I set
+
+```nix
+mesonBuildType = "debug";
+```
+
+it does not have the desired effect unless I also add
+
+```
+hardeningDisable = [ "fortify" ];
+```
+
+because the fortify hardening adds `-O2 -D_FORTIFY_SOURCE=2` no matter what.
+
+The same happend to me in various C++ builds, and it's always a big drag in development time when you just can't get your `-O0` debug builds working.
+
+---
+
+Reading the PR description of #28029, it says
+
+> user supplied -O flags should take precedence over the hardening flags
+
+so I suspect that this isn't good enough, because most development builds don't add `-O0` explicitly -- instead they add no `-O` flag at all, so even with the PR `-O2` is still added.
+
+I think we must do _something_ about it because it's a total pain.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60919
