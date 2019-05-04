@@ -1,29 +1,40 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] deepin: update packages
-Date: Sat, 04 May 2019 20:42:23 +0000
-Message-ID: <60926.rc280994656@nixpkgs.nixlore.dev>
-In-Reply-To: <60926.rc280989030@nixpkgs.nixlore.dev>
-References: <60926@nixpkgs.nixlore.dev> <60926.rc280989030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.99.3 -> 0.99.3.2
+Date: Sat, 04 May 2019 20:42:46 +0000
+Message-ID: <60942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926#discussion_r280994656
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60942
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dtkcore/default.nix b/pkgs/desktops/deepin/dtkcore/default.nix
-> @@ -3,41 +3,39 @@
-> [...]
->      gsettings-qt
->    ];
->  
->    postPatch = ''
-> -    # Only define QT_HOST_DATA if it is empty
-> -    sed '/QT_HOST_DATA=/a }' -i src/dtk_module.prf
-> -    sed '/QT_HOST_DATA=/i isEmpty(QT_HOST_DATA) {' -i src/dtk_module.prf
-> +    searchHardCodedPaths  # debugging
+###### Motivation for this change
 
-> this should stay around? last time I saw it, it garbled build output…
+security update:
 
-Deepin makes heavy use of hard coded FHS paths in its code (like `/usr/lib/dde-daemon/`). This shell function help to locate them. The build output is not exactly garbled. It is just extended with information of possible occurrences of them. The use of colors in the output of grep may make it seem garbled when seen in an environment that does not show ASCII colors. But it has been very valuable for development, and re-adding it every time is not viable. Therefore I prefer to keep them.
+* https://github.com/matrix-org/synapse/releases/tag/v0.99.3.1
+* https://github.com/matrix-org/synapse/releases/tag/v0.99.3.2
+
+cc @fpletz
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60942
+base-commit: 7329b0d2ffb4a0c9049ba7b970a89218ecd9e4ed
