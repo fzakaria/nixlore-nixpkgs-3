@@ -1,15 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_7: 7.0.1 -> 7.1.0
-Date: Sat, 04 May 2019 11:19:36 +0000
-Message-ID: <60068.c489318093@nixpkgs.nixlore.dev>
-In-Reply-To: <60068@nixpkgs.nixlore.dev>
-References: <60068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 04 May 2019 11:34:03 +0000
+Message-ID: <60491.c489318986@nixpkgs.nixlore.dev>
+In-Reply-To: <60491@nixpkgs.nixlore.dev>
+References: <60491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60068#issuecomment-489318093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60491#issuecomment-489318986
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer I'm already working on that one.
+There's also a problem with llvm 7.1 on darwin, blocking rustc. Since the queue is completely empty I would propose to merge both #60849 and #60912 first.
