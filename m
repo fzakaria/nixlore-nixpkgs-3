@@ -1,33 +1,53 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvm: fix llvm-config on darwin
-Date: Sat, 04 May 2019 11:32:34 +0000
-Message-ID: <60912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvm: fix llvm-config on darwin
+Date: Sat, 04 May 2019 11:32:35 +0000
+Message-ID: <60912.patch.eb31e4814758@nixpkgs.nixlore.dev>
+In-Reply-To: <60912@nixpkgs.nixlore.dev>
+References: <60912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60912/commits/eb31e48147583613832ef6852d644a798df075e5
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+With 7.1 llvm-config looks for libLLVM-7.1.dylib, but the shortVersion
+was still 7 so only 7 and 7.1.0 where aliased before.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+	$ llvm-config --link-shared
+	llvm-config: error: libLLVM-7.1.dylib is missing
 ---
+ pkgs/development/compilers/llvm/7/llvm.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60912
-base-commit: 0f10b72b5fba0b4b033f27b3d5020a4a60001c68
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index dcf3a38ec1be..c288fd3e2a5c 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -25,9 +25,10 @@ let
+   src = fetch "llvm" "0r1p5didv4rkgxyvbkyz671xddg6i3dxvbpsi1xxipkla0l9pk0v";
+   polly_src = fetch "polly" "16qkns4ab4x0azrvhy4j7cncbyb2rrbdrqj87zphvqxm5pvm8m1h";
+ 
+-  # Used when creating a version-suffixed symlink of libLLVM.dylib
+-  shortVersion = with stdenv.lib;
+-    concatStringsSep "." (take 1 (splitString "." release_version));
++  # Used when creating a versioned symlinks of libLLVM.dylib
++  versionSuffixes = with stdenv.lib;
++    let parts = splitString "." release_version; in
++    imap (i: _: concatStringsSep "." (take i parts)) parts;
+ 
+ in stdenv.mkDerivation (rec {
+   name = "llvm-${version}";
+@@ -142,8 +143,9 @@ in stdenv.mkDerivation (rec {
+   + optionalString (stdenv.isDarwin && enableSharedLibraries) ''
+     substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM.dylib" "$lib/lib/libLLVM.dylib"
+-    ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${shortVersion}.dylib
+-    ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${release_version}.dylib
++    ${stdenv.lib.concatMapStringsSep "\n" (v: ''
++      ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${v}.dylib
++    '') versionSuffixes}
+   '';
+ 
+   doCheck = stdenv.isLinux && (!stdenv.isx86_32);
