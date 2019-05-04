@@ -1,39 +1,36 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "Mathieu Boespflug" <m@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linkchecker: fix bad interaction with python3
-Date: Sat, 04 May 2019 17:14:33 +0000
-Message-ID: <60929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linkchecker: fix bad interaction with python3
+Date: Sat, 04 May 2019 17:14:34 +0000
+Message-ID: <60929.patch.a7a75a1b490f@nixpkgs.nixlore.dev>
+In-Reply-To: <60929@nixpkgs.nixlore.dev>
+References: <60929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60929/commits/a7a75a1b490fe221ba18ff6425a044fa917733ff
 X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Previously, `nix-shell -p linkchecker python3` would lead to a broken
 `python3` command. That's because Python 2 packages would pollute the
 environment and confuse the interpreter. `linkchecker` has propagated
 build inputs. So the solution is to use `pythonPath` instead, to avoid
 the pollution.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/linkchecker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60929
-base-commit: 1330269c1556e5600b1ea11061712cf649e72d4f
+diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
+index 6e13d7fb94cb..acc6893d0cd5 100644
+--- a/pkgs/tools/networking/linkchecker/default.nix
++++ b/pkgs/tools/networking/linkchecker/default.nix
+@@ -19,7 +19,7 @@ python2Packages.buildPythonApplication rec {
+   version = "9.3.1";
+ 
+   nativeBuildInputs = [ gettext ];
+-  propagatedBuildInputs = (with python2Packages; [ 
++  pythonPath = (with python2Packages; [
+     requests
+   ]) ++ [ gettext ];
+ 
