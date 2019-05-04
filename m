@@ -1,27 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluent-bit: init at 1.0.6
-Date: Sat, 04 May 2019 15:04:54 +0000
-Message-ID: <60887.rc280984690@nixpkgs.nixlore.dev>
-In-Reply-To: <60887.rc280967900@nixpkgs.nixlore.dev>
-References: <60887@nixpkgs.nixlore.dev> <60887.rc280967900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kupfer: fix broken build
+Date: Sat, 04 May 2019 15:05:34 +0000
+Message-ID: <60915.c489334920@nixpkgs.nixlore.dev>
+In-Reply-To: <60915@nixpkgs.nixlore.dev>
+References: <60915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60887#discussion_r280984690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60915#issuecomment-489334920
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +  name = "fluentbit";
-> +  version = "1.0.6";
-> +  buildInputs = [ cmake ];
-> +  builder = ./builder.sh;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "fluentbit";
-
-Good point.
+This also needs backport as it is currently broken in 19.03.
