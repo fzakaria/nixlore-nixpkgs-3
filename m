@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/misc/nixpkgs: fixed syntax error in overlays example
-Date: Sat, 04 May 2019 15:33:05 +0000
-Message-ID: <60920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/misc/nixpkgs: fixed syntax error in overlays example
+Date: Sat, 04 May 2019 15:33:06 +0000
+Message-ID: <60920.patch.45f58cad33cf@nixpkgs.nixlore.dev>
+In-Reply-To: <60920@nixpkgs.nixlore.dev>
+References: <60920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60920/commits/45f58cad33cfa586f60aa9d94841a73756e2807a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 I was pointed towards a small syntax error in the `nixpkgs.overlays`
 documentation. There was a trailing semicolon after the overlay
@@ -18,23 +18,29 @@ function.
 
 I also aligned the code a bit better so opening and closing brackets can
 be visually matched much better (IMO).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/nixpkgs.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60920
-base-commit: c87f3820e5ca0e2e9d93366f51f66d71894c8c55
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index 3a717fddaba2..9d19dd2a7ff2 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -127,13 +127,14 @@ in
+       default = [];
+       example = literalExample
+         ''
+-          [ (self: super: {
++          [
++            (self: super: {
+               openssh = super.openssh.override {
+                 hpnSupport = true;
+                 kerberos = self.libkrb5;
+               };
+-            };
+-          ) ]
++            })
++          ]
+         '';
+       type = types.listOf overlayType;
+       description = ''
