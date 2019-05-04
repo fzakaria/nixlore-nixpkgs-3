@@ -1,17 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] home-assistant: add sonos component dependencies
-Date: Sat, 04 May 2019 09:51:49 +0000
-Message-ID: <60853.r233729969@nixpkgs.nixlore.dev>
-In-Reply-To: <60853@nixpkgs.nixlore.dev>
-References: <60853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pygal: fix build by forcing pytest_3 - staging rebase
+Date: Sat, 04 May 2019 10:56:56 +0000
+Message-ID: <60888.rc280977688@nixpkgs.nixlore.dev>
+In-Reply-To: <60888.rc280970692@nixpkgs.nixlore.dev>
+References: <60888@nixpkgs.nixlore.dev> <60888.rc280970692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60853#pullrequestreview-233729969
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60888#discussion_r280977688
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
+> @@ -29,11 +29,11 @@ buildPythonPackage rec {
+>  
+>      # Should be a check input, but upstream lists it under "setup_requires".
 
-It does not make much sense to merge this before #60217 is merged. So I'll ask you to rebase once that's done.
+Removed.
