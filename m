@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu: 1.0.3 -> 1.7.0, use bundlerApp
-Date: Sat, 04 May 2019 13:02:52 +0000
-Message-ID: <60514.merged.1556974972@nixpkgs.nixlore.dev>
-In-Reply-To: <60514@nixpkgs.nixlore.dev>
-References: <60514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riemann-tools: use bundlerApp
+Date: Sat, 04 May 2019 13:03:39 +0000
+Message-ID: <60513.merged.1556975019@nixpkgs.nixlore.dev>
+In-Reply-To: <60513@nixpkgs.nixlore.dev>
+References: <60513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60513
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94f5ae4a34f61a72fe31586a9d5ab68837b8709d.
+Merged into master as 044890985cddd01ff4a2f8263410aa1e95edc422.
