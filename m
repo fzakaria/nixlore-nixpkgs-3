@@ -1,21 +1,19 @@
 From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdk-pixbuf: Use a different GDK_PIXBUF_MODULE_FILE environment variable on 32-bit and 64-bit systems.
-Date: Sat, 04 May 2019 19:36:41 +0000
-Message-ID: <60254.c489358773@nixpkgs.nixlore.dev>
-In-Reply-To: <60254@nixpkgs.nixlore.dev>
-References: <60254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: Don't warn about collisions if contents match when ignoreCollisions=true.
+Date: Sat, 04 May 2019 20:01:46 +0000
+Message-ID: <60365.c489361035@nixpkgs.nixlore.dev>
+In-Reply-To: <60365@nixpkgs.nixlore.dev>
+References: <60365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60254#issuecomment-489358773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60365#issuecomment-489361035
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > however the 32-bit program issue would still exist for any child processes of a wrapped program (e.g. if a terminal is a GTK app that is wrapped in this way), hence this pull request.
-> 
-> Would not the child process be wrapped too with platform-correct modules?
+> I think we should warn, but differently. See #41144.
 
-Certainly not all apps that use `gdk-pixbuf` are wrapped to set the variable. Until someone goes chasing all apps that are not and wrapping them, the issue still exists.
+With the current state of this PR, the behavior is very logical and consistent: `checkCollisionContents` determines whether an identical-content situation is deemed to be a collision, and `ignoreCollisions`  determines whether to just warn or fail on collisions. So with `checkCollisionContents=true` and `ignoreCollisions=true`, in case of identical-content, we don't consider it a collision and therefore don't even warn.
 
-Anyway I am currently working on an idea to solve the problem of children inheriting variables set by wrappers, and it seems like there is a way with only minor modifications of programs. So I think we should just apply this as an immediate fix until we have a proper approach to such problems.
+The number of identical-content collisions in real NixOS configurations is so large that users are spammed with hundreds of collision errors, and real collisions are obscured (a different message doesn't help, once you get hundreds of warnings). So in the current state of NixOS, I can only see warnings about identical-content collisions as something that developers are interested in, not users. So if we have a feature to show this, I think it should be behind a flag and not the default (until the majority of identical-content collisions are resolved).
