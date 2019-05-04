@@ -1,35 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.fiona: fix tests on py27 by including mock in checkInputs
-Date: Sat, 04 May 2019 18:40:04 +0000
-Message-ID: <60936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fiona: fix tests on py27 by including mock in checkInputs
+Date: Sat, 04 May 2019 18:40:05 +0000
+Message-ID: <60936.patch.171642e8b761@nixpkgs.nixlore.dev>
+In-Reply-To: <60936@nixpkgs.nixlore.dev>
+References: <60936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60936/commits/171642e8b761a4c525cc228578437a97d577f509
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed this fails when reviewing https://github.com/NixOS/nixpkgs/pull/60716
-
-Depending package `cartopy` still fails to build, but I think I can remedy that in another PR.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/fiona/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60936
-base-commit: bf892e148ca6995ac67104758412e2ba6596b06a
+diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+index b8d203d515a9..ebd100037b25 100644
+--- a/pkgs/development/python-modules/fiona/default.nix
++++ b/pkgs/development/python-modules/fiona/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy3k
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, pythonOlder
+ , attrs, click, cligj, click-plugins, six, munch, enum34
+-, pytest, boto3
++, pytest, boto3, mock
+ , gdal
+ }:
+ 
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     pytest
+     boto3
+-  ];
++  ] ++ stdenv.lib.optional (pythonOlder "3.4") mock;
+ 
+   checkPhase = ''
+     rm -r fiona # prevent importing local fiona
