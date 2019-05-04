@@ -1,15 +1,27 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix build of classy prelude yesod and esqueleto
-Date: Sat, 04 May 2019 09:49:31 +0000
-Message-ID: <60779.merged.1556963371@nixpkgs.nixlore.dev>
-In-Reply-To: <60779@nixpkgs.nixlore.dev>
-References: <60779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] home-assistant: add sonos component dependencies
+Date: Sat, 04 May 2019 09:50:40 +0000
+Message-ID: <60853.rc280975992@nixpkgs.nixlore.dev>
+In-Reply-To: <60853.r233729969@nixpkgs.nixlore.dev>
+References: <60853@nixpkgs.nixlore.dev> <60853.r233729969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60779
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60853#discussion_r280975992
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as a1411aea92de87b1dba8b5462192b915e578aded.
+> diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1pfm23v2mj8l878ilpy9xb0jbkpncnwyf4432haraswvf1cg2bxh";
+> +  };
+> +
+> +  propagatedBuildInputs = [ xmltodict requests ifaddr ];
+> +
+> +  # Need to override pytest-conv to an old version
+> +  doCheck = false;
+
+You mean pytest-cov? Just remove the version constraint using `substituteInPlace` in `postPatch`.
