@@ -1,34 +1,80 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix home-assistant fitbit support
-Date: Sat, 04 May 2019 23:37:49 +0000
-Message-ID: <60953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fitbit: init at 0.3.0
+Date: Sat, 04 May 2019 23:37:50 +0000
+Message-ID: <60953.patch.fb455c62e05f@nixpkgs.nixlore.dev>
+In-Reply-To: <60953@nixpkgs.nixlore.dev>
+References: <60953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60953/commits/fb455c62e05fd1db729f95faa1379e823b473c95
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Similar to #60947. The fitbit components for home-assistant are broken in current nixpkgs due to a missing dependency. That dependency (python-fitbit) happens to not be packaged yet, so I'm adding it to nixpkgs as part of this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fitbit/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fitbit/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60953
-base-commit: 4e674aa157836b5594e6a3d3ea89ee69a8bfb7c7
+diff --git a/pkgs/development/python-modules/fitbit/default.nix b/pkgs/development/python-modules/fitbit/default.nix
+new file mode 100644
+index 000000000000..93bf4716073f
+--- /dev/null
++++ b/pkgs/development/python-modules/fitbit/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, coverage
++, dateutil
++, freezegun
++, mock
++, requests-mock
++, requests_oauthlib
++, sphinx
++}:
++
++buildPythonPackage rec {
++  pname = "fitbit";
++  version = "0.3.0";
++
++  checkInputs = [ coverage freezegun mock requests-mock sphinx ];
++  propagatedBuildInputs = [ dateutil requests_oauthlib ];
++
++  # The source package on PyPi is missing files required for unit testing.
++  # https://github.com/orcasgit/python-fitbit/issues/148
++  src = fetchFromGitHub {
++    rev = version;
++    owner = "orcasgit";
++    repo = "python-fitbit";
++    sha256 = "0s1kp4qcxvxghqf9nb71843slm4r5lhl2rlvj3yvhbby3cqs4g84";
++  };
++
++  postPatch = ''
++    substituteInPlace requirements/test.txt \
++      --replace 'Sphinx>=1.2,<1.4' 'Sphinx' \
++      --replace 'coverage>=3.7,<4.0' 'coverage'
++  '';
++
++  meta = with lib; {
++    description = "Fitbit API Python Client Implementation";
++    license = licenses.asl20;
++    homepage = https://github.com/orcasgit/python-fitbit;
++    maintainers = with maintainers; [ delroth ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 76ee8e1270e9..95c20666bf18 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2606,6 +2606,8 @@ in {
+ 
+   fiona = callPackage ../development/python-modules/fiona { gdal = pkgs.gdal; };
+ 
++  fitbit = callPackage ../development/python-modules/fitbit { };
++
+   flake8 = callPackage ../development/python-modules/flake8 { };
+ 
+   flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
