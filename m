@@ -1,15 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad-with-packagages needlessly conflicts with ghc
-Date: Sat, 04 May 2019 14:26:27 +0000
-Message-ID: <60914.c489331694@nixpkgs.nixlore.dev>
-In-Reply-To: <60914@nixpkgs.nixlore.dev>
-References: <60914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: use built-in PCSC provider on darwin
+Date: Sat, 04 May 2019 14:27:37 +0000
+Message-ID: <60852.r233738451@nixpkgs.nixlore.dev>
+In-Reply-To: <60852@nixpkgs.nixlore.dev>
+References: <60852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60914#issuecomment-489331694
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60852#pullrequestreview-233738451
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, well then I think my patch is the best solution.
+Approved.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
