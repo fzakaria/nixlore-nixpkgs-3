@@ -1,15 +1,15 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx shouldn't use full.pem for ssl_trusted_certificate
-Date: Fri, 03 May 2019 09:30:41 +0000
-Message-ID: <53493.closed.1556875841@nixpkgs.nixlore.dev>
-In-Reply-To: <53493@nixpkgs.nixlore.dev>
-References: <53493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/prosody: add authentication option (fixes #53134)
+Date: Sat, 04 May 2019 06:23:49 +0000
+Message-ID: <53308.closed.1556951029@nixpkgs.nixlore.dev>
+In-Reply-To: <53308@nixpkgs.nixlore.dev>
+References: <53308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53493
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53308
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
