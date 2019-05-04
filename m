@@ -1,36 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackage2nix: Unmark hnix as broken
-Date: Sat, 04 May 2019 22:51:21 +0000
-Message-ID: <60951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackage2nix: Unmark hnix as broken
+Date: Sat, 04 May 2019 22:51:22 +0000
+Message-ID: <60951.patch.28fdb58c8b4a@nixpkgs.nixlore.dev>
+In-Reply-To: <60951@nixpkgs.nixlore.dev>
+References: <60951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60951/commits/28fdb58c8b4af6adf2534f68b6599af9419ef0a1
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Builds just fine.
-
-@peti If you don't mind, I'll be pushing such updates to haskell-updates directly in the future.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60951
-base-commit: e51e03cfdea434f4b9649e84e695f3ea43d77783
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 5952cbd16c2b..7e292485d628 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5614,7 +5614,6 @@ broken-packages:
+   - Hmpf
+   - hmt-diagrams
+   - hmumps
+-  - hnix
+   - HNM
+   - hnormalise
+   - ho-rewriting
