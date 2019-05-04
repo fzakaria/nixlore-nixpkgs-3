@@ -1,39 +1,39 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchelfUnstable: 0.10-pre-20180509 -> 0.10-pre-20190328
-Date: Sat, 04 May 2019 21:58:21 +0000
-Message-ID: <60944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchelfUnstable: 0.10-pre-20180509 -> 0.10-pre-20190328
+Date: Sat, 04 May 2019 21:58:22 +0000
+Message-ID: <60944.patch.e0a2bc49fdbd@nixpkgs.nixlore.dev>
+In-Reply-To: <60944@nixpkgs.nixlore.dev>
+References: <60944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60944/commits/e0a2bc49fdbdaedd7e0e30c0720374fa4195fa64
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently `patchelfUnstable` does not include the PR https://github.com/NixOS/patchelf/issues/66, which is needed for some Go packages (like ngrok2).
-
-I ran this version of patchelf on a new version of ngrok2 and now it is working whereas with version 20180509, patchelf would show the following error:
-```
-cannot find section ''
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/patchelf/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60944
-base-commit: 71fd2482b41619b55caa2c2198854f34fc90a1db
+diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+index 0c5ec6404260..29d713a9af44 100644
+--- a/pkgs/development/tools/misc/patchelf/unstable.nix
++++ b/pkgs/development/tools/misc/patchelf/unstable.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "patchelf-${version}";
+-  version = "0.10-pre-20180509";
++  version = "0.10-pre-20190328";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "patchelf";
+-    rev = "27ffe8ae871e7a186018d66020ef3f6162c12c69";
+-    sha256 = "1sfkqsvwqqm2kdgkiddrxni86ilbrdw5my29szz81nj1m2j16asr";
++    rev = "e1e39f3639e39360ceebb2f7ed533cede4623070";
++    sha256 = "09q1b1yqfzg1ih51v7qjh55vxfdbd8x5anycl8sfz6qy107wr02k";
+   };
+ 
+   # Drop test that fails on musl (?)
