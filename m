@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppl-address-book: delete
-Date: Sat, 04 May 2019 12:57:52 +0000
-Message-ID: <60795.merged.1556974672@nixpkgs.nixlore.dev>
-In-Reply-To: <60795@nixpkgs.nixlore.dev>
-References: <60795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: add vpim
+Date: Sat, 04 May 2019 13:04:20 +0000
+Message-ID: <60874.c489325131@nixpkgs.nixlore.dev>
+In-Reply-To: <60874@nixpkgs.nixlore.dev>
+References: <60874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60795
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60874#issuecomment-489325131
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a2be59dffb82e55628cc45e4866b665e7b564b0.
+The ppl gem depends on it. That gem is deprecated as well, but only in 2018, so I expect people might still want it.
