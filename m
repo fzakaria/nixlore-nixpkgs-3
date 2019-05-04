@@ -1,13 +1,13 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Add passthru.updateScript to gnome pkgs
-Date: Sat, 04 May 2019 15:07:20 +0000
-Message-ID: <60198.rc280984752@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2019 15:09:51 +0000
+Message-ID: <60198.rc280984827@nixpkgs.nixlore.dev>
 In-Reply-To: <60198.rc280984015@nixpkgs.nixlore.dev>
 References: <60198@nixpkgs.nixlore.dev> <60198.rc280984015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#discussion_r280984752
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#discussion_r280984827
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      packageName = pname;
 > +      versionPolicy = "none";
 
-I saw that they marked a lot of even versions as unstable.
-https://gitlab.gnome.org/GNOME/gstreamermm/blob/master/NEWS
+Wow. Could you add a comment like “unpredictable version stability” then?
