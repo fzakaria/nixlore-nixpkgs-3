@@ -1,41 +1,45 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: sed from gnused, not coreutils! fix bad path
-Date: Sat, 04 May 2019 01:01:24 +0000
-Message-ID: <60903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: sed from gnused, not coreutils! fix bad path
+Date: Sat, 04 May 2019 01:01:25 +0000
+Message-ID: <60903.patch.5ce6bfea5340@nixpkgs.nixlore.dev>
+In-Reply-To: <60903@nixpkgs.nixlore.dev>
+References: <60903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60903/commits/5ce6bfea5340a7564c61eb1e108985bc352c6c2b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Eep!
-Not sure how likely this is to be causing folks problems
-but definitely should be fixed!
-
-Don't we check udev rules for valid paths?
-Maybe we can add a check for this sort of thing,
-although TBH really hope there are no other instances.. !
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager/default.nix     | 2 +-
+ pkgs/tools/networking/network-manager/fix-paths.patch | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60903
-base-commit: 3b481dfdf9e258b0354885c971a7d2edffd39292
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 79913d439687..b6073494a222 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
+   patches = [
+     (substituteAll {
+       src = ./fix-paths.patch;
+-      inherit iputils kmod openconnect ethtool coreutils dbus;
++      inherit iputils kmod openconnect ethtool gnused dbus;
+       inherit (stdenv) shell;
+     })
+ 
+diff --git a/pkgs/tools/networking/network-manager/fix-paths.patch b/pkgs/tools/networking/network-manager/fix-paths.patch
+index 58e3fc6dc5dd..938fcbdc7719 100644
+--- a/pkgs/tools/networking/network-manager/fix-paths.patch
++++ b/pkgs/tools/networking/network-manager/fix-paths.patch
+@@ -19,7 +19,7 @@
+  ENV{ID_NET_DRIVER}=="?*", GOTO="nm_drivers_end"
+  DRIVERS=="?*", GOTO="nm_drivers_end"
+ -PROGRAM="/bin/sh -c 'ethtool -i $1 | sed -n s/^driver:\ //p' -- $env{INTERFACE}", RESULT=="?*", ENV{ID_NET_DRIVER}="%c"
+-+PROGRAM="@shell@ -c '@ethtool@/bin/ethtool -i $1 | @coreutils@/bin/sed -n s/^driver:\ //p' -- $env{INTERFACE}", RESULT=="?*", ENV{ID_NET_DRIVER}="%c"
+++PROGRAM="@shell@ -c '@ethtool@/bin/ethtool -i $1 | @gnused@/bin/sed -n s/^driver:\ //p' -- $env{INTERFACE}", RESULT=="?*", ENV{ID_NET_DRIVER}="%c"
+  
+  LABEL="nm_drivers_end"
+ --- a/data/NetworkManager.service.in
