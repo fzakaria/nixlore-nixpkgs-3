@@ -1,20 +1,19 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Proposal: Engineering a Common "Plugin" Infrastructure
-Date: Sat, 04 May 2019 20:30:20 +0000
-Message-ID: <59344.c489363104@nixpkgs.nixlore.dev>
-In-Reply-To: <59344@nixpkgs.nixlore.dev>
-References: <59344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] add patchwork
+Date: Sat, 04 May 2019 22:13:49 +0000
+Message-ID: <59111.c489369592@nixpkgs.nixlore.dev>
+In-Reply-To: <59111@nixpkgs.nixlore.dev>
+References: <59111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59344#issuecomment-489363104
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#issuecomment-489369592
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Misc wishlist: It would be nice if `enableDebugging` worked properly across package sets (where appropriate).
+This is the real history of the code development, rewriting it to fit someone(s) else’s aesthetics is beyond me I’m afraid
 
-Edit:
-Possible mechanism: enableDebugging should check if the target package has an enableDebugging attribute, if yes it should call it - this should be nailed down as an api convention.
+IMO “cleaning up” is a git smell, I don’t expect anyone to ever do it! but I’ll roll with this idea to get a merge approved
 
-Currently what I'm doing for plugin sets is merging a `.pkgs` attribute into to the package sets base overlay and merging it into `.callPackage`'s  scope. So maybe functions that rely on overriding something should also override it in a pkgs passed to these, but that sounds kind of messy.
+Would 1 commit for maintainers and 1 for everything else as suggested earlier provide sufficient dopamine for everyone? 😉
