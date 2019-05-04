@@ -1,21 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.1.28 -> 7.1.29, 7.2.17 -> 7.2.18, 7.3.4 -> 7.3.5
-Date: Sat, 04 May 2019 14:56:15 +0000
-Message-ID: <60879.c489334139@nixpkgs.nixlore.dev>
-In-Reply-To: <60879@nixpkgs.nixlore.dev>
-References: <60879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-tools: 1.1.101.0 -> 1.1.106.0
+Date: Sat, 04 May 2019 14:58:56 +0000
+Message-ID: <60823.merged.1556981936@nixpkgs.nixlore.dev>
+In-Reply-To: <60823@nixpkgs.nixlore.dev>
+References: <60823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60879#issuecomment-489334139
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60823
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These are patch releases, or does php not follow semantic version?
-
-They kinda follow semver. But not really.
-
-Major always breaks
-Minor often breaks
-Patch shouldn't break
+Merged into master as c87f3820e5ca0e2e9d93366f51f66d71894c8c55.
