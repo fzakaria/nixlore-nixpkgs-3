@@ -1,17 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [19.03] php: 7.1.27 -> 7.1.29, 7.2.16 -> 7.2.18, 7.3.3 -> 7.3.5
-Date: Sat, 04 May 2019 15:02:21 +0000
-Message-ID: <60881.c489334636@nixpkgs.nixlore.dev>
-In-Reply-To: <60881@nixpkgs.nixlore.dev>
-References: <60881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluent-bit: init at 1.0.6
+Date: Sat, 04 May 2019 15:03:40 +0000
+Message-ID: <60887.rc280984664@nixpkgs.nixlore.dev>
+In-Reply-To: <60887.rc280967900@nixpkgs.nixlore.dev>
+References: <60887@nixpkgs.nixlore.dev> <60887.rc280967900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60881#issuecomment-489334636
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60887#discussion_r280984664
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think up to 500 is in general ok, but I'm not sure there's written guidelines more than "huge rebuilds".
+> diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
+> +  name = "fluentbit";
+> +  version = "1.0.6";
+> +  buildInputs = [ cmake ];
+> +  builder = ./builder.sh;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "fluentbit";
 
-But if we consider the nature of the rebuilds that PHP upgrades cause it should in general not be that large because of the nature of the language. Many rebuilds will be "3 builds of compser, 3 builds of phpcbf, 3 builds of phpcs, etc". Which are really small.
+Even the information that it supports multiple platforms is redundant. We have `platforms` field for that.
