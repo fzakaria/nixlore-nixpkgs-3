@@ -1,39 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libredirect: remove dlopen support
-Date: Sat, 04 May 2019 04:07:27 +0000
-Message-ID: <60909.patch.a0c6efb9fd23@nixpkgs.nixlore.dev>
-In-Reply-To: <60909@nixpkgs.nixlore.dev>
-References: <60909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: sed from gnused, not coreutils! fix bad path
+Date: Sat, 04 May 2019 04:07:40 +0000
+Message-ID: <60903.c489291691@nixpkgs.nixlore.dev>
+In-Reply-To: <60903@nixpkgs.nixlore.dev>
+References: <60903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60909/commits/a0c6efb9fd23b8e9b44a123252afc863b88eb8d7
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60903#issuecomment-489291691
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it might be useful in some cases, there are too many caveats to be worth it.
-When libredirect intercepts dlopen call and calls the original function, the dynamic
-loader will use libredirect.so's DT_RUNPATH entry instead of the one from the ELF file
-the dlopen call originated from. That means that when program tries to dlopen a library
-that it expects to find on its RPATH, the call will fail.
-This broke Sublime Text for just that reason.
----
- pkgs/build-support/libredirect/libredirect.c | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
-index dcf3a2016bc2..655399af58f5 100644
---- a/pkgs/build-support/libredirect/libredirect.c
-+++ b/pkgs/build-support/libredirect/libredirect.c
-@@ -166,10 +166,3 @@ int execv(const char *path, char *const argv[])
-     char buf[PATH_MAX];
-     return execv_real(rewrite(path, buf), argv);
- }
--
--void *dlopen(const char *filename, int flag)
--{
--    void * (*__dlopen_real) (const char *, int) = dlsym(RTLD_NEXT, "dlopen");
--    char buf[PATH_MAX];
--    return __dlopen_real(rewrite(filename, buf), flag);
--}
+Considering the change was made in December, this means this issue is in 19.03. Unless this fix would further break something, this will need to be backported I think. Right?
