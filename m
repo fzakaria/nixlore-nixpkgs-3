@@ -1,48 +1,33 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browserpass: 3.0.1 -> 3.0.6
-Date: Sat, 04 May 2019 11:26:43 +0000
-Message-ID: <60911.patch.a892c4204942@nixpkgs.nixlore.dev>
-In-Reply-To: <60911@nixpkgs.nixlore.dev>
-References: <60911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvm: fix llvm-config on darwin
+Date: Sat, 04 May 2019 11:32:34 +0000
+Message-ID: <60912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60911/commits/a892c42049425b817dabdcc00ce9049b6be2a589
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60912
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry pick commit a10239f92cf04a10f0a92ee986629afef35f1399
----
- pkgs/tools/security/browserpass/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index c1c9e679f22c..055444d5566d 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -8,13 +8,13 @@ let
-   v2 = callPackage ./2.nix {};
- in buildGoPackage rec {
-   pname = "browserpass";
--  version = "3.0.1";
-+  version = "3.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "browserpass";
-     repo = "browserpass-native";
-     rev = version;
--    sha256 = "1i3xxysiiapz9y2v0gp13inx7j0d7n0khpmcsy9k95pzn53526dx";
-+    sha256 = "0q3bsla07zjl6i69nj1axbkg2ia89pvh0jg6nlqgbm2kpzzbn0pz";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -27,6 +27,8 @@ in buildGoPackage rec {
-     # variables to be valid by default
-     substituteInPlace Makefile \
-       --replace "PREFIX ?= /usr" ""
-+    sed -i -e 's/SED :=.*/SED := sed/' Makefile
-+    sed -i -e 's/INSTALL :=.*/INSTALL := install/' Makefile
-   '';
- 
-   DESTDIR = placeholder "bin";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60912
+base-commit: 0f10b72b5fba0b4b033f27b3d5020a4a60001c68
