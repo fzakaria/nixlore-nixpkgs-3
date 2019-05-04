@@ -1,17 +1,20 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: pick upstream fix for Darwin, move to pname
-Date: Sat, 04 May 2019 02:00:34 +0000
-Message-ID: <60849.c489284879@nixpkgs.nixlore.dev>
-In-Reply-To: <60849@nixpkgs.nixlore.dev>
-References: <60849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: sed from gnused, not coreutils! fix bad path
+Date: Sat, 04 May 2019 02:00:39 +0000
+Message-ID: <60903.c489284881@nixpkgs.nixlore.dev>
+In-Reply-To: <60903@nixpkgs.nixlore.dev>
+References: <60903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60849#issuecomment-489284879
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60903#issuecomment-489284881
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could maybe make the change only cause the rebuilds on Darwin, `= if !stdenv.hostPlatform.isDarwin then null else fetchpatch...` with a note to simplify on next rebuild?
+> Don't we check udev rules for valid paths?
+> Maybe we can add a check for this sort of thing,
 
-If it is currently broken, for Darwin these aren't rebuilds.. just "builds" :)
+This is particularly difficult one since the invalid path is inside a string.
+
+I actually prefer passing the full path to `substituteAll`, that could be more conducive to linters.
