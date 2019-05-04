@@ -1,47 +1,23 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gimp: bad interpreter
-Date: Sat, 04 May 2019 18:43:09 +0000
-Message-ID: <60937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasttext: init at 0.2.0
+Date: Sat, 04 May 2019 18:46:27 +0000
+Message-ID: <60781.rc280991737@nixpkgs.nixlore.dev>
+In-Reply-To: <60781.patch.f029f8c5adbf@nixpkgs.nixlore.dev>
+References: <60781@nixpkgs.nixlore.dev> <60781.patch.f029f8c5adbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60937
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60781#discussion_r280991737
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14051,6 +14051,8 @@ in
+>  
+>    lwan = callPackage ../servers/http/lwan { };
+>  
+> +  fasttext = callPackage ../applications/science/machine-learning/fasttext { };
 
-I see the following warnings when running gimp:
-
-```
-$ gimp
-GIMP-Warning: Bad interpreter referenced in interpreter file /nix/store/0hsy78qmsclkks0v9ykcmvx0wsllwyw8-gimp-with-plugins-2.10.10/lib/gimp/2.0/interpreters/pygimp.interp: python2
-
-GIMP-Warning: Bad binary format string in interpreter file /nix/store/0hsy78qmsclkks0v9ykcmvx0wsllwyw8-gimp-with-plugins-2.10.10/lib/gimp/2.0/interpreters/pygimp.interp
-```
-
-Not sure if they are critical or not. I do have problems with one Python plugin, not sure if this could be related.
-
-### Steps to reproduce
-
-Run gimp from the terminal. I'm running it from i3+none desktop environment, if that matters.
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.36, NixOS, 19.09.git.3d081ed (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - nixpkgs: `/etc/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60937
+It should rather be in the `### APPLICATIONS` section, right after `exrtools`
+(and yes `labelImg` is also misplaced...)
