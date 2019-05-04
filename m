@@ -1,35 +1,63 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix home-assistant netatmo support
-Date: Sat, 04 May 2019 22:24:07 +0000
-Message-ID: <60947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyatmo: init at 1.10
+Date: Sat, 04 May 2019 22:24:08 +0000
+Message-ID: <60947.patch.d5e745f4120d@nixpkgs.nixlore.dev>
+In-Reply-To: <60947@nixpkgs.nixlore.dev>
+References: <60947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60947/commits/d5e745f4120db10f9d417d4addad649f8f113600
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The netatmo components for home-assistant are broken in current nixpkgs due to a missing dependency. That dependency (pyatmo) happens to not be packaged yet, so I'm adding it to nixpkgs as part of this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyatmo/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyatmo/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60947
-base-commit: 4e674aa157836b5594e6a3d3ea89ee69a8bfb7c7
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+new file mode 100644
+index 000000000000..13f8efbb5813
+--- /dev/null
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "pyatmo";
++  version = "1.10";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "13ca794416707b8cefcb7584bbfff65a4640fcc2510ad73e818fef94d424fca6";
++  };
++
++  # Upstream provides no unit tests.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Simple API to access Netatmo weather station data";
++    license = licenses.mit;
++    homepage = https://github.com/jabesq/netatmo-api-python;
++    maintainers = with maintainers; [ delroth ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 76ee8e1270e9..54a8f7c6a4cd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3800,6 +3800,8 @@ in {
+ 
+   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
+ 
++  pyatmo = callPackage ../development/python-modules/pyatmo { };
++
+   pyaudio = callPackage ../development/python-modules/pyaudio { };
+ 
+   pysam = callPackage ../development/python-modules/pysam { };
