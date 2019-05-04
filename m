@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frei0r-plugins: enable on Darwin
-Date: Sat, 04 May 2019 00:10:42 +0000
-Message-ID: <60896.merged.1556928642@nixpkgs.nixlore.dev>
-In-Reply-To: <60896@nixpkgs.nixlore.dev>
-References: <60896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update elementary appcenter apps
+Date: Sat, 04 May 2019 00:18:02 +0000
+Message-ID: <60793.merged.1556929082@nixpkgs.nixlore.dev>
+In-Reply-To: <60793@nixpkgs.nixlore.dev>
+References: <60793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60896
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60793
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf0fa371b9345c0cecce9d8d53aa4cf02b69d37d.
+Merged into master as 974476615cfcceeb34f38e9d70de745196f7992b.
