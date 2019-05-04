@@ -1,15 +1,15 @@
-From: "anka-213" <anka-213@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad-with-packagages needlessly conflicts with ghc
-Date: Sat, 04 May 2019 14:20:58 +0000
-Message-ID: <60914.c489331266@nixpkgs.nixlore.dev>
-In-Reply-To: <60914@nixpkgs.nixlore.dev>
-References: <60914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.1.28 -> 7.1.29, 7.2.17 -> 7.2.18, 7.3.4 -> 7.3.5
+Date: Sat, 04 May 2019 14:21:54 +0000
+Message-ID: <60879.c489331329@nixpkgs.nixlore.dev>
+In-Reply-To: <60879@nixpkgs.nixlore.dev>
+References: <60879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60914#issuecomment-489331266
-X-GitHub-Login: anka-213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60879#issuecomment-489331329
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg Yes, ghc should be a runtime dependency of xmonad, since configuration is done by recompiling the application. But no, ghc is not made available by xmonad-with-packages, just the man-page. :P
+These are patch releases, or does php not follow semantic version?
