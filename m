@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kupfer 319 fails to build in unstable
-Date: Sat, 04 May 2019 12:44:27 +0000
-Message-ID: <60498.c489323725@nixpkgs.nixlore.dev>
-In-Reply-To: <60498@nixpkgs.nixlore.dev>
-References: <60498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compass: use bundlerApp, cleanup
+Date: Sat, 04 May 2019 12:57:01 +0000
+Message-ID: <60505.c489324630@nixpkgs.nixlore.dev>
+In-Reply-To: <60505@nixpkgs.nixlore.dev>
+References: <60505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60498#issuecomment-489323725
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60505#issuecomment-489324630
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Use `strictDeps = false` instead of incorrectly placing the GI to `buildInputs`. Also add a comment next to `python36Packages`.
+@GrahamcOfBorg build compass
