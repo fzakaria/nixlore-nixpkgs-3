@@ -1,22 +1,45 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kupfer: fix broken build
-Date: Sat, 04 May 2019 15:07:43 +0000
-Message-ID: <60915.rc280984765@nixpkgs.nixlore.dev>
-In-Reply-To: <60915.patch.fc32b49933ed@nixpkgs.nixlore.dev>
-References: <60915@nixpkgs.nixlore.dev> <60915.patch.fc32b49933ed@nixpkgs.nixlore.dev>
+Subject: Gimp: Unable to locate theme engine in module_path: "adwaita",
+Date: Sat, 04 May 2019 15:10:21 +0000
+Message-ID: <60918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60915#discussion_r280984765
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60918
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kupfer/default.nix b/pkgs/applications/misc/kupfer/default.nix
-> @@ -30,6 +30,8 @@ buildPythonApplication rec {
->    buildInputs = [ hicolor-icon-theme docutils libwnck3 keybinder3 ];
->    propagatedBuildInputs = [ pygobject3 gtk3 pyxdg dbus-python pycairo ];
->  
-> +  strictDeps = false;
+## Issue description
 
-Could you also add a comment with explanation, pointing to https://github.com/NixOS/nixpkgs/issues/56943
+I ran gimp from terminal and noticed that it prints out following warnings:
+
+```
+(.gimp-2.10-wrapped_:26825): Gtk-WARNING **: 18:07:38.285: Unable to locate theme engine in module_path: "adwaita",
+```
+
+I don't see anything clearly broken in the UI, but just thought that probably this is some issue that could be fixed.
+
+
+### Steps to reproduce
+
+Run Gimp from a terminal.
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.36, NixOS, 19.09.git.3d081ed (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60918
