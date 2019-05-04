@@ -1,54 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.cartopy: fix tests for py2.7 by supplying them with xvfb
-Date: Sat, 04 May 2019 22:26:27 +0000
-Message-ID: <60948.patch.cb0028b44974@nixpkgs.nixlore.dev>
-In-Reply-To: <60948@nixpkgs.nixlore.dev>
-References: <60948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] deepin: update packages
+Date: Sat, 04 May 2019 22:28:11 +0000
+Message-ID: <60926.rc280997292@nixpkgs.nixlore.dev>
+In-Reply-To: <60926.rc280989030@nixpkgs.nixlore.dev>
+References: <60926@nixpkgs.nixlore.dev> <60926.rc280989030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60948/commits/cb0028b44974f661d6e2699209ab7045cd6349ab
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926#discussion_r280997292
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python 2.7's tk is over-eager in trying to open an x display,
-so run it in xvfb. xvfb is quite a heavy dependency (albeit only
-a build-time one), so ensure this is only used when needed.
----
- pkgs/development/python-modules/cartopy/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/desktops/deepin/dtkcore/default.nix b/pkgs/desktops/deepin/dtkcore/default.nix
+> @@ -3,41 +3,39 @@
+> [...]
+>      gsettings-qt
+>    ];
+>  
+>    postPatch = ''
+> -    # Only define QT_HOST_DATA if it is empty
+> -    sed '/QT_HOST_DATA=/a }' -i src/dtk_module.prf
+> -    sed '/QT_HOST_DATA=/i isEmpty(QT_HOST_DATA) {' -i src/dtk_module.prf
+> +    searchHardCodedPaths  # debugging
 
-diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-index 3fc4c3e84ed4..28148450f076 100644
---- a/pkgs/development/python-modules/cartopy/default.nix
-+++ b/pkgs/development/python-modules/cartopy/default.nix
-@@ -1,8 +1,9 @@
- { buildPythonPackage, lib, fetchPypi
- , pytest, filelock, mock, pep8
--, cython, isPy37, glibcLocales
-+, cython, isPy27, isPy37, glibcLocales
- , six, pyshp, shapely, geos, proj, numpy
- , gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
-+, xvfb_run
- }:
- 
- buildPythonPackage rec {
-@@ -17,10 +18,14 @@ buildPythonPackage rec {
- 
-   checkInputs = [ filelock mock pytest pep8 ];
- 
--  # several tests require network connectivity: we disable them
--  checkPhase = ''
-+  # several tests require network connectivity: we disable them.
-+  # also py2.7's tk is over-eager in trying to open an x display,
-+  # so give it xvfb
-+  checkPhase = let
-+    maybeXvfbRun = lib.optionalString isPy27 "${xvfb_run}/bin/xvfb-run";
-+  in ''
-     export HOME=$(mktemp -d)
--    pytest --pyargs cartopy \
-+    ${maybeXvfbRun} pytest --pyargs cartopy \
-       -m "not network and not natural_earth" \
-       -k "not test_nightshade_image"
-   '';
+Added an option (`-a`) to enable looking for hints of FHS hard coded files in binary files in helper function `searchHardCodedPaths`. By default it does no look at binary files.
