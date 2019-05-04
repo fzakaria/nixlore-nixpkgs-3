@@ -1,15 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] deepin: update packages
-Date: Sat, 04 May 2019 22:34:25 +0000
-Message-ID: <60926.c489370566@nixpkgs.nixlore.dev>
-In-Reply-To: <60926@nixpkgs.nixlore.dev>
-References: <60926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grab-site: 2.1.11 -> 2.1.15
+Date: Sat, 04 May 2019 22:42:05 +0000
+Message-ID: <60949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926#issuecomment-489370566
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60949
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dde-daemon dde-network-utils dde-polkit-agent dde-session-ui deepin-desktop-base deepin-icon-theme deepin-image-viewer deepin-menu deepin-movie-reborn deepin-screenshot deepin-terminal deepin-turbo deepin-wm dtkcore dtkwidget dtkwm go-dbus-factory go-gir-generator go-lib qt5dxcb-plugin qt5integration
+###### Motivation for this change
+
+https://github.com/ArchiveTeam/grab-site/commits/master
+
+The repo was moved from [ludios/grab-site](https://github.com/ludios/grab-site) to ArchiveTeam/grab-site.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60949
+base-commit: d0c509fc31cc6a65675cb5db8687aa678278562a
