@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.5.1 -> 0.6.1
-Date: Sat, 04 May 2019 07:58:15 +0000
-Message-ID: <60613.c489304918@nixpkgs.nixlore.dev>
-In-Reply-To: <60613@nixpkgs.nixlore.dev>
-References: <60613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdcron: 20130809 -> 20161228
+Date: Sat, 04 May 2019 08:02:11 +0000
+Message-ID: <60865.c489305170@nixpkgs.nixlore.dev>
+In-Reply-To: <60865@nixpkgs.nixlore.dev>
+References: <60865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60613#issuecomment-489304918
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60865#issuecomment-489305170
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+@GrahamcOfBorg build mpdcron
