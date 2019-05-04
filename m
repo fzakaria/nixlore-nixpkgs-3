@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.5 -> 0.3.6
-Date: Sat, 04 May 2019 15:48:30 +0000
-Message-ID: <60573.c489338553@nixpkgs.nixlore.dev>
-In-Reply-To: <60573@nixpkgs.nixlore.dev>
-References: <60573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapid-photo-downloader: add vmtouch to wrapped PATH
+Date: Sat, 04 May 2019 15:52:18 +0000
+Message-ID: <60921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60573#issuecomment-489338553
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60921
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build python3.pkgs.numpy
+###### Motivation for this change
+When testing another PR, noticed that without this, the `analyze-pv-structure` executable complains:
+`To run this program, you need to install vmtouch.`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60921
+base-commit: c87f3820e5ca0e2e9d93366f51f66d71894c8c55
