@@ -1,17 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chromium: fix widevine
-Date: Sat, 04 May 2019 16:28:22 +0000
-Message-ID: <60833.c489341913@nixpkgs.nixlore.dev>
-In-Reply-To: <60833@nixpkgs.nixlore.dev>
-References: <60833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rebar3: 3.9.1 -> 3.10.0
+Date: Sat, 04 May 2019 16:28:32 +0000
+Message-ID: <60765.r233742586@nixpkgs.nixlore.dev>
+In-Reply-To: <60765@nixpkgs.nixlore.dev>
+References: <60765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60833#issuecomment-489341913
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60765#pullrequestreview-233742586
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is broken in 19.03 too, right?
+Approved.
 
-Yes, seems like `pkgs/applications/networking/browsers/chromium/browser.nix` is the same on unstable and 19.03 and on unstable it's definitely broken.
+Builds and runs locally
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
