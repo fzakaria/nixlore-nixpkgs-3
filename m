@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kupfer: fix broken build
-Date: Sat, 04 May 2019 13:48:54 +0000
-Message-ID: <60915.rc280982454@nixpkgs.nixlore.dev>
-In-Reply-To: <60915.patch.fc32b49933ed@nixpkgs.nixlore.dev>
-References: <60915@nixpkgs.nixlore.dev> <60915.patch.fc32b49933ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-fritzbox-exporter: 1.0 -> 1.0-32-g90fc0c5
+Date: Sat, 04 May 2019 14:06:28 +0000
+Message-ID: <60857.merged.1556978788@nixpkgs.nixlore.dev>
+In-Reply-To: <60857@nixpkgs.nixlore.dev>
+References: <60857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60915#discussion_r280982454
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60857
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kupfer/default.nix b/pkgs/applications/misc/kupfer/default.nix
-> @@ -14,12 +14,14 @@
-> [...]
->  
->  buildPythonApplication rec {
-> -  name = "kupfer-${version}";
-> +  pname = "kupfer";
->    version = "319";
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/kupferlauncher/kupfer/releases/download/v${version}/kupfer-v${version}.tar.xz";
-
-This is a dist tarball, not a repo snapshot. Will this not break the application version information?
+Merged into master as 8fa2a165edbe3f1a4d11edeef4ebec8a030822eb.
