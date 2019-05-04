@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viu: init at 0.1 (fixes #60831)
-Date: Sat, 04 May 2019 11:46:05 +0000
-Message-ID: <60901.r233733238@nixpkgs.nixlore.dev>
-In-Reply-To: <60901@nixpkgs.nixlore.dev>
-References: <60901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: fish: 3.0.1 -> 3.0.2
+Date: Sat, 04 May 2019 11:50:16 +0000
+Message-ID: <60910.c489319937@nixpkgs.nixlore.dev>
+In-Reply-To: <60910@nixpkgs.nixlore.dev>
+References: <60910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60901#pullrequestreview-233733238
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60910#issuecomment-489319937
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hand tested on ubuntu-18.04, built using `sandbox = true`
