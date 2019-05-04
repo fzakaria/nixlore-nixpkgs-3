@@ -1,45 +1,19 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: sed from gnused, not coreutils! fix bad path
-Date: Sat, 04 May 2019 01:01:25 +0000
-Message-ID: <60903.patch.5ce6bfea5340@nixpkgs.nixlore.dev>
-In-Reply-To: <60903@nixpkgs.nixlore.dev>
-References: <60903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swift: 4.3.2 -> 5.0.1
+Date: Sat, 04 May 2019 01:13:16 +0000
+Message-ID: <60744.c489281071@nixpkgs.nixlore.dev>
+In-Reply-To: <60744@nixpkgs.nixlore.dev>
+References: <60744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60903/commits/5ce6bfea5340a7564c61eb1e108985bc352c6c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60744#issuecomment-489281071
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/default.nix     | 2 +-
- pkgs/tools/networking/network-manager/fix-paths.patch | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Well, here's a few tweaks-- what do you think? If you like them feel free to pick them, or just say so and I can do it or make a PR or w/e.  Just wanted to share even if this PR isn't merged yet.
 
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index 79913d439687..b6073494a222 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
-   patches = [
-     (substituteAll {
-       src = ./fix-paths.patch;
--      inherit iputils kmod openconnect ethtool coreutils dbus;
-+      inherit iputils kmod openconnect ethtool gnused dbus;
-       inherit (stdenv) shell;
-     })
- 
-diff --git a/pkgs/tools/networking/network-manager/fix-paths.patch b/pkgs/tools/networking/network-manager/fix-paths.patch
-index 58e3fc6dc5dd..938fcbdc7719 100644
---- a/pkgs/tools/networking/network-manager/fix-paths.patch
-+++ b/pkgs/tools/networking/network-manager/fix-paths.patch
-@@ -19,7 +19,7 @@
-  ENV{ID_NET_DRIVER}=="?*", GOTO="nm_drivers_end"
-  DRIVERS=="?*", GOTO="nm_drivers_end"
- -PROGRAM="/bin/sh -c 'ethtool -i $1 | sed -n s/^driver:\ //p' -- $env{INTERFACE}", RESULT=="?*", ENV{ID_NET_DRIVER}="%c"
--+PROGRAM="@shell@ -c '@ethtool@/bin/ethtool -i $1 | @coreutils@/bin/sed -n s/^driver:\ //p' -- $env{INTERFACE}", RESULT=="?*", ENV{ID_NET_DRIVER}="%c"
-++PROGRAM="@shell@ -c '@ethtool@/bin/ethtool -i $1 | @gnused@/bin/sed -n s/^driver:\ //p' -- $env{INTERFACE}", RESULT=="?*", ENV{ID_NET_DRIVER}="%c"
-  
-  LABEL="nm_drivers_end"
- --- a/data/NetworkManager.service.in
+* Build w/default clang instead of old clang5: https://github.com/dtzWill/nixpkgs/commit/666029014d3252ad4673e86cbb13380c075c0a07
+* Move most inputs expected to be on PATH to nativeBuildInputs: https://github.com/dtzWill/nixpkgs/commit/a365a5a3891bd83b21d61a9e5ff0314c02417f9a -- least confident about this, but seems to work.  And honestly this package is very likely to not work either way for cross, so it's mostly on principle I guess.
+* Editor integration: https://github.com/dtzWill/nixpkgs/commit/f9332ff1ff356ab79da6d6fcae8882ad65501f41 -- installs at least vim and emacs bits from upstream.  May need some post-processing / plumbing to actually be used, I can at least tackle that for vim at some point.  Even so, better to have them available for use (even if they need some minor moving around), since building takes so long xD.
