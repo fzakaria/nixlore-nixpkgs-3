@@ -1,45 +1,28 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Sat, 04 May 2019 16:34:55 +0000
-Message-ID: <60035.c489342491@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add options for declarative device/folder config
+Date: Sun, 05 May 2019 10:26:54 +0000
+Message-ID: <59985.c489412793@nixpkgs.nixlore.dev>
+In-Reply-To: <59985@nixpkgs.nixlore.dev>
+References: <59985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-489342491
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59985#issuecomment-489412793
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/60889 is a similar patch. It has working kmail. You can cherry pick from there.
-
-Notably, it disable facebook from `resources/CMakeLists.txt` in `kdepim-runtime` by patching it out which is cleaner than using `sed`.
-
-It fixes two compilation errors in `kmail` by this patch
-```patch
-diff --git a/agents/archivemailagent/CMakeLists.txt b/agents/archivemailagent/CMakeLists.txt
-index 48ed076..9c56896 100644
---- a/agents/archivemailagent/CMakeLists.txt
-+++ b/agents/archivemailagent/CMakeLists.txt
-@@ -22,6 +22,7 @@ ki18n_wrap_ui(libarchivemailagent_SRCS ui/archivemailwidget.ui )
- add_library(archivemailagent STATIC ${libarchivemailagent_SRCS})
- target_link_libraries(archivemailagent
-     KF5::MailCommon
-+    KF5::Libkdepim
-     KF5::I18n
-     KF5::Notifications
-     KF5::IconThemes
-diff --git a/agents/followupreminderagent/CMakeLists.txt b/agents/followupreminderagent/CMakeLists.txt
-index a56b730..83604cf 100644
---- a/agents/followupreminderagent/CMakeLists.txt
-+++ b/agents/followupreminderagent/CMakeLists.txt
-@@ -23,6 +23,7 @@ target_link_libraries(followupreminderagent
-     KF5::AkonadiMime
-     KF5::AkonadiAgentBase
-     KF5::DBusAddons
-+    KF5::FollowupReminder
-     KF5::XmlGui
-     KF5::KIOWidgets
-     KF5::Notifications
+This piece of configuration ends up in the following naming.
 ```
+      folders = {
+        podcasts = {
+          path = "/home/palo/test-podcasts";
+          id = "yvzmx-hcomd";
+          devices = [ "workhorse" "schasch" "kruck" ];
+        };
+      };
+```
+
+![image](https://user-images.githubusercontent.com/839693/57192455-f6214680-6f30-11e9-9f5e-a1d356aa68fb.png)
+
+I would be great if the attribute name would become the folder name (like it is for devices).
