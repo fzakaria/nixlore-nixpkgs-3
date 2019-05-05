@@ -1,19 +1,27 @@
 From: "lambda-11235" <lambda-11235@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] redeclipse: init at 1.6.0
-Date: Sat, 04 May 2019 23:46:06 +0000
-Message-ID: <60952.c489374013@nixpkgs.nixlore.dev>
-In-Reply-To: <60952@nixpkgs.nixlore.dev>
-References: <60952@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2019 00:03:08 +0000
+Message-ID: <60952.rc280998949@nixpkgs.nixlore.dev>
+In-Reply-To: <60952.rc280998130@nixpkgs.nixlore.dev>
+References: <60952@nixpkgs.nixlore.dev> <60952.rc280998130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#issuecomment-489374013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#discussion_r280998949
 X-GitHub-Login: lambda-11235
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you play the demo maps offline? Doesn't want to load them for me.
+> diff --git a/pkgs/games/redeclipse/default.nix b/pkgs/games/redeclipse/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +    { name = "vegetation"; sha256 = "1y5d97nfmvax7y4fr0y5v0c8zb1ajkqwx76kjd4qc9n4spdsi5sc"; }
+> +    { name = "weapons"; sha256 = "103g1dhxv5ffz4ddg2xcbshbgv9606chsbas3pzk6h9ybqsyjrqh"; }
+> +    { name = "wicked"; sha256 = "1884rk34a2dj83gz82rc4zh3ch0dyj5221hvsr0a5h60578i7yj6"; }
+> +  ];
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "${baseName}-${version}";
 
-Demo maps are recordings of server of old races. I think they have to be setup on servers to actually use them. They are rarely (if ever) used, so I'm a bit fuzzy on the details. But for a first install there won't be any.
-
-Edit: @JohnAZoidberg Setting `/demoautoclientsave 1` in the chat causes demos to be recorded properly for me, which how they should work. Can you reproduce?
+Resolved with 4bb447076f0.
