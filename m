@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idrisPackages: Fix linking to gmp library and cc
-Date: Sat, 04 May 2019 21:50:48 +0000
-Message-ID: <58319.c489368368@nixpkgs.nixlore.dev>
-In-Reply-To: <58319@nixpkgs.nixlore.dev>
-References: <58319@nixpkgs.nixlore.dev>
+Subject: Re: Slack new release available
+Date: Sun, 05 May 2019 11:56:19 +0000
+Message-ID: <58124.c489419433@nixpkgs.nixlore.dev>
+In-Reply-To: <58124@nixpkgs.nixlore.dev>
+References: <58124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58319#issuecomment-489368368
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58124#issuecomment-489419433
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build just fine on macOS Mojave, but not on High Sierra. So this problem should automatically disappear as hydra and people update their version
+Uploading an image by pressing the '+'-symbol. The file selector would not come up.
