@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: version bump request: QGIS 3
-Date: Mon, 11 Mar 2019 08:36:48 +0000
-Message-ID: <35669.closed.1552293408@nixpkgs.nixlore.dev>
-In-Reply-To: <35669@nixpkgs.nixlore.dev>
-References: <35669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] default to including "man" in outputsToInstall
+Date: Sun, 05 May 2019 07:37:45 +0000
+Message-ID: <35884.c489399816@nixpkgs.nixlore.dev>
+In-Reply-To: <35884@nixpkgs.nixlore.dev>
+References: <35884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35669
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884#issuecomment-489399816
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Awesome, thank you so much!
