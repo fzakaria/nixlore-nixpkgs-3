@@ -1,37 +1,32 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus_2: 2.8.1 -> 2.9.2
-Date: Sun, 05 May 2019 20:14:41 +0000
-Message-ID: <61006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus_2: 2.8.1 -> 2.9.2
+Date: Sun, 05 May 2019 20:14:42 +0000
+Message-ID: <61006.patch.f13c5ccc4175@nixpkgs.nixlore.dev>
+In-Reply-To: <61006@nixpkgs.nixlore.dev>
+References: <61006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61006/commits/f13c5ccc4175f04f40d3326d6ed5239da402f968
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prometheus/prometheus/releases
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/prometheus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I am using 2.9.2 and it seems to work fine.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61006
-base-commit: 1bd487c30a7c261df2c7e07f01200027822fe41d
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 548049cdac5d..4475c16cde79 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -48,7 +48,7 @@ in rec {
+   };
+ 
+   prometheus_2 = buildPrometheus {
+-    version = "2.8.1";
+-    sha256 = "0x8w0qdh4lcf19nmdlhvgzpy08c2a932d3k49cjwhi5npcsf858n";
++    version = "2.9.2";
++    sha256 = "1nbvw9ia15ls3l2pydc9hdfs057kjlg0cm8h4w9sjjnsssbikl26";
+   };
+ }
