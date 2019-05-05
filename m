@@ -1,19 +1,31 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: add myself as maintainer
-Date: Sun, 05 May 2019 04:54:18 +0000
-Message-ID: <60961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: add myself as maintainer
+Date: Sun, 05 May 2019 04:54:19 +0000
+Message-ID: <60961.patch.328662c58eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <60961@nixpkgs.nixlore.dev>
+References: <60961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60961/commits/328662c58eb1b78461e6b737c23cf0fc1d805f9e
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I would like to nominate myself for Chromium maintenance. My goal is to get Chromium updates (almost always fixing CVEs) into `master` a little more quickly when other maintainers are busy. I use Chromium heavily and closely watch [Google's stable updates](https://chromereleases.googleblog.com/search/label/Stable%20updates). I have fixed a [NixOS-related audio issue](https://github.com/NixOS/nixpkgs/commit/03960a323db7b83ba0ef46e6906640fa6de0402e) and [a vulnerable version](https://github.com/NixOS/nixpkgs/issues/56998). I also [report Chromium bugs upstream](https://bugs.chromium.org/p/chromium/issues/list?can=1&q=Reporter%3Aivan%40ludios.org+OS%3DLinux&sort=-modified&colspec=ID+Pri+M+Stars+ReleaseBlock+Component+Status+Owner+Summary+OS+Modified).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/60961
-base-commit: da6ecbdbc851f057035563bbeed4bf43dead7b5a
+ pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index faa5bc121cb8..aec4ec1284e9 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -47,7 +47,7 @@ mkChromiumDerivation (base: rec {
+   meta = {
+     description = "An open source web browser from Google";
+     homepage = http://www.chromium.org/;
+-    maintainers = with maintainers; [ bendlas ];
++    maintainers = with maintainers; [ bendlas ivan ];
+     license = licenses.bsd3;
+     platforms = platforms.linux;
+     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
