@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Key-Value pairs in the Yabar configuration
-Date: Sun, 05 May 2019 16:44:58 +0000
-Message-ID: <59883.c489442893@nixpkgs.nixlore.dev>
-In-Reply-To: <59883@nixpkgs.nixlore.dev>
-References: <59883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/deepin: use only one module for deepin services
+Date: Sun, 05 May 2019 20:00:38 +0000
+Message-ID: <59943.c489458537@nixpkgs.nixlore.dev>
+In-Reply-To: <59943@nixpkgs.nixlore.dev>
+References: <59943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59883#issuecomment-489442893
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59943#issuecomment-489458537
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ma27
+Added `deepin-anything` services.
