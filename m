@@ -1,23 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] memtest86-efi: init at 8.0
-Date: Sun, 05 May 2019 11:13:14 +0000
-Message-ID: <60967.c489416286@nixpkgs.nixlore.dev>
-In-Reply-To: <60967@nixpkgs.nixlore.dev>
-References: <60967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
+Date: Sun, 05 May 2019 11:17:59 +0000
+Message-ID: <60943.c489416717@nixpkgs.nixlore.dev>
+In-Reply-To: <60943@nixpkgs.nixlore.dev>
+References: <60943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60967#issuecomment-489416286
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60943#issuecomment-489416717
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b 
+@ambrop72 thanks a lot for your work, especially for upstreaming the patches!
 
-> Since this new variant is unfree users will need additional steps to use it. That's why I don't think it should take over the current memtest86 attribute name.
+However, there's already a WIP PR at https://github.com/NixOS/nixpkgs/pull/53120 - which is blocked on getting the virtualbox VM tests to work again.
 
-Normally I would agree with you, but in this specific case `memtest86` has been broken since at least 16.09, so it is unlikely there is anyone still using it.  It is unlikely anyone will be surprised when it starts to require `allowUnfree`.
+I tried running the VM test based on your PR, however, they fail with a different error than there:
 
-Also, I don't think it makes sense to have three derivations `memtest86`, `memtest86plus` and `memtest86-efi` when there are really only two pieces of software: MemTest86 and MemTest86+.  I also don't think that `memtest86` should be an alias for `memtest86plus`, since it is slightly confusing based on the actual names for the packages.
-
-That being said, I don't actually care about the name of the derivation that much, so if you're saying that you'll only merge in this PR if it is changed to be `memtest86-efi`, then I'll gladly make that change!
+```
+machine: must succeed: su - alice -c 'VBoxManage setextradata test2 VBoxInternal/PDM/HaltOnReset 1'                                                                                  
+machine# VBoxManage: error: Could not launch a process for the machine 'simple' (VERR_FILE_NOT_FOUND)                                                                                
+machine# VBoxManage: error: Details: code VBOX_E_IPRT_ERROR (0x80bb0005), component MachineWrap, interface IMachine, callee nsISupports                                              
+machine# VBoxManage: error: Context: "LaunchVMProcess(a->session, sessionType.raw(), Bstr(strEnv).raw(), progress.asOutParam())" at line 726 of file VBoxManageMisc.cpp        
+```
