@@ -1,35 +1,34 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcv-rack: Correct license, redistribution is allowed
-Date: Sun, 05 May 2019 07:53:45 +0000
-Message-ID: <60969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcv-rack: correct license, redistribution is allowed
+Date: Sun, 05 May 2019 07:53:46 +0000
+Message-ID: <60969.patch.c7fa3a44799d@nixpkgs.nixlore.dev>
+In-Reply-To: <60969@nixpkgs.nixlore.dev>
+References: <60969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60969/commits/c7fa3a44799db107933e16f7595c2dabb9e09ea7
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package contains resources under different licenses, but they allow redistribution. See https://github.com/VCVRack/Rack/blob/v0.6/README.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/vcv-rack/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60969
-base-commit: cbb0a0c108358258d70495d038943a50be2303a6
+diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+index 27533084804a..15935751c32a 100644
+--- a/pkgs/applications/audio/vcv-rack/default.nix
++++ b/pkgs/applications/audio/vcv-rack/default.nix
+@@ -72,8 +72,9 @@ with stdenv.lib; stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Open-source virtual modular synthesizer";
+     homepage = http://vcvrack.com/;
+-    # The source is BSD-3 licensed, some of the art is CC-BY-NC 4.0 or unfree
+-    license = [ licenses.bsd3 licenses.cc-by-nc-40 licenses.unfree ];
++    # The source is BSD-3 licensed, some of the art is CC-BY-NC 4.0 or under a
++    # no-derivatives clause
++    license = with licenses; [ bsd3 cc-by-nc-40 unfreeRedistributable ];
+     maintainers = with maintainers; [ moredread ];
+     platforms = platforms.linux;
+   };
