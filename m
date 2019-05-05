@@ -1,110 +1,51 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: add useOzone and 'chromiumOzone' variant
-Date: Sun, 05 May 2019 21:02:27 +0000
-Message-ID: <61008.patch.ded3a323a7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <61008@nixpkgs.nixlore.dev>
-References: <61008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] foundationdb: add fdb 6.1 with cmake build
+Date: Sun, 05 May 2019 21:28:36 +0000
+Message-ID: <61009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61008/commits/ded3a323a7f4ff08b5b2c4053d41855dfdd81083
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/common.nix           | 11 +++++++++++
- .../networking/browsers/chromium/default.nix          |  5 ++++-
- pkgs/top-level/all-packages.nix                       |  2 ++
- 3 files changed, 17 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 4353d2958f58..2596d86e2dde 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -21,10 +21,12 @@
- # optional dependencies
- , libgcrypt ? null # gnomeSupport || cupsSupport
- , libva ? null # useVaapi
-+, libxkbcommon, libdrm, wayland # useOzone
- 
- # package customization
- , enableNaCl ? false
- , useVaapi ? false
-+, useOzone ? false
- , gnomeSupport ? false, gnome ? null
- , gnomeKeyringSupport ? false, libgnome-keyring3 ? null
- , proprietaryCodecs ? true
-@@ -130,6 +132,7 @@ let
-       ++ optionals cupsSupport [ libgcrypt cups ]
-       ++ optional useVaapi libva
-       ++ optional pulseSupport libpulseaudio
-+      ++ optionals useOzone [ libxkbcommon libdrm wayland ]
-       ++ optional (versionAtLeast version "72") jdk.jre;
- 
-     patches = [
-@@ -267,6 +270,14 @@ let
-       ffmpeg_branding = "Chrome";
-     } // optionalAttrs useVaapi {
-       use_vaapi = true;
-+    } // optionalAttrs useOzone {
-+      use_ozone = true;
-+      use_system_minigbm = true;
-+      ozone_auto_platforms = false;
-+      ozone_platform = "wayland";
-+      ozone_platform_wayland = true;
-+      ozone_platform_x11 = true;
-+      ozone_platform_headless = true;
-     } // optionalAttrs pulseSupport {
-       use_pulseaudio = true;
-       link_pulseaudio = true;
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 5fb0d67a4809..51791e712848 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -2,6 +2,7 @@
- , makeWrapper, ed
- , glib, gtk3, gnome3, gsettings-desktop-schemas
- , libva ? null
-+, libglvnd ? null
- , gcc, nspr, nss, patchelfUnstable, runCommand
- , lib
- 
-@@ -14,6 +15,7 @@
- , enablePepperFlash ? false
- , enableWideVine ? false
- , useVaapi ? false # test video on radeon, before enabling this
-+, useOzone ? false
- , cupsSupport ? true
- , pulseSupport ? config.pulseaudio or stdenv.isLinux
- , commandLineArgs ? ""
-@@ -36,7 +38,7 @@ in let
-     mkChromiumDerivation = callPackage ./common.nix {
-       inherit enableNaCl gnomeSupport gnome
-               gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport
--              useVaapi;
-+              useVaapi useOzone;
-     };
- 
-     browser = callPackage ./browser.nix { inherit channel enableWideVine; };
-@@ -141,6 +143,7 @@ in stdenv.mkDerivation {
-     getWrapperFlags = plugin: "$(< \"${plugin}/nix-support/wrapper-flags\")";
-     libPath = stdenv.lib.makeLibraryPath ([]
-       ++ stdenv.lib.optional useVaapi libva
-+      ++ stdenv.lib.optional useOzone libglvnd
-     );
- 
-   in with stdenv.lib; ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59cbb9d53000..015e61f0119e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17730,6 +17730,8 @@ in
- 
-   chromiumDev = lowPrio (chromium.override { channel = "dev"; });
- 
-+  chromiumOzone = lowPrio (chromium.override { channel = "dev"; useOzone = true; });
-+
-   chuck = callPackage ../applications/audio/chuck {
-     inherit (darwin.apple_sdk.frameworks) AppKit Carbon CoreAudio CoreMIDI CoreServices Kernel;
-   };
+FoundationDB 6.1 is going to ship somewhat soon(-ish) and has a new CMake build system. While it would have been possible to keep wobbling on with the old one (a strange beast), CMake has a number of advantages and the overall result for the 6.1+ builds is looking much cleaner in the future with minimal patching, no old boost, or GCC 4.9, etc.
+
+Some notes:
+
+  - Allow usage of `clang` and `libcxx` as the stdenv if `useClang = true`. This significantly shrinks (~45%) the resulting closure size because all foundationdb binaries are statically linked to their source code (effectively duplicating large amounts of the codebase in each binary). Enabled by default, tentatively.
+    - LTO doesn't quite work right in some configurations, but should hopefully offer even further significant increases (~75%!) if we can figure it out.
+    - LTO + LLD in `libcxxStdenv` needs investigation, it dramatically seems to reduce memory requirements but something weird happens and `libtls` doesn't get its `RPATH` appropriately set(????)
+  - We only need *one* patch this time, which will hopefully be resolved upstream eventually. For us, this patch is completely positive and only fixes a build failure with libcxx. See the discussion in https://github.com/apple/foundationdb/pull/1533 for a path forwards.
+  - The new build has a wonky layout in the install phase due to its strange `fdb_install` custom command, so unfortunately we still need a mostly custom install phase. I want to try and fix this so normal `ninja install` or whatever works (maybe I'm missing something) but it'll take more coordination upstream.
+  - Tentatively using `gcc8Stdenv` for now as well, since it gives some binary size improvements. This can probably go away if we move to GCC 9.1 or something in `stdenv` (soon, hopefully!)
+  - We now ship the tests that are run in the `.out` output. These are tiny compared to the binaries so it's not a big deal, but the improvement is that we can now run self-tests against any closures we build. (My intention is to eventually automate this and use it in some of the FoundationDB NixOS tests.)
+    - Unfortunately, there's no way to get the enabled test list from CMake easily. :( I'd like to fix this upstream so we don't need `test-lists.txt`.
+
+This is a draft and a WIP, but the core shape looks OK I guess. This expression is also very viable and suitable for development on FDB itself using `nix-shell '<nixpkgs>' -A foundationdb61 --pure`, etc.
+
+###### Still TODO
+
+- [x] Re-distribute the `fdb-java.jar` file again (should be easy, it gets built anyway).
+- [x] Re-implement `.pythonsrc` so the Python bindings still work.
+- [ ] I don't understand the `libtls` weirdness going on in the build system, it should just detect it from `buildInputs` I think...
+- [x] ~Find a way to get rid of `test-lists.txt`~
+  - This will probably take some work upstream, see [some forum discussion](https://forums.foundationdb.org/t/show-the-fdb-forums-prototyping-simulation-runs-on-kubernetes/1357/2). For now, this is alright I guess...
+- [ ] Think about getting rid of older FoundationDB versions? Bonus points: we can finally get rid of `stdenv49` since nothing else needs it, and all the other old stuff! (The on-disk formats are still compatible, too!)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61009
+base-commit: b71c308591e1bfc3708c31dc1a94fcae636b5557
