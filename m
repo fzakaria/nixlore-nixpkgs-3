@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 74.0.3729.108 -> 74.0.3729.131
-Date: Sun, 05 May 2019 09:56:04 +0000
-Message-ID: <60950.c489410461@nixpkgs.nixlore.dev>
-In-Reply-To: <60950@nixpkgs.nixlore.dev>
-References: <60950@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 1548973 Hotfix (addons disabled due to expired intermediate certificate)
+Date: Sun, 05 May 2019 09:56:45 +0000
+Message-ID: <60916.c489410534@nixpkgs.nixlore.dev>
+In-Reply-To: <60916@nixpkgs.nixlore.dev>
+References: <60916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60950#issuecomment-489410461
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60916#issuecomment-489410534
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bendlas since he is the maintainer
+Oh, that's a good question. I just assumed it would show up in `about:addons` -  but it makes some sense that it doesn't. I'll see if I can find anything since I will need that myself.
