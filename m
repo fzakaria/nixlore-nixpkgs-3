@@ -1,13 +1,13 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "pukkamustard" <pukkamustard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/guix: init at 1.0.0
-Date: Sun, 05 May 2019 10:30:03 +0000
-Message-ID: <56430.rc281014952@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2019 10:36:43 +0000
+Message-ID: <56430.rc281015194@nixpkgs.nixlore.dev>
 In-Reply-To: <56430.rc280992528@nixpkgs.nixlore.dev>
 References: <56430@nixpkgs.nixlore.dev> <56430.rc280992528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56430#discussion_r281014952
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56430#discussion_r281015194
+X-GitHub-Login: pukkamustard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        StandardError="syslog";
 > +        TaskMax= "8192";
 
-You should absolutely include the comment that they also use upstream in guix:
-```
-# See <https://lists.gnu.org/archive/html/guix-devel/2016-04/msg00608.html>.
-# Some package builds (for example, go@1.8.1) may require even more than
-# the default of 1024 tasks.
-```
+Perfect. Added.
