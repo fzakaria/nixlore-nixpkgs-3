@@ -1,15 +1,40 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 1548973 Hotfix (addons disabled due to expired intermediate certificate)
-Date: Sun, 05 May 2019 10:41:00 +0000
-Message-ID: <60916.c489413858@nixpkgs.nixlore.dev>
-In-Reply-To: <60916@nixpkgs.nixlore.dev>
-References: <60916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: 2.16.0 -> 2.17.0
+Date: Sun, 05 May 2019 10:42:25 +0000
+Message-ID: <60625.r233773567@nixpkgs.nixlore.dev>
+In-Reply-To: <60625@nixpkgs.nixlore.dev>
+References: <60625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60916#issuecomment-489413858
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60625#pullrequestreview-233773567
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, relevant discussion can be read at https://phabricator.services.mozilla.com/D29940 , I have not read through it.
+Approved.
+
+Result of `nix-review pr 60625` [1](https://github.com/Mic92/nix-review)
+
+  19 package were build:
+- belle-sip
+  - dislocker
+  - dolphinEmu
+  - dolphinEmuMaster
+  - gauche
+  - haxe
+  - haxePackages.hxcpp
+  - haxePackages.hxcs
+  - haxePackages.hxjava
+  - haxePackages.hxnodejs_4
+  - haxe_3_2
+  - hiawatha
+  - linphone
+  - mbedtls
+  - neko
+  - obs-linuxbrowser
+  - obs-studio
+  - shadowsocks-libev
+  - yojimbo
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
