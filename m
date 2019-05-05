@@ -1,15 +1,35 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] deepin: update packages
-Date: Sun, 05 May 2019 16:05:25 +0000
-Message-ID: <60926.merged.1557072325@nixpkgs.nixlore.dev>
-In-Reply-To: <60926@nixpkgs.nixlore.dev>
-References: <60926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] matrix-synapse: 0.99.3 -> 0.99.3.2
+Date: Sun, 05 May 2019 16:11:15 +0000
+Message-ID: <60995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60995
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2458bfb00040c2f87e5c7d8b941635ce947647bf.
+###### Motivation for this change
+(cherry picked from commit f91b7984b4f82a3b4e1c5a42160fd59ddb1f5376)
+ #60942
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/60995
+base-commit: 519db265e8cb359fce171fe286ac708c15178edb
