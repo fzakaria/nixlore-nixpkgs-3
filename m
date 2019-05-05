@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "luxploit-old" <luxploit-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] matrix-synapse: 0.99.3 -> 0.99.3.2
-Date: Sun, 05 May 2019 16:56:20 +0000
-Message-ID: <60995.merged.1557075380@nixpkgs.nixlore.dev>
-In-Reply-To: <60995@nixpkgs.nixlore.dev>
-References: <60995@nixpkgs.nixlore.dev>
+Subject: Installing make
+Date: Sun, 05 May 2019 17:01:57 +0000
+Message-ID: <60997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60995
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60997
+X-GitHub-Login: luxploit-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 53c1367d163b1cad2dd3e295434909911c046b5d.
+Hello,
+I just did a clean install of NixOS 19.03(Koi) and wanted to compile dwm, but make was missing, so i typed in `sudo nix-env -i make`, and got an error. After doing `sudo nix-env -qa make`, make wasn't there. Does anyone know what package i have to install?
+
+Thanks in Advance
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60997
