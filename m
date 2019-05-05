@@ -1,32 +1,19 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus_2: 2.8.1 -> 2.9.2
-Date: Sun, 05 May 2019 20:14:42 +0000
-Message-ID: <61006.patch.f13c5ccc4175@nixpkgs.nixlore.dev>
-In-Reply-To: <61006@nixpkgs.nixlore.dev>
-References: <61006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Warn on deprecated /var/run in shell paths
+Date: Sun, 05 May 2019 20:20:43 +0000
+Message-ID: <60996.c489460086@nixpkgs.nixlore.dev>
+In-Reply-To: <60996@nixpkgs.nixlore.dev>
+References: <60996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61006/commits/f13c5ccc4175f04f40d3326d6ed5239da402f968
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60996#issuecomment-489460086
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From tests here it does not lock you out from ssh. But it does indeed tamper with services that look in /etc/shell to test for normal vs systems users, like gdm via accounts-daemon, or ftp servers apparently[[1]].
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 548049cdac5d..4475c16cde79 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -48,7 +48,7 @@ in rec {
-   };
- 
-   prometheus_2 = buildPrometheus {
--    version = "2.8.1";
--    sha256 = "0x8w0qdh4lcf19nmdlhvgzpy08c2a932d3k49cjwhi5npcsf858n";
-+    version = "2.9.2";
-+    sha256 = "1nbvw9ia15ls3l2pydc9hdfs057kjlg0cm8h4w9sjjnsssbikl26";
-   };
- }
+I discovered the issue with gdm that suddenly had no user to show in the users selection dropdown. All were considered system users for their shells were not in /etc/shells.
+
+[1]:https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=419132
