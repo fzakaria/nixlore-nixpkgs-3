@@ -1,19 +1,16 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/foundationdb: chmod 0770 for logs/data files
-Date: Sun, 05 May 2019 21:28:41 +0000
-Message-ID: <61009.patch.427f1e58a475@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/foundationdb: default to ssd storage engine
+Date: Sun, 05 May 2019 21:28:42 +0000
+Message-ID: <61009.patch.2525b88c80cb@nixpkgs.nixlore.dev>
 In-Reply-To: <61009@nixpkgs.nixlore.dev>
 References: <61009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009/commits/427f1e58a47509406ef23c58dcd607aa0d8f11cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009/commits/2525b88c80cb5d3ea568ebde0b3a241033fbd2ef
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Slight oversight: this allows members of the FoundationDB group to read
-logs.
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
@@ -21,15 +18,15 @@ Signed-off-by: Austin Seipp <aseipp@pobox.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/databases/foundationdb.nix b/nixos/modules/services/databases/foundationdb.nix
-index 1505f92e751a..0c7a9d024320 100644
+index 0c7a9d024320..169ed37b348e 100644
 --- a/nixos/modules/services/databases/foundationdb.nix
 +++ b/nixos/modules/services/databases/foundationdb.nix
-@@ -389,7 +389,7 @@ in
-           chown -R ${cfg.user}:${cfg.group} ${cfg.pidfile}
+@@ -411,7 +411,7 @@ in
  
-         for x in "${cfg.logDir}" "${cfg.dataDir}"; do
--          [ ! -d "$x" ] && mkdir -m 0700 -vp "$x";
-+          [ ! -d "$x" ] && mkdir -m 0770 -vp "$x";
-           chown -R ${cfg.user}:${cfg.group} "$x";
-         done
- 
+       postStart = ''
+         if [ -e "${cfg.dataDir}/.first_startup" ]; then
+-          fdbcli --exec "configure new single memory"
++          fdbcli --exec "configure new single ssd"
+           rm -f "${cfg.dataDir}/.first_startup";
+         fi
+       '';
