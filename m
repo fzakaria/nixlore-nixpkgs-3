@@ -1,22 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
-Date: Wed, 01 May 2019 10:28:56 +0000
-Message-ID: <50618.rc280042083@nixpkgs.nixlore.dev>
-In-Reply-To: <50618.rc234468365@nixpkgs.nixlore.dev>
-References: <50618@nixpkgs.nixlore.dev> <50618.rc234468365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pidgin-sipe: 1.23.3 -> 1.24.0
+Date: Sun, 05 May 2019 19:11:02 +0000
+Message-ID: <50658.merged.1557083462@nixpkgs.nixlore.dev>
+In-Reply-To: <50658@nixpkgs.nixlore.dev>
+References: <50658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r280042083
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50658
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -336,6 +336,7 @@
->        solr = 309;
->        alerta = 310;
->        minetest = 311;
-> +      bitcoin = 333;
-
-Shouldn't bitcoind work without static UID/GID and systemd Dynamic User ?
+Merged into staging as c4146b0df0de6c15c781efeafbe364cfb9190cda.
