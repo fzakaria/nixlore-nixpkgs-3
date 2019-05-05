@@ -1,16 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana_reporter: 2.0.1 -> 2.1.0
-Date: Sun, 05 May 2019 01:57:16 +0000
-Message-ID: <60335.c489380185@nixpkgs.nixlore.dev>
-In-Reply-To: <60335@nixpkgs.nixlore.dev>
-References: <60335@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
+Date: Sun, 05 May 2019 02:34:56 +0000
+Message-ID: <60082.c489382559@nixpkgs.nixlore.dev>
+In-Reply-To: <60082@nixpkgs.nixlore.dev>
+References: <60082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60335#issuecomment-489380185
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-489382559
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay. tested locally on NixOS
-Thanks!
+Next step is to get a backtrace with gdb of the `gnome-session-binary --session=pantheon` process.
+
+https://wiki.gnome.org/Projects/GnomeShell/Debugging
