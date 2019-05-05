@@ -1,52 +1,26 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: initrd networking not working on aarch64
-Date: Sun, 05 May 2019 17:24:50 +0000
-Message-ID: <60999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Warn on deprecated /var/run in shell paths
+Date: Sun, 05 May 2019 17:25:15 +0000
+Message-ID: <60996.rc281031156@nixpkgs.nixlore.dev>
+In-Reply-To: <60996.patch.bec04f2c66d1@nixpkgs.nixlore.dev>
+References: <60996@nixpkgs.nixlore.dev> <60996.patch.bec04f2c66d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60999
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60996#discussion_r281031156
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -239,6 +239,13 @@ rec {
+>        check = x: (package.check x) && (hasAttr "shellPath" x);
+>      };
+>  
+> +    shell = either path shellPackage // {
+> +      check = x: (path.check x || shellPackage.check) &&
+> +        builtins.substring 0 8 (toString x) != "/var/run" || throw ''
 
-I can't get initrd networking to work on aarch64.
-
-```console
-$ dmesg
-...
-stage-1-init: modprobe: FATAL: Module af_packet not found in directory /lib/modules/5.0.10
-...
+```suggestion
+        hasPrefix "/var/run/" (toString x) || throw ''
 ```
-
-### Steps to reproduce
-
-- set `boot.initrd.network.enable = true` and `boot.initrd.kernelModules = [ "..." ]`
-- rebuild
-- reboot
-
-## Technical details
-
-```console
-$ zgrep PACKET /proc/config.gz
-CONFIG_PACKET=y
-CONFIG_PACKET_DIAG=m
-CONFIG_NET_VENDOR_PACKET_ENGINES=y 
-```
-
-- hardware: Raspberry Pi 3 Model B
-- ethernet driver: `smsc95xx`
-
-***
- - system: `"aarch64-linux"`
- - host os: `Linux 5.0.10, NixOS, 19.09pre178260.190727db4ea (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre178260.190727db4ea"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/60999
