@@ -1,36 +1,31 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "Christopher A. Williamson" <home@chrisaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox-pro: Switch to using correct electron path
-Date: Sun, 05 May 2019 05:31:25 +0000
-Message-ID: <60962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox-pro: Switch to using correct electron path
+Date: Sun, 05 May 2019 05:31:26 +0000
+Message-ID: <60962.patch.886544102f78@nixpkgs.nixlore.dev>
+In-Reply-To: <60962@nixpkgs.nixlore.dev>
+References: <60962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60962/commits/886544102f78ad8a31566f953fc593f156d67bdc
 X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Using the direct path to .electron-wrapped was causing issues with autostart.
-
-###### Things done
-
-Corrected path to bin/electron instead of .electron-wrapped
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/instant-messengers/rambox/pro.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60962
-base-commit: da6ecbdbc851f057035563bbeed4bf43dead7b5a
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/pro.nix b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+index 2054f4cea196..1106aa86a0a8 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/pro.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${electron}/lib/electron/.electron-wrapped $out/bin/ramboxpro \
++    makeWrapper ${electron}/bin/electron $out/bin/ramboxpro \
+       --add-flags "$out/opt/RamboxPro/resources/app.asar.unpacked --without-update" \
+       --prefix PATH : ${xdg_utils}/bin
+   '';
