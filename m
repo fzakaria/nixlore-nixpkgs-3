@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] deepin: update packages
-Date: Sun, 05 May 2019 13:52:57 +0000
-Message-ID: <60926.c489428594@nixpkgs.nixlore.dev>
-In-Reply-To: <60926@nixpkgs.nixlore.dev>
-References: <60926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix home-assistant netatmo support
+Date: Sun, 05 May 2019 13:57:33 +0000
+Message-ID: <60947.c489428959@nixpkgs.nixlore.dev>
+In-Reply-To: <60947@nixpkgs.nixlore.dev>
+References: <60947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60926#issuecomment-489428594
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60947#issuecomment-489428959
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build deepin.dde-daemon deepin.dde-network-utils deepin.dde-polkit-agent deepin.dde-session-ui deepin.deepin-desktop-base deepin.deepin-icon-theme deepin.deepin-image-viewer deepin.deepin-menu deepin.deepin-movie-reborn deepin.deepin-screenshot deepin.deepin-terminal deepin.deepin-turbo deepin.deepin-wm deepin.dtkcore deepin.dtkwidget deepin.dtkwm deepin.go-dbus-factory deepin.go-gir-generator deepin.go-lib deepin.qcef deepin.qt5dxcb-plugin deepin.qt5integration
+In that case, please set `doCheck = false` and add a comment with the reason.
