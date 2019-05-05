@@ -1,39 +1,29 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloc: 1.80 -> 1.82
-Date: Sun, 05 May 2019 21:49:47 +0000
-Message-ID: <61010.patch.8d48a54285d4@nixpkgs.nixlore.dev>
-In-Reply-To: <61010@nixpkgs.nixlore.dev>
-References: <61010@nixpkgs.nixlore.dev>
+Subject: Re: Installing make
+Date: Sun, 05 May 2019 21:53:35 +0000
+Message-ID: <60997.c489466658@nixpkgs.nixlore.dev>
+In-Reply-To: <60997@nixpkgs.nixlore.dev>
+References: <60997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61010/commits/8d48a54285d4287d9eafc3136127a2dc71727a74
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60997#issuecomment-489466658
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cloc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Perhaps the attribute you want is `gnumake`?
+```
+[nix-shell:~]$ nix search gnumake
+* nixpkgs.gnumake (gnumake)
+  A tool to control the generation of non-source files from sources
+[nix-shell:~]$ nix-shell -p gnumake
+[nix-shell:~]$ make --version
+GNU Make 4.2.1
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2016 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
 
-diff --git a/pkgs/tools/misc/cloc/default.nix b/pkgs/tools/misc/cloc/default.nix
-index 903b5b13f845..38041f0b32da 100644
---- a/pkgs/tools/misc/cloc/default.nix
-+++ b/pkgs/tools/misc/cloc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "cloc-${version}";
--  version = "1.80";
-+  version = "1.82";
- 
-   src = fetchFromGitHub {
-     owner = "AlDanial";
-     repo = "cloc";
--    rev = "v${version}";
--    sha256 = "0zmkjpv4dbdr29x95j4i585wz4rxwlrkp6ldfr5wiw83h90n0ilp";
-+    rev = version;
-+    sha256 = "0fsz07z0slfg58512fmnlj8pnxkc360bgf7fclg60v9clvcjbjsw";
-   };
- 
-   setSourceRoot = ''
+```
