@@ -1,804 +1,448 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] foundationdb: refactor vsmake patch application
-Date: Sun, 05 May 2019 21:28:38 +0000
-Message-ID: <61009.patch.a13a0c8de447@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] foundationdb: init 6.1.6pre4898_26fbbbf, cmake build
+Date: Sun, 05 May 2019 21:28:39 +0000
+Message-ID: <61009.patch.3f1c6801a2d3@nixpkgs.nixlore.dev>
 In-Reply-To: <61009@nixpkgs.nixlore.dev>
 References: <61009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009/commits/a13a0c8de447cd77e9b922ee12e700824b855ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009/commits/3f1c6801a2d30552c06079c97d3e427854f7029a
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds a new build of FoundationDB 6.1, using the new, much improved
+with CMake build system with fewer patches and rough edges.
+
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/servers/foundationdb/default.nix         | 39 +++++++-
- .../foundationdb/fix-scm-version.patch        | 42 ---------
- pkgs/servers/foundationdb/ldflags-5.1.patch   | 90 -------------------
- pkgs/servers/foundationdb/ldflags-5.2.patch   | 90 -------------------
- pkgs/servers/foundationdb/ldflags-6.0.patch   | 78 ----------------
- .../patches/fix-scm-version.patch             | 42 +++++++++
- .../foundationdb/patches/ldflags-5.1.patch    | 90 +++++++++++++++++++
- .../foundationdb/patches/ldflags-5.2.patch    | 90 +++++++++++++++++++
- .../foundationdb/patches/ldflags-6.0.patch    | 78 ++++++++++++++++
- pkgs/servers/foundationdb/vsmake.nix          | 32 +------
- 10 files changed, 339 insertions(+), 332 deletions(-)
- delete mode 100644 pkgs/servers/foundationdb/fix-scm-version.patch
- delete mode 100644 pkgs/servers/foundationdb/ldflags-5.1.patch
- delete mode 100644 pkgs/servers/foundationdb/ldflags-5.2.patch
- delete mode 100644 pkgs/servers/foundationdb/ldflags-6.0.patch
- create mode 100644 pkgs/servers/foundationdb/patches/fix-scm-version.patch
- create mode 100644 pkgs/servers/foundationdb/patches/ldflags-5.1.patch
- create mode 100644 pkgs/servers/foundationdb/patches/ldflags-5.2.patch
- create mode 100644 pkgs/servers/foundationdb/patches/ldflags-6.0.patch
+ pkgs/servers/foundationdb/cmake.nix           | 129 ++++++++++++++++++
+ pkgs/servers/foundationdb/default.nix         |  31 ++++-
+ .../foundationdb/patches/clang-libcxx.patch   |  52 +++++++
+ .../patches/suppress-clang-warnings.patch     |  34 +++++
+ pkgs/servers/foundationdb/test-list.txt       |  80 +++++++++++
+ pkgs/servers/foundationdb/vsmake.nix          |   1 +
+ pkgs/top-level/all-packages.nix               |   4 +-
+ pkgs/top-level/python-packages.nix            |   1 +
+ 8 files changed, 328 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/foundationdb/cmake.nix
+ create mode 100644 pkgs/servers/foundationdb/patches/clang-libcxx.patch
+ create mode 100644 pkgs/servers/foundationdb/patches/suppress-clang-warnings.patch
+ create mode 100644 pkgs/servers/foundationdb/test-list.txt
 
+diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
+new file mode 100644
+index 000000000000..ae693a49027f
+--- /dev/null
++++ b/pkgs/servers/foundationdb/cmake.nix
+@@ -0,0 +1,129 @@
++# This builder is for FoundationDB CMake build system.
++
++{ lib, fetchurl, fetchpatch, fetchFromGitHub
++, cmake, ninja, boost, python3, openjdk, mono, libressl
++
++, gccStdenv, llvmPackages
++, useClang ? true
++, ...
++}:
++
++let
++  stdenv = if useClang then llvmPackages.libcxxStdenv else gccStdenv;
++
++  tests = with builtins;
++    builtins.replaceStrings [ "\n" ] [ " " ] (lib.fileContents ./test-list.txt);
++
++  makeFdb =
++    { version
++    , branch
++    , sha256
++    , rev ? "refs/tags/${version}"
++    , officialRelease ? true
++    , patches ? []
++    }: stdenv.mkDerivation rec {
++        name = "foundationdb-${version}";
++        inherit version;
++
++        src = fetchFromGitHub {
++          owner = "apple";
++          repo  = "foundationdb";
++          inherit rev sha256;
++        };
++
++        buildInputs = [ libressl boost ];
++        nativeBuildInputs = [ cmake ninja python3 openjdk mono ]
++          ++ lib.optional useClang [ llvmPackages.lld ];
++
++        separateDebugInfo = true;
++        enableParallelBuilding = true;
++        dontFixCmake = true;
++
++        cmakeFlags =
++          [ "-DCMAKE_BUILD_TYPE=Release"
++            "-DLIBRESSL_USE_STATIC_LIBS=FALSE"
++
++            # CMake can't find these easily for some reason?
++            "-DLIBRESSL_INCLUDE_DIR=${libressl.dev}"
++            "-DLIBRESSL_CRYPTO_LIBRARY=${libressl.out}/lib/libcrypto.so"
++            "-DLIBRESSL_SSL_LIBRARY=${libressl.out}/lib/libssl.so"
++            "-DLIBRESSL_TLS_LIBRARY=${libressl.out}/lib/libtls.so"
++
++            # LTO brings up overall build time, but results in much smaller
++            # binaries for all users and the cache.
++            #
++            # TODO FIXME: bugs :(
++            (lib.optionalString (!useClang) "-DUSE_LTO=ON")
++
++            # Gold helps alleviate the link time, especially when LTO is
++            # enabled. But even then, it still takes a majority of the time.
++            # Same with LLD when Clang is available.
++            (lib.optionalString useClang    "-DUSE_LD=LLD")
++            (lib.optionalString (!useClang) "-DUSE_LD=GOLD")
++          ]
++          ++ lib.optional officialRelease [ "FDB_RELEASE=1" ];
++
++        inherit patches;
++        postPatch = ''
++          for x in bindings/c/CMakeLists.txt fdbserver/CMakeLists.txt fdbmonitor/CMakeLists.txt fdbbackup/CMakeLists.txt fdbcli/CMakeLists.txt; do 
++            substituteInPlace $x --replace 'fdb_install' 'install'
++          done
++        '';
++
++        # the install phase for cmake is pretty wonky right now since it's not designed to
++        # coherently install packages as most linux distros expect -- it's designed to build
++        # packaged artifacts that are shipped in RPMs, etc. we need to add some extra code to
++        # cmake upstream to fix this, and if we do, i think most of this can go away.
++        postInstall = ''
++          mv $out/sbin/fdbserver $out/bin/fdbserver
++          rm -rf \
++            $out/lib/systemd $out/Library $out/usr $out/sbin \
++            $out/var $out/log $out/etc
++
++          mv $out/fdbmonitor/fdbmonitor $out/bin/fdbmonitor && rm -rf $out/fdbmonitor
++
++          rm -rf $out/lib/foundationdb/
++          mkdir $out/libexec && ln -sfv $out/bin/fdbbackup $out/libexec/backup_agent
++
++          mkdir $out/include/foundationdb && \
++            mv $out/include/*.h $out/include/*.options $out/include/foundationdb
++
++          # move results into multi outputs
++          mkdir -p $dev $lib
++          mv $out/include $dev/include
++          mv $out/lib $lib/lib
++
++          # python bindings
++          # NB: use the original setup.py.in, so we can substitute VERSION correctly
++          cp ../LICENSE ./bindings/python
++          substitute ../bindings/python/setup.py.in ./bindings/python/setup.py \
++            --replace 'VERSION' "${version}"
++          rm -f ./bindings/python/setup.py.* ./bindings/python/CMakeLists.txt
++          rm -f ./bindings/python/fdb/*.pth # remove useless files
++          rm -f ./bindings/python/*.rst ./bindings/python/*.mk
++
++          cp -R ./bindings/python/                          tmp-pythonsrc/
++          tar -zcf $pythonsrc --transform s/tmp-pythonsrc/python-foundationdb/ ./tmp-pythonsrc/
++
++          # java bindings
++          mkdir -p $lib/share/java
++          mv lib/fdb-java-*.jar $lib/share/java/fdb-java.jar
++
++          # include the tests
++          mkdir -p $out/share/test
++          (cd ../tests && for x in ${tests}; do
++            cp --parents $x $out/share/test
++          done)
++        '';
++
++        outputs = [ "out" "dev" "lib" "pythonsrc" ];
++
++        meta = with stdenv.lib; {
++          description = "Open source, distributed, transactional key-value store";
++          homepage    = https://www.foundationdb.org;
++          license     = licenses.asl20;
++          platforms   = [ "x86_64-linux" ];
++          maintainers = with maintainers; [ thoughtpolice ];
++       };
++    };
++in makeFdb
 diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
-index f6a6329adb50..b9b091f8476e 100644
+index b9b091f8476e..790959f0a0d6 100644
 --- a/pkgs/servers/foundationdb/default.nix
 +++ b/pkgs/servers/foundationdb/default.nix
-@@ -6,23 +6,54 @@
+@@ -1,12 +1,16 @@
+-{ stdenv49
++{ stdenv, stdenv49, gcc9Stdenv, llvmPackages_8
+ , lib, fetchurl, fetchpatch, fetchFromGitHub
+ 
+-, which, findutils, m4, gawk
+-, python, openjdk, mono, libressl
++, cmake, ninja, which, findutils, m4, gawk
++, python, python3, openjdk, mono, libressl, boost
  }@args:
  
  let
--  vsmake = import ./vsmake.nix args;
-+  vsmakeBuild = import ./vsmake.nix args;
-+
-+  python3-six-patch = fetchpatch {
-+    name   = "update-python-six.patch";
-+    url    = "https://github.com/apple/foundationdb/commit/4bd9efc4fc74917bc04b07a84eb065070ea7edb2.patch";
-+    sha256 = "030679lmc86f1wzqqyvxnwjyfrhh54pdql20ab3iifqpp9i5mi85";
-+  };
-+
-+  python3-print-patch = fetchpatch {
-+    name   = "import-for-python-print.patch";
-+    url    = "https://github.com/apple/foundationdb/commit/ded17c6cd667f39699cf663c0e87fe01e996c153.patch";
-+    sha256 = "11y434w68cpk7shs2r22hyrpcrqi8vx02cw7v5x79qxvnmdxv2an";
-+  };
-+
+   vsmakeBuild = import ./vsmake.nix args;
++  cmakeBuild = import ./cmake.nix (args // {
++    gccStdenv    = gcc9Stdenv;
++    llvmPackages = llvmPackages_8;
++  });
+ 
+   python3-six-patch = fetchpatch {
+     name   = "update-python-six.patch";
+@@ -21,6 +25,10 @@ let
+   };
+ 
  in with builtins; {
--  foundationdb51 = vsmake rec {
-+  foundationdb51 = vsmakeBuild rec {
++
++  # Older versions use the bespoke 'vsmake' build system
++  # ------------------------------------------------------
++
+   foundationdb51 = vsmakeBuild rec {
      version = "5.1.7";
      branch  = "release-5.1";
-     sha256  = "1rc472ih24f9s5g3xmnlp3v62w206ny0pvvw02bzpix2sdrpbp06";
+@@ -56,4 +64,21 @@ in with builtins; {
+       ./patches/ldflags-6.0.patch
+     ];
+   };
++
++  # 6.1 and later versions should always use CMake
++  # ------------------------------------------------------
++
++  foundationdb61 = cmakeBuild rec {
++    version = "6.1.6pre4898_${substring 0 7 rev}";
++    branch  = "release-6.1";
++    rev     = "26fbbbf798971b2b9ecb882a8af766fa36734f53";
++    sha256  = "1q1a1j8h0qlh67khcds0dg416myvjbp6gfm6s4sk8d60zfzny7wb";
++    officialRelease = false;
 +
 +    patches = [
-+      ./patches/ldflags-5.1.patch
-+      ./patches/fix-scm-version.patch
-+      python3-six-patch
-+      python3-print-patch
++      ./patches/clang-libcxx.patch
++      ./patches/suppress-clang-warnings.patch
 +    ];
-   };
- 
--  foundationdb52 = vsmake rec {
-+  foundationdb52 = vsmakeBuild rec {
-     version = "5.2.8";
-     branch  = "release-5.2";
-     sha256  = "1kbmmhk2m9486r4kyjlc7bb3wd50204i0p6dxcmvl6pbp1bs0wlb";
++  };
 +
-+    patches = [
-+      ./patches/ldflags-5.2.patch
-+      ./patches/fix-scm-version.patch
-+      python3-six-patch
-+      python3-print-patch
-+    ];
-   };
- 
--  foundationdb60 = vsmake rec {
-+  foundationdb60 = vsmakeBuild rec {
-     version = "6.0.18";
-     branch  = "release-6.0";
-     sha256  = "0q1mscailad0z7zf1nypv4g7gx3damfp45nf8nzyq47nsw5gz69p";
-+
-+    patches = [
-+      ./patches/ldflags-6.0.patch
-+    ];
-   };
  }
-diff --git a/pkgs/servers/foundationdb/fix-scm-version.patch b/pkgs/servers/foundationdb/fix-scm-version.patch
-deleted file mode 100644
-index 0e0df7ade82b..000000000000
---- a/pkgs/servers/foundationdb/fix-scm-version.patch
-+++ /dev/null
-@@ -1,42 +0,0 @@
--diff --git a/build/scver.mk b/build/scver.mk
--index bdae8be..7539864 100644
----- a/build/scver.mk
--+++ b/build/scver.mk
--@@ -98,33 +98,10 @@ endif
-- GITPRESENT := $(wildcard $(FDBDIR)/.git)
-- HGPRESENT := $(wildcard $(FDBDIR)/.hg)
-- 
---# Use Git, if not missing
---ifneq ($(GITPRESENT),)
---	SCVER := $(shell cd "$(FDBDIR)" && git --version 2>/dev/null)
---	ifneq ($(SCVER),)
---		VERSION_ID := $(shell cd "$(FDBDIR)" && git rev-parse --verify HEAD)
---		SOURCE_CONTROL := GIT
---		SCBRANCH := $(shell cd "$(FDBDIR)" && git rev-parse --abbrev-ref HEAD)
---	else
---$(error Missing git executable on $(PLATFORM) )
---	endif
---# Otherwise, use Mercurial
---else
---	# Otherwise, use Mercurial, if not missing
---	ifneq ($(HGPRESENT),)
---		SCVER := $(shell cd "$(FDBDIR)" && hg --version 2>/dev/null)
---		ifdef SCVER
---			VERSION_ID := $(shell cd "$(FDBDIR)" && hg id -n)
---			SOURCE_CONTROL := MERCURIAL
---			SCBRANCH := $(shell cd "$(FDBDIR)" && hg branch)
---		else
---$(error Missing hg executable on $(PLATFORM))
---		endif
---	else
---	FDBFILES := (shell ls -la $(FDBDIR))
---$(error Missing source control information for source on $(PLATFORM) in directory: $(FDBDIR) with files: $(FDBFILES))
---	endif
---endif
--+# NixOS-specific non-VCS packaging, filled out by the nix build
--+SOURCE_CONTROL := GIT
--+VERSION_ID     := @NIXOS_FDB_VERSION_ID@
--+SCBRANCH       := @NIXOS_FDB_SCBRANCH@
-- 
-- # Set the RELEASE variable based on the KVRELEASE variable.
-- ifeq ($(KVRELEASE),1)
-diff --git a/pkgs/servers/foundationdb/ldflags-5.1.patch b/pkgs/servers/foundationdb/ldflags-5.1.patch
-deleted file mode 100644
-index 4d523a7ecdd3..000000000000
---- a/pkgs/servers/foundationdb/ldflags-5.1.patch
-+++ /dev/null
-@@ -1,90 +0,0 @@
--diff --git a/FDBLibTLS/local.mk b/FDBLibTLS/local.mk
--index 0b6eac8..b1891ca 100644
----- a/FDBLibTLS/local.mk
--+++ b/FDBLibTLS/local.mk
--@@ -1,6 +1,5 @@
-- FDBLibTLS_CFLAGS := -fPIC -I/usr/local/include -I$(BOOSTDIR)
---FDBLibTLS_STATIC_LIBS := -ltls -lssl -lcrypto
---FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt
--+FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt -ltls -lssl -lcrypto
-- FDBLibTLS_LDFLAGS += -Wl,-soname,FDBLibTLS.so -Wl,--version-script=FDBLibTLS/FDBLibTLS.map
-- 
-- # The plugin isn't a typical library, so it feels more sensible to have a copy
--diff --git a/bindings/c/local.mk b/bindings/c/local.mk
--index 44f0c31..7aea5a4 100644
----- a/bindings/c/local.mk
--+++ b/bindings/c/local.mk
--@@ -29,8 +29,8 @@ fdb_c_tests_HEADERS := -Ibindings/c
-- CLEAN_TARGETS += fdb_c_tests_clean
-- 
-- ifeq ($(PLATFORM),linux)
---  fdb_c_LIBS += lib/libstdc++.a -lm -lpthread -lrt -ldl
---  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete
--+  fdb_c_LIBS += lib/libstdc++.a
--+  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete -lm -lpthread -lrt -ldl
--   fdb_c_tests_LIBS += -lpthread
-- endif
-- 
--diff --git a/bindings/flow/tester/local.mk b/bindings/flow/tester/local.mk
--index 2ef4fcb..6e59625 100644
----- a/bindings/flow/tester/local.mk
--+++ b/bindings/flow/tester/local.mk
--@@ -35,8 +35,7 @@ _fdb_flow_tester_clean:
-- 	@rm -rf bindings/flow/bin
-- 
-- ifeq ($(PLATFORM),linux)
---  fdb_flow_tester_LIBS += -ldl -lpthread -lrt
---  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- else ifeq ($(PLATFORM),osx)
--   fdb_flow_tester_LDFLAGS += -lc++
-- endif
--diff --git a/fdbbackup/local.mk b/fdbbackup/local.mk
--index 033fe7d..865fc92 100644
----- a/fdbbackup/local.mk
--+++ b/fdbbackup/local.mk
--@@ -25,8 +25,7 @@ fdbbackup_LDFLAGS := $(fdbrpc_LDFLAGS)
-- fdbbackup_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbbackup_LIBS += -ldl -lpthread -lrt
---  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- 
--   # GPerfTools profiler (uncomment to use)
--   # fdbbackup_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
--diff --git a/fdbcli/local.mk b/fdbcli/local.mk
--index 81a4a42..892c079 100644
----- a/fdbcli/local.mk
--+++ b/fdbcli/local.mk
--@@ -22,14 +22,13 @@
-- 
-- fdbcli_CFLAGS := $(fdbclient_CFLAGS)
-- fdbcli_LDFLAGS := $(fdbrpc_LDFLAGS)
---fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a -ldl
--+fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-- fdbcli_STATIC_LIBS :=
-- 
-- fdbcli_GENERATED_SOURCES += versions.h
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc
---  fdbcli_LIBS += -lpthread -lrt
--+  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc -lpthread -lrt -ldl
-- else ifeq ($(PLATFORM),osx)
--   fdbcli_LDFLAGS += -lc++
-- endif
--diff --git a/fdbserver/local.mk b/fdbserver/local.mk
--index 78cad1b..36f2c0f 100644
----- a/fdbserver/local.mk
--+++ b/fdbserver/local.mk
--@@ -25,8 +25,7 @@ fdbserver_LDFLAGS := $(fdbrpc_LDFLAGS)
-- fdbserver_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbserver_LIBS += -ldl -lpthread -lrt
---  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- 
--   # GPerfTools profiler (uncomment to use)
--   # fdbserver_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-diff --git a/pkgs/servers/foundationdb/ldflags-5.2.patch b/pkgs/servers/foundationdb/ldflags-5.2.patch
-deleted file mode 100644
-index ee5911e495f8..000000000000
---- a/pkgs/servers/foundationdb/ldflags-5.2.patch
-+++ /dev/null
-@@ -1,90 +0,0 @@
--diff --git a/FDBLibTLS/local.mk b/FDBLibTLS/local.mk
--index 5e6b9cfb..73f4e5f3 100644
----- a/FDBLibTLS/local.mk
--+++ b/FDBLibTLS/local.mk
--@@ -1,6 +1,5 @@
-- FDBLibTLS_CFLAGS := -fPIC -I/usr/local/include -I$(BOOSTDIR) -Ifdbrpc
---FDBLibTLS_STATIC_LIBS := -ltls -lssl -lcrypto
---FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt
--+FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt -ltls -lssl -lcrypto
-- FDBLibTLS_LDFLAGS += -Wl,-soname,FDBLibTLS.so -Wl,--version-script=FDBLibTLS/FDBLibTLS.map
-- 
-- # The plugin isn't a typical library, so it feels more sensible to have a copy
--diff --git a/bindings/c/local.mk b/bindings/c/local.mk
--index 44f0c31b..7aea5a4f 100644
----- a/bindings/c/local.mk
--+++ b/bindings/c/local.mk
--@@ -29,8 +29,8 @@ fdb_c_tests_HEADERS := -Ibindings/c
-- CLEAN_TARGETS += fdb_c_tests_clean
-- 
-- ifeq ($(PLATFORM),linux)
---  fdb_c_LIBS += lib/libstdc++.a -lm -lpthread -lrt -ldl
---  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete
--+  fdb_c_LIBS += lib/libstdc++.a
--+  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete -lm -lpthread -lrt -ldl
--   fdb_c_tests_LIBS += -lpthread
-- endif
-- 
--diff --git a/bindings/flow/tester/local.mk b/bindings/flow/tester/local.mk
--index 2ef4fcb7..6e59625c 100644
----- a/bindings/flow/tester/local.mk
--+++ b/bindings/flow/tester/local.mk
--@@ -35,8 +35,7 @@ _fdb_flow_tester_clean:
-- 	@rm -rf bindings/flow/bin
-- 
-- ifeq ($(PLATFORM),linux)
---  fdb_flow_tester_LIBS += -ldl -lpthread -lrt
---  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- else ifeq ($(PLATFORM),osx)
--   fdb_flow_tester_LDFLAGS += -lc++
-- endif
--diff --git a/fdbbackup/local.mk b/fdbbackup/local.mk
--index 033fe7d4..865fc923 100644
----- a/fdbbackup/local.mk
--+++ b/fdbbackup/local.mk
--@@ -25,8 +25,7 @@ fdbbackup_LDFLAGS := $(fdbrpc_LDFLAGS)
-- fdbbackup_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbbackup_LIBS += -ldl -lpthread -lrt
---  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- 
--   # GPerfTools profiler (uncomment to use)
--   # fdbbackup_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
--diff --git a/fdbcli/local.mk b/fdbcli/local.mk
--index 81a4a42e..892c079c 100644
----- a/fdbcli/local.mk
--+++ b/fdbcli/local.mk
--@@ -22,14 +22,13 @@
-- 
-- fdbcli_CFLAGS := $(fdbclient_CFLAGS)
-- fdbcli_LDFLAGS := $(fdbrpc_LDFLAGS)
---fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a -ldl
--+fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-- fdbcli_STATIC_LIBS :=
-- 
-- fdbcli_GENERATED_SOURCES += versions.h
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc
---  fdbcli_LIBS += -lpthread -lrt
--+  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc -lpthread -lrt -ldl
-- else ifeq ($(PLATFORM),osx)
--   fdbcli_LDFLAGS += -lc++
-- endif
--diff --git a/fdbserver/local.mk b/fdbserver/local.mk
--index 78cad1bf..36f2c0f7 100644
----- a/fdbserver/local.mk
--+++ b/fdbserver/local.mk
--@@ -25,8 +25,7 @@ fdbserver_LDFLAGS := $(fdbrpc_LDFLAGS)
-- fdbserver_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbserver_LIBS += -ldl -lpthread -lrt
---  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- 
--   # GPerfTools profiler (uncomment to use)
--   # fdbserver_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-diff --git a/pkgs/servers/foundationdb/ldflags-6.0.patch b/pkgs/servers/foundationdb/ldflags-6.0.patch
-deleted file mode 100644
-index 1fa17a9615aa..000000000000
---- a/pkgs/servers/foundationdb/ldflags-6.0.patch
-+++ /dev/null
-@@ -1,78 +0,0 @@
--diff --git a/bindings/c/local.mk b/bindings/c/local.mk
--index c861a29c..ff886e93 100644
----- a/bindings/c/local.mk
--+++ b/bindings/c/local.mk
--@@ -30,8 +30,8 @@ fdb_c_tests_HEADERS := -Ibindings/c
-- CLEAN_TARGETS += fdb_c_tests_clean
-- 
-- ifeq ($(PLATFORM),linux)
---  fdb_c_LIBS += lib/libstdc++.a -lm -lpthread -lrt -ldl
---  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete
--+  fdb_c_LIBS += lib/libstdc++.a
--+  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete -lm -lpthread -lrt -ldl
--   fdb_c_tests_LIBS += -lpthread
-- endif
-- 
--diff --git a/bindings/flow/tester/local.mk b/bindings/flow/tester/local.mk
--index 2ef4fcb7..6e59625c 100644
----- a/bindings/flow/tester/local.mk
--+++ b/bindings/flow/tester/local.mk
--@@ -35,8 +35,7 @@ _fdb_flow_tester_clean:
-- 	@rm -rf bindings/flow/bin
-- 
-- ifeq ($(PLATFORM),linux)
---  fdb_flow_tester_LIBS += -ldl -lpthread -lrt
---  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- else ifeq ($(PLATFORM),osx)
--   fdb_flow_tester_LDFLAGS += -lc++
-- endif
--diff --git a/fdbbackup/local.mk b/fdbbackup/local.mk
--index ca5dbab6..012f0130 100644
----- a/fdbbackup/local.mk
--+++ b/fdbbackup/local.mk
--@@ -26,8 +26,7 @@ fdbbackup_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a $(FDB_TLS_LIB
-- fdbbackup_STATIC_LIBS := $(TLS_LIBS)
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbbackup_LIBS += -ldl -lpthread -lrt
---  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- 
--   # GPerfTools profiler (uncomment to use)
--   # fdbbackup_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
--diff --git a/fdbcli/local.mk b/fdbcli/local.mk
--index fd738876..3af026b9 100644
----- a/fdbcli/local.mk
--+++ b/fdbcli/local.mk
--@@ -22,14 +22,13 @@
-- 
-- fdbcli_CFLAGS := $(fdbclient_CFLAGS)
-- fdbcli_LDFLAGS := $(fdbrpc_LDFLAGS)
---fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a -ldl $(FDB_TLS_LIB)
--+fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a $(FDB_TLS_LIB)
-- fdbcli_STATIC_LIBS := $(TLS_LIBS)
-- 
-- fdbcli_GENERATED_SOURCES += versions.h
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc
---  fdbcli_LIBS += -lpthread -lrt
--+  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc -lpthread -lrt -ldl
-- else ifeq ($(PLATFORM),osx)
--   fdbcli_LDFLAGS += -lc++
-- endif
--diff --git a/fdbserver/local.mk b/fdbserver/local.mk
--index 690916d0..475abbaf 100644
----- a/fdbserver/local.mk
--+++ b/fdbserver/local.mk
--@@ -26,8 +26,7 @@ fdbserver_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a $(FDB_TLS_LIB
-- fdbserver_STATIC_LIBS := $(TLS_LIBS)
-- 
-- ifeq ($(PLATFORM),linux)
---  fdbserver_LIBS += -ldl -lpthread -lrt
---  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc
--+  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-- 
--   # GPerfTools profiler (uncomment to use)
--   # fdbserver_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-diff --git a/pkgs/servers/foundationdb/patches/fix-scm-version.patch b/pkgs/servers/foundationdb/patches/fix-scm-version.patch
+diff --git a/pkgs/servers/foundationdb/patches/clang-libcxx.patch b/pkgs/servers/foundationdb/patches/clang-libcxx.patch
 new file mode 100644
-index 000000000000..0e0df7ade82b
+index 000000000000..ebbacdf871ea
 --- /dev/null
-+++ b/pkgs/servers/foundationdb/patches/fix-scm-version.patch
-@@ -0,0 +1,42 @@
-+diff --git a/build/scver.mk b/build/scver.mk
-+index bdae8be..7539864 100644
-+--- a/build/scver.mk
-++++ b/build/scver.mk
-+@@ -98,33 +98,10 @@ endif
-+ GITPRESENT := $(wildcard $(FDBDIR)/.git)
-+ HGPRESENT := $(wildcard $(FDBDIR)/.hg)
++++ b/pkgs/servers/foundationdb/patches/clang-libcxx.patch
+@@ -0,0 +1,52 @@
++commit 7ed4745a092a203f92fc37ab5894e92117db0c94
++Author: Austin Seipp <aseipp@pobox.com>
++Date:   Sat May 4 15:23:35 2019 -0500
++
++    flow: fix a build failure with Clang/libcxx on Linux
++    
++    11bd7d7da introduced a hack on Linux to work around a missing symbol in
++    libstdc++'s _pic library on Ubuntu. Unfortunately, this causes the build
++    to fail when using Clang, as it doesn't believe this symbol is part of
++    its headers in c++11 mode.
++    
++    Unfortunately there's no good way to distinguish libcxx from libstdc++
++    with the preprocessor, so we merely gate it by only checking for clang,
++    iff we are on Linux.
++    
++    With this change, Clang 8.x can build FoundationDB on Linux using libcxx
++    as the standard C++ library.
++    
++    Signed-off-by: Austin Seipp <aseipp@pobox.com>
++
++diff --git a/flow/Platform.cpp b/flow/Platform.cpp
++index 3d3f1ac0..9f21dfd4 100644
++--- a/flow/Platform.cpp
+++++ b/flow/Platform.cpp
++@@ -2841,13 +2841,26 @@ void setupSlowTaskProfiler() {
++ #endif
++ }
 + 
-+-# Use Git, if not missing
-+-ifneq ($(GITPRESENT),)
-+-	SCVER := $(shell cd "$(FDBDIR)" && git --version 2>/dev/null)
-+-	ifneq ($(SCVER),)
-+-		VERSION_ID := $(shell cd "$(FDBDIR)" && git rev-parse --verify HEAD)
-+-		SOURCE_CONTROL := GIT
-+-		SCBRANCH := $(shell cd "$(FDBDIR)" && git rev-parse --abbrev-ref HEAD)
-+-	else
-+-$(error Missing git executable on $(PLATFORM) )
-+-	endif
-+-# Otherwise, use Mercurial
-+-else
-+-	# Otherwise, use Mercurial, if not missing
-+-	ifneq ($(HGPRESENT),)
-+-		SCVER := $(shell cd "$(FDBDIR)" && hg --version 2>/dev/null)
-+-		ifdef SCVER
-+-			VERSION_ID := $(shell cd "$(FDBDIR)" && hg id -n)
-+-			SOURCE_CONTROL := MERCURIAL
-+-			SCBRANCH := $(shell cd "$(FDBDIR)" && hg branch)
-+-		else
-+-$(error Missing hg executable on $(PLATFORM))
-+-		endif
-+-	else
-+-	FDBFILES := (shell ls -la $(FDBDIR))
-+-$(error Missing source control information for source on $(PLATFORM) in directory: $(FDBDIR) with files: $(FDBFILES))
-+-	endif
-+-endif
-++# NixOS-specific non-VCS packaging, filled out by the nix build
-++SOURCE_CONTROL := GIT
-++VERSION_ID     := @NIXOS_FDB_VERSION_ID@
-++SCBRANCH       := @NIXOS_FDB_SCBRANCH@
-+ 
-+ # Set the RELEASE variable based on the KVRELEASE variable.
-+ ifeq ($(KVRELEASE),1)
-diff --git a/pkgs/servers/foundationdb/patches/ldflags-5.1.patch b/pkgs/servers/foundationdb/patches/ldflags-5.1.patch
++-#ifdef __linux__
+++#if defined(__linux__) && !defined(__clang__)
++ // There's no good place to put this, so it's here.
++ // Ubuntu's packaging of libstdc++_pic offers different symbols than libstdc++.  Go figure.
++ // Notably, it's missing a definition of std::istream::ignore(long), which causes compilation errors
++ // in the bindings.  Thus, we provide weak versions of their definitions, so that if the
++ // linked-against libstdc++ is missing their definitions, we'll be able to use the provided
++ // ignore(long, int) version.
+++//
+++// Note that this hack is DISABLED when we use Clang. It is only needed when we statically link
+++// to the _pic libraries, but only official FDB Linux binaries are built this way using GCC. If we
+++// don't use the _pic libraries, then this hack is entirely unneeded -- likely the case when using
+++// Clang on Linux.
+++//
+++// Doing this allows us to use LLVM's libc++ with Clang on Linux -- otherwise, providing
+++// a weak symbol definition for an internal (non-public) class member fails (due to that member
+++// being non-existant on libc++.) See upstream GitHub issue #1533 for more information.
+++//
+++// TODO FIXME: Obliterate this when the official build environment is upgraded beyond Ubuntu 14.04.
+++// (This problem should be fixed in later LTS releases.)
+++
++ #include <istream>
++ namespace std {
++ typedef basic_istream<char, std::char_traits<char>> char_basic_istream;
+diff --git a/pkgs/servers/foundationdb/patches/suppress-clang-warnings.patch b/pkgs/servers/foundationdb/patches/suppress-clang-warnings.patch
 new file mode 100644
-index 000000000000..4d523a7ecdd3
+index 000000000000..9d1ae992efc9
 --- /dev/null
-+++ b/pkgs/servers/foundationdb/patches/ldflags-5.1.patch
-@@ -0,0 +1,90 @@
-+diff --git a/FDBLibTLS/local.mk b/FDBLibTLS/local.mk
-+index 0b6eac8..b1891ca 100644
-+--- a/FDBLibTLS/local.mk
-++++ b/FDBLibTLS/local.mk
-+@@ -1,6 +1,5 @@
-+ FDBLibTLS_CFLAGS := -fPIC -I/usr/local/include -I$(BOOSTDIR)
-+-FDBLibTLS_STATIC_LIBS := -ltls -lssl -lcrypto
-+-FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt
-++FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt -ltls -lssl -lcrypto
-+ FDBLibTLS_LDFLAGS += -Wl,-soname,FDBLibTLS.so -Wl,--version-script=FDBLibTLS/FDBLibTLS.map
-+ 
-+ # The plugin isn't a typical library, so it feels more sensible to have a copy
-+diff --git a/bindings/c/local.mk b/bindings/c/local.mk
-+index 44f0c31..7aea5a4 100644
-+--- a/bindings/c/local.mk
-++++ b/bindings/c/local.mk
-+@@ -29,8 +29,8 @@ fdb_c_tests_HEADERS := -Ibindings/c
-+ CLEAN_TARGETS += fdb_c_tests_clean
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdb_c_LIBS += lib/libstdc++.a -lm -lpthread -lrt -ldl
-+-  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete
-++  fdb_c_LIBS += lib/libstdc++.a
-++  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete -lm -lpthread -lrt -ldl
-+   fdb_c_tests_LIBS += -lpthread
-+ endif
-+ 
-+diff --git a/bindings/flow/tester/local.mk b/bindings/flow/tester/local.mk
-+index 2ef4fcb..6e59625 100644
-+--- a/bindings/flow/tester/local.mk
-++++ b/bindings/flow/tester/local.mk
-+@@ -35,8 +35,7 @@ _fdb_flow_tester_clean:
-+ 	@rm -rf bindings/flow/bin
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdb_flow_tester_LIBS += -ldl -lpthread -lrt
-+-  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ else ifeq ($(PLATFORM),osx)
-+   fdb_flow_tester_LDFLAGS += -lc++
-+ endif
-+diff --git a/fdbbackup/local.mk b/fdbbackup/local.mk
-+index 033fe7d..865fc92 100644
-+--- a/fdbbackup/local.mk
-++++ b/fdbbackup/local.mk
-+@@ -25,8 +25,7 @@ fdbbackup_LDFLAGS := $(fdbrpc_LDFLAGS)
-+ fdbbackup_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbbackup_LIBS += -ldl -lpthread -lrt
-+-  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ 
-+   # GPerfTools profiler (uncomment to use)
-+   # fdbbackup_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-+diff --git a/fdbcli/local.mk b/fdbcli/local.mk
-+index 81a4a42..892c079 100644
-+--- a/fdbcli/local.mk
-++++ b/fdbcli/local.mk
-+@@ -22,14 +22,13 @@
-+ 
-+ fdbcli_CFLAGS := $(fdbclient_CFLAGS)
-+ fdbcli_LDFLAGS := $(fdbrpc_LDFLAGS)
-+-fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a -ldl
-++fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-+ fdbcli_STATIC_LIBS :=
-+ 
-+ fdbcli_GENERATED_SOURCES += versions.h
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc
-+-  fdbcli_LIBS += -lpthread -lrt
-++  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc -lpthread -lrt -ldl
-+ else ifeq ($(PLATFORM),osx)
-+   fdbcli_LDFLAGS += -lc++
-+ endif
-+diff --git a/fdbserver/local.mk b/fdbserver/local.mk
-+index 78cad1b..36f2c0f 100644
-+--- a/fdbserver/local.mk
-++++ b/fdbserver/local.mk
-+@@ -25,8 +25,7 @@ fdbserver_LDFLAGS := $(fdbrpc_LDFLAGS)
-+ fdbserver_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbserver_LIBS += -ldl -lpthread -lrt
-+-  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ 
-+   # GPerfTools profiler (uncomment to use)
-+   # fdbserver_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-diff --git a/pkgs/servers/foundationdb/patches/ldflags-5.2.patch b/pkgs/servers/foundationdb/patches/ldflags-5.2.patch
++++ b/pkgs/servers/foundationdb/patches/suppress-clang-warnings.patch
+@@ -0,0 +1,34 @@
++commit 8076537a52bb026941f13f5542395aac69ef0825
++Author: Austin Seipp <aseipp@pobox.com>
++Date:   Sat May 4 17:34:51 2019 -0500
++
++    cmake: add workarounds for NixOS-specific deficiencies [NixOS]
++    
++    The NixOS debug builder hook adds '-Wa,--compress-debug-sections' to the
++    link flags (it actually adds it to the compiler flags, but the compiler
++    is used for linking, so...). This makes the compiler angry when -Werror
++    is passed, because it's unused at link-time (-Wa applies to the
++    assembler). Suppress this warning with -Wno-unused-command-line-argument
++    
++    NB: we *could* use -Wno-error=unused-command-line-argument, but that
++    still results in warnings anyway, just not fatal ones. We'd like to
++    remove them all for the sake of the build output.
++    
++    Signed-off-by: Austin Seipp <aseipp@pobox.com>
++
++diff --git a/cmake/ConfigureCompiler.cmake b/cmake/ConfigureCompiler.cmake
++index 03af9c10..7d059375 100644
++--- a/cmake/ConfigureCompiler.cmake
+++++ b/cmake/ConfigureCompiler.cmake
++@@ -119,6 +119,11 @@ else()
++   else()
++     add_compile_options(-Werror)
++   endif()
+++  if (CLANG)
+++    # aseipp: NixOS hack
+++    add_compile_options(-Wno-unused-command-line-argument)
+++    add_link_options(-Wno-unused-command-line-argument)
+++  endif()
++   add_compile_options($<$<BOOL:${GCC}>:-Wno-pragmas>)
++   add_compile_options(-Wno-error=format
++     -Wunused-variable
+diff --git a/pkgs/servers/foundationdb/test-list.txt b/pkgs/servers/foundationdb/test-list.txt
 new file mode 100644
-index 000000000000..ee5911e495f8
+index 000000000000..3e9ce1428ada
 --- /dev/null
-+++ b/pkgs/servers/foundationdb/patches/ldflags-5.2.patch
-@@ -0,0 +1,90 @@
-+diff --git a/FDBLibTLS/local.mk b/FDBLibTLS/local.mk
-+index 5e6b9cfb..73f4e5f3 100644
-+--- a/FDBLibTLS/local.mk
-++++ b/FDBLibTLS/local.mk
-+@@ -1,6 +1,5 @@
-+ FDBLibTLS_CFLAGS := -fPIC -I/usr/local/include -I$(BOOSTDIR) -Ifdbrpc
-+-FDBLibTLS_STATIC_LIBS := -ltls -lssl -lcrypto
-+-FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt
-++FDBLibTLS_LDFLAGS := -L/usr/local/lib -static-libstdc++ -static-libgcc -lrt -ltls -lssl -lcrypto
-+ FDBLibTLS_LDFLAGS += -Wl,-soname,FDBLibTLS.so -Wl,--version-script=FDBLibTLS/FDBLibTLS.map
-+ 
-+ # The plugin isn't a typical library, so it feels more sensible to have a copy
-+diff --git a/bindings/c/local.mk b/bindings/c/local.mk
-+index 44f0c31b..7aea5a4f 100644
-+--- a/bindings/c/local.mk
-++++ b/bindings/c/local.mk
-+@@ -29,8 +29,8 @@ fdb_c_tests_HEADERS := -Ibindings/c
-+ CLEAN_TARGETS += fdb_c_tests_clean
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdb_c_LIBS += lib/libstdc++.a -lm -lpthread -lrt -ldl
-+-  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete
-++  fdb_c_LIBS += lib/libstdc++.a
-++  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete -lm -lpthread -lrt -ldl
-+   fdb_c_tests_LIBS += -lpthread
-+ endif
-+ 
-+diff --git a/bindings/flow/tester/local.mk b/bindings/flow/tester/local.mk
-+index 2ef4fcb7..6e59625c 100644
-+--- a/bindings/flow/tester/local.mk
-++++ b/bindings/flow/tester/local.mk
-+@@ -35,8 +35,7 @@ _fdb_flow_tester_clean:
-+ 	@rm -rf bindings/flow/bin
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdb_flow_tester_LIBS += -ldl -lpthread -lrt
-+-  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ else ifeq ($(PLATFORM),osx)
-+   fdb_flow_tester_LDFLAGS += -lc++
-+ endif
-+diff --git a/fdbbackup/local.mk b/fdbbackup/local.mk
-+index 033fe7d4..865fc923 100644
-+--- a/fdbbackup/local.mk
-++++ b/fdbbackup/local.mk
-+@@ -25,8 +25,7 @@ fdbbackup_LDFLAGS := $(fdbrpc_LDFLAGS)
-+ fdbbackup_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbbackup_LIBS += -ldl -lpthread -lrt
-+-  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ 
-+   # GPerfTools profiler (uncomment to use)
-+   # fdbbackup_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-+diff --git a/fdbcli/local.mk b/fdbcli/local.mk
-+index 81a4a42e..892c079c 100644
-+--- a/fdbcli/local.mk
-++++ b/fdbcli/local.mk
-+@@ -22,14 +22,13 @@
-+ 
-+ fdbcli_CFLAGS := $(fdbclient_CFLAGS)
-+ fdbcli_LDFLAGS := $(fdbrpc_LDFLAGS)
-+-fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a -ldl
-++fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-+ fdbcli_STATIC_LIBS :=
-+ 
-+ fdbcli_GENERATED_SOURCES += versions.h
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc
-+-  fdbcli_LIBS += -lpthread -lrt
-++  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc -lpthread -lrt -ldl
-+ else ifeq ($(PLATFORM),osx)
-+   fdbcli_LDFLAGS += -lc++
-+ endif
-+diff --git a/fdbserver/local.mk b/fdbserver/local.mk
-+index 78cad1bf..36f2c0f7 100644
-+--- a/fdbserver/local.mk
-++++ b/fdbserver/local.mk
-+@@ -25,8 +25,7 @@ fdbserver_LDFLAGS := $(fdbrpc_LDFLAGS)
-+ fdbserver_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbserver_LIBS += -ldl -lpthread -lrt
-+-  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ 
-+   # GPerfTools profiler (uncomment to use)
-+   # fdbserver_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-diff --git a/pkgs/servers/foundationdb/patches/ldflags-6.0.patch b/pkgs/servers/foundationdb/patches/ldflags-6.0.patch
-new file mode 100644
-index 000000000000..1fa17a9615aa
---- /dev/null
-+++ b/pkgs/servers/foundationdb/patches/ldflags-6.0.patch
-@@ -0,0 +1,78 @@
-+diff --git a/bindings/c/local.mk b/bindings/c/local.mk
-+index c861a29c..ff886e93 100644
-+--- a/bindings/c/local.mk
-++++ b/bindings/c/local.mk
-+@@ -30,8 +30,8 @@ fdb_c_tests_HEADERS := -Ibindings/c
-+ CLEAN_TARGETS += fdb_c_tests_clean
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdb_c_LIBS += lib/libstdc++.a -lm -lpthread -lrt -ldl
-+-  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete
-++  fdb_c_LIBS += lib/libstdc++.a
-++  fdb_c_LDFLAGS += -Wl,--version-script=bindings/c/fdb_c.map -static-libgcc -Wl,-z,nodelete -lm -lpthread -lrt -ldl
-+   fdb_c_tests_LIBS += -lpthread
-+ endif
-+ 
-+diff --git a/bindings/flow/tester/local.mk b/bindings/flow/tester/local.mk
-+index 2ef4fcb7..6e59625c 100644
-+--- a/bindings/flow/tester/local.mk
-++++ b/bindings/flow/tester/local.mk
-+@@ -35,8 +35,7 @@ _fdb_flow_tester_clean:
-+ 	@rm -rf bindings/flow/bin
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdb_flow_tester_LIBS += -ldl -lpthread -lrt
-+-  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdb_flow_tester_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ else ifeq ($(PLATFORM),osx)
-+   fdb_flow_tester_LDFLAGS += -lc++
-+ endif
-+diff --git a/fdbbackup/local.mk b/fdbbackup/local.mk
-+index ca5dbab6..012f0130 100644
-+--- a/fdbbackup/local.mk
-++++ b/fdbbackup/local.mk
-+@@ -26,8 +26,7 @@ fdbbackup_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a $(FDB_TLS_LIB
-+ fdbbackup_STATIC_LIBS := $(TLS_LIBS)
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbbackup_LIBS += -ldl -lpthread -lrt
-+-  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdbbackup_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ 
-+   # GPerfTools profiler (uncomment to use)
-+   # fdbbackup_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
-+diff --git a/fdbcli/local.mk b/fdbcli/local.mk
-+index fd738876..3af026b9 100644
-+--- a/fdbcli/local.mk
-++++ b/fdbcli/local.mk
-+@@ -22,14 +22,13 @@
-+ 
-+ fdbcli_CFLAGS := $(fdbclient_CFLAGS)
-+ fdbcli_LDFLAGS := $(fdbrpc_LDFLAGS)
-+-fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a -ldl $(FDB_TLS_LIB)
-++fdbcli_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a $(FDB_TLS_LIB)
-+ fdbcli_STATIC_LIBS := $(TLS_LIBS)
-+ 
-+ fdbcli_GENERATED_SOURCES += versions.h
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc
-+-  fdbcli_LIBS += -lpthread -lrt
-++  fdbcli_LDFLAGS += -static-libstdc++ -static-libgcc -lpthread -lrt -ldl
-+ else ifeq ($(PLATFORM),osx)
-+   fdbcli_LDFLAGS += -lc++
-+ endif
-+diff --git a/fdbserver/local.mk b/fdbserver/local.mk
-+index 690916d0..475abbaf 100644
-+--- a/fdbserver/local.mk
-++++ b/fdbserver/local.mk
-+@@ -26,8 +26,7 @@ fdbserver_LIBS := lib/libfdbclient.a lib/libfdbrpc.a lib/libflow.a $(FDB_TLS_LIB
-+ fdbserver_STATIC_LIBS := $(TLS_LIBS)
-+ 
-+ ifeq ($(PLATFORM),linux)
-+-  fdbserver_LIBS += -ldl -lpthread -lrt
-+-  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc
-++  fdbserver_LDFLAGS += -static-libstdc++ -static-libgcc -ldl -lpthread -lrt
-+ 
-+   # GPerfTools profiler (uncomment to use)
-+   # fdbserver_CFLAGS += -I/opt/gperftools/include -DUSE_GPERFTOOLS=1
++++ b/pkgs/servers/foundationdb/test-list.txt
+@@ -0,0 +1,80 @@
++fast/AtomicBackupCorrectness.txt
++fast/AtomicBackupToDBCorrectness.txt
++fast/AtomicOps.txt
++fast/AtomicOpsApiCorrectness.txt
++fast/BackupCorrectness.txt
++fast/BackupCorrectnessClean.txt
++fast/BackupToDBCorrectness.txt
++fast/BackupToDBCorrectnessClean.txt
++fast/CloggedSideband.txt
++fast/ConstrainedRandomSelector.txt
++fast/CycleAndLock.txt
++fast/CycleTest.txt
++fast/FuzzApiCorrectness.txt
++fast/FuzzApiCorrectnessClean.txt
++fast/IncrementTest.txt
++fast/InventoryTestAlmostReadOnly.txt
++fast/InventoryTestSomeWrites.txt
++fast/KillRegionCycle.txt
++fast/LongStackWriteDuringRead.txt
++fast/LowLatency.txt
++fast/MemoryLifetime.txt
++fast/MoveKeysCycle.txt
++fast/RandomSelector.txt
++fast/RandomUnitTests.txt
++fast/SelectorCorrectness.txt
++fast/Sideband.txt
++fast/SidebandWithStatus.txt
++fast/SwizzledRollbackSideband.txt
++fast/SystemRebootTestCycle.txt
++fast/TaskBucketCorrectness.txt
++fast/TimeKeeperCorrectness.txt
++fast/Unreadable.txt
++fast/VersionStamp.txt
++fast/Watches.txt
++fast/WriteDuringRead.txt
++fast/WriteDuringReadClean.txt
++rare/CheckRelocation.txt
++rare/ClogUnclog.txt
++rare/CloggedCycleWithKills.txt
++rare/ConflictRangeCheck.txt
++rare/ConflictRangeRYOWCheck.txt
++rare/CycleRollbackClogged.txt
++rare/CycleWithKills.txt
++rare/FuzzTest.txt
++rare/InventoryTestHeavyWrites.txt
++rare/LargeApiCorrectness.txt
++rare/LargeApiCorrectnessStatus.txt
++rare/RYWDisable.txt
++rare/RandomReadWriteTest.txt
++rare/SwizzledLargeApiCorrectness.txt
++slow/ApiCorrectness.txt
++slow/ApiCorrectnessAtomicRestore.txt
++slow/ApiCorrectnessSwitchover.txt
++slow/ClogWithRollbacks.txt
++slow/CloggedCycleTest.txt
++slow/CloggedStorefront.txt
++slow/CommitBug.txt
++slow/ConfigureTest.txt
++slow/CycleRollbackPlain.txt
++slow/DDBalanceAndRemove.txt
++slow/DDBalanceAndRemoveStatus.txt
++slow/FastTriggeredWatches.txt
++slow/LowLatencyWithFailures.txt
++slow/MoveKeysClean.txt
++slow/MoveKeysSideband.txt
++slow/RyowCorrectness.txt
++slow/Serializability.txt
++slow/SharedBackupCorrectness.txt
++slow/SharedBackupToDBCorrectness.txt
++slow/StorefrontTest.txt
++slow/SwizzledApiCorrectness.txt
++slow/SwizzledCycleTest.txt
++slow/SwizzledDdBalance.txt
++slow/SwizzledRollbackTimeLapse.txt
++slow/SwizzledRollbackTimeLapseIncrement.txt
++slow/VersionStampBackupToDB.txt
++slow/VersionStampSwitchover.txt
++slow/WriteDuringReadAtomicRestore.txt
++slow/WriteDuringReadSwitchover.txt
++slow/ddbalance.txt
 diff --git a/pkgs/servers/foundationdb/vsmake.nix b/pkgs/servers/foundationdb/vsmake.nix
-index c782e0e98313..a834f04a0863 100644
+index a834f04a0863..9871afb0de68 100644
 --- a/pkgs/servers/foundationdb/vsmake.nix
 +++ b/pkgs/servers/foundationdb/vsmake.nix
-@@ -1,8 +1,7 @@
- # This builder is for FoundationDB's original, somewhat strange visual studio +
- # make build system. In FoundationDB 6.1 and later, there's a new CMake system
- # (which will eventually become the default version.)
--{ stdenv49
--, lib, fetchurl, fetchpatch, fetchFromGitHub
-+{ stdenv49, lib, fetchurl, fetchFromGitHub
+@@ -5,6 +5,7 @@
  
  , which, findutils, m4, gawk
  , python, openjdk, mono, libressl
-@@ -43,6 +42,8 @@ let
++, ...
+ }:
  
-     # if an release is unofficial/a prerelease, then make sure this is set
-     , officialRelease ? true
-+
-+    , patches ? []
-     }: stdenv.mkDerivation rec {
-         name = "foundationdb-${version}";
-         inherit version;
-@@ -56,32 +57,7 @@ let
-         nativeBuildInputs = [ python openjdk gawk which m4 findutils mono ];
-         buildInputs = [ libressl boost ];
+ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2dab6fdba34..c923ff2d9b40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3026,7 +3026,9 @@ in
+   inherit (fdbPackages)
+     foundationdb51
+     foundationdb52
+-    foundationdb60;
++    foundationdb60
++    foundationdb61
++  ;
  
--        patches =
--          [ # For 5.2+, we need a slightly adjusted patch to fix all the ldflags
--            (if lib.versionAtLeast version "5.2"
--             then (if lib.versionAtLeast version "6.0"
--                   then ./ldflags-6.0.patch
--                   else ./ldflags-5.2.patch)
--             else ./ldflags-5.1.patch)
--          ]
--          # for 6.0+, we do NOT need to apply this version fix, since we can specify
--          # it ourselves. see configurePhase
--          ++ (lib.optional (!lib.versionAtLeast version "6.0") ./fix-scm-version.patch)
--          # Versions less than 6.0 have a busted Python 3 build due to an outdated
--          # use of 'print'. Also apply an update to the six module with many bugfixes,
--          # which is in 6.0+ as well
--          ++ (lib.optional (!lib.versionAtLeast version "6.0") (fetchpatch {
--            name   = "update-python-six.patch";
--            url    = "https://github.com/apple/foundationdb/commit/4bd9efc4fc74917bc04b07a84eb065070ea7edb2.patch";
--            sha256 = "030679lmc86f1wzqqyvxnwjyfrhh54pdql20ab3iifqpp9i5mi85";
--          }))
--          ++ (lib.optional (!lib.versionAtLeast version "6.0") (fetchpatch {
--            name   = "import-for-python-print.patch";
--            url    = "https://github.com/apple/foundationdb/commit/ded17c6cd667f39699cf663c0e87fe01e996c153.patch";
--            sha256 = "11y434w68cpk7shs2r22hyrpcrqi8vx02cw7v5x79qxvnmdxv2an";
--          }))
--          ;
--
-+        inherit patches;
-         postPatch = ''
-           # note: this does not do anything for 6.0+
-           substituteInPlace ./build/scver.mk \
+   foundationdb = foundationdb60;
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a32ce674fbfc..a70f5309d4d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5528,6 +5528,7 @@ in {
+   foundationdb51 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb51; };
+   foundationdb52 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb52; };
+   foundationdb60 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb60; };
++  foundationdb61 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb61; };
+ 
+   libtorrentRasterbar = (toPythonModule (pkgs.libtorrentRasterbar.override {
+     inherit python;
