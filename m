@@ -1,27 +1,52 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redeclipse: init at 1.6.0
-Date: Sun, 05 May 2019 17:20:37 +0000
-Message-ID: <60952.rc281030956@nixpkgs.nixlore.dev>
-In-Reply-To: <60952.rc280998428@nixpkgs.nixlore.dev>
-References: <60952@nixpkgs.nixlore.dev> <60952.rc280998428@nixpkgs.nixlore.dev>
+Subject: initrd networking not working on aarch64
+Date: Sun, 05 May 2019 17:24:50 +0000
+Message-ID: <60999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#discussion_r281030956
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60999
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/redeclipse/default.nix b/pkgs/games/redeclipse/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  ];
-> +
-> +  sourceRoot = "base";
-> +
-> +  makeFlags = [ "-C src/" "prefix=$(out)" ];
-> +
-> +  patchPhase = ''
-> +    # -ffast-math  triggers a bug in the gamma function.
+## Issue description
 
-I've included the patch.
+I can't get initrd networking to work on aarch64.
+
+```console
+$ dmesg
+...
+stage-1-init: modprobe: FATAL: Module af_packet not found in directory /lib/modules/5.0.10
+...
+```
+
+### Steps to reproduce
+
+- set `boot.initrd.network.enable = true` and `boot.initrd.kernelModules = [ "..." ]`
+- rebuild
+- reboot
+
+## Technical details
+
+```console
+$ zgrep PACKET /proc/config.gz
+CONFIG_PACKET=y
+CONFIG_PACKET_DIAG=m
+CONFIG_NET_VENDOR_PACKET_ENGINES=y 
+```
+
+- hardware: Raspberry Pi 3 Model B
+- ethernet driver: `smsc95xx`
+
+***
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.0.10, NixOS, 19.09pre178260.190727db4ea (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre178260.190727db4ea"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/60999
