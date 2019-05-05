@@ -1,15 +1,17 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.imageio-ffmpeg: 0.2.0 -> 0.3.0
-Date: Sun, 05 May 2019 20:48:39 +0000
-Message-ID: <60720.c489462114@nixpkgs.nixlore.dev>
-In-Reply-To: <60720@nixpkgs.nixlore.dev>
-References: <60720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Warn on deprecated /var/run in shell paths
+Date: Sun, 05 May 2019 20:50:16 +0000
+Message-ID: <60996.c489462226@nixpkgs.nixlore.dev>
+In-Reply-To: <60996@nixpkgs.nixlore.dev>
+References: <60996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60720#issuecomment-489462114
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60996#issuecomment-489462226
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested fine on my end.
+Now that ssh seems not to be impacted, throwing an error seems a bit overkill. I turned it into a warning, but kept the evaluation failing. If we prefer not to fail, we just need to flip the boolean.
+
+BTW, we definitely need a mailing list for changes like this. Like Arch does.
