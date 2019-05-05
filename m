@@ -1,35 +1,37 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] matrix-synapse: 0.99.3 -> 0.99.3.2
-Date: Sun, 05 May 2019 16:11:15 +0000
-Message-ID: <60995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 0.99.3 -> 0.99.3.2
+Date: Sun, 05 May 2019 16:11:16 +0000
+Message-ID: <60995.patch.dd71c3b95cea@nixpkgs.nixlore.dev>
+In-Reply-To: <60995@nixpkgs.nixlore.dev>
+References: <60995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60995/commits/dd71c3b95ceaf537d5d4e7d4f9c7ae498644366c
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 (cherry picked from commit f91b7984b4f82a3b4e1c5a42160fd59ddb1f5376)
- #60942
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/60995
-base-commit: 519db265e8cb359fce171fe286ac708c15178edb
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index d942e5fa8d31..e181b850ea42 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "0.99.3";
++  version = "0.99.3.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "03300dplzckydwfvbn4w1sfc77b461cvgpi3qkhbv9jnnzz5y28g";
++    sha256 = "0jcmav15ms3859174zpqf11hb7xdql4fgqmxlxpxjllzipq4fwiz";
+   };
+ 
+   patches = [
