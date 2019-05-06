@@ -1,17 +1,37 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
-Date: Mon, 06 May 2019 17:07:27 +0000
-Message-ID: <60985.c489696809@nixpkgs.nixlore.dev>
-In-Reply-To: <60985@nixpkgs.nixlore.dev>
-References: <60985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivial-builders: add writeShellScript and minor cleaning
+Date: Mon, 06 May 2019 17:08:49 +0000
+Message-ID: <61052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#issuecomment-489696809
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61052
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot about VDPAU though, where we have `libvdpau` as the dispatch library. From what I can tell, it does not need `LD_LIBRARY_PATH`, because we configure it with `--with-module-dir=${libGL_driver.driverLink}/lib/vdpau` and the code tries to `dlopen` `<module_dir>/lib/vdpau/libvdpau_<vendor>.sh`. So it should keep working if we get rid of `LD_LIBRARY_PATH`.
+Add writeShellScript
+Small whitespace additions
+Fix "Example:" docstring sections for some of the writeScript functions to use the correct function
 
-I will remove that `LD_LIBRARY_PATH` on my system and see if things break.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61052
+base-commit: 7c9de797bc807020c56b02082a709eeb0d818e12
