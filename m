@@ -1,15 +1,37 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.djangorestframework: 3.9.2 -> 3.9.3
-Date: Mon, 06 May 2019 14:43:39 +0000
-Message-ID: <61021.merged.1557153819@nixpkgs.nixlore.dev>
-In-Reply-To: <61021@nixpkgs.nixlore.dev>
-References: <61021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
+Date: Mon, 06 May 2019 14:44:44 +0000
+Message-ID: <61049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61021
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1d89821a07abc345543d213c4519a7cbb1f3a33.
+###### Motivation for this change
+
+With remote builds, the sandbox can't be accessed by `cntr` as it is on
+a different machine. I decided to document this in the manual as it took
+me admittedly too much time to figure this out.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61049
+base-commit: a2bdd63c4f6e7ddca774f2941251e44d42191fe7
