@@ -1,15 +1,22 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: Don't warn about collisions if contents match when ignoreCollisions=true.
-Date: Mon, 06 May 2019 16:35:06 +0000
-Message-ID: <60365.c489686015@nixpkgs.nixlore.dev>
-In-Reply-To: <60365@nixpkgs.nixlore.dev>
-References: <60365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asana: 0.7.1 -> 0.8.2, disable for py3.7
+Date: Mon, 06 May 2019 17:00:45 +0000
+Message-ID: <60323.r234087219@nixpkgs.nixlore.dev>
+In-Reply-To: <60323@nixpkgs.nixlore.dev>
+References: <60323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60365#issuecomment-489686015
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60323#pullrequestreview-234087219
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no objections, what is the hold-up? I will address the concern from @FRidh about letting one seeing all collisions in a follow-up PR, which will not be as simple as this one and will likely have some refactoring to the collision detection code to give better messages in general.
+Approved.
+
+Result of `nix-review pr 60323` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- python27Packages.asana
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
