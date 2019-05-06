@@ -1,45 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.flask-pymongo: normalize pname
-Date: Mon, 06 May 2019 00:22:11 +0000
-Message-ID: <61024.patch.8b9e8cb1c0e5@nixpkgs.nixlore.dev>
-In-Reply-To: <61024@nixpkgs.nixlore.dev>
-References: <61024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
+Date: Mon, 06 May 2019 00:24:13 +0000
+Message-ID: <60943.c489476486@nixpkgs.nixlore.dev>
+In-Reply-To: <60943@nixpkgs.nixlore.dev>
+References: <60943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61024/commits/8b9e8cb1c0e5f50367f106f5c3f40174c14979d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60943#issuecomment-489476486
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Flask-PyMongo/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+With the current state of this PR, the tests pass for me. The precondition is enabling nested KVM on the build machine, by adding `options kvm-intel nested=Y` (or kvm-amd) to `boot.extraModprobeConfig`.
 
-diff --git a/pkgs/development/python-modules/Flask-PyMongo/default.nix b/pkgs/development/python-modules/Flask-PyMongo/default.nix
-index 12212b607865..3a01c9ba9831 100644
---- a/pkgs/development/python-modules/Flask-PyMongo/default.nix
-+++ b/pkgs/development/python-modules/Flask-PyMongo/default.nix
-@@ -8,18 +8,19 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "Flask-PyMongo";
-+  pname = "flask-pymongo";
-   version = "2.3.0";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Flask-PyMongo";
-+    inherit version;
-     sha256 = "051kwdk07y4xm4yawcjhn6bz8swxp9nanv7jj35mz2l0r0nv03k2";
-   };
- 
-   checkInputs = [ pytest ];
- 
-   checkPhase = ''
--    py.test
-+    pytest
-   '';
- 
-   # Tests seem to hang
+Needed changes were:
+- The `vboxsf` mount error (and resulting kernel panic) was fixed by ensuring that `mount.vboxsf` has glibc in `RUNPATH`. The actual errors from mount were somehow lost in buffers once the kernel panicked from init exiting. Along the way I refactored the additions package, with a side effect that `RUNPATH` stripping is now done as it should be.
+- Two issues due to `dlopen()` of libdbus failing (in VBoxService and systemd-detect-virt) were fixed by adding libdbus to `LD_LIBRARY_PATH`.
+- The GUI test was fixed by updating the key sequence sent to the VirtualBox Manager to start the VM.
+- Added the needed `cpu` option for qemu-kvm to enable nested virtualization, and comments to the top of the file explaining the requirement for the build machine.
