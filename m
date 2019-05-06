@@ -1,15 +1,17 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonic-pi: add midi in/out support
-Date: Mon, 06 May 2019 15:40:38 +0000
-Message-ID: <60432.c489667583@nixpkgs.nixlore.dev>
-In-Reply-To: <60432@nixpkgs.nixlore.dev>
-References: <60432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garden-runc: init at 1.17.1
+Date: Mon, 06 May 2019 15:50:04 +0000
+Message-ID: <60071.c489670991@nixpkgs.nixlore.dev>
+In-Reply-To: <60071@nixpkgs.nixlore.dev>
+References: <60071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60432#issuecomment-489667583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60071#issuecomment-489670991
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be possible to init `osmid` as its own package and perform an explicit version override from `sonic-pi` if really necessary? Otherwise `osmid` exists in nixpkgs as a phantom package, inaccessible outside `sonic-pi` and without important `metadata` like `license`.
+*Very interesting* - I wonder if this could ever lead to cloudfoundry in nixpkgs...
+
+On that note, I realize this originated from a concourse PR, but I'd argue that `pkgs/development/tools/continuous-integration` isn't *really* the right place for this package - I think it's most common use is with cloudfoundry. `applications/networking/cluster`? `tools/virtualization`?
