@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opera: 56.0.3051.99 -> 58.0.3135.127
-Date: Sun, 05 May 2019 17:20:34 +0000
-Message-ID: <58735.merged.1557076834@nixpkgs.nixlore.dev>
-In-Reply-To: <58735@nixpkgs.nixlore.dev>
-References: <58735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: 5.16.0.220 -> 5.18.1.0
+Date: Mon, 06 May 2019 07:16:39 +0000
+Message-ID: <58797.c489521629@nixpkgs.nixlore.dev>
+In-Reply-To: <58797@nixpkgs.nixlore.dev>
+References: <58797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58735
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58797#issuecomment-489521629
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109399ff3121a1540dbc6b517c0865a97292af65.
+@jdanekrh @orivej  I feel following (linked) statement also can be omitted -- https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/mono/generic.nix#L24
