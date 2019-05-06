@@ -1,33 +1,32 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/all-firmware: Enable facetimehd only for i686/x86_64
-Date: Mon, 06 May 2019 08:52:58 +0000
-Message-ID: <61037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/all-firmware: Enable facetimehd only for i686/x86_64
+Date: Mon, 06 May 2019 08:52:59 +0000
+Message-ID: <61037.patch.4806c8c38dcd@nixpkgs.nixlore.dev>
+In-Reply-To: <61037@nixpkgs.nixlore.dev>
+References: <61037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61037/commits/4806c8c38dcd2f7b83a75c684ad798ef184da942
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/all-firmware.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61037
-base-commit: 0a4cd28f84ed85eec38b0fc53f2b2079a13da2f2
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index c79be810eefd..534fcc34276b 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -63,8 +63,7 @@ in {
+         b43Firmware_5_1_138
+         b43Firmware_6_30_163_46
+         b43FirmwareCutter
+-        facetimehd-firmware
+-      ];
++      ] ++ optional (pkgs.stdenv.hostPlatform.isi686 || pkgs.stdenv.hostPlatform.isx86_64) facetimehd-firmware;
+     })
+   ];
+ }
