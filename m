@@ -1,55 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] utillinux: placeholder, touchup how su is disabled
-Date: Mon, 06 May 2019 03:56:01 +0000
-Message-ID: <61030.patch.4d7b939c99fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] utillinux: 2.33.1 -> 2.33.2
+Date: Mon, 06 May 2019 03:56:02 +0000
+Message-ID: <61030.patch.c081ea030f2c@nixpkgs.nixlore.dev>
 In-Reply-To: <61030@nixpkgs.nixlore.dev>
 References: <61030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61030/commits/4d7b939c99fa731eb14cb80739db1532f1ce467e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61030/commits/c081ea030f2c61d027aae3ee95fb22643a2e0fd3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://lkml.org/lkml/2019/4/9/474
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 3e94ba5c1ea2..73604769d1e6 100644
+index 73604769d1e6..0962bd911329 100644
 --- a/pkgs/os-specific/linux/util-linux/default.nix
 +++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -41,15 +41,19 @@ in stdenv.mkDerivation rec {
-     "--disable-use-tty-group"
-     "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin"
-     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
-+    "--disable-su" # provided by shadow
-     (lib.withFeature (ncurses != null) "ncursesw")
-     (lib.withFeature (systemd != null) "systemd")
-     (lib.withFeatureAs (systemd != null)
--       "systemdsystemunitdir" "$(bin)/lib/systemd/system/")
-+       "systemdsystemunitdir" "${placeholder "bin"}/lib/systemd/system/")
-   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-        "scanf_cv_type_modifier=ms"
-   ;
+@@ -5,14 +5,14 @@ let
+   version = lib.concatStringsSep "." ([ majorVersion ]
+     ++ lib.optional (patchVersion != "") patchVersion);
+   majorVersion = "2.33";
+-  patchVersion = "1";
++  patchVersion = "2";
  
--  makeFlags = "usrbin_execdir=$(bin)/bin usrsbin_execdir=$(bin)/sbin";
-+  makeFlags = [
-+    "usrbin_execdir=${placeholder "bin"}/bin"
-+    "usrsbin_execdir=${placeholder "bin"}/sbin"
-+  ];
+ in stdenv.mkDerivation rec {
+   name = "util-linux-${version}";
  
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs =
-@@ -58,9 +62,7 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
+-    sha256 = "08ggvgrb59m5jbq29950xxirsgv4xj3nwsc7vf82nyg1nvrxjjy1";
++    sha256 = "15yf2dh4jd1kg6066hydlgdhhs2j3na13qld8yx30qngqvmfh6v3";
+   };
  
-   doCheck = false; # "For development purpose only. Don't execute on production system!"
- 
--  postInstall = ''
--    rm "$bin/bin/su" # su should be supplied by the su package (shadow)
--  '' + lib.optionalString minimal ''
-+  postInstall = lib.optionalString minimal ''
-     rm -rf $out/share/{locale,doc,bash-completion}
-   '';
- 
+   patches = [
