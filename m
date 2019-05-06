@@ -1,17 +1,15 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termshark: init at 1.0.0
-Date: Mon, 06 May 2019 14:42:49 +0000
-Message-ID: <60417.c489646497@nixpkgs.nixlore.dev>
-In-Reply-To: <60417@nixpkgs.nixlore.dev>
-References: <60417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.basemap: 1.0.7 -> 1.2.0, fixes build on py3.7
+Date: Mon, 06 May 2019 15:16:37 +0000
+Message-ID: <60347.c489658895@nixpkgs.nixlore.dev>
+In-Reply-To: <60347@nixpkgs.nixlore.dev>
+References: <60347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60417#issuecomment-489646497
-X-GitHub-Login: winpat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60347#issuecomment-489658895
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://user-images.githubusercontent.com/6016963/57232878-de73bc00-701d-11e9-8cd4-546f5a721937.png)
- 
-Thanks for the reference, I've added the version number.
+@GrahamcOfBorg build python27Packages.basemap python37Packages.basemap
