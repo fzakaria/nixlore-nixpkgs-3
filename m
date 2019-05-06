@@ -1,15 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: add vmtouch to wrapped PATH
-Date: Mon, 06 May 2019 18:40:52 +0000
-Message-ID: <60921.merged.1557168052@nixpkgs.nixlore.dev>
-In-Reply-To: <60921@nixpkgs.nixlore.dev>
-References: <60921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: add writeShellScript and minor cleaning
+Date: Mon, 06 May 2019 18:46:47 +0000
+Message-ID: <61052.rc281309938@nixpkgs.nixlore.dev>
+In-Reply-To: <61052.patch.103ab24e947b@nixpkgs.nixlore.dev>
+References: <61052@nixpkgs.nixlore.dev> <61052.patch.103ab24e947b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60921
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61052#discussion_r281309938
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d8f70dfa0a3b8fd1df3461f74998761151103a3.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -132,12 +134,38 @@ rec {
+> [...]
+> +   * # Writes my-file to /nix/store/<store path>/my-file and makes executable.
+> +   * writeShellScript "my-file"
+> +   *   ''
+> +   *   Contents of File
+> +   *   '';
+> +   *
+> +  */
+> +  writeShellScript = name : text :
+
+```suggestion
+  writeShellScript = name: text:
+```
+
+For consistency
