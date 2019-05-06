@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Mon, 06 May 2019 11:51:37 +0000
-Message-ID: <60035.c489593372@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utf8proc: 2.2.0 -> 2.3.0
+Date: Mon, 06 May 2019 12:24:22 +0000
+Message-ID: <59724.c489601613@nixpkgs.nixlore.dev>
+In-Reply-To: <59724@nixpkgs.nixlore.dev>
+References: <59724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-489593372
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59724#issuecomment-489601613
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vandenoever I cherry picked your commits, thanks
+I built `julia_11` locally. `julia` could not complete because it got killed by the oom_reaper during the `stress` test (in a 16GiB VM!) but it went through the whole build phase without issue nonetheless
