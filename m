@@ -1,30 +1,21 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Mon, 06 May 2019 20:17:56 +0000
-Message-ID: <60035.c489760994@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aiorpcx: 0.10.5 -> 0.13.5
+Date: Mon, 06 May 2019 21:09:28 +0000
+Message-ID: <59641.r234203494@nixpkgs.nixlore.dev>
+In-Reply-To: <59641@nixpkgs.nixlore.dev>
+References: <59641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-489760994
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59641#pullrequestreview-234203494
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 06 May 2019 10:49:11 -0700, Paul TREHIOU <notifications@github.com> wrote:
-> @dtzWill in the kdepim-runtime package was qca-qt5 mandatory for runtime ? (because it's building fine without it)
+Changes requested.
 
-I believe I added it after inspecting build logs / the build system
-files themselves -- it wasn't strictly required but when I asked myself
-"should the PIM runtime be able to use the 'qt crypto architecture'?"
-it seemed better to make the mistake of unnecessarily including it :).
-
-But honestly it was mostly on a whim, so if there's reason to drop it
-then it probably should be investigated / discussed :).
-
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-489711138Non-text part: text/html
+It needs a new release of Electrum, for now:
+```shell
+  Collecting aiorpcx<0.11,>=0.9 (from Electrum==3.3.4)
+    Could not find a version that satisfies the requirement aiorpcx<0.11,>=0.9 (from Electrum==3.3.4) (from versions: )
+```
