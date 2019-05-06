@@ -1,36 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: add support for memtest86 EFI app
-Date: Mon, 06 May 2019 08:48:27 +0000
-Message-ID: <61036.rc281104555@nixpkgs.nixlore.dev>
-In-Reply-To: <61036.patch.b12ea62ec98b@nixpkgs.nixlore.dev>
-References: <61036@nixpkgs.nixlore.dev> <61036.patch.b12ea62ec98b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/all-firmware: Enable facetimehd only for i686/x86_64
+Date: Mon, 06 May 2019 08:52:58 +0000
+Message-ID: <61037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61036#discussion_r281104555
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61037
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -199,6 +208,24 @@ def main():
-> [...]
-> +            else:
-> +                shutil.copy(path, "@efiSysMountPoint@/efi/memtest86/")
-> +
-> +        memtest_entry_file = "@efiSysMountPoint@/loader/entries/memtest86.conf"
-> +        memtest_entry_file_tmp_path = "%s.tmp" % memtest_entry_file
-> +        with open(memtest_entry_file_tmp_path, 'w') as f:
-> +            f.write(MEMTEST_BOOT_ENTRY)
-> +        os.rename(memtest_entry_file_tmp_path, memtest_entry_file)
+###### Motivation for this change
 
-The above code does the following:
+###### Things done
 
-1. Delete `/boot/loader/entries/memtest86.conf` if it exists.
-2. Delete the `/boot/efi/memtest86/` directory.  (This is the directory that contains the actual memtest86 UEFI app, called `BOOTX64.efi`.)
-3. If `boot.loader.systemd-boot.memtest86.enable` is set to `true`, the `@memtest86@` string will be replaced with the path to the `memtest86-efi` derivation, so the following things will be done.  (If `boot.loader.systemd-boot.memtest86.enable` is set to `false`, none of the following will be done.)
-    1. Create the `/boot/efi/memtest86/` directory.
-    2. Copy all the files from the `memtest86-efi` derivation to the `/boot/efi/memtest86/`.
-    3. Create the `/boot/loader/entries/memtest86.conf` file.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The above is relatively similar to what this script is doing for the actual nixos generation loader files.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61037
+base-commit: 0a4cd28f84ed85eec38b0fc53f2b2079a13da2f2
