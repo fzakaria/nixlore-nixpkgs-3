@@ -1,22 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable musl support for ebtables
-Date: Wed, 01 May 2019 04:11:07 +0000
-Message-ID: <50242.c488206796@nixpkgs.nixlore.dev>
-In-Reply-To: <50242@nixpkgs.nixlore.dev>
-References: <50242@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mysql: ensureUsers should allow "with grant option"
+Date: Mon, 06 May 2019 18:27:20 +0000
+Message-ID: <50403.c489724647@nixpkgs.nixlore.dev>
+In-Reply-To: <50403@nixpkgs.nixlore.dev>
+References: <50403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50242#issuecomment-488206796
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50403#issuecomment-489724647
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well this seems in good shape now!
+This has jumped back on my radar as something that would be useful. I'll give some thought to what you proposed. The unfortunate part is that it does break compatibility, so i'll also give some consideration to other solutions which would remain backwards compatible with what is already in place.
 
-That said, this may not be needed anymore-- iptables now includes `ebtables`, and `pkgsMusl.iptables` works properly AFAIK and includes an ebtables binary.
-
-I haven't investigated the static/dynamic issue mentioned, but since void-linux has deprecated their ebtables package for iptables it probably already works or can be made to work readily.
-
-All that said, as long as we have this package and don't replace it with iptables on all arch's,
-maybe it's worth these fixes anyway...?
+@ryantm as someone who assigned this to yourself does it mean you have any interest at all? If so, any thoughts?
