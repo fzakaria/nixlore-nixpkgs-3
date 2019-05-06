@@ -1,26 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Some python libraries, mostly scrapying-related
-Date: Mon, 06 May 2019 19:49:38 +0000
-Message-ID: <60775.rc281332354@nixpkgs.nixlore.dev>
-In-Reply-To: <60775.rc280498518@nixpkgs.nixlore.dev>
-References: <60775@nixpkgs.nixlore.dev> <60775.rc280498518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cross.nix: add mesa to platforms
+Date: Mon, 06 May 2019 19:53:20 +0000
+Message-ID: <60827.merged.1557172400@nixpkgs.nixlore.dev>
+In-Reply-To: <60827@nixpkgs.nixlore.dev>
+References: <60827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775#discussion_r281332354
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60827
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shub/default.nix b/pkgs/development/python-modules/shub/default.nix
-> @@ -0,0 +1,42 @@
-> +{ buildPythonPackage, fetchPypi
-> +, click, docker-py, pip, pyyaml, retrying, requests
-> +, scrapinghub, tqdm, six, tox, pytest
-> +, glibcLocales, lib
-> +}:
-> +
-> +buildPythonPackage rec {
-> +    pname = "shub";
-
-Done
+Merged into master as 47a8f9d8838fd9382f460a88a7cd3bbc3926cfba.
