@@ -1,31 +1,44 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf4: fix tests on some machines
-Date: Mon, 06 May 2019 20:14:17 +0000
-Message-ID: <61059.patch.31d32e059318@nixpkgs.nixlore.dev>
-In-Reply-To: <61059@nixpkgs.nixlore.dev>
-References: <61059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awesome: use makeWrapper rather than wrapProgram
+Date: Mon, 06 May 2019 20:15:50 +0000
+Message-ID: <61060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61059/commits/31d32e0593181215d2a9913c05b60fde9dddf1ab
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61060
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-index eb57cc45f6a0..bd3bebc881ee 100644
---- a/pkgs/tools/misc/hdf4/default.nix
-+++ b/pkgs/tools/misc/hdf4/default.nix
-@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
-     export DYLD_LIBRARY_PATH=$(pwd)/bin
-   '';
- 
--  excludedTests = [
-+  excludedTests = stdenv.lib.optionals stdenv.isDarwin [
-     "MFHDF_TEST-hdftest"
-     "MFHDF_TEST-hdftest-shared"
-     "HDP-dumpsds-18"
+Using wrapProgram makes so that the generated "awesome" wrapper duplicates its
+command line options at every restart. This fixes #60229.
+
+As @psychon puts it:
+
+> AwesomeWM restarts via execvp(argv[0], argv). In NixOS, wrapProgram is used
+> to generate a wrapper around the real binary. wrapProgram calls makeWrapper
+> with --argv0 '$0'. I guess this is what makes awesomeWM run the wrapper again
+> on restart. Without this --argv0 awesomeWM would directly restart itself
+> instead of the wrapper, I think.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61060
+base-commit: 834d8018f32e2ca412d99ad7d4c7d320cc226dae
