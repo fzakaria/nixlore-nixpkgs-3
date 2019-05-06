@@ -1,17 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pfstools cannot import pictures in RAW format
-Date: Mon, 06 May 2019 13:17:52 +0000
-Message-ID: <60841.c489616785@nixpkgs.nixlore.dev>
-In-Reply-To: <60841@nixpkgs.nixlore.dev>
-References: <60841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwmf: 0.2.8.4 -> 0.2.12
+Date: Mon, 06 May 2019 13:17:56 +0000
+Message-ID: <60989.merged.1557148676@nixpkgs.nixlore.dev>
+In-Reply-To: <60989@nixpkgs.nixlore.dev>
+References: <60989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60841#issuecomment-489616785
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60989
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @typedfern,
-I pushed a fix to my repo (https://github.com/juliendehos/nixpkgs/commit/d4e7deb13b33660dae56b89b8dca8cec6c57a62c) but I have no image for testing it.
-Can you try it (`nix-env -iA pfstools -f https://github.com/juliendehos/nixpkgs/tarball/pfstools`) and tell me if it works ?
+Merged into master as e13808f6dee2d4538cfecb15636256d6703b9fc1.
