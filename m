@@ -1,17 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8821au: update for Linux 5.0
-Date: Mon, 06 May 2019 12:32:12 +0000
-Message-ID: <60072.r233953645@nixpkgs.nixlore.dev>
-In-Reply-To: <60072@nixpkgs.nixlore.dev>
-References: <60072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: fix CVE-2019-11494 and CVE-2019-11499
+Date: Mon, 06 May 2019 12:37:21 +0000
+Message-ID: <60492.c489604945@nixpkgs.nixlore.dev>
+In-Reply-To: <60492@nixpkgs.nixlore.dev>
+References: <60492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60072#pullrequestreview-233953645
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60492#issuecomment-489604945
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It looks right to me.
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+Builds & nixos `dovecot.nix` test passes for me, non-nixos linux x86_64.
