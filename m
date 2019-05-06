@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.imageio-ffmpeg: 0.2.0 -> 0.3.0
-Date: Mon, 06 May 2019 16:44:56 +0000
-Message-ID: <60720.merged.1557161096@nixpkgs.nixlore.dev>
-In-Reply-To: <60720@nixpkgs.nixlore.dev>
-References: <60720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
+Date: Mon, 06 May 2019 16:45:56 +0000
+Message-ID: <61049.rc281264687@nixpkgs.nixlore.dev>
+In-Reply-To: <61049.patch.0f9653f7ed83@nixpkgs.nixlore.dev>
+References: <61049@nixpkgs.nixlore.dev> <61049.patch.0f9653f7ed83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60720
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049#discussion_r281264687
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73b0b9b1455d8905851b92cf69462ed989bbed90.
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -2657,6 +2657,14 @@ addEnvHooks "$hostOffset" myBashFunction
+>         When a build failure happens there will be an instruction printed that
+>         shows how to attach with <literal>cntr</literal> to the build sandbox.
+>        </para>
+> +      <para>
+> +       <emphasis>Note:</emphasis> this won't work with remote builds as the
+
+Why not use `<note></note>`?
