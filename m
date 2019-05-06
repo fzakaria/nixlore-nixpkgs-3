@@ -1,27 +1,17 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.seabreeze: init at 0.6.0
-Date: Mon, 06 May 2019 14:39:04 +0000
-Message-ID: <61047.rc281214068@nixpkgs.nixlore.dev>
-In-Reply-To: <61047.rc281170216@nixpkgs.nixlore.dev>
-References: <61047@nixpkgs.nixlore.dev> <61047.rc281170216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jump: init at 0.23.0
+Date: Mon, 06 May 2019 14:40:20 +0000
+Message-ID: <60631.r234016945@nixpkgs.nixlore.dev>
+In-Reply-To: <60631@nixpkgs.nixlore.dev>
+References: <60631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61047#discussion_r281214068
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60631#pullrequestreview-234016945
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seabreeze/default.nix b/pkgs/development/python-modules/seabreeze/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  setupPyBuildFlags = [ "--without-cseabreeze" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/ap--/python-seabreeze;
-> +    description = "A python library to access Ocean Optics spectrometers";
-> +    license = licenses.mit;
-> +  };
+Approved.
 
-No thanks
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
