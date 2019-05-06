@@ -1,15 +1,15 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: add options for declarative device/folder config
-Date: Mon, 06 May 2019 09:54:21 +0000
-Message-ID: <59985.r233902370@nixpkgs.nixlore.dev>
-In-Reply-To: <59985@nixpkgs.nixlore.dev>
-References: <59985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Mon, 06 May 2019 11:51:37 +0000
+Message-ID: <60035.c489593372@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59985#pullrequestreview-233902370
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-489593372
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@vandenoever I cherry picked your commits, thanks
