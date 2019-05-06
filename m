@@ -1,15 +1,34 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "witkamp" <witkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.9.0.2019-03-21 -> 0.9.0.2019-04-27
-Date: Mon, 06 May 2019 20:27:52 +0000
-Message-ID: <61057.c489764254@nixpkgs.nixlore.dev>
-In-Reply-To: <61057@nixpkgs.nixlore.dev>
-References: <61057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-arm-embedded: add darwin support
+Date: Mon, 06 May 2019 21:08:44 +0000
+Message-ID: <61061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61057#issuecomment-489764254
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61061
+X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds and runs just fine - seems like a straight forward update :-)
+###### Motivation for this change
+This change was in 18.09 but was not merged into 19.03
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61061
+base-commit: 2df17ecf1b748379a349f763f376bad173bff83b
