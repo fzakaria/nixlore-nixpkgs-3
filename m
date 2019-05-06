@@ -1,33 +1,15 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to install pipenv on unstable
-Date: Mon, 06 May 2019 01:05:57 +0000
-Message-ID: <61027.c489479424@nixpkgs.nixlore.dev>
-In-Reply-To: <61027@nixpkgs.nixlore.dev>
-References: <61027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloc: 1.80 -> 1.82
+Date: Mon, 06 May 2019 01:43:40 +0000
+Message-ID: <61010.merged.1557107020@nixpkgs.nixlore.dev>
+In-Reply-To: <61010@nixpkgs.nixlore.dev>
+References: <61010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61027#issuecomment-489479424
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61010
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be related to https://github.com/NixOS/nixpkgs/pull/60045. Partially reverting it allows me to install pipenv just fine.
-
-```
-diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
-index f51ce6fcfab..7e0f756845f 100644
---- a/pkgs/development/tools/pipenv/default.nix
-+++ b/pkgs/development/tools/pipenv/default.nix
-@@ -15,9 +15,9 @@ buildPythonApplication rec {
-     flake8
-     invoke
-     parver
-+    pew
-     pip
-     requests
--    virtualenv
-   ];
- 
-   doCheck = false;
-```
+Merged into master as f56fb2db031b8f13d13a46633a403ae607d5fa7e.
