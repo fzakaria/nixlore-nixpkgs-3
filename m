@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gitlab-{ce,ee}: 11.9.11 -> 11.10.4
-Date: Mon, 06 May 2019 18:28:06 +0000
-Message-ID: <60886.merged.1557167286@nixpkgs.nixlore.dev>
-In-Reply-To: <60886@nixpkgs.nixlore.dev>
-References: <60886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: add support for memtest86 EFI app
+Date: Mon, 06 May 2019 18:29:33 +0000
+Message-ID: <61036.rc281303234@nixpkgs.nixlore.dev>
+In-Reply-To: <61036.rc281278908@nixpkgs.nixlore.dev>
+References: <61036@nixpkgs.nixlore.dev> <61036.rc281278908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60886
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61036#discussion_r281303234
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a53f75c7d0dd6fdd23e4d9e9e898f4217f26bd2.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -86,6 +88,19 @@ in {
+> [...]
+> +    memtest86 = {
+> +      enable = mkOption {
+> +        default = false;
+> +        type = types.bool;
+> +        description = ''
+> +          Make MemTest86 available from the systemd-boot menu. MemTest86 is a
+> +          program for testing memory.  MemTest86 is a non-open-source program, so
+> +          this requires <literal>allowUnfree</literal> to be set to
+
+Open source != free software ;)
