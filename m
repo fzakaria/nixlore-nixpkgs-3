@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.basemap: 1.0.7 -> 1.2.0, fixes build on py3.7
-Date: Mon, 06 May 2019 15:26:00 +0000
-Message-ID: <60347.merged.1557156360@nixpkgs.nixlore.dev>
-In-Reply-To: <60347@nixpkgs.nixlore.dev>
-References: <60347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonic-pi: add midi in/out support
+Date: Mon, 06 May 2019 15:40:38 +0000
+Message-ID: <60432.c489667583@nixpkgs.nixlore.dev>
+In-Reply-To: <60432@nixpkgs.nixlore.dev>
+References: <60432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60347
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60432#issuecomment-489667583
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 729273b8eb9873dbc30a8b22df27abc8d1588ada.
+Wouldn't it be possible to init `osmid` as its own package and perform an explicit version override from `sonic-pi` if really necessary? Otherwise `osmid` exists in nixpkgs as a phantom package, inaccessible outside `sonic-pi` and without important `metadata` like `license`.
