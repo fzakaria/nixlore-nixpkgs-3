@@ -1,35 +1,30 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Lana Black" <lanablack@amok.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipenv: fix missing dependency issue (#61027)
-Date: Mon, 06 May 2019 10:54:03 +0000
-Message-ID: <61044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipenv: fix missing dependency issue (#61027)
+Date: Mon, 06 May 2019 10:54:04 +0000
+Message-ID: <61044.patch.4f80ddcef5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <61044@nixpkgs.nixlore.dev>
+References: <61044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61044/commits/4f80ddcef5ce6b7e9e6979b51801cb8f2e8dff70
 X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix https://github.com/NixOS/nixpkgs/issues/61027
-
-###### Things done
-Added missing package to propagatedBuildInputs.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/pipenv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61044
-base-commit: 83d6250145ce6ad3c1fb173ec6321268e23d0f44
+diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
+index f51ce6fcfaba..681e0685f803 100644
+--- a/pkgs/development/tools/pipenv/default.nix
++++ b/pkgs/development/tools/pipenv/default.nix
+@@ -18,6 +18,7 @@ buildPythonApplication rec {
+     pip
+     requests
+     virtualenv
++    virtualenv-clone
+   ];
+ 
+   doCheck = false;
