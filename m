@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwmf: 0.2.8.4 -> 0.2.12
-Date: Mon, 06 May 2019 10:25:14 +0000
-Message-ID: <60989.c489574134@nixpkgs.nixlore.dev>
-In-Reply-To: <60989@nixpkgs.nixlore.dev>
-References: <60989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: 66.0.3 -> 66.0.4, firefox-esr: 60.6.1esr -> 60.6.2esr
+Date: Mon, 06 May 2019 10:33:06 +0000
+Message-ID: <61034.c489575908@nixpkgs.nixlore.dev>
+In-Reply-To: <61034@nixpkgs.nixlore.dev>
+References: <61034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60989#issuecomment-489574134
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61034#issuecomment-489575908
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nox-review` builds for me, non-nixos linux x86_64. I even successfully imported a sample wmf into `gimp`.
+Same here.. Not sure why it initially failed. Might have been due to the invocation of `nix-review pr ...`. Did a normal build afterwards (which took a while since my build machines are busy) that was okay.
