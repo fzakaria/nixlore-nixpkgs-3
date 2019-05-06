@@ -1,21 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatterino2: init at unstable-2019-05-11
-Date: Mon, 06 May 2019 20:57:43 +0000
-Message-ID: <60747.r234189920@nixpkgs.nixlore.dev>
-In-Reply-To: <60747@nixpkgs.nixlore.dev>
-References: <60747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vokoscreen-beta: init at 2.5.8
+Date: Mon, 06 May 2019 21:29:59 +0000
+Message-ID: <61053.rc281370517@nixpkgs.nixlore.dev>
+In-Reply-To: <61053.patch.551162bf60fb@nixpkgs.nixlore.dev>
+References: <61053@nixpkgs.nixlore.dev> <61053.patch.551162bf60fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60747#pullrequestreview-234189920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61053#discussion_r281370517
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/video/vokoscreen-beta/default.nix b/pkgs/applications/video/vokoscreen-beta/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +, pkgconfig, qtbase, qttools, qmake, qtmultimedia, qtx11extras, alsaLib, libv4l, libXrandr
+> +, ffmpeg
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +  version = "2.5.8-beta";
+> +  name = "vokoscreen-${version}";
 
-Thanks for choosing to contribute to nixpkgs! I have included a few suggestions which I hope will be helpful.
-
-After you're ready with this PR you should rewrite the git history to be 2 commits, the first of which is you adding yourself to the maintainer list and the second adding the package (ie. everything else squashed).
-
-Please let me know if you have any questions.
+Please use `pname = "vokoscreen";` and then you don't need to set `name`
