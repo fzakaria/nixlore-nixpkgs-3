@@ -1,35 +1,36 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "mstojcevich" <mstojcevich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ultrastar-manager: 2017-05-24 -> 2019-04-23
-Date: Mon, 06 May 2019 23:35:33 +0000
-Message-ID: <61063.patch.ed94056fcbee@nixpkgs.nixlore.dev>
-In-Reply-To: <61063@nixpkgs.nixlore.dev>
-References: <61063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb: 1.7.5 -> 1.7.6
+Date: Mon, 06 May 2019 23:55:10 +0000
+Message-ID: <61064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61063/commits/ed94056fcbee713a7c8e25b6190977c47f42d35c
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61064
+X-GitHub-Login: mstojcevich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ultrastar-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Just a straightforward version bump.
 
-diff --git a/pkgs/tools/misc/ultrastar-manager/default.nix b/pkgs/tools/misc/ultrastar-manager/default.nix
-index d9739f7846b7..3ab404d02077 100644
---- a/pkgs/tools/misc/ultrastar-manager/default.nix
-+++ b/pkgs/tools/misc/ultrastar-manager/default.nix
-@@ -2,9 +2,9 @@
- , qtbase, qtmultimedia, taglib, libmediainfo, libzen, libbass }:
- 
- let
--  version = "2017-05-24";
--  rev = "eed5dc41c849ab29b2dee37d97852fffdb45e390";
--  sha256 = "1ymdgaffazndg9vhh47qqjr5873ld7j066hycp670r08bm519ysg";
-+  version = "2019-04-23";
-+  rev = "ef4524e2239ddbb60f26e05bfba1f4f28cb7b54f";
-+  sha256 = "0dl2qp686vbs160b3i9qypb7sv37phy2wn21kgzljbk3wnci3yv4";
-   buildInputs = [ qtbase qtmultimedia taglib libmediainfo libzen libbass ];
- 
-   plugins = [
+This version fixes a bug I was running into: https://github.com/influxdata/influxdb/issues/13010
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61064
+base-commit: 0852a6e22ab264a6d310fc94c7bf17a017de8401
