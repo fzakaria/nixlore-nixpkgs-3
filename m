@@ -1,29 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swift: 4.3.2 -> 5.0.1
-Date: Mon, 06 May 2019 15:59:33 +0000
-Message-ID: <60744.c489674404@nixpkgs.nixlore.dev>
-In-Reply-To: <60744@nixpkgs.nixlore.dev>
-References: <60744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prosody: add authentication option (fixes #53134)
+Date: Mon, 06 May 2019 16:01:37 +0000
+Message-ID: <61051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60744#issuecomment-489674404
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61051
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 06 May 2019 14:04:49 +0000 (UTC), Michael Roitzsch <notifications@github.com> wrote:
-> The way I see this, the original Nixpkgs repo already builds swift with default clang instead of hardcoding `clang_5`. So there must be something else going on.
+Replaces #53308
 
-Whoops, sorry about that-- probably some local change I forgot :3.
+Passwords should not be stored in plain text by default. On existing
+installations the next time a users user accounts will automatically
+be upgraded from plain to hashed one-by-one as they log in.
 
->
-> The other two changes check out fine on my end. If you want, I can easily add them to this pull request.
+###### Motivation for this change
 
-Yes please, thanks!
+###### Things done
 
->
-> --
-> You are receiving this because your review was requested.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/60744#issuecomment-489632618Non-text part: text/html
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61051
+base-commit: 785204f5a1835b0616d94a2c41a5c3dfeda3decf
