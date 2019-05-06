@@ -1,10 +1,12 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jo: 1.1 -> 1.2
-Date: Mon, 06 May 2019 09:18:36 +0000
-Message-ID: <61040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jo: 1.1 -> 1.2
+Date: Mon, 06 May 2019 09:18:37 +0000
+Message-ID: <61040.patch.3de0aae69c86@nixpkgs.nixlore.dev>
+In-Reply-To: <61040@nixpkgs.nixlore.dev>
+References: <61040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040/commits/3de0aae69c864edf7f83b8bb6829fbb79e1340cb
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +17,33 @@ prefix for this version.
 
 A little bit of code formatting was done as well.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (centos 7)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/development/tools/jo/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61040
-base-commit: 9d208b26995eaf5252d3f76c9fb085c175ce2ece
+diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
+index a730cde042e2..2417f4cbfd1d 100644
+--- a/pkgs/development/tools/jo/default.nix
++++ b/pkgs/development/tools/jo/default.nix
+@@ -1,15 +1,14 @@
+ {stdenv, fetchFromGitHub, autoreconfHook}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "jo-${version}";
+-  version = "1.1";
++  pname = "jo";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "jpmens";
++    owner  = "jpmens";
+     repo = "jo";
+-
+-    rev = "v${version}";
+-    sha256="1gn9fa37mfb85dfjznyfgciibf142kp0gisc2l2pnz0zrakbvvy3";
++    rev = version;
++    sha256 ="03b22zb5034ccqyp4ynfzknxagb3jz2dppl0kqz2nv4a08aglpmy";
+   };
+ 
+   enableParallelBuilding = true;
