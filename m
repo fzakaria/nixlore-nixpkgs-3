@@ -1,23 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
-Date: Mon, 06 May 2019 16:45:56 +0000
-Message-ID: <61049.rc281264687@nixpkgs.nixlore.dev>
-In-Reply-To: <61049.patch.0f9653f7ed83@nixpkgs.nixlore.dev>
-References: <61049@nixpkgs.nixlore.dev> <61049.patch.0f9653f7ed83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
+Date: Mon, 06 May 2019 17:07:27 +0000
+Message-ID: <60985.c489696809@nixpkgs.nixlore.dev>
+In-Reply-To: <60985@nixpkgs.nixlore.dev>
+References: <60985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049#discussion_r281264687
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#issuecomment-489696809
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -2657,6 +2657,14 @@ addEnvHooks "$hostOffset" myBashFunction
->         When a build failure happens there will be an instruction printed that
->         shows how to attach with <literal>cntr</literal> to the build sandbox.
->        </para>
-> +      <para>
-> +       <emphasis>Note:</emphasis> this won't work with remote builds as the
+Forgot about VDPAU though, where we have `libvdpau` as the dispatch library. From what I can tell, it does not need `LD_LIBRARY_PATH`, because we configure it with `--with-module-dir=${libGL_driver.driverLink}/lib/vdpau` and the code tries to `dlopen` `<module_dir>/lib/vdpau/libvdpau_<vendor>.sh`. So it should keep working if we get rid of `LD_LIBRARY_PATH`.
 
-Why not use `<note></note>`?
+I will remove that `LD_LIBRARY_PATH` on my system and see if things break.
