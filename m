@@ -1,28 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: add support for memtest86 EFI app
-Date: Mon, 06 May 2019 19:39:35 +0000
-Message-ID: <61036.rc281328933@nixpkgs.nixlore.dev>
-In-Reply-To: <61036.rc281278908@nixpkgs.nixlore.dev>
-References: <61036@nixpkgs.nixlore.dev> <61036.rc281278908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Some python libraries, mostly scrapying-related
+Date: Mon, 06 May 2019 19:49:09 +0000
+Message-ID: <60775.rc281332205@nixpkgs.nixlore.dev>
+In-Reply-To: <60775.rc280498016@nixpkgs.nixlore.dev>
+References: <60775@nixpkgs.nixlore.dev> <60775.rc280498016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61036#discussion_r281328933
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775#discussion_r281332205
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -86,6 +88,19 @@ in {
-> [...]
-> +    memtest86 = {
-> +      enable = mkOption {
-> +        default = false;
-> +        type = types.bool;
-> +        description = ''
-> +          Make MemTest86 available from the systemd-boot menu. MemTest86 is a
-> +          program for testing memory.  MemTest86 is a non-open-source program, so
-> +          this requires <literal>allowUnfree</literal> to be set to
+> diff --git a/pkgs/development/python-modules/langdetect/default.nix b/pkgs/development/python-modules/langdetect/default.nix
+> @@ -0,0 +1,18 @@
+> +{ buildPythonPackage, fetchzip, six, lib }:
+> +
+> +buildPythonPackage {
+> +  pname = "langdetect";
+> +  version = "1.0.7";
+> +  src = fetchzip {
 
-^^ yheah I'm not going down that rabbit hole here and now!
-My check was merely on the description clearly explaining the precondition on using this. ;)
+worked
