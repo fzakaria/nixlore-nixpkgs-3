@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.basemap: 1.0.7 -> 1.2.0, fixes build on py3.7
-Date: Mon, 06 May 2019 15:16:37 +0000
-Message-ID: <60347.c489658895@nixpkgs.nixlore.dev>
-In-Reply-To: <60347@nixpkgs.nixlore.dev>
-References: <60347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.9.4 -> 0.9.5
+Date: Mon, 06 May 2019 15:21:36 +0000
+Message-ID: <60156.c489660700@nixpkgs.nixlore.dev>
+In-Reply-To: <60156@nixpkgs.nixlore.dev>
+References: <60156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60347#issuecomment-489658895
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60156#issuecomment-489660700
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.basemap python37Packages.basemap
+Could you also backport it to 19.03? It fixes a problem with restore i currently have (https://github.com/restic/restic/commit/bf9a50714881cfa421ec3aff05df39cf20126ca9).
