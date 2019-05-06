@@ -1,42 +1,55 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] utillinux: 2.33.1 -> 2.33.2
-Date: Mon, 06 May 2019 03:56:00 +0000
-Message-ID: <61030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] utillinux: placeholder, touchup how su is disabled
+Date: Mon, 06 May 2019 03:56:01 +0000
+Message-ID: <61030.patch.4d7b939c99fa@nixpkgs.nixlore.dev>
+In-Reply-To: <61030@nixpkgs.nixlore.dev>
+References: <61030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61030/commits/4d7b939c99fa731eb14cb80739db1532f1ce467e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor bump, announcement:
-
-https://lkml.org/lkml/2019/4/9/474
-
-Minor touchup while visiting.
-
-2.34-rc1 was tagged 2019-04-30, FWIW,
-but no clue if that indicates anything :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/util-linux/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61030
-base-commit: 1ea22b8868cf54c5709dd124bb4c2c111f2a4281
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 3e94ba5c1ea2..73604769d1e6 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -41,15 +41,19 @@ in stdenv.mkDerivation rec {
+     "--disable-use-tty-group"
+     "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin"
+     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
++    "--disable-su" # provided by shadow
+     (lib.withFeature (ncurses != null) "ncursesw")
+     (lib.withFeature (systemd != null) "systemd")
+     (lib.withFeatureAs (systemd != null)
+-       "systemdsystemunitdir" "$(bin)/lib/systemd/system/")
++       "systemdsystemunitdir" "${placeholder "bin"}/lib/systemd/system/")
+   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+        "scanf_cv_type_modifier=ms"
+   ;
+ 
+-  makeFlags = "usrbin_execdir=$(bin)/bin usrsbin_execdir=$(bin)/sbin";
++  makeFlags = [
++    "usrbin_execdir=${placeholder "bin"}/bin"
++    "usrsbin_execdir=${placeholder "bin"}/sbin"
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs =
+@@ -58,9 +62,7 @@ in stdenv.mkDerivation rec {
+ 
+   doCheck = false; # "For development purpose only. Don't execute on production system!"
+ 
+-  postInstall = ''
+-    rm "$bin/bin/su" # su should be supplied by the su package (shadow)
+-  '' + lib.optionalString minimal ''
++  postInstall = lib.optionalString minimal ''
+     rm -rf $out/share/{locale,doc,bash-completion}
+   '';
+ 
