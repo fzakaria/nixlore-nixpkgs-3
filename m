@@ -1,76 +1,73 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zmap: init at 2.1.1
-Date: Mon, 06 May 2019 14:22:42 +0000
-Message-ID: <61048.patch.ecafe8a7afe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/zmap: init module
+Date: Mon, 06 May 2019 14:22:43 +0000
+Message-ID: <61048.patch.3d6fe3d7600c@nixpkgs.nixlore.dev>
 In-Reply-To: <61048@nixpkgs.nixlore.dev>
 References: <61048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048/commits/ecafe8a7afe8b858557a98817e076d5cf8dbe6dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048/commits/3d6fe3d7600c4495abc435bf34f98edb9e59e232
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zmap[1] is a fast network scanner for the IPv4 address space. This is
-the main package of the ZMap projects, there are further one that will
-be packaged soon.
+The module installs `zmap` globally and links the config files to
+`/etc/zmap`, the default location of config files for zmap.
 
-[1] https://zmap.io/
+The package provides pretty much a sensitive default, custom configs can
+be created like this:
+
+```
+{ lib, ... }:
+{
+  environment.etc."zmap/blacklist.conf" = lib.mkForce {
+    text = ''
+      # custom zmap blacklist
+      0.0.0.0/0
+    '';
+  };
+}
+```
 ---
- pkgs/tools/security/zmap/default.nix | 32 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/security/zmap/default.nix
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/programs/zmap.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 nixos/modules/programs/zmap.nix
 
-diff --git a/pkgs/tools/security/zmap/default.nix b/pkgs/tools/security/zmap/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a07461022a31..b8d3c9245136 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -144,6 +144,7 @@
+   ./programs/xonsh.nix
+   ./programs/xss-lock.nix
+   ./programs/yabar.nix
++  ./programs/zmap.nix
+   ./programs/zsh/oh-my-zsh.nix
+   ./programs/zsh/zsh.nix
+   ./programs/zsh/zsh-autoenv.nix
+diff --git a/nixos/modules/programs/zmap.nix b/nixos/modules/programs/zmap.nix
 new file mode 100644
-index 000000000000..f98b4295e9e6
+index 000000000000..2e27fce4d7c6
 --- /dev/null
-+++ b/pkgs/tools/security/zmap/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, libjson, json_c, gengetopt, flex, byacc, gmp
-+, libpcap
-+}:
++++ b/nixos/modules/programs/zmap.nix
+@@ -0,0 +1,18 @@
++{ pkgs, config, lib, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "zmap";
-+  version = "2.1.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "zmap";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0yaahaiawkjk020hvsb8pndbrk8k10wxkfba1irp12a4sj6rywcs";
++let
++  cfg = config.programs.zmap;
++in {
++  options.programs.zmap = {
++    enable = mkEnableOption "ZMap";
 +  };
 +
-+  cmakeFlags = [ "-DRESPECT_INSTALL_PREFIX_CONFIG=ON" ];
-+  dontUseCmakeBuildDir = true;
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.zmap ];
 +
-+  nativeBuildInputs = [ cmake pkgconfig gengetopt flex byacc ];
-+  buildInputs = [ libjson json_c gmp libpcap ];
-+
-+  outputs = [ "out" "man" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://zmap.io/;
-+    license = licenses.asl20;
-+    description = "Fast single packet network scanner designed for Internet-wide network surveys";
-+    maintainers = with maintainers; [ ma27 ];
-+    platforms = platforms.unix;
-+    broken = stdenv.isDarwin;
++    environment.etc."zmap/blacklist.conf".source = "${pkgs.zmap}/etc/zmap/blacklist.conf";
++    environment.etc."zmap/zmap.conf".source = "${pkgs.zmap}/etc/zmap.conf";
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 701342281fea..2f7873b7a972 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6811,6 +6811,8 @@ in
- 
-   zxing = callPackage ../tools/graphics/zxing {};
- 
-+  zmap = callPackage ../tools/security/zmap { };
-+
- 
-   ### SHELLS
- 
