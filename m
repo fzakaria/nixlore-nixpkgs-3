@@ -1,17 +1,15 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UIDs are not assigned for all service module users
-Date: Mon, 06 May 2019 07:45:50 +0000
-Message-ID: <60732.c489534527@nixpkgs.nixlore.dev>
-In-Reply-To: <60732@nixpkgs.nixlore.dev>
-References: <60732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: upgrade CoreDNS 1.3.1 -> 1.5.0
+Date: Mon, 06 May 2019 08:07:06 +0000
+Message-ID: <61025.c489539654@nixpkgs.nixlore.dev>
+In-Reply-To: <61025@nixpkgs.nixlore.dev>
+References: <61025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60732#issuecomment-489534527
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61025#issuecomment-489539654
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, we might be able to extend the ranges, but that's ugly and only temporarily solves the problem.
-
-Another issue with this static nixpkgs system UID list is that are modules distributed outside nixpkgs cannot register UIDs for their services there.
+@azazel75 Thanks for this! Can you please briefly explain the motivation/background for the `proxy -> forward` change? Also, would you be so kind to prefix the PR title and commit message with `nixos/kubernetes:` ?
