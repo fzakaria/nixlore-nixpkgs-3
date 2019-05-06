@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-cors-headers: 2.5.2 -> 2.5.3
-Date: Mon, 06 May 2019 16:11:42 +0000
-Message-ID: <61020.merged.1557159102@nixpkgs.nixlore.dev>
-In-Reply-To: <61020@nixpkgs.nixlore.dev>
-References: <61020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
+Date: Mon, 06 May 2019 16:22:07 +0000
+Message-ID: <60985.c489681959@nixpkgs.nixlore.dev>
+In-Reply-To: <60985@nixpkgs.nixlore.dev>
+References: <60985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61020
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#issuecomment-489681959
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d54f0680e5419d93a4d5bbe712eb9693329277a.
+Actually I think `LD_LIBRARY_PATH` may still be needed for libcuda, which does not have a dispatch library (AFAIK). So for now I am hesitant to remove it. For the future we could think up some solution maybe.
