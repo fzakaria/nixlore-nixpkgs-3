@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel panic booting 4.18 after crash
-Date: Sat, 27 Apr 2019 06:42:50 +0000
-Message-ID: <52347.closed.1556347370@nixpkgs.nixlore.dev>
-In-Reply-To: <52347@nixpkgs.nixlore.dev>
-References: <52347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easystroke: init at unstable-2016-07-05
+Date: Mon, 06 May 2019 08:20:17 +0000
+Message-ID: <52424.c489543544@nixpkgs.nixlore.dev>
+In-Reply-To: <52424@nixpkgs.nixlore.dev>
+References: <52424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52347
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52424#issuecomment-489543544
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@jtojnar I would be very much interested in this.
