@@ -1,40 +1,46 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libbass: update
-Date: Mon, 06 May 2019 23:35:31 +0000
-Message-ID: <61063.patch.bea04cbcb841@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ultrastar-creator: 2017-04-12 -> 2019-04-23
+Date: Mon, 06 May 2019 23:35:32 +0000
+Message-ID: <61063.patch.14f40e19b87b@nixpkgs.nixlore.dev>
 In-Reply-To: <61063@nixpkgs.nixlore.dev>
 References: <61063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61063/commits/bea04cbcb841da0d521826bc7eb64f2aa01213ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61063/commits/14f40e19b87bcbf000ba0fe272c5311ab1308e1d
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/libbass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/ultrastar-creator/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
-index 390ca6bb04b7..0e1445ca9ee1 100644
---- a/pkgs/development/libraries/audio/libbass/default.nix
-+++ b/pkgs/development/libraries/audio/libbass/default.nix
-@@ -11,7 +11,7 @@ let
-         x86_64-linux = "x64/libbass.so";
-       };
-       urlpath = "bass${version}-linux.zip";
--      sha256 = "0alxx7knkvzwwifqrmzavafwq53flja7s1ckaabk6p2ir2f0j5cp";
-+      sha256 = "1hjxp1akj8367qlglv5rqpwq2dimfz3bkllwq39abavz4sp8smjz";
-     };
+diff --git a/pkgs/tools/misc/ultrastar-creator/default.nix b/pkgs/tools/misc/ultrastar-creator/default.nix
+index 435a5850920a..195a31b63e5b 100644
+--- a/pkgs/tools/misc/ultrastar-creator/default.nix
++++ b/pkgs/tools/misc/ultrastar-creator/default.nix
+@@ -1,15 +1,20 @@
+ { stdenv, fetchFromGitHub
+ , qmake, qtbase, pkgconfig, taglib, libbass, libbass_fx }:
  
-     bass_fx = {
-@@ -21,7 +21,7 @@ let
-         x86_64-linux = "x64/libbass_fx.so";
-       };
-       urlpath = "z/0/bass_fx${version}-linux.zip";
--      sha256 = "0j1cbq88j3vnqf2bibcqnfhciz904w48ldgycyh9d8954hwyg22m";
-+      sha256 = "1q0g74z7iyhxqps5b3gnnbic8v2jji1r0mkvais57lsx8y21sbin";
-     };
++# TODO: get rid of (unfree) libbass
++# issue:https://github.com/UltraStar-Deluxe/UltraStar-Creator/issues/3
++# there’s a WIP branch here:
++# https://github.com/UltraStar-Deluxe/UltraStar-Creator/commits/BASS_removed
++
+ stdenv.mkDerivation rec {
+   name = "ultrastar-creator-${version}";
+-  version = "2017-04-12";
++  version = "2019-04-23";
+ 
+   src = fetchFromGitHub {
+     owner = "UltraStar-Deluxe";
+     repo = "UltraStar-Creator";
+-    rev = "ac519a003f8283bfbe5e2d8e9cdff3a3faf97001";
+-    sha256 = "00idr8a178gvmylq722n13bli59kpxlsy5d8hlplqn7fih48mnzi";
++    rev = "36583b4e482b68f6aa949e77ef2744776aa587b1";
++    sha256 = "1rzz04l7s7pxj74xam0cxlq569lfpgig35kpbsplq531d4007pc9";
    };
  
+   postPatch = with stdenv.lib; ''
