@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libressl: 2.9.0 -> 2.9.1
-Date: Tue, 07 May 2019 21:39:40 +0000
-Message-ID: <60925.c490265188@nixpkgs.nixlore.dev>
-In-Reply-To: <60925@nixpkgs.nixlore.dev>
-References: <60925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compsize: 2018-04-07 -> 1.3
+Date: Tue, 07 May 2019 21:47:24 +0000
+Message-ID: <60979.c490267366@nixpkgs.nixlore.dev>
+In-Reply-To: <60979@nixpkgs.nixlore.dev>
+References: <60979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60925#issuecomment-490265188
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60979#issuecomment-490267366
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libressl_2_9
+Changes: https://github.com/kilobyte/compsize/compare/903f772e37fc0ac6d6cf94ddbc98c691763c1e62...v1.3
