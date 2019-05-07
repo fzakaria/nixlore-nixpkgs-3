@@ -1,33 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cross: use newer gnu-config on iOS
-Date: Tue, 07 May 2019 17:37:05 +0000
-Message-ID: <61096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cross: use newer gnu-config on iOS
+Date: Tue, 07 May 2019 17:37:06 +0000
+Message-ID: <61096.patch.5a69a4ecc165@nixpkgs.nixlore.dev>
+In-Reply-To: <61096@nixpkgs.nixlore.dev>
+References: <61096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61096/commits/5a69a4ecc1650e7989a39146a598bb6d97837a3f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/cross/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61096
-base-commit: 929fe5ca2129d257b20d2cb22e195f8ed8cda9e8
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index fc9a585cf4d6..2b64604c0664 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -63,7 +63,7 @@ in lib.init bootStages ++ [
+              (hostPlatform.isLinux && !buildPlatform.isLinux)
+              [ buildPackages.patchelf ]
+         ++ lib.optional
+-             (let f = p: !p.isx86 || p.libc == "musl"; in f hostPlatform && !(f buildPlatform))
++             (let f = p: !p.isx86 || p.libc == "musl" || p.isiOS; in f hostPlatform && !(f buildPlatform))
+              buildPackages.updateAutotoolsGnuConfigScriptsHook
+            # without proper `file` command, libtool sometimes fails
+            # to recognize 64-bit DLLs
