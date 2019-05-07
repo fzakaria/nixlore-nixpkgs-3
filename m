@@ -1,15 +1,25 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atomicparsley: fix cross
-Date: Tue, 07 May 2019 09:50:05 +0000
-Message-ID: <60678.merged.1557222605@nixpkgs.nixlore.dev>
-In-Reply-To: <60678@nixpkgs.nixlore.dev>
-References: <60678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cerberus: 1.2 -> 1.3
+Date: Tue, 07 May 2019 10:23:20 +0000
+Message-ID: <61017.r234432235@nixpkgs.nixlore.dev>
+In-Reply-To: <61017@nixpkgs.nixlore.dev>
+References: <61017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60678
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61017#pullrequestreview-234432235
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97450715daa4f23a2ff86ff4d8b9cab8d94c4651.
+Approved.
+
+Result of `nix-review pr 61017` [1](https://github.com/Mic92/nix-review)
+
+  4 package were build:
+- python27Packages.cerberus
+  - python27Packages.eve
+  - python37Packages.cerberus
+  - python37Packages.eve
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
