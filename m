@@ -1,27 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearchPlugins: fix plugins, add s3-repository and gcs-repository plugin
-Date: Tue, 07 May 2019 09:00:06 +0000
-Message-ID: <61045.rc281535726@nixpkgs.nixlore.dev>
-In-Reply-To: <61045.patch.e3f62396310d@nixpkgs.nixlore.dev>
-References: <61045@nixpkgs.nixlore.dev> <61045.patch.e3f62396310d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: add writeShellScript and minor cleaning
+Date: Tue, 07 May 2019 09:10:19 +0000
+Message-ID: <61052.rc281539864@nixpkgs.nixlore.dev>
+In-Reply-To: <61052.patch.103ab24e947b@nixpkgs.nixlore.dev>
+References: <61052@nixpkgs.nixlore.dev> <61052.patch.103ab24e947b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61045#discussion_r281535726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61052#discussion_r281539864
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-> @@ -1,12 +1,17 @@
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -132,12 +134,38 @@ rec {
 > [...]
->    esPlugin = a@{
->      pluginName,
->      installPhase ? ''
->        mkdir -p $out/config
->        mkdir -p $out/plugins
-> -      ES_HOME=$out ${elasticsearch-oss}/bin/elasticsearch-plugin install --batch -v file://$src
-> +      ln -s ${elasticsearch}/lib $out/lib
-> +      ES_HOME=$out ${elasticsearch}/bin/elasticsearch-plugin install --batch -v file://$src
+> +      text = ''
+> +        #!${runtimeShell}
+> +        ${text}
+> +        '';
+> +      checkPhase = ''
+> +        ${stdenv.shell} -n $out
+> +      '';
+> +    };
 
-I suppose this makes every plugin as unfree?
+There is also some overlap with nix writers: https://github.com/NixOS/nixpkgs/pull/49290
+
+cc @Lassulus
