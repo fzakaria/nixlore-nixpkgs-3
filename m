@@ -1,43 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libsForQt5.kpmcore: new deps, see release notes
-Date: Tue, 07 May 2019 06:15:49 +0000
-Message-ID: <61077.patch.b6cf8e6cafc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] partition-manager: 3.3.1 -> 4.0.0
+Date: Tue, 07 May 2019 06:15:50 +0000
+Message-ID: <61077.patch.0da2d14675a7@nixpkgs.nixlore.dev>
 In-Reply-To: <61077@nixpkgs.nixlore.dev>
 References: <61077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61077/commits/b6cf8e6cafc9971108f8f7e83b9b5baa768f243f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61077/commits/0da2d14675a74f46976e74b0cae882cc0d7ff446
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-utillinux apparently isn't new enough? :(
+https://stikonas.eu/wordpress/2019/05/02/kde-partition-manager-4-0/
 ---
- pkgs/development/libraries/kpmcore/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/partition-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kpmcore/default.nix b/pkgs/development/libraries/kpmcore/default.nix
-index a53bec5553aa..b17c9e8edb01 100644
---- a/pkgs/development/libraries/kpmcore/default.nix
-+++ b/pkgs/development/libraries/kpmcore/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchurl, extra-cmake-modules
--, qtbase, kdeFrameworks
--, libatasmart, parted
-+, qtbase, qca-qt5, kdeFrameworks
-+, smartmontools, parted
- , utillinux }:
+diff --git a/pkgs/tools/misc/partition-manager/default.nix b/pkgs/tools/misc/partition-manager/default.nix
+index ab3c4b5a6c46..3b5aa6e8c1ea 100644
+--- a/pkgs/tools/misc/partition-manager/default.nix
++++ b/pkgs/tools/misc/partition-manager/default.nix
+@@ -8,11 +8,11 @@ let
+   pname = "partitionmanager";
+ in mkDerivation rec {
+   name = "${pname}-${version}";
+-  version = "3.3.1";
++  version = "4.0.0";
  
- let
-@@ -16,8 +16,8 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
+-    sha256 = "0jhggb4xksb0k0mj752n6pz0xmccnbzlp984xydqbz3hkigra1si";
++    sha256 = "1q8kqi05qv932spln8bh7n739ivq6pra2pgz67zl2dmdknpysrvr";
    };
  
-   buildInputs = [
--    qtbase
--    libatasmart
-+    qtbase qca-qt5
-+    smartmontools
-     parted # we only need the library
- 
-     kdeFrameworks.kio
+   enableParallelBuilding = true;
