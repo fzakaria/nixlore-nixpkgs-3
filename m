@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME updates staging
-Date: Tue, 07 May 2019 17:03:50 +0000
-Message-ID: <60906.r234643799@nixpkgs.nixlore.dev>
-In-Reply-To: <60906@nixpkgs.nixlore.dev>
-References: <60906@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.Po4a affects g++
+Date: Tue, 07 May 2019 17:04:21 +0000
+Message-ID: <61035.c490165681@nixpkgs.nixlore.dev>
+In-Reply-To: <61035@nixpkgs.nixlore.dev>
+References: <61035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60906#pullrequestreview-234643799
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61035#issuecomment-490165681
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I don't think that's the problem, user-env-packages only affects nix-env/systemPackages. Without that nix-shell and builds are still affected by the propagated compiler (or other build tools).
