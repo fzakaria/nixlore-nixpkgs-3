@@ -1,222 +1,238 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/70] ruby: rubygems 2.7.7 -> 3.0.3
-Date: Tue, 07 May 2019 17:32:15 +0000
-Message-ID: <61095.patch.0ffedefb15d3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/70]_docbook-xsl-nons:_1.79.1_=E2=86=92_1.79.2?=
+Date: Tue, 07 May 2019 17:32:16 +0000
+Message-ID: <61095.patch.013ddbebb1dd@nixpkgs.nixlore.dev>
 In-Reply-To: <61095@nixpkgs.nixlore.dev>
 References: <61095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/0ffedefb15d3eacbdef3619bd833a78d6d01588f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/013ddbebb1dd25368b30849547baf79fbe2cd15e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes more sense to keep the patches in-tree than on
-zimbatm's RubyGems fork.
----
- .../development/interpreters/ruby/default.nix |  2 +-
- .../interpreters/ruby/rubygems.nix            | 31 -----------------
- .../rubygems/0001-add-post-extract-hook.patch | 34 +++++++++++++++++++
- .../0002-binaries-with-env-shebang.patch      | 28 +++++++++++++++
- .../0003-gem-install-default-to-user.patch    | 26 ++++++++++++++
- .../interpreters/ruby/rubygems/default.nix    | 30 ++++++++++++++++
- 6 files changed, 119 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/interpreters/ruby/rubygems.nix
- create mode 100644 pkgs/development/interpreters/ruby/rubygems/0001-add-post-extract-hook.patch
- create mode 100644 pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch
- create mode 100644 pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch
- create mode 100644 pkgs/development/interpreters/ruby/rubygems/default.nix
+Nothing much changed other than adding the suffix -nons to Docbook 4 styles,
+making the Docbook 5 the variant without suffix:
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 36bd8336269b..6f333e13c2b2 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -11,7 +11,7 @@ let
-   opString = lib.optionalString;
-   patchSet = import ./rvm-patchsets.nix { inherit fetchFromGitHub; };
-   config = import ./config.nix { inherit fetchFromSavannah; };
--  rubygems = import ./rubygems.nix { inherit stdenv lib fetchurl fetchpatch; };
-+  rubygems = import ./rubygems { inherit stdenv lib fetchurl fetchpatch; };
+https://github.com/docbook/xslt10-stylesheets/releases/tag/release%2F1.79.2
+
+I have decided to make docbook_xsl an alias of docbook-xsl-nons for now,
+to avoid confusion.
+
+I also updated patch link that was broken to a newer version of the patch
+and started sharing it between the two packages.
+---
+ .../docbook-xsl/catalog-legacy-uris.patch     |  10 ++
+ .../stylesheets/xslt/docbook-xsl/default.nix  | 115 ++++++++++--------
+ .../docbook-xsl/docbook-xsl-ns-infinite.patch |  30 -----
+ pkgs/top-level/all-packages.nix               |   8 +-
+ 4 files changed, 79 insertions(+), 84 deletions(-)
+ create mode 100644 pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/catalog-legacy-uris.patch
+ delete mode 100644 pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/docbook-xsl-ns-infinite.patch
+
+diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/catalog-legacy-uris.patch b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/catalog-legacy-uris.patch
+new file mode 100644
+index 000000000000..72922eee96c4
+--- /dev/null
++++ b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/catalog-legacy-uris.patch
+@@ -0,0 +1,10 @@
++--- a/catalog.xml
+++++ b/catalog.xml
++@@ -5,4 +5,7 @@
++   <rewriteSystem systemIdStartString="http://cdn.docbook.org/release/xsl@suffix@/current/" rewritePrefix="./"/>
++   <rewriteURI uriStartString="http://cdn.docbook.org/release/xsl@suffix@/@version@/" rewritePrefix="./"/>
++   <rewriteSystem systemIdStartString="http://cdn.docbook.org/release/xsl@suffix@/@version@/" rewritePrefix="./"/>
+++  <!-- legacy URIs -->
+++  <rewriteURI uriStartString="http://docbook.sourceforge.net/release/xsl@legacySuffix@/current/" rewritePrefix="./"/>
+++  <rewriteSystem systemIdStartString="http://docbook.sourceforge.net/release/xsl@legacySuffix@/current/" rewritePrefix="./"/>
++ </catalog>
+diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
+index ef7b1f93d74e..5297d5dbd5dc 100644
+--- a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
++++ b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
+@@ -1,66 +1,77 @@
+-{ lib, stdenv, fetchurl, fetchpatch, findXMLCatalogs, writeScriptBin, ruby, bash }:
++{ lib, stdenv, substituteAll, fetchurl, fetchpatch, findXMLCatalogs, writeScriptBin, ruby, bash }:
  
-   # Contains the ruby version heuristics
-   rubyVersion = import ./ruby-version.nix { inherit lib; };
-diff --git a/pkgs/development/interpreters/ruby/rubygems.nix b/pkgs/development/interpreters/ruby/rubygems.nix
+ let
+ 
+-  common = { pname, sha256, patches ? [] }: let self = stdenv.mkDerivation rec {
+-    name = "${pname}-1.79.1";
+-
+-    src = fetchurl {
+-      url = "mirror://sourceforge/docbook/${name}.tar.bz2";
+-      inherit sha256;
+-    };
+-
+-    inherit patches;
+-
+-    propagatedBuildInputs = [ findXMLCatalogs ];
+-
+-    dontBuild = true;
+-
+-    installPhase = ''
+-      dst=$out/share/xml/${pname}
+-      mkdir -p $dst
+-      rm -rf RELEASE* README* INSTALL TODO NEWS* BUGS install.sh svn* tools log Makefile tests extensions webhelp
+-      mv * $dst/
+-
+-      # Backwards compatibility. Will remove eventually.
+-      mkdir -p $out/xml/xsl
+-      ln -s $dst $out/xml/xsl/docbook
+-    '';
+-
+-    passthru.dbtoepub = writeScriptBin "dbtoepub"
+-      ''
+-        #!${bash}/bin/bash
+-        exec -a dbtoepub ${ruby}/bin/ruby ${self}/share/xml/${pname}/epub/bin/dbtoepub "$@"
++  common = { pname, sha256, suffix ? "" }: let
++    legacySuffix = if suffix == "-nons" then "" else "-ns";
++    self = stdenv.mkDerivation rec {
++      inherit pname;
++      version = "1.79.2";
++
++      src = fetchurl {
++        url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F${version}/docbook-xsl${suffix}-${version}.tar.bz2";
++        inherit sha256;
++      };
++
++      patches = [
++        # Prevent a potential stack overflow
++        # https://github.com/docbook/xslt10-stylesheets/pull/37
++        (fetchpatch {
++          url = https://src.fedoraproject.org/rpms/docbook-style-xsl/raw/e3ae7a97ed1d185594dd35954e1a02196afb205a/f/docbook-style-xsl-non-recursive-string-subst.patch;
++          sha256 = "0lrjjg5kpwwmbhkxzz6i5zmimb6lsvrrdhzc2qgjmb3r6jnsmii3";
++          stripLen = "1";
++        })
++
++        # Add legacy sourceforge.net URIs to the catalog
++        (substituteAll {
++          src = ./catalog-legacy-uris.patch;
++          inherit legacySuffix suffix version;
++        })
++      ];
++
++      propagatedBuildInputs = [ findXMLCatalogs ];
++
++      dontBuild = true;
++
++      installPhase = ''
++        dst=$out/share/xml/${pname}
++        mkdir -p $dst
++        rm -rf RELEASE* README* INSTALL TODO NEWS* BUGS install.sh tools Makefile tests extensions webhelp
++        mv * $dst/
++
++        # Backwards compatibility. Will remove eventually.
++        mkdir -p $out/xml/xsl
++        ln -s $dst $out/xml/xsl/docbook
++
++        # More backwards compatibility
++        ln -s $dst $out/share/xml/docbook-xsl${legacySuffix}
+       '';
+ 
+-    meta = {
+-      homepage = http://wiki.docbook.org/topic/DocBookXslStylesheets;
+-      description = "XSL stylesheets for transforming DocBook documents into HTML and various other formats";
+-      maintainers = [ lib.maintainers.eelco ];
+-      platforms = lib.platforms.all;
++      passthru.dbtoepub = writeScriptBin "dbtoepub"
++        ''
++          #!${bash}/bin/bash
++          exec -a dbtoepub ${ruby}/bin/ruby ${self}/share/xml/${pname}/epub/bin/dbtoepub "$@"
++        '';
++
++      meta = {
++        homepage = http://wiki.docbook.org/topic/DocBookXslStylesheets;
++        description = "XSL stylesheets for transforming DocBook documents into HTML and various other formats";
++        maintainers = [ lib.maintainers.eelco ];
++        platforms = lib.platforms.all;
++      };
+     };
+-  }; in self;
++  in self;
+ 
+ in {
+ 
+-  docbook_xsl = common {
+-    pname = "docbook-xsl";
+-    sha256 = "0s59lihif2fr7rznckxr2kfyrvkirv76r1zvidp9b5mj28p4apvj";
+-
+-    patches = [(fetchpatch {
+-      name = "potential-infinite-template-recursion.patch";
+-      url = "https://src.fedoraproject.org/cgit/rpms/docbook-style-xsl.git/"
+-          + "plain/docbook-style-xsl-non-recursive-string-subst.patch?id=bf9e5d16fd";
+-      sha256 = "1pfb468bsj3j879ip0950waih0r1s6rzfbm2p70glbz0g3903p7h";
+-      stripLen = "1";
+-    })];
+-
++  docbook-xsl-nons = common {
++    pname = "docbook-xsl-nons";
++    suffix = "-nons";
++    sha256 = "00i1hdyxim8jymv2dz68ix3wbs5w6isxm8ijb03qk3vs1g59x2zf";
+   };
+ 
+-  docbook_xsl_ns = common {
++  docbook-xsl-ns = common {
+     pname = "docbook-xsl-ns";
+-    sha256 = "170ggf5dgjar65kkn5n33kvjr3pdinpj66nnxfx8b2avw0k91jin";
+-
+-    patches = [ ./docbook-xsl-ns-infinite.patch ];
++    sha256 = "0wd33z41kdsybyx3ay21w6bdlmgpd9kyn3mr5y520lsf8km28r9i";
+   };
+ }
+diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/docbook-xsl-ns-infinite.patch b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/docbook-xsl-ns-infinite.patch
 deleted file mode 100644
-index 6b9eff718c79..000000000000
---- a/pkgs/development/interpreters/ruby/rubygems.nix
+index 5729f9b43c80..000000000000
+--- a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/docbook-xsl-ns-infinite.patch
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ stdenv, lib, fetchurl, fetchpatch }:
--
--stdenv.mkDerivation rec {
--  name = "rubygems";
--  version = "2.7.7";
--
--  src = fetchurl {
--    url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
--    sha256 = "1jsmmd31j8j066b83lin4bbqz19jhrirarzb41f3sjhfdjiwkcjc";
--  };
--
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/zimbatm/rubygems/compare/v2.6.6...v2.6.6-nix.patch";
--      sha256 = "0297rdb1m6v75q8665ry9id1s74p9305dv32l95ssf198liaihhd";
--    })
--  ];
--
--  installPhase = ''
--    runHook preInstall
--    cp -r . $out
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description = "Package management framework for Ruby";
--    homepage = https://rubygems.org/;
--    license = with licenses; [ mit /* or */ ruby ];
--    maintainers = with maintainers; [ qyliss zimbatm ];
--  };
--}
-diff --git a/pkgs/development/interpreters/ruby/rubygems/0001-add-post-extract-hook.patch b/pkgs/development/interpreters/ruby/rubygems/0001-add-post-extract-hook.patch
-new file mode 100644
-index 000000000000..84d1d52409e5
---- /dev/null
-+++ b/pkgs/development/interpreters/ruby/rubygems/0001-add-post-extract-hook.patch
-@@ -0,0 +1,34 @@
-+From a6485cfcdf51ff8be452980f93cebfea97f34dec Mon Sep 17 00:00:00 2001
-+From: zimbatm <zimbatm@zimbatm.com>
-+Date: Wed, 21 Sep 2016 09:32:34 +0100
-+Subject: [PATCH 1/3] add post-extract hook
+@@ -1,30 +0,0 @@
+-Description: Remove infinite recursion
+-Attribute: docbook5_xsl
+-Version: 1.79.1
+-URL: https://github.com/NixOS/nixpkgs/issues/39090
+-diff -ru a/lib/lib.xsl b/lib/lib.xsl
+---- a/lib/lib.xsl	2015-12-26 15:15:37.000000000 -0800
+-+++ b/lib/lib.xsl	2018-03-22 11:52:45.311949264 -0700
+-@@ -11,8 +11,10 @@
+- 
+-      ******************************************************************** -->
+- <xsl:stylesheet exclude-result-prefixes="d"
+--                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:d="http://docbook.org/ns/docbook"
+--version="1.0">
+-+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+-+                xmlns:d="http://docbook.org/ns/docbook"
+-+                xmlns:str="http://exslt.org/strings"
+-+                version="1.0">
+- 
+- <xsl:template name="dot.count">
+-   <!-- Returns the number of "." characters in a string -->
+-@@ -58,6 +61,9 @@
+-   <xsl:param name="replacement"/>
+- 
+-   <xsl:choose>
+-+    <xsl:when test="function-available('str:replace')">
+-+      <xsl:value-of select="str:replace($string, string($target), string($replacement))"/>
+-+    </xsl:when>
+-     <xsl:when test="contains($string, $target)">
+-       <xsl:variable name="rest">
+-         <xsl:call-template name="string.subst">
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c39fafb320e7..9e8e804a866c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15915,8 +15915,12 @@ in
+   docbook_xml_ebnf_dtd = callPackage ../data/sgml+xml/schemas/xml-dtd/docbook-ebnf { };
+ 
+   inherit (callPackages ../data/sgml+xml/stylesheets/xslt/docbook-xsl { })
+-    docbook_xsl
+-    docbook_xsl_ns;
++    docbook-xsl-nons
++    docbook-xsl-ns;
 +
-+Allows nix to execute scripts just after the gem extraction
-+---
-+ lib/rubygems/installer.rb | 10 +++++++++-
-+ 1 file changed, 9 insertions(+), 1 deletion(-)
-+
-+diff --git a/lib/rubygems/installer.rb b/lib/rubygems/installer.rb
-+index d26b1e88..bf18fb7f 100644
-+--- a/lib/rubygems/installer.rb
-++++ b/lib/rubygems/installer.rb
-+@@ -848,7 +848,15 @@ TEXT
-+   # Ensures that files can't be installed outside the gem directory.
-+ 
-+   def extract_files
-+-    @package.extract_files gem_dir
-++    ret = @package.extract_files gem_dir
-++    if ENV['NIX_POST_EXTRACT_FILES_HOOK']
-++      puts
-++      puts "running NIX_POST_EXTRACT_FILES_HOOK #{ENV['NIX_POST_EXTRACT_FILES_HOOK']} #{gem_dir}"
-++      system(ENV['NIX_POST_EXTRACT_FILES_HOOK'], gem_dir.to_s)
-++      puts "running NIX_POST_EXTRACT_FILES_HOOK done"
-++      puts
-++    end
-++    ret
-+   end
-+ 
-+   ##
-+-- 
-+2.21.0
-+
-diff --git a/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch b/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch
-new file mode 100644
-index 000000000000..d6eba67e1065
---- /dev/null
-+++ b/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch
-@@ -0,0 +1,28 @@
-+From 2e1328bcdddd35e557eabdff83ac07f3591dc693 Mon Sep 17 00:00:00 2001
-+From: zimbatm <zimbatm@zimbatm.com>
-+Date: Wed, 21 Sep 2016 19:37:05 +0100
-+Subject: [PATCH 2/3] binaries with env shebang
-+
-+By default, don't point to the absolute ruby derivation path. As a user
-+installing a gem in the home, it would freeze the selected ruby version
-+to the currently-installed ruby derivation.
-+---
-+ lib/rubygems/dependency_installer.rb | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/lib/rubygems/dependency_installer.rb b/lib/rubygems/dependency_installer.rb
-+index 34620860..00ab31d9 100644
-+--- a/lib/rubygems/dependency_installer.rb
-++++ b/lib/rubygems/dependency_installer.rb
-+@@ -18,7 +18,7 @@ class Gem::DependencyInstaller
-+   extend Gem::Deprecate
-+ 
-+   DEFAULT_OPTIONS = { # :nodoc:
-+-    :env_shebang         => false,
-++    :env_shebang         => true,
-+     :document            => %w[ri],
-+     :domain              => :both, # HACK dup
-+     :force               => false,
-+-- 
-+2.21.0
-+
-diff --git a/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch b/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch
-new file mode 100644
-index 000000000000..138d432c8203
---- /dev/null
-+++ b/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch
-@@ -0,0 +1,26 @@
-+From d69249d0ff210316121b44d971ddd2439b1bc393 Mon Sep 17 00:00:00 2001
-+From: zimbatm <zimbatm@zimbatm.com>
-+Date: Wed, 21 Sep 2016 09:40:39 +0100
-+Subject: [PATCH 3/3] gem install default to user
-+
-+Default to not installing gems to the read-only system derivation.
-+---
-+ lib/rubygems/path_support.rb | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/lib/rubygems/path_support.rb b/lib/rubygems/path_support.rb
-+index ed680d65..749b9ea6 100644
-+--- a/lib/rubygems/path_support.rb
-++++ b/lib/rubygems/path_support.rb
-+@@ -23,7 +23,7 @@ class Gem::PathSupport
-+   # hashtable, or defaults to ENV, the system environment.
-+   #
-+   def initialize(env)
-+-    @home = env["GEM_HOME"] || Gem.default_dir
-++    @home = env["GEM_HOME"] || Gem.user_dir
-+ 
-+     if File::ALT_SEPARATOR
-+       @home = @home.gsub(File::ALT_SEPARATOR, File::SEPARATOR)
-+-- 
-+2.21.0
-+
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-new file mode 100644
-index 000000000000..db28cbe28fae
---- /dev/null
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib, fetchurl, fetchpatch }:
-+
-+stdenv.mkDerivation rec {
-+  name = "rubygems";
-+  version = "3.0.3";
-+
-+  src = fetchurl {
-+    url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
-+    sha256 = "0b6b9ads8522804xv8b8498gqwsv4qawv13f81kyc7g966y7lfmy";
-+  };
-+
-+  patches = [
-+    ./0001-add-post-extract-hook.patch
-+    ./0002-binaries-with-env-shebang.patch
-+    ./0003-gem-install-default-to-user.patch
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    cp -r . $out
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Package management framework for Ruby";
-+    homepage = https://rubygems.org/;
-+    license = with licenses; [ mit /* or */ ruby ];
-+    maintainers = with maintainers; [ qyliss zimbatm ];
-+  };
-+}
++  # TODO: move this to aliases
++  docbook_xsl = docbook-xsl-nons;
++  docbook_xsl_ns = docbook-xsl-ns;
+ 
+   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
+ 
