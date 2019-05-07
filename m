@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_5_0: restore __kernel_fpu_{begin,restore}
-Date: Tue, 07 May 2019 05:53:11 +0000
-Message-ID: <61076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_5_0: restore __kernel_fpu_{begin,restore}
+Date: Tue, 07 May 2019 05:53:12 +0000
+Message-ID: <61076.patch.7b77c27caa86@nixpkgs.nixlore.dev>
+In-Reply-To: <61076@nixpkgs.nixlore.dev>
+References: <61076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61076/commits/7b77c27caa8617c82df5c5af6b9ce6ae010d7f9a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,103 @@ Content-Transfer-Encoding: 8bit
 In 5.0er these function were removed from the public interface also zfs needs
 them for AVX/AES-NI support. Without this patch for example throughput on a
 encrypted zfs dataset drops to 200 MB/s from 1.2 GB/s. These functions were
-removed as there was no user within the linux kernel tree itself.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+removed as their was no user within the linux kernel tree itself.
 ---
+ .../kernel/export_kernel_fpu_functions.patch  | 60 +++++++++++++++++++
+ pkgs/os-specific/linux/kernel/patches.nix     |  5 ++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 66 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/export_kernel_fpu_functions.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61076
-base-commit: 2d6f91f26c70bc500bbaa465dca10847a45955a3
+diff --git a/pkgs/os-specific/linux/kernel/export_kernel_fpu_functions.patch b/pkgs/os-specific/linux/kernel/export_kernel_fpu_functions.patch
+new file mode 100644
+index 000000000000..205497aee2da
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/export_kernel_fpu_functions.patch
+@@ -0,0 +1,60 @@
++From 245e0f743d814c9ff2d1c748175e321301eb16cf Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Thu, 2 May 2019 05:28:08 +0100
++Subject: [PATCH] x86/fpu: Export __kernel_fpu_{begin,end}()
++
++This partially undo commit:
++
++12209993  x86/fpu: Don't export __kernel_fpu_{begin,end}()
++
++We need this symbol in zfs for AES-NI/AVX support.
++---
++ arch/x86/include/asm/fpu/api.h | 2 ++
++ arch/x86/kernel/fpu/core.c     | 6 ++++--
++ 2 files changed, 6 insertions(+), 2 deletions(-)
++
++diff --git a/arch/x86/include/asm/fpu/api.h b/arch/x86/include/asm/fpu/api.h
++index b56d504af6545..7d53388d266ea 100644
++--- a/arch/x86/include/asm/fpu/api.h
+++++ b/arch/x86/include/asm/fpu/api.h
++@@ -18,6 +18,8 @@
++  * If you intend to use the FPU in softirq you need to check first with
++  * irq_fpu_usable() if it is possible.
++  */
+++extern void __kernel_fpu_begin(void);
+++extern void __kernel_fpu_end(void);
++ extern void kernel_fpu_begin(void);
++ extern void kernel_fpu_end(void);
++ extern bool irq_fpu_usable(void);
++diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
++index 2e5003fef51a9..2ea85b32421a0 100644
++--- a/arch/x86/kernel/fpu/core.c
+++++ b/arch/x86/kernel/fpu/core.c
++@@ -93,7 +93,7 @@ bool irq_fpu_usable(void)
++ }
++ EXPORT_SYMBOL(irq_fpu_usable);
++ 
++-static void __kernel_fpu_begin(void)
+++void __kernel_fpu_begin(void)
++ {
++ 	struct fpu *fpu = &current->thread.fpu;
++ 
++@@ -111,8 +111,9 @@ static void __kernel_fpu_begin(void)
++ 		__cpu_invalidate_fpregs_state();
++ 	}
++ }
+++EXPORT_SYMBOL(__kernel_fpu_begin);
++ 
++-static void __kernel_fpu_end(void)
+++void __kernel_fpu_end(void)
++ {
++ 	struct fpu *fpu = &current->thread.fpu;
++ 
++@@ -121,6 +122,7 @@ static void __kernel_fpu_end(void)
++ 
++ 	kernel_fpu_enable();
++ }
+++EXPORT_SYMBOL(__kernel_fpu_end);
++ 
++ void kernel_fpu_begin(void)
++ {
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 4c338b37deca..e941cd4ea413 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -57,4 +57,9 @@ rec {
+       sha256 = "1l8xq02rd7vakxg52xm9g4zng0ald866rpgm8kjlh88mwwyjkrwv";
+     };
+   };
++
++  export_kernel_fpu_functions = rec {
++    name = "export_kernel_fpu_functions";
++    patch = ./export_kernel_fpu_functions.patch;
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b86fa5c3d087..579c4bc96e0b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15061,6 +15061,7 @@ in
+     kernelPatches =
+       [ kernelPatches.bridge_stp_helper
+         kernelPatches.modinst_arg_list_too_long
++        kernelPatches.export_kernel_fpu_functions
+       ];
+   };
+ 
