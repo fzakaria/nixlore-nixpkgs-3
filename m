@@ -1,12 +1,12 @@
 From: "Christopher A. Williamson" <home@chrisaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] Version ref fixed
-Date: Tue, 07 May 2019 22:19:11 +0000
-Message-ID: <61109.patch.ed5062adf8c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] Fix BSD license ref on mkclean
+Date: Tue, 07 May 2019 22:19:12 +0000
+Message-ID: <61109.patch.94a258ed00f9@nixpkgs.nixlore.dev>
 In-Reply-To: <61109@nixpkgs.nixlore.dev>
 References: <61109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61109/commits/ed5062adf8c2e25eef3a807c9d29c1c066e76d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61109/commits/94a258ed00f978138222a1754ebd0f37f4f32477
 X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/mkclean/default.nix b/pkgs/applications/video/mkclean/default.nix
-index 6dbb45bc6579..8dd49f63d8b9 100644
+index 8dd49f63d8b9..71c1c755512a 100644
 --- a/pkgs/applications/video/mkclean/default.nix
 +++ b/pkgs/applications/video/mkclean/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ dos2unix ];
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/matroska/${pname}.tar.bz2";
-+    url = "mirror://sourceforge/matroska/${pname}-${version}.tar.bz2";
-     sha256 = "0zbpi4sm68zb20d53kbss93fv4aafhcmz7dsd0zdf01vj1r3wxwn";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "mkclean is a command line tool to clean and optimize Matroska (.mkv / .mka / .mks / .mk3d) and WebM (.webm / .weba) files that have already been muxed.";
+     homepage = https://www.matroska.org;
+-    license = licenses.bsd;
++    license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ chrisaw ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
    };
- 
