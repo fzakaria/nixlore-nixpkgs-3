@@ -1,15 +1,27 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot depend on pytorch + CUDA in sandboxed build
-Date: Mon, 29 Apr 2019 09:49:04 +0000
-Message-ID: <51671.c487520001@nixpkgs.nixlore.dev>
-In-Reply-To: <51671@nixpkgs.nixlore.dev>
-References: <51671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thelounge: init at 3.0.1
+Date: Tue, 07 May 2019 12:52:43 +0000
+Message-ID: <51947.rc281612675@nixpkgs.nixlore.dev>
+In-Reply-To: <51947.rc275467809@nixpkgs.nixlore.dev>
+References: <51947@nixpkgs.nixlore.dev> <51947.rc275467809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51671#issuecomment-487520001
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#discussion_r281612675
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that this is fixed by #60002
+> diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +      type = types.int;
+> +      default = 9000;
+> +      description = "TCP port to listen on for http connections.";
+> +    };
+> +
+> +    extraConfig = mkOption {
+> +      default = {};
+> +      type = types.attrs;
+
+I'll consider this once the RFC is accepted. I don't think this affects `thelounge` a bunch though because the surface area of configuration managed in the service definition is pretty small.
