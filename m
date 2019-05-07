@@ -1,15 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.unittest-xml-reporting: 2.4.0 -> 2.5.1
-Date: Tue, 07 May 2019 13:36:35 +0000
-Message-ID: <60750.merged.1557236195@nixpkgs.nixlore.dev>
-In-Reply-To: <60750@nixpkgs.nixlore.dev>
-References: <60750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jo: 1.1 -> 1.2
+Date: Tue, 07 May 2019 13:51:03 +0000
+Message-ID: <61040.rc281639430@nixpkgs.nixlore.dev>
+In-Reply-To: <61040.rc281596176@nixpkgs.nixlore.dev>
+References: <61040@nixpkgs.nixlore.dev> <61040.rc281596176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60750
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040#discussion_r281639430
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d51e32404ca5aa43868a265c5f9425a63418118a.
+> diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
+> @@ -1,15 +1,14 @@
+>  {stdenv, fetchFromGitHub, autoreconfHook}:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "jo-${version}";
+> -  version = "1.1";
+> +  name    = "jo-${version}";
+
+I will change it to pname right away and fix alignment.
