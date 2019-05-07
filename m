@@ -1,27 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.faker: fix build
-Date: Tue, 07 May 2019 23:27:04 +0000
-Message-ID: <61110.c490290375@nixpkgs.nixlore.dev>
-In-Reply-To: <61110@nixpkgs.nixlore.dev>
-References: <61110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lldb_7: fix broken build on darwin
+Date: Tue, 07 May 2019 23:43:01 +0000
+Message-ID: <61111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61110#issuecomment-490290375
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61111
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace yep I noticed that after a little bit, I've fixed that locally but have now run into a problem that I don't know how to solve. `Faker` depends on `more-itertools<6.0.0` which I can handle here, but then I run into an issue that `pytest` depends on `more-itertools` too and will cause a clash because its using the packaged 6.0.0. I'm stumped on how to fix.
->
-> Pushing what I have now.
+###### Motivation for this change
 
-`more-itertools` is just a testing dependency if I'm understanding this correctly.
-What kind of failures would result if we used the `6.0.0`, assuming that's why they've enforced the pin?
+###### Things done
 
-I'm partial to just patching this away because it's just for tests. Also note we've already patched the pin for `pytest` in `postPatch` so we couldn't do worse.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Edit: the pinning for `more-itertools` was for `python2.7` compat
-> https://github.com/joke2k/faker/blob/31fefaee58141498d2ab8a1a07cbb836a7501613/CHANGELOG.rst#103---12-march-2019
+---
 
-And we use `5.0` `more-itertools` with python2.7 (see `python-packages.nix`)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61111
+base-commit: 27fd944bb73f70377379a8a59ac3a88fd32e26bf
