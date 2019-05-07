@@ -1,17 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.leveldb: init at 0.194
-Date: Tue, 07 May 2019 11:16:08 +0000
-Message-ID: <61066.c490036837@nixpkgs.nixlore.dev>
-In-Reply-To: <61066@nixpkgs.nixlore.dev>
-References: <61066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pfstools: add netpbm support (fix #60841)
+Date: Tue, 07 May 2019 11:20:48 +0000
+Message-ID: <61083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61066#issuecomment-490036837
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61083
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lesson learnt on my side... UPS will be ordered shortly, my bad.
+###### Motivation for this change
 
-Good to have this package in nixpkgs just in case though :smile:
+fix #60841
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61083
+base-commit: 8ca3cad711bf54136d6d11e2419cdf14025c3f1f
