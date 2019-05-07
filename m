@@ -2,14 +2,14 @@ From: "paulperegud" <paulperegud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] py-solc: init at 3.2.0
 Date: Tue, 07 May 2019 11:50:03 +0000
-Message-ID: <48323.c490046701@nixpkgs.nixlore.dev>
+Message-ID: <48323.closed.1557229803@nixpkgs.nixlore.dev>
 In-Reply-To: <48323@nixpkgs.nixlore.dev>
 References: <48323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48323#issuecomment-490046701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48323
 X-GitHub-Login: paulperegud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will not need this one anymore.
+Closed without merging.
