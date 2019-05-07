@@ -1,28 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
-Date: Tue, 07 May 2019 07:47:20 +0000
-Message-ID: <61048.rc281509073@nixpkgs.nixlore.dev>
-In-Reply-To: <61048@nixpkgs.nixlore.dev>
-References: <61048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.7.1 -> 3.7.2
+Date: Tue, 07 May 2019 08:38:44 +0000
+Message-ID: <60972.r234382477@nixpkgs.nixlore.dev>
+In-Reply-To: <60972@nixpkgs.nixlore.dev>
+References: <60972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#discussion_r281509073
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60972#pullrequestreview-234382477
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/zmap/0001-The-byacc-binary-in-nixpkgs.byacc-is-named-yacc.patch b/pkgs/tools/security/zmap/0001-The-byacc-binary-in-nixpkgs.byacc-is-named-yacc.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> +--- a/src/CMakeLists.txt
-> ++++ b/src/CMakeLists.txt
-> +@@ -192,7 +192,7 @@ add_custom_command(OUTPUT parser.c
-> + )
-> + else()
-> + add_custom_command(OUTPUT parser.c
-> +-    COMMAND byacc -d -o "${CMAKE_CURRENT_BINARY_DIR}/parser.c" "${CMAKE_CURRENT_SOURCE_DIR}/parser.y"
-> ++    COMMAND yacc -d -o "${CMAKE_CURRENT_BINARY_DIR}/parser.c" "${CMAKE_CURRENT_SOURCE_DIR}/parser.y"
+Approved.
 
-I originally added the patch as there was some more stuff to do that I managed to fix without the patch. I don't bother too much about small patches which is why I kept it.
-But if everybody else agress, I can fix that :)
+I could nix-review it too:
+```shell
+7 package failed to build:
+merkaartor openspace python27Packages.cartopy python27Packages.rasterio python27Packages.worldengine python37Packages.basemap
+python37Packages.worldengine
+
+45 package were build:
+cura flightgear gdal gdal_1_11 geos grass libLAS libspatialite mapnik mysqlWorkbench openorienteering-mapper openscenegraph_3_4 postgis
+python27Packages.basemap python27Packages.descartes python27Packages.fiona python27Packages.geoalchemy2 python27Packages.geopandas
+python27Packages.osmnx python27Packages.pyspread python27Packages.python-mapnik python27Packages.shapely python27Packages.tilestache
+python37Packages.aplpy python37Packages.cartopy python37Packages.descartes python37Packages.fiona python37Packages.gdal
+python37Packages.geoalchemy2 python37Packages.geopandas python37Packages.osmnx python37Packages.python-mapnik python37Packages.rasterio
+python37Packages.shapely python37Packages.uranium qgis qgis-unwrapped qmapshack readosm saga saga_2_3_2 simgear spatialite_tools
+speed_dreams xastir
+```
+
+The one failing were already failing on master
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
