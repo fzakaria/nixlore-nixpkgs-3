@@ -1,48 +1,28 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doge: init at 3.5.0
-Date: Tue, 07 May 2019 13:16:58 +0000
-Message-ID: <61065.c490075018@nixpkgs.nixlore.dev>
-In-Reply-To: <61065@nixpkgs.nixlore.dev>
-References: <61065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] partitionmanager,kpmcore: 3.3.{0,1} -> 4.1.0
+Date: Tue, 07 May 2019 13:17:08 +0000
+Message-ID: <61077.c490075079@nixpkgs.nixlore.dev>
+In-Reply-To: <61077@nixpkgs.nixlore.dev>
+References: <61077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61065#issuecomment-490075018
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61077#issuecomment-490075079
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the following diff this package works perfectly fine:
-```diff
-diff --git a/pkgs/misc/doge/default.nix b/pkgs/misc/doge/default.nix
-index 0d34d147285..35ec792ae11 100644
---- a/pkgs/misc/doge/default.nix
-+++ b/pkgs/misc/doge/default.nix
-@@ -1,22 +1,15 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, python3Packages
--}:
-+{ stdenv, python3Packages }:
- 
--with python3Packages;
--buildPythonPackage rec {
-+python3Packages.buildPythonPackage rec {
-   pname = "doge";
-   version = "3.5.0";
- 
--  src = fetchPypi {
-+  src = python3Packages.fetchPypi {
-     inherit pname version;
-     sha256 = "0lwdl06lbpnaqqjk8ap9dsags3bzma30z17v0zc7spng1gz8m6xj";
-   };
- 
--  doCheck = true;
--
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     homepage = https://github.com/thiderman/doge;
-     description = "wow very terminal doge";
-     license = licenses.mit;
-```
+On Tue, 07 May 2019 02:26:36 -0700, Maximilian Bosch <notifications@github.com> wrote:
+> The change itself seems fine, but `partition-manager` is stuck during the opening. There's a dialog which tells that all devices are scanned and it's been for ~25min at 0%.
+>
+> Is this a known problem?
+
+Yeah, looks like having some troubles with kauth/helper/polkit.
+
+Dunno, looks like this isn't ready yet! :)
+
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/61077#issuecomment-490005626Non-text part: text/html
