@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "0mbi" <0mbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added EnableTextMode Dwarf Fortress for playing CLI
-Date: Tue, 07 May 2019 19:07:22 +0000
-Message-ID: <61058.merged.1557256042@nixpkgs.nixlore.dev>
-In-Reply-To: <61058@nixpkgs.nixlore.dev>
-References: <61058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parinfer-rust: init at 0.3.1
+Date: Tue, 07 May 2019 19:12:09 +0000
+Message-ID: <61093.c490218077@nixpkgs.nixlore.dev>
+In-Reply-To: <61093@nixpkgs.nixlore.dev>
+References: <61093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61058
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61093#issuecomment-490218077
+X-GitHub-Login: 0mbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fcd66cce87d11556b20870b337e8b2e2a935a8a.
+tested with nix-review:
+```shell
+echo "(eval '(+ 1 2 3)" | parinfer-rust
+(eval '(+ 1 2 3))
+```
