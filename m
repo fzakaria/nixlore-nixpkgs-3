@@ -1,72 +1,78 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] nrfutil: init at 5.2.0
-Date: Tue, 07 May 2019 19:16:54 +0000
-Message-ID: <61103.patch.131d9e53a2e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] pgloader: re-init at 3.6.1
+Date: Tue, 07 May 2019 19:16:55 +0000
+Message-ID: <61103.patch.c2bde0102b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/131d9e53a2e49b02f4996edde25936b6d8cc270a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/c2bde0102b1d0146eefa47b6b3bf5c903786f02c
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/nrfutil/default.nix            | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/tools/misc/nrfutil/default.nix
+ pkgs/development/tools/pgloader/default.nix | 39 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/tools/pgloader/default.nix
 
-diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
+diff --git a/pkgs/development/tools/pgloader/default.nix b/pkgs/development/tools/pgloader/default.nix
 new file mode 100644
-index 000000000000..0a6155e649e5
+index 000000000000..47b426604da0
 --- /dev/null
-+++ b/pkgs/development/tools/misc/nrfutil/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, python2Packages, fetchFromGitHub }:
++++ b/pkgs/development/tools/pgloader/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchurl, makeWrapper, sbcl, sqlite, freetds, libzip, curl, git, cacert, openssl }:
++stdenv.mkDerivation rec {
++  pname = "pgloader";
++  version = "3.6.1";
++  name = "${pname}-${version}";
 +
-+with python2Packages; buildPythonApplication rec {
-+  pname = "nrfutil";
-+  version = "5.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "NordicSemiconductor";
-+    repo = "pc-nrfutil";
-+    rev = "v${version}";
-+    sha256 = "1hajjgz8r4fjbwqr22p5dvb6k83dpxf8k7mhx20gkbrrx9ivqh79";
++  src = fetchurl {
++    url = "https://github.com/dimitri/pgloader/releases/download/v3.6.1/pgloader-bundle-3.6.1.tgz";
++    sha256 = "1sm8xmq30d1biin5br0y3vrv4fydbrzfqglz1hnvrkdyxrg7d6f9";
 +  };
 +
-+  propagatedBuildInputs = [ pc-ble-driver-py six pyserial enum34 click ecdsa
-+    protobuf tqdm piccata pyspinel intelhex pyyaml crcmod libusb1 ipaddress ];
++  nativeBuildInputs = [ git makeWrapper ];
++  buildInputs = [ sbcl cacert sqlite freetds libzip curl openssl ];
 +
-+  checkInputs = [ nose behave ];
++  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath [ sqlite libzip curl git openssl freetds ];
 +
-+  postPatch = ''
-+    # remove version bound on pyyaml
-+    sed -i /pyyaml/d requirements.txt
++  buildPhase = ''
++    export PATH=$PATH:$out/bin
++    export HOME=$TMPDIR
 +
-+    mkdir test-reports
++    make pgloader
++  '';
++
++  dontStrip = true;
++  enableParallelBuilding = false;
++
++  installPhase = ''
++    install -Dm755 bin/pgloader "$out/bin/pgloader"
++    wrapProgram $out/bin/pgloader --prefix LD_LIBRARY_PATH : "${LD_LIBRARY_PATH}"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Device Firmware Update tool for nRF chips";
-+    homepage = "https://github.com/NordicSemiconductor/pc-nrfutil";
-+    license = licenses.unfreeRedistributable;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ gebner ];
++    homepage = https://pgloader.io/;
++    description = "pgloader loads data into PostgreSQL and allows you to implement Continuous Migration from your current database to PostgreSQL";
++    maintainers = with maintainers; [ mguentner ];
++    license = licenses.postgresql;
++    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ac9475e2780..26cd39388bb0 100644
+index ab0e1c87c7cf..eeccab50b902 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9397,6 +9397,8 @@ in
-   noweb = callPackage ../development/tools/literate-programming/noweb { };
-   nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-small; };
+@@ -3435,6 +3435,8 @@ in
  
-+  nrfutil = callPackage ../development/tools/misc/nrfutil { };
+   pgf_graphics = callPackage ../tools/graphics/pgf { };
+ 
++  pgloader = callPackage ../development/tools/pgloader { };
 +
-   obelisk = callPackage ../development/tools/ocaml/obelisk { };
+   pigz = callPackage ../tools/compression/pigz { };
  
-   obuild = callPackage ../development/tools/ocaml/obuild { };
+   pixz = callPackage ../tools/compression/pixz { };
