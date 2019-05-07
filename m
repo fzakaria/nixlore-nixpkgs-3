@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.flask-pymongo: 2.2.0 -> 2.3.0
-Date: Tue, 07 May 2019 21:32:40 +0000
-Message-ID: <61024.merged.1557264760@nixpkgs.nixlore.dev>
-In-Reply-To: <61024@nixpkgs.nixlore.dev>
-References: <61024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [treewide] delete (some) unused patches
+Date: Tue, 07 May 2019 21:34:05 +0000
+Message-ID: <60932.merged.1557264845@nixpkgs.nixlore.dev>
+In-Reply-To: <60932@nixpkgs.nixlore.dev>
+References: <60932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61024
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60932
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b26eede445256b58edceb02f8e26d578f49866.
+Merged into master as 2fb1b3156fdb012ef015dc0aed5f00d3d07a4528.
