@@ -1,45 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pythonPackages.astroid: 2.1.0 -> 2.2.5
-Date: Tue, 07 May 2019 19:16:30 +0000
-Message-ID: <61103.patch.ac4bce925e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.pylint: 2.2.3 -> 2.3.1
+Date: Tue, 07 May 2019 19:16:31 +0000
+Message-ID: <61103.patch.519196e7556a@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/ac4bce925e7ff10b3ec06e060a4c47dd771f1bc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/519196e7556a70a2f23ef676c522541657d389bb
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astroid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-index 4cef66a5c2e9..591726ea1ace 100644
---- a/pkgs/development/python-modules/astroid/default.nix
-+++ b/pkgs/development/python-modules/astroid/default.nix
-@@ -5,19 +5,19 @@
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 6cfb6367307c..8f1f4378a394 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -3,13 +3,13 @@
  
  buildPythonPackage rec {
-   pname = "astroid";
--  version = "2.1.0";
-+  version = "2.2.5";
+   pname = "pylint";
+-  version = "2.2.3";
++  version = "2.3.1";
  
    disabled = pythonOlder "3.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "08hz675knh4294bancdapql392fmbjyimhbyrmfkz1ka7l035c1m";
-+    sha256 = "1x5c8fiqa18frwwfdsw41lpqsyff3w4lxvjx9d5ccs4zfkhy2q35";
+-    sha256 = "13109caab4972cb6d7395e94ad7189e93e9454f09ededaa6b6784cc5456d41f1";
++    sha256 = "1wgzq0da87m7708hrc9h4bc5m4z2p7379i4xyydszasmjns3sgkj";
    };
  
-   # From astroid/__pkginfo__.py
-   propagatedBuildInputs = [ lazy-object-proxy six wrapt ]
-     ++ lib.optional (pythonOlder "3.5") typing
--    ++ lib.optional (pythonOlder "3.7" && !isPyPy) typed-ast;
-+    ++ lib.optional (!isPyPy) typed-ast;
- 
-   checkInputs = [ pytestrunner pytest ];
- 
+   nativeBuildInputs = [ pytestrunner ];
