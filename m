@@ -1,15 +1,27 @@
-From: "Siilwyn" <Siilwyn@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
-Date: Tue, 07 May 2019 20:30:53 +0000
-Message-ID: <60079.c490243697@nixpkgs.nixlore.dev>
-In-Reply-To: <60079@nixpkgs.nixlore.dev>
-References: <60079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
+Date: Tue, 07 May 2019 21:29:39 +0000
+Message-ID: <60151.rc281837093@nixpkgs.nixlore.dev>
+In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
+References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-490243697
-X-GitHub-Login: Siilwyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r281837093
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GRBurst ah no problem at all, I often find other things take priority time over open source contribution. Anyways sadly this I don't have a VM up, if you have some things I can test locally just let me know! I do have a fair amount of knowledge about Linux but not about nix though.
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      after = [ "network.target" "matrix-synapse.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        StateDirectory = "mautrix-telegram";
+> +        ExecStart = ''
+> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
+
+It's the module that I publish on my PR which is used locally :)
