@@ -1,62 +1,69 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pythonPackages.py-lru-cache: init at 0.1.4
-Date: Tue, 07 May 2019 12:56:38 +0000
-Message-ID: <61085.patch.1b60d165bbc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pythonPackages.uvloop: init at 0.12.2
+Date: Tue, 07 May 2019 12:56:39 +0000
+Message-ID: <61085.patch.b9ccbbffa739@nixpkgs.nixlore.dev>
 In-Reply-To: <61085@nixpkgs.nixlore.dev>
 References: <61085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/1b60d165bbc12bdd9e6ed30eb6afe3e3b2c17c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/b9ccbbffa7397b2bb9e4d6e260b58af9bd47cf00
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-lru-cache/default.nix   | 23 +++++++++++++++++++
+ .../python-modules/uvloop/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-lru-cache/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uvloop/default.nix
 
-diff --git a/pkgs/development/python-modules/py-lru-cache/default.nix b/pkgs/development/python-modules/py-lru-cache/default.nix
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
 new file mode 100644
-index 000000000000..b1d8c4f2946d
+index 000000000000..9c3dae74a79e
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-lru-cache/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, pyopenssl
++, libuv
++, psutil
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py-lru-cache";
-+  version = "0.1.4";
++  pname = "uvloop";
++  version = "0.12.2";
++  disabled = isPy27;
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "py_lru_cache";
-+    sha256 = "1w3a8l3ckl1zz0f2vlfrawl9a402r458p7xzhy4sgq8k9rl37pq2";
++    inherit pname version;
++    sha256 = "c48692bf4587ce281d641087658eca275a5ad3b63c78297bbded96570ae9ce8f";
 +  };
++
++  buildInputs = [ libuv ];
++
++  checkInputs = [ pyopenssl psutil ];
 +
 +  meta = with lib; {
-+    description = "An in-memory LRU cache for python";
-+    homepage = https://github.com/stucchio/Python-LRU-cache;
-+    license = licenses.gpl3;
++    description = "Fast implementation of asyncio event loop on top of libuv";
++    homepage = http://github.com/MagicStack/uvloop;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 048914da5a00..2849f3b3114b 100644
+index 2849f3b3114b..cb4a7b35ce4a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -652,6 +652,8 @@ in {
+@@ -913,6 +913,8 @@ in {
  
-   py-cpuinfo = callPackage ../development/python-modules/py-cpuinfo { };
+   unifi = callPackage ../development/python-modules/unifi { };
  
-+  py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
++  uvloop = callPackage ../development/python-modules/uvloop { };
 +
-   pydbus = callPackage ../development/python-modules/pydbus { };
+   pyunifi = callPackage ../development/python-modules/pyunifi { };
  
-   pydocstyle = callPackage ../development/python-modules/pydocstyle { };
+   vidstab = callPackage ../development/python-modules/vidstab { };
