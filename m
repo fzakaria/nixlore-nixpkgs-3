@@ -1,22 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.streamz: fix checks failures
-Date: Tue, 07 May 2019 19:24:55 +0000
-Message-ID: <61099.rc281794053@nixpkgs.nixlore.dev>
-In-Reply-To: <61099.patch.d7095b2bd9b4@nixpkgs.nixlore.dev>
-References: <61099@nixpkgs.nixlore.dev> <61099.patch.d7095b2bd9b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Fix Docker layers order
+Date: Tue, 07 May 2019 19:27:55 +0000
+Message-ID: <61089.r234716385@nixpkgs.nixlore.dev>
+In-Reply-To: <61089@nixpkgs.nixlore.dev>
+References: <61089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61099#discussion_r281794053
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61089#pullrequestreview-234716385
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
-> @@ -21,6 +21,10 @@ buildPythonPackage rec {
->      sha256 = "cfdd42aa62df299f550768de5002ec83112136a34b44441db9d633b2df802fb4";
->    };
->  
-> +  postPatch = ''
+Approved.
 
-lgtm, just needs a comment :+1:
+Nightmare code, but lgtm :)
+
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
