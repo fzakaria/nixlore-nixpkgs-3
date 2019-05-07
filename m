@@ -1,16 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Don't order systemd-user-sessions.service after network.target
-Date: Tue, 07 May 2019 21:13:00 +0000
-Message-ID: <61098.c490257402@nixpkgs.nixlore.dev>
-In-Reply-To: <61098@nixpkgs.nixlore.dev>
-References: <61098@nixpkgs.nixlore.dev>
+Subject: statik doesn't evaluate for some reason
+Date: Tue, 07 May 2019 21:22:47 +0000
+Message-ID: <61106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61098#issuecomment-490257402
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61106
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of patching the upstream unit which causes an unecessarry mass rebuild, we can override it within the systemd nixos module
-https://github.com/NixOS/nixpkgs/blob/15d6b7740200bd22bbb0659ab41792b6c93017d3/nixos/modules/system/boot/systemd.nix#L921
+## Issue description
+meguca, which relies on it builds fine, but when using say, `nix-shell -p go nodejs emscripten gcc gnumake cmake pkgconfig go-bindata easyjson quicktemplate ffmpeg-full graphicsmagick ghostscript opencv statik`, we get this `error: undefined variable 'statik' at (string):1:251`
+
+I can't figure out why this is happening, as it's properly defined, or at least it seems to be in all-packages.nix
+
+
+### Steps to reproduce
+See above.
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.13, NixOS, 19.09pre178795.2ec5e9595be (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre178795.2ec5e9595be, nixpkgs-19.09pre178484.8bc70c937b3"`
+ - channels(okina): `"nixos-19.03pre166449.be445a9074f, nixpkgs-19.03pre166583.872502aa56b"`
+ - nixpkgs: `/home/okina/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61106
