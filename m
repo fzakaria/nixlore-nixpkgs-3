@@ -1,35 +1,20 @@
-From: "David Izquierdo" <david@izquierdofernandez.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: remove assertion if emby enabled: no emby module exists
-Date: Tue, 07 May 2019 09:17:10 +0000
-Message-ID: <61080.patch.b24a87fafeb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: remove assertion if emby enabled: no emby module exists
+Date: Tue, 07 May 2019 09:21:09 +0000
+Message-ID: <61080.c490003860@nixpkgs.nixlore.dev>
 In-Reply-To: <61080@nixpkgs.nixlore.dev>
 References: <61080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61080/commits/b24a87fafeb3cb1a2dd1d0a6e01a44fafa8a20ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61080#issuecomment-490003860
 X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/jellyfin.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-index 7f38dd0ff233..55559206568d 100644
---- a/nixos/modules/services/misc/jellyfin.nix
-+++ b/nixos/modules/services/misc/jellyfin.nix
-@@ -48,12 +48,6 @@ in
-       jellyfin = {};
-     };
- 
--    assertions = [
--      {
--        assertion = !config.services.emby.enable;
--        message = "Emby and Jellyfin are incompatible, you cannot enable both";
--      }
--    ];
-   };
- 
-   meta.maintainers = with lib.maintainers; [ minijackson ];
+If I'm running the tests correctly, the jellyfin test didn't run before this commit:
+```
+nix-build --no-out-link '<nixpkgs/nixos/tests/jellyfin.nix>'                                                                                  
+error: attribute 'emby' missing, at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/misc/jellyfin.nix:53:22
+(use '--show-trace' to show detailed location information)```
+Wheras now, it doesn't report explicit success, but it appears to run successfully.
