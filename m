@@ -1,15 +1,15 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redeclipse: init at 1.6.0
-Date: Tue, 07 May 2019 01:31:37 +0000
-Message-ID: <60952.c489871447@nixpkgs.nixlore.dev>
-In-Reply-To: <60952@nixpkgs.nixlore.dev>
-References: <60952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.seabreeze: init at 0.6.0
+Date: Tue, 07 May 2019 01:37:10 +0000
+Message-ID: <61047.c489872547@nixpkgs.nixlore.dev>
+In-Reply-To: <61047@nixpkgs.nixlore.dev>
+References: <61047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#issuecomment-489871447
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61047#issuecomment-489872547
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I've merged your requested changes, but the marker won't go away. Can you check that the changes are there and fix the marker status on your end?
+requested changes completed
