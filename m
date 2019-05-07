@@ -1,44 +1,84 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools: Fix Docker layers order
-Date: Tue, 07 May 2019 14:58:18 +0000
-Message-ID: <61089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/docker-tools: verify order of layers in stacked images
+Date: Tue, 07 May 2019 14:58:19 +0000
+Message-ID: <61089.patch.5ef1223f30f9@nixpkgs.nixlore.dev>
+In-Reply-To: <61089@nixpkgs.nixlore.dev>
+References: <61089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61089/commits/5ef1223f30f9233ecbaaf75cbd993602570eea64
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The layer order was not correct when a parent image was used: parent
-image layers were above the new created layer.
-
-This commits simplifies the code related to layer ordering. In
-particular, layers in `layer-list` are ordered from bottom-most to
-top-most. This is also the order of layers in the `rootfs.diff_ids`
-attribute of the image configuration.
-
-A test is added to avoid such kind of issues in the future.
-
-###### Motivation for this change
-Fix bad behavior of our Docker tooling.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/docker-tools.nix           |  7 +++++
+ pkgs/build-support/docker/examples.nix | 39 ++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61089
-base-commit: acba81716128fe7638798662371bdaebdd600805
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 502b537ed68b..f91121077ea5 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -67,5 +67,12 @@ import ./make-test.nix ({ pkgs, ... }: {
+       # Ensure building an image on top of a layered Docker images work
+       $docker->succeed("docker load --input='${pkgs.dockerTools.examples.layered-on-top}'");
+       $docker->succeed("docker run --rm ${pkgs.dockerTools.examples.layered-on-top.imageName}");
++
++      # Ensure order of layers is correct
++      $docker->succeed("docker load --input='${pkgs.dockerTools.examples.layersOrder}'");
++      $docker->succeed("docker run --rm  ${pkgs.dockerTools.examples.layersOrder.imageName} cat /tmp/layer1 | grep -q layer1");
++      # This is to be sure the order of layers of the parent image is preserved
++      $docker->succeed("docker run --rm  ${pkgs.dockerTools.examples.layersOrder.imageName} cat /tmp/layer2 | grep -q layer2");
++      $docker->succeed("docker run --rm  ${pkgs.dockerTools.examples.layersOrder.imageName} cat /tmp/layer3 | grep -q layer3");
+     '';
+ })
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index 557a4dbf54b7..ac21be907b83 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -187,4 +187,43 @@ rec {
+     runAsRoot = "touch /example-file";
+     fromImage = bash;
+   };
++
++  # 13. example of 3 layers images This image is used to verify the
++  # order of layers is correct.
++  # It allows to validate
++  # - the layer of parent are below
++  # - the order of parent layer is preserved at image build time
++  #   (this is why there are 3 images)
++  layersOrder = let
++    l1 = pkgs.dockerTools.buildImage {
++      name = "l1";
++      tag = "latest";
++      extraCommands = ''
++        mkdir -p tmp
++        echo layer1 > tmp/layer1
++        echo layer1 > tmp/layer2
++        echo layer1 > tmp/layer3
++      '';
++    };
++    l2 = pkgs.dockerTools.buildImage {
++      name = "l2";
++      fromImage = l1;
++      tag = "latest";
++      extraCommands = ''
++        mkdir -p tmp
++        echo layer2 > tmp/layer2
++        echo layer2 > tmp/layer3
++      '';
++    };
++  in pkgs.dockerTools.buildImage {
++    name = "l3";
++    fromImage = l2;
++    tag = "latest";
++    contents = [ pkgs.coreutils ];
++    extraCommands = ''
++      mkdir -p tmp
++      echo layer3 > tmp/layer3
++    '';
++  };
++
+ }
