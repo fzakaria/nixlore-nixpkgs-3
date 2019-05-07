@@ -1,27 +1,31 @@
-From: "blogle" <blogle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-provider-lxd: init at 2019-04-03
-Date: Tue, 07 May 2019 02:22:55 +0000
-Message-ID: <60706.rc281440428@nixpkgs.nixlore.dev>
-In-Reply-To: <60706.rc280991976@nixpkgs.nixlore.dev>
-References: <60706@nixpkgs.nixlore.dev> <60706.rc280991976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redeclipse: init at 1.6.0
+Date: Tue, 07 May 2019 02:33:10 +0000
+Message-ID: <60952.rc281441738@nixpkgs.nixlore.dev>
+In-Reply-To: <60952.patch.c9ef9499a47d@nixpkgs.nixlore.dev>
+References: <60952@nixpkgs.nixlore.dev> <60952.patch.c9ef9499a47d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60706#discussion_r281440428
-X-GitHub-Login: blogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#discussion_r281441738
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/games/redeclipse/default.nix b/pkgs/games/redeclipse/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +buildGoPackage rec {
-> +  name = "terraform-provider-lxd-unstable-${version}";
-> +  version = "2019-04-03";
-> +  rev = "ed5c4247171d35f012c765c585cd24a44e4f234e";
+> +  };
 > +
-> +  goPackagePath = "github.com/sl1pm4t/terraform-provider-lxd";
+> +  buildInputs = [
+> +    curl ed pkgconfig libX11 zlib
+> +    SDL2 SDL2_image SDL2_mixer
+> +  ];
 > +
-> +  src = fetchgit {
+> +  makeFlags = [ "-C src/" "prefix=$(out)" ];
 
-This derivation was auto generated with go2nix. I thought it better not to modify auto generated code
+It does not matter at the moment but we might be more strict in the future.
+
+```suggestion
+  makeFlags = [ "-C" "src/" "prefix=$(out)" ];
+```
