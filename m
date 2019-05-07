@@ -1,35 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/70] linux: set CONFIG_DRM_VMWGFX_FBCON y
-Date: Tue, 07 May 2019 17:32:41 +0000
-Message-ID: <61095.patch.58d0134da072@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/70] python.pkgs.python-slugify: 2.0.1 -> 3.0.2
+Date: Tue, 07 May 2019 17:32:42 +0000
+Message-ID: <61095.patch.68113d72585d@nixpkgs.nixlore.dev>
 In-Reply-To: <61095@nixpkgs.nixlore.dev>
 References: <61095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/58d0134da072548eb66d9313ad629e4dffddfd9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/68113d72585d1282b936bfe231d974bfe94d6525
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/58070, and brings NixOS
-into line with Ubuntu/Fedora/Arch/etc.
-
-Tested that all kernels in Nixpkgs that build before this change build
-after it.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/python-slugify/default.nix      | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5711e019f95b..2f091b95cfca 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -184,6 +184,7 @@ let
-       VGA_SWITCHEROO         = yes; # Hybrid graphics support
-       DRM_GMA600             = yes;
-       DRM_GMA3600            = yes;
-+      DRM_VMWGFX_FBCON       = yes;
-       # necessary for amdgpu polaris support
-       DRM_AMD_POWERPLAY = whenBetween "4.5" "4.9" yes;
-       # (experimental) amdgpu support for verde and newer chipsets
+diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
+index 39950b97f6c7..699d370af757 100644
+--- a/pkgs/development/python-modules/python-slugify/default.nix
++++ b/pkgs/development/python-modules/python-slugify/default.nix
+@@ -1,17 +1,19 @@
+-{ stdenv, fetchPypi, buildPythonPackage, unidecode, regex, isPy3k }:
++{ stdenv, fetchPypi, buildPythonPackage, python, text-unidecode }:
+ 
+ buildPythonPackage rec {
+     pname = "python-slugify";
+-    version = "2.0.1";
++    version = "3.0.2";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "d3e034397236020498e677a35e5c05dcc6ba1624b608b9ef7e5fe3090ccbd5a8";
++      sha256 = "57163ffb345c7e26063435a27add1feae67fa821f1ef4b2f292c25847575d758";
+     };
+-    doCheck = !isPy3k;
+-    # (only) on python3 unittest loader (loadTestsFromModule) fails
+ 
+-    propagatedBuildInputs = [ unidecode regex ];
++    propagatedBuildInputs = [ text-unidecode ];
++
++    checkPhase = ''
++      ${python.interpreter} test.py
++    '';
+ 
+     meta = with stdenv.lib; {
+       homepage = https://github.com/un33k/python-slugify;
