@@ -1,24 +1,36 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jo: 1.1 -> 1.2
-Date: Tue, 07 May 2019 13:51:03 +0000
-Message-ID: <61040.rc281639430@nixpkgs.nixlore.dev>
-In-Reply-To: <61040.rc281596176@nixpkgs.nixlore.dev>
-References: <61040@nixpkgs.nixlore.dev> <61040.rc281596176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.worldengine: fix tests by moving nose to checkInputs
+Date: Tue, 07 May 2019 14:16:08 +0000
+Message-ID: <60998.r234542746@nixpkgs.nixlore.dev>
+In-Reply-To: <60998@nixpkgs.nixlore.dev>
+References: <60998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040#discussion_r281639430
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60998#pullrequestreview-234542746
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
-> @@ -1,15 +1,14 @@
->  {stdenv, fetchFromGitHub, autoreconfHook}:
->  
->  stdenv.mkDerivation rec {
-> -  name = "jo-${version}";
-> -  version = "1.1";
-> +  name    = "jo-${version}";
+Approved.
 
-I will change it to pname right away and fix alignment.
+Result of `nix-review pr 60998` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- python27Packages.worldengine
+  - python37Packages.worldengine
+
+---
+```shell
+$ ./results/python37Packages.worldengine/bin/worldengine --version
+ -------------------------------------------------------------------
+ Federico Tomassetti and Bret Curtis, 2011-2015
+ Worldengine - a world generator (v. 0.19.0)
+ 
+ worldengine <world_name> [operation] [options]
+ possible operations: world|plates|ancient_map|info|export
+ use -h to see options
+ -------------------------------------------------------------------
+```
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
