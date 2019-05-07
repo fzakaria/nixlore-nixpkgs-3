@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.braintree: 3.52.0 -> 3.53.0
-Date: Tue, 07 May 2019 09:30:36 +0000
-Message-ID: <61016.merged.1557221436@nixpkgs.nixlore.dev>
-In-Reply-To: <61016@nixpkgs.nixlore.dev>
-References: <61016@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 1548973 Hotfix (addons disabled due to expired intermediate certificate)
+Date: Tue, 07 May 2019 09:35:27 +0000
+Message-ID: <60916.c490008822@nixpkgs.nixlore.dev>
+In-Reply-To: <60916@nixpkgs.nixlore.dev>
+References: <60916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61016
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60916#issuecomment-490008822
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 843a062c434e1c18c7493be6ae0e3ef06021736b.
+@brunoais: I remember threads about this: [here](https://github.com/NixOS/nixpkgs/pull/58631#issuecomment-478881856) and perhaps [here](https://github.com/NixOS/nixpkgs/pull/45787).
