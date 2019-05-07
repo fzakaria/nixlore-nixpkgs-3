@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
-Date: Tue, 07 May 2019 20:52:11 +0000
-Message-ID: <61049.merged.1557262331@nixpkgs.nixlore.dev>
-In-Reply-To: <61049@nixpkgs.nixlore.dev>
-References: <61049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.geoalchemy2: 0.6.1 -> 0.6.2
+Date: Tue, 07 May 2019 20:59:15 +0000
+Message-ID: <61026.merged.1557262755@nixpkgs.nixlore.dev>
+In-Reply-To: <61026@nixpkgs.nixlore.dev>
+References: <61026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61026
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d0f780b81e1e3b08868deedac3bd10fab770816.
+Merged into master as 44d057feb833230f1da02031f1aa16f6689bb8cf.
