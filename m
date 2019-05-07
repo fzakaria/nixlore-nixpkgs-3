@@ -1,27 +1,27 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.loo-py: init at 2017.2
-Date: Tue, 07 May 2019 13:10:46 +0000
-Message-ID: <59657.rc281620794@nixpkgs.nixlore.dev>
-In-Reply-To: <59657.rc281404465@nixpkgs.nixlore.dev>
-References: <59657@nixpkgs.nixlore.dev> <59657.rc281404465@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2019 13:11:42 +0000
+Message-ID: <59657.rc281621208@nixpkgs.nixlore.dev>
+In-Reply-To: <59657.rc281402903@nixpkgs.nixlore.dev>
+References: <59657@nixpkgs.nixlore.dev> <59657.rc281402903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657#discussion_r281620794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657#discussion_r281621208
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
+> +    rev = "v${version}";
+> +    sha256 = "1p7hk163rgn1zzvjlq4vskblry3s2rg5bc7xlr08wfqckfr47bqc";
 > +  };
 > +
-> +  postConfigure = ''
-> +    substituteInPlace setup.py \
-> +      --replace "\"cmake\"" "\"${cmake}/bin/cmake\""
+> +  buildInputs = [ cmake gmp flint ];
 > +
-> +    substituteInPlace cmake/FindCython.cmake \
-> +      --replace "SET(CYTHON_BIN cython" "SET(CYTHON_BIN ${cython}/bin/cython"
+> +  cmakeFlags = [
+> +    "-DWITH_FLINT=ON"
 
-Great didn't know that you could do this!
+Thanks for the advice! I will definitely be packing symengine this way. Yes we do have llvm as well. Currently I use it a lot with `numba` in nix.
