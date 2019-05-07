@@ -1,27 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "typedfern" <typedfern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Tue, 07 May 2019 20:14:34 +0000
-Message-ID: <60788.rc281811546@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.rc281811050@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.rc281811050@nixpkgs.nixlore.dev>
+Subject: Re: pfstools cannot import pictures in RAW format
+Date: Tue, 07 May 2019 20:23:07 +0000
+Message-ID: <60841.c490241196@nixpkgs.nixlore.dev>
+In-Reply-To: <60841@nixpkgs.nixlore.dev>
+References: <60841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r281811546
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60841#issuecomment-490241196
+X-GitHub-Login: typedfern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -0,0 +1,330 @@
-> [...]
-> +
-> +in {
-> +
-> +  options = {
-> +    services.mastodon = {
-> +      enable = lib.mkEnableOption "Mastodon federated social network";
-> +      configureNginx = lib.mkOption {
-> +        description = "Use nginx as reverse proxy for mastodon";
+> Thank you. PR sent.
+> I added a branch `pfs`, in my repo, that should fix #60841 and #60843. You can use it while the PRs are not merged.
 
-It should actually be disabled by default I think. But replacing nginx with something else is really not in the scope of this I think, because upstream also only supports nginx and has no documentation available on how to use something else.
+Installed it - both issues appear to be fixed; thank you!
