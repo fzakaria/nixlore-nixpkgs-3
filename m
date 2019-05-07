@@ -1,36 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/70] python.pkgs.pytzdata: 2018.9 -> 2019.1
-Date: Tue, 07 May 2019 17:32:45 +0000
-Message-ID: <61095.patch.342877b4438c@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/70] python3.pkgs.PyChromecast: 3.2.0 -> 3.2.1
+Date: Tue, 07 May 2019 17:32:46 +0000
+Message-ID: <61095.patch.ef556c73fb3f@nixpkgs.nixlore.dev>
 In-Reply-To: <61095@nixpkgs.nixlore.dev>
 References: <61095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/342877b4438c821518a0f4562ee3c51ef059b9d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/ef556c73fb3f01b136c980e52f9be72c8fff0741
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytzdata/default.nix | 4 ++--
+ pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytzdata/default.nix b/pkgs/development/python-modules/pytzdata/default.nix
-index 9fb057800db3..6fa4eb6387d0 100644
---- a/pkgs/development/python-modules/pytzdata/default.nix
-+++ b/pkgs/development/python-modules/pytzdata/default.nix
+diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
+index 7d0f7da5d96c..ff4059d862ee 100644
+--- a/pkgs/development/python-modules/pychromecast/default.nix
++++ b/pkgs/development/python-modules/pychromecast/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytzdata";
--  version = "2018.9";
-+  version = "2019.1";
+   pname = "PyChromecast";
+-  version = "3.2.0";
++  version = "3.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "dddaaf4f1717820a6fdcac94057e03c1a15b3829a44d9eaf19988917977db408";
-+    sha256 = "f0469062f799c66480fcc7eae69a8270dc83f0e6522c0e70db882d6bd708d378";
+-    sha256 = "0jksh7rb4880kni8iw3hb5q9dm5gi40zmx4r2fwydnpfhadhq5af";
++    sha256 = "e1e71e30581e1021b6bdd50a80cfcdcfa86d9082171fdd719c5ca6a77b8a9699";
    };
  
-   # No tests
+   disabled = !isPy3k;
