@@ -1,58 +1,90 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] pythonPackages.piccata: init at 1.0.1
-Date: Tue, 07 May 2019 19:16:52 +0000
-Message-ID: <61103.patch.4ca821fbce3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] pythonPackages.pc-ble-driver-py: init at 0.11.4
+Date: Tue, 07 May 2019 19:16:53 +0000
+Message-ID: <61103.patch.ef22dd015dd5@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/4ca821fbce3aa0938779d043c8e0b5d8dc32e80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/ef22dd015dd537717f1f28e793fc98a19009329c
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/piccata/default.nix        | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/piccata/default.nix
+ .../pc-ble-driver-py/default.nix              | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pc-ble-driver-py/default.nix
 
-diff --git a/pkgs/development/python-modules/piccata/default.nix b/pkgs/development/python-modules/piccata/default.nix
+diff --git a/pkgs/development/python-modules/pc-ble-driver-py/default.nix b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
 new file mode 100644
-index 000000000000..bd00b2f6d557
+index 000000000000..d21d9d07150d
 --- /dev/null
-+++ b/pkgs/development/python-modules/piccata/default.nix
-@@ -0,0 +1,19 @@
-+{ buildPythonPackage, fetchPypi, lib, ipaddress }:
++++ b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv, buildPythonPackage, fetchpatch, fetchFromGitHub,
++  python, cmake, git, swig, boost, udev,
++  setuptools, enum34, wrapt, future }:
 +
 +buildPythonPackage rec {
-+  pname = "piccata";
-+  version = "1.0.1";
++  pname = "pc-ble-driver-py";
++  version = "0.11.4";
++  disabled = python.isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "45f6c98c2ea809d445040888117f99bc3ee843490d86fecc5805ff5ea41508f7";
++  src = fetchFromGitHub {
++    owner = "NordicSemiconductor";
++    repo = "pc-ble-driver-py";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "0lgmcnrlcivmawmlcwnn4pdp6afdbnf3fyfgq22xzs6v72m9gp81";
 +  };
 +
-+  propagatedBuildInputs = [ ipaddress ];
++  nativeBuildInputs = [ cmake swig git setuptools ];
++  buildInputs = [ boost udev ];
++  propagatedBuildInputs = [ enum34 wrapt future ];
 +
-+  meta = {
-+    description = "Simple CoAP (RFC7252) toolkit";
-+    homepage = "https://github.com/NordicSemiconductor/piccata";
-+    maintainers = with lib.maintainers; [ gebner ];
++  patches = [
++    # build system expects case-insensitive file system
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/NordicSemiconductor/pc-ble-driver-py/pull/84.patch";
++      sha256 = "0ibx5g2bndr5h9sfnx51bk9b62q4jvpdwhxadbnj3da8kvcz13cy";
++    })
++  ];
++
++  postPatch = ''
++    # do not force static linking of boost
++    sed -i /Boost_USE_STATIC_LIBS/d pc-ble-driver/cmake/*.cmake
++
++    cd python
++  '';
++
++  preBuild = ''
++    pushd ../build
++    cmake ..
++    make -j $NIX_BUILD_CORES
++    popd
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Bluetooth Low Energy nRF5 SoftDevice serialization";
++    homepage = "https://github.com/NordicSemiconductor/pc-ble-driver-py";
++    license = licenses.unfreeRedistributable;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ gebner ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec988ca40001..08bbd4b52c1c 100644
+index 08bbd4b52c1c..91b191341d49 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -605,6 +605,8 @@ in {
+@@ -593,6 +593,8 @@ in {
  
-   phonopy = callPackage ../development/python-modules/phonopy { };
+   pathlib = callPackage ../development/python-modules/pathlib { };
  
-+  piccata = callPackage ../development/python-modules/piccata {};
++  pc-ble-driver-py = toPythonModule (callPackage ../development/python-modules/pc-ble-driver-py { });
 +
-   pims = callPackage ../development/python-modules/pims { };
+   pdf2image = callPackage ../development/python-modules/pdf2image { };
  
-   plantuml = callPackage ../tools/misc/plantuml { };
+   pdfminer = callPackage ../development/python-modules/pdfminer_six { };
