@@ -1,39 +1,29 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] isocodes: fix cross
-Date: Tue, 07 May 2019 13:49:15 +0000
-Message-ID: <61086.patch.1bdae8f675db@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] libnl: disable pythonSupport for cross
+Date: Tue, 07 May 2019 13:49:16 +0000
+Message-ID: <61086.patch.d8a74e9a0c85@nixpkgs.nixlore.dev>
 In-Reply-To: <61086@nixpkgs.nixlore.dev>
 References: <61086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61086/commits/1bdae8f675db6930dbdb7b660a266f77d26b8819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61086/commits/d8a74e9a0c85bf0f9a862084b8603b161fc6461e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/iso-codes/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/libnl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
-index 80154f504d41..43ab20da8ae0 100644
---- a/pkgs/development/libraries/iso-codes/default.nix
-+++ b/pkgs/development/libraries/iso-codes/default.nix
-@@ -8,13 +8,15 @@ stdenv.mkDerivation rec {
-     url = "https://salsa.debian.org/iso-codes-team/iso-codes/uploads/ef8de8bc12e0512d26ed73436a477871/${name}.tar.xz";
-     sha256 = "08i8hjy0qjlw9kd9i87jx967ihwh45l2xi55q1aa5265sind7byb";
-   };
-+
-   patchPhase = ''
-     for i in `find . -name \*.py`
-     do
-         sed -i -e "s|#!/usr/bin/env python|#!${python3}/bin/python|" $i
-     done
-   '';
--  buildInputs = [ gettext python3 ];
-+
-+  nativeBuildInputs = [ gettext python3 ];
+diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
+index 1caf91b0bb69..34d10d3aa5fb 100644
+--- a/pkgs/os-specific/linux/libnl/default.nix
++++ b/pkgs/os-specific/linux/libnl/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, file, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig
+-, pythonSupport ? true, swig ? null, python}:
++, pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform, swig ? null, python}:
  
-   meta = with stdenv.lib; {
-     homepage = https://salsa.debian.org/iso-codes-team/iso-codes;
+ stdenv.mkDerivation rec {
+   name = "libnl-${version}";
