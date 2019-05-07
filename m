@@ -1,37 +1,30 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] gnome3.seahorse: 3.32.1 -> 3.32.2
-Date: Tue, 07 May 2019 19:16:17 +0000
-Message-ID: <61103.patch.2be5edbbbba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] tests: add mxisd to all-tests
+Date: Tue, 07 May 2019 19:16:18 +0000
+Message-ID: <61103.patch.e2c58c19c459@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/2be5edbbbba4969a06f07309cadc536b2043319a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/e2c58c19c459cdb506d09b1c25758400d36219be
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.gnome.org/sources/seahorse/3.32/seahorse-3.32.2.news
 ---
- pkgs/desktops/gnome-3/apps/seahorse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-index b3feb230d0f4..a1bcb406eb3a 100644
---- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seahorse";
--  version = "3.32.1";
-+  version = "3.32.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1nh2gahiixj661a3l008yhidx952q50fqgdckg8l0d237wnwp7f6";
-+    sha256 = "0d8zdzmlz7fjv9xl20zl4ckidf465mvdjnbpxy3k08y9iw423q4x";
-   };
- 
-   doCheck = true;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d495b2fa6333..a1176709506e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -151,6 +151,7 @@ in
+   mumble = handleTest ./mumble.nix {};
+   munin = handleTest ./munin.nix {};
+   mutableUsers = handleTest ./mutable-users.nix {};
++  mxisd = handleTest ./mxisd.nix {};
+   mysql = handleTest ./mysql.nix {};
+   mysqlBackup = handleTest ./mysql-backup.nix {};
+   mysqlReplication = handleTest ./mysql-replication.nix {};
