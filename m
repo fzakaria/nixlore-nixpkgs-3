@@ -1,102 +1,126 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.csvs-to-sqlite: init at 0.9
-Date: Tue, 07 May 2019 12:56:35 +0000
-Message-ID: <61085.patch.fbde6016f315@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.datasette: init at 0.27
+Date: Tue, 07 May 2019 12:56:36 +0000
+Message-ID: <61085.patch.a6de2a2a7caf@nixpkgs.nixlore.dev>
 In-Reply-To: <61085@nixpkgs.nixlore.dev>
 References: <61085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/fbde6016f315ef4e795c3cf7a88b821467812158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/a6de2a2a7caf14660e4b6b6243e734b8eedfc4c8
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/csvs-to-sqlite/default.nix | 49 +++++++++++++++++++
+ .../python-modules/datasette/default.nix      | 73 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/csvs-to-sqlite/default.nix
+ 3 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datasette/default.nix
 
-diff --git a/pkgs/development/python-modules/csvs-to-sqlite/default.nix b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
+diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
 new file mode 100644
-index 000000000000..ab9ca9827186
+index 000000000000..581571f886df
 --- /dev/null
-+++ b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/datasette/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytestrunner
 +, click
-+, dateparser
-+, pandas
-+, py-lru-cache
-+, six
++, click-default-group
++, sanic
++, jinja2
++, hupper
++, pint
++, pluggy
 +, pytest
++, pytestrunner
++, pytest-asyncio
++, aiohttp
++, beautifulsoup4
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "csvs-to-sqlite";
-+  version = "0.9";
++  pname = "datasette";
++  version = "0.27";
 +
 +  src = fetchFromGitHub {
 +    owner = "simonw";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0js86m4kj70g9n9gagr8l6kgswqllg6hn1xa3yvxwv95i59ihpz5";
++    repo = "datasette";
++    rev = "0.27";
++    sha256 = "02k1kk6bw034rs74w0viwzapxz684lqgjvw5q5j5xgr0i4kynylp";
 +  };
 +
 +  buildInputs = [ pytestrunner ];
 +
 +  propagatedBuildInputs = [
 +    click
-+    dateparser
-+    pandas
-+    py-lru-cache
-+    six
++    click-default-group
++    sanic
++    jinja2
++    hupper
++    pint
++    pluggy
 +  ];
 +
 +  checkInputs = [
 +    pytest
++    pytest-asyncio
++    aiohttp
++    beautifulsoup4
 +  ];
 +
++  postConfigure = ''
++    substituteInPlace setup.py \
++      --replace "click==6.7" "click" \
++      --replace "click-default-group==1.2" "click-default-group" \
++      --replace "Sanic==0.7.0" "Sanic" \
++      --replace "Jinja2==2.10" "Jinja2" \
++      --replace "hupper==1.0" "hupper" \
++      --replace "pint==0.8.1" "pint"
++  '';
++
++  # many tests require network access
 +  checkPhase = ''
-+    pytest
++    pytest --ignore tests/test_api.py \
++           --ignore tests/test_csv.py \
++           --ignore tests/test_html.py \
++           --ignore tests/test_publish_heroku.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "Convert CSV files into a SQLite database";
-+    homepage = https://github.com/simonw/csvs-to-sqlite;
++    description = "An instant JSON API for your SQLite databases";
++    homepage = https://github.com/simonw/datasette;
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57ba1ab44dcc..02eb987260fc 100644
+index 02eb987260fc..ef2910fb466e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1325,6 +1325,8 @@ in
+@@ -1337,6 +1337,8 @@ in
  
-   csvkit = callPackage ../tools/text/csvkit { };
+   datamash = callPackage ../tools/misc/datamash { };
  
-+  csvs-to-sqlite = with python3Packages; toPythonApplication csvs-to-sqlite;
++  datasette = with python3Packages; toPythonApplication datasette;
 +
-   cucumber = callPackage ../development/tools/cucumber {};
+   datefudge = callPackage ../tools/system/datefudge { };
  
-   daemontools = callPackage ../tools/admin/daemontools { };
+   dateutils = callPackage ../tools/misc/dateutils { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 38d82984c488..5e9afc29e83b 100644
+index 5e9afc29e83b..6906c77b725b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1230,6 +1230,8 @@ in {
+@@ -336,6 +336,8 @@ in {
  
-   csscompressor = callPackage ../development/python-modules/csscompressor {};
+   datamodeldict = callPackage ../development/python-modules/datamodeldict { };
  
-+  csvs-to-sqlite = callPackage ../development/python-modules/csvs-to-sqlite { };
++  datasette = callPackage ../development/python-modules/datasette { };
 +
-   cufflinks = callPackage ../development/python-modules/cufflinks { };
+   dbf = callPackage ../development/python-modules/dbf { };
  
-   cupy = callPackage ../development/python-modules/cupy {
+   dbfread = callPackage ../development/python-modules/dbfread { };
