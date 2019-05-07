@@ -1,31 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/70] transifex-client: fix build
-Date: Tue, 07 May 2019 17:32:43 +0000
-Message-ID: <61095.patch.cf65abe85a65@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/70] python.pkgs.pytz: 2018.9 -> 2019.1
+Date: Tue, 07 May 2019 17:32:44 +0000
+Message-ID: <61095.patch.d050b87c4654@nixpkgs.nixlore.dev>
 In-Reply-To: <61095@nixpkgs.nixlore.dev>
 References: <61095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/cf65abe85a65f351fdb95e8da93d4118f7959728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/d050b87c4654557a16f0b233970c7ba82ba63547
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/transifex-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pytz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/transifex-client/default.nix b/pkgs/tools/text/transifex-client/default.nix
-index c765a801348a..9a11b5fba57a 100644
---- a/pkgs/tools/text/transifex-client/default.nix
-+++ b/pkgs/tools/text/transifex-client/default.nix
-@@ -17,7 +17,7 @@ buildPythonApplication rec {
-   prePatch = ''
-     substituteInPlace requirements.txt --replace "urllib3<1.24" "urllib3<2.0" \
-       --replace "six==1.11.0" "six<2.0.0" \
--      --replace "python-slugify==1.2.6" "python-slugify<3.0.0"
-+      --replace "python-slugify==1.2.6" "python-slugify<4.0.0"
-   '';
+diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
+index 0de3e989c24b..534bb1618bc4 100644
+--- a/pkgs/development/python-modules/pytz/default.nix
++++ b/pkgs/development/python-modules/pytz/default.nix
+@@ -2,11 +2,11 @@
  
-   # Requires external resources
+ buildPythonPackage rec {
+   pname = "pytz";
+-  version = "2018.9";
++  version = "2019.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d5f05e487007e29e03409f9398d074e158d920d36eb82eaf66fb1136b0c5374c";
++    sha256 = "d747dd3d23d77ef44c6a3526e274af6efeb0a6f1afd5a69ba4d5be4098c8e141";
+   };
+ 
+   checkPhase = ''
