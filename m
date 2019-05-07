@@ -1,84 +1,82 @@
 From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/docker-tools: verify order of layers in stacked images
-Date: Tue, 07 May 2019 14:58:19 +0000
-Message-ID: <61089.patch.5ef1223f30f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dockerTools: Fix the layer order
+Date: Tue, 07 May 2019 14:58:20 +0000
+Message-ID: <61089.patch.a5a582004816@nixpkgs.nixlore.dev>
 In-Reply-To: <61089@nixpkgs.nixlore.dev>
 References: <61089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61089/commits/5ef1223f30f9233ecbaaf75cbd993602570eea64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61089/commits/a5a5820048165fd80fb806e8d71be52ba627823e
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/docker-tools.nix           |  7 +++++
- pkgs/build-support/docker/examples.nix | 39 ++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+)
+The layer order was not correct when a parent image was used: parent
+image layers were above the new created layer.
 
-diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-index 502b537ed68b..f91121077ea5 100644
---- a/nixos/tests/docker-tools.nix
-+++ b/nixos/tests/docker-tools.nix
-@@ -67,5 +67,12 @@ import ./make-test.nix ({ pkgs, ... }: {
-       # Ensure building an image on top of a layered Docker images work
-       $docker->succeed("docker load --input='${pkgs.dockerTools.examples.layered-on-top}'");
-       $docker->succeed("docker run --rm ${pkgs.dockerTools.examples.layered-on-top.imageName}");
-+
-+      # Ensure order of layers is correct
-+      $docker->succeed("docker load --input='${pkgs.dockerTools.examples.layersOrder}'");
-+      $docker->succeed("docker run --rm  ${pkgs.dockerTools.examples.layersOrder.imageName} cat /tmp/layer1 | grep -q layer1");
-+      # This is to be sure the order of layers of the parent image is preserved
-+      $docker->succeed("docker run --rm  ${pkgs.dockerTools.examples.layersOrder.imageName} cat /tmp/layer2 | grep -q layer2");
-+      $docker->succeed("docker run --rm  ${pkgs.dockerTools.examples.layersOrder.imageName} cat /tmp/layer3 | grep -q layer3");
-     '';
- })
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 557a4dbf54b7..ac21be907b83 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -187,4 +187,43 @@ rec {
-     runAsRoot = "touch /example-file";
-     fromImage = bash;
-   };
-+
-+  # 13. example of 3 layers images This image is used to verify the
-+  # order of layers is correct.
-+  # It allows to validate
-+  # - the layer of parent are below
-+  # - the order of parent layer is preserved at image build time
-+  #   (this is why there are 3 images)
-+  layersOrder = let
-+    l1 = pkgs.dockerTools.buildImage {
-+      name = "l1";
-+      tag = "latest";
-+      extraCommands = ''
-+        mkdir -p tmp
-+        echo layer1 > tmp/layer1
-+        echo layer1 > tmp/layer2
-+        echo layer1 > tmp/layer3
-+      '';
-+    };
-+    l2 = pkgs.dockerTools.buildImage {
-+      name = "l2";
-+      fromImage = l1;
-+      tag = "latest";
-+      extraCommands = ''
-+        mkdir -p tmp
-+        echo layer2 > tmp/layer2
-+        echo layer2 > tmp/layer3
-+      '';
-+    };
-+  in pkgs.dockerTools.buildImage {
-+    name = "l3";
-+    fromImage = l2;
-+    tag = "latest";
-+    contents = [ pkgs.coreutils ];
-+    extraCommands = ''
-+      mkdir -p tmp
-+      echo layer3 > tmp/layer3
-+    '';
-+  };
-+
- }
+This commits simplifies the code related to layer ordering. In
+particular, layers in `layer-list` are ordered from bottom-most to
+top-most. This is also the order of layers in the `rootfs.diff_ids`
+attribute of the image configuration.
+---
+ pkgs/build-support/docker/default.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 11945e7b6f72..57e40069003a 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -216,7 +216,7 @@ rec {
+         find image/$extractionID/layer -name ".wh.*" -exec bash -c 'name="$(basename {}|sed "s/^.wh.//")"; mknod "$(dirname {})/$name" c 0 0; rm {}' \;
+ 
+         # Get the next lower directory and continue the loop.
+-        lowerdir=$lowerdir''${lowerdir:+:}image/$extractionID/layer
++        lowerdir=image/$extractionID/layer''${lowerdir:+:}$lowerdir
+       done
+ 
+       mkdir work
+@@ -585,9 +585,9 @@ rec {
+           layerID=$(sha256sum "$layer/json" | cut -d ' ' -f 1)
+           ln -s "$layer" "./image/$layerID"
+ 
+-          manifestJson=$(echo "$manifestJson" | jq ".[0].Layers |= [\"$layerID/layer.tar\"] + .")
+-          imageJson=$(echo "$imageJson" | jq ".history |= [{\"created\": \"$(jq -r .created ${configJson})\"}] + .")
+-          imageJson=$(echo "$imageJson" | jq ".rootfs.diff_ids |= [\"sha256:$layerChecksum\"] + .")
++          manifestJson=$(echo "$manifestJson" | jq ".[0].Layers |= . + [\"$layerID/layer.tar\"]")
++          imageJson=$(echo "$imageJson" | jq ".history |= . + [{\"created\": \"$(jq -r .created ${configJson})\"}]")
++          imageJson=$(echo "$imageJson" | jq ".rootfs.diff_ids |= . + [\"sha256:$layerChecksum\"]")
+         done
+         imageJsonChecksum=$(echo "$imageJson" | sha256sum | cut -d ' ' -f1)
+         echo "$imageJson" > "image/$imageJsonChecksum.json"
+@@ -779,23 +779,24 @@ rec {
+         # Use the temp folder we've been working on to create a new image.
+         mv temp image/$layerID
+ 
+-        # Add the new layer ID to the beginning of the layer list
++        # Add the new layer ID to the end of the layer list
+         (
++          cat layer-list
+           # originally this used `sed -i "1i$layerID" layer-list`, but
+           # would fail if layer-list was completely empty.
+           echo "$layerID/layer.tar"
+-          cat layer-list
+         ) | ${pkgs.moreutils}/bin/sponge layer-list
+ 
+         # Create image json and image manifest
+         imageJson=$(cat ${baseJson} | jq ". + {\"rootfs\": {\"diff_ids\": [], \"type\": \"layers\"}}")
+         manifestJson=$(jq -n "[{\"RepoTags\":[\"$imageName:$imageTag\"]}]")
+ 
+-        for layerTar in $(tac ./layer-list); do
++        for layerTar in $(cat ./layer-list); do
+           layerChecksum=$(sha256sum image/$layerTar | cut -d ' ' -f1)
+-          imageJson=$(echo "$imageJson" | jq ".history |= [{\"created\": \"$(jq -r .created ${baseJson})\"}] + .")
+-          imageJson=$(echo "$imageJson" | jq ".rootfs.diff_ids |= [\"sha256:$layerChecksum\"] + .")
+-          manifestJson=$(echo "$manifestJson" | jq ".[0].Layers |= [\"$layerTar\"] + .")
++          imageJson=$(echo "$imageJson" | jq ".history |= . + [{\"created\": \"$(jq -r .created ${baseJson})\"}]")
++          # diff_ids order is from the bottom-most to top-most layer
++          imageJson=$(echo "$imageJson" | jq ".rootfs.diff_ids |= . + [\"sha256:$layerChecksum\"]")
++          manifestJson=$(echo "$manifestJson" | jq ".[0].Layers |= . + [\"$layerTar\"]")
+         done
+ 
+         imageJsonChecksum=$(echo "$imageJson" | sha256sum | cut -d ' ' -f1)
