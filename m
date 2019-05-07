@@ -1,15 +1,19 @@
-From: "isuruf" <isuruf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.loo-py: init at 2017.2
-Date: Mon, 06 May 2019 23:41:26 +0000
-Message-ID: <59657.r234247571@nixpkgs.nixlore.dev>
-In-Reply-To: <59657@nixpkgs.nixlore.dev>
-References: <59657@nixpkgs.nixlore.dev>
+Subject: Re: Key-Value pairs in the Yabar configuration
+Date: Tue, 07 May 2019 08:45:26 +0000
+Message-ID: <59883.c489991611@nixpkgs.nixlore.dev>
+In-Reply-To: <59883@nixpkgs.nixlore.dev>
+References: <59883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657#pullrequestreview-234247571
-X-GitHub-Login: isuruf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59883#issuecomment-489991611
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for packaging symengine on nixpkgs. Let me know if you have questions on packaging symengine and I'll be happy to answer. Btw, symengine 0.3 is 2 years old, but 0.4 is recent.
+Hmm yeah, I vaguely remember that there were some kind of issues like this, unfortunately I don't use `yabar` anymore on my laptop.
+
+My suggestion is to allow multiple types (e.g. `types.either types.str types.int`) for the `extra` values and add the quotes if the type is a string. The only thing I'm not so sure about is how to deal with the hex codes for colors as Nix doesn't support hex numbers on a language-level, but we can probably try to use `builtins.match` to detect a hex number.
+
+Do you want to give this a try? The relevant file is in `./nixos/modules/programs/yabar.nix` and you could use [`nixos-build-vms`](https://www.mankier.com/8/nixos-build-vms) to test the change. Feel free to ping me if you need further assistance. If you encounter some unexpected issues then, I can also give this a try next week :)
