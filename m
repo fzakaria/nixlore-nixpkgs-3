@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termshark: init at 1.0.0
-Date: Tue, 07 May 2019 15:26:10 +0000
-Message-ID: <60417.merged.1557242770@nixpkgs.nixlore.dev>
-In-Reply-To: <60417@nixpkgs.nixlore.dev>
-References: <60417@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: nginx configuration test fails during nixos-rebuild switch when you have an existing virtualhost and add a new one
+Date: Tue, 07 May 2019 16:17:14 +0000
+Message-ID: <60180.c490148689@nixpkgs.nixlore.dev>
+In-Reply-To: <60180@nixpkgs.nixlore.dev>
+References: <60180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60417
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60180#issuecomment-490148689
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84ebd401a7614fd2c09ccb42aadbd9c0d9f26705.
+@arianvp Any luck?
