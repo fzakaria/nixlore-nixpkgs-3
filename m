@@ -1,36 +1,35 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "David Izquierdo" <david@izquierdofernandez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin: remove assertion if emby enabled: no emby module exists
-Date: Tue, 07 May 2019 09:17:09 +0000
-Message-ID: <61080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin: remove assertion if emby enabled: no emby module exists
+Date: Tue, 07 May 2019 09:17:10 +0000
+Message-ID: <61080.patch.b24a87fafeb3@nixpkgs.nixlore.dev>
+In-Reply-To: <61080@nixpkgs.nixlore.dev>
+References: <61080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61080/commits/b24a87fafeb3cb1a2dd1d0a6e01a44fafa8a20ec
 X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Jellyfin replaced the emby module, however the used PR expected the emby module to exist, and therefore had an assertion when `!config.services.emby.enable`, which prevents NixOS from rebuilding because there's no emby attribute in config.services.
-
-This commit removes such assertion, allowing jellyfin to be used again.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/jellyfin.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61080
-base-commit: 33220585a8b51199d4a0304d13c9d6e385e45e4d
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 7f38dd0ff233..55559206568d 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -48,12 +48,6 @@ in
+       jellyfin = {};
+     };
+ 
+-    assertions = [
+-      {
+-        assertion = !config.services.emby.enable;
+-        message = "Emby and Jellyfin are incompatible, you cannot enable both";
+-      }
+-    ];
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ minijackson ];
