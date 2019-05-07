@@ -1,16 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: fix missing dependency issue (#61027)
-Date: Tue, 07 May 2019 04:53:26 +0000
-Message-ID: <61044.c489907666@nixpkgs.nixlore.dev>
-In-Reply-To: <61044@nixpkgs.nixlore.dev>
-References: <61044@nixpkgs.nixlore.dev>
+Subject: Re: gimp: bad interpreter
+Date: Tue, 07 May 2019 05:05:57 +0000
+Message-ID: <60937.c489909778@nixpkgs.nixlore.dev>
+In-Reply-To: <60937@nixpkgs.nixlore.dev>
+References: <60937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61044#issuecomment-489907666
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60937#issuecomment-489909778
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally on NixOS and darwin
-@greydot, @berdario thanks for looking into this
+For me, resynthesizer runs but it doesn't produce correct results: https://github.com/bootchk/resynthesizer/issues/63
