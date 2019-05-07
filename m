@@ -1,27 +1,15 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redeclipse: init at 1.6.0
-Date: Tue, 07 May 2019 02:55:07 +0000
-Message-ID: <60952.rc281444831@nixpkgs.nixlore.dev>
-In-Reply-To: <60952.rc281440334@nixpkgs.nixlore.dev>
-References: <60952@nixpkgs.nixlore.dev> <60952.rc281440334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bloat: 0.6.2 -> 0.6.3
+Date: Tue, 07 May 2019 03:07:25 +0000
+Message-ID: <61042.merged.1557198445@nixpkgs.nixlore.dev>
+In-Reply-To: <61042@nixpkgs.nixlore.dev>
+References: <61042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#discussion_r281444831
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61042
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/redeclipse/default.nix b/pkgs/games/redeclipse/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/red-eclipse/base/releases/download/v1.6.0/redeclipse_1.6.0_nix.tar.bz2";
-> +    sha256 = "0j98zk7nivdsap4y50dlqnql17hdila1ikvps6vicwaqb3l4gaa8";
-> +  };
-> +
-> +  buildInputs = [
-> +    curl ed pkgconfig libX11 zlib
-
-Fixed
+Merged into master as 5e407fcbb03c5a4b3cde91317157238adda24887.
