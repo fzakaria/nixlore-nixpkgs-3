@@ -1,60 +1,62 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pythonPackages.httptools: init at 0.0.13
-Date: Tue, 07 May 2019 12:56:37 +0000
-Message-ID: <61085.patch.825364c32d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.py-lru-cache: init at 0.1.4
+Date: Tue, 07 May 2019 12:56:38 +0000
+Message-ID: <61085.patch.1b60d165bbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <61085@nixpkgs.nixlore.dev>
 References: <61085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/825364c32d06a4cd5e891e49727f9aafcc63798b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/1b60d165bbc12bdd9e6ed30eb6afe3e3b2c17c73
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/httptools/default.nix      | 21 +++++++++++++++++++
+ .../python-modules/py-lru-cache/default.nix   | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/httptools/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-lru-cache/default.nix
 
-diff --git a/pkgs/development/python-modules/httptools/default.nix b/pkgs/development/python-modules/httptools/default.nix
+diff --git a/pkgs/development/python-modules/py-lru-cache/default.nix b/pkgs/development/python-modules/py-lru-cache/default.nix
 new file mode 100644
-index 000000000000..fc83675fd657
+index 000000000000..b1d8c4f2946d
 --- /dev/null
-+++ b/pkgs/development/python-modules/httptools/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/py-lru-cache/default.nix
+@@ -0,0 +1,23 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "httptools";
-+  version = "0.0.13";
++  pname = "py-lru-cache";
++  version = "0.1.4";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "e00cbd7ba01ff748e494248183abc6e153f49181169d8a3d41bb49132ca01dfc";
++    inherit version;
++    pname = "py_lru_cache";
++    sha256 = "1w3a8l3ckl1zz0f2vlfrawl9a402r458p7xzhy4sgq8k9rl37pq2";
 +  };
 +
 +  meta = with lib; {
-+    description = "A collection of framework independent HTTP protocol utils";
-+    homepage = https://github.com/MagicStack/httptools;
-+    license = licenses.mit;
++    description = "An in-memory LRU cache for python";
++    homepage = https://github.com/stucchio/Python-LRU-cache;
++    license = licenses.gpl3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6906c77b725b..048914da5a00 100644
+index 048914da5a00..2849f3b3114b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -468,6 +468,8 @@ in {
+@@ -652,6 +652,8 @@ in {
  
-   httpsig = callPackage ../development/python-modules/httpsig { };
+   py-cpuinfo = callPackage ../development/python-modules/py-cpuinfo { };
  
-+  httptools = callPackage ../development/python-modules/httptools { };
++  py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
 +
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   pydbus = callPackage ../development/python-modules/pydbus { };
  
-   imutils = callPackage ../development/python-modules/imutils { };
+   pydocstyle = callPackage ../development/python-modules/pydocstyle { };
