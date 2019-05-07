@@ -1,33 +1,39 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.03] qutebrowser 1.6.0 -> 1.6.2
-Date: Tue, 07 May 2019 19:15:29 +0000
-Message-ID: <61102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qutebrowser: 1.6.0 -> 1.6.1 (#58019)
+Date: Tue, 07 May 2019 19:15:30 +0000
+Message-ID: <61102.patch.ca4f7b1bf779@nixpkgs.nixlore.dev>
+In-Reply-To: <61102@nixpkgs.nixlore.dev>
+References: <61102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61102/commits/ca4f7b1bf7790c88064329804a6ee04689e175f2
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/qutebrowser/qutebrowser/releases/tag/v1.6.1
+(cherry picked from commit 39cb31eac690919748bfa4ab17d4111d06f60c97)
 ---
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61102
-base-commit: a04ef7100d5a66114a11240ab1162aec5f9f8a12
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 2f8f020dd9be..b6ccfdd921db 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -21,12 +21,12 @@ let
+ 
+ in python3Packages.buildPythonApplication rec {
+   pname = "qutebrowser";
+-  version = "1.6.0";
++  version = "1.6.1";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "1pkbzhd5syn7m8q0i7zlxjdgd693z0gj0h22nkc48zjkn214w236";
++    sha256 = "1sckfp9l2jgg29p2p4vmd0g7yzbldimqy0a0jvf488yp47qj310p";
+   };
+ 
+   # Needs tox
