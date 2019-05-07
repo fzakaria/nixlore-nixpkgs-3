@@ -1,72 +1,107 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pythonPackages.pytest-sanic: init at 1.0.0
-Date: Tue, 07 May 2019 12:56:40 +0000
-Message-ID: <61085.patch.0ddf3fe7d857@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pythonPackages.sanic: init at 19.3.1
+Date: Tue, 07 May 2019 12:56:41 +0000
+Message-ID: <61085.patch.5d930e2dfaa7@nixpkgs.nixlore.dev>
 In-Reply-To: <61085@nixpkgs.nixlore.dev>
 References: <61085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/0ddf3fe7d857f9037d61240f5944e0e6782a5178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/5d930e2dfaa7472f89bce70ce03fd454d3466d5d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-sanic/default.nix   | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-sanic/default.nix
+ .../python-modules/sanic/default.nix          | 68 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sanic/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
 new file mode 100644
-index 000000000000..c760b6a5542a
+index 000000000000..6aae4c11fdd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-sanic/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, httptools
++, aiofiles
++, websockets
++, multidict
++, uvloop
++, ujson
 +, pytest
++, gunicorn
++, pytestcov
 +, aiohttp
-+, async_generator
++, beautifulsoup4
++, pytest-sanic
++, pytest-sugar
++, pytest-benchmark
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-sanic";
-+  version = "1.0.0";
++  pname = "sanic";
++  version = "19.3.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0vlaq6p9g2p1xj9wshmin58p1faf5h9rcxvmjapx26zv8n23rnm1";
++    sha256 = "ce434eb154872ca64493a6c3a288f11fd10bca0de7be7bf9f1d0d063185e51ec";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pytest
-+    aiohttp
-+    async_generator
++    httptools
++    aiofiles
++    websockets
++    multidict
++    uvloop
++    ujson
 +  ];
 +
-+  # circular dependency on sanic
-+  doCheck = false;
++  checkInputs = [
++    pytest
++    gunicorn
++    pytestcov
++    aiohttp
++    beautifulsoup4
++    pytest-sanic
++    pytest-sugar
++    pytest-benchmark
++  ];
++
++  postConfigure = ''
++    substituteInPlace setup.py \
++      --replace "websockets>=6.0,<7.0" "websockets"
++  '';
++
++  # 10/500 tests ignored due to missing directory and
++  # requiring network access
++  checkPhase = ''
++    pytest --ignore tests/test_blueprints.py \
++           --ignore tests/test_routes.py \
++           --ignore tests/test_worker.py
++  '';
 +
 +  meta = with lib; {
-+    description = "A pytest plugin for Sanic";
-+    homepage = https://github.com/yunstanford/pytest-sanic/;
-+    license = licenses.asl20;
++    description = "A microframework based on uvloop, httptools, and learnings of flask";
++    homepage = http://github.com/channelcat/sanic/;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb4a7b35ce4a..a42f9486bec8 100644
+index a42f9486bec8..d92c522bc525 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1654,6 +1654,8 @@ in {
+@@ -4641,6 +4641,8 @@ in {
  
-   pytest-relaxed = callPackage ../development/python-modules/pytest-relaxed { };
+   sandboxlib = callPackage ../development/python-modules/sandboxlib { };
  
-+  pytest-sanic = callPackage ../development/python-modules/pytest-sanic { };
++  sanic = callPackage ../development/python-modules/sanic { };
 +
-   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
+   scales = callPackage ../development/python-modules/scales { };
  
-   pytest-flakes = callPackage ../development/python-modules/pytest-flakes { };
+   secp256k1 = callPackage ../development/python-modules/secp256k1 {
