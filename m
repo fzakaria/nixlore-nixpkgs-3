@@ -1,35 +1,59 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "Julien Dehos" <dehos@univ-littoral.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pfstools: add netpbm support (fix #60841)
-Date: Tue, 07 May 2019 11:20:48 +0000
-Message-ID: <61083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pfstools: add netpbm support (fix #60841)
+Date: Tue, 07 May 2019 11:20:49 +0000
+Message-ID: <61083.patch.6cb2e4b36a4f@nixpkgs.nixlore.dev>
+In-Reply-To: <61083@nixpkgs.nixlore.dev>
+References: <61083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61083/commits/6cb2e4b36a4fe17f405d98a64179e72eed71157e
 X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix #60841
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/pfstools/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61083
-base-commit: 8ca3cad711bf54136d6d11e2419cdf14025c3f1f
+diff --git a/pkgs/tools/graphics/pfstools/default.nix b/pkgs/tools/graphics/pfstools/default.nix
+index 77edcd345780..0073116609dd 100644
+--- a/pkgs/tools/graphics/pfstools/default.nix
++++ b/pkgs/tools/graphics/pfstools/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, cmake, pkgconfig
++{ stdenv, fetchurl, cmake, pkgconfig, darwin
+ , openexr, zlib, imagemagick, libGLU_combined, freeglut, fftwFloat
+-, fftw, gsl, libexif, perl, opencv, qt5
++, fftw, gsl, libexif, perl, opencv, qt5, netpbm
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -19,11 +19,24 @@ stdenv.mkDerivation rec {
+     -DWITH_MATLAB=false 
+   '';
+ 
++  preConfigure = ''
++    rm cmake/FindNETPBM.cmake
++    echo "SET(NETPBM_LIBRARY `find ${netpbm} -name "*.${stdenv.hostPlatform.extensions.sharedLibrary}*" -type f`)" >> cmake/FindNETPBM.cmake
++    echo "SET(NETPBM_LIBRARIES `find ${netpbm} -name "*.${stdenv.hostPlatform.extensions.sharedLibrary}*" -type f`)" >> cmake/FindNETPBM.cmake
++    echo "SET(NETPBM_INCLUDE_DIR ${netpbm}/include/netpbm)" >> cmake/FindNETPBM.cmake
++    echo "INCLUDE(FindPackageHandleStandardArgs)" >> cmake/FindNETPBM.cmake
++    echo "FIND_PACKAGE_HANDLE_STANDARD_ARGS(NETPBM DEFAULT_MSG NETPBM_LIBRARY NETPBM_INCLUDE_DIR)" >> cmake/FindNETPBM.cmake
++  '';
++
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [
+-    openexr zlib imagemagick libGLU_combined freeglut fftwFloat
+-    fftw gsl libexif perl opencv qt5.qtbase
+-  ];
++    openexr zlib imagemagick fftwFloat
++    fftw gsl libexif perl opencv qt5.qtbase netpbm
++  ] ++ (if stdenv.isDarwin then (with darwin.apple_sdk.frameworks; [
++    OpenGL GLUT
++  ]) else [
++    libGLU_combined freeglut
++  ]);
+ 
+   patches = [ ./threads.patch ./pfstools.patch ];
+ 
