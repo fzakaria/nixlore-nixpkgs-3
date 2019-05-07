@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
-Date: Tue, 07 May 2019 07:38:25 +0000
-Message-ID: <61049.c489969927@nixpkgs.nixlore.dev>
-In-Reply-To: <61049@nixpkgs.nixlore.dev>
-References: <61049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: refactor LUA_PATH env var and don't expose it at runtime (19.03 branch)
+Date: Tue, 07 May 2019 07:38:58 +0000
+Message-ID: <61043.r234356056@nixpkgs.nixlore.dev>
+In-Reply-To: <61043@nixpkgs.nixlore.dev>
+References: <61043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049#issuecomment-489969927
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61043#pullrequestreview-234356056
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace as this applies to `release-19.03` as well I suggest we backport this, so this information is also available on the website's wiki :)
+Approved.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
