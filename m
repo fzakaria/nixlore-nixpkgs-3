@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocksdb: 5.11.3 -> 6.1.2
-Date: Tue, 07 May 2019 12:51:43 +0000
-Message-ID: <58834.c490066128@nixpkgs.nixlore.dev>
-In-Reply-To: <58834@nixpkgs.nixlore.dev>
-References: <58834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: patch libarchive locale handling
+Date: Tue, 07 May 2019 21:18:40 +0000
+Message-ID: <58993.c490259077@nixpkgs.nixlore.dev>
+In-Reply-To: <58993@nixpkgs.nixlore.dev>
+References: <58993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58834#issuecomment-490066128
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58993#issuecomment-490259077
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also breaks ceph. and everything that depends on it. But ceph seems to be an old version? @adevress  @alexanderkjeldaas
+Closing due to a patch downstream (https://github.com/mpv-player/mpv/pull/6683) solving this differently, and 19.03 being the main release.
