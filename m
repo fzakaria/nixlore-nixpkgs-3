@@ -1,19 +1,29 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtmidi: 2.1.1 -> 4.0.0
-Date: Tue, 07 May 2019 13:11:30 +0000
-Message-ID: <60773.r234502717@nixpkgs.nixlore.dev>
-In-Reply-To: <60773@nixpkgs.nixlore.dev>
-References: <60773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.XlsxWriter: 1.1.6 -> 1.1.7
+Date: Tue, 07 May 2019 13:18:04 +0000
+Message-ID: <60753.r234506527@nixpkgs.nixlore.dev>
+In-Reply-To: <60753@nixpkgs.nixlore.dev>
+References: <60753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60773#pullrequestreview-234502717
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60753#pullrequestreview-234506527
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs. Reverse dependencies seem to function. Two major version bumps, so domain-specific user should evaluate for breakages.
+Result of `nix-review pr 60753` [1](https://github.com/Mic92/nix-review)
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+  8 package were build:
+- python27Packages.XlsxWriter
+  - python27Packages.canmatrix
+  - python27Packages.canopen
+  - python27Packages.shodan
+  - python37Packages.XlsxWriter
+  - python37Packages.canmatrix
+  - python37Packages.canopen
+  - python37Packages.shodan
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
