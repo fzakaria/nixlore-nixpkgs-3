@@ -1,69 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pythonPackages.uvloop: init at 0.12.2
-Date: Tue, 07 May 2019 12:56:39 +0000
-Message-ID: <61085.patch.b9ccbbffa739@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pythonPackages.pytest-sanic: init at 1.0.0
+Date: Tue, 07 May 2019 12:56:40 +0000
+Message-ID: <61085.patch.0ddf3fe7d857@nixpkgs.nixlore.dev>
 In-Reply-To: <61085@nixpkgs.nixlore.dev>
 References: <61085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/b9ccbbffa7397b2bb9e4d6e260b58af9bd47cf00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085/commits/0ddf3fe7d857f9037d61240f5944e0e6782a5178
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uvloop/default.nix         | 30 +++++++++++++++++++
+ .../python-modules/pytest-sanic/default.nix   | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/uvloop/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-sanic/default.nix
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
 new file mode 100644
-index 000000000000..9c3dae74a79e
+index 000000000000..c760b6a5542a
 --- /dev/null
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pytest-sanic/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pyopenssl
-+, libuv
-+, psutil
-+, isPy27
++, pytest
++, aiohttp
++, async_generator
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "uvloop";
-+  version = "0.12.2";
-+  disabled = isPy27;
++  pname = "pytest-sanic";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "c48692bf4587ce281d641087658eca275a5ad3b63c78297bbded96570ae9ce8f";
++    sha256 = "0vlaq6p9g2p1xj9wshmin58p1faf5h9rcxvmjapx26zv8n23rnm1";
 +  };
 +
-+  buildInputs = [ libuv ];
++  propagatedBuildInputs = [
++    pytest
++    aiohttp
++    async_generator
++  ];
 +
-+  checkInputs = [ pyopenssl psutil ];
++  # circular dependency on sanic
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Fast implementation of asyncio event loop on top of libuv";
-+    homepage = http://github.com/MagicStack/uvloop;
-+    license = licenses.mit;
++    description = "A pytest plugin for Sanic";
++    homepage = https://github.com/yunstanford/pytest-sanic/;
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2849f3b3114b..cb4a7b35ce4a 100644
+index cb4a7b35ce4a..a42f9486bec8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -913,6 +913,8 @@ in {
+@@ -1654,6 +1654,8 @@ in {
  
-   unifi = callPackage ../development/python-modules/unifi { };
+   pytest-relaxed = callPackage ../development/python-modules/pytest-relaxed { };
  
-+  uvloop = callPackage ../development/python-modules/uvloop { };
++  pytest-sanic = callPackage ../development/python-modules/pytest-sanic { };
 +
-   pyunifi = callPackage ../development/python-modules/pyunifi { };
+   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
  
-   vidstab = callPackage ../development/python-modules/vidstab { };
+   pytest-flakes = callPackage ../development/python-modules/pytest-flakes { };
