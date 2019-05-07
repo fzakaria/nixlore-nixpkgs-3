@@ -1,15 +1,25 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt 5.12.0 -> 5.12.3 WIP
-Date: Mon, 06 May 2019 23:13:51 +0000
-Message-ID: <60119.c489820551@nixpkgs.nixlore.dev>
-In-Reply-To: <60119@nixpkgs.nixlore.dev>
-References: <60119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termshark: init at 1.0.0
+Date: Tue, 07 May 2019 00:32:57 +0000
+Message-ID: <60417.rc281424970@nixpkgs.nixlore.dev>
+In-Reply-To: <60417.patch.1c10c6891975@nixpkgs.nixlore.dev>
+References: <60417@nixpkgs.nixlore.dev> <60417.patch.1c10c6891975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60119#issuecomment-489820551
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60417#discussion_r281424970
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After rebooting the machine the global kwin shortcuts work again. In fact, the bug that I hoped would be fixed by upgrading from Qt 5.12.0 to Qt 5.12.3 is gone. https://bugs.kde.org/show_bug.cgi?id=406829
+> diff --git a/pkgs/tools/networking/termshark/default.nix b/pkgs/tools/networking/termshark/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchFromGitHub, makeWrapper, buildGoModule, wireshark-cli }:
+> +
+> +buildGoModule rec {
+> +  name = "${pname}-${version}";
+
+```suggestion
+```
+
+Final nitpick :)
