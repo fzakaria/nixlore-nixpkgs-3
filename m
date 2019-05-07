@@ -1,27 +1,23 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokoscreen-beta: init at 2.5.8
-Date: Tue, 07 May 2019 07:16:13 +0000
-Message-ID: <61053.rc281499718@nixpkgs.nixlore.dev>
-In-Reply-To: <61053.rc281370517@nixpkgs.nixlore.dev>
-References: <61053@nixpkgs.nixlore.dev> <61053.rc281370517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
+Date: Tue, 07 May 2019 07:37:35 +0000
+Message-ID: <61049.rc281506019@nixpkgs.nixlore.dev>
+In-Reply-To: <61049.rc281264687@nixpkgs.nixlore.dev>
+References: <61049@nixpkgs.nixlore.dev> <61049.rc281264687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61053#discussion_r281499718
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049#discussion_r281506019
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vokoscreen-beta/default.nix b/pkgs/applications/video/vokoscreen-beta/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +, pkgconfig, qtbase, qttools, qmake, qtmultimedia, qtx11extras, alsaLib, libv4l, libXrandr
-> +, ffmpeg
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +  version = "2.5.8-beta";
-> +  name = "vokoscreen-${version}";
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -2657,6 +2657,14 @@ addEnvHooks "$hostOffset" myBashFunction
+>         When a build failure happens there will be an instruction printed that
+>         shows how to attach with <literal>cntr</literal> to the build sandbox.
+>        </para>
+> +      <para>
+> +       <emphasis>Note:</emphasis> this won't work with remote builds as the
 
-sure thing
+Admittedly I didn't know about this, thanks!
