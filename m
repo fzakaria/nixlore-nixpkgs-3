@@ -1,122 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sierra-gtk-theme: mv to pkgs/data/themes
-Date: Tue, 07 May 2019 02:30:26 +0000
-Message-ID: <61068.patch.eb19fdace742@nixpkgs.nixlore.dev>
-In-Reply-To: <61068@nixpkgs.nixlore.dev>
-References: <61068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: add a callStack2nix function
+Date: Tue, 07 May 2019 02:37:20 +0000
+Message-ID: <61067.c489884371@nixpkgs.nixlore.dev>
+In-Reply-To: <61067@nixpkgs.nixlore.dev>
+References: <61067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61068/commits/eb19fdace742e4998576c0b4e1133f2120485f48
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61067#issuecomment-489884371
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/sierra/default.nix | 33 +++++++++++++++++++++++++++++
- pkgs/misc/themes/sierra/default.nix | 33 -----------------------------
- pkgs/top-level/all-packages.nix     |  4 ++--
- 3 files changed, 35 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/data/themes/sierra/default.nix
- delete mode 100644 pkgs/misc/themes/sierra/default.nix
+There is a lot to dislike about this approach:
 
-diff --git a/pkgs/data/themes/sierra/default.nix b/pkgs/data/themes/sierra/default.nix
-new file mode 100644
-index 000000000000..b845522a28a1
---- /dev/null
-+++ b/pkgs/data/themes/sierra/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, libxml2, gdk_pixbuf, librsvg, gtk-engine-murrine }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sierra-gtk-theme";
-+  version = "2019-05-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "vinceliuice";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0rm9lcwp89ljxqrya9bi882qcs339pc1l945cr1xq2rganqyk9cq";
-+  };
-+
-+  nativeBuildInputs = [ libxml2 ];
-+
-+  buildInputs = [ gdk_pixbuf librsvg ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+  installPhase = ''
-+    patchShebangs .
-+    mkdir -p $out/share/themes
-+    name= ./install.sh --dest $out/share/themes
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A Mac OSX like theme for GTK based desktop environments";
-+    homepage = https://github.com/vinceliuice/Sierra-gtk-theme;
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/misc/themes/sierra/default.nix b/pkgs/misc/themes/sierra/default.nix
-deleted file mode 100644
-index b845522a28a1..000000000000
---- a/pkgs/misc/themes/sierra/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ stdenv, fetchFromGitHub, libxml2, gdk_pixbuf, librsvg, gtk-engine-murrine }:
--
--stdenv.mkDerivation rec {
--  pname = "sierra-gtk-theme";
--  version = "2019-05-07";
--
--  src = fetchFromGitHub {
--    owner = "vinceliuice";
--    repo = pname;
--    rev = version;
--    sha256 = "0rm9lcwp89ljxqrya9bi882qcs339pc1l945cr1xq2rganqyk9cq";
--  };
--
--  nativeBuildInputs = [ libxml2 ];
--
--  buildInputs = [ gdk_pixbuf librsvg ];
--
--  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
--
--  installPhase = ''
--    patchShebangs .
--    mkdir -p $out/share/themes
--    name= ./install.sh --dest $out/share/themes
--  '';
--
--  meta = with stdenv.lib; {
--    description = "A Mac OSX like theme for GTK based desktop environments";
--    homepage = https://github.com/vinceliuice/Sierra-gtk-theme;
--    license = licenses.gpl3;
--    platforms = platforms.unix;
--    maintainers = [ maintainers.romildo ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 821ea264dfaf..2bd02dc51166 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16312,6 +16312,8 @@ in
- 
-   signwriting = callPackage ../data/fonts/signwriting { };
- 
-+  sierra-gtk-theme = callPackage ../data/themes/sierra { };
-+
-   soundfont-fluid = callPackage ../data/soundfonts/fluid { };
- 
-   stdmanpages = callPackage ../data/documentation/std-man-pages { };
-@@ -23426,8 +23428,6 @@ in
-     libsemanage = libsemanage.override { python = python3; };
-   };
- 
--  sierra-gtk-theme = callPackage ../misc/themes/sierra { };
--
-   slock = callPackage ../misc/screensavers/slock {
-     conf = config.slock.conf or null;
-   };
+- Since `stack2nix` uses the internet, the derivation produced by `callStack2nix` needs to be a fixed-output derivation.  In practice, this is somewhat annoying to work with, for all the reasons that fixed-output derivations are normally annoying to work with.
+
+    It also prevents `callStack2nix` from be used for local development.  However, there are a lot of ways to hack on stack-based project locally (`buildStackProject`, running `stack2nix` locally, `haskell.nix`), so I guess this isn't a deal-breaker.
+
+- IFD.  `callStack2nixPkgSet` uses IFD to import the package set produced by `callStack2nix`.  Using IFD is always somewhat unpleasant.  At least with `callStack2nix`, the derivation will only have to be evaluated once.  After that, the output will live in the nix store, so it will be quick to re-use.
+
+- General complexity of `stack2nix`.  `stack2nix` wasn't originally meant to be run inside of `nix-build`, so it is somewhat hacky getting it to work.  Of course, this work has already been done in this PR, so in the future people should be able to "just use it".
+
+----------------------------------------------------------------------------------
+
+In general, I think that the advantages brought by `callStack2nix` and `callStack2nixPkgSet` out-weigh the disadvantages above. It is _really nice_ to be able to build a stack-based Haskell project with just a few lines of nix code.
