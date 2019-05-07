@@ -1,90 +1,72 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] pythonPackages.pc-ble-driver-py: init at 0.11.4
-Date: Tue, 07 May 2019 19:16:53 +0000
-Message-ID: <61103.patch.ef22dd015dd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nrfutil: init at 5.2.0
+Date: Tue, 07 May 2019 19:16:54 +0000
+Message-ID: <61103.patch.131d9e53a2e4@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/ef22dd015dd537717f1f28e793fc98a19009329c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/131d9e53a2e49b02f4996edde25936b6d8cc270a
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pc-ble-driver-py/default.nix              | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pc-ble-driver-py/default.nix
+ .../tools/misc/nrfutil/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/nrfutil/default.nix
 
-diff --git a/pkgs/development/python-modules/pc-ble-driver-py/default.nix b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
+diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
 new file mode 100644
-index 000000000000..d21d9d07150d
+index 000000000000..0a6155e649e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, buildPythonPackage, fetchpatch, fetchFromGitHub,
-+  python, cmake, git, swig, boost, udev,
-+  setuptools, enum34, wrapt, future }:
++++ b/pkgs/development/tools/misc/nrfutil/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, python2Packages, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "pc-ble-driver-py";
-+  version = "0.11.4";
-+  disabled = python.isPy3k;
++with python2Packages; buildPythonApplication rec {
++  pname = "nrfutil";
++  version = "5.2.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "NordicSemiconductor";
-+    repo = "pc-ble-driver-py";
++    repo = "pc-nrfutil";
 +    rev = "v${version}";
-+    fetchSubmodules = true;
-+    sha256 = "0lgmcnrlcivmawmlcwnn4pdp6afdbnf3fyfgq22xzs6v72m9gp81";
++    sha256 = "1hajjgz8r4fjbwqr22p5dvb6k83dpxf8k7mhx20gkbrrx9ivqh79";
 +  };
 +
-+  nativeBuildInputs = [ cmake swig git setuptools ];
-+  buildInputs = [ boost udev ];
-+  propagatedBuildInputs = [ enum34 wrapt future ];
++  propagatedBuildInputs = [ pc-ble-driver-py six pyserial enum34 click ecdsa
++    protobuf tqdm piccata pyspinel intelhex pyyaml crcmod libusb1 ipaddress ];
 +
-+  patches = [
-+    # build system expects case-insensitive file system
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/NordicSemiconductor/pc-ble-driver-py/pull/84.patch";
-+      sha256 = "0ibx5g2bndr5h9sfnx51bk9b62q4jvpdwhxadbnj3da8kvcz13cy";
-+    })
-+  ];
++  checkInputs = [ nose behave ];
 +
 +  postPatch = ''
-+    # do not force static linking of boost
-+    sed -i /Boost_USE_STATIC_LIBS/d pc-ble-driver/cmake/*.cmake
++    # remove version bound on pyyaml
++    sed -i /pyyaml/d requirements.txt
 +
-+    cd python
-+  '';
-+
-+  preBuild = ''
-+    pushd ../build
-+    cmake ..
-+    make -j $NIX_BUILD_CORES
-+    popd
++    mkdir test-reports
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Bluetooth Low Energy nRF5 SoftDevice serialization";
-+    homepage = "https://github.com/NordicSemiconductor/pc-ble-driver-py";
++    description = "Device Firmware Update tool for nRF chips";
++    homepage = "https://github.com/NordicSemiconductor/pc-nrfutil";
 +    license = licenses.unfreeRedistributable;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ gebner ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08bbd4b52c1c..91b191341d49 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -593,6 +593,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ac9475e2780..26cd39388bb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9397,6 +9397,8 @@ in
+   noweb = callPackage ../development/tools/literate-programming/noweb { };
+   nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-small; };
  
-   pathlib = callPackage ../development/python-modules/pathlib { };
- 
-+  pc-ble-driver-py = toPythonModule (callPackage ../development/python-modules/pc-ble-driver-py { });
++  nrfutil = callPackage ../development/tools/misc/nrfutil { };
 +
-   pdf2image = callPackage ../development/python-modules/pdf2image { };
+   obelisk = callPackage ../development/tools/ocaml/obelisk { };
  
-   pdfminer = callPackage ../development/python-modules/pdfminer_six { };
+   obuild = callPackage ../development/tools/ocaml/obuild { };
