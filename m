@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Merge pull request #59754 from matthewbauer/remove-old-patches
-Date: Tue, 07 May 2019 19:16:19 +0000
-Message-ID: <61103.patch.3d26f06a196e@nixpkgs.nixlore.dev>
-In-Reply-To: <61103@nixpkgs.nixlore.dev>
-References: <61103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parinfer-rust: init at 0.3.1
+Date: Tue, 07 May 2019 19:16:20 +0000
+Message-ID: <61093.merged.1557256580@nixpkgs.nixlore.dev>
+In-Reply-To: <61093@nixpkgs.nixlore.dev>
+References: <61093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/3d26f06a196e8a81cf4df1a9dfeffd834c04af36
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61093
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3d26f06a196e8a81cf4df1a9dfeffd834c04af36 is a merge and has no patch of its own.]
+Merged into master as 037c15654a08061f15b25a48db493534b2779099.
