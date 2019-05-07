@@ -1,60 +1,58 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pythonPackages.pyspinel: init at 1.0.0a3
-Date: Tue, 07 May 2019 19:16:51 +0000
-Message-ID: <61103.patch.fbfc8b173243@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] pythonPackages.piccata: init at 1.0.1
+Date: Tue, 07 May 2019 19:16:52 +0000
+Message-ID: <61103.patch.4ca821fbce3a@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/fbfc8b173243542999224fcec9d579d37db90ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/4ca821fbce3aa0938779d043c8e0b5d8dc32e80e
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyspinel/default.nix       | 21 +++++++++++++++++++
+ .../python-modules/piccata/default.nix        | 19 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyspinel/default.nix
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/piccata/default.nix
 
-diff --git a/pkgs/development/python-modules/pyspinel/default.nix b/pkgs/development/python-modules/pyspinel/default.nix
+diff --git a/pkgs/development/python-modules/piccata/default.nix b/pkgs/development/python-modules/piccata/default.nix
 new file mode 100644
-index 000000000000..990e2b28bd89
+index 000000000000..bd00b2f6d557
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyspinel/default.nix
-@@ -0,0 +1,21 @@
-+{ buildPythonPackage, fetchPypi, lib, future, pyserial, ipaddress }:
++++ b/pkgs/development/python-modules/piccata/default.nix
+@@ -0,0 +1,19 @@
++{ buildPythonPackage, fetchPypi, lib, ipaddress }:
 +
 +buildPythonPackage rec {
-+  pname = "pyspinel";
-+  version = "1.0.0a3";
++  pname = "piccata";
++  version = "1.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0914a662d57a14bce9df21f22711b5c9b2fef37cf461be54ed35c6e229060fd4";
++    sha256 = "45f6c98c2ea809d445040888117f99bc3ee843490d86fecc5805ff5ea41508f7";
 +  };
 +
-+  propagatedBuildInputs = [ pyserial ipaddress future ];
-+
-+  doCheck = false;
++  propagatedBuildInputs = [ ipaddress ];
 +
 +  meta = {
-+    description = "Interface to the OpenThread Network Co-Processor (NCP)";
-+    homepage = "https://github.com/openthread/pyspinel";
++    description = "Simple CoAP (RFC7252) toolkit";
++    homepage = "https://github.com/NordicSemiconductor/piccata";
 +    maintainers = with lib.maintainers; [ gebner ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc281887d8bc..ec988ca40001 100644
+index ec988ca40001..08bbd4b52c1c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -780,6 +780,8 @@ in {
-     slurm = pkgs.slurm;
-   };
+@@ -605,6 +605,8 @@ in {
  
-+  pyspinel = callPackage ../development/python-modules/pyspinel {};
+   phonopy = callPackage ../development/python-modules/phonopy { };
+ 
++  piccata = callPackage ../development/python-modules/piccata {};
 +
-   pyssim = callPackage ../development/python-modules/pyssim { };
+   pims = callPackage ../development/python-modules/pims { };
  
-   pystache = callPackage ../development/python-modules/pystache { };
+   plantuml = callPackage ../tools/misc/plantuml { };
