@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utillinux: 2.33.1 -> 2.33.2
-Date: Tue, 07 May 2019 11:10:30 +0000
-Message-ID: <61030.merged.1557227430@nixpkgs.nixlore.dev>
-In-Reply-To: <61030@nixpkgs.nixlore.dev>
-References: <61030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-asm: 0.1.16 -> 0.1.17
+Date: Tue, 07 May 2019 11:11:18 +0000
+Message-ID: <60992.merged.1557227478@nixpkgs.nixlore.dev>
+In-Reply-To: <60992@nixpkgs.nixlore.dev>
+References: <60992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61030
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60992
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 42c100985a4445af375b1b09abefd3a3d7257aa0.
+Merged into master as ad36fb38e2bc2f16759639295fafcba4f349d7f5.
