@@ -1,66 +1,68 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] stilo-themes: init at 3.32-3
-Date: Tue, 07 May 2019 19:16:59 +0000
-Message-ID: <61103.patch.1f44657241b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] lifelines: init at 2018-10-13-unstable
+Date: Tue, 07 May 2019 19:17:00 +0000
+Message-ID: <61103.patch.8f60b7c905c2@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/1f44657241b0d8df2a4c4c677d5573b673e8ee2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/8f60b7c905c2d19e7edfc1f78491c9ea1aad0d9d
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/stilo/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/data/themes/stilo/default.nix
+ pkgs/applications/misc/lifelines/default.nix | 29 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/lifelines/default.nix
 
-diff --git a/pkgs/data/themes/stilo/default.nix b/pkgs/data/themes/stilo/default.nix
+diff --git a/pkgs/applications/misc/lifelines/default.nix b/pkgs/applications/misc/lifelines/default.nix
 new file mode 100644
-index 000000000000..48f29ad31113
+index 000000000000..7207dea9d522
 --- /dev/null
-+++ b/pkgs/data/themes/stilo/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, meson, ninja, sassc, gdk_pixbuf, librsvg, gtk_engines, gtk-engine-murrine }:
++++ b/pkgs/applications/misc/lifelines/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, gettext, libiconv, bison, ncurses, perl, autoreconfHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "stilo-themes";
-+  version = "3.32-3";
++  pname = "lifelines";
++  version = "unstable-2019-05-07";
 +
 +  src = fetchFromGitHub {
-+    owner = "lassekongo83";
++    owner = pname;
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0xcndr5mfa91f0ln0az3m79pidjy882v65w5fi5w05kykrmvv81z";
++    rev = "43f29285ed46fba322b6a14322771626e6b02c59";
++    sha256 = "1agszzlmkxmznpc1xj0vzxkskrcfagfjvqsdyw1yp5yg6bsq272y";
 +  };
 +
-+  nativeBuildInputs = [ meson ninja sassc ];
-+
-+  buildInputs = [ gdk_pixbuf librsvg gtk_engines ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++  buildInputs = [
++    gettext
++    libiconv
++    ncurses
++    perl
++  ];
++  nativeBuildInputs = [ autoreconfHook bison ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Minimalistic GTK themes";
-+    homepage = https://github.com/lassekongo83/stilo-themes;
-+    license = licenses.gpl3;
++    description = "Genealogy tool with ncurses interface";
++    homepage = "https://lifelines.github.io/lifelines/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ disassembler ];
 +    platforms = platforms.linux;
-+    maintainers = [ maintainers.romildo ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ea68589358b..380789a96bbe 100644
+index a6fc8edca063..402f0ea7e2b6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16515,6 +16515,8 @@ in
+@@ -18680,6 +18680,8 @@ in
  
-   spleen = callPackage ../data/fonts/spleen { };
+   libvmi = callPackage ../development/libraries/libvmi { };
  
-+  stilo-themes = callPackage ../data/themes/stilo { };
++  lifelines = callPackage ../applications/misc/lifelines { };
 +
-   sudo-font = callPackage ../data/fonts/sudo { };
- 
-   inherit (callPackages ../data/fonts/tai-languages { }) tai-ahom;
+   liferea = callPackage ../applications/networking/newsreaders/liferea {
+     inherit (gnome3) dconf;
+   };
