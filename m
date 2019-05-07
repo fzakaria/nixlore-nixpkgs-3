@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into update-ios-gnu-config
-Date: Tue, 07 May 2019 17:37:07 +0000
-Message-ID: <61096.patch.424f467e06da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cross: use newer gnu-config on iOS
+Date: Tue, 07 May 2019 17:43:35 +0000
+Message-ID: <61096.c490179706@nixpkgs.nixlore.dev>
 In-Reply-To: <61096@nixpkgs.nixlore.dev>
 References: <61096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61096/commits/424f467e06daa3363581ebef8ea354dbbfeb3cf5
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61096#issuecomment-490179706
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 424f467e06daa3363581ebef8ea354dbbfeb3cf5 is a merge and has no patch of its own.]
+Wait what? What's wrong with newer gnu config? I'll just fix it.
