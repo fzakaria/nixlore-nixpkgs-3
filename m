@@ -1,37 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma5: Remove phonon-backend-gstreamer pinned to Qt 5.6
-Date: Tue, 07 May 2019 20:46:14 +0000
-Message-ID: <61104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma5: Remove phonon-backend-gstreamer pinned to Qt 5.6
+Date: Tue, 07 May 2019 20:46:15 +0000
+Message-ID: <61104.patch.d5887ece612e@nixpkgs.nixlore.dev>
+In-Reply-To: <61104@nixpkgs.nixlore.dev>
+References: <61104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61104/commits/d5887ece612e2c2685b9a80e672e28046e9bf692
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adds closure size for seemingly no reason
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-cc @bkchr @matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61104
-base-commit: 178605a57f1ae3bba6ae30dd9b3c8ff59a6bfd58
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index a9e55eb846ca..62dba47a627d 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -161,7 +161,6 @@ in
+ 
+           qtvirtualkeyboard
+ 
+-          libsForQt56.phonon-backend-gstreamer
+           libsForQt5.phonon-backend-gstreamer
+ 
+           xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
