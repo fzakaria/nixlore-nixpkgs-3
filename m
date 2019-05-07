@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: put note about remote builds with breakpointHook into a <note>
-Date: Tue, 07 May 2019 20:36:21 +0000
-Message-ID: <61049.r234748182@nixpkgs.nixlore.dev>
-In-Reply-To: <61049@nixpkgs.nixlore.dev>
-References: <61049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 0.6.6 -> 0.6.7
+Date: Tue, 07 May 2019 20:49:06 +0000
+Message-ID: <60769.c490249718@nixpkgs.nixlore.dev>
+In-Reply-To: <60769@nixpkgs.nixlore.dev>
+References: <60769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61049#pullrequestreview-234748182
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60769#issuecomment-490249718
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, everything was addressed that could be.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+tested with nix-review, started and added a whatsapp account.
