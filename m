@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [treewide] delete (some) unused patches
-Date: Tue, 07 May 2019 21:34:05 +0000
-Message-ID: <60932.merged.1557264845@nixpkgs.nixlore.dev>
-In-Reply-To: <60932@nixpkgs.nixlore.dev>
-References: <60932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libressl: 2.9.0 -> 2.9.1
+Date: Tue, 07 May 2019 21:39:14 +0000
+Message-ID: <60925.c490265051@nixpkgs.nixlore.dev>
+In-Reply-To: <60925@nixpkgs.nixlore.dev>
+References: <60925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60932
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60925#issuecomment-490265051
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fb1b3156fdb012ef015dc0aed5f00d3d07a4528.
+Actually, as @matthewbauer pointed out on IRC, I am stupid since I chose the wrong derivation to build. (It could also be a mac builder issue). Let's try again.
