@@ -1,70 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/70] nixos/home-assistant: account for introduction of manifest.json
-Date: Tue, 07 May 2019 17:32:53 +0000
-Message-ID: <61095.patch.d280603bd18c@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/70] appdaemon: 3.0.4 -> 3.0.5
+Date: Tue, 07 May 2019 17:32:54 +0000
+Message-ID: <61095.patch.7e09b531ae81@nixpkgs.nixlore.dev>
 In-Reply-To: <61095@nixpkgs.nixlore.dev>
 References: <61095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/d280603bd18cb27ce2e6bf6a0f8a163d8568214f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61095/commits/7e09b531ae81c83f613b8a8f30eca5adef23fa64
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `availableComponents` now only contain a single attribute for
-every integration.
 ---
- .../modules/services/misc/home-assistant.nix  | 35 +++++++------------
- 1 file changed, 13 insertions(+), 22 deletions(-)
+ pkgs/servers/home-assistant/appdaemon.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 7f8d31bcf0b8..f1b351246740 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -21,32 +21,23 @@ let
+diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+index ca8ddbc7af33..82df1f6b988f 100644
+--- a/pkgs/servers/home-assistant/appdaemon.nix
++++ b/pkgs/servers/home-assistant/appdaemon.nix
+@@ -24,10 +24,10 @@ let
+       });
  
-   availableComponents = cfg.package.availableComponents;
+       jinja2 = super.jinja2.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.10";
++        version = "2.10.1";
+         src = oldAttrs.src.override {
+           inherit version;
+-          sha256 = "f84be1bb0040caca4cea721fcbbbbd61f9be9464ca236387158b0feea01914a4";
++          sha256 = "065c4f02ebe7f7cf559e49ee5a95fb800a9e4528727aec6f24402a5374c65013";
+         };
+       });
  
--  # Given component "parentConfig.platform", returns whether config.parentConfig
--  # is a list containing a set with set.platform == "platform".
-+  usedPlatforms = config:
-+    if isAttrs config then
-+      optional (config ? platform) config.platform
-+      ++ concatMap usedPlatforms (attrValues config)
-+    else if isList config then
-+      concatMap usedPlatforms config
-+    else [ ];
-+
-+  # Given a component "platform", looks up whether it is used in the config
-+  # as `platform = "platform";`.
-   #
--  # For example, the component sensor.luftdaten is used as follows:
-+  # For example, the component mqtt.sensor is used as follows:
-   # config.sensor = [ {
--  #   platform = "luftdaten";
-+  #   platform = "mqtt";
-   #   ...
-   # } ];
--  #
--  # Beginning with 0.87 Home Assistant is migrating their components to the
--  # scheme "platform.subComponent", e.g. "hue.light" instead of "light.hue".
--  # See https://developers.home-assistant.io/blog/2019/02/19/the-great-migration.html.
--  # Hence, we also check whether we find an entry in the config when interpreting
--  # the first part of the path as the component.
--  useComponentPlatform = component:
--    let
--      path = splitString "." component;
--      # old: platform is the last part of path
--      parentConfig = attrByPath (init path) null cfg.config;
--      platform = last path;
--      # new: platform is the first part of the path
--      parentConfig' = attrByPath (tail path) null cfg.config;
--      platform' = head path;
--    in
--      (isList parentConfig && any (item: item.platform or null == platform) parentConfig)
--      || (isList parentConfig' && any (item: item.platform or null == platform') parentConfig');
-+  useComponentPlatform = component: elem component (usedPlatforms cfg.config);
+@@ -52,11 +52,11 @@ let
  
-   # Returns whether component is used in config
-   useComponent = component:
+ in python.pkgs.buildPythonApplication rec {
+   pname = "appdaemon";
+-  version = "3.0.4";
++  version = "3.0.5";
+ 
+   src = python.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "e2393b5e0bb34e94e61f5debc95ad74c1c6929635b74bf8ba15c22b40cbdec69";
++    sha256 = "623897ce08dc2efe24d04380df36e4b7fb35c0e4007e882857d4047f0b60349d";
+   };
+ 
+   propagatedBuildInputs = with python.pkgs; [
