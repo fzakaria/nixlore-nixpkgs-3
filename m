@@ -1,34 +1,70 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.faker: fix build
-Date: Tue, 07 May 2019 22:33:11 +0000
-Message-ID: <61110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.faker: fix build and update test deps
+Date: Tue, 07 May 2019 22:33:12 +0000
+Message-ID: <61110.patch.09c04c7d35b6@nixpkgs.nixlore.dev>
+In-Reply-To: <61110@nixpkgs.nixlore.dev>
+References: <61110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61110/commits/09c04c7d35b626e40c1bef2d1e2238d23c043804
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pythonPackages.faker no longer builds
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Not sure why, but the `__pycache__` folder no longer exists by the time
+`postPatch` runs which now causes the `rm` to error and fail the build.
 ---
+ .../python-modules/faker/default.nix          | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61110
-base-commit: 27fd944bb73f70377379a8a59ac3a88fd32e26bf
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 1828fb49de28..b79999bba41f 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -1,8 +1,16 @@
+ { lib, buildPythonPackage, fetchPypi, pythonOlder,
+   # Build inputs
+-  dateutil, six, text-unidecode, ipaddress ? null,
++  dateutil, six, text-unidecode, ipaddress ? null
+   # Test inputs
+-  email_validator, mock, ukpostcodeparser, pytestrunner, pytest}:
++  , email_validator
++  , freezegun
++  , mock
++  , more-itertools
++  , pytest
++  , pytestrunner
++  , random2
++  , ukpostcodeparser
++}:
+ 
+ assert pythonOlder "3.3" -> ipaddress != null;
+ 
+@@ -18,9 +26,12 @@ buildPythonPackage rec {
+   buildInputs = [ pytestrunner ];
+   checkInputs = [
+     email_validator
++    freezegun
+     mock
+-    ukpostcodeparser
++    more-itertools
+     pytest
++    random2
++    ukpostcodeparser
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -30,8 +41,11 @@ buildPythonPackage rec {
+   ] ++ lib.optional (pythonOlder "3.3") ipaddress;
+ 
+   postPatch = ''
+-    find tests -type d -name "__pycache__" | xargs rm -r
+     substituteInPlace setup.py --replace "pytest>=3.8.0,<3.9" "pytest"
++
++    # see https://github.com/joke2k/faker/pull/911, fine since we pin correct
++    # versions for python2
++    substituteInPlace setup.py --replace "more-itertools<6.0.0" "more-itertools"
+   '';
+ 
+   meta = with lib; {
