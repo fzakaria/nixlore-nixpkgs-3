@@ -1,13 +1,13 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Tue, 07 May 2019 20:13:10 +0000
-Message-ID: <60788.rc281811050@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.patch.b9dc3eec16d9@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.patch.b9dc3eec16d9@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2019 20:14:34 +0000
+Message-ID: <60788.rc281811546@nixpkgs.nixlore.dev>
+In-Reply-To: <60788.rc281811050@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev> <60788.rc281811050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r281811050
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r281811546
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      configureNginx = lib.mkOption {
 > +        description = "Use nginx as reverse proxy for mastodon";
 
-It would be great to have some documentation here of what the user has to do if they want to disable this and use a different reverse-proxy (such as Caddy).
+It should actually be disabled by default I think. But replacing nginx with something else is really not in the scope of this I think, because upstream also only supports nginx and has no documentation available on how to use something else.
