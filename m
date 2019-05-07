@@ -1,35 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nethack-qt: use gcc
-Date: Tue, 07 May 2019 23:45:27 +0000
-Message-ID: <61113.patch.50552b74c83d@nixpkgs.nixlore.dev>
-In-Reply-To: <61113@nixpkgs.nixlore.dev>
-References: <61113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: add ruby.withPackages
+Date: Tue, 07 May 2019 23:52:19 +0000
+Message-ID: <61114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61113/commits/50552b74c83d361465f1221e345998a62257bbd3
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61114
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relies on gcc being accessible
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f34990d9cee..f6cd8b9201b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21317,7 +21317,10 @@ in
- 
-   nethack = callPackage ../games/nethack { };
- 
--  nethack-qt = callPackage ../games/nethack { qtMode = true; };
-+  nethack-qt = callPackage ../games/nethack {
-+    qtMode = true;
-+    stdenv = gccStdenv;
-+  };
- 
-   nethack-x11 = callPackage ../games/nethack { x11Mode = true; };
- 
+This is mostly open for discussion, it allows usage of `ruby.withPackages` similar to the way python and haskell work.
+
+It also includes `ruby.gems`, with corresponding `ruby_2_3-gems` `ruby_2_4-gems` `ruby_2_5-gems` `ruby_2_6-gems` attributes in top-level to allow hydra to compile them.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61114
+base-commit: 92665777fd403eb62fe77d6d6f2196d61ce959de
