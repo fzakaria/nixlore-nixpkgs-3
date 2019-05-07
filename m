@@ -1,101 +1,42 @@
-From: "kjuvi" <quentin.vaucher@protonmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] ephemeral: init at 5.1.0
-Date: Tue, 07 May 2019 19:16:25 +0000
-Message-ID: <61103.patch.9bb25d5c7660@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] ephemeral: add glib-networking
+Date: Tue, 07 May 2019 19:16:26 +0000
+Message-ID: <61103.patch.a303d9da3d68@nixpkgs.nixlore.dev>
 In-Reply-To: <61103@nixpkgs.nixlore.dev>
 References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/9bb25d5c766098cd96da374384046dd05e04e2a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103/commits/a303d9da3d68b1ce4b2954464dd7e28e48e1ff5d
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is needed for the wrapper.
 ---
- .../networking/browsers/ephemeral/default.nix | 62 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/ephemeral/default.nix
+ pkgs/applications/networking/browsers/ephemeral/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/ephemeral/default.nix b/pkgs/applications/networking/browsers/ephemeral/default.nix
-new file mode 100644
-index 000000000000..05bfab883fea
---- /dev/null
+index 05bfab883fea..26b3c3ace8bf 100644
+--- a/pkgs/applications/networking/browsers/ephemeral/default.nix
 +++ b/pkgs/applications/networking/browsers/ephemeral/default.nix
-@@ -0,0 +1,62 @@
-+{ stdenv
-+, fetchFromGitHub
-+, desktop-file-utils
-+, gettext
-+, glib
-+, gtk3
-+, hicolor-icon-theme
-+, libgee
-+, libdazzle
-+, meson
-+, ninja
-+, pantheon
-+, pkgconfig
-+, python3
-+, webkitgtk
-+, wrapGAppsHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ephemeral";
-+  version = "5.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cassidyjames";
-+    repo = "ephemeral";
-+    rev = version;
-+    sha256 = "1wfrbbdw429q2mkycn87fhci0jidcsflk5f2lbzfzccbcs8msffz";
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    gettext
-+    meson
-+    ninja
-+    pantheon.vala
-+    pkgconfig
-+    python3
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    hicolor-icon-theme
-+    libdazzle
-+    libgee
-+    pantheon.granite
-+    webkitgtk
-+  ];
-+
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "The always-incognito web browser";
-+    homepage = https://github.com/cassidyjames/ephemeral;
-+    maintainers = with maintainers; [ kjuvi ] ++ pantheon.maintainers;
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f0669b26ff7..9ac9475e2780 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17546,6 +17546,8 @@ in
+@@ -13,7 +13,9 @@
+ , pkgconfig
+ , python3
+ , webkitgtk
+-, wrapGAppsHook }:
++, wrapGAppsHook
++, glib-networking
++}:
  
-   inherit (gnome3) epiphany;
+ stdenv.mkDerivation rec {
+   pname = "ephemeral";
+@@ -39,6 +41,7 @@ stdenv.mkDerivation rec {
  
-+  ephemeral = callPackage ../applications/networking/browsers/ephemeral { };
-+
-   epic5 = callPackage ../applications/networking/irc/epic5 { };
- 
-   eq10q = callPackage ../applications/audio/eq10q { };
+   buildInputs = [
+     glib
++    glib-networking
+     gtk3
+     hicolor-icon-theme
+     libdazzle
