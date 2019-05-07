@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Batch of cross compilation fixes
-Date: Tue, 07 May 2019 18:00:50 +0000
-Message-ID: <61086.r234673024@nixpkgs.nixlore.dev>
-In-Reply-To: <61086@nixpkgs.nixlore.dev>
-References: <61086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.6.1 -> 1.6.2
+Date: Tue, 07 May 2019 18:04:54 +0000
+Message-ID: <61087.c490187394@nixpkgs.nixlore.dev>
+In-Reply-To: <61087@nixpkgs.nixlore.dev>
+References: <61087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61086#pullrequestreview-234673024
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61087#issuecomment-490187394
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks go to me. Thanks @globin!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+looks good, do we want to backport this?
