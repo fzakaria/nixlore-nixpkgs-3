@@ -1,29 +1,20 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] procs: init at 0.8.5
-Date: Wed, 08 May 2019 15:05:32 +0000
-Message-ID: <61137.rc282110038@nixpkgs.nixlore.dev>
-In-Reply-To: <61137.patch.dd3b53ce79aa@nixpkgs.nixlore.dev>
-References: <61137@nixpkgs.nixlore.dev> <61137.patch.dd3b53ce79aa@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2019 15:10:29 +0000
+Message-ID: <61137.c490526027@nixpkgs.nixlore.dev>
+In-Reply-To: <61137@nixpkgs.nixlore.dev>
+References: <61137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61137#discussion_r282110038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61137#issuecomment-490526027
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "1aq2nhspb9kp9mzj5550xph09qvd0ahlw246hcx2mqkr4frh64x0";
-> +
-> +  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A modern replacement for ps written by Rust";
+Please split it up into two commits and name them as the manual requires:
 
-```suggestion
-    description = "A modern replacement for ps written in Rust";
+```
+maintainers: add dalance
+procs: init at 0.8.5
 ```
