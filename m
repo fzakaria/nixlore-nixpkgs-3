@@ -1,22 +1,29 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.macropy: init at 1.10b2
-Date: Wed, 08 May 2019 15:01:24 +0000
-Message-ID: <61094.c490522309@nixpkgs.nixlore.dev>
-In-Reply-To: <61094@nixpkgs.nixlore.dev>
-References: <61094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] procs: init at 0.8.5
+Date: Wed, 08 May 2019 15:05:32 +0000
+Message-ID: <61137.rc282110038@nixpkgs.nixlore.dev>
+In-Reply-To: <61137.patch.dd3b53ce79aa@nixpkgs.nixlore.dev>
+References: <61137@nixpkgs.nixlore.dev> <61137.patch.dd3b53ce79aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61094#issuecomment-490522309
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61137#discussion_r282110038
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I created an issue on macropy for a stable python 3 release. Also I have added support for extras. nix review passes
+> diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  cargoSha256 = "1aq2nhspb9kp9mzj5550xph09qvd0ahlw246hcx2mqkr4frh64x0";
+> +
+> +  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A modern replacement for ps written by Rust";
 
-Result of `nix-review pr 61094` [1](https://github.com/Mic92/nix-review)
-
-  3 package were build:
-- python27Packages.pyxl3
-  - python37Packages.macropy
-  - python37Packages.pyxl3
+```suggestion
+    description = "A modern replacement for ps written in Rust";
+```
