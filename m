@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: build the lazy_extractors module to improve startup time
-Date: Wed, 08 May 2019 19:22:40 +0000
-Message-ID: <61115.c490616948@nixpkgs.nixlore.dev>
-In-Reply-To: <61115@nixpkgs.nixlore.dev>
-References: <61115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.i3ipc: 1.5.1 -> 1.6.0
+Date: Wed, 08 May 2019 19:24:09 +0000
+Message-ID: <61084.c490617490@nixpkgs.nixlore.dev>
+In-Reply-To: <61084@nixpkgs.nixlore.dev>
+References: <61084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61115#issuecomment-490616948
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61084#issuecomment-490617490
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would leave it in master for a bit first to see if anything breaks.
+`nox-review` builds for me, depending executables appear to basically work, non-nixos linux x86_64.
