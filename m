@@ -1,29 +1,28 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.datasette: init at 0.27
-Date: Wed, 08 May 2019 04:11:26 +0000
-Message-ID: <61085.rc281907381@nixpkgs.nixlore.dev>
-In-Reply-To: <61085.patch.8a39315484ec@nixpkgs.nixlore.dev>
-References: <61085@nixpkgs.nixlore.dev> <61085.patch.8a39315484ec@nixpkgs.nixlore.dev>
+Subject: Python 3.3 and 3.4 are EOL
+Date: Wed, 08 May 2019 04:22:41 +0000
+Message-ID: <61123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085#discussion_r281907381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61123
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "datasette";
-> +  version = "0.27";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "simonw";
-> +    repo = "datasette";
-> +    rev = "0.27";
+## Issue description
 
-```suggestion
-    rev = version;
-```
++ Python 3.3 has reached EOL in September 29, 2017 https://www.python.org/dev/peps/pep-0398/#x-end-of-life
++ Python 3.4 has reached EOL in March 18, 2019 https://www.python.org/dev/peps/pep-0429/
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61123
