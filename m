@@ -1,18 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gfortran: many versions
-Date: Wed, 08 May 2019 13:51:38 +0000
-Message-ID: <61130.c490493929@nixpkgs.nixlore.dev>
-In-Reply-To: <61130@nixpkgs.nixlore.dev>
-References: <61130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid collisions between essential packages
+Date: Wed, 08 May 2019 14:03:20 +0000
+Message-ID: <61138.rc282081050@nixpkgs.nixlore.dev>
+In-Reply-To: <61138.rc282033427@nixpkgs.nixlore.dev>
+References: <61138@nixpkgs.nixlore.dev> <61138.rc282033427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61130#issuecomment-490493929
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138#discussion_r282081050
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the problem with building few versions of gfortran on hydra? I suppose we want to have gfortran 4.8, 4.9 etc. for the same reason we want to have gcc 4.8, 4.9 etc. in general.
+> diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+> @@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      homepage = https://gitlab.com/procps-ng/procps;
+>      description = "Utilities that give information about processes using the /proc filesystem";
+> -    priority = 10; # less than coreutils, which also provides "kill" and "uptime"
+> +    priority = 9; # less than coreutils, which also provides "kill" and "uptime"
 
-edit: this message is supposed to follow the first message from markuskowa, but it received a wrong timestamp
-edit2: the timestamp got fixed somehow, this message now appears in the right place
+It's actually the opposite, duh. high value means lower priority (found in nix-env(1)).
+I have update the value. I tested the system will the get kill from coreutils, as before.
