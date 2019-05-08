@@ -1,28 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
-Date: Wed, 08 May 2019 05:52:03 +0000
-Message-ID: <60151.rc281921350@nixpkgs.nixlore.dev>
-In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
-References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 66: libxslt-1.1.33: 1 advisory
+Date: Wed, 08 May 2019 08:58:03 +0000
+Message-ID: <60115.c490407225@nixpkgs.nixlore.dev>
+In-Reply-To: <60115@nixpkgs.nixlore.dev>
+References: <60115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r281921350
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60115#issuecomment-490407225
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      after = [ "network.target" "matrix-synapse.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        StateDirectory = "mautrix-telegram";
-> +        ExecStart = ''
-> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
-
-yeah, I know that :)
-Unfortunately I don't have the time ATM to find out what's going on here. Unless you're faster, I'd have a look at this next weekend :)
+master: 84b810f8e3df; 19.03: 87b79be3c69 (-staging ATM).
