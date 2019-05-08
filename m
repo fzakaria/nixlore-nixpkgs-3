@@ -1,28 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python 3.3 and 3.4 are EOL
-Date: Wed, 08 May 2019 04:22:41 +0000
-Message-ID: <61123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb-tune: 0.5.0. -> 0.6.0
+Date: Wed, 08 May 2019 04:23:41 +0000
+Message-ID: <61122.merged.1557289421@nixpkgs.nixlore.dev>
+In-Reply-To: <61122@nixpkgs.nixlore.dev>
+References: <61122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61122
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-+ Python 3.3 has reached EOL in September 29, 2017 https://www.python.org/dev/peps/pep-0398/#x-end-of-life
-+ Python 3.4 has reached EOL in March 18, 2019 https://www.python.org/dev/peps/pep-0429/
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61123
+Merged into master as 6c23abf5eff1115086bec0a6efaee0d175a544b1.
