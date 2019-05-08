@@ -1,17 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jbmusso" <jbmusso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: yarn2nix
-Date: Wed, 08 May 2019 14:50:18 +0000
-Message-ID: <20637.c490517627@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2019 21:13:54 +0000
+Message-ID: <20637.c490653166@nixpkgs.nixlore.dev>
 In-Reply-To: <20637@nixpkgs.nixlore.dev>
 References: <20637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-490517627
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-490653166
+X-GitHub-Login: jbmusso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @jbmusso - I think that project is less complete the last time I tested things.
+Thanks for the recommendation, I'll experiment with moretea's package then. Since it's mostly JS, I may be able to patch things there if required - can't do that in Haskell yet.
 
-I'd recommend using yarn2nix by moretea. Maybe @Profpatsch is willing to rename his project to avoid confusion?
+Unsure about what Profpatsch's package could be, maybe `yarn2nix-hl`.
+
+Also, thanks for building these tools.
