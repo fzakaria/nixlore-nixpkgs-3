@@ -1,39 +1,24 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renderdoc: 1.2 -> 1.4
-Date: Wed, 08 May 2019 22:54:23 +0000
-Message-ID: <61166.patch.084d1915b8ea@nixpkgs.nixlore.dev>
-In-Reply-To: <61166@nixpkgs.nixlore.dev>
-References: <61166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: add optional gtk3 support
+Date: Wed, 08 May 2019 22:59:08 +0000
+Message-ID: <61161.rc282280077@nixpkgs.nixlore.dev>
+In-Reply-To: <61161.patch.75886e3b4756@nixpkgs.nixlore.dev>
+References: <61161@nixpkgs.nixlore.dev> <61161.patch.75886e3b4756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61166/commits/084d1915b8ea360b54bc208623f686e079c013b4
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61161#discussion_r282280077
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/renderdoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+> @@ -36,7 +40,8 @@ with luaPackages; stdenv.mkDerivation rec {
+>                    xorg.libXau xorg.libXdmcp xorg.libxcb xorg.libxshmfence
+>                    xorg.xcbutil xorg.xcbutilimage xorg.xcbutilkeysyms
+>                    xorg.xcbutilrenderutil xorg.xcbutilwm libxkbcommon
+> -                  xcbutilxrm ];
+> +                  xcbutilxrm ]
+> +                  ++ stdenv.lib.optionals gtk3Support [ gtk3 atk ];
 
-diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
-index 89828ff45d7c..3fd4521d7cd8 100644
---- a/pkgs/applications/graphics/renderdoc/default.nix
-+++ b/pkgs/applications/graphics/renderdoc/default.nix
-@@ -12,14 +12,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "1.2";
-+  version = "1.4";
-   name = "renderdoc-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "baldurk";
-     repo = "renderdoc";
-     rev = "v${version}";
--    sha256 = "0s1q5d58x18yz3nf94pv5i1qd2hc0a4gdj4qkpcn8s6ms2x05pz4";
-+    sha256 = "1iann73r4yzkwnm13h4zqipqrp5i5cnkv27yyap0axz6h3npw94r";
-   };
- 
-   buildInputs = [
+`atk` is propagated by `gtk3`, so it should not be necessary to include it here.
