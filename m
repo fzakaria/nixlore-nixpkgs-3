@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
-Date: Wed, 08 May 2019 05:53:34 +0000
-Message-ID: <61048.rc281921632@nixpkgs.nixlore.dev>
-In-Reply-To: <61048@nixpkgs.nixlore.dev>
-References: <61048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jo: 1.1 -> 1.2
+Date: Wed, 08 May 2019 06:22:01 +0000
+Message-ID: <61040.rc281927352@nixpkgs.nixlore.dev>
+In-Reply-To: <61040.patch.3de0aae69c86@nixpkgs.nixlore.dev>
+References: <61040@nixpkgs.nixlore.dev> <61040.patch.3de0aae69c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#discussion_r281921632
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040#discussion_r281927352
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/zmap/0001-The-byacc-binary-in-nixpkgs.byacc-is-named-yacc.patch b/pkgs/tools/security/zmap/0001-The-byacc-binary-in-nixpkgs.byacc-is-named-yacc.patch
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
+> @@ -1,15 +1,14 @@
 > [...]
-> +--- a/src/CMakeLists.txt
-> ++++ b/src/CMakeLists.txt
-> +@@ -192,7 +192,7 @@ add_custom_command(OUTPUT parser.c
-> + )
-> + else()
-> + add_custom_command(OUTPUT parser.c
-> +-    COMMAND byacc -d -o "${CMAKE_CURRENT_BINARY_DIR}/parser.c" "${CMAKE_CURRENT_SOURCE_DIR}/parser.y"
-> ++    COMMAND yacc -d -o "${CMAKE_CURRENT_BINARY_DIR}/parser.c" "${CMAKE_CURRENT_SOURCE_DIR}/parser.y"
+> -    owner = "jpmens";
+> -    repo = "jo";
+> -
+> -    rev = "v${version}";
+> -    sha256="1gn9fa37mfb85dfjznyfgciibf142kp0gisc2l2pnz0zrakbvvy3";
+> +    owner  = "jpmens";
+> +    repo   = "jo";
+> +    rev    = version;
 
-That's indeed a good idea. I'll have a look at this :)
+also alignment here
