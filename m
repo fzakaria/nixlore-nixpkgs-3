@@ -1,17 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pftbest" <pftbest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
-Date: Wed, 08 May 2019 08:30:23 +0000
-Message-ID: <54582.c490398382@nixpkgs.nixlore.dev>
-In-Reply-To: <54582@nixpkgs.nixlore.dev>
-References: <54582@nixpkgs.nixlore.dev>
+Subject: Re: wxPython build fails on staging
+Date: Wed, 08 May 2019 13:19:02 +0000
+Message-ID: <54865.c490482277@nixpkgs.nixlore.dev>
+In-Reply-To: <54865@nixpkgs.nixlore.dev>
+References: <54865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-490398382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54865#issuecomment-490482277
+X-GitHub-Login: pftbest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately the problem was still present, even with the patch applied:
-https://github.com/petabyteboy/nixpkgs/commits/feature/ruby
-Is there anything obvious I'm missing?
+I was able to compile wxPython on macos with this overlay
+```nix
+self: super: {
+  python27 = super.python27.override {
+    packageOverrides = pself: psuper: {
+      wxPython = psuper.wxPython.overrideAttrs (old: {
+
+        buildInputs = old.buildInputs ++ [
+          self.pkgs.darwin.apple_sdk.frameworks.Carbon
+          self.pkgs.darwin.apple_sdk.frameworks.Cocoa
+        ];
+
+      });
+    };
+  };
+}
+```
