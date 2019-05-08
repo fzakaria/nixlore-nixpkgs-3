@@ -1,36 +1,36 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gallery-dl: 1.8.2 -> 1.8.3
-Date: Wed, 08 May 2019 10:38:58 +0000
-Message-ID: <61136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gallery-dl: 1.8.2 -> 1.8.3
+Date: Wed, 08 May 2019 10:38:59 +0000
+Message-ID: <61136.patch.4bf92ed8161f@nixpkgs.nixlore.dev>
+In-Reply-To: <61136@nixpkgs.nixlore.dev>
+References: <61136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61136/commits/4bf92ed8161f4a8eb00bebdbfb88a5ba2822213f
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update gallery-dl to the latest release
-https://github.com/mikf/gallery-dl/releases/tag/v1.8.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61136
-base-commit: 5964b3a2e21c9d9369b55bbf48dff71ff0671f25
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index 48290bfbd2f8..4b2bcde04a47 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gallery_dl";
+-  version = "1.8.2";
++  version = "1.8.3";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "6c5995b7d24dfaae7bdf71b9261e5044b01adbd5d5302aaff9ac4a30bbceedb6";
++    sha256 = "671ee6ff7baa3d63393d9856686313b4e0146f875dd937326942dd2fff605a72";
+   };
+ 
+   doCheck = false;
