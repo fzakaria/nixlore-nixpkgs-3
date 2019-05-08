@@ -1,35 +1,34 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taskell: 1.4.2 -> 1.4.3
-Date: Wed, 08 May 2019 06:15:44 +0000
-Message-ID: <61126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taskell: 1.4.2 -> 1.4.3
+Date: Wed, 08 May 2019 06:15:45 +0000
+Message-ID: <61126.patch.09c0b89a81a0@nixpkgs.nixlore.dev>
+In-Reply-To: <61126@nixpkgs.nixlore.dev>
+References: <61126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61126/commits/09c0b89a81a0c1ff60aea9d090ab4d6ac2581b76
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Followup for #60363
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (centos)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/applications/misc/taskell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61126
-base-commit: fa1c611e108ee13f8404509ef23982cb6bd86935
+diff --git a/pkgs/applications/misc/taskell/default.nix b/pkgs/applications/misc/taskell/default.nix
+index 6d31b49743af..373839c1dd58 100644
+--- a/pkgs/applications/misc/taskell/default.nix
++++ b/pkgs/applications/misc/taskell/default.nix
+@@ -1,8 +1,8 @@
+ { haskell, lib, haskellPackages, fetchFromGitHub }:
+ 
+ let
+-  version = "1.4.2";
+-  sha256  = "1kpzjsbx2xbp43hd62nq03jcknp0dqvdlxjc9gc3fagaqfbfzny2";
++  version = "1.4.3";
++  sha256  = "0i12x7qzfmmdvi09k96x53zzzrva2w3zbl2f6dkxb8kk5scqqa4v";
+ 
+ in (haskellPackages.mkDerivation {
+   pname = "taskell";
