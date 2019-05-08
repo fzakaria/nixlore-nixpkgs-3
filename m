@@ -1,19 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "BenBals" <BenBals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc9: init at 9.1.0 (released today)
-Date: Wed, 08 May 2019 08:34:07 +0000
-Message-ID: <60860.c490399485@nixpkgs.nixlore.dev>
-In-Reply-To: <60860@nixpkgs.nixlore.dev>
-References: <60860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
+Date: Wed, 08 May 2019 09:31:50 +0000
+Message-ID: <61048.c490417784@nixpkgs.nixlore.dev>
+In-Reply-To: <61048@nixpkgs.nixlore.dev>
+References: <61048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60860#issuecomment-490399485
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#issuecomment-490417784
+X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, your two commits (or equivalent) were pushed post-merge.  Support of gcc9 for less usual **languages**:
- - fortran is waiting for feedback: https://github.com/NixOS/nixpkgs/issues/61130
- - go would suffer from cycle between .out and .lib (same as some older versions IIRC), and there seems not enough demand
- - D is now supported upstream, but I've done nothing around that
- - Ada was abandoned by us long ago &ndash; due to difficult bootstrapping and practically no demand
+##### Reviewed points
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on Linux nixos-beb 4.19.37 #1-NixOS SMP Sat Apr 27 07:36:41 UTC 2019 x86_64 GNU/Linux
+- [x] executables tested on Linux nixos-beb 4.19.37 #1-NixOS SMP Sat Apr 27 07:36:41 UTC 2019 x86_64 GNU/Linux
+- [x] `meta.description` is set and fits guidelines (With the proposed change by @worldofpeace)
+- [x] `meta.license` fits upstream license
+- [ ] `meta.platforms` is set (https://github.com/NixOS/nixpkgs/pull/61048#discussion_r281846088)
+- [x] `meta.maintainers` is set
+- [x] source is fetched using the appropriate function
+
+##### Possible improvements
+
+##### Comments
