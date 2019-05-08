@@ -1,22 +1,47 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gitstatus: init at 20190506
-Date: Wed, 08 May 2019 03:15:01 +0000
-Message-ID: <61116.rc281900105@nixpkgs.nixlore.dev>
-In-Reply-To: <61116.patch.c9d1a0d2520c@nixpkgs.nixlore.dev>
-References: <61116@nixpkgs.nixlore.dev> <61116.patch.c9d1a0d2520c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefoxPackages.tor-browser: 8.0.8 -> 8.0.9
+Date: Wed, 08 May 2019 03:52:37 +0000
+Message-ID: <61121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61116#discussion_r281900105
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61121
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-> @@ -0,0 +1,28 @@
-> +{callPackage, stdenv, fetchFromGitHub, ...}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "gitstatus-${version}";
+# `git log`
 
-use `pname = "gistatus"` instead, mkDerivation will generate the same `name` automatically.
+- firefoxPackages.tor-browser: 8.0.8 -> 8.0.9
+
+# `nix-instantiate` environment
+
+- Host OS: Linux 4.9, SLNOS 19.09
+- Nix: nix-env (Nix) 2.2
+- Multi-user: yes
+- Sandbox: yes
+- NIXPKGS_CONFIG:
+
+```nix
+{
+  checkMeta = true;
+  doCheckByDefault = true;
+}
+```
+
+# `nix-env -qaP` diffs
+
+- On x86_64-linux:
+  - Updated (2):
+    - firefoxPackages.tor-browser
+    - tor-browser-bundle
+- On aarch64-linux: ditto
+- On x86_64-darwin:
+  - Updated (1):
+    - firefoxPackages.tor-browser
+
+/cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61121
+base-commit: 4f49ae8259de109434e622045cc0ea4bb801bae0
