@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.macropy: init at 1.10b2
-Date: Wed, 08 May 2019 19:53:03 +0000
-Message-ID: <61094.rc282222918@nixpkgs.nixlore.dev>
-In-Reply-To: <61094.patch.184c9dffb87a@nixpkgs.nixlore.dev>
-References: <61094@nixpkgs.nixlore.dev> <61094.patch.184c9dffb87a@nixpkgs.nixlore.dev>
+Subject: Re: gfortran: many versions
+Date: Wed, 08 May 2019 19:59:59 +0000
+Message-ID: <61130.c490629189@nixpkgs.nixlore.dev>
+In-Reply-To: <61130@nixpkgs.nixlore.dev>
+References: <61130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61094#discussion_r282222918
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61130#issuecomment-490629189
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyxl3/default.nix b/pkgs/development/python-modules/pyxl3/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, unittest2
-> +, python
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pyxl3";
-
-This probably should be disabled for python 2.7?
+@vcunat FWIW I am using gcc 4.8 from nixpkgs to mimic the RHEL7-like environment. I also did use older versions of gfortran when I was suspecting a compiler regression, I did not find any, but I did appreciate the ability to do the check.
