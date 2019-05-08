@@ -1,17 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "dalance" <dalance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bettercap: 2.11 -> 2.24
-Date: Wed, 08 May 2019 16:59:06 +0000
-Message-ID: <61154.c490567034@nixpkgs.nixlore.dev>
-In-Reply-To: <61154@nixpkgs.nixlore.dev>
-References: <61154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] procs: init at 0.8.5
+Date: Wed, 08 May 2019 17:04:02 +0000
+Message-ID: <61137.c490568805@nixpkgs.nixlore.dev>
+In-Reply-To: <61137@nixpkgs.nixlore.dev>
+References: <61137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61154#issuecomment-490567034
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61137#issuecomment-490568805
+X-GitHub-Login: dalance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just the commandline?
-
-Yes, I only use it on the command line (never tried anything else)
+Thanks. I fixed.
