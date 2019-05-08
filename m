@@ -1,29 +1,35 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.datasette: init at 0.27
-Date: Wed, 08 May 2019 11:54:50 +0000
-Message-ID: <61085.c490456652@nixpkgs.nixlore.dev>
-In-Reply-To: <61085@nixpkgs.nixlore.dev>
-References: <61085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Avoid collisions between essential packages
+Date: Wed, 08 May 2019 11:55:47 +0000
+Message-ID: <61138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61085#issuecomment-490456652
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 61085` [1](https://github.com/Mic92/nix-review)
+###### Motivation for this change
+Fix remaining collision between essential packages.
+See issue #55886.
 
-  12 package were build:
-- csvs-to-sqlite (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - datasette (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python27Packages.csvs-to-sqlite (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python27Packages.httptools (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python27Packages.py-lru-cache (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python27Packages.pytest-sugar (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python37Packages.httptools (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python37Packages.py-lru-cache (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python37Packages.pytest-sanic (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python37Packages.pytest-sugar (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python37Packages.sanic (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
-  - python37Packages.uvloop (python37Packages.csvs-to-sqlite ,python37Packages.datasette)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61138
+base-commit: 7261ffc18e28eeecc318db5f4e34e9a3b8cef438
