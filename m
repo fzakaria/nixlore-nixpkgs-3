@@ -1,15 +1,28 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gorun: Init at 2018-04-08
-Date: Wed, 08 May 2019 03:04:25 +0000
-Message-ID: <60300.c490329190@nixpkgs.nixlore.dev>
-In-Reply-To: <60300@nixpkgs.nixlore.dev>
-References: <60300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
+Date: Wed, 08 May 2019 05:52:03 +0000
+Message-ID: <60151.rc281921350@nixpkgs.nixlore.dev>
+In-Reply-To: <60151.rc278054339@nixpkgs.nixlore.dev>
+References: <60151@nixpkgs.nixlore.dev> <60151.rc278054339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60300#issuecomment-490329190
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#discussion_r281921350
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gorun
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      after = [ "network.target" "matrix-synapse.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        StateDirectory = "mautrix-telegram";
+> +        ExecStart = ''
+> +          ${pkgs.mautrix-telegram}/bin/mautrix-telegram -c "${configFile}/config.yaml"
+
+yeah, I know that :)
+Unfortunately I don't have the time ATM to find out what's going on here. Unless you're faster, I'd have a look at this next weekend :)
