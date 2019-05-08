@@ -1,33 +1,23 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gem-config: add zlib
-Date: Wed, 08 May 2019 15:45:34 +0000
-Message-ID: <61148.patch.1e0694f7c92f@nixpkgs.nixlore.dev>
-In-Reply-To: <61148@nixpkgs.nixlore.dev>
-References: <61148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcc: init at 5.5.1
+Date: Wed, 08 May 2019 15:55:00 +0000
+Message-ID: <61146.rc282132468@nixpkgs.nixlore.dev>
+In-Reply-To: <61146.rc282114467@nixpkgs.nixlore.dev>
+References: <61146@nixpkgs.nixlore.dev> <61146.rc282114467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61148/commits/1e0694f7c92f42e61320af415b8891faa86f3140
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61146#discussion_r282132468
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/graphics/kcc/default.nix b/pkgs/applications/graphics/kcc/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, python3Packages }:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "KindleComicConverter";
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index af89cb334af2..115739bd404d 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -524,6 +524,10 @@ in
-     '';
-   };
- 
-+  zlib = attrs: {
-+    buildInputs = [ zlib ];
-+  };
-+
-   zookeeper = attrs: {
-     buildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.cctools ];
-   };
+Plus we don't use uppercase in package names (https://nixos.org/nixpkgs/manual/#sec-package-naming)
+So it's either `kcc` or `kindlecomicconverter`
