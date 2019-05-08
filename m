@@ -1,38 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "deadloko" <deadloko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_11: 1.11.{6 -> 10}
-Date: Wed, 08 May 2019 07:27:24 +0000
-Message-ID: <61127.patch.1893ee8e54f1@nixpkgs.nixlore.dev>
-In-Reply-To: <61127@nixpkgs.nixlore.dev>
-References: <61127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lighttpd: fix crosscompilation
+Date: Wed, 08 May 2019 07:56:07 +0000
+Message-ID: <61128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61127/commits/1893ee8e54f100ecdeba9cd59a7c8fc4accf4248
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61128
+X-GitHub-Login: deadloko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Lighttpd fails to cross compile.
 
-diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-index eec472fb88e6..b545e25d8011 100644
---- a/pkgs/development/compilers/go/1.11.nix
-+++ b/pkgs/development/compilers/go/1.11.nix
-@@ -29,12 +29,12 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "go-${version}";
--  version = "1.11.6";
-+  pname = "go";
-+  version = "1.11.10";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0cz1sdhxf9283p1p4jxb020pym0ncd0qlfh36r3hkv6bbm1a2vd9";
-+    sha256 = "06rw962xigbrxblp942jbh7k133blpxg2xfrxi32qdhxkmmfj9yz";
-   };
- 
-   # perl is used for testing go vet
+###### Things done
+* Added pcre.dev as dependency, lighttpd requeres pcre-config to return lib location and compilation flags (actually just include directory).
+* Added preConfigure export with path to pcre-config.
+* Added stdenv.cc build dependency.
+* Tested (on arm board with services.lightppd.enable = true; services.lightppd.mod_status = true;) that server starts and pages /server-status, /server-config are available.
+* Tested that native compilation still work.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61128
+base-commit: 5964b3a2e21c9d9369b55bbf48dff71ff0671f25
