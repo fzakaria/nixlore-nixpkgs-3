@@ -1,22 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: build the lazy_extractors module to improve startup time
-Date: Wed, 08 May 2019 01:59:03 +0000
-Message-ID: <61115.rc281889893@nixpkgs.nixlore.dev>
-In-Reply-To: <61115.rc281888573@nixpkgs.nixlore.dev>
-References: <61115@nixpkgs.nixlore.dev> <61115.rc281888573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tess: init at unstable-2019-05-07
+Date: Wed, 08 May 2019 02:35:17 +0000
+Message-ID: <61101.c490324079@nixpkgs.nixlore.dev>
+In-Reply-To: <61101@nixpkgs.nixlore.dev>
+References: <61101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61115#discussion_r281889893
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61101#issuecomment-490324079
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-> @@ -42,6 +42,10 @@ buildPythonPackage rec {
->          ++ lib.optional phantomjsSupport phantomjs2;
->      in [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
->  
-> +  preBuild = ''
-
-Yes, thanks! It looks like that works, so PR updated.
+@GrahamcOfBorg build pythonPackages.tess
