@@ -1,23 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Avoid collisions between essential packages
-Date: Wed, 08 May 2019 14:04:13 +0000
-Message-ID: <61138.rc282081478@nixpkgs.nixlore.dev>
-In-Reply-To: <61138.rc282033427@nixpkgs.nixlore.dev>
-References: <61138@nixpkgs.nixlore.dev> <61138.rc282033427@nixpkgs.nixlore.dev>
+Subject: Re: gfortran: many versions
+Date: Wed, 08 May 2019 14:26:46 +0000
+Message-ID: <61130.c490507604@nixpkgs.nixlore.dev>
+In-Reply-To: <61130@nixpkgs.nixlore.dev>
+References: <61130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138#discussion_r282081478
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61130#issuecomment-490507604
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-> @@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
->    meta = {
->      homepage = https://gitlab.com/procps-ng/procps;
->      description = "Utilities that give information about processes using the /proc filesystem";
-> -    priority = 10; # less than coreutils, which also provides "kill" and "uptime"
-> +    priority = 9; # less than coreutils, which also provides "kill" and "uptime"
+Not really a problem AFAIK, but assuming the builds are very unlikely to be useful, it seems quite a waste of resources.  For gcc I guess we might also remove some, but C(++) are far more widespread than fortran nowadays, so It seems harder to determine they won't be useful (e.g. the relatively fresh RHEL/CentOS 7 uses gcc 4.8 by default).
 
-Thank you for the checking.
+EDIT: I reacted to the post just below &ndash; no idea why GitHub switched the two posts.
