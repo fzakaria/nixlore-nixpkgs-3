@@ -1,34 +1,35 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Kernel config: use PREEMPT_VOLUNTARY
-Date: Wed, 08 May 2019 21:17:48 +0000
-Message-ID: <61162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kernel/common-config: move criu to its own set
+Date: Wed, 08 May 2019 21:17:49 +0000
+Message-ID: <61162.patch.ac6337058a14@nixpkgs.nixlore.dev>
+In-Reply-To: <61162@nixpkgs.nixlore.dev>
+References: <61162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61162/commits/ac6337058a14a6a4bb9f356a757d310415b0e40c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-zfsonlinux/zfs#8545
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It was previously in the "test" set, which seemed an inappropriate
+placement.
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61162
-base-commit: 60c120e922d12a82de9693664aef3f27d3c8d18a
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 5711e019f95b..75bd01093001 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -542,7 +542,9 @@ let
+       TEST_ASYNC_DRIVER_PROBE  = option no;
+       WW_MUTEX_SELFTEST        = option no;
+       XZ_DEC_TEST              = option no;
+-    } // optionalAttrs (features.criu or false) ({
++    };
++
++    criu = optionalAttrs (features.criu or false) ({
+       EXPERT              = yes;
+       CHECKPOINT_RESTORE  = yes;
+     } // optionalAttrs (features.criu_revert_expert or true) {
