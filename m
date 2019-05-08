@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinc: remove ordering dependency on network.target
-Date: Wed, 08 May 2019 20:28:12 +0000
-Message-ID: <60231.r235275145@nixpkgs.nixlore.dev>
-In-Reply-To: <60231@nixpkgs.nixlore.dev>
-References: <60231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.formulahendry.auto-close-tag: init at 0.5.6
+Date: Wed, 08 May 2019 21:37:46 +0000
+Message-ID: <60405.c490660404@nixpkgs.nixlore.dev>
+In-Reply-To: <60405@nixpkgs.nixlore.dev>
+References: <60405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60231#pullrequestreview-235275145
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60405#issuecomment-490660404
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+bump @veprbl @vdemeester
