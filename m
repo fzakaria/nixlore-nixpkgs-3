@@ -1,15 +1,32 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ZigTag" <ZigTag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes: bootstrap process is hacked-up together and broken
-Date: Wed, 08 May 2019 22:25:13 +0000
-Message-ID: <61135.c490672789@nixpkgs.nixlore.dev>
-In-Reply-To: <61135@nixpkgs.nixlore.dev>
-References: <61135@nixpkgs.nixlore.dev>
+Subject: Nividia Drivers with Linux 5.1 are broken
+Date: Wed, 08 May 2019 22:32:00 +0000
+Message-ID: <61165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61135#issuecomment-490672789
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61165
+X-GitHub-Login: ZigTag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish putting thoughts into words, would be as easy as putting it into code, sorry for any of misunderstandings, i swear i just want to help, just my communications skills are not the best.
+## Issue description
+
+Nividia Prop drivers appears to have a missing dependancy and is unable to build correctly with the Linux 5.1 Kernel
+
+### Steps to reproduce
+
+sudo nix-rebuild boot --upgrade
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.13, NixOS, 19.09pre178675.24debf74ef5 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre178846.7defc47944f"`
+ - channels(falcon): `"nixos-19.09pre177249.dfd8f84aef1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61165
