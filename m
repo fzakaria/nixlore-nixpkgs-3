@@ -1,55 +1,33 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: build the lazy_extractors module to improve startup time
-Date: Wed, 08 May 2019 01:08:44 +0000
-Message-ID: <61115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: build the lazy_extractors module to improve startup time
+Date: Wed, 08 May 2019 01:08:45 +0000
+Message-ID: <61115.patch.840f4888c095@nixpkgs.nixlore.dev>
+In-Reply-To: <61115@nixpkgs.nixlore.dev>
+References: <61115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61115/commits/840f4888c09541048f099442ea18b26c8a66e58f
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`youtube-dl` [imports every extractor](https://github.com/ytdl-org/youtube-dl/blob/71ebd35d5003cfc5f4c8518249e03e1da0e620b4/youtube_dl/extractor/__init__.py#L9) it has unless the `youtube_dl/extractor/lazy_extractors.py` module is built.
-
-This updates nixpkgs' youtube-dl to build the module, improving startup time.
-
-Testing on an Intel 4790K / NVMe drive:
-
-before:
-```
-# time youtube-dl --help > /dev/null
-youtube-dl --help > /dev/null  0.26s user 0.06s system 100% cpu 0.322 total
-
-# strace youtube-dl 'https://www.youtube.com/watch?v=nJ9IdzcQMoc' 2>&1 | grep extractor/ | grep \.pyc | wc -l
-789
-```
-after:
-```
-# time youtube-dl --help > /dev/null
-youtube-dl --help > /dev/null  0.13s user 0.05s system 100% cpu 0.182 total
-
-# strace youtube-dl 'https://www.youtube.com/watch?v=nJ9IdzcQMoc' 2>&1 | grep extractor/ | grep \.pyc | wc -l
-6
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61115
-base-commit: 4f49ae8259de109434e622045cc0ea4bb801bae0
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index ac8747e60fac..724979439d4c 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -42,6 +42,10 @@ buildPythonPackage rec {
+         ++ lib.optional phantomjsSupport phantomjs2;
+     in [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
+ 
++  setupPyBuildFlags = [
++    "build_lazy_extractors"
++  ];
++
+   postInstall = ''
+     mkdir -p $out/share/zsh/site-functions
+     cp youtube-dl.zsh $out/share/zsh/site-functions/_youtube-dl
