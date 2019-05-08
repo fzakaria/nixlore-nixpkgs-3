@@ -1,36 +1,35 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] subversion: drop 1.8 / 1.9.9 -> 1.9.10 / 1.11.1 -> 1.12.0
-Date: Wed, 08 May 2019 22:13:42 +0000
-Message-ID: <61134.c490670097@nixpkgs.nixlore.dev>
-In-Reply-To: <61134@nixpkgs.nixlore.dev>
-References: <61134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: 418.56 -> 418.74
+Date: Wed, 08 May 2019 22:21:50 +0000
+Message-ID: <61164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61134#issuecomment-490670097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61164
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a build error:
+Mirror link doesn't seem to be needed anymore.
 
-```
-~ took 1m 10s
-➜ home-manager build
-builder for '/nix/store/qch1sly7shsrzqjpjck6hca18bcvyaqq-subversion-1.12.0.drv' failed with exit code 1; last 10 log lines:
-  checking for ruby2.4... no
-  checking for ruby24... no
-  checking swig version... 3.0.12
-  configure: Configuring python swig binding
-  checking for Python includes... -I/nix/store/29xfvq39h5z7af90id0zaa4a09vgpsm7-python-2.7.16/include/python2.7
-  checking for compiling Python extensions... gcc -pthread -fPIC
-  checking for linking Python extensions... gcc -pthread -shared -lgcc_s
-  checking for linking Python libraries... -lgcc_s
-  checking for apr_int64_t Python/C API format string...
-  configure: error: failed to recognize APR_INT64_T_FMT on this platform
-cannot build derivation '/nix/store/xwrlgdkb9zsxngknmdgidrcqy4h46cxj-git-2.21.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/a5a9v5h8p8pa0w5spphdzi9z3xpcwl6b-home-manager-path.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4p2kf1za17arbn6yb8b54rvmmsj7bisg-home-manager-generation.drv': 1 dependencies couldn't be built
-[29 built (1 failed)]
-error: build of '/nix/store/4p2kf1za17arbn6yb8b54rvmmsj7bisg-home-manager-generation.drv' failed
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61164
+base-commit: 3e1fdfcb259d5eaeb683c94069b2cd840492e103
