@@ -1,15 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs-ng: unbreak - Backport from master
-Date: Wed, 08 May 2019 11:46:48 +0000
-Message-ID: <59567.merged.1557316008@nixpkgs.nixlore.dev>
-In-Reply-To: <59567@nixpkgs.nixlore.dev>
-References: <59567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support patching nixpkgs
+Date: Wed, 08 May 2019 18:22:29 +0000
+Message-ID: <59990.rc282189673@nixpkgs.nixlore.dev>
+In-Reply-To: <59990.patch.ea21757a7701@nixpkgs.nixlore.dev>
+References: <59990@nixpkgs.nixlore.dev> <59990.patch.ea21757a7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59567
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59990#discussion_r282189673
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 7095449a572416e6bac03bf1dba3bea2eee64c82.
+> diff --git a/default.nix b/default.nix
+> @@ -24,5 +24,29 @@ if ! builtins ? nixVersion || builtins.compareVersions requiredVersion builtins.
+> [...]
+> +} @ argsWithPatches:
+> +let
+> +  unpatchedArgs = builtins.removeAttrs argsWithPatches [ "patches" ];
+> +  bootstrapArgs = unpatchedArgs // { overlays = []; crossOverlays = []; };
+> +
+> +  unpatchedPkgs = impure unpatchedArgs;
+> +  bootstrapPkgs = impure bootstrapArgs;
+> +  patchedPkgs = import patchedNixpkgsDir unpatchedArgs;
+
+This is using IFD, which seems especially dangerous for the entire Nixpkgs. Not necessarily disqualifying, but we should probably have some idea of what that means.
