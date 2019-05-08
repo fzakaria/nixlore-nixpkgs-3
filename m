@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: Set pythonPackages attr in pythonPackages scope
-Date: Wed, 08 May 2019 17:29:53 +0000
-Message-ID: <61139.c490577577@nixpkgs.nixlore.dev>
-In-Reply-To: <61139@nixpkgs.nixlore.dev>
-References: <61139@nixpkgs.nixlore.dev>
+Subject: Re: kubernetes: bootstrap process is hacked-up together and broken
+Date: Wed, 08 May 2019 17:38:57 +0000
+Message-ID: <61135.c490580855@nixpkgs.nixlore.dev>
+In-Reply-To: <61135@nixpkgs.nixlore.dev>
+References: <61135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61139#issuecomment-490577577
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61135#issuecomment-490580855
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any package called from python-packages.nix using pythonPackages directly as an argument is currently wrong.
+@ingenieroariel Your kubectl doesn't work, because you have to give it a working kubeconfig containing credentials for the cluster. See the last paragraph of the manual section: https://nixos.org/nixos/manual/index.html#sec-kubernetes. 
 
-In `python-packages.nix` we state that functions that are called need to explicitly state their dependencies, and *not* be `pythonPackages`, so the problem should not occur. Did you encounter this in Nixpkgs or in any of your own expressions? In any case, there's no harm in setting this so I'm fine with it.
+I tend to agree with @offlinehacker that perhaps the current systemd dependency chain is a little too "magic"; especially considering the issues that we've seen lately and the fact that the kubernetes components are afterall designed to run individually, self-heal, and start/stop independently. But on the other hand, there sure was a lot of restarting and log-noise going on before the work of @calbrecht, in no small part due to PKI bootstrapping.
+
+In general, it is difficult to satisfy everyone. Regarding kubectl, the trade-off is that pre-configuring kubectl will admin-credentials systemwide might be inconvenient or even a security risk.
