@@ -1,33 +1,96 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gitstatus: init at 20190506
-Date: Wed, 08 May 2019 01:50:37 +0000
-Message-ID: <61116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gitstatus: init at unstable-2019-05-06
+Date: Wed, 08 May 2019 01:50:38 +0000
+Message-ID: <61116.patch.c9d1a0d2520c@nixpkgs.nixlore.dev>
+In-Reply-To: <61116@nixpkgs.nixlore.dev>
+References: <61116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61116/commits/c9d1a0d2520c73bd205a67efea7dc78529a65652
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../git-and-tools/default.nix                 |  2 ++
+ .../git-and-tools/gitstatus/default.nix       | 30 +++++++++++++++++++
+ .../gitstatus/romkatv_libgit2.nix             | 19 ++++++++++++
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+ create mode 100644 pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61116
-base-commit: 444f22ca892a873f76acd88d5d55bdc24ed08757
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 4f46fd556012..161bcf56b127 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -127,6 +127,8 @@ let
+ 
+   gitflow = callPackage ./gitflow { };
+ 
++  gitstatus = callPackage ./gitstatus { };
++
+   grv = callPackage ./grv { };
+ 
+   hub = callPackage ./hub {
+diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+new file mode 100644
+index 000000000000..1de631e8b6ad
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+@@ -0,0 +1,30 @@
++{callPackage, stdenv, fetchFromGitHub, ...}:
++
++stdenv.mkDerivation rec {
++  pname = "gitstatus";
++  version = "unstable-2019-05-06";
++
++  src = fetchFromGitHub {
++    owner = "romkatv";
++    repo = "gitstatus";
++    rev = "9c791f93c23c04dadfab8b4309a863b62a6ee424";
++    sha256 = "0jbdrgl62x6j920h72n2q6304fb6gdgnmllpv4aa76m13b9qhgq6";
++  };
++
++  buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
++  patchPhase = ''
++    sed -i "s|local daemon.*|local daemon=$out/bin/gitstatusd|" gitstatus.plugin.zsh
++  '';
++  installPhase = ''
++    install -Dm755 gitstatusd $out/bin/gitstatusd
++    install -Dm444 gitstatus.plugin.zsh $out
++  '';
++
++  meta = with stdenv.lib; {
++    description = "10x faster implementation of `git status` command";
++    homepage = https://github.com/romkatv/gitstatus;
++    license = [ licenses.gpl3 ];
++
++    maintainers = [ maintainers.mmlb ];
++  };
++}
+diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
+new file mode 100644
+index 000000000000..f8aae5da0473
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
+@@ -0,0 +1,19 @@
++{fetchFromGitHub, libgit2_0_27, ...}:
++
++libgit2_0_27.overrideAttrs (oldAttrs: rec {
++  cmakeFlags = oldAttrs.cmakeFlags ++ [
++    "-DUSE_BUNDLED_ZLIB=ON"
++    "-DUSE_ICONV=OFF"
++    "-DBUILD_CLAR=OFF"
++    "-DUSE_SSH=OFF"
++    "-DUSE_HTTPS=OFF"
++    "-DBUILD_SHARED_LIBS=OFF"
++    "-DUSE_EXT_HTTP_PARSER=OFF"
++  ];
++  src = fetchFromGitHub {
++    owner = "romkatv";
++    repo = "libgit2";
++    rev = "aab6c56e6766fa752bef00c745067d875925fc89";
++    sha256 = "1yqqhpi5xi6s86411sixw4yq5c6n2v8pdh447c8b7q5lfc089lvl";
++  };
++})
