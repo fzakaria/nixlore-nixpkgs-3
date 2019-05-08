@@ -1,38 +1,23 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nvidia_x11: 418.43 -> 418.56
-Date: Wed, 08 May 2019 12:27:53 +0000
-Message-ID: <61140.patch.063c3394dd1a@nixpkgs.nixlore.dev>
-In-Reply-To: <61140@nixpkgs.nixlore.dev>
-References: <61140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid collisions between essential packages
+Date: Wed, 08 May 2019 12:30:35 +0000
+Message-ID: <61138.rc282044238@nixpkgs.nixlore.dev>
+In-Reply-To: <61138.rc282033427@nixpkgs.nixlore.dev>
+References: <61138@nixpkgs.nixlore.dev> <61138.rc282033427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61140/commits/063c3394dd1a61adeddb3efdf7cb17f46876e79b
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138#discussion_r282044238
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 928d51a9cbb3fee296da23fe297737147eb9bb05)
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+> @@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      homepage = https://gitlab.com/procps-ng/procps;
+>      description = "Utilities that give information about processes using the /proc filesystem";
+> -    priority = 10; # less than coreutils, which also provides "kill" and "uptime"
+> +    priority = 9; # less than coreutils, which also provides "kill" and "uptime"
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 02e61e818c27..de6b5240436f 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -22,10 +22,10 @@ rec {
-   beta = stable;
- 
-   stable_418 = generic {
--    version = "418.43";
--    sha256_64bit = "0zrjd8wfc8cknfwiyy3llsnn1mympfxxszz7gzakncp3vs1jrghq";
--    settingsSha256 = "1rzxxn7nrhwndl2lgjakxi0rblfkqjyl1n70fl7rcs6g75mi1qsq";
--    persistencedSha256 = "14m4x5r0yc23sg4xx523ccfpxsr6dgm2n3xy9zdibl1cpzz50ikc";
-+    version = "418.56";
-+    sha256_64bit = "1cg7927g5ml1rwgpydlrjzr55gza5dfkqkch29bbarpzd7dh0mf4";
-+    settingsSha256 = "1dai4dh6g3arkgicbjwhfr948i1xc13a7s0xcgalan0pn5zd56z6";
-+    persistencedSha256 = "1r13jjpqg9ri5mw633k01dq2ivblc8nrbsnh7709v1xibaydwnhn";
-   };
- 
-   # Last one supporting x86
+Yeah, I don't have a good grasp on the actual relationship of the numbers. Does a lower priority number correspond to procps-ng installing overtop of coreutils? ie, a system with coreutils and procps-ng will get procps-ng's kill and uptime?
