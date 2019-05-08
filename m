@@ -1,18 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "BenBals" <BenBals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gfortran: many versions
-Date: Wed, 08 May 2019 08:26:58 +0000
-Message-ID: <61130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskell: 1.4.2 -> 1.4.3
+Date: Wed, 08 May 2019 09:10:23 +0000
+Message-ID: <61126.c490411042@nixpkgs.nixlore.dev>
+In-Reply-To: <61126@nixpkgs.nixlore.dev>
+References: <61126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61130
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61126#issuecomment-490411042
+X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a thread to gather feedback.  I see we have gfortran in five versions ATM, all being built on Hydra (for the two Linux platforms at least): 4.8, 4.9, 5, 6 and the default 7.  I see 8 is missing; I tried 9 would now build by the trivial copy&paste, so I expect we'll add that, but first I suggest revisiting the usefulness of the older versions &ndash; perhaps we should prune at least the set being built on Hydra?
+Thanks for the mention.
 
-/cc random people that might be interested: @markuskowa, @ttuegel, @dtzWill.
+##### Reviewed points
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61130
+- [ ] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on Linux nixos-beb 4.19.37 #1-NixOS SMP Sat Apr 27 07:36:41 UTC 2019 x86_64 GNU/Linux
+- [x] executables tested on Linux nixos-beb 4.19.37 #1-NixOS SMP Sat Apr 27 07:36:41 UTC 2019 x86_64 GNU/Linux
+- [ ] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [ ] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [ ] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [ ] phases are respected
+- [ ] patches that are remotely available are fetched with `fetchpatch`
+
+##### Possible improvements
+
+##### Comments
+Is meta.maintainers unset or am I just missing it?
