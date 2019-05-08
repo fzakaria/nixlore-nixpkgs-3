@@ -1,19 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.8.2 -> 1.8.3
-Date: Wed, 08 May 2019 16:04:42 +0000
-Message-ID: <61136.r235147888@nixpkgs.nixlore.dev>
-In-Reply-To: <61136@nixpkgs.nixlore.dev>
-References: <61136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gem-config: add zlib
+Date: Wed, 08 May 2019 16:04:50 +0000
+Message-ID: <61148.merged.1557331490@nixpkgs.nixlore.dev>
+In-Reply-To: <61148@nixpkgs.nixlore.dev>
+References: <61148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61136#pullrequestreview-235147888
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61148
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with nix-review
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as ad36ddbf457230ffa0b4e9cd42a611307e780a9a.
