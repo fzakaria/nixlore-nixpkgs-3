@@ -1,35 +1,42 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] public-inbox: init at 5a4caaca8f
-Date: Wed, 08 May 2019 19:50:08 +0000
-Message-ID: <61158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] perlPackages.SysSyscall: init at 0.25
+Date: Wed, 08 May 2019 19:50:09 +0000
+Message-ID: <61158.patch.3206359b9a5d@nixpkgs.nixlore.dev>
+In-Reply-To: <61158@nixpkgs.nixlore.dev>
+References: <61158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61158/commits/3206359b9a5d8fb1fe02933f0d7d5590a436ca83
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the public-inbox application, a suite of tools for managing public archives of mailing lists.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61158
-base-commit: 4b7ee5561390dadb5786b0a3fc5cd818ddb12379
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 338e4b61ff48..f1770cfa9d45 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15778,6 +15778,19 @@ let
+     };
+   };
+ 
++  SysSyscall = buildPerlPackage rec {
++    pname = "Sys-Syscall";
++    version = "0.25";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/B/BR/BRADFITZ/${pname}-${version}.tar.gz";
++      sha256 = "1r8k4q04dhs191zgdfgiagvbra770hx0bm6x24jsykxn0c6ghi8y";
++    };
++    meta = {
++      description = "access system calls that Perl doesn't normally provide access to";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   SysSyslog = buildPerlPackage {
+     pname = "Sys-Syslog";
+     version = "0.35";
