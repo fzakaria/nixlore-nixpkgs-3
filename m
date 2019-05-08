@@ -1,36 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: 66.0.4 -> 66.0.5
-Date: Wed, 08 May 2019 09:43:48 +0000
-Message-ID: <61132.patch.ba383c7c007a@nixpkgs.nixlore.dev>
-In-Reply-To: <61132@nixpkgs.nixlore.dev>
-References: <61132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: add ruby.withPackages
+Date: Wed, 08 May 2019 09:56:11 +0000
+Message-ID: <61114.rc281997055@nixpkgs.nixlore.dev>
+In-Reply-To: <61114.patch.28d7e50466b9@nixpkgs.nixlore.dev>
+References: <61114@nixpkgs.nixlore.dev> <61114.patch.28d7e50466b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61132/commits/ba383c7c007a330a81d0dbe8e8bde03c402feba6
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61114#discussion_r281997055
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67201d0de6e4bd695330ba0e0602be1eca83d5ec)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ruby-modules/with-packages/Gemfile b/pkgs/development/ruby-modules/with-packages/Gemfile
+> @@ -0,0 +1,71 @@
+> [...]
+> +  gem 'mini_magick'
+> +  gem 'msgpack'
+> +  gem 'mysql'
+> +  gem 'mysql2'
+> +  gem 'ncursesw'
+> +  gem 'netrc'
+> +  gem 'net-scp'
+> +  gem 'net-ssh'
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index a22426e8fc3f..1f79befb1a64 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -10,10 +10,10 @@ rec {
- 
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "66.0.4";
-+    ffversion = "66.0.5";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "0mz2xrznma3hwb2b36hlv4qmnzbfcfhrxbxqhc8yyqxnc0fm4vxbbzh1pzvghp4182n98l1dignw95v11pfgi3gss7sz1zkiywz47sw";
-+      sha512 = "18bcpbwzhc2fi6cqhxhh6jiw5akhzr7qqs6s8irjbvh7q8f3z2n046vrlvpblhbkc2kv1n0s14n49yzv432adqwa9qi8d57jnxyfqkf";
-     };
- 
-     patches = [
+```suggestion
+  gem 'net-ssh'
+  gem 'nokogiri'
+```
+you forgot the most important one :p
