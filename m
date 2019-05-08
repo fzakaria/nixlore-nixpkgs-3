@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Avoid collisions between essential packages
-Date: Wed, 08 May 2019 14:03:20 +0000
-Message-ID: <61138.rc282081050@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2019 14:04:13 +0000
+Message-ID: <61138.rc282081478@nixpkgs.nixlore.dev>
 In-Reply-To: <61138.rc282033427@nixpkgs.nixlore.dev>
 References: <61138@nixpkgs.nixlore.dev> <61138.rc282033427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138#discussion_r282081050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138#discussion_r282081478
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    priority = 10; # less than coreutils, which also provides "kill" and "uptime"
 > +    priority = 9; # less than coreutils, which also provides "kill" and "uptime"
 
-It's actually the opposite, duh. high value means lower priority (found in nix-env(1)).
-I have update the value. I tested the system will the get kill from coreutils, as before.
+Thank you for the checking.
