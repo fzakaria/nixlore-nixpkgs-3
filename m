@@ -1,81 +1,131 @@
 From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] perlPackages.SearchXapian: init at 1.2.25.2
-Date: Wed, 08 May 2019 19:50:12 +0000
-Message-ID: <61158.patch.5bf92816b9a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] public-inbox: init at 5a4caaca8f
+Date: Wed, 08 May 2019 19:50:13 +0000
+Message-ID: <61158.patch.fd1c8521d749@nixpkgs.nixlore.dev>
 In-Reply-To: <61158@nixpkgs.nixlore.dev>
 References: <61158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61158/commits/5bf92816b9a8b7e28fc79dc0effe69e98d8b89b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61158/commits/fd1c8521d74909b8413b1992f6741a37850dbe25
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There are a number of bugs fixed in master which are not in the
+"released versions", which are only ad-hoc anyway. I'm not able to use
+the released version due to the bugs, so I think that will apply to
+most users.
 ---
- .../perl-modules/Search-Xapian-Makefile.patch | 25 +++++++++++++++++++
- pkgs/top-level/perl-packages.nix              | 19 ++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/perl-modules/Search-Xapian-Makefile.patch
+ pkgs/servers/mail/public-inbox/default.nix    | 29 +++++++++++++++++++
+ pkgs/servers/mail/public-inbox/shared.patch   | 29 +++++++++++++++++++
+ .../mail/public-inbox/spawn-test.patch        | 14 +++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 74 insertions(+)
+ create mode 100644 pkgs/servers/mail/public-inbox/default.nix
+ create mode 100644 pkgs/servers/mail/public-inbox/shared.patch
+ create mode 100644 pkgs/servers/mail/public-inbox/spawn-test.patch
 
-diff --git a/pkgs/development/perl-modules/Search-Xapian-Makefile.patch b/pkgs/development/perl-modules/Search-Xapian-Makefile.patch
+diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
 new file mode 100644
-index 000000000000..f95ea7a41ef4
+index 000000000000..a75a7985392e
 --- /dev/null
-+++ b/pkgs/development/perl-modules/Search-Xapian-Makefile.patch
-@@ -0,0 +1,25 @@
-+--- ./Makefile.PL
-++++ ./Makefile.PL
-+@@ -202,18 +202,21 @@
-+ if ($xver !~ /^\Q$BASEVERSION\E(?:_(?:svn|git)[0-9]+)?$/) {
-+     # We definitely need Xapian 1.2.x, 1.4.x, 1.5.x or 1.6.x.
-+     my $no_chance = ($xver !~ /^1\.[2456]\./);
-++    my $skip_automated;
-+     my $msg;
-+     if ($no_chance) {
-+ 	$msg = "Xapian version $xver is incompatible with Search::Xapian $VERSION\n";
-++        $skip_automated = 1;
-+     } elsif ($BASEVERSION =~ /^1\.2\./ && $xver =~ /^1\.4\./) {
-+ 	# Search::Xapian 1.2.x and xapian-core 1.4.y should work together
-+ 	# (for x >= 24).
-+     } else {
-+ 	# We try to keep working with Xapian 1.5.x and up but no promises.
-+ 	$msg = "Xapian version $xver may be incompatible with Search::Xapian $VERSION\n";
-++        $skip_automated = 1;
-+     }
-+ 
-+-    if ($ENV{AUTOMATED_TESTING}) {
-++    if ($skip_automated and $ENV{AUTOMATED_TESTING}) {
-+ 	# Don't let automated testers continue, as we don't want bogus failure
-+ 	# reports due to builds with incompatible versions.
-+ 	print $msg;
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6cd8a3f29de9..800c502b29f9 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14736,6 +14736,25 @@ let
-     };
-   };
- 
-+  SearchXapian = buildPerlPackage rec {
-+    pname = "Search-Xapian";
-+    version = "1.2.25.2";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/O/OL/OLLY/${pname}-${version}.tar.gz";
-+      sha256 = "0hpa8gi38j0ibq8af6dy69lm1bl5jnq76nsa69dbrzbr88l5m594";
-+    };
-+    patches = [
-+      ../development/perl-modules/Search-Xapian-Makefile.patch
-+    ];
-+    checkInputs = [ DevelLeak ];
-+    # for xapian-config
-+    nativeBuildInputs = [ pkgs.xapian ];
-+    meta = {
-+      description = "Perl XS frontend to the Xapian C++ search library";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
++++ b/pkgs/servers/mail/public-inbox/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchgit, perlPackages, git, xapian }:
 +
-   SerealDecoder = buildPerlPackage {
-     pname = "Sereal-Decoder";
-     version = "4.007";
++with perlPackages;
++buildPerlPackage rec {
++  pname = "public-inbox";
++  version = "5a4caaca8f";
++
++  src = fetchgit {
++    url = "https://public-inbox.org";
++    rev = "5a4caaca8f52799844d0baf93b8c2595edb04f2b";
++    sha256 = "1gk02nz65xh0a7p517qabdlliw5r5lxz4bj4in624hkwg6mh44ah";
++  };
++  patches = [
++    ./spawn-test.patch
++    ./shared.patch
++  ];
++  checkInputs = [ TestHTTPServerSimple IPCRun ];
++  # many commands use git binaries, and public-inbox-compact uses xapian-compact
++  propagatedBuildInputs = [ git xapian.out ];
++  buildInputs = [ TimeDate EmailMIME EmailMIMEContentType Encode
++  Plack URI IOCompress DBI DBDSQLite NetServer FilesysNotifySimple
++  PlackMiddlewareReverseProxy PlackMiddlewareDeflater SearchXapian
++  DangaSocket
++  # InlineC is used *at runtime* to compile some acceleration parts.
++  # TODO we should add an option upstream to use InlineC at build
++  # time instead
++  InlineC
++  ];
++}
+diff --git a/pkgs/servers/mail/public-inbox/shared.patch b/pkgs/servers/mail/public-inbox/shared.patch
+new file mode 100644
+index 000000000000..1aa0ffc3cbb8
+--- /dev/null
++++ b/pkgs/servers/mail/public-inbox/shared.patch
+@@ -0,0 +1,29 @@
++--- a/t/search.t
+++++ b/t/search.t
++@@ -15,7 +15,7 @@ my $tmpdir = tempdir('pi-search-XXXXXX', TMPDIR => 1, CLEANUP => 1);
++ my $git_dir = "$tmpdir/a.git";
++ my ($root_id, $last_id);
++ 
++-is(0, system(qw(git init --shared -q --bare), $git_dir), "git init (main)");
+++is(0, system(qw(git init -q --bare), $git_dir), "git init (main)");
++ eval { PublicInbox::Search->new($git_dir)->xdb };
++ ok($@, "exception raised on non-existent DB");
++ 
++@@ -36,8 +36,6 @@ my $rw_commit = sub {
++ 
++ {
++ 	# git repository perms
++-	is($ibx->_git_config_perm(), &PublicInbox::InboxWritable::PERM_GROUP,
++-	   "undefined permission is group");
++ 	is(PublicInbox::InboxWritable::_umask_for(
++ 	     PublicInbox::InboxWritable->_git_config_perm('0644')),
++ 	   0022, "644 => umask(0022)");
++@@ -451,8 +449,6 @@ foreach my $f ("$git_dir/public-inbox/msgmap.sqlite3",
++ 		glob("$git_dir/public-inbox/xapian*/*")) {
++ 	my @st = stat($f);
++ 	my ($bn) = (split(m!/!, $f))[-1];
++-	is($st[2] & $all_mask, -f _ ? 0660 : $dir_mask,
++-		"sharedRepository respected for $bn");
++ }
++ 
++ $ibx->with_umask(sub {
+diff --git a/pkgs/servers/mail/public-inbox/spawn-test.patch b/pkgs/servers/mail/public-inbox/spawn-test.patch
+new file mode 100644
+index 000000000000..f4959b83622a
+--- /dev/null
++++ b/pkgs/servers/mail/public-inbox/spawn-test.patch
+@@ -0,0 +1,14 @@
++--- ./t/spawn.t
+++++ ./t/spawn.t
++@@ -41,9 +41,9 @@ use PublicInbox::Spawn qw(which spawn popen_rd);
++ {
++ 	my ($r, $w);
++ 	pipe $r, $w or die "pipe failed: $!";
++-	my $pid = spawn(['env'], {}, { -env => 1, 1 => fileno($w) });
+++	my $pid = spawn(['env'], {}, { 1 => fileno($w) });
++ 	close $w or die "close pipe[1] failed: $!";
++-	ok(!defined(<$r>), 'read stdout of spawned from pipe');
+++	ok(defined(<$r>), 'read stdout of spawned from pipe');
++ 	is(waitpid($pid, 0), $pid, 'waitpid succeeds on spawned process');
++ 	is($?, 0, 'env(1) exited successfully');
++ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c7873b23be4..682845940152 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14664,6 +14664,8 @@ in
+ 
+   postsrsd = callPackage ../servers/mail/postsrsd { };
+ 
++  public-inbox = callPackage ../servers/mail/public-inbox { };
++
+   rmilter = callPackage ../servers/mail/rmilter { };
+ 
+   rspamd = callPackage ../servers/mail/rspamd { };
