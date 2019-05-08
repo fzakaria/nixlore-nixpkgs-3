@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64: llvm 7 fails to build on `staging-next`
-Date: Wed, 08 May 2019 02:57:31 +0000
-Message-ID: <56245.c490327967@nixpkgs.nixlore.dev>
-In-Reply-To: <56245@nixpkgs.nixlore.dev>
-References: <56245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 239.20190219 -> 241.20190221
+Date: Wed, 08 May 2019 06:25:56 +0000
+Message-ID: <56184.c490364227@nixpkgs.nixlore.dev>
+In-Reply-To: <56184@nixpkgs.nixlore.dev>
+References: <56184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56245#issuecomment-490327967
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184#issuecomment-490364227
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can probably be worked around by setting `enablePFM` to `false` in `llvm.nix`, which would likely disable the `llvm-exegesis` tool.
+I think @andir has also made some progress on this.
