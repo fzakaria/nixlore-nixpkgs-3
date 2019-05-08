@@ -1,15 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx serving nix store paths sets last-modified header to unix+1 timestamp
-Date: Wed, 01 May 2019 04:15:13 +0000
-Message-ID: <25485.c488207113@nixpkgs.nixlore.dev>
-In-Reply-To: <25485@nixpkgs.nixlore.dev>
-References: <25485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
+Date: Wed, 08 May 2019 09:49:53 +0000
+Message-ID: <25075.c490423522@nixpkgs.nixlore.dev>
+In-Reply-To: <25075@nixpkgs.nixlore.dev>
+References: <25075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25485#issuecomment-488207113
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-490423522
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, submitted #60578.
+(triage) Any progress on this?
