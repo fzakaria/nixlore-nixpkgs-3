@@ -1,38 +1,62 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvidia_x11: 415.27 -> 418.43 - backport from master
-Date: Wed, 08 May 2019 12:27:51 +0000
-Message-ID: <61140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia_x11: 415.27 -> 418.43
+Date: Wed, 08 May 2019 12:27:52 +0000
+Message-ID: <61140.patch.811a52012e88@nixpkgs.nixlore.dev>
+In-Reply-To: <61140@nixpkgs.nixlore.dev>
+References: <61140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61140/commits/811a52012e88f6776fa9b98624e9f79aa4b67579
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/57062 on 19.03
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 48e66e51847501a3d53599d1bf8215c65f505973)
 ---
+ pkgs/os-specific/linux/nvidia-x11/builder.sh  |  4 +++-
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-@grahamcofborg build linuxPackages_latest.nvidiaPackages.stable linuxPackages_5_0.nvidiaPackages.stable linuxPackages.nvidiaPackages.stable linuxPackages.nvidia_x11
-cc @eadwu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61140
-base-commit: 7095449a572416e6bac03bf1dba3bea2eee64c82
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index c0ebb768eea9..56012aafea9c 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -74,7 +74,9 @@ installPhase() {
+     if [ -n "$bin" ]; then
+         # Install the X drivers.
+         mkdir -p $bin/lib/xorg/modules
+-        cp -p libnvidia-wfb.* $bin/lib/xorg/modules/
++        if [ -f libnvidia-wfb.so ]; then
++            cp -p libnvidia-wfb.* $bin/lib/xorg/modules/
++        fi
+         mkdir -p $bin/lib/xorg/modules/drivers
+         cp -p nvidia_drv.so $bin/lib/xorg/modules/drivers
+         mkdir -p $bin/lib/xorg/modules/extensions
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index d76a1452455f..02e61e818c27 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -16,16 +16,16 @@ let
+ in
+ rec {
+   # Policy: use the highest stable version as the default (on our master).
+-  stable = if stdenv.hostPlatform.system == "x86_64-linux" then stable_415 else legacy_390;
++  stable = if stdenv.hostPlatform.system == "x86_64-linux" then stable_418 else legacy_390;
+ 
+   # No active beta right now
+   beta = stable;
+ 
+-  stable_415 = generic {
+-    version = "415.27";
+-    sha256_64bit = "12ylf1h1wpgkd0g7r30c33hhhialn315k5sbxyzks0rm42k7cay8";
+-    settingsSha256 = "0m8hfxb6fhanqlkkk4ayn1blgdsvnn0ipxdl19ifdl200ln6j053";
+-    persistencedSha256 = "0i6ik6xv6rnwcd6vg5xrxcd9g7nzca3vkiy2srbv0simw86nwgdz";
++  stable_418 = generic {
++    version = "418.43";
++    sha256_64bit = "0zrjd8wfc8cknfwiyy3llsnn1mympfxxszz7gzakncp3vs1jrghq";
++    settingsSha256 = "1rzxxn7nrhwndl2lgjakxi0rblfkqjyl1n70fl7rcs6g75mi1qsq";
++    persistencedSha256 = "14m4x5r0yc23sg4xx523ccfpxsr6dgm2n3xy9zdibl1cpzz50ikc";
+   };
+ 
+   # Last one supporting x86
