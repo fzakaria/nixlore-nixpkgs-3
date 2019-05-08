@@ -1,24 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Avoid collisions between essential packages
-Date: Wed, 08 May 2019 12:16:06 +0000
-Message-ID: <61138.rc282039343@nixpkgs.nixlore.dev>
-In-Reply-To: <61138.rc282033427@nixpkgs.nixlore.dev>
-References: <61138@nixpkgs.nixlore.dev> <61138.rc282033427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia_x11: 415.27 -> 418.43 - backport from master
+Date: Wed, 08 May 2019 12:27:51 +0000
+Message-ID: <61140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61138#discussion_r282039343
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61140
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-> @@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
->    meta = {
->      homepage = https://gitlab.com/procps-ng/procps;
->      description = "Utilities that give information about processes using the /proc filesystem";
-> -    priority = 10; # less than coreutils, which also provides "kill" and "uptime"
-> +    priority = 9; # less than coreutils, which also provides "kill" and "uptime"
+###### Motivation for this change
 
-Prior to fce294caab31427f901a8723cee68dc91577f493 coreutils had the higher priority.
-Currently they have the same value hence the collisions, this should restore the original order.
+Fixes https://github.com/NixOS/nixpkgs/issues/57062 on 19.03
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@grahamcofborg build linuxPackages_latest.nvidiaPackages.stable linuxPackages_5_0.nvidiaPackages.stable linuxPackages.nvidiaPackages.stable linuxPackages.nvidia_x11
+cc @eadwu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61140
+base-commit: 7095449a572416e6bac03bf1dba3bea2eee64c82
