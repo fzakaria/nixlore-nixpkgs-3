@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb-tune: 0.5.0. -> 0.6.0
-Date: Wed, 08 May 2019 04:23:41 +0000
-Message-ID: <61122.merged.1557289421@nixpkgs.nixlore.dev>
-In-Reply-To: <61122@nixpkgs.nixlore.dev>
-References: <61122@nixpkgs.nixlore.dev>
+Subject: Request to package tslint into nodePackages
+Date: Wed, 08 May 2019 04:28:20 +0000
+Message-ID: <61124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61122
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61124
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c23abf5eff1115086bec0a6efaee0d175a544b1.
+Tslint is the primary linter for typescript files now. It's used as part of any typescript project. We have `nodePackages.typescript` but not `nodePackages.tslint`.
+
+https://github.com/palantir/tslint
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61124
