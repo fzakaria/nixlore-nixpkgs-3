@@ -1,43 +1,61 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] subversion: drop 1.8 / 1.9.9 -> 1.9.10 / 1.11.1 -> 1.12.0
-Date: Wed, 08 May 2019 10:32:32 +0000
-Message-ID: <61134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] subversion18: remove because EOL
+Date: Wed, 08 May 2019 10:32:33 +0000
+Message-ID: <61134.patch.1685f80b9750@nixpkgs.nixlore.dev>
+In-Reply-To: <61134@nixpkgs.nixlore.dev>
+References: <61134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61134/commits/1685f80b9750c057eb0216ff7d8006a90bf9fae7
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- v1.8 has been EOL for some time now
-- v1.9 and v1.10 are LTS and we were not shipping the latest patch version in 1.9.x
-- v1.12 is the new regular release replacing v1.11 (now unsupported)
-- the CPPFLAGS is not needed anymore and svn build fine with current GCC
-
-Hence the slight simplification of all attributes names declared from `all-packages`
-This mirrors upstream [release planning](https://subversion.apache.org/roadmap.html#release-planning).
-
-cc @NeQuissimus @lovek323
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Subversion 1.8 is EOL since the publication of 1.10 in April 2018
+https://subversion.apache.org/docs/release-notes/1.10.html#svn-1.8-deprecation
 ---
+ .../version-management/subversion/default.nix            | 9 ---------
+ pkgs/top-level/all-packages.nix                          | 2 +-
+ 2 files changed, 1 insertion(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61134
-base-commit: 5964b3a2e21c9d9369b55bbf48dff71ff0671f25
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index e5940c939561..1b3c45ccb398 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -38,10 +38,6 @@ let
+ 
+     patches = [ ./apr-1.patch ];
+ 
+-    # SVN build seems broken on gcc5:
+-    # https://gcc.gnu.org/gcc-5/porting_to.html
+-    CPPFLAGS = "-P";
+-
+     configureFlags = [
+       (stdenv.lib.withFeature bdbSupport "berkeley-db")
+       (stdenv.lib.withFeatureAs httpServer "apxs" "${apacheHttpd.dev}/bin/apxs")
+@@ -110,11 +106,6 @@ let
+   });
+ 
+ in {
+-  subversion18 = common {
+-    version = "1.8.19";
+-    sha256 = "1gp6426gkdza6ni2whgifjcmjb4nq34ljy07yxkrhlarvfq6ks2n";
+-  };
+-
+   subversion19 = common {
+     version = "1.9.9";
+     sha256 = "1ll13ychbkp367c7zsrrpda5nygkryma5k18qfr8wbaq7dbvxzcd";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57ba1ab44dcc..6bca75336b33 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20051,7 +20051,7 @@ in
+     sublime-merge-dev;
+ 
+   inherit (callPackages ../applications/version-management/subversion { sasl = cyrus_sasl; })
+-    subversion18 subversion19 subversion_1_10 subversion_1_11;
++    subversion19 subversion_1_10 subversion_1_11;
+ 
+   subversion = subversion_1_11;
+ 
