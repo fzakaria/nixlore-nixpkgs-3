@@ -1,36 +1,52 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mupdf: 1.14.0 -> 1.15.0
-Date: Thu, 09 May 2019 17:28:04 +0000
-Message-ID: <61196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mupdf: 1.14.0 -> 1.15.0
+Date: Thu, 09 May 2019 17:28:05 +0000
+Message-ID: <61196.patch.32c950e89020@nixpkgs.nixlore.dev>
+In-Reply-To: <61196@nixpkgs.nixlore.dev>
+References: <61196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61196/commits/32c950e89020eeae8e033d581412fbf554279ec5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Drop CVE patch, presumably included since it's from their repo :).
 (but not mentioned in release notes online)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mupdf/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61196
-base-commit: 4dce6bc4613c75823e5221fbf8c7b3eecb058230
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 38f5075d10f2..22f7de632c4f 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -14,24 +14,17 @@ let
+ 
+ 
+ in stdenv.mkDerivation rec {
+-  version = "1.14.0";
++  version = "1.15.0";
+   name = "mupdf-${version}";
+ 
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${name}-source.tar.gz";
+-    sha256 = "093p7lv6pgyymagn28n58fs0np928r0i5p2az9cc4gwccwx4hhy4";
++    sha256 = "0wflzx1v66lfdn0cvlw1mnlb3ghc2m8np25pg0c2s6fww0z7grlz";
+   };
+ 
+   patches =
+     # Use shared libraries to decrease size
+-    [( fetchpatch
+-      {
+-          name = "CVE-2018-18662";
+-          url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=164ddc22ee0d5b63a81d5148f44c37dd132a9356";
+-          sha256 = "1jkzh20n3b854871h86cy5y7fvy0d5wyqy51b3fg6gj3a0jqpzzd";
+-      }
+-    )]
+-    ++ stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
++    stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
+     ++ stdenv.lib.optional stdenv.isDarwin ./darwin.patch
+   ;
+ 
