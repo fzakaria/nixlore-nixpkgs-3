@@ -1,35 +1,43 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] viu: 0.1 -> 0.2.1
-Date: Thu, 09 May 2019 17:36:20 +0000
-Message-ID: <61199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viu: 0.1 -> 0.2.1
+Date: Thu, 09 May 2019 17:36:21 +0000
+Message-ID: <61199.patch.624e97045078@nixpkgs.nixlore.dev>
+In-Reply-To: <61199@nixpkgs.nixlore.dev>
+References: <61199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61199/commits/624e97045078f3bc987368337c2006de0a5d0de0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/atanunq/viu/releases/tag/v0.2.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/viu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61199
-base-commit: 4dce6bc4613c75823e5221fbf8c7b3eecb058230
+diff --git a/pkgs/tools/graphics/viu/default.nix b/pkgs/tools/graphics/viu/default.nix
+index 1d554b1faf60..5de5b7e5be57 100644
+--- a/pkgs/tools/graphics/viu/default.nix
++++ b/pkgs/tools/graphics/viu/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "viu";
+-  version = "0.1";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "atanunq";
+     repo = "viu";
+     rev = "v${version}";
+-    sha256 = "1j2sr8mhnbyzm168spzr4mk8gkjlfqh993b80sf2zv2sy83p8gfv";
++    sha256 = "0p4ibvv0qrflqdc2bi9rjn7yhn01ncxrpqpxmh8cbq67rbvm7jnx";
+   };
+ 
+-  cargoSha256 = "14pf2xvkk9qqq9qj5agxmfl3npgy6my961yfzv7p977712kdakh3";
++  cargoSha256 = "1h9dm2hhld2079dnx4x5nzkn3ivk6g5ijhv49jxnc200mx4mr1s5";
+ 
+   meta = with lib; {
+     description = "A command-line application to view images from the terminal written in Rust";
