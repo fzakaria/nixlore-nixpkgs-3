@@ -1,24 +1,35 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: add optional gtk3 support
-Date: Thu, 09 May 2019 10:16:42 +0000
-Message-ID: <61161.rc282424986@nixpkgs.nixlore.dev>
-In-Reply-To: <61161.rc282280077@nixpkgs.nixlore.dev>
-References: <61161@nixpkgs.nixlore.dev> <61161.rc282280077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_{5_0,5_1,testing}: restore __kernel_fpu_{begin,restore} [19.03]
+Date: Thu, 09 May 2019 10:26:06 +0000
+Message-ID: <61187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61161#discussion_r282424986
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61187
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-> @@ -36,7 +40,8 @@ with luaPackages; stdenv.mkDerivation rec {
->                    xorg.libXau xorg.libXdmcp xorg.libxcb xorg.libxshmfence
->                    xorg.xcbutil xorg.xcbutilimage xorg.xcbutilkeysyms
->                    xorg.xcbutilrenderutil xorg.xcbutilwm libxkbcommon
-> -                  xcbutilxrm ];
-> +                  xcbutilxrm ]
-> +                  ++ stdenv.lib.optionals gtk3Support [ gtk3 atk ];
+###### Motivation for this change
 
-Thanks for the info, I will try and update this tonight.
+Backport of https://github.com/NixOS/nixpkgs/pull/61076
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61187
+base-commit: 8e99c9ebac2ed2ca8d45f6dd9dc19bec39513ce9
