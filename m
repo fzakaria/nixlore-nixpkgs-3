@@ -1,17 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] subversion: drop 1.8 / 1.9.9 -> 1.9.10 / 1.11.1 -> 1.12.0
-Date: Wed, 08 May 2019 23:57:16 +0000
-Message-ID: <61134.c490693321@nixpkgs.nixlore.dev>
-In-Reply-To: <61134@nixpkgs.nixlore.dev>
-References: <61134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added EnableTextMode Dwarf Fortress for playing CLI
+Date: Thu, 09 May 2019 00:03:13 +0000
+Message-ID: <61058.rc282298814@nixpkgs.nixlore.dev>
+In-Reply-To: <61058.patch.b7d6ccd8da81@nixpkgs.nixlore.dev>
+References: <61058@nixpkgs.nixlore.dev> <61058.patch.b7d6ccd8da81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61134#issuecomment-490693321
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61058#discussion_r282298814
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Getting a build error:
+> diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+> @@ -58,6 +59,10 @@ let
+>    '' + lib.optionalString enableTWBT ''
+>      substituteInPlace $out/data/init/init.txt \
+>        --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
+> +  '' + 
+> + lib.optionalString enableTextMode ''
 
-Same here, I think this was what the CPPFLAGS was fixing.  Regardless of the original purpose, restoring the `CPPFLAGS = [ "-P" ];` seems to fix building `subversionClient` here (as does disabling support for the python bindings).
+I feel like it would be more readable to merge these two lines (62 and 63). I would have it read something like:
+`'' + lib.optionalString enableTextMode ''`.
