@@ -1,22 +1,52 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
-Date: Thu, 09 May 2019 20:28:16 +0000
-Message-ID: <61048.c491053949@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2019 20:46:45 +0000
+Message-ID: <61048.c491059988@nixpkgs.nixlore.dev>
 In-Reply-To: <61048@nixpkgs.nixlore.dev>
 References: <61048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#issuecomment-491053949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#issuecomment-491059988
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace as far as I see I addressed all of the review comments except the one with the config file in`/etc`. I'm not sure that's the best solution there, do you have a suggestion?:)
+Also doing
+```diff
+diff --git a/pkgs/development/tools/parsing/byacc/default.nix b/pkgs/development/tools/parsing/byacc/default.nix
+index ba1b8f27e7c..fe8b903180e 100644
+--- a/pkgs/development/tools/parsing/byacc/default.nix
++++ b/pkgs/development/tools/parsing/byacc/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  configureFlags = [
++    "--program-transform-name='s,^,b,'"
++  ];
++
+   meta = with stdenv.lib; {
+     description = "Berkeley YACC";
+     homepage = https://invisible-island.net/byacc/byacc.html;
+diff --git a/pkgs/tools/security/zmap/default.nix b/pkgs/tools/security/zmap/default.nix
+index 9e509ed3d0e..03395cb492a 100644
+--- a/pkgs/tools/security/zmap/default.nix
++++ b/pkgs/tools/security/zmap/default.nix
+@@ -13,11 +13,6 @@ stdenv.mkDerivation rec {
+     sha256 = "0yaahaiawkjk020hvsb8pndbrk8k10wxkfba1irp12a4sj6rywcs";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace src/CMakeLists.txt \
+-      --replace "byacc" "yacc"
+-  '';
+-
+   cmakeFlags = [ "-DRESPECT_INSTALL_PREFIX_CONFIG=ON" ];
+   dontUseCmakeBuildDir = true;
+ 
+```
 
-@Ma27 You've addressed all the comments except  https://github.com/NixOS/nixpkgs/pull/61048#discussion_r282561240 https://github.com/NixOS/nixpkgs/pull/61048#discussion_r282652110
+fixed the issue with `byacc` not being found for me...
 
-I'm think platforms should represent what's supported upstream, `unix` I think, but we can mark it as broken on darwin since we won't be working for that.
-
-And for the config file situation, it depends on how it's intended to be used in NixOS.
-For example, it default reading the config from `/etc` and not the bundled one in the prefix is useful if there is a nixos module which just adds it to `environment.systemPackages` and uses `environment.etc` to link the config from within its output.
+##### not sure if there should be symlinks for backwards compat
