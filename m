@@ -1,17 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Thu, 09 May 2019 20:28:37 +0000
-Message-ID: <61202.c491054076@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 0.24.0 -> 0.25.1
+Date: Thu, 09 May 2019 20:29:09 +0000
+Message-ID: <61097.c491054254@nixpkgs.nixlore.dev>
+In-Reply-To: <61097@nixpkgs.nixlore.dev>
+References: <61097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491054076
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61097#issuecomment-491054254
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How will `glibc` provide that UTF-8 locale without referencing the `glibcLocale` files? My understanding is that those files are necessary at run-time, but `glibc` does not know their location.
-
-I don't think it's necessary for C.UTF-8. It's definitely necessary for en_US.UTF-8, but that is due to the US localizations. UTF-8 and C should be baked in to glibc.
+It could also have something to do with the `bazel_java_tools` artifact being out of date.
+Sadly, @groodt didn’t add a comment where he got the link to the tarball from when he added the artifact, and I have not the slightest idea where to search for it …
