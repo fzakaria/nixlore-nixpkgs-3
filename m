@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-allauth: 0.38.0 -> 0.39.1
-Date: Thu, 09 May 2019 03:09:14 +0000
-Message-ID: <60712.merged.1557371354@nixpkgs.nixlore.dev>
-In-Reply-To: <60712@nixpkgs.nixlore.dev>
-References: <60712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jo: 1.1 -> 1.2
+Date: Thu, 09 May 2019 03:17:30 +0000
+Message-ID: <61040.merged.1557371850@nixpkgs.nixlore.dev>
+In-Reply-To: <61040@nixpkgs.nixlore.dev>
+References: <61040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e80406d33ef0b1f0b387910f28fb43703fbc640.
+Merged into master as c955bdbbf347d9a8597021d1231142ef27d3c0b7.
