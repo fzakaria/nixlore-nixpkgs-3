@@ -1,17 +1,26 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arandr: 0.1.9 -> 0.1.10
-Date: Thu, 09 May 2019 06:24:22 +0000
-Message-ID: <60456.c490760508@nixpkgs.nixlore.dev>
-In-Reply-To: <60456@nixpkgs.nixlore.dev>
-References: <60456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
+Date: Thu, 09 May 2019 08:45:44 +0000
+Message-ID: <60422.rc282391261@nixpkgs.nixlore.dev>
+In-Reply-To: <60422.rc279574373@nixpkgs.nixlore.dev>
+References: <60422@nixpkgs.nixlore.dev> <60422.rc279574373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60456#issuecomment-490760508
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#discussion_r282391261
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtk3 and gobject-introspection need to be added to propagatedBuildInputs (or maybe nativeBuildInputs for gobject-introspection) and `GI_TYPELIB_PATH` needs to be set in the wrapper. See https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/rednotebook/default.nix for an example.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -75,9 +75,8 @@ addEntry() {
+>  
+>      copyToKernelsDir "$path/kernel"; kernel=$result
+>      copyToKernelsDir "$path/initrd"; initrd=$result
+> -    # XXX UGLY: maybe the system config should have a top-level "dtbs" entry?
+> -    dtbDir=$(readlink -m "$path/kernel/../dtbs")
+> -    if [ -d "$dtbDir" ]; then
+> +    dtbDir=$(readlink -m "$path/dtbs")
+> +    if [ -e "$dtbDir" ]; then
 
-Also, this package should probably be switched to using Python 3, since it is now supported.
+I've undone this change.
