@@ -1,16 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jo: 1.1 -> 1.2
-Date: Thu, 09 May 2019 03:17:36 +0000
-Message-ID: <61040.c490727604@nixpkgs.nixlore.dev>
-In-Reply-To: <61040@nixpkgs.nixlore.dev>
-References: <61040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.plotly: 3.7.1 -> 3.8.1
+Date: Thu, 09 May 2019 03:26:38 +0000
+Message-ID: <60727.merged.1557372398@nixpkgs.nixlore.dev>
+In-Reply-To: <60727@nixpkgs.nixlore.dev>
+References: <60727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61040#issuecomment-490727604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60727
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally on NixOS and darwin.
-Thanks!
+Merged into master as 5be0d1e57fe6cda3649d7eae448f3861f54412b4.
