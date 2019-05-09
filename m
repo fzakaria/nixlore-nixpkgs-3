@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
-Date: Thu, 09 May 2019 10:06:03 +0000
-Message-ID: <60943.c490842126@nixpkgs.nixlore.dev>
-In-Reply-To: <60943@nixpkgs.nixlore.dev>
-References: <60943@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 1548973 Hotfix (addons disabled due to expired intermediate certificate)
+Date: Thu, 09 May 2019 11:28:15 +0000
+Message-ID: <60916.c490865161@nixpkgs.nixlore.dev>
+In-Reply-To: <60916@nixpkgs.nixlore.dev>
+References: <60916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60943#issuecomment-490842126
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60916#issuecomment-490865161
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I definitely owe @ambrop72 a :beer: at NixCon ;-)
+It appears even fix for 52 ESR [is planned](https://blog.mozilla.org/addons/2019/05/04/update-regarding-add-ons-in-firefox/), though I still can't see a new 52.x release on the download site.
+
+> For users who cannot update to the latest version of Firefox or Firefox ESR, we plan to distribute an update that automatically applies the fix to versions 52 through 60.
