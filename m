@@ -1,50 +1,17 @@
-From: "Jorge Acereda" <jacereda@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] scopes: update to latest master, avoid tons of warnings on darwin
-Date: Thu, 09 May 2019 20:20:29 +0000
-Message-ID: <61209.patch.4c01df68b630@nixpkgs.nixlore.dev>
-In-Reply-To: <61209@nixpkgs.nixlore.dev>
-References: <61209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
+Date: Thu, 09 May 2019 20:28:37 +0000
+Message-ID: <61202.c491054076@nixpkgs.nixlore.dev>
+In-Reply-To: <61202@nixpkgs.nixlore.dev>
+References: <61202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209/commits/4c01df68b63092c655539d1642d90043ce8c9249
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491054076
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scopes/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> How will `glibc` provide that UTF-8 locale without referencing the `glibcLocale` files? My understanding is that those files are necessary at run-time, but `glibc` does not know their location.
 
-diff --git a/pkgs/development/compilers/scopes/default.nix b/pkgs/development/compilers/scopes/default.nix
-index 78b1fa4cb7b7..929300c6ceb3 100644
---- a/pkgs/development/compilers/scopes/default.nix
-+++ b/pkgs/development/compilers/scopes/default.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "scopes";
--  version = "unstable-2019-05-09";
-+  version = "unstable-2019-06-13";
- 
-   src = fetchFromBitbucket {
-     owner = "duangle";
-     repo = "scopes";
--    rev = "6f44049";
--    sha256 = "1dhvfyj2clkqj1mw83dfzwiqmarfsaj20znrrq6rl15882xw3y2r";
-+    rev = "bd29af1";
-+    sha256 = "0czhww3mpznapqv9y2sy3ilfzd7q9580scmlvdjz357fkvyr4pra";
-   };
- 
-   nativeBuildInputs = [ genie spirv-tools spirv-cross ];
-@@ -35,6 +35,10 @@ stdenv.mkDerivation rec {
-       };
-       inherit clang llvm clangh libch;
-     })
-+    (fetchpatch {
-+        url = https://bitbucket.org/jacereda/scopes/commits/94d8f2ac1f6c3415d6ae4e319cf7ea91378e25ee/raw;
-+        sha256 = "1ikimqz52ndf5gvby3s20z6ljvjg7cqz0f342cccwq16l3lyxnk5";
-+    })
-   ];
- 
-   makefile = "Makefile";
+I don't think it's necessary for C.UTF-8. It's definitely necessary for en_US.UTF-8, but that is due to the US localizations. UTF-8 and C should be baked in to glibc.
