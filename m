@@ -1,27 +1,30 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "TrevtheForthDev" <TrevtheForthDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: add a callStack2nix function
-Date: Thu, 09 May 2019 09:24:40 +0000
-Message-ID: <61067.rc282406062@nixpkgs.nixlore.dev>
-In-Reply-To: <61067.patch.2c40da741630@nixpkgs.nixlore.dev>
-References: <61067@nixpkgs.nixlore.dev> <61067.patch.2c40da741630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added EnableTextMode Dwarf Fortress for playing CLI
+Date: Thu, 09 May 2019 09:25:35 +0000
+Message-ID: <61058.rc282406458@nixpkgs.nixlore.dev>
+In-Reply-To: <61058.rc282298814@nixpkgs.nixlore.dev>
+References: <61058@nixpkgs.nixlore.dev> <61058.rc282298814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61067#discussion_r282406062
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61058#discussion_r282406458
+X-GitHub-Login: TrevtheForthDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -315,6 +315,245 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-> [...]
-> +    #
-> +    # For instance, with the PureScript example above, callStack2nix is
-> +    # convenient to use if you're working on a frontend project written in
-> +    # PureScript, and you need the PureScript compiler available in your
-> +    # environment.  However, callStack2nix should not be used if you want to
-> +    # hack on the PureScript compiler itself.
-> +    #
-> +    # TODO: Currently this doesn't work for stack.yaml files that have extra-deps
+> diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+> @@ -58,6 +59,10 @@ let
+>    '' + lib.optionalString enableTWBT ''
+>      substituteInPlace $out/data/init/init.txt \
+>        --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
+> +  '' + 
+> + lib.optionalString enableTextMode ''
 
-@cdepillabout what is the unfortunate interaction? I'd be interested to using your work but need to address this restriction :)
+Will do that if I add or edit anything again. Text mode was a bit important for me as I can SSH into it from my phone now.
+"Pffft. Linux, you say? Grow a beard and enable the ncurses console mode, you GUI ne'er-do-well.
+
+```cp init.txt backup.txt && sed 's/PRINT_MODE:.*\]/PRINT_MODE:TEXT\]/' backup.txt > init.txt```
+
+I tell you true: mortal jaws slack — and maidens' underthings do drop — to see a proper /dev/tty1 fortress, fully realized and wrapped in visual mystery. Stonesense... that will earn you naught but the scorn of men.
+"
+(Warning, this doesn't work on NixOS as init.txt is read only)
