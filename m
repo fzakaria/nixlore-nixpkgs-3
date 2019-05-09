@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds pkgsCross.gnu32 and pkgsCross.gnu64 platforms
-Date: Thu, 09 May 2019 23:17:23 +0000
-Message-ID: <61038.c491100361@nixpkgs.nixlore.dev>
-In-Reply-To: <61038@nixpkgs.nixlore.dev>
-References: <61038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtmidi: 2.1.1 -> 4.0.0
+Date: Thu, 09 May 2019 23:43:02 +0000
+Message-ID: <60773.merged.1557445382@nixpkgs.nixlore.dev>
+In-Reply-To: <60773@nixpkgs.nixlore.dev>
+References: <60773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61038#issuecomment-491100361
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60773
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For successful cross compiling, one of the firsthings that needs to be fixed is binutils, which currently does't compile on Darwin, so this MR alone does not help yet.
-
-This already helps for other use cases like cross compiling x86_64 from arm. Big thumbs up from me.
+Merged into master as 0c510db2d7a399f2e606901a9ddcb59ea2de9231.
