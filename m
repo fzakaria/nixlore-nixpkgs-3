@@ -1,33 +1,43 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] androidenv: add more context to os not found error
-Date: Thu, 09 May 2019 01:52:36 +0000
-Message-ID: <61168.patch.4acc4348476f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] mesa: use platforms instead of throw
+Date: Thu, 09 May 2019 01:52:37 +0000
+Message-ID: <61168.patch.922589053724@nixpkgs.nixlore.dev>
 In-Reply-To: <61168@nixpkgs.nixlore.dev>
 References: <61168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61168/commits/4acc4348476faf5f9c93429e561c3d99024239d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61168/commits/922589053724885437b2c75257ab36383f95c378
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don’t have android sdk available for aarch64, so this error happens
-a lot. Adding some context on what is going on makes this clearer.
+mesaPlatforms can be used in the platforms attr.
 ---
- pkgs/development/mobile/androidenv/compose-android-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/mesa/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-index 935a4a4f2fbb..40b2ed775cd5 100644
---- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
-+++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-@@ -26,7 +26,7 @@ let
-   # Determine the Android os identifier from Nix's system identifier
-   os = if stdenv.system == "x86_64-linux" then "linux"
-     else if stdenv.system == "x86_64-darwin" then "macosx"
--    else throw "No tarballs found for system architecture: ${stdenv.system}";
-+    else throw "No Android SDK tarballs are available for system architecture: ${stdenv.system}";
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index c9ce97849e1a..05c5116a01d5 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -25,10 +25,6 @@
  
-   # Generated Nix packages
-   packages = import ./generated/packages.nix {
+ with stdenv.lib;
+ 
+-if ! elem stdenv.hostPlatform.system platforms.mesaPlatforms then
+-  throw "unsupported platform for Mesa"
+-else
+-
+ let
+   defaultGalliumDrivers =
+     optionals (elem "drm" eglPlatforms)
+@@ -273,7 +269,7 @@ let self = stdenv.mkDerivation {
+     description = "An open source implementation of OpenGL";
+     homepage = https://www.mesa3d.org/;
+     license = licenses.mit; # X11 variant, in most files
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.mesaPlatforms;
+     maintainers = with maintainers; [ vcunat ];
+   };
+ };
