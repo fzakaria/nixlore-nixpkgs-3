@@ -1,29 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firejail drops OpenGL support
-Date: Thu, 09 May 2019 01:37:53 +0000
-Message-ID: <55191.c490710342@nixpkgs.nixlore.dev>
-In-Reply-To: <55191@nixpkgs.nixlore.dev>
-References: <55191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg-full: nvenc doesn't imply nonfree licensing
+Date: Thu, 09 May 2019 17:42:00 +0000
+Message-ID: <55442.c490999119@nixpkgs.nixlore.dev>
+In-Reply-To: <55442@nixpkgs.nixlore.dev>
+References: <55442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55191#issuecomment-490710342
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55442#issuecomment-490999119
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing in LD_LIBRARY_PATH seems to work around the problem as indicated by OP here https://github.com/netblue30/firejail/issues/2351
-
-Workarounds:
-
-glxgears:
-```sh
-$ firejail --env=LD_LIBRARY_PATH="$LD_LIBRARY_PATH" glxgears
-```
-And firefox in wrappedBinaries:
-
-```nix
-{
-  programs.firejail.wrappedBinaries.firefox = "--env=LD_LIBRARY_PATH=\\$LD_LIBRARY_PATH ${lib.getBin pkgs.firefox}/bin/firefox";
-}
-```
+Not so fast, please reopen. `nvidia-video-sdk` isn't needed at all.
