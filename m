@@ -1,37 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/system-path.nix: add 3 to every priority
-Date: Thu, 09 May 2019 07:38:51 +0000
-Message-ID: <61180.patch.f8fec014f6c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] systemd: lower priority to solve collisions with openresolv
+Date: Thu, 09 May 2019 07:38:52 +0000
+Message-ID: <61180.patch.513d0fc059b2@nixpkgs.nixlore.dev>
 In-Reply-To: <61180@nixpkgs.nixlore.dev>
 References: <61180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61180/commits/f8fec014f6c087811bdd15772047cc71b3c76c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61180/commits/513d0fc059b2e1c5ee5e353973f726a0fd80ed60
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can’t use lowPrio here because it erases the differences in
-priority of the packages by setting it to a constant value. see this
-comment for info:
-
-https://github.com/NixOS/nixpkgs/issues/55886#issuecomment-464766877
-(cherry picked from commit 6fc5ce2c4f765ce8edb4368557884ba1d7e2c53e)
+(cherry picked from commit d16a24379a6132be26f4443ba911d5e5d9dfc002)
 ---
- nixos/modules/config/system-path.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index 7a65e44e828d..fae2fc740082 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -7,7 +7,7 @@ with lib;
- 
- let
- 
--  requiredPackages = map lib.lowPrio
-+  requiredPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
-     [ config.nix.package
-       pkgs.acl
-       pkgs.attr
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index d54972c055be..3edcb92877ac 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -220,6 +220,7 @@ in stdenv.mkDerivation rec {
+     description = "A system and service manager for Linux";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
++    priority = 10;
+     maintainers = [ maintainers.eelco ];
+   };
+ }
