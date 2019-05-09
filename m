@@ -1,35 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform_0_12: 0.12.0-beta1 -> 0.12.0-rc1
-Date: Thu, 09 May 2019 19:26:56 +0000
-Message-ID: <61207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform_0_12: 0.12.0-beta1 -> 0.12.0-rc1
+Date: Thu, 09 May 2019 19:26:57 +0000
+Message-ID: <61207.patch.e3960364a54a@nixpkgs.nixlore.dev>
+In-Reply-To: <61207@nixpkgs.nixlore.dev>
+References: <61207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61207/commits/e3960364a54a89596e9759499ff21b5d2d78611e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61207
-base-commit: aab399114f464c24938cb8e6e4d93d5246bbd3f1
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index fad4a1d06521..3c4e58098c76 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -97,8 +97,8 @@ in rec {
+   terraform_0_11-full = terraform_0_11.full;
+ 
+   terraform_0_12 = pluggable (generic {
+-    version = "0.12.0-beta1";
+-    sha256 = "0djakf2agbhpfqis4x0lf2i8s1ahvrdyfkcgr6lzp0nsks652rcm";
++    version = "0.12.0-rc1";
++    sha256 = "1ap1q5bixkzshnwy8xyfh768qwg3y4pcjzaiajzn2icjf4ay5nqm";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
