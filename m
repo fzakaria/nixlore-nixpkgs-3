@@ -1,33 +1,31 @@
-From: "troydm" <d.geurkov@gmail.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtl8192eu: update at 4.4.1
-Date: Thu, 09 May 2019 16:22:56 +0000
-Message-ID: <61195.patch.9a49a8ba91be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtl8192eu: set version to 4.4.1.20190319
+Date: Thu, 09 May 2019 16:22:57 +0000
+Message-ID: <61195.patch.3f1bdf8339dd@nixpkgs.nixlore.dev>
 In-Reply-To: <61195@nixpkgs.nixlore.dev>
 References: <61195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61195/commits/9a49a8ba91bea8fe0b030408a96ab7e50663847b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61195/commits/3f1bdf8339dd72c09121d45219923945e2b70d50
 X-GitHub-Login: troydm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8192eu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/rtl8192eu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/rtl8192eu/default.nix b/pkgs/os-specific/linux/rtl8192eu/default.nix
-index 52542aabfded..b923eca989a5 100644
+index b923eca989a5..57544659e868 100644
 --- a/pkgs/os-specific/linux/rtl8192eu/default.nix
 +++ b/pkgs/os-specific/linux/rtl8192eu/default.nix
-@@ -11,8 +11,8 @@ in stdenv.mkDerivation rec {
+@@ -6,7 +6,7 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
+ 
+ in stdenv.mkDerivation rec {
+   name = "rtl8192eu-${kernel.version}-${version}";
+-  version = "4.4.1";
++  version = "4.4.1.20190319";
+ 
    src = fetchFromGitHub {
      owner = "Mange";
-     repo = "rtl8192eu-linux-driver";
--    rev = "4094004";
--    sha256 = "0rgcsp8bd5i5ik9b35qipdhq0xd8pva8kdijixxfaxm4vw6kbrvr";
-+    rev = "0a7199b";
-+    sha256 = "0xxb8z7fd997ny53bgmf95hyqsmwjplbj6fry0rf65k9x9nggx71";
-   };
- 
-   hardeningDisable = [ "pic" ];
