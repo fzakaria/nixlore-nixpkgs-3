@@ -1,27 +1,18 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mupdf: 1.14.0 -> 1.15.0
-Date: Thu, 09 May 2019 21:49:06 +0000
-Message-ID: <61196.rc282679158@nixpkgs.nixlore.dev>
-In-Reply-To: <61196.patch.e6a7b7f0d572@nixpkgs.nixlore.dev>
-References: <61196@nixpkgs.nixlore.dev> <61196.patch.e6a7b7f0d572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 0.24.0 -> 0.25.1
+Date: Thu, 09 May 2019 21:50:57 +0000
+Message-ID: <61097.c491081558@nixpkgs.nixlore.dev>
+In-Reply-To: <61097@nixpkgs.nixlore.dev>
+References: <61097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61196#discussion_r282679158
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61097#issuecomment-491081558
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-> @@ -14,24 +14,17 @@ let
-> [...]
-> -      {
-> -          name = "CVE-2018-18662";
-> -          url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=164ddc22ee0d5b63a81d5148f44c37dd132a9356";
-> -          sha256 = "1jkzh20n3b854871h86cy5y7fvy0d5wyqy51b3fg6gj3a0jqpzzd";
-> -      }
-> -    )]
-> -    ++ stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
-> +    stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
+> Sadly, @groodt didn’t add a comment where he got the link to the tarball from when he added the artifact, and I have not the slightest idea where to search for it …
 
-Checked the makefile and this patch is still valid & needed for 1.15
+During `postInstall`, it attempts to run some test builds using the `WORKSPACE`. For `0.24.1` which I helped with, it's here:
+https://github.com/bazelbuild/bazel/blob/f092ec388a4b58788285b928c86f0f81561d4be4/WORKSPACE#L120
