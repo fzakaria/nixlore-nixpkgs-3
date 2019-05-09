@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] release-cross.nix changes/fixes
-Date: Thu, 09 May 2019 04:24:01 +0000
-Message-ID: <61168.r235393814@nixpkgs.nixlore.dev>
-In-Reply-To: <61168@nixpkgs.nixlore.dev>
-References: <61168@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_perl-libwww:_don=E2=80=99t_check_on_darwin?=
+Date: Thu, 09 May 2019 04:34:49 +0000
+Message-ID: <61170.merged.1557376489@nixpkgs.nixlore.dev>
+In-Reply-To: <61170@nixpkgs.nixlore.dev>
+References: <61170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61168#pullrequestreview-235393814
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61170
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into master as 475b4d1d42e72e46c3c829c3290a5f646bb2fc83.
