@@ -1,37 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] osinfo-db-tools: 1.4.0 -> 1.5.0
-Date: Thu, 09 May 2019 17:37:36 +0000
-Message-ID: <61200.patch.a05e340120cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] osinfo-db: 20190301 -> 20190504
+Date: Thu, 09 May 2019 17:37:37 +0000
+Message-ID: <61200.patch.a939d063e2ac@nixpkgs.nixlore.dev>
 In-Reply-To: <61200@nixpkgs.nixlore.dev>
 References: <61200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61200/commits/a05e340120cd22e8615e1076719a3872456c71ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61200/commits/a939d063e2accd67b83bedd3339d5d0f13ac8a53
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.redhat.com/archives/libosinfo/2019-May/msg00095.html
+https://gitlab.com/libosinfo/osinfo-db/tags
 ---
- pkgs/tools/misc/osinfo-db-tools/default.nix | 4 ++--
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
-index bd7b036a65a1..9b45680ffca2 100644
---- a/pkgs/tools/misc/osinfo-db-tools/default.nix
-+++ b/pkgs/tools/misc/osinfo-db-tools/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index 4e6a5bde55d8..0cb3ae5136f4 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "osinfo-db-tools";
--  version = "1.4.0";
-+  version = "1.5.0";
+   pname = "osinfo-db";
+-  version = "20190301";
++  version = "20190504";
  
    src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.gz";
--    sha256 = "08zpjq1g27n6wmmqwxws95w045warhg9bxcv1phvkdcrddf15q3y";
-+    sha256 = "1pihjwajmahldxi3isnq6wcsbwj0hsnq8z5kp3w4j615ygrn0cgl";
+     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
+-    sha256 = "1rjqizsglgdcjxi7kpbwm26krdkrlxacinjp9684sfzhqwdqi4as";
++    sha256 = "1yik26gbm3y3wviyabfpyx7pnqx72z5j7267hdgfscdvrwwmyi5z";
    };
  
-   nativeBuildInputs = [ pkgconfig intltool ];
+   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
