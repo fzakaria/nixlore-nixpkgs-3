@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add ruby.withPackages
+Subject: Re: [PATCH 0/1] public-sans: 1.002 -> 1.003
 Date: Thu, 09 May 2019 18:32:16 +0000
-Message-ID: <61114.c491016601@nixpkgs.nixlore.dev>
-In-Reply-To: <61114@nixpkgs.nixlore.dev>
-References: <61114@nixpkgs.nixlore.dev>
+Message-ID: <61198.r235754090@nixpkgs.nixlore.dev>
+In-Reply-To: <61198@nixpkgs.nixlore.dev>
+References: <61198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61114#issuecomment-491016601
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61198#pullrequestreview-235754090
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/what-are-your-goals-for-19-09/2875/5
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
