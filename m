@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_{5_0,5_1,testing}: restore __kernel_fpu_{begin,restore} [19.03]
-Date: Thu, 09 May 2019 10:36:51 +0000
-Message-ID: <61187.c490851078@nixpkgs.nixlore.dev>
-In-Reply-To: <61187@nixpkgs.nixlore.dev>
-References: <61187@nixpkgs.nixlore.dev>
+Subject: Re: Package request: volt
+Date: Thu, 09 May 2019 11:05:31 +0000
+Message-ID: <61178.c490858913@nixpkgs.nixlore.dev>
+In-Reply-To: <61178@nixpkgs.nixlore.dev>
+References: <61178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61187#issuecomment-490851078
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61178#issuecomment-490858913
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently building all three kernels...
+Have you tried running it under `gdb` to see if it spits out errors?
