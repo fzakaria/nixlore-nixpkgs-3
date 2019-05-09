@@ -1,43 +1,126 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Thu, 09 May 2019 17:48:43 +0000
-Message-ID: <61202.patch.265e0779cead@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_treewide:_don=E2=80=99t_assume_we=E2=80=99re_all_am?= =?utf-8?q?ericans?=
+Date: Thu, 09 May 2019 17:48:44 +0000
+Message-ID: <61202.patch.e05d59a1bc89@nixpkgs.nixlore.dev>
 In-Reply-To: <61202@nixpkgs.nixlore.dev>
 References: <61202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202/commits/265e0779ceadc265f22463ac01386883e2f905ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202/commits/e05d59a1bc89316eb3f0a15a8a25690d2fb31b20
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the default builder to use utf-8 encoding. Previously,
-when LANG and LC_ALL was left unset, glibc would default to “C”. This
-is not good in many.
+A couple of places set LANG=“en_US.UTF-8” to get unicode working in
+the Nix builder. This is very very bad! Not everyone who uses Nix
+lives in the U.S. and is an English speaker. Instead we should use the
+“C.UTF-8”, which is an UTF-8 capable version of the unlocalized C
+locale. Please use this one!
 
-As a result of this, I think we can get rid of a lot of uses of LC_ALL
-in Nixpkgs, where utf-8 was needed. These can be found by grepping
-for:
-
-  (?:LC_ALL|LANG) *= *["']?(?:en_US|C)\.UTF-8["']?
+The previous commit makes Glibc fall back to this locale when LANG is
+unset. This is in line with the Musl behavior. As a result, the Nix
+builder is made UTF-8 capable without any LOCALE_ARCHIVE or LANG hacks.
 ---
- pkgs/development/libraries/glibc/common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/build-support/agda/default.nix                      | 6 ------
+ pkgs/build-support/release/maven-build.nix               | 2 --
+ pkgs/development/haskell-modules/generic-builder.nix     | 5 +----
+ pkgs/development/haskell-modules/make-package-set.nix    | 4 ----
+ pkgs/development/interpreters/elixir/generic-builder.nix | 3 ---
+ 5 files changed, 1 insertion(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 33c8e5076daa..7c4cda032e81 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -92,6 +92,11 @@ stdenv.mkDerivation ({
-         url = "https://salsa.debian.org/glibc-team/glibc/raw/49767c9f7de4828220b691b29de0baf60d8a54ec/debian/patches/localedata/locale-C.diff";
-         sha256 = "0irj60hs2i91ilwg5w7sqrxb695c93xg0ik7yhhq9irprd7fidn4";
-       })
-+      (fetchurl {
-+        url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=874160;filename=0001-Default-to-C.UTF-8-on-setlocale-.-if-no-env-vars-are.patch;msg=5";
-+        name = "0001-Default-to-C.UTF-8-on-setlocale-.-if-no-env-vars-are.patch";
-+        sha256 = "05wnpib83ggqnr1c85ajrak00478hwalrb3q7pgnxlzs0axw2iyk";
-+      })
-     ]
-     ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch
-     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
+diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+index 16fe748c3e5c..209dfd678550 100644
+--- a/pkgs/build-support/agda/default.nix
++++ b/pkgs/build-support/agda/default.nix
+@@ -24,12 +24,6 @@ let
+       self.buildDepends;
+     buildDependsAgdaShareAgda = map (x: x + "/share/agda") self.buildDependsAgda;
+ 
+-    # Not much choice here ;)
+-    LANG = "en_US.UTF-8";
+-    LOCALE_ARCHIVE = stdenv.lib.optionalString
+-      stdenv.isLinux
+-      "${glibcLocales}/lib/locale/locale-archive";
+-
+     everythingFile = "Everything.agda";
+ 
+     propagatedBuildInputs = self.buildDependsAgda;
+diff --git a/pkgs/build-support/release/maven-build.nix b/pkgs/build-support/release/maven-build.nix
+index f7ea07baccbe..4999ce86683e 100644
+--- a/pkgs/build-support/release/maven-build.nix
++++ b/pkgs/build-support/release/maven-build.nix
+@@ -23,8 +23,6 @@ stdenv.mkDerivation ( rec {
+     runHook preSetupPhase
+ 
+     mkdir -p $out/nix-support
+-    export LANG="en_US.UTF-8"
+-    export LOCALE_ARCHIVE=$glibcLocales/lib/locale/locale-archive
+     export M2_REPO=$TMPDIR/repository
+ 
+     runHook postSetupPhase
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 87d3b5ae496c..6a750175cb43 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -6,7 +6,7 @@ let
+   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+   inherit (buildPackages)
+     fetchurl removeReferencesTo
+-    pkgconfig coreutils gnugrep gnused glibcLocales;
++    pkgconfig coreutils gnugrep gnused;
+ in
+ 
+ { pname
+@@ -262,8 +262,6 @@ stdenv.mkDerivation ({
+   buildInputs = otherBuildInputs ++ optionals (!isLibrary) propagatedBuildInputs;
+   propagatedBuildInputs = optionals isLibrary propagatedBuildInputs;
+ 
+-  LANG = "en_US.UTF-8";         # GHC needs the locale configured during the Haddock phase.
+-
+   prePatch = optionalString (editedCabalFile != null) ''
+     echo "Replace Cabal file with edited version from ${newCabalFileUrl}."
+     cp ${newCabalFile} ${pname}.cabal
+@@ -513,6 +511,5 @@ stdenv.mkDerivation ({
+ // optionalAttrs (postFixup != "")      { inherit postFixup; }
+ // optionalAttrs (dontStrip)            { inherit dontStrip; }
+ // optionalAttrs (hardeningDisable != []) { inherit hardeningDisable; }
+-// optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+ )
+ )
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index a4c040673487..8fb12caf2f86 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -128,8 +128,6 @@ let
+       preferLocalBuild = true;
+       allowSubstitutes = false;
+       phases = ["installPhase"];
+-      LANG = "en_US.UTF-8";
+-      LOCALE_ARCHIVE = pkgs.lib.optionalString (buildPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+       installPhase = ''
+         export HOME="$TMP"
+         mkdir -p "$out"
+@@ -311,8 +309,6 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+         nativeBuildInputs = [ ghcEnv ] ++ nativeBuildInputs ++ mkDrvArgs.nativeBuildInputs or [];
+         phases = ["installPhase"];
+         installPhase = "echo $nativeBuildInputs $buildInputs > $out";
+-        LANG = "en_US.UTF-8";
+-        LOCALE_ARCHIVE = pkgs.lib.optionalString (stdenv.hostPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+         "NIX_${ghcCommandCaps}" = "${ghcEnv}/bin/${ghcCommand}";
+         "NIX_${ghcCommandCaps}PKG" = "${ghcEnv}/bin/${ghcCommand}-pkg";
+         # TODO: is this still valid?
+diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+index b7e98af21097..5c1eae1ae2d4 100644
+--- a/pkgs/development/interpreters/elixir/generic-builder.nix
++++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+@@ -22,9 +22,6 @@ in
+ 
+     buildInputs = [ erlang rebar makeWrapper ];
+ 
+-    LANG = "C.UTF-8";
+-    LC_TYPE = "C.UTF-8";
+-
+     setupHook = ./setup-hook.sh;
+ 
+     inherit debugInfo;
