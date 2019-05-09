@@ -1,31 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
-Date: Thu, 09 May 2019 20:27:19 +0000
-Message-ID: <61048.rc282652110@nixpkgs.nixlore.dev>
-In-Reply-To: <61048.patch.ecafe8a7afe8@nixpkgs.nixlore.dev>
-References: <61048@nixpkgs.nixlore.dev> <61048.patch.ecafe8a7afe8@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2019 20:28:16 +0000
+Message-ID: <61048.c491053949@nixpkgs.nixlore.dev>
+In-Reply-To: <61048@nixpkgs.nixlore.dev>
+References: <61048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#discussion_r282652110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#issuecomment-491053949
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/zmap/default.nix b/pkgs/tools/security/zmap/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  buildInputs = [ libjson json_c gmp libpcap ];
-> +
-> +  outputs = [ "out" "man" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://zmap.io/;
-> +    license = licenses.asl20;
-> +    description = "Fast single packet network scanner designed for Internet-wide network surveys.";
+> @worldofpeace as far as I see I addressed all of the review comments except the one with the config file in`/etc`. I'm not sure that's the best solution there, do you have a suggestion?:)
 
-```suggestion
-    description = "Fast single packet network scanner designed for Internet-wide network surveys";
-```
+@Ma27 You've addressed all the comments except  https://github.com/NixOS/nixpkgs/pull/61048#discussion_r282561240 https://github.com/NixOS/nixpkgs/pull/61048#discussion_r282652110
 
-No periods at the end of `description`
+I'm think platforms should represent what's supported upstream, `unix` I think, but we can mark it as broken on darwin since we won't be working for that.
+
+And for the config file situation, it depends on how it's intended to be used in NixOS.
+For example, it default reading the config from `/etc` and not the bundled one in the prefix is useful if there is a nixos module which just adds it to `environment.systemPackages` and uses `environment.etc` to link the config from within its output.
