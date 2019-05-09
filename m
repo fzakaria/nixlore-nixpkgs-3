@@ -1,40 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pantheon: suspend message has random icon
-Date: Thu, 09 May 2019 09:18:33 +0000
-Message-ID: <61184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: add a callStack2nix function
+Date: Thu, 09 May 2019 09:24:40 +0000
+Message-ID: <61067.rc282406062@nixpkgs.nixlore.dev>
+In-Reply-To: <61067.patch.2c40da741630@nixpkgs.nixlore.dev>
+References: <61067@nixpkgs.nixlore.dev> <61067.patch.2c40da741630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61184
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61067#discussion_r282406062
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -315,6 +315,245 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+> [...]
+> +    #
+> +    # For instance, with the PureScript example above, callStack2nix is
+> +    # convenient to use if you're working on a frontend project written in
+> +    # PureScript, and you need the PureScript compiler available in your
+> +    # environment.  However, callStack2nix should not be used if you want to
+> +    # hack on the PureScript compiler itself.
+> +    #
+> +    # TODO: Currently this doesn't work for stack.yaml files that have extra-deps
 
-![Screenshot from 2019-05-09 11-10-59](https://user-images.githubusercontent.com/91113/57441962-44915680-724b-11e9-8ee4-e36eea0c8cfe.png)
-
-I had an AppImage of [Pathephone](https://pathephone.github.io/) and added it to the menu. Then i removed the AppImage file but don't know how to remove the menu entry. In Pantheon, the icon of Pathephone is used in this suspend message, what makes no sense.
-
-On my other notebook, the icon of Signal is used.
-
-![Screenshot from 2019-05-09 21-39-00](https://user-images.githubusercontent.com/91113/57481730-0d4e9400-72a3-11e9-8622-24eeae59c877.png)
-
-cc @worldofpeace 
-
-### Steps to reproduce
-
-0. wait for the message to show up
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.40, NixOS, 19.03.172496.3e7300cf049 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172496.3e7300cf049, nixos-hardware, nixos-unstable-19.09pre178795.2ec5e9595be"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61184
+@cdepillabout what is the unfortunate interaction? I'd be interested to using your work but need to address this restriction :)
