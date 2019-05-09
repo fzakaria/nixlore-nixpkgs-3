@@ -1,15 +1,35 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kernel config: use PREEMPT_VOLUNTARY
-Date: Thu, 09 May 2019 22:30:34 +0000
-Message-ID: <61162.c491091017@nixpkgs.nixlore.dev>
-In-Reply-To: <61162@nixpkgs.nixlore.dev>
-References: <61162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arandr: 0.1.9 -> 0.1.10
+Date: Thu, 09 May 2019 22:35:58 +0000
+Message-ID: <61216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61162#issuecomment-491091017
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61216
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Ah yes, this needs #61181 as well for it to actually fix the spl build.~ #61181 is now merged
+###### Motivation for this change
+
+Closes #60456 - this PR does the version bump but we also need to add some deps and switch python version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61216
+base-commit: 0d2ac1ee2f012d9b6827b87c7d75b25ac42e3197
