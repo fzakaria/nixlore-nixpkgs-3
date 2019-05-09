@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alkimia: 7.0.1 -> 8.0.1, new url
-Date: Thu, 09 May 2019 18:48:06 +0000
-Message-ID: <60041.c491022124@nixpkgs.nixlore.dev>
-In-Reply-To: <60041@nixpkgs.nixlore.dev>
-References: <60041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: 0.0.20190123 -> 0.0.20190406 [backport 19.03]
+Date: Thu, 09 May 2019 20:12:29 +0000
+Message-ID: <59762.c491048662@nixpkgs.nixlore.dev>
+In-Reply-To: <59762@nixpkgs.nixlore.dev>
+References: <59762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60041#issuecomment-491022124
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59762#issuecomment-491048662
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding QtWebKit -> #53079
+Successfully compiles and tests are working.
