@@ -1,36 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libosinfo: pname
-Date: Thu, 09 May 2019 17:37:35 +0000
-Message-ID: <61200.patch.430b24a3866c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] osinfo-db-tools: 1.4.0 -> 1.5.0
+Date: Thu, 09 May 2019 17:37:36 +0000
+Message-ID: <61200.patch.a05e340120cd@nixpkgs.nixlore.dev>
 In-Reply-To: <61200@nixpkgs.nixlore.dev>
 References: <61200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61200/commits/430b24a3866c636ee02f4873516389454198570c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61200/commits/a05e340120cd22e8615e1076719a3872456c71ff
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.redhat.com/archives/libosinfo/2019-May/msg00095.html
 ---
- pkgs/development/libraries/libosinfo/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/osinfo-db-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-index d243b7d1e9f1..9efeb0f678e0 100644
---- a/pkgs/development/libraries/libosinfo/default.nix
-+++ b/pkgs/development/libraries/libosinfo/default.nix
-@@ -3,10 +3,11 @@
- }:
+diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
+index bd7b036a65a1..9b45680ffca2 100644
+--- a/pkgs/tools/misc/osinfo-db-tools/default.nix
++++ b/pkgs/tools/misc/osinfo-db-tools/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
--  name = "libosinfo-1.5.0";
-+  pname = "libosinfo";
+   pname = "osinfo-db-tools";
+-  version = "1.4.0";
 +  version = "1.5.0";
  
    src = fetchurl {
--    url = "https://releases.pagure.org/libosinfo/${name}.tar.gz";
-+    url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.gz";
-     sha256 = "12b0xj9fz9q91d1pz9xm6aqap5k1ip0m9m3qvqmwjy1lk1kjasdz";
+     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.gz";
+-    sha256 = "08zpjq1g27n6wmmqwxws95w045warhg9bxcv1phvkdcrddf15q3y";
++    sha256 = "1pihjwajmahldxi3isnq6wcsbwj0hsnq8z5kp3w4j615ygrn0cgl";
    };
  
+   nativeBuildInputs = [ pkgconfig intltool ];
