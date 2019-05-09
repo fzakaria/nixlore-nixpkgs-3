@@ -1,41 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_{5_1,testing}: enable kernel fpu functions
-Date: Thu, 09 May 2019 10:26:08 +0000
-Message-ID: <61187.patch.797a946613f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_{5_0,5_1,testing}: restore __kernel_fpu_{begin,restore} [19.03]
+Date: Thu, 09 May 2019 10:36:51 +0000
+Message-ID: <61187.c490851078@nixpkgs.nixlore.dev>
 In-Reply-To: <61187@nixpkgs.nixlore.dev>
 References: <61187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61187/commits/797a946613f05acadd8c2a04abe8a609c34710ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61187#issuecomment-490851078
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same motivation as in 7b77c27caa8617c82df5c5af6b9ce6ae010d7f9a
-
-(cherry picked from commit 8e1852ac7e7827f740555f669b1551f814f3b2cc)
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 663b30538cf4..276c12784d73 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14725,6 +14725,7 @@ in
-     kernelPatches =
-       [ kernelPatches.bridge_stp_helper
-         kernelPatches.modinst_arg_list_too_long
-+        kernelPatches.export_kernel_fpu_functions
-       ];
-   };
- 
-@@ -14732,6 +14733,7 @@ in
-     kernelPatches = [
-       kernelPatches.bridge_stp_helper
-       kernelPatches.modinst_arg_list_too_long
-+      kernelPatches.export_kernel_fpu_functions
-     ];
-   };
- 
+Currently building all three kernels...
