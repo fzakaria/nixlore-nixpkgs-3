@@ -1,38 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: 2019-04-04 -> 2019-05-08
-Date: Thu, 09 May 2019 02:07:31 +0000
-Message-ID: <61171.patch.09c7ba418338@nixpkgs.nixlore.dev>
-In-Reply-To: <61171@nixpkgs.nixlore.dev>
-References: <61171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [wip] cctools: 895 -> 921
+Date: Thu, 09 May 2019 02:46:15 +0000
+Message-ID: <61172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61171/commits/09c7ba418338752dc75a8fafbe50338a7e6e6fe1
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61172
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index c33ae4e8304a..72e514fff6b0 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -3,12 +3,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bcachefs-tools";
--  version = "2019-04-04";
-+  version = "2019-05-08";
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
--    rev = "d13bbb2955f899f10be4ab315ad229d2951fdcda";
--    sha256 = "0cjy12qjd572sbg8h4i18fn001p6a6ahc4ljwids58nv83q99ll3";
-+    rev = "93bdfcb2105afe7a45d512984b855ce97937cfc1";
-+    sha256 = "125kjf66h9m31xvsanail1i10h4xld4fpv9gs9liqq91hdh0myyj";
-   };
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61172
+base-commit: 60a897d4c7f1d38ee2cf1cab00ad01de6ad9c0e9
