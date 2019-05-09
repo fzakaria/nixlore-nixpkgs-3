@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Thu, 09 May 2019 17:58:06 +0000
-Message-ID: <61202.c491004577@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.11.6 -> 1.11.10, 1.12.1 -> 1.12.5
+Date: Thu, 09 May 2019 18:10:36 +0000
+Message-ID: <61197.c491008894@nixpkgs.nixlore.dev>
+In-Reply-To: <61197@nixpkgs.nixlore.dev>
+References: <61197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491004577
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61197#issuecomment-491008894
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this is what musl already does:
+>  you already opened #61127 yesterday
 
-https://wiki.musl-libc.org/functional-differences-from-glibc.html#Default-locale
+LOL oh man, that's a new one.
+
+Closing, and will rebase that one to staging :+1:
