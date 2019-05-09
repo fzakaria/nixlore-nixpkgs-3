@@ -1,52 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
-Date: Thu, 09 May 2019 20:46:45 +0000
-Message-ID: <61048.c491059988@nixpkgs.nixlore.dev>
-In-Reply-To: <61048@nixpkgs.nixlore.dev>
-References: <61048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
+Date: Thu, 09 May 2019 21:57:08 +0000
+Message-ID: <60943.c491083141@nixpkgs.nixlore.dev>
+In-Reply-To: <60943@nixpkgs.nixlore.dev>
+References: <60943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#issuecomment-491059988
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60943#issuecomment-491083141
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also doing
-```diff
-diff --git a/pkgs/development/tools/parsing/byacc/default.nix b/pkgs/development/tools/parsing/byacc/default.nix
-index ba1b8f27e7c..fe8b903180e 100644
---- a/pkgs/development/tools/parsing/byacc/default.nix
-+++ b/pkgs/development/tools/parsing/byacc/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  configureFlags = [
-+    "--program-transform-name='s,^,b,'"
-+  ];
-+
-   meta = with stdenv.lib; {
-     description = "Berkeley YACC";
-     homepage = https://invisible-island.net/byacc/byacc.html;
-diff --git a/pkgs/tools/security/zmap/default.nix b/pkgs/tools/security/zmap/default.nix
-index 9e509ed3d0e..03395cb492a 100644
---- a/pkgs/tools/security/zmap/default.nix
-+++ b/pkgs/tools/security/zmap/default.nix
-@@ -13,11 +13,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0yaahaiawkjk020hvsb8pndbrk8k10wxkfba1irp12a4sj6rywcs";
-   };
- 
--  postPatch = ''
--    substituteInPlace src/CMakeLists.txt \
--      --replace "byacc" "yacc"
--  '';
--
-   cmakeFlags = [ "-DRESPECT_INSTALL_PREFIX_CONFIG=ON" ];
-   dontUseCmakeBuildDir = true;
- 
-```
+Filed the VirtualBux bug for the guru meditation: https://www.virtualbox.org/ticket/18632
+Basically, it is an issue specific to using software virtualization AND enabling a serial port. Reproducing it was tricky because on common configurations (i.e. modern 32-bit kernels with modern CPUs and VBox software virtualization), guests kernel-panic before the point where the guru meditation occur. That can be worked around by setting the `--cpu-profile` option on the VM (see ticket), which is unnecessary for NixOS tests because the KVM VM already presents an older CPU.
 
-fixed the issue with `byacc` not being found for me...
+I pushed all the changes as a single commit. The tests now run with SW virtualization as before but disable the virtual UART to work around the guru meditation (this suppresses all console output from guests). There are now flags to enable nested KVM, to turn the UART back on and to run 64-bit guests (the latter two require nested KVM). 64-bit guests in fact work (all that is different is the machine `system` and the virtualbox `ostype` option).
 
-##### not sure if there should be symlinks for backwards compat
+Let's get this merged now.
