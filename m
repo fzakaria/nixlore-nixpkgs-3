@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] home-assistant: add sonos component dependencies
-Date: Fri, 10 May 2019 13:13:46 +0000
-Message-ID: <60853.r236095307@nixpkgs.nixlore.dev>
-In-Reply-To: <60853@nixpkgs.nixlore.dev>
-References: <60853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Disable VirtualBox guest modules.
+Date: Fri, 10 May 2019 13:20:19 +0000
+Message-ID: <60938.r236099548@nixpkgs.nixlore.dev>
+In-Reply-To: <60938@nixpkgs.nixlore.dev>
+References: <60938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60853#pullrequestreview-236095307
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60938#pullrequestreview-236099548
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please squash your commits such that there's one called `pythonPackages.pysonos: init at 0.0.13` and another one called `home-assistant: run parse-requirements.py`.
+I guess that's fine, given `options.virtualisation.virtualbox.guest.enable = true` is what's setting `boot.extraModulePackages = [ kernel.virtualboxGuestAdditions ];`, and we can expect people to set this when trying to use virtualbox-specific guest features.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
