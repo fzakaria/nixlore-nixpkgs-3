@@ -1,22 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alttab: init at 1.4.0
-Date: Fri, 10 May 2019 09:00:20 +0000
-Message-ID: <61228.rc282802697@nixpkgs.nixlore.dev>
-In-Reply-To: <61228.rc282797960@nixpkgs.nixlore.dev>
-References: <61228@nixpkgs.nixlore.dev> <61228.rc282797960@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2019 09:02:51 +0000
+Message-ID: <61228.c491216597@nixpkgs.nixlore.dev>
+In-Reply-To: <61228@nixpkgs.nixlore.dev>
+References: <61228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#discussion_r282802697
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#issuecomment-491216597
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -645,6 +645,8 @@ in
->  
->    altermime = callPackage ../tools/networking/altermime {};
->  
-> +  alttab = callPackage ../tools/X11/alttab { };
-
-I wouldn't worry about it for now
+Thanks for your review @alexarice! I amended some changes and built it on another machine, so it should just work now.
