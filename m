@@ -1,15 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgloader was removed without replacement
-Date: Mon, 06 May 2019 12:25:45 +0000
-Message-ID: <49478.c489601945@nixpkgs.nixlore.dev>
-In-Reply-To: <49478@nixpkgs.nixlore.dev>
-References: <49478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattercontrol: init at 1.7.5
+Date: Fri, 10 May 2019 20:17:56 +0000
+Message-ID: <49501.c491417567@nixpkgs.nixlore.dev>
+In-Reply-To: <49501@nixpkgs.nixlore.dev>
+References: <49501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49478#issuecomment-489601945
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49501#issuecomment-491417567
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst Very well. I will upstream it soon.
+@puffnfresh any motivation to continue on?
