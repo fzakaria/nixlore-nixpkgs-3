@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libosinfo, osinfo-db-tools: 1.4.0 -> 1.5.0
-Date: Fri, 10 May 2019 01:09:09 +0000
-Message-ID: <61200.merged.1557450549@nixpkgs.nixlore.dev>
-In-Reply-To: <61200@nixpkgs.nixlore.dev>
-References: <61200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxmlb: 0.1.8 -> 0.1.9
+Date: Fri, 10 May 2019 01:10:09 +0000
+Message-ID: <61201.c491118726@nixpkgs.nixlore.dev>
+In-Reply-To: <61201@nixpkgs.nixlore.dev>
+References: <61201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61200
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61201#issuecomment-491118726
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86fba25bb33bf03147ea6e5743f4c4308c07d42a.
+[This line](https://github.com/hughsie/libxmlb/blob/2fa733de91666cc88676f3b36c44e23995a00cf0/meson.build#L107) should probably be `cc.find_library('uuid')`. But since we only use it in Linux-specific programs limiting the platforms is fine.
