@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
-Date: Fri, 10 May 2019 21:44:25 +0000
-Message-ID: <61253.c491439067@nixpkgs.nixlore.dev>
-In-Reply-To: <61253@nixpkgs.nixlore.dev>
-References: <61253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elk5: 5.6.9 -> 5.6.16 & elk6: 6.7.1 -> 6.7.2
+Date: Fri, 10 May 2019 21:48:22 +0000
+Message-ID: <61255.merged.1557524902@nixpkgs.nixlore.dev>
+In-Reply-To: <61255@nixpkgs.nixlore.dev>
+References: <61255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-491439067
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61255
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would probably be more appropriate to separate wxPython 4 changes into a separate PR. (but I'm not sure)
+Merged into master as cc3d0f4acf4f5a9892d0d08ce20df6ca19f7a425.
