@@ -1,15 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] service_identity: 17.0.0 -> 18.1.0
-Date: Fri, 10 May 2019 13:27:44 +0000
-Message-ID: <60216.c491288434@nixpkgs.nixlore.dev>
-In-Reply-To: <60216@nixpkgs.nixlore.dev>
-References: <60216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.5.7 -> 0.5.8
+Date: Fri, 10 May 2019 13:27:50 +0000
+Message-ID: <60539.rc282883165@nixpkgs.nixlore.dev>
+In-Reply-To: <60539.patch.b5b38b1fd865@nixpkgs.nixlore.dev>
+References: <60539@nixpkgs.nixlore.dev> <60539.patch.b5b38b1fd865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60216#issuecomment-491288434
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60539#discussion_r282883165
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.service-identity pythonPackages.twisted pythonPackages.scrapy python3Packages.service-identity python3Packages.twisted python3Packages.scrapy magic-wormhole
+> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+> @@ -42,13 +40,33 @@ stdenv.mkDerivation {
+> [...]
+> +    for i in ./scripts/*.py; do
+> +      patchShebangs $i
+> +    done
+> +    for i in ./test/*.sh; do
+> +      patchShebangs $i
+> +    done
+> +    TERM=xterm ./scripts/tests.sh
+> +    popd
+
+Is this necessary?
+
+Either way, this raises SC2164, although not sure how important it is for us.
