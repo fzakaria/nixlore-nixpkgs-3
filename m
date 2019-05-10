@@ -1,32 +1,25 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fontforge: 20190317 -> 20190413
-Date: Fri, 10 May 2019 03:14:53 +0000
-Message-ID: <60537.c491140568@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2019 06:44:38 +0000
+Message-ID: <60537.c491176164@nixpkgs.nixlore.dev>
 In-Reply-To: <60537@nixpkgs.nixlore.dev>
 References: <60537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60537#issuecomment-491140568
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60537#issuecomment-491176164
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have any sense as to whether the differences are:
+>1) significant/observable in terms of actually different glyphs/etc, vs "noise"? (does diffoscope support fonts? :D)
 
-1) significant/observable in terms of actually different glyphs/etc, vs "noise"? (does diffoscope support fonts? :D)
-2) reproducible for a given fontforge version?
-3) assuming differences cause the fonts to behave/render differently, are these changes ... intended? desirable?
+As far as I know there are some Fontforge version fingerprints that seem to have been mostly cleaned out, and there are minor details in floating-point arithmetic operation order/settings which lead to floating-point noise.
 
-Thankfully I think (2) is mostly resolved by previous efforts, and probably would have caused enough breakage for occasional non-cache-using builders that we would've noticed by now.
+>I'm not entirely sure about our policy to "build from source" for packages of fonts or themes (twemoji-color) -- are we wasting resources generating and storing data that's not what upstream intended nor what our users expect?
 
-Answering (1) is probably not too hard, but making sense of it enough for (3)... not sure how to tackle that.
+I think it is close enough in practice, and knowing that we have a toolchain to build from source is good — for many software project with official binary tarballs that are easy to patchelf the same question can be asked, after all.
 
-I'm not entirely sure about our policy to "build from source" for packages of fonts or themes (twemoji-color) -- are we wasting resources generating and storing data that's not what upstream intended nor what our users expect?
-Without going too much into it, I'm not against it at all but these sorts of things do seem different than programs for a few reasons... just wondering if this is the right approach, how we might make decisions about these changes, and so on.
+>In summary: aren't we lying re;marking these FO, and can we do better than that? This sort of thing blocks font upgrade all the time, for example this came up recently and basically stalled our update of the font: https://github.com/NixOS/nixpkgs/pull/57604 .
 
-I suppose most immediately we should try to at least informally identify which fonts are possibly changed, and hopefully other "generated" files that might similarly be a bit overstating their fixed-output-ness ;).  The most common example I can think of offhand would be themes, which commonly use imagemagick to render a variety of sizes or whatnot.  I don't think we ever mark them as FO, but I'd have to check.
-
-In summary: aren't we lying re;marking these FO, and can we do better than that? This sort of thing blocks font upgrade all the time, for example this came up recently and basically stalled our update of the font: https://github.com/NixOS/nixpkgs/pull/57604 .
-
-(of course in the immediate future we can just fix the hashes.. if they aren't already....)
+Marking as FO allows to keep the same compiled fonts across stdenv bumps, but creates issues across Fontforge bumps. Not sure what is the proper solution here.
