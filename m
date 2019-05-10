@@ -1,35 +1,65 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyftdi: init at 0.29.4
-Date: Fri, 10 May 2019 22:02:18 +0000
-Message-ID: <61256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyftdi: init at 0.29.4
+Date: Fri, 10 May 2019 22:02:19 +0000
+Message-ID: <61256.patch.1bcfffdb1e83@nixpkgs.nixlore.dev>
+In-Reply-To: <61256@nixpkgs.nixlore.dev>
+References: <61256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61256/commits/1bcfffdb1e83cd5c5645a25d9c47cf4851965dcd
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds a useful Python library.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyftdi/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyftdi/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61256
-base-commit: fc5fe1f89822ea7db534570eccadd42448b1cce2
+diff --git a/pkgs/development/python-modules/pyftdi/default.nix b/pkgs/development/python-modules/pyftdi/default.nix
+new file mode 100644
+index 000000000000..8f80447b85d3
+--- /dev/null
++++ b/pkgs/development/python-modules/pyftdi/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pyusb
++, pyserial
++}:
++
++buildPythonPackage rec {
++  pname = "pyftdi";
++  version = "0.29.4";
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0jy0xbqvmhy0nq9v86759d96raa8p52yq8ik3ji5kjlx7cizq67v";
++  };
++
++  propagatedBuildInputs = [ pyusb pyserial ];
++
++  meta = {
++    description = "User-space driver for modern FTDI devices";
++    homepage = "http://github.com/eblot/pyftdi";
++    license = lib.licenses.lgpl2;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c8026ced43a..9ec657d7b1a0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -677,6 +677,8 @@ in {
+ 
+   pyfttt = callPackage ../development/python-modules/pyfttt { };
+ 
++  pyftdi = callPackage ../development/python-modules/pyftdi { };
++
+   pygame = callPackage ../development/python-modules/pygame { };
+ 
+   pygame_sdl2 = callPackage ../development/python-modules/pygame_sdl2 { };
