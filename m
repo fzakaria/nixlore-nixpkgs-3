@@ -1,27 +1,22 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alttab: init at 1.4.0
-Date: Fri, 10 May 2019 08:42:42 +0000
-Message-ID: <61228.rc282796855@nixpkgs.nixlore.dev>
-In-Reply-To: <61228.patch.c63db92967c7@nixpkgs.nixlore.dev>
-References: <61228@nixpkgs.nixlore.dev> <61228.patch.c63db92967c7@nixpkgs.nixlore.dev>
+Subject: Kitty wrapper does not work on MacOS
+Date: Fri, 10 May 2019 08:44:47 +0000
+Message-ID: <61231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#discussion_r282796855
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61231
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/alttab/default.nix b/pkgs/tools/X11/alttab/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  version = "1.4.0";
-> +
-> +  name = "alttab-${version}";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sagb";
-> +    repo = name;
+## Issue description
+Due to MacOS oddities `kitty` does not work when executed as symlink(https://github.com/kovidgoyal/kitty/issues/1539) and hence, the wrapper installed via https://github.com/NixOS/nixpkgs/blob/48a65ef9e62142712ca7e91d472787554a32649b/pkgs/applications/misc/kitty/default.nix#L93
+cannot work on MacOS.
+In fact, `${pkgs.kitty}/bin/kitty` is unusable on MacOS whatever the content is.
 
-This doesn't build for me, I think the version should not be in the repo name. Changing to `repo = "alttab"` makes this work for me
+Any idea what could be done about this?
+Should we remove the `bin` directory altogether from the build output to prevent confusion?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61231
