@@ -1,43 +1,57 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute: 5.0.0 -> 5.1.0
-Date: Fri, 10 May 2019 21:20:12 +0000
-Message-ID: <61252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute: 5.0.0 -> 5.1.0
+Date: Fri, 10 May 2019 21:20:13 +0000
+Message-ID: <61252.patch.9aca862326ef@nixpkgs.nixlore.dev>
+In-Reply-To: <61252@nixpkgs.nixlore.dev>
+References: <61252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61252/commits/9aca862326ef7813957cab2cbb7d1aa2e1dfbbd3
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+"Most of the new features for this release are in the devlink and rdma utilities.
+And most of the bug fixes are in fixing the output format glitches
+that resulted from converting most of the tools to have JSON
+output." [0]
 
-~~Please do not merge just yet (or not without testing to be more precise), I will perform some more extensive testing tomorrow.~~
+File changes:
++share/man/man8/devlink-health.8.gz
 
-I also added myself as primary maintainer because AFAIK Eelco and Franz are already busy enough with other things and I have some time available (also for issues, etc.) and already committed 2 of the 3 last updates.
+nix path-info -S:
+5.0.0 46661416
+5.1.0 46677880
 
-The second commit should probably be a separate commit:
-~~The second commit is optional and I'd be interested if there are any objections. The reason for the rename is that the package is actually called `iproute2` and not `iproute`:~~
-- ~~https://en.wikipedia.org/wiki/Iproute2~~
-- ~~https://packages.debian.org/search?searchon=names&keywords=iproute (iproute is only a phased-out transitional dummy package)~~
-- ~~https://repology.org/projects/?search=iproute~~
-- ~~https://www.spinics.net/lists/netdev/msg569915.html (actually the subject uses iproute2 while the body starts with iproute :o)~~
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0]: https://www.spinics.net/lists/netdev/msg569915.html
 ---
+ pkgs/os-specific/linux/iproute/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61252
-base-commit: ab18644e3df2ec28d3b715eb2c541f600275df71
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 87f27a2db074..1e53112d360d 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1fi03lb8dqr8hq633gcqsf6228vsvysxms075j1yyl4nlc17616z";
++    sha256 = "1kvvrz5mlpjxqcm7vl6i8w6l1cb2amp6p5xyq006pgzafc49hnnw";
+   };
+ 
+   preConfigure = ''
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     description = "A collection of utilities for controlling TCP/IP networking and traffic control in Linux";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ eelco fpletz ];
++    maintainers = with maintainers; [ primeos eelco fpletz ];
+   };
+ }
