@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty wrapper does not work on MacOS
-Date: Fri, 10 May 2019 14:15:34 +0000
-Message-ID: <61231.c491304452@nixpkgs.nixlore.dev>
-In-Reply-To: <61231@nixpkgs.nixlore.dev>
-References: <61231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.5.7 -> 0.5.8
+Date: Fri, 10 May 2019 14:19:17 +0000
+Message-ID: <61206.c491305757@nixpkgs.nixlore.dev>
+In-Reply-To: <61206@nixpkgs.nixlore.dev>
+References: <61206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61231#issuecomment-491304452
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61206#issuecomment-491305757
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the best thing to do here is just remove the symlink and use Applications/kitty.app
+There is ongoing work in previous PR #60539
