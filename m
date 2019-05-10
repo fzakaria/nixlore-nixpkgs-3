@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: add libappindicator-gtk3 to rpath
-Date: Fri, 10 May 2019 02:19:04 +0000
-Message-ID: <61218.c491130106@nixpkgs.nixlore.dev>
-In-Reply-To: <61218@nixpkgs.nixlore.dev>
-References: <61218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scopes: init
+Date: Fri, 10 May 2019 02:31:27 +0000
+Message-ID: <61209.c491132505@nixpkgs.nixlore.dev>
+In-Reply-To: <61209@nixpkgs.nixlore.dev>
+References: <61209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61218#issuecomment-491130106
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209#issuecomment-491132505
+X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the motivation for this change?
+I built and ran "hello world" with this, but I don't know the scopes lang so I didn't seriously test it.
