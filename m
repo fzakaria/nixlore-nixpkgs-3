@@ -1,21 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use builtins.unsafeGetAttrPos or similar to provide better module system locations
-Date: Fri, 15 Mar 2019 00:24:26 +0000
-Message-ID: <15417.c473114488@nixpkgs.nixlore.dev>
-In-Reply-To: <15417@nixpkgs.nixlore.dev>
-References: <15417@nixpkgs.nixlore.dev>
+Subject: Re: unable to install subversionClient
+Date: Fri, 10 May 2019 05:35:53 +0000
+Message-ID: <15483.c491162442@nixpkgs.nixlore.dev>
+In-Reply-To: <15483@nixpkgs.nixlore.dev>
+References: <15483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15417#issuecomment-473114488
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15483#issuecomment-491162442
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really we could just use
-
-```nix
-(builtins.unsafeGetAttrPos "a" { a = null; }).file
+this reappeared on the latest nixos-unstable 
 ```
-
-as a default for `_file`, this always just returns the current Nix file (or `(string)` if there's no file).
+checking for linking Python extensions... gcc -pthread -shared -lgcc_s
+checking for linking Python libraries... -lgcc_s
+checking for apr_int64_t Python/C API format string...
+configure: error: failed to recognize APR_INT64_T_FMT on this platform
+```
+though it seems fixed on hydra https://hydra.nixos.org/build/93456836
