@@ -1,15 +1,33 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regenerate `nodePackages`
-Date: Fri, 10 May 2019 21:33:58 +0000
-Message-ID: <61254.c491436795@nixpkgs.nixlore.dev>
-In-Reply-To: <61254@nixpkgs.nixlore.dev>
-References: <61254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elk5: 5.6.9 -> 5.6.16 & elk6: 6.7.1 -> 6.7.2
+Date: Fri, 10 May 2019 21:36:04 +0000
+Message-ID: <61255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61254#issuecomment-491436795
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61255
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm If you could let me know what I should do at this point, that would be great. My first `textlint` PR just got merged with no ceremony, so I don't know if there's more I should be doing.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61255
+base-commit: a6388e030a235bc7336ff6bf80775d104c678608
