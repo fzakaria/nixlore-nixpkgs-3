@@ -1,17 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Help fix quodlibet! (Doesn't find icons)
-Date: Fri, 10 May 2019 01:41:06 +0000
-Message-ID: <61219.c491123809@nixpkgs.nixlore.dev>
-In-Reply-To: <61219@nixpkgs.nixlore.dev>
-References: <61219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nethack: 3.6.1 -> 3.6.2
+Date: Fri, 10 May 2019 01:49:04 +0000
+Message-ID: <61221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61219#issuecomment-491123809
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61221
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hicolor-icon-theme does not really contain any icons, users are expected to choose an icon theme and install it globally (though some prefer to include Adwaita to make the icons work even for users without icon theme, see discussion on https://github.com/NixOS/nixpkgs/pull/43150.)
+###### Motivation for this change
 
-Not really sure why tray icon tests are failing and will not be able to debug anytime soon. Maybe @lazka will have some idea.
+Updating to latest version.
+
+Notes:
+  - libXpm added as a new dependency for nethack-x11.
+  - moc path fixed for nethack-qt.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61221
+base-commit: 86fba25bb33bf03147ea6e5743f4c4308c07d42a
