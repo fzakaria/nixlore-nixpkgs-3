@@ -1,15 +1,15 @@
-From: "lazka" <lazka@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Help fix quodlibet! (Doesn't find icons)
-Date: Fri, 10 May 2019 08:47:31 +0000
-Message-ID: <61219.c491211884@nixpkgs.nixlore.dev>
-In-Reply-To: <61219@nixpkgs.nixlore.dev>
-References: <61219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alttab: init at 1.4.0
+Date: Fri, 10 May 2019 08:47:50 +0000
+Message-ID: <61228.r235989392@nixpkgs.nixlore.dev>
+In-Reply-To: <61228@nixpkgs.nixlore.dev>
+References: <61228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61219#issuecomment-491211884
-X-GitHub-Login: lazka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#pullrequestreview-235989392
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like librsvg is missing or the gdk-pixbuf svg loader it contains.
+The commit should probably be titled "alttab: init at 1.4.0". I can get this to build with the changes I mentioned but can't test it as I do not run X11
