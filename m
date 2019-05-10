@@ -1,35 +1,67 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "Mark Gardner" <mkg@vt.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] py-radix: init at version 0.10.0
-Date: Fri, 10 May 2019 20:58:57 +0000
-Message-ID: <61251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] py-radix: init at version 0.10.0
+Date: Fri, 10 May 2019 20:58:58 +0000
+Message-ID: <61251.patch.ddfff4ac1e16@nixpkgs.nixlore.dev>
+In-Reply-To: <61251@nixpkgs.nixlore.dev>
+References: <61251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61251/commits/ddfff4ac1e1698cb51b09ce688a12a79d3d5e6ce
 X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixed issues with previous PR #58145.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/py-radix/default.nix       | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-radix/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61251
-base-commit: 6be6a88e2934ab5412615087638e0bf2d1e406cc
+diff --git a/pkgs/development/python-modules/py-radix/default.nix b/pkgs/development/python-modules/py-radix/default.nix
+new file mode 100644
+index 000000000000..081afbb01209
+--- /dev/null
++++ b/pkgs/development/python-modules/py-radix/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, coverage
++, nose
++}:
++
++buildPythonPackage rec {
++  pname = "py-radix";
++  version = "v0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "mjschultz";
++    repo = "py-radix";
++    rev = version;
++    sha256 = "01xyn9lg6laavnzczf5bck1l1c2718ihxx0hvdkclnnxjqhbrqis";
++  };
++
++  doCheck = true;
++  checkInputs = [ coverage nose ];
++
++  meta = with stdenv.lib; {
++    description = "Python radix tree for IPv4 and IPv6 prefix matching";
++    homepage = https://github.com/mjschultz/py-radix;
++    license = licenses.bsd;
++    maintainers = with maintainers; [ mkg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f26c52df84e..dc8931328c87 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -665,6 +665,8 @@ in {
+ 
+   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
+ 
++  py-radix = callPackage ../development/python-modules/py-radix { };
++
+   pydbus = callPackage ../development/python-modules/pydbus { };
+ 
+   pydocstyle = callPackage ../development/python-modules/pydocstyle { };
