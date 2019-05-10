@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp: 1.2.0 -> 1.2.1
-Date: Fri, 10 May 2019 11:52:10 +0000
-Message-ID: <60976.merged.1557489130@nixpkgs.nixlore.dev>
-In-Reply-To: <60976@nixpkgs.nixlore.dev>
-References: <60976@nixpkgs.nixlore.dev>
+Subject: Re: sublimetext3 fails to run
+Date: Fri, 10 May 2019 12:27:07 +0000
+Message-ID: <60807.c491271069@nixpkgs.nixlore.dev>
+In-Reply-To: <60807@nixpkgs.nixlore.dev>
+References: <60807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60976
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60807#issuecomment-491271069
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6c3187ba200f919daa7e882b01af352abc4a0d03.
+We are currently waiting on https://github.com/NixOS/nixpkgs/pull/61095, see https://github.com/NixOS/rfcs/pull/26
