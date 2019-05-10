@@ -1,25 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: 20190317 -> 20190413
-Date: Fri, 10 May 2019 06:44:38 +0000
-Message-ID: <60537.c491176164@nixpkgs.nixlore.dev>
-In-Reply-To: <60537@nixpkgs.nixlore.dev>
-References: <60537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv, treewide: Better configure platforms
+Date: Fri, 10 May 2019 07:03:13 +0000
+Message-ID: <60166.c491180421@nixpkgs.nixlore.dev>
+In-Reply-To: <60166@nixpkgs.nixlore.dev>
+References: <60166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60537#issuecomment-491176164
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60166#issuecomment-491180421
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->1) significant/observable in terms of actually different glyphs/etc, vs "noise"? (does diffoscope support fonts? :D)
+> I read the README and now I'm properly scared :)
 
-As far as I know there are some Fontforge version fingerprints that seem to have been mostly cleaned out, and there are minor details in floating-point arithmetic operation order/settings which lead to floating-point noise.
+Nothing to be really scared about, just a warning not to (mis)place any trust in the community box. I can highly recommend using it for stuff like this though! Hell, I've used it for non-aarch64-specific stuff as well just because of the oomph it has :)
 
->I'm not entirely sure about our policy to "build from source" for packages of fonts or themes (twemoji-color) -- are we wasting resources generating and storing data that's not what upstream intended nor what our users expect?
+> What do you all think we merge this cause it's a step in the right direction?
 
-I think it is close enough in practice, and knowing that we have a toolchain to build from source is good — for many software project with official binary tarballs that are easy to patchelf the same question can be asked, after all.
-
->In summary: aren't we lying re;marking these FO, and can we do better than that? This sort of thing blocks font upgrade all the time, for example this came up recently and basically stalled our update of the font: https://github.com/NixOS/nixpkgs/pull/57604 .
-
-Marking as FO allows to keep the same compiled fonts across stdenv bumps, but creates issues across Fontforge bumps. Not sure what is the proper solution here.
+I'm generally in favour. My main remaining concern is whether the `*_alias` env vars are actually a documented/supported interface in autotools and if they won't break behind our backs with some new autotools release. It's not a major issue though, since that's only a hypothetical situation, we can fix it by reverting this change, and I don't think it's _that_ likely to happen.
