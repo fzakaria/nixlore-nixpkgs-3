@@ -1,13 +1,13 @@
-From: "sgraf812" <sgraf812@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alttab: init at 1.4.0
-Date: Fri, 10 May 2019 08:57:42 +0000
-Message-ID: <61228.rc282801837@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2019 08:59:07 +0000
+Message-ID: <61228.rc282802317@nixpkgs.nixlore.dev>
 In-Reply-To: <61228.rc282797960@nixpkgs.nixlore.dev>
 References: <61228@nixpkgs.nixlore.dev> <61228.rc282797960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#discussion_r282801837
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#discussion_r282802317
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  alttab = callPackage ../tools/X11/alttab { };
 
-I assumed the file was ordered alphabetically... With some exceptions anyway
+Its meant to be in sections and then alphabetically in those sections I think
