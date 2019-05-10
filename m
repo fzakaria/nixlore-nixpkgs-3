@@ -1,34 +1,20 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Fri, 10 May 2019 21:43:22 +0000
-Message-ID: <60788.rc283051556@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.patch.b9dc3eec16d9@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.patch.b9dc3eec16d9@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2019 21:47:45 +0000
+Message-ID: <60788.c491439804@nixpkgs.nixlore.dev>
+In-Reply-To: <60788@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r283051556
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-491439804
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -0,0 +1,339 @@
-> [...]
-> +  };
-> +
-> +in {
-> +
-> +  options = {
-> +    services.mastodon = {
-> +      enable = lib.mkEnableOption "Mastodon federated social network";
-> +      configureNginx = lib.mkEnableOption ''
+> @kampka can you please elaborate on what backup and control needs you have that won't work with `/var/lib/mastadon`?
+ 
+Sure.
+1. On systems I maintain, `/var/lib` is typically not located on a large partition. Separate partitioning enables flexible backup strategies like snapshotting dedicated partitions, enables better security mount options (noexec, nodev, etc.), makes storage easier, eg. prevents root from running out of space because someone uploaded to may gifs, etc.
 
-This should be `lib.mkOption`, because the argument to `mkEnableOption` is the name, meaning the description of this option is going to be
-
-```
-Whether to enable Configure nginx as reverse proxy for mastodon
-Alternatively you can configure a reverse-proxy of your choice to serve these paths:
-…
-https://github.com/tootsuite/mastodon/blob/master/dist/nginx.conf.
-```
+2. `/var/lib/mastodon` is a magic string that can't be referenced in other services and configurations, eg. backup and monitoring. This makes it's use quite inconvenient and is in my opinion not idiomatic for a nix module. Basically, it complicates a lot of things down the line for no gain whatsoever.
