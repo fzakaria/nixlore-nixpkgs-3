@@ -1,28 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zmap: init at 2.1.1
-Date: Fri, 10 May 2019 06:05:50 +0000
-Message-ID: <61048.c491167988@nixpkgs.nixlore.dev>
-In-Reply-To: <61048@nixpkgs.nixlore.dev>
-References: <61048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.ordered-set: 3.1 -> 3.1.1
+Date: Fri, 10 May 2019 07:21:25 +0000
+Message-ID: <60724.r235957992@nixpkgs.nixlore.dev>
+In-Reply-To: <60724@nixpkgs.nixlore.dev>
+References: <60724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61048#issuecomment-491167988
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60724#pullrequestreview-235957992
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You've addressed all the comments except #61048 (comment) #61048 (comment)
+Approved.
 
-Yeah I've pushed the `meta.platform` fix before I've seen your comment about marking it broken :)
+Now that cozy can build again --
 
-> fixed the issue with byacc not being found for me...
+Result of `nix-review pr 60724` [1](https://github.com/Mic92/nix-review)
 
-Ahh, I'm afraid I misunderstood the idea behind `--program-transform-name`, sorry!
+  3 package were build:
+- python27Packages.ordered-set
+  - python37Packages.cozy
+  - python37Packages.ordered-set
 
->And for the config file situation, it depends on how it's intended to be used in NixOS.
-For example, it default reading the config from /etc and not the bundled one in the prefix is useful if there is a nixos module which just adds it to environment.systemPackages and uses environment.etc to link the config from within its output.
-
->  For example, it default reading the config from /etc and not the bundled one in the prefix is useful if there is a nixos module which just adds it to environment.systemPackages and uses environment.etc to link the config from within its output.
-
-:+1:
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
