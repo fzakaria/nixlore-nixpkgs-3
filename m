@@ -1,67 +1,76 @@
 From: "tbenst" <lensman@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.imageio: patch tests for imageio-ffmpeg version bump
-Date: Fri, 10 May 2019 21:21:50 +0000
-Message-ID: <61253.patch.34aeb26f787c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] resnet: init at 2016-08-28
+Date: Fri, 10 May 2019 21:21:51 +0000
+Message-ID: <61253.patch.91f21c608b95@nixpkgs.nixlore.dev>
 In-Reply-To: <61253@nixpkgs.nixlore.dev>
 References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253/commits/34aeb26f787c508a6618c6d8d9bdf89163033841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253/commits/91f21c608b959b2f9deb41f29155cc9dd19a6431
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/imageio/default.nix        | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/data/machine-learning/resnet/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/data/machine-learning/resnet/default.nix
 
-diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-index ebb7f86f5afb..03d74e8a3ca6 100644
---- a/pkgs/development/python-modules/imageio/default.nix
-+++ b/pkgs/development/python-modules/imageio/default.nix
-@@ -5,7 +5,7 @@
- , pillow
- , psutil
- , imageio-ffmpeg
--, pytest
-+, pytestCheckHook
- , numpy
- , isPy3k
- , ffmpeg_3
-@@ -22,22 +22,31 @@ buildPythonPackage rec {
-     inherit pname version;
-   };
+diff --git a/pkgs/data/machine-learning/resnet/default.nix b/pkgs/data/machine-learning/resnet/default.nix
+new file mode 100644
+index 000000000000..4046963ff8f2
+--- /dev/null
++++ b/pkgs/data/machine-learning/resnet/default.nix
+@@ -0,0 +1,37 @@
++{ stdenvNoCC, fetchurl }:
++let
++  srcs = {
++    resnet50 = fetchurl {
++      url = "http://download.tensorflow.org/models/resnet_v1_50_2016_08_28.tar.gz";
++      sha256 = "0wqw22aj5pbrhhbb13nh8r26zkj3dkq1ajrhvx4gczly50jxr84i";
++    };
++    resnet101 = fetchurl {
++      url = "http://download.tensorflow.org/models/resnet_v1_101_2016_08_28.tar.gz";
++      sha256 = "068sl5x9z05j1wagfjwz3yrxnk1r8ikb8wrx931ckrsnbv7kz0ax";
++    };
++    resnet152 = fetchurl {
++      url = "http://download.tensorflow.org/models/resnet_v1_152_2016_08_28.tar.gz";
++      sha256 = "078qf8ajbs7y632fj6jlkfgqjbb53958f3nrnq6rqva8vad596y8";
++    };
++  };
++in
++  stdenvNoCC.mkDerivation rec {
++    pname = "resnet";
++    version = "2016-08-28";
++    buildCommand = ''
++      mkdir -p $out
++      ln -s "${srcs.resnet50}" "$out/${srcs.resnet50.name}"
++      ln -s "${srcs.resnet101}" "$out/${srcs.resnet101.name}"
++      ln -s "${srcs.resnet152}" "$out/${srcs.resnet152.name}"
++    '';
++    meta = with stdenvNoCC.lib; {
++      description = "Pretrained weights for ResNet";
++      longDescription = ''
++        Deep residual networks, or ResNets for short, provided the breakthrough idea of identity mappings in order to enable training of very deep convolutional neural networks on ImageNet. See: Deep Residual Learning for Image Recognition by Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun, Dec 2015.
++      '';
++      homepage = "https://github.com/tensorflow/models";
++      license = licenses.asl20;
++      platforms = platforms.all;
++      maintainers = with maintainers; [ tbenst ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52cdce81aab7..01914f2e972b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14514,6 +14514,8 @@ in
  
--  checkInputs = [ pytest psutil ] ++ stdenv.lib.optionals isPy3k [
-+  checkInputs = [
-+    psutil
-+    pytestCheckHook
-+  ] ++ stdenv.lib.optionals isPy3k [
-     imageio-ffmpeg ffmpeg_3
--    ];
-+  ];
+   resolv_wrapper = callPackage ../development/libraries/resolv_wrapper { };
+ 
++  resnet = callPackage ../data/machine-learning/resnet { };
 +
-   propagatedBuildInputs = [ numpy pillow ] ++ stdenv.lib.optionals (!isPy3k) [
-     futures
-     enum34
-     pathlib
-   ];
- 
--  checkPhase = ''
-+  dontUseSetuptoolsCheck = true;
-+
-+  preCheck = ''
-     export IMAGEIO_USERDIR="$TMP"
-     export IMAGEIO_NO_INTERNET="true"
-     export HOME="$(mktemp -d)"
--    py.test
-   '';
- 
-+  disabledTests = [
-+    "test_get_exe_env"
-+  ];
-+
-   # For some reason, importing imageio also imports xml on Nix, see
-   # https://github.com/imageio/imageio/issues/395
- 
+   rhino = callPackage ../development/libraries/java/rhino {
+     javac = jdk;
+     jvm = jre;
