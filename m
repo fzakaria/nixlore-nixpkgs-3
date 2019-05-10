@@ -1,31 +1,42 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: add libappindicator-gtk3 to rpath
-Date: Fri, 10 May 2019 00:50:31 +0000
-Message-ID: <61218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: add libappindicator-gtk3 to rpath
+Date: Fri, 10 May 2019 00:50:32 +0000
+Message-ID: <61218.patch.c4906fa0d327@nixpkgs.nixlore.dev>
+In-Reply-To: <61218@nixpkgs.nixlore.dev>
+References: <61218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61218/commits/c4906fa0d327cd93a781c5185cae8905aebb7079
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/slack/default.nix      | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61218
-base-commit: 95738ec72677b11c10e55c5083ed1451d5784e3b
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index ed49dc6f612e..de8794135fe8 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -1,7 +1,7 @@
+-{ darkMode ? false, stdenv, fetchurl, dpkg, makeWrapper
+-, alsaLib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, glib
+-, gnome2, gtk3, gdk_pixbuf, libnotify, libxcb, nspr, nss, pango
+-, systemd, xorg, at-spi2-atk }:
++{ darkMode ? false, stdenv, fetchurl, dpkg, makeWrapper , alsaLib, atk, cairo,
++cups, curl, dbus, expat, fontconfig, freetype, glib , gnome2, gtk3, gdk_pixbuf,
++libappindicator-gtk3, libnotify, libxcb, nspr, nss, pango , systemd, xorg,
++at-spi2-atk }:
+ 
+ let
+ 
+@@ -25,6 +25,7 @@ let
+     pango
+     libnotify
+     libxcb
++    libappindicator-gtk3
+     nspr
+     nss
+     stdenv.cc.cc
