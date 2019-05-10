@@ -1,20 +1,19 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Fri, 10 May 2019 21:47:45 +0000
-Message-ID: <60788.c491439804@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2019 22:04:34 +0000
+Message-ID: <60788.c491443263@nixpkgs.nixlore.dev>
 In-Reply-To: <60788@nixpkgs.nixlore.dev>
 References: <60788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-491439804
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-491443263
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kampka can you please elaborate on what backup and control needs you have that won't work with `/var/lib/mastadon`?
- 
-Sure.
-1. On systems I maintain, `/var/lib` is typically not located on a large partition. Separate partitioning enables flexible backup strategies like snapshotting dedicated partitions, enables better security mount options (noexec, nodev, etc.), makes storage easier, eg. prevents root from running out of space because someone uploaded to may gifs, etc.
+@kampka Is there any reason using a symlink for your first point wouldn't work?
 
-2. `/var/lib/mastodon` is a magic string that can't be referenced in other services and configurations, eg. backup and monitoring. This makes it's use quite inconvenient and is in my opinion not idiomatic for a nix module. Basically, it complicates a lot of things down the line for no gain whatsoever.
+The idiomatic behaviour you mention in nixos modules comes with many problems itself. See https://github.com/NixOS/nixpkgs/pull/56265#discussion_r267738399 for a brief discussion on why adding a `dataDir` is inconvenient.
+
+cc @flokli and @Infinisil as possibly interested parties
