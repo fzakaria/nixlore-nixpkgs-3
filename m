@@ -1,64 +1,39 @@
-From: "Bignaux Ronan" <ronan@aimao.org>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idsk: unstable-2018-02-11 -> 0.19
-Date: Fri, 10 May 2019 13:52:13 +0000
-Message-ID: <61236.patch.5866296ee535@nixpkgs.nixlore.dev>
-In-Reply-To: <61236@nixpkgs.nixlore.dev>
-References: <61236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] NixOS: support journalbeat >= 6
+Date: Fri, 10 May 2019 13:52:28 +0000
+Message-ID: <61237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61236/commits/5866296ee53535ca755c08f1e4a4aa2c04bed32a
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61237
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/idsk/default.nix | 27 ++++++++++++-------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/idsk/default.nix b/pkgs/tools/filesystems/idsk/default.nix
-index 617457f55b61..72ed4f0ee1b4 100644
---- a/pkgs/tools/filesystems/idsk/default.nix
-+++ b/pkgs/tools/filesystems/idsk/default.nix
-@@ -2,23 +2,14 @@
- 
- stdenv.mkDerivation rec {
- 
--  repo = "idsk";
--  version = "unstable-2018-02-11";
--  rev = "1846729ac3432aa8c2c0525be45cfff8a513e007";
--  name = "${repo}-${version}";
--
--  meta = with stdenv.lib; {
--    description = "Manipulating CPC dsk images and files";
--    homepage = https://github.com/cpcsdk/idsk ;
--    license = "unknown";
--    maintainers = [ maintainers.genesis ];
--    platforms = platforms.linux;
--  };
-+  pname = "idsk";
-+  version = "0.19";
- 
-   src = fetchFromGitHub {
--    inherit rev repo;
-+    repo = "idsk";
-     owner = "cpcsdk";
--    sha256 = "0d891lvf2nc8bys8kyf69k54rf3jlwqrcczbff8xi0w4wsiy5ckv";
-+    rev = "v${version}";
-+    sha256 = "0b4my5cz5kbzh4n65jr721piha6zixaxmfiss2zidip978k9rb6f";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -27,4 +18,12 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp iDSK $out/bin
-   '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Manipulating CPC dsk images and files";
-+    homepage = "https://github.com/cpcsdk/idsk" ;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.genesis ];
-+    platforms = platforms.linux;
-+  };
- }
+The `services.journalbeat` NixOS module only supported the old and deprecated version 5 of journalbeat. This PR minimally modifies that module to also support journalbeat >= 6.
+
+It also extends the ELK testsuite with tests for journalbeat. In that process a few bugs where discovered in the journalbeat packages which have subsequently been fixed.
+
+The intention is also to backport this to 19.03 since that release already has the journalbeat >= 6 packages but not the fixed module.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61237
+base-commit: 8f82435a3eab66087f40c1f096472eeabebc2f84
