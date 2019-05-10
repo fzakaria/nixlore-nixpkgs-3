@@ -1,17 +1,35 @@
 From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] NixOS: support journalbeat >= 6
-Date: Fri, 10 May 2019 15:44:37 +0000
-Message-ID: <61237.c491335267@nixpkgs.nixlore.dev>
-In-Reply-To: <61237@nixpkgs.nixlore.dev>
-References: <61237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport "elk: 7.0.0 -> 7.0.1" to release-19.03
+Date: Fri, 10 May 2019 15:56:52 +0000
+Message-ID: <61241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61237#issuecomment-491335267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61241
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test timed-out. This could be because it requires quite a bit of resources of both memory and time. It works on my machine but let's try testing again.
+###### Motivation for this change
 
-@GrahamcOfBorg test elk.ELK-7
+This backports: https://github.com/NixOS/nixpkgs/pull/61185
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61241
+base-commit: 72c2c58356eac41906aa690058b1ff8dfdff0ae4
