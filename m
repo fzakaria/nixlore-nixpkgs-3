@@ -1,57 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute: 5.0.0 -> 5.1.0
-Date: Fri, 10 May 2019 21:20:13 +0000
-Message-ID: <61252.patch.9aca862326ef@nixpkgs.nixlore.dev>
-In-Reply-To: <61252@nixpkgs.nixlore.dev>
-References: <61252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
+Date: Fri, 10 May 2019 21:21:46 +0000
+Message-ID: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61252/commits/9aca862326ef7813957cab2cbb7d1aa2e1dfbbd3
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Most of the new features for this release are in the devlink and rdma utilities.
-And most of the bug fixes are in fixing the output format glitches
-that resulted from converting most of the tools to have JSON
-output." [0]
+###### Motivation for this change
+add deeplabcut, and fix derivation for wxPython40, which is broken and unlisted: https://github.com/NixOS/nixpkgs/issues/54235. Now working thanks to help from Phoenix team https://github.com/wxWidgets/Phoenix/issues/1162  and  @deliciouslytyped
 
-File changes:
-+share/man/man8/devlink-health.8.gz
+###### Things done
 
-nix path-info -S:
-5.0.0 46661416
-5.1.0 46677880
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[0]: https://www.spinics.net/lists/netdev/msg569915.html
 ---
- pkgs/os-specific/linux/iproute/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves: #54235
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 87f27a2db074..1e53112d360d 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1fi03lb8dqr8hq633gcqsf6228vsvysxms075j1yyl4nlc17616z";
-+    sha256 = "1kvvrz5mlpjxqcm7vl6i8w6l1cb2amp6p5xyq006pgzafc49hnnw";
-   };
- 
-   preConfigure = ''
-@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
-     description = "A collection of utilities for controlling TCP/IP networking and traffic control in Linux";
-     platforms = platforms.linux;
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ eelco fpletz ];
-+    maintainers = with maintainers; [ primeos eelco fpletz ];
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61253
+base-commit: 7198d973c100958b1fd014db98ba4bc03c31ac26
