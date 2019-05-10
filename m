@@ -1,34 +1,23 @@
-From: "nixbitcoin" <nixbitcoin@i2pmail.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neo.map: fix URL
-Date: Fri, 10 May 2019 14:33:23 +0000
-Message-ID: <61239.patch.c3184b127886@nixpkgs.nixlore.dev>
-In-Reply-To: <61239@nixpkgs.nixlore.dev>
-References: <61239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
+Date: Fri, 10 May 2019 14:34:04 +0000
+Message-ID: <61202.c491310748@nixpkgs.nixlore.dev>
+In-Reply-To: <61202@nixpkgs.nixlore.dev>
+References: <61202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61239/commits/c3184b12788676cc13ba651c1a8ec10fcf37c7de
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491310748
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kbd/keymaps.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> I don't know, it seems scary to patch Glibc in this way. Does upstream have an opinion about this?
 
-diff --git a/pkgs/os-specific/linux/kbd/keymaps.nix b/pkgs/os-specific/linux/kbd/keymaps.nix
-index ecb7045ed278..f9af6deabe47 100644
---- a/pkgs/os-specific/linux/kbd/keymaps.nix
-+++ b/pkgs/os-specific/linux/kbd/keymaps.nix
-@@ -23,8 +23,9 @@
-     version = "2476";
- 
-     src = fetchurl {
--      name = "neo.map";
--      url = "https://svn.neo-layout.org/linux/console/neo.map?r=${version}";
-+      pname = "neo.map";
-+      url = "https://raw.githubusercontent.com/neo-layout/neo-layout/"
-+          + "a0dee06fed824abfad658b7f10e6d907b270be0a/linux/console/neo.map";
-       sha256 = "19mfrd31vzpsjiwc7pshxm0b0sz5dd17xrz6k079cy4im1vf0r4g";
-     };
- 
+@edolstra Upstream ticket and discussions:
+
+- https://sourceware.org/bugzilla/show_bug.cgi?id=17318
+- https://sourceware.org/ml/libc-alpha/2015-02/msg00247.html
+- https://sourceware.org/glibc/wiki/Proposals/C.UTF-8
+
+It looks like it's part of the roadmap, just never been done? I can't find any distros that have done the switch for the default, though many provide C.UTF-8 in their glibc package (as we already do). It seems reasonable to me to enable UTF-8 by default, though.
