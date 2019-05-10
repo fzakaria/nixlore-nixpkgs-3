@@ -1,39 +1,64 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] NixOS: support journalbeat >= 6
-Date: Fri, 10 May 2019 13:52:28 +0000
-Message-ID: <61237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] journalbeat: patchelf the binary instead of using a wrapper
+Date: Fri, 10 May 2019 13:52:29 +0000
+Message-ID: <61237.patch.6f0a6bfc6020@nixpkgs.nixlore.dev>
+In-Reply-To: <61237@nixpkgs.nixlore.dev>
+References: <61237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61237/commits/6f0a6bfc60206bfadb5e75cf106ca584355de590
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `services.journalbeat` NixOS module only supported the old and deprecated version 5 of journalbeat. This PR minimally modifies that module to also support journalbeat >= 6.
-
-It also extends the ELK testsuite with tests for journalbeat. In that process a few bugs where discovered in the journalbeat packages which have subsequently been fixed.
-
-The intention is also to backport this to 19.03 since that release already has the journalbeat >= 6 packages but not the fixed module.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/journalbeat/default.nix | 27 +++++++++--------------
+ 1 file changed, 10 insertions(+), 17 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61237
-base-commit: 8f82435a3eab66087f40c1f096472eeabebc2f84
+diff --git a/pkgs/tools/system/journalbeat/default.nix b/pkgs/tools/system/journalbeat/default.nix
+index 20951fe52406..0f13d2d3da1c 100644
+--- a/pkgs/tools/system/journalbeat/default.nix
++++ b/pkgs/tools/system/journalbeat/default.nix
+@@ -1,24 +1,9 @@
+-{ lib, pkgs, buildGoPackage, fetchFromGitHub, makeWrapper }:
+-
+-let
+-
+-  libPath = lib.makeLibraryPath [ pkgs.systemd.lib ];
+-
+-in buildGoPackage rec {
++{ lib, systemd, buildGoPackage, fetchFromGitHub, makeWrapper }:
+ 
++buildGoPackage rec {
+   name = "journalbeat-${version}";
+   version = "5.6.8";
+ 
+-  goPackagePath = "github.com/mheese/journalbeat";
+-
+-  buildInputs = [ makeWrapper pkgs.systemd ];
+-
+-  postInstall = ''
+-    wrapProgram $bin/bin/journalbeat \
+-      --argv0 journalbeat \
+-      --prefix LD_LIBRARY_PATH : ${libPath}
+-  '';
+-
+   src = fetchFromGitHub {
+     owner = "mheese";
+     repo = "journalbeat";
+@@ -26,6 +11,14 @@ in buildGoPackage rec {
+     sha256 = "1vgpwnwqjc93nvdpcd52748bwl3r371jb55l17bsgdzrmlcyfm8a";
+   };
+ 
++  goPackagePath = "github.com/mheese/journalbeat";
++
++  buildInputs = [ systemd.dev ];
++
++  postFixup = let libPath = lib.makeLibraryPath [ systemd.lib ]; in ''
++    patchelf --set-rpath ${libPath} "$bin/bin/journalbeat"
++  '';
++
+   meta = with lib; {
+     homepage = https://github.com/mheese/journalbeat;
+     description = "Journalbeat is a log shipper from systemd/journald to Logstash/Elasticsearch";
