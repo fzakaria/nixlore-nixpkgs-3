@@ -1,37 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: 0.8.0-rc4 -> 0.8.0-rc5
-Date: Fri, 10 May 2019 13:44:13 +0000
-Message-ID: <61234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: 0.8.0-rc4 -> 0.8.0-rc5
+Date: Fri, 10 May 2019 13:44:14 +0000
+Message-ID: <61234.patch.9ad5a326b087@nixpkgs.nixlore.dev>
+In-Reply-To: <61234@nixpkgs.nixlore.dev>
+References: <61234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61234/commits/9ad5a326b0870bee061e5e7345372306a3e70280
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update zfsUnstable to 0.8.0-rc5
-Added support 5.1 Linux kernels
-Not full testing
-cc @Mic92
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61234
-base-commit: 45db37ac55f1ca3193876d652297074e87163b77
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 81143032c917..c6140bd12be0 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -182,9 +182,9 @@ in {
+     # incompatibleKernelVersion = "4.19";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "0.8.0-rc4";
++    version = "0.8.0-rc5";
+ 
+-    sha256 = "02cdxf62758smbqy723yqv8lkch1043alvcwhdnvya21ygcgycnw";
++    sha256 = "1944w36rk33mn44zfvc1qbn2sv9h90r25zxnanwvyhss0vgqw73v";
+     isUnstable = true;
+ 
+     extraPatches = [
