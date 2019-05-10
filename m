@@ -1,76 +1,189 @@
-From: "tbenst" <lensman@tylerbenster.com>
+From: "tbenst" <sol@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] resnet: init at 2016-08-28
-Date: Fri, 10 May 2019 21:21:51 +0000
-Message-ID: <61253.patch.91f21c608b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pythonPackages.deeplabcut: init at 2.1.6.4
+Date: Fri, 10 May 2019 21:21:52 +0000
+Message-ID: <61253.patch.5a5d24b2bd87@nixpkgs.nixlore.dev>
 In-Reply-To: <61253@nixpkgs.nixlore.dev>
 References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253/commits/91f21c608b959b2f9deb41f29155cc9dd19a6431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253/commits/5a5d24b2bd87afd60da4461f5b5567d3f5067385
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/machine-learning/resnet/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/data/machine-learning/resnet/default.nix
+ .../python-modules/deeplabcut/default.nix     | 150 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 152 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deeplabcut/default.nix
 
-diff --git a/pkgs/data/machine-learning/resnet/default.nix b/pkgs/data/machine-learning/resnet/default.nix
+diff --git a/pkgs/development/python-modules/deeplabcut/default.nix b/pkgs/development/python-modules/deeplabcut/default.nix
 new file mode 100644
-index 000000000000..4046963ff8f2
+index 000000000000..c7ce0f9e705e
 --- /dev/null
-+++ b/pkgs/data/machine-learning/resnet/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenvNoCC, fetchurl }:
-+let
-+  srcs = {
-+    resnet50 = fetchurl {
-+      url = "http://download.tensorflow.org/models/resnet_v1_50_2016_08_28.tar.gz";
-+      sha256 = "0wqw22aj5pbrhhbb13nh8r26zkj3dkq1ajrhvx4gczly50jxr84i";
-+    };
-+    resnet101 = fetchurl {
-+      url = "http://download.tensorflow.org/models/resnet_v1_101_2016_08_28.tar.gz";
-+      sha256 = "068sl5x9z05j1wagfjwz3yrxnk1r8ikb8wrx931ckrsnbv7kz0ax";
-+    };
-+    resnet152 = fetchurl {
-+      url = "http://download.tensorflow.org/models/resnet_v1_152_2016_08_28.tar.gz";
-+      sha256 = "078qf8ajbs7y632fj6jlkfgqjbb53958f3nrnq6rqva8vad596y8";
-+    };
-+  };
-+in
-+  stdenvNoCC.mkDerivation rec {
-+    pname = "resnet";
-+    version = "2016-08-28";
-+    buildCommand = ''
-+      mkdir -p $out
-+      ln -s "${srcs.resnet50}" "$out/${srcs.resnet50.name}"
-+      ln -s "${srcs.resnet101}" "$out/${srcs.resnet101.name}"
-+      ln -s "${srcs.resnet152}" "$out/${srcs.resnet152.name}"
-+    '';
-+    meta = with stdenvNoCC.lib; {
-+      description = "Pretrained weights for ResNet";
-+      longDescription = ''
-+        Deep residual networks, or ResNets for short, provided the breakthrough idea of identity mappings in order to enable training of very deep convolutional neural networks on ImageNet. See: Deep Residual Learning for Image Recognition by Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun, Dec 2015.
-+      '';
-+      homepage = "https://github.com/tensorflow/models";
-+      license = licenses.asl20;
-+      platforms = platforms.all;
-+      maintainers = with maintainers; [ tbenst ];
-+    };
-+  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52cdce81aab7..01914f2e972b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14514,6 +14514,8 @@ in
- 
-   resolv_wrapper = callPackage ../development/libraries/resolv_wrapper { };
- 
-+  resnet = callPackage ../data/machine-learning/resnet { };
++++ b/pkgs/development/python-modules/deeplabcut/default.nix
+@@ -0,0 +1,150 @@
++{ lib, buildPythonPackage, fetchFromGitHub, fetchzip, fetchurl
++, tensorflow
++, setuptools_scm
++, gzip
++, gnutar
++, certifi
++, chardet
++, click
++, easydict
++, ffmpeg
++, h5py
++, imageio
++, imageio-ffmpeg
++, imgaug
++, intel-openmp
++, ipython
++, matplotlib
++, moviepy
++, numpy
++, opencv3
++, pandas
++, patsy
++, pillow
++, pudb
++, python
++, python-prctl
++, py
++, pyyaml
++, requests
++, resnet
++, ruamel_yaml
++, setuptools
++, scikitimage
++, scikitlearn
++, scipy
++, six
++, statsmodels
++, tables
++, tensorpack
++, tqdm
++, tkinter
++, wheel
++, wxPython_4_0
++, wrapGAppsHook
++, xvfb_run
++}:
 +
-   rhino = callPackage ../development/libraries/java/rhino {
-     javac = jdk;
-     jvm = jre;
++buildPythonPackage rec {
++  pname = "deeplabcut";
++  version = "2.1.6.4";
++
++  # pypi does not contain tests, using github sources instead
++  src = fetchFromGitHub {
++    owner = "AlexEMG";
++    repo = "DeepLabCut";
++    rev = "v${version}";
++    sha256 = "056lbzbixlah2xkimi6lvrhv660jsby933nmwajqs8x5rjkqici1";
++  };
++
++  nativeBuildInputs = [
++    setuptools_scm
++    wrapGAppsHook
++  ];
++
++  buildInputs = [ 
++    ffmpeg
++  ];
++  
++  propagatedBuildInputs = [
++    certifi
++    chardet
++    click
++    easydict
++    h5py
++    imageio
++    imageio-ffmpeg
++    imgaug
++    intel-openmp
++    ipython
++    matplotlib
++    moviepy
++    numpy
++    opencv3
++    pandas
++    patsy
++    pillow
++    pyyaml
++    python-prctl
++    requests
++    ruamel_yaml
++    setuptools
++    scikitimage
++    scikitlearn
++    scipy
++    six
++    statsmodels
++    tables
++    tensorpack
++    tensorflow
++    tqdm
++    tkinter
++    wheel
++    wxPython_4_0
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "numpy==1.16.4" "numpy" \
++      --replace "h5py~=2.7" "h5py" \
++      --replace "matplotlib==3.0.3" "matplotlib" \
++      --replace "'opencv-python~=3.4'," "" \
++      --replace "ruamel.yaml~=0.15" "ruamel.yaml"
++
++    # we skip tensorpack tests for now due to https://github.com/AlexEMG/DeepLabCut/issues/637#issuecomment-606868137
++    substituteInPlace examples/testscript.py --replace \
++      'print("CREATING TRAININGSET for shuffle 2")' \
++      'exit(0)'
++  '';
++  
++  checkInputs = [
++    py
++    xvfb_run
++  ];
++
++  checkPhase = ''
++    cd examples
++    xvfb-run ${python.interpreter} testscript.py
++  '';
++
++  defaultLocale = "en_US.UTF-8";
++
++  postInstall = ''
++    mkdir -p resnet/resnet50
++    mkdir -p resnet/resnet101
++    mkdir -p resnet/resnet152
++    tar -xf ${resnet}/resnet_v1_50_2016_08_28.tar.gz -C resnet/resnet50/
++    tar -xf ${resnet}/resnet_v1_101_2016_08_28.tar.gz -C resnet/resnet101/
++    tar -xf ${resnet}/resnet_v1_152_2016_08_28.tar.gz -C resnet/resnet152/
++    mv resnet/resnet50/* $out/${python.sitePackages}/deeplabcut/pose_estimation_tensorflow/models/pretrained/
++    mv resnet/resnet101/* $out/${python.sitePackages}/deeplabcut/pose_estimation_tensorflow/models/pretrained/
++    mv resnet/resnet152/* $out/${python.sitePackages}/deeplabcut/pose_estimation_tensorflow/models/pretrained/
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/AlexEMG/DeepLabCut";
++    maintainers = with maintainers; [ tbenst ];
++    description = "Markerless tracking of user-defined features with deep learning";
++    license = licenses.lgpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 334d95222537..46c96e2a28f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2338,6 +2338,8 @@ in {
+ 
+   curtsies = callPackage ../development/python-modules/curtsies { };
+ 
++  deeplabcut = callPackage ../development/python-modules/deeplabcut { };
++
+   envs = callPackage ../development/python-modules/envs { };
+ 
+   etelemetry = callPackage ../development/python-modules/etelemetry { };
