@@ -1,17 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: fix musl cross compilation
-Date: Fri, 10 May 2019 20:37:59 +0000
-Message-ID: <61250.c491422901@nixpkgs.nixlore.dev>
-In-Reply-To: <61250@nixpkgs.nixlore.dev>
-References: <61250@nixpkgs.nixlore.dev>
+Subject: Re: AppArmor fails to load with kernel 5.1.0
+Date: Fri, 10 May 2019 20:42:07 +0000
+Message-ID: <61145.c491423960@nixpkgs.nixlore.dev>
+In-Reply-To: <61145@nixpkgs.nixlore.dev>
+References: <61145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61250#issuecomment-491422901
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61145#issuecomment-491423960
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is already merged upstream, so yes. I didn't find any info related to release planning with a quick search, but recent releases have taken between 3 and 9 months. 
-
-On another note: Do you have an idea why this triggers mass-rebuilds for the other libcs?
+I can reproduce the apparmor issue (on unstable-small 19.09pre179342.0fe5e0279fe), but I can keep rebuilding once apparmor.service fails. Not sure if I'm understanding that part right though...
