@@ -1,18 +1,35 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilix: 1.9.0 -> 1.9.3
-Date: Fri, 10 May 2019 22:03:34 +0000
-Message-ID: <61222.c491443085@nixpkgs.nixlore.dev>
-In-Reply-To: <61222@nixpkgs.nixlore.dev>
-References: <61222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/binfmt: handle emulatedSystems
+Date: Fri, 10 May 2019 22:06:35 +0000
+Message-ID: <61257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61222#issuecomment-491443085
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61257
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this problem was introduced with https://github.com/NixOS/nixpkgs/pull/56744.
-For now you can try to just disable the checkPhase to get the build working, but I am not sure if everything will work because to me that seems to be a problem with exceptions and if there is a general problem with those, there will be bigger trouble down the road I guess.
+Fixes #61248
 
-I am not having time to look into this for the next one or two weeks.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61257
+base-commit: d7ff576529f65687d19e347c0a55c3cd5d3962b6
