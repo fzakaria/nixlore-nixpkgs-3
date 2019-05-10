@@ -1,37 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.cairo2: 0.6 -> 0.6.1; ocamlPackages.lablgtk3: 3.0.beta5 -> 3.0.beta6
-Date: Fri, 10 May 2019 13:02:18 +0000
-Message-ID: <61233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.cairo2: 0.6 -> 0.6.1
+Date: Fri, 10 May 2019 13:02:19 +0000
+Message-ID: <61233.patch.20359e55cdd4@nixpkgs.nixlore.dev>
+In-Reply-To: <61233@nixpkgs.nixlore.dev>
+References: <61233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61233/commits/20359e55cdd42ec7939d2e2a4e150598daf1942a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes and improvements:
-https://github.com/Chris00/ocaml-cairo/releases/tag/0.6.1
-https://github.com/garrigue/lablgtk/releases/tag/3.0.beta6
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/cairo2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61233
-base-commit: 7495a761cce4cc34cd26ec19150ed4a196ca6d24
+diff --git a/pkgs/development/ocaml-modules/cairo2/default.nix b/pkgs/development/ocaml-modules/cairo2/default.nix
+index 1213120ce1cb..22d000a5fd33 100644
+--- a/pkgs/development/ocaml-modules/cairo2/default.nix
++++ b/pkgs/development/ocaml-modules/cairo2/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildDunePackage rec {
+   pname = "cairo2";
+-  version = "0.6";
++  version = "0.6.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/Chris00/ocaml-cairo/releases/download/${version}/cairo2-${version}.tbz";
+-    sha256 = "1k2q7ipmddqnd2clybj4qb5xwzzrnl2fxnd6kv60dlzgya18lchs";
++    sha256 = "1ik4qf4b9443sliq2z7x9acd40rmzvyzjh3bh98wvjklxbb84a9i";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
