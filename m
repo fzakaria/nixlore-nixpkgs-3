@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
-Date: Fri, 10 May 2019 13:09:06 +0000
-Message-ID: <60943.rc282875857@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2019 13:10:48 +0000
+Message-ID: <60943.rc282876434@nixpkgs.nixlore.dev>
 In-Reply-To: <60943.rc282077971@nixpkgs.nixlore.dev>
 References: <60943@nixpkgs.nixlore.dev> <60943.rc282077971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60943#discussion_r282875857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60943#discussion_r282876434
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://www.virtualbox.org/ticket/18620
 > +    ./fix_kbuild.patch
 
-Nixpkgs policy is to not include patches when possible. Many of the patches in Nixpkgs are added under the same "well there are other patches in here...", but it is generally wrong. When possible (like in most of these cases) the patches should be included via fetchpatch.
+To clarify, I'm grateful of your work here -- this PR is in great shape, despite these patches being checked in. In the future, please fetch patches (and @flokli please be a bit more insistent :) )
