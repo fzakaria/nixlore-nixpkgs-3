@@ -1,162 +1,44 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] binfmt: add more magics and masks
-Date: Fri, 10 May 2019 22:06:37 +0000
-Message-ID: <61257.patch.60381b7b11cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/binfmt: fixup
+Date: Fri, 10 May 2019 22:06:38 +0000
+Message-ID: <61257.patch.93a522cf0c4c@nixpkgs.nixlore.dev>
 In-Reply-To: <61257@nixpkgs.nixlore.dev>
 References: <61257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61257/commits/60381b7b11cf268e85dd9f5374c3726edb15c764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61257/commits/93a522cf0c4ce02c01201c77f1f6ce9d19efd9f9
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New ones taken from this script:
-
-https://github.com/qemu/qemu/blob/master/scripts/qemu-binfmt-conf.sh
 ---
- nixos/modules/system/boot/binfmt.nix | 123 ++++++++++++++++++++++-----
- 1 file changed, 101 insertions(+), 22 deletions(-)
+ nixos/modules/system/boot/binfmt.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-index 1efe397c011d..7aeb41d4e224 100644
+index 7aeb41d4e224..d6c0f0504868 100644
 --- a/nixos/modules/system/boot/binfmt.nix
 +++ b/nixos/modules/system/boot/binfmt.nix
-@@ -25,6 +25,106 @@ let
- 
-   getEmulator = system: (lib.systems.elaborate { inherit system; }).emulator pkgs;
- 
-+  # Mapping of systems to “magicOrExtension” and “mask”. Mostly taken from:
-+  # - https://github.com/cleverca22/nixos-configs/blob/master/qemu.nix
-+  # and
-+  # - https://github.com/qemu/qemu/blob/master/scripts/qemu-binfmt-conf.sh
-+  # TODO: maybe put these in a JSON file?
-+  magics = {
-+    armv6l-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x28\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
-+    };
-+    armv7l-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x28\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
-+    };
-+    aarch64-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xb7\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
-+    };
-+    aarch64_be-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xb7'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    i386-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    i486-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x06\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    i586-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x06\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    i686-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x06\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    x86_64-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    alpha-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x26\x90'';
-+      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    sparc64-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x02'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    sparc-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x12'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    powerpc-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x14'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    powerpc64-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x15'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    powerpc64le-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x15\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\x00'';
-+    };
-+    mips-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x08'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    mipsel-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x08\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    mips64-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x08'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-+    mips64el-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x08\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    riscv32-linux = {
-+      magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xf3\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    riscv64-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xf3\x00'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-+    };
-+    x86_64-windows = {
-+      magicOrExtension = ".exe";
-+      recognitionType = "extension";
-+    };
-+    i686-windows = {
-+      magicOrExtension = ".exe";
-+      recognitionType = "extension";
-+    };
-+  };
-+
- in {
-   options = {
-     boot.binfmt = {
-@@ -140,28 +240,7 @@ in {
-       name = system;
-       value = {
-         interpreter = getEmulator system;
--      } // ({
--        armv7l-linux = {
--          magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x28\x00'';
--          mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
--        };
--        aarch64-linux = {
--          magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xb7\x00'';
--          mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
--        };
--        riscv64-linux = {
--          magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xf3\x00'';
--          mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
--        };
--        x86_64-windows = {
--          magicOrExtension = ".exe";
--          recognitionType = "extension";
--        };
--        i686-windows = {
--          magicOrExtension = ".exe";
--          recognitionType = "extension";
--        };
--      }.${system} or (throw "Cannot create binfmt registration for system ${system}"));
-+      } // (magics.${system} or (throw "Cannot create binfmt registration for system ${system}"));
-     }) cfg.emulatedSystems);
-     # TODO: add a nix.extraPlatforms option to NixOS!
+@@ -246,15 +246,16 @@ in {
      nix.extraOptions = lib.mkIf (cfg.emulatedSystems != []) ''
+       extra-platforms = ${toString (cfg.emulatedSystems ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "i686-linux")}
+     '';
+-    # nix.sandboxPaths = lib.mkIf (cfg.emulatedSystems != []) ([ "/run/binfmt" ] ++ (map getEmulator cfg.emulatedSystems));
++    nix.sandboxPaths = lib.mkIf (cfg.emulatedSystems != [])
++      ([ "/run/binfmt" ] ++ (map (system: dirOf (dirOf (getEmulator system))) cfg.emulatedSystems));
+ 
+     environment.etc."binfmt.d/nixos.conf".source = builtins.toFile "binfmt_nixos.conf"
+-      (lib.concatStringsSep "\n" (lib.mapAttrsToList makeBinfmtLine cfg.registrations));
+-    system.activationScripts.binfmt = lib.mkIf (cfg.registrations != {}) ''
++      (lib.concatStringsSep "\n" (lib.mapAttrsToList makeBinfmtLine config.boot.binfmt.registrations));
++    system.activationScripts.binfmt = ''
+       mkdir -p -m 0755 /run/binfmt
+-      ${lib.concatStringsSep "\n" (lib.mapAttrsToList activationSnippet cfg.registrations)}
++      ${lib.concatStringsSep "\n" (lib.mapAttrsToList activationSnippet config.boot.binfmt.registrations)}
+     '';
+-    systemd.additionalUpstreamSystemUnits = lib.mkIf (cfg.registrations != {})
++    systemd.additionalUpstreamSystemUnits = lib.mkIf (config.boot.binfmt.registrations != {})
+       [ "proc-sys-fs-binfmt_misc.automount"
+         "proc-sys-fs-binfmt_misc.mount"
+       ];
