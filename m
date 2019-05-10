@@ -1,22 +1,22 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kitty wrapper does not work on MacOS
-Date: Fri, 10 May 2019 08:44:47 +0000
-Message-ID: <61231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alttab: init at 1.4.0
+Date: Fri, 10 May 2019 08:46:03 +0000
+Message-ID: <61228.rc282797960@nixpkgs.nixlore.dev>
+In-Reply-To: <61228.patch.c63db92967c7@nixpkgs.nixlore.dev>
+References: <61228@nixpkgs.nixlore.dev> <61228.patch.c63db92967c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61231
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61228#discussion_r282797960
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Due to MacOS oddities `kitty` does not work when executed as symlink(https://github.com/kovidgoyal/kitty/issues/1539) and hence, the wrapper installed via https://github.com/NixOS/nixpkgs/blob/48a65ef9e62142712ca7e91d472787554a32649b/pkgs/applications/misc/kitty/default.nix#L93
-cannot work on MacOS.
-In fact, `${pkgs.kitty}/bin/kitty` is unusable on MacOS whatever the content is.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -645,6 +645,8 @@ in
+>  
+>    altermime = callPackage ../tools/networking/altermime {};
+>  
+> +  alttab = callPackage ../tools/X11/alttab { };
 
-Any idea what could be done about this?
-Should we remove the `bin` directory altogether from the build output to prevent confusion?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61231
+I feel this isn't the right place but the file is in such a mess I can't tell where the right place is
