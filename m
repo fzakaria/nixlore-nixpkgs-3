@@ -1,23 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Fri, 10 May 2019 14:34:04 +0000
-Message-ID: <61202.c491310748@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shades-of-gray-theme: 1.1.6 -> 1.1.7
+Date: Fri, 10 May 2019 14:53:43 +0000
+Message-ID: <61240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491310748
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61240
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know, it seems scary to patch Glibc in this way. Does upstream have an opinion about this?
+###### Motivation for this change
 
-@edolstra Upstream ticket and discussions:
+Update to version [1.1.7](https://github.com/WernerFP/Shades-of-gray-theme/releases/tag/1.1.7)
 
-- https://sourceware.org/bugzilla/show_bug.cgi?id=17318
-- https://sourceware.org/ml/libc-alpha/2015-02/msg00247.html
-- https://sourceware.org/glibc/wiki/Proposals/C.UTF-8
+###### Things done
 
-It looks like it's part of the roadmap, just never been done? I can't find any distros that have done the switch for the default, though many provide C.UTF-8 in their glibc package (as we already do). It seems reasonable to me to enable UTF-8 by default, though.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61240
+base-commit: 57c45dd0ee76a319e93f019f332cdc493a6b8fdd
