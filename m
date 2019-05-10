@@ -1,40 +1,35 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] rednose: disable test suite
-Date: Fri, 10 May 2019 14:06:04 +0000
-Message-ID: <61238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Disable rednose test suite
+Date: Fri, 10 May 2019 14:06:05 +0000
+Message-ID: <61238.patch.6600115a03b3@nixpkgs.nixlore.dev>
+In-Reply-To: <61238@nixpkgs.nixlore.dev>
+References: <61238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61238/commits/6600115a03b3046f401e464d101ef8dc13dc048c
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building nixops fails because the python test suite gets stuck. The test suite had previously been disabled for Darwin because of a similar error. So now I disabled it entirely because I was also getting an error on a Debian Linux system.
-
-Occured during testing of https://github.com/fort-nix/nix-bitcoin/pull/48
-
-###### Motivation for this change
-
-Backport of #60805
-/cc @FRidh
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/rednose/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61238
-base-commit: 72c2c58356eac41906aa690058b1ff8dfdff0ae4
+diff --git a/pkgs/development/python-modules/rednose/default.nix b/pkgs/development/python-modules/rednose/default.nix
+index 8257ca87dd99..fa142cf87236 100644
+--- a/pkgs/development/python-modules/rednose/default.nix
++++ b/pkgs/development/python-modules/rednose/default.nix
+@@ -13,9 +13,9 @@ buildPythonPackage rec {
+     substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
+   '';
+ 
+-  # Do not test on Python 2 darwin because the tests suite gets stuck
+-  # https://github.com/JBKahn/rednose/issues/23
+-  doCheck = !(stdenv.isDarwin && isPy27);
++  # Do not test on Python 2 because the tests suite gets stuck
++  # https://github.com/NixOS/nixpkgs/issues/60786
++  doCheck = !(isPy27);
+ 
+   checkInputs = [ six ];
+   propagatedBuildInputs = [ nose colorama termstyle ];
