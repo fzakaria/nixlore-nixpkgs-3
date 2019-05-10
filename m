@@ -1,65 +1,32 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] journalbeat: patchelf the binary instead of using a wrapper
-Date: Fri, 10 May 2019 16:55:41 +0000
-Message-ID: <61244.patch.c33ba88667b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] journalbeat6: fix binary by setting RPATH to systemd using patchelf
+Date: Fri, 10 May 2019 16:55:42 +0000
+Message-ID: <61244.patch.8e7067e648e0@nixpkgs.nixlore.dev>
 In-Reply-To: <61244@nixpkgs.nixlore.dev>
 References: <61244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61244/commits/c33ba88667b47ef3c1f2d02a638136cc08d4c645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61244/commits/8e7067e648e01ad7e05fb5d5905a821d88eb97f7
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f0a6bfc60206bfadb5e75cf106ca584355de590)
+(cherry picked from commit 42f357d1aca9bd1cbb21880f28f1b9e0387ada56)
 ---
- pkgs/tools/system/journalbeat/default.nix | 27 +++++++++--------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
+ pkgs/misc/logging/beats/6.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/system/journalbeat/default.nix b/pkgs/tools/system/journalbeat/default.nix
-index 20951fe52406..0f13d2d3da1c 100644
---- a/pkgs/tools/system/journalbeat/default.nix
-+++ b/pkgs/tools/system/journalbeat/default.nix
-@@ -1,24 +1,9 @@
--{ lib, pkgs, buildGoPackage, fetchFromGitHub, makeWrapper }:
--
--let
--
--  libPath = lib.makeLibraryPath [ pkgs.systemd.lib ];
--
--in buildGoPackage rec {
-+{ lib, systemd, buildGoPackage, fetchFromGitHub, makeWrapper }:
- 
-+buildGoPackage rec {
-   name = "journalbeat-${version}";
-   version = "5.6.8";
- 
--  goPackagePath = "github.com/mheese/journalbeat";
--
--  buildInputs = [ makeWrapper pkgs.systemd ];
--
--  postInstall = ''
--    wrapProgram $bin/bin/journalbeat \
--      --argv0 journalbeat \
--      --prefix LD_LIBRARY_PATH : ${libPath}
--  '';
--
-   src = fetchFromGitHub {
-     owner = "mheese";
-     repo = "journalbeat";
-@@ -26,6 +11,14 @@ in buildGoPackage rec {
-     sha256 = "1vgpwnwqjc93nvdpcd52748bwl3r371jb55l17bsgdzrmlcyfm8a";
+diff --git a/pkgs/misc/logging/beats/6.x.nix b/pkgs/misc/logging/beats/6.x.nix
+index 2cfae05c9242..5351b253eedc 100644
+--- a/pkgs/misc/logging/beats/6.x.nix
++++ b/pkgs/misc/logging/beats/6.x.nix
+@@ -45,5 +45,8 @@ in {
+       journal entries from Linuxes with systemd.
+     '';
+     buildInputs = [ systemd.dev ];
++    postFixup = let libPath = stdenv.lib.makeLibraryPath [ systemd.lib ]; in ''
++      patchelf --set-rpath ${libPath} "$bin/bin/journalbeat"
++    '';
    };
- 
-+  goPackagePath = "github.com/mheese/journalbeat";
-+
-+  buildInputs = [ systemd.dev ];
-+
-+  postFixup = let libPath = lib.makeLibraryPath [ systemd.lib ]; in ''
-+    patchelf --set-rpath ${libPath} "$bin/bin/journalbeat"
-+  '';
-+
-   meta = with lib; {
-     homepage = https://github.com/mheese/journalbeat;
-     description = "Journalbeat is a log shipper from systemd/journald to Logstash/Elasticsearch";
+ }
