@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yarn: 1.15.2 -> 1.16.0
-Date: Sat, 11 May 2019 10:02:20 +0000
-Message-ID: <61274.c491497647@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 10:02:27 +0000
+Message-ID: <61274.merged.1557568947@nixpkgs.nixlore.dev>
 In-Reply-To: <61274@nixpkgs.nixlore.dev>
 References: <61274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61274#issuecomment-491497647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61274
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so in fact the only package that affected by this is `riot-desktop` according to `nix-review`. I thought that would be more, sorry :sweat_smile:
+Merged into master as 0015e885ce6c6bac448b639191123fb39a94aa92.
