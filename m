@@ -1,28 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Sat, 11 May 2019 07:01:21 +0000
-Message-ID: <60788.rc283085285@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.rc283051556@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.rc283051556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gitFastExport: (old) -> v190107
+Date: Sat, 11 May 2019 07:12:15 +0000
+Message-ID: <60653.rc283085499@nixpkgs.nixlore.dev>
+In-Reply-To: <60653.patch.1d13eb119d68@nixpkgs.nixlore.dev>
+References: <60653@nixpkgs.nixlore.dev> <60653.patch.1d13eb119d68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r283085285
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60653#discussion_r283085499
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -0,0 +1,339 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+> @@ -1,41 +1,42 @@
 > [...]
-> +  };
-> +
-> +in {
-> +
-> +  options = {
-> +    services.mastodon = {
-> +      enable = lib.mkEnableOption "Mastodon federated social network";
-> +      configureNginx = lib.mkEnableOption ''
+> +{stdenv, fetchgit, mercurial, makeWrapper}:
+>  
+> -with stdenv.lib;
+> -stdenv.mkDerivation {
+> -  name = "fast-export";
+> +stdenv.mkDerivation rec {
+> +  pname = "fast-export";
+> +  version = "v190107";
 
-I'm a bit confused, where should this text go instead? There is only one description/name for one option or is there a separate attribute for an extended description?
-Until now it was intended to describe the alternative in the description of configureNginx, since I didn't know where to put it.
+```suggestion
+  version = "190107";
+```
+Version must start by a digit.
