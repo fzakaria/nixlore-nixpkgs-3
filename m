@@ -1,77 +1,76 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pythonPackages.blis: init at 0.2.4
-Date: Sat, 11 May 2019 16:29:58 +0000
-Message-ID: <61307.patch.54f9e90e4f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythonPackages.thinc: 6.12.1 -> 7.0.4
+Date: Sat, 11 May 2019 16:29:59 +0000
+Message-ID: <61307.patch.613e802f01a9@nixpkgs.nixlore.dev>
 In-Reply-To: <61307@nixpkgs.nixlore.dev>
 References: <61307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61307/commits/54f9e90e4f9da32e0b00590de710e7f344a32ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61307/commits/613e802f01a939e7d3b4ac6ac62ac53364658170
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blis/default.nix           | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/blis/default.nix
+ .../python-modules/thinc/default.nix            | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-new file mode 100644
-index 000000000000..5fee40a941f9
---- /dev/null
-+++ b/pkgs/development/python-modules/blis/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
-+, lib
-+, buildPythonPackage
-+, fetchPypi
-+, cython
-+, hypothesis
-+, numpy
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "blis";
-+  version = "0.2.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0c5hd0bim9134sk8wb31cqzvi9c380rbl5zwjiwrq8nnix8a2k1d";
-+  };
-+
-+  nativeBuildInputs = [
-+    cython
-+  ];
-+
-+
-+  checkInputs = [
-+    cython
-+    hypothesis
-+    numpy
-+    pytest
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "BLAS-like linear algebra library";
-+    homepage = https://github.com/explosion/cython-blis;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ danieldk ];
-+    };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63a1f7f0d69d..0414d81a7751 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5429,6 +5429,8 @@ in {
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 79ae18d33eaa..9cb25af7a92e 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -21,15 +21,18 @@
+ , mock
+ , wrapt
+ , dill
++, blis
++, srsly
++, wasabi
+ }:
  
-   backports_weakref = callPackage ../development/python-modules/backports_weakref { };
+ buildPythonPackage rec {
+   pname = "thinc";
+-  version = "6.12.1";
++  version = "7.0.4";
  
-+  blis = callPackage ../development/python-modules/blis { };
-+
-   srsly = callPackage ../development/python-modules/srsly { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1kkp8b3xcs3yn3ia5sxrh086c9xv27s2khdxd17abdypxxa99ich";
++    sha256 = "14v8ygjrkj63dwd4pi490ld6i2d8n8wzcf15hnacjjfwij93pa1q";
+   };
  
-   thinc = callPackage ../development/python-modules/thinc { };
+   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+@@ -37,6 +40,7 @@ buildPythonPackage rec {
+   ]);
+ 
+   propagatedBuildInputs = [
++   blis
+    cython
+    cymem
+    msgpack-numpy
+@@ -48,8 +52,10 @@ buildPythonPackage rec {
+    cytoolz
+    plac
+    six
++   srsly
+    wrapt
+    dill
++   wasabi
+   ] ++ lib.optional (pythonOlder "3.4") pathlib;
+ 
+ 
+@@ -61,12 +67,7 @@ buildPythonPackage rec {
+ 
+   prePatch = ''
+     substituteInPlace setup.py \
+-      --replace "pathlib==1.0.1" "pathlib>=1.0.0,<2.0.0" \
+-      --replace "plac>=0.9.6,<1.0.0" "plac>=0.9.6" \
+-      --replace "msgpack-numpy<0.4.4" "msgpack-numpy" \
+-      --replace "wheel>=0.32.0,<0.33.0" "wheel" \
+-      --replace "wrapt>=1.10.0,<1.11.0" "wrapt" \
+-      --replace "msgpack>=0.5.6,<0.6.0" "msgpack"
++      --replace "plac>=0.9.6,<1.0.0" "plac>=0.9.6"
+   '';
+ 
+   # Cannot find cython modules.
