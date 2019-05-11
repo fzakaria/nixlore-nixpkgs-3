@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: 4.1.2 -> 4.1.3
-Date: Sat, 11 May 2019 09:29:45 +0000
-Message-ID: <60740.merged.1557566985@nixpkgs.nixlore.dev>
-In-Reply-To: <60740@nixpkgs.nixlore.dev>
-References: <60740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: refactor
+Date: Sat, 11 May 2019 13:39:43 +0000
+Message-ID: <60664.rc283097055@nixpkgs.nixlore.dev>
+In-Reply-To: <60664.rc280287432@nixpkgs.nixlore.dev>
+References: <60664@nixpkgs.nixlore.dev> <60664.rc280287432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60740
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60664#discussion_r283097055
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e5ccd16deb6d9a483efb2812bd635adfb70550.
+> diff --git a/pkgs/tools/security/ghidra/doc/tests/gui-01.nix b/pkgs/tools/security/ghidra/doc/tests/gui-01.nix
+> @@ -0,0 +1,16 @@
+> +# Expected result:
+> +# A Ghidra GUI instance should start with the scala loader plugin listed under
+> +#  File -> Install Extensions
+> +let pkgs = import <nixpkgs> {}; in
+
+A few days later, it hit me what you wanted. It feels kind of dirty but it makes sense.
