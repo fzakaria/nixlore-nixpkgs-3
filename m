@@ -1,36 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] up: 0.3.1 -> 0.3.2
-Date: Sat, 11 May 2019 09:00:36 +0000
-Message-ID: <61281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] up: 0.3.1 -> 0.3.2
+Date: Sat, 11 May 2019 09:00:37 +0000
+Message-ID: <61281.patch.6ec6cd0f2026@nixpkgs.nixlore.dev>
+In-Reply-To: <61281@nixpkgs.nixlore.dev>
+References: <61281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61281/commits/6ec6cd0f2026e696450e262448d570e889d6823e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 New release with several new keyboard shortcuts to navigate between
 piped commands: https://github.com/akavel/up/releases/tag/v0.3.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/up/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61281
-base-commit: 047400d75333864e0d1ab98fec10699cb6985983
+diff --git a/pkgs/tools/misc/up/default.nix b/pkgs/tools/misc/up/default.nix
+index c09c5ad12f08..3486aeba6fd3 100644
+--- a/pkgs/tools/misc/up/default.nix
++++ b/pkgs/tools/misc/up/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   name = "up-${version}";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "akavel";
+     repo = "up";
+     rev = "v${version}";
+-    sha256 = "171bwbk2c7jbi51xdawzv7qy71492mfs9z5j0a5j52qmnr4vjjgs";
++    sha256 = "1psixyymk98z52yy92lwb75yfins45dw6rif9cxwd7yiascwg2if";
+   };
+ 
+   goPackagePath = "github.com/akavel/up";
