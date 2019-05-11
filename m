@@ -1,19 +1,15 @@
-From: "nekopep" <nekopep@users.noreply.github.com>
+From: "jhenahan" <jhenahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue installing nix on debian 9 (with solution)
-Date: Sat, 11 May 2019 21:18:59 +0000
-Message-ID: <61271.c491544516@nixpkgs.nixlore.dev>
-In-Reply-To: <61271@nixpkgs.nixlore.dev>
-References: <61271@nixpkgs.nixlore.dev>
+Subject: Re: lz4 is broken on darwin until next release
+Date: Sat, 11 May 2019 21:20:01 +0000
+Message-ID: <61319.c491544602@nixpkgs.nixlore.dev>
+In-Reply-To: <61319@nixpkgs.nixlore.dev>
+References: <61319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61271#issuecomment-491544516
-X-GitHub-Login: nekopep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61319#issuecomment-491544602
+X-GitHub-Login: jhenahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see:
-https://unix.stackexchange.com/questions/494786/cloning-builder-process-operation-not-permitted-when-using-nix-under-linux-up
-https://github.com/NixOS/nix/issues/2633#issuecomment-455788240
-and
-https://bbs.archlinux.org/viewtopic.php?id=232779
+Closing and waiting around for #60849 to hit nixos-unstable :)
