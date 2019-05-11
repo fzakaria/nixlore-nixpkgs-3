@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add textlint rules and plugins
-Date: Fri, 10 May 2019 00:13:22 +0000
-Message-ID: <54443.merged.1557447202@nixpkgs.nixlore.dev>
-In-Reply-To: <54443@nixpkgs.nixlore.dev>
-References: <54443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Sat, 11 May 2019 16:13:36 +0000
+Message-ID: <54425.c491524068@nixpkgs.nixlore.dev>
+In-Reply-To: <54425@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54443
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#issuecomment-491524068
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95738ec72677b11c10e55c5083ed1451d5784e3b.
+Waiting on #61305.
