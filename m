@@ -1,57 +1,63 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xss-lock: improve locker options passing
-Date: Sat, 11 May 2019 17:13:49 +0000
-Message-ID: <61311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xss-locker: improve options passing
+Date: Sat, 11 May 2019 17:13:50 +0000
+Message-ID: <61311.patch.7fef2e38eab8@nixpkgs.nixlore.dev>
+In-Reply-To: <61311@nixpkgs.nixlore.dev>
+References: <61311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61311/commits/7fef2e38eab89caad8e9be93079a3fd51cf479f8
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Noob alert: This is my first PR to nixpkgs.*
-
-###### Motivation for this change
-Currently, command line arguments can't be passed in `locker` easily without workarounds.
-
-```nix
-# Doesn't work
-programs.xss-lock.lockerCommand = "${pkgs.xlockmore}/bin/xlock -mode ant";
-```
-
-This is because xss-lock doesn't recognize these are locker arguments.
-
-```nix
-# Works but seems hacky
-programs.xss-lock.lockerCommand = "-- ${pkgs.xlockmore}/bin/xlock -mode ant";
-```
-
-###### Things done
-
-In short:
-
 - allow locker options without hacks
 - add extraOptions
-
-Locker is now separated by `--`. Because of this one can no longer abuse `locker` option to pass arguments to `xss-lock` and therefore new option `extraOptions` was added to pass options to `xss-lock`
-
-**This is a breaking change for configurations which used workaround described**
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/xss-lock.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61311
-base-commit: 8ce538a70ff78cb0aa69b84eb1fcdebfe5983585
+diff --git a/nixos/modules/programs/xss-lock.nix b/nixos/modules/programs/xss-lock.nix
+index c290df01b960..24aed58cd2ab 100644
+--- a/nixos/modules/programs/xss-lock.nix
++++ b/nixos/modules/programs/xss-lock.nix
+@@ -8,12 +8,23 @@ in
+ {
+   options.programs.xss-lock = {
+     enable = mkEnableOption "xss-lock";
++
+     lockerCommand = mkOption {
+       default = "${pkgs.i3lock}/bin/i3lock";
+       example = literalExample ''''${pkgs.i3lock-fancy}/bin/i3lock-fancy'';
+       type = types.string;
+       description = "Locker to be used with xsslock";
+     };
++
++    extraOptions = mkOption {
++      default = [ ];
++      example = literalExample [ "--ignore-sleep" ];
++      type = types.listOf types.str;
++      description = ''
++        Additional command-line arguments to pass to
++        <command>xss-lock</command>.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -21,7 +32,13 @@ in
+       description = "XSS Lock Daemon";
+       wantedBy = [ "graphical-session.target" ];
+       partOf = [ "graphical-session.target" ];
+-      serviceConfig.ExecStart = "${pkgs.xss-lock}/bin/xss-lock ${cfg.lockerCommand}";
++      serviceConfig.ExecStart = with lib;
++        strings.concatStringsSep " " ([
++            "${pkgs.xss-lock}/bin/xss-lock"
++          ] ++ cfg.extraOptions ++ [
++            "--"
++            cfg.lockerCommand
++        ]);
+     };
+   };
+ }
