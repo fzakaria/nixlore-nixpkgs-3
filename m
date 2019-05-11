@@ -1,35 +1,88 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] systemd: disable building tests
-Date: Sat, 11 May 2019 21:29:06 +0000
-Message-ID: <61321.patch.81f390d2e3f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] systemd: remove references to $out/lib/systemd/catalog
+Date: Sat, 11 May 2019 21:29:07 +0000
+Message-ID: <61321.patch.0f93834c5e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <61321@nixpkgs.nixlore.dev>
 References: <61321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/81f390d2e3f0b297e7b50c779b49babcd6a1fa7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/0f93834c5e6e1e7489ab4be55c38cb1d4b9d325f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are currently not running any tests but building them takes
-signitifcant amounts of time since they account to about 40% of all the
-compilation targets.
+On aarch64 we "leak" a reference to $out/lib/systemd/catalog in the lib
+output. The result of that is a dependency cycle between $out and $lib.
+Thus nix (rightfully) marks the build as failed. That reference
+originates from an array of strings (catalog_file_dirs) in systemd
+(src/src/journal/catalog.{c,h}).  The only consumer (as of v242) of the
+symbol is the main function of journalctl.  Still libsystemd.so contains
+the VALUE but not the symbol.  Systemd seems to be properly using
+function & data sections together with the linker flags to garbage
+collect unused sections (-Wl,--gc-sections).  For unknown reasons those
+flags do not eliminate the unused string constants, in this case on
+aarch64-linux. The hacky way is to just remove the reference after we
+finished compiling.  Since it can not be used (there is no symbol to
+actually refer to it) there should not be any harm.  It is a bit odd and
+I really do not like starting these kind of hacks but there doesn't seem
+to be a straight forward way at this point in time.
+
+The reference will be replaced by the same reference the usual nukeRefs
+tooling uses.  The standard tooling can not / should not be uesd since
+it is a bit too excessive and could potentially do us some (more) harm.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index cc708cb4a896..a94490d594bc 100644
+index a94490d594bc..8aa518ed1d01 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -62,7 +62,8 @@ stdenv.mkDerivation rec {
-     "-Dloadkeys-path=${kbd}/bin/loadkeys"
-     "-Dsetfont-path=${kbd}/bin/setfont"
-     "-Dtty-gid=3" # tty in NixOS has gid 3
--    # "-Dtests=" # TODO
-+    # while we do not run tests we should also not build them. Removes about 600 targets
-+    "-Dtests=false"
-     "-Dlz4=true"
-     "-Dhostnamed=true"
-     "-Dnetworkd=true"
+@@ -9,6 +9,7 @@
+ , patchelf
+ , getent
+ , buildPackages
++, perl
+ , withSelinux ? false, libselinux
+ , withLibseccomp ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) libseccomp.meta.platforms, libseccomp
+ , withKexectools ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) kexectools.meta.platforms, kexectools
+@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
+       coreutils # meson calls date, stat etc.
+       glibcLocales
+       patchelf getent m4
++      perl # to patch the libsystemd.so and remove dependencies on aarch64
+ 
+       (buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]))
+     ];
+@@ -181,6 +183,30 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  # On aarch64 we "leak" a reference to $out/lib/systemd/catalog in the lib
++  # output. The result of that is a dependency cycle between $out and $lib.
++  # Thus nix (rightfully) marks the build as failed. That reference originates
++  # from an array of strings (catalog_file_dirs) in systemd
++  # (src/src/journal/catalog.{c,h}).  The only consumer (as of v242) of the
++  # symbol is the main function of journalctl.  Still libsystemd.so contains
++  # the VALUE but not the symbol.  Systemd seems to be properly using function
++  # & data sections together with the linker flags to garbage collect unused
++  # sections (-Wl,--gc-sections).  For unknown reasons those flags do not
++  # eliminate the unused string constants, in this case on aarch64-linux. The
++  # hacky way is to just remove the reference after we finished compiling.
++  # Since it can not be used (there is no symbol to actually refer to it) there
++  # should not be any harm.  It is a bit odd and I really do not like starting
++  # these kind of hacks but there doesn't seem to be a straight forward way at
++  # this point in time.
++  # The reference will be replaced by the same reference the usual nukeRefs
++  # tooling uses.  The standard tooling can not / should not be uesd since it
++  # is a bit too excessive and could potentially do us some (more) harm.
++  postFixup = ''
++    nukedRef=$(echo $out | sed -e "s,$NIX_STORE/[^-]*-\(.*\),$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-\1,")
++    cat $lib/lib/libsystemd.so | perl -pe "s|$out/lib/systemd/catalog|$nukedRef/lib/systemd/catalog|" > $lib/lib/libsystemd.so.tmp
++    mv $lib/lib/libsystemd.so.tmp $(readlink -f $lib/lib/libsystemd.so)
++  '';
++
+   # The interface version prevents NixOS from switching to an
+   # incompatible systemd at runtime.  (Switching across reboots is
+   # fine, of course.)  It should be increased whenever systemd changes
