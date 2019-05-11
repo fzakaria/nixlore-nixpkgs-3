@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: fix build on darwin
-Date: Sat, 11 May 2019 00:56:17 +0000
-Message-ID: <61260.c491466128@nixpkgs.nixlore.dev>
-In-Reply-To: <61260@nixpkgs.nixlore.dev>
-References: <61260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.leveldb: init at 0.194
+Date: Sat, 11 May 2019 01:06:21 +0000
+Message-ID: <61066.merged.1557536781@nixpkgs.nixlore.dev>
+In-Reply-To: <61066@nixpkgs.nixlore.dev>
+References: <61066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61260#issuecomment-491466128
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61066
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is same fix over on #60849, right? Not sure where things ended with that, @matthewbauer do you know? :)
+Merged into master as 252420b21d6cd467c303b1b9a5a6ce57d1f630f9.
