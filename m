@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olive-editor: init at 0.0.1
-Date: Fri, 10 May 2019 16:31:05 +0000
-Message-ID: <57867.merged.1557505865@nixpkgs.nixlore.dev>
-In-Reply-To: <57867@nixpkgs.nixlore.dev>
-References: <57867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: build with meson
+Date: Sat, 11 May 2019 01:21:15 +0000
+Message-ID: <57773.c491467963@nixpkgs.nixlore.dev>
+In-Reply-To: <57773@nixpkgs.nixlore.dev>
+References: <57773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57867
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773#issuecomment-491467963
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38c093e3760897e92f826f69eec21c91d38a05fc.
+Rebased, pushed. 19.1's release is coming very soon. Shall we try to get this and [the mesa/meson change](https://github.com/NixOS/nixpkgs/pull/56199) pushed?
