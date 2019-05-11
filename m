@@ -1,30 +1,35 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-data-server: 3.32.1 -> 3.32.2
-Date: Sat, 11 May 2019 12:23:35 +0000
-Message-ID: <61286.c491506680@nixpkgs.nixlore.dev>
-In-Reply-To: <61286@nixpkgs.nixlore.dev>
-References: <61286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janet: 0.4.1 -> 0.5.0
+Date: Sat, 11 May 2019 12:27:20 +0000
+Message-ID: <61288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61286#issuecomment-491506680
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61288
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-news: https://gitlab.gnome.org/GNOME/evolution-data-server/blob/f6385fd8087253b95df0a2f37b62aaa7de61dafb/NEWS
-> Evolution-Data-Server 3.32.2 2019-05-06
-> ---------------------------------------
-> 
-> Bug Fixes:
-	I#89 - [IMAPx] Downloads content for offline in unsubscribed folders (Milan Crha)
-	I#99 - Fails to build against git master of OpenLDAP (vendor version check) (Дилян Палаузов)
-	I#102 - Change order of gtkdoc-scangobj libraries (Milan Crha)
-	I#105 - Invalid UTF-8 letters in a mail body get lost (Milan Crha)
-> 
-> Miscellaneous:
-	Address several issues reported by Coverity Scan (Milan Crha)
-	[EWebDAVDiscover] Prevent crash on GError use in gio functions (Milan Crha)
-> 
-> Translations:
-	Gianvito Cavasoli (it)
+###### Motivation for this change
+
+New software release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61288
+base-commit: 88b32c775e999bd43359d1546928e13e12e2fb30
