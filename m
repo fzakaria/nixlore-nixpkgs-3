@@ -1,46 +1,59 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix Zathura on Darwin
-Date: Sat, 11 May 2019 14:01:09 +0000
-Message-ID: <61295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zathura: fix darwin builds
+Date: Sat, 11 May 2019 14:01:10 +0000
+Message-ID: <61295.patch.a2f3f6881baf@nixpkgs.nixlore.dev>
+In-Reply-To: <61295@nixpkgs.nixlore.dev>
+References: <61295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61295/commits/a2f3f6881bafbf356210ff24203eee74e9a02a72
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently Zathura package cannot be built on Darwin due to incorrect usage of `lib.optional` in `master` derivation, as well as being dependent on Linux-only packages
-
-###### Things done
-- Fixed the `lib.optional` usage and made some dependencies Linux-only.
-- Opening `pdf`'s using MuPDF on Darwin fails with
-```
-error: Could not load plugin '/nix/store/27fc303khwdkqkbb3skr7dsrkdmlsld6-zathura-pdf-mupdf-0.3.4/lib/zathura/libpdf-mupdf.dylib' (dlopen(/nix/store/27fc303khwdkqkbb3skr7dsrkdmlsld6-zathura-pdf-mupdf-0.3.4/lib/zathura/libpdf-mupdf.dylib, 2): Symbol not found: _opj_create_decompress
-  Referenced from: /nix/store/27fc303khwdkqkbb3skr7dsrkdmlsld6-zathura-pdf-mupdf-0.3.4/lib/zathura/libpdf-mupdf.dylib
-  Expected in: flat namespace
- in /nix/store/27fc303khwdkqkbb3skr7dsrkdmlsld6-zathura-pdf-mupdf-0.3.4/lib/zathura/libpdf-mupdf.dylib).
-error: Unknown file type: 'com.adobe.pdf'
-```
-but works with poppler plugin, hence made derivation use poppler `pdf` plugin by default on Darwin.
-
-Note that I tried adding `fixDarwinDylibNames` to `buildInputs` of `openjpeg`, but this did not fix the issue.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/zathura/core/default.nix      | 10 +++++-----
+ pkgs/applications/misc/zathura/pdf-mupdf/default.nix |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61295
-base-commit: 18d02738770faf967f5c9df5cb7102047e7097ca
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index f3258c0c7116..6378cf1c0681 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -32,15 +32,15 @@ stdenv.mkDerivation rec {
+   ] ++ optional synctexSupport "-Dsynctex=enabled";
+ 
+   nativeBuildInputs = [
+-    meson ninja pkgconfig appstream-glib desktop-file-utils python3.pkgs.sphinx
++    meson ninja pkgconfig desktop-file-utils python3.pkgs.sphinx
+     gettext makeWrapper libxml2
+-  ];
++  ] ++ optional stdenv.isLinux appstream-glib;
+ 
+   buildInputs = [
+-    gtk girara libintl libseccomp
+-    sqlite glib file librsvg
++    gtk girara libintl sqlite glib file librsvg
+   ] ++ optional synctexSupport texlive.bin.core
+-    ++ optional stdenv.isDarwin [ gtk-mac-integration ];
++    ++ optional stdenv.isLinux libseccomp
++    ++ optional stdenv.isDarwin gtk-mac-integration;
+ 
+   meta = {
+     homepage = https://pwmt.org/projects/zathura/;
+diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+index 709c1edb0b83..e2c08a00da20 100644
+--- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+@@ -21,9 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     zathura_core girara mupdf cairo
+-  ] ++ stdenv.lib.optional stdenv.isDarwin [
+-    gtk-mac-integration
+-  ];
++  ] ++ lib.optional stdenv.isDarwin gtk-mac-integration;
+ 
+   PKG_CONFIG_ZATHURA_PLUGINDIR= "lib/zathura";
+ 
