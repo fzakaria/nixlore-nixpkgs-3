@@ -1,34 +1,33 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] nixos/tests/radicale: be a bit more permissive when matching logs
-Date: Sat, 11 May 2019 21:28:59 +0000
-Message-ID: <61321.patch.4743ad739215@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] nixos/networkd: use `no` instead of `none` for `DHCP=` option
+Date: Sat, 11 May 2019 21:29:00 +0000
+Message-ID: <61321.patch.a32cd7d84a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <61321@nixpkgs.nixlore.dev>
 References: <61321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/4743ad7392152d3745dee552aebe8a6b67e189a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/a32cd7d84a7c832574ef0f09862e41bf84709baf
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the systemd update to v242 five lines are not longer sufficient to
-verify that the storage was verified. In order to reduce future test
-failures increasing it to 10 lines sounds like a sane amount.
+systemd has deprecated the use of `none` and recommends using `no`
+instead.
 ---
- nixos/tests/radicale.nix | 2 +-
+ nixos/modules/tasks/network-interfaces-systemd.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/radicale.nix b/nixos/tests/radicale.nix
-index bf22fc9291af..607964255640 100644
---- a/nixos/tests/radicale.nix
-+++ b/nixos/tests/radicale.nix
-@@ -85,7 +85,7 @@ in
-       $radicale->succeed('mv /tmp/collections-new/collection-root /tmp/collections');
-       $radicale->succeed('${switchToConfig "radicale2_verify"} >&2');
-       $radicale->waitUntilFails('systemctl status radicale');
--      my ($retcode, $logs) = $radicale->execute('journalctl -u radicale -n 5');
-+      my ($retcode, $logs) = $radicale->execute('journalctl -u radicale -n 10');
-       if ($retcode != 0 || index($logs, 'Verifying storage') == -1) {
-         die "Radicale 2 didn't verify storage"
-       }
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 2318bdd1d582..dd9ba9eec426 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -12,7 +12,7 @@ let
+     i.ipv4.addresses
+     ++ optionals cfg.enableIPv6 i.ipv6.addresses;
+ 
+-  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "none";
++  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "no";
+ 
+   slaves =
+     concatLists (map (bond: bond.interfaces) (attrValues cfg.bonds))
