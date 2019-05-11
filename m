@@ -1,58 +1,66 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] systemd: 241.20190221 -> 242
-Date: Sat, 11 May 2019 21:28:57 +0000
-Message-ID: <61321.patch.8c7e588362e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] nixos/udev: switch `networking.usePredicatableInterfaceNames` to a kernel param
+Date: Sat, 11 May 2019 21:28:58 +0000
+Message-ID: <61321.patch.1f03f6fc43a6@nixpkgs.nixlore.dev>
 In-Reply-To: <61321@nixpkgs.nixlore.dev>
 References: <61321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/8c7e588362e708ade5e782c09dbdf84d06ab4254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/1f03f6fc43a6f71b8204adf6cd02fb3685261add
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The udev rules we are shipping no longer work with systemd v242 and were
+remove upstream some time ago. It seems like the entire renaming is now
+done in C and not in the udev rules.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../services/hardware/80-net-setup-link.rules       | 13 -------------
+ nixos/modules/services/hardware/udev.nix            |  6 ++----
+ 2 files changed, 2 insertions(+), 17 deletions(-)
+ delete mode 100644 nixos/modules/services/hardware/80-net-setup-link.rules
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 69910d79d657..cc708cb4a896 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -15,7 +15,7 @@
- }:
+diff --git a/nixos/modules/services/hardware/80-net-setup-link.rules b/nixos/modules/services/hardware/80-net-setup-link.rules
+deleted file mode 100644
+index 18547f170a3f..000000000000
+--- a/nixos/modules/services/hardware/80-net-setup-link.rules
++++ /dev/null
+@@ -1,13 +0,0 @@
+-# Copied from systemd 203.
+-ACTION=="remove", GOTO="net_name_slot_end"
+-SUBSYSTEM!="net", GOTO="net_name_slot_end"
+-NAME!="", GOTO="net_name_slot_end"
+-
+-IMPORT{cmdline}="net.ifnames"
+-ENV{net.ifnames}=="0", GOTO="net_name_slot_end"
+-
+-NAME=="", ENV{ID_NET_NAME_ONBOARD}!="", NAME="$env{ID_NET_NAME_ONBOARD}"
+-NAME=="", ENV{ID_NET_NAME_SLOT}!="", NAME="$env{ID_NET_NAME_SLOT}"
+-NAME=="", ENV{ID_NET_NAME_PATH}!="", NAME="$env{ID_NET_NAME_PATH}"
+-
+-LABEL="net_name_slot_end"
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 0266286aaacf..cb2f1e6621ae 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -116,10 +116,6 @@ let
+         exit 1
+       fi
  
- stdenv.mkDerivation rec {
--  version = "241.20190221";
-+  version = "242";
-   name = "systemd-${version}";
+-      ${optionalString config.networking.usePredictableInterfaceNames ''
+-        cp ${./80-net-setup-link.rules} $out/80-net-setup-link.rules
+-      ''}
+-
+       # If auto-configuration is disabled, then remove
+       # udev's 80-drivers.rules file, which contains rules for
+       # automatically calling modprobe.
+@@ -282,6 +278,8 @@ in
  
-   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     owner = "NixOS";
-     repo = "systemd";
-     rev = "nixos-v${version}";
--    sha256 = "0grcf0x793k1jx4bx7p63h3f3cd8w262824mzf8iwdsy6y9wzylr";
-+    sha256 = "0ldyhfxdy4qlgygvpc92wp0qp6p1c9y3rnm77zwbkga48x60d9i8";
-   };
+     services.udev.path = [ pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.utillinux udev ];
  
-   outputs = [ "out" "lib" "man" "dev" ];
-@@ -104,7 +104,7 @@ stdenv.mkDerivation rec {
-     export LC_ALL="en_US.UTF-8";
-     # FIXME: patch this in systemd properly (and send upstream).
-     # already fixed in f00929ad622c978f8ad83590a15a765b4beecac9: (u)mount
--    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/core/shutdown.c src/nspawn/nspawn.c src/shared/generator.c; do
-+    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c; do
-       test -e $i
-       substituteInPlace $i \
-         --replace /usr/bin/getent ${getent}/bin/getent \
-@@ -186,7 +186,7 @@ stdenv.mkDerivation rec {
-   # in a backwards-incompatible way.  If the interface version of two
-   # systemd builds is the same, then we can switch between them at
-   # runtime; otherwise we can't and we need to reboot.
--  passthru.interfaceVersion = 2;
-+  passthru.interfaceVersion = 3;
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.freedesktop.org/wiki/Software/systemd;
++    boot.kernelParams = mkIf (!config.networking.usePredictableInterfaceNames) [ "net.ifnames=0" ];
++
+     environment.etc =
+       [ { source = udevRules;
+           target = "udev/rules.d";
