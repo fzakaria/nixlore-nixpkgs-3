@@ -1,33 +1,36 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.zstd: 1.3.8.1 -> 1.4.0.0
-Date: Sat, 11 May 2019 18:13:23 +0000
-Message-ID: <61313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.zstd: 1.3.8.1 -> 1.4.0.0
+Date: Sat, 11 May 2019 18:13:24 +0000
+Message-ID: <61313.patch.d314dac67f74@nixpkgs.nixlore.dev>
+In-Reply-To: <61313@nixpkgs.nixlore.dev>
+References: <61313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61313/commits/d314dac67f741b5deeca6a4a94c9de7061717566
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61313
-base-commit: bb1a0d26a08a9e4f5dc9c1f3f22dd38b5d3c9785
+diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
+index 54eb4c43ec42..3706fd06a15d 100644
+--- a/pkgs/development/python-modules/zstd/default.nix
++++ b/pkgs/development/python-modules/zstd/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "zstd";
+-  version = "1.3.8.1";
++  version = "1.4.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d89e884da59c35e480439f1663cb3cb4cf372e42ba0eb0bdf22b9625414702a3";
++    sha256 = "01prq9rwz1gh42idnj2162w79dzs8gf3ac8pn12lz347w280kjbk";
+   };
+ 
+   postPatch = ''
