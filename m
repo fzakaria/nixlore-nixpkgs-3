@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: fix build by forcing protobuf 3.6
-Date: Sat, 11 May 2019 11:38:55 +0000
-Message-ID: <60188.c491503681@nixpkgs.nixlore.dev>
-In-Reply-To: <60188@nixpkgs.nixlore.dev>
-References: <60188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minecraft-server: 1.13.2 -> 1.14
+Date: Sat, 11 May 2019 13:07:12 +0000
+Message-ID: <60264.c491509712@nixpkgs.nixlore.dev>
+In-Reply-To: <60264@nixpkgs.nixlore.dev>
+References: <60264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60188#issuecomment-491503681
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60264#issuecomment-491509712
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to 3.6.
+Oops :D Let me fix that
+
+356010e0a9060d5ed36abee56fd1c2c8c325482b 111412e1db3a80da37883c4664749875452a536e
