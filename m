@@ -1,35 +1,44 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minikube: 1.0.0 -> 1.0.1
-Date: Sat, 11 May 2019 14:11:50 +0000
-Message-ID: <61296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minikube: 1.0.0 -> 1.0.1
+Date: Sat, 11 May 2019 14:11:51 +0000
+Message-ID: <61296.patch.4d51451b1079@nixpkgs.nixlore.dev>
+In-Reply-To: <61296@nixpkgs.nixlore.dev>
+References: <61296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61296/commits/4d51451b1079f5a966a1beeec961a63859b1dd58
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump minikube to latest security fixes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
+ pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61296
-base-commit: 3814d7b14aaba97fed6c88920b8d13dfe53afa40
+diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+index 4263abf0771d..5ce4ab7b9063 100644
+--- a/pkgs/applications/networking/cluster/minikube/default.nix
++++ b/pkgs/applications/networking/cluster/minikube/default.nix
+@@ -14,9 +14,9 @@ let
+ in buildGoPackage rec {
+   pname   = "minikube";
+   name    = "${pname}-${version}";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+-  kubernetesVersion = "1.14.0";
++  kubernetesVersion = "1.14.1";
+ 
+   goPackagePath = "k8s.io/minikube";
+ 
+@@ -24,7 +24,7 @@ in buildGoPackage rec {
+     owner  = "kubernetes";
+     repo   = "minikube";
+     rev    = "v${version}";
+-    sha256 = "170iy0h27gkz2hg485rnawdw069gxwgkwsjmfj5yag2kkgl7gxa3";
++    sha256 = "1fgyaq8789wc3h6xmn4iw6if2jxdv5my35yn6ipx3q6i4hagxl4b";
+   };
+ 
+   buildInputs = [ go-bindata makeWrapper gpgme ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin vmnet;
