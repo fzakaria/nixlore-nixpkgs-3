@@ -1,35 +1,38 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "Andrew Chambers" <ac@acha.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] janet: 0.4.1 -> 0.5.0
-Date: Sat, 11 May 2019 12:27:20 +0000
-Message-ID: <61288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] janet: 0.4.1 -> 0.5.0
+Date: Sat, 11 May 2019 12:27:21 +0000
+Message-ID: <61288.patch.fb0e76db85af@nixpkgs.nixlore.dev>
+In-Reply-To: <61288@nixpkgs.nixlore.dev>
+References: <61288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61288/commits/fb0e76db85afec7d1ce15812fd85208445c72181
 X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New software release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/janet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61288
-base-commit: 88b32c775e999bd43359d1546928e13e12e2fb30
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index 22ccdec8a107..2fa8b50f017e 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "janet";
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "janet-lang";
+     repo = "janet";
+     rev = "v${version}";
+-    sha256 = "06iq2y7c9i4pcmmgc8x2fklqkj2i3jrvmq694djiiyd4x81kzcj5";
++    sha256 = "00lrj21k85sqyn4hv2rc5sny9vxghafjxyvs0dq4zp68461s3l7c";
+   };
+ 
+   JANET_BUILD=''\"release\"'';
