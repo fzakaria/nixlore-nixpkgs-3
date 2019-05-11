@@ -1,39 +1,65 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc: Check if forcing LLVM for musl builds is still necessary
-Date: Sat, 11 May 2019 03:20:21 +0000
-Message-ID: <61262.c491475187@nixpkgs.nixlore.dev>
-In-Reply-To: <61262@nixpkgs.nixlore.dev>
-References: <61262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acpica-tools: 20190405 -> 20190509
+Date: Sat, 11 May 2019 03:48:26 +0000
+Message-ID: <61267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61262#issuecomment-491475187
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61267
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, now it has encountered an error:
-```
-...
-"inplace/bin/ghc-stage1" -optc-fno-stack-protector -optc-Wall -optc-Ilibraries/integer-gmp/dist-install/build/./autogen -optc-Ilibraries/integer-gmp/include -optc-Ilibraries/integer-gmp/dist-install/build/include -optc-std=c99 -optc-Wall -optc-I'/build/ghc-8.6.4/rts/dist/build' -optc-I'/build/ghc-8.6.4/includes' -optc-I'/build/ghc-8.6.4/includes/dist-derivedconstants/header' -optc-I'/nix/store/zqf4jcf4l6r64pbqs9n6bdgj83nfxx7c-libffi-3.2.1-x86_64-unknown-linux-musl-dev/include' -optc-I'/nix/store/zqf4jcf4l6r64pbqs9n6bdgj83nfxx7c-libffi-3.2.1-x86_64-unknown-linux-musl-dev/dist-install/build/include' -optc-Werror=unused-but-set-variable -optc-Wno-error=inline -optc-ffunction-sections -optc-fdata-sections -static  -O -H64m -Wall      -this-unit-id integer-gmp-1.0.2.0 -hide-all-packages -i -ilibraries/integer-gmp/src/ -ilibraries/integer-gmp/dist-install/build -Ilibraries/integer-gmp/dist-install/build -ilibraries/integer-gmp/dist-install/build/./autogen -Ilibraries/integer-gmp/dist-install/build/./autogen -Ilibraries/integer-gmp/include -Ilibraries/integer-gmp/dist-install/build/include    -optP-include -optPlibraries/integer-gmp/dist-install/build/./autogen/cabal_macros.h -package-id ghc-prim-0.5.3 -this-unit-id integer-gmp -Wall -XHaskell2010 -O2 -fllvm -fPIC  -no-user-package-db -rtsopts  -Wno-deprecated-flags     -Wnoncanonical-monad-instances  -c libraries/integer-gmp/cbits/wrappers.c -o libraries/integer-gmp/dist-install/build/cbits/wrappers.o
-"inplace/bin/ghc-stage1" -optc-fno-stack-protector -optc-Wall -optc-Ilibraries/integer-gmp/dist-install/build/./autogen -optc-Ilibraries/integer-gmp/include -optc-Ilibraries/integer-gmp/dist-install/build/include -optc-std=c99 -optc-Wall -optc-I'/build/ghc-8.6.4/rts/dist/build' -optc-I'/build/ghc-8.6.4/includes' -optc-I'/build/ghc-8.6.4/includes/dist-derivedconstants/header' -optc-I'/nix/store/zqf4jcf4l6r64pbqs9n6bdgj83nfxx7c-libffi-3.2.1-x86_64-unknown-linux-musl-dev/include' -optc-I'/nix/store/zqf4jcf4l6r64pbqs9n6bdgj83nfxx7c-libffi-3.2.1-x86_64-unknown-linux-musl-dev/dist-install/build/include' -optc-Werror=unused-but-set-variable -optc-Wno-error=inline -optc-ffunction-sections -optc-fdata-sections -static -prof -eventlog  -O -H64m -Wall      -this-unit-id integer-gmp-1.0.2.0 -hide-all-packages -i -ilibraries/integer-gmp/src/ -ilibraries/integer-gmp/dist-install/build -Ilibraries/integer-gmp/dist-install/build -ilibraries/integer-gmp/dist-install/build/./autogen -Ilibraries/integer-gmp/dist-install/build/./autogen -Ilibraries/integer-gmp/include -Ilibraries/integer-gmp/dist-install/build/include    -optP-include -optPlibraries/integer-gmp/dist-install/build/./autogen/cabal_macros.h -package-id ghc-prim-0.5.3 -this-unit-id integer-gmp -Wall -XHaskell2010 -O2 -fllvm -fPIC  -no-user-package-db -rtsopts  -Wno-deprecated-flags     -Wnoncanonical-monad-instances  -c libraries/integer-gmp/cbits/wrappers.c -o libraries/integer-gmp/dist-install/build/cbits/wrappers.p_o
-"inplace/bin/ghc-stage1" -optc-fno-stack-protector -optc-Wall -optc-Ilibraries/integer-gmp/dist-install/build/./autogen -optc-Ilibraries/integer-gmp/include -optc-Ilibraries/integer-gmp/dist-install/build/include -optc-std=c99 -optc-Wall -optc-I'/build/ghc-8.6.4/rts/dist/build' -optc-I'/build/ghc-8.6.4/includes' -optc-I'/build/ghc-8.6.4/includes/dist-derivedconstants/header' -optc-I'/nix/store/zqf4jcf4l6r64pbqs9n6bdgj83nfxx7c-libffi-3.2.1-x86_64-unknown-linux-musl-dev/include' -optc-I'/nix/store/zqf4jcf4l6r64pbqs9n6bdgj83nfxx7c-libffi-3.2.1-x86_64-unknown-linux-musl-dev/dist-install/build/include' -optc-Werror=unused-but-set-variable -optc-Wno-error=inline -optc-ffunction-sections -optc-fdata-sections -fPIC -dynamic  -O -H64m -Wall      -this-unit-id integer-gmp-1.0.2.0 -hide-all-packages -i -ilibraries/integer-gmp/src/ -ilibraries/integer-gmp/dist-install/build -Ilibraries/integer-gmp/dist-install/build -ilibraries/integer-gmp/dist-install/build/./autogen -Ilibraries/integer-gmp/dist-install/build/./autogen -Ilibraries/integer-gmp/include -Ilibraries/integer-gmp/dist-install/build/include    -optP-include -optPlibraries/integer-gmp/dist-install/build/./autogen/cabal_macros.h -package-id ghc-prim-0.5.3 -this-unit-id integer-gmp -Wall -XHaskell2010 -O2 -fllvm -fPIC  -no-user-package-db -rtsopts  -Wno-deprecated-flags     -Wnoncanonical-monad-instances  -c libraries/integer-gmp/cbits/wrappers.c -o libraries/integer-gmp/dist-install/build/cbits/wrappers.dyn_o
-"inplace/bin/ghc-stage1" -static  -O -H64m -Wall      -this-unit-id base-4.12.0.0 -hide-all-packages -i -ilibraries/base/. -ilibraries/base/dist-install/build -Ilibraries/base/dist-install/build -ilibraries/base/dist-install/build/./autogen -Ilibraries/base/dist-install/build/./autogen -Ilibraries/base/include -Ilibraries/base/dist-install/build/include   -optP-DOPTIMISE_INTEGER_GCD_LCM -optP-include -optPlibraries/base/dist-install/build/./autogen/cabal_macros.h -package-id ghc-prim-0.5.3 -package-id integer-gmp-1.0.2.0 -package-id rts -this-unit-id base -Wcompat -Wnoncanonical-monad-instances -XHaskell2010 -O2 -fllvm -fPIC  -no-user-package-db -rtsopts  -Wno-trustworthy-safe -Wno-deprecated-flags     -Wnoncanonical-monad-instances  -c libraries/base/cbits/CastFloatWord.cmm -o libraries/base/dist-install/build/cbits/CastFloatWord.o
+Semi-automatic update generated by https://github.com/ryantm/nixpkgs-update tools. This update was made based on information from https://repology.org/metapackage/acpica-tools/versions.
 
-<no location info>: error:
-    Warning: Couldn't figure out LLVM version!
-             Make sure you have installed LLVM 6.0
+meta.description for acpica-tools is: '"ACPICA Tools"'.
 
-<no location info>: error:
-    Warning: Couldn't figure out LLVM version!
-             Make sure you have installed LLVM 6.0
-ghc-stage1: could not execute: opt
-make[1]: *** [libraries/base/ghc.mk:4: libraries/base/dist-install/build/cbits/CastFloatWord.o] Error 1
-make[1]: *** Waiting for unfinished jobs....
-ghc-stage1: could not execute: opt
-make[1]: *** [libraries/ghc-prim/ghc.mk:4: libraries/ghc-prim/dist-install/build/GHC/Types.o] Error 1
-ghc-stage1: could not execute: opt
-make[1]: *** [libraries/ghc-prim/ghc.mk:4: libraries/ghc-prim/dist-install/build/GHC/Types.p_o] Error 1
-make: *** [Makefile:127: all] Error 2
-builder for '/nix/store/6nx8xfvqihs5385f61b5jny1r77vwd62-x86_64-unknown-linux-musl-ghc-8.6.4.drv' failed with exit code 2
+meta.homepage for acpica-tools is: '"https://www.acpica.org/"
+
+Checks done (click to expand)
+- built on NixOS
+- /bin/sh passed the binary check.
+- 1 of 1 passed binary check by having a zero exit code.
+- 0 of 1 passed binary check by having the new version present in output.
+- directory tree listing: https://gist.github.com/b686f64d15792824c9ceacb467105351
+- du listing: https://gist.github.com/55ef30aac6c48c4c1962128d1e7c2172
+
+Rebuild report (if merged into master) (click to expand)
+3 total rebuild path(s)
+
+1 package rebuild(s)
+
+1 x86_64-linux rebuild(s)
+1 i686-linux rebuild(s)
+0 x86_64-darwin rebuild(s)
+1 aarch64-linux rebuild(s)
+
+First fifty rebuilds by attrpath
+acpica-tools
+
+Instructions to test this update (click to expand)
+Either download from Cachix:
 ```
+nix-store -r /nix/store/qmy3ks0sgmr2j7v1byvrjkrj5m9m83r2-acpica-tools-20190509 \
+  --option binary-caches 'https://cache.nixos.org/ https://r-ryantm.cachix.org/' \
+  --option trusted-public-keys '
+  r-ryantm.cachix.org-1:gkUbLkouDAyvBdpBX0JOdIiD2/DP1ldF3Z3Y6Gqcc4c=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(r-ryantm's Cachix cache is only trusted for this store-path realization.)
+
+Or, build yourself:
+```
+nix-build -A acpica-tools https://github.com/r-ryantm/nixpkgs/archive/eb67db47f5d8481b7d1d19de332a96097dc8f846.tar.gz
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/qmy3ks0sgmr2j7v1byvrjkrj5m9m83r2-acpica-tools-20190509
+ls -la /nix/store/qmy3ks0sgmr2j7v1byvrjkrj5m9m83r2-acpica-tools-20190509/bin
+```
+cc @tadfisher for testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61267
+base-commit: 76e3af41a5c8e82213c4c7f3f0b029c1855b2a78
