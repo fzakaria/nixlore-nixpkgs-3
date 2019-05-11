@@ -1,312 +1,114 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tsm-client: init module
-Date: Sat, 11 May 2019 18:00:05 +0000
-Message-ID: <61312.patch.f5b873f43c84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/backup/tsm: init module
+Date: Sat, 11 May 2019 18:00:06 +0000
+Message-ID: <61312.patch.d99462ff5a23@nixpkgs.nixlore.dev>
 In-Reply-To: <61312@nixpkgs.nixlore.dev>
 References: <61312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312/commits/f5b873f43c848bb29cd38f2d3ff344ef97de82ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312/commits/d99462ff5a238f65835ee907ff91d5f49f462221
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit brings a module that installs the
-IBM Spectrum Protect (Tivoli Storage Manager)
-command-line client together with its
-system-wide client system-options file `dsm.sys`.
+Based on the programs/tsm-client module,
+this commit introduces a systemd service that uses the
+tsm-client to create regular backups of the machine.
 ---
  nixos/modules/module-list.nix         |   1 +
- nixos/modules/programs/tsm-client.nix | 287 ++++++++++++++++++++++++++
- 2 files changed, 288 insertions(+)
- create mode 100644 nixos/modules/programs/tsm-client.nix
+ nixos/modules/services/backup/tsm.nix | 106 ++++++++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+ create mode 100644 nixos/modules/services/backup/tsm.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1d1995eda25a..4ce1bb6cd488 100644
+index 4ce1bb6cd488..8fda98a3f37f 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -138,6 +138,7 @@
-   ./programs/sway.nix
-   ./programs/thefuck.nix
-   ./programs/tmux.nix
-+  ./programs/tsm-client.nix
-   ./programs/udevil.nix
-   ./programs/venus.nix
-   ./programs/vim.nix
-diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+@@ -210,6 +210,7 @@
+   ./services/backup/restic-rest-server.nix
+   ./services/backup/rsnapshot.nix
+   ./services/backup/tarsnap.nix
++  ./services/backup/tsm.nix
+   ./services/backup/znapzend.nix
+   ./services/cluster/hadoop/default.nix
+   ./services/cluster/kubernetes/addons/dns.nix
+diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
 new file mode 100644
-index 000000000000..eb6f12475286
+index 000000000000..3b2bb37491b5
 --- /dev/null
-+++ b/nixos/modules/programs/tsm-client.nix
-@@ -0,0 +1,287 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/modules/services/backup/tsm.nix
+@@ -0,0 +1,106 @@
++{ config, lib, ... }:
 +
 +let
 +
-+  inherit (builtins) length map;
-+  inherit (lib.attrsets) attrNames filterAttrs hasAttr mapAttrs mapAttrsToList optionalAttrs;
++  inherit (lib.attrsets) hasAttr;
 +  inherit (lib.modules) mkDefault mkIf;
-+  inherit (lib.options) literalExample mkEnableOption mkOption;
-+  inherit (lib.strings) concatStringsSep optionalString toLower;
-+  inherit (lib.types) addCheck attrsOf lines loaOf nullOr package path port str strMatching submodule;
++  inherit (lib.options) mkEnableOption mkOption;
++  inherit (lib.types) nullOr strMatching;
 +
-+  # Checks if given list of strings contains unique
-+  # elements when compared without considering case.
-+  # Type: checkIUnique :: [string] -> bool
-+  # Example: checkIUnique ["foo" "Foo"] => false
-+  checkIUnique = lst:
-+    let
-+      lenUniq = l: length (lib.lists.unique l);
-+    in
-+      lenUniq lst == lenUniq (map toLower lst);
-+
-+  # TSM rejects servername strings longer than 64 chars.
-+  servernameType = strMatching ".{1,64}";
-+
-+  serverOptions = { name, config, ... }: {
-+    options.name = mkOption {
-+      type = servernameType;
-+      example = "mainTsmServer";
-+      description = ''
-+        Local name of the IBM TSM server,
-+        must be uncapitalized and no longer than 64 chars.
-+        The value will be used for the
-+        <literal>server</literal>
-+        directive in <filename>dsm.sys</filename>.
-+      '';
-+    };
-+    options.server = mkOption {
-+      type = strMatching ".+";
-+      example = "tsmserver.company.com";
-+      description = ''
-+        Host/domain name or IP address of the IBM TSM server.
-+        The value will be used for the
-+        <literal>tcpserveraddress</literal>
-+        directive in <filename>dsm.sys</filename>.
-+      '';
-+    };
-+    options.port = mkOption {
-+      type = addCheck port (p: p<=32767);
-+      default = 1500;  # official default
-+      description = ''
-+        TCP port of the IBM TSM server.
-+        The value will be used for the
-+        <literal>tcpport</literal>
-+        directive in <filename>dsm.sys</filename>.
-+        TSM does not support ports above 32767.
-+      '';
-+    };
-+    options.node = mkOption {
-+      type = strMatching ".+";
-+      example = "MY-TSM-NODE";
-+      description = ''
-+        Target node name on the IBM TSM server.
-+        The value will be used for the
-+        <literal>nodename</literal>
-+        directive in <filename>dsm.sys</filename>.
-+      '';
-+    };
-+    options.genPasswd = mkEnableOption ''
-+      automatic client password generation.
-+      This option influences the
-+      <literal>passwordaccess</literal>
-+      directive in <filename>dsm.sys</filename>.
-+      The password will be stored in the directory
-+      given by the option <option>passwdDir</option>.
-+      <emphasis>Caution</emphasis>:
-+      If this option is enabled and the server forces
-+      to renew the password (e.g. on first connection),
-+      a random password will be generated and stored
-+    '';
-+    options.passwdDir = mkOption {
-+      type = path;
-+      example = "/home/alice/tsm-password";
-+      description = ''
-+        Directory that holds the TSM
-+        node's password information.
-+        The value will be used for the
-+        <literal>passworddir</literal>
-+        directive in <filename>dsm.sys</filename>.
-+      '';
-+    };
-+    options.includeExclude = mkOption {
-+      type = lines;
-+      default = "";
-+      example = ''
-+        exclude.dir     /nix/store
-+        include.encrypt /home/.../*
-+      '';
-+      description = ''
-+        <literal>include.*</literal> and
-+        <literal>exclude.*</literal> directives to be
-+        used when sending files to the IBM TSM server.
-+        The lines will be written into a file that the
-+        <literal>inclexcl</literal>
-+        directive in <filename>dsm.sys</filename> points to.
-+      '';
-+    };
-+    options.extraConfig = mkOption {
-+      # TSM option keys are case insensitive;
-+      # we have to ensure there are no keys that
-+      # differ only by upper and lower case.
-+      type = addCheck
-+        (attrsOf (nullOr str))
-+        (attrs: checkIUnique (attrNames attrs));
-+      default = {};
-+      example.compression = "yes";
-+      example.passwordaccess = null;
-+      description = ''
-+        Additional key-value pairs for the server stanza.
-+        Values must be strings, or <literal>null</literal>
-+        for the key not to be used in the stanza
-+        (e.g. to overrule values generated by other options).
-+      '';
-+    };
-+    options.text = mkOption {
-+      type = lines;
-+      example = literalExample
-+        ''lib.modules.mkAfter "compression no"'';
-+      description = ''
-+        Additional text lines for the server stanza.
-+        This option can be used if certion configuration keys
-+        must be used multiple times or ordered in a certain way
-+        as the <option>extraConfig</option> option can't
-+        control the order of lines in the resulting stanza.
-+        Note that the <literal>server</literal>
-+        line at the beginning of the stanza is
-+        not part of this option's value.
-+      '';
-+    };
-+    options.stanza = mkOption {
-+      type = str;
-+      internal = true;
-+      visible = false;
-+      description = "Server stanza text generated from the options.";
-+    };
-+    config.name = mkDefault name;
-+    # Client system-options file directives are explained here:
-+    # https://www.ibm.com/support/knowledgecenter/SSEQVQ_8.1.8/client/c_opt_usingopts.html
-+    config.extraConfig =
-+      mapAttrs (lib.trivial.const mkDefault) (
-+        {
-+          commmethod = "v6tcpip";  # uses v4 or v6, based on dns lookup result
-+          tcpserveraddress = config.server;
-+          tcpport = builtins.toString config.port;
-+          nodename = config.node;
-+          passwordaccess = if config.genPasswd then "generate" else "prompt";
-+          passworddir = ''"${config.passwdDir}"'';
-+        } // optionalAttrs (config.includeExclude!="") {
-+          inclexcl = ''"${pkgs.writeText "inclexcl.dsm.sys" config.includeExclude}"'';
-+        }
-+      );
-+    config.text =
-+      let
-+        attrset = filterAttrs (k: v: v!=null) config.extraConfig;
-+        mkLine = k: v: k + optionalString (v!="") "  ${v}";
-+        lines = mapAttrsToList mkLine attrset;
-+      in
-+        concatStringsSep "\n" lines;
-+    config.stanza = ''
-+      server  ${config.name}
-+      ${config.text}
-+    '';
-+  };
-+
-+  options.programs.tsmClient = {
++  options.services.tsmBackup = {
 +    enable = mkEnableOption ''
-+      IBM Spectrum Protect (Tivoli Storage Manager, TSM)
-+      client command line applications with a
-+      client system-options file "dsm.sys"
++      automatic backups with the
++      IBM Spectrum Protect (Tivoli Storage Manager, TSM) client.
++      This also enables
++      <option>programs.tsmClient.enable</option>
 +    '';
-+    servers = mkOption {
-+      type = loaOf (submodule [ serverOptions ]);
-+      default = {};
-+      example.mainTsmServer = {
-+        server = "tsmserver.company.com";
-+        node = "MY-TSM-NODE";
-+        extraConfig.compression = "yes";
-+      };
++    command = mkOption {
++      type = strMatching ".+";
++      default = "backup";
++      example = "incr";
 +      description = ''
-+        Server definitions ("stanzas")
-+        for the client system-options file.
++        The actual command passed to the
++        <literal>dsmc</literal> executable to start the backup.
 +      '';
 +    };
-+    defaultServername = mkOption {
-+      type = nullOr servernameType;
-+      default = null;
++    servername = mkOption {
++      type = strMatching ".+";
 +      example = "mainTsmServer";
 +      description = ''
-+        If multiple server stanzas are declared with
-+        <option>programs.tsmClient.servers</option>,
-+        this option may be used to name a default
-+        server stanza that IBM TSM uses in the absence of
-+        a user-defined <filename>dsm.opt</filename> file.
-+        This option translates to a
-+        <literal>defaultserver</literal> configuration line.
++        Create a systemd system service
++        <literal>tsm-backup.service</literal> that starts
++        a backup based on the given servername's stanza.
++        Note that this server's
++        <option>passwdDir</option> will default to
++        <filename>/var/lib/tsm-backup/password</filename>
++        (but may be overridden);
++        also, the service will use
++        <filename>/var/lib/tsm-backup</filename> as
++        <literal>HOME</literal> when calling
++        <literal>dsmc</literal>.
 +      '';
 +    };
-+    dsmSysText = mkOption {
-+      type = lines;
-+      readOnly = true;
++    autoTime = mkOption {
++      type = nullOr (strMatching ".+");
++      default = null;
++      example = "12:00";
 +      description = ''
-+        This configuration key contains the effective text
-+        of the client system-options file "dsm.sys".
-+        It should not be changed, but may be
-+        used to feed the configuration into other
-+        TSM-depending packages used on the system.
-+      '';
-+    };
-+    package = mkOption {
-+      type = package;
-+      default = pkgs.tsm-client;
-+      defaultText = "pkgs.tsm-client";
-+      example = literalExample "pkgs.tsm-client-withGui";
-+      description = ''
-+        The TSM client derivation to be
-+        added to the system environment.
-+        It will called with <literal>.override</literal>
-+        to add paths to the client system-options file.
-+      '';
-+    };
-+    wrappedPackage = mkOption {
-+      type = package;
-+      readOnly = true;
-+      description = ''
-+        The TSM client derivation, wrapped with the path
-+        to the client system-options file "dsm.sys".
-+        This option is to provide the effective derivation
-+        for other modules that want to call TSM executables.
++        The backup service will be invoked
++        automatically at the given date/time,
++        which must be in the format described in
++        <citerefentry><refentrytitle>systemd.time</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
++        The default <literal>null</literal>
++        disables automatic backups.
 +      '';
 +    };
 +  };
 +
-+  cfg = config.programs.tsmClient;
++  cfg = config.services.tsmBackup;
++  cfgPrg = config.programs.tsmClient;
 +
 +  assertions = [
 +    {
-+      assertion = checkIUnique (mapAttrsToList (k: v: v.name) cfg.servers);
-+      message = ''
-+        TSM servernames contain duplicate name
-+        (note that case doesn't matter!)
-+      '';
++      assertion = hasAttr cfg.servername cfgPrg.servers;
++      message = "TSM service servername not found in list of servers";
 +    }
 +    {
-+      assertion = (cfg.defaultServername!=null)->(hasAttr cfg.defaultServername cfg.servers);
-+      message = "TSM defaultServername not found in list of servers";
++      assertion = cfgPrg.servers.${cfg.servername}.genPasswd;
++      message = "TSM service requires automatic password generation";
 +    }
 +  ];
-+
-+  dsmSysText = ''
-+    ****  IBM Spectrum Protect (Tivoli Storage Manager)
-+    ****  client system-options file "dsm.sys".
-+    ****  Do not edit!
-+    ****  This file is generated by NixOS configuration.
-+
-+    ${optionalString (cfg.defaultServername!=null) "defaultserver  ${cfg.defaultServername}"}
-+
-+    ${concatStringsSep "\n" (mapAttrsToList (k: v: v.stanza) cfg.servers)}
-+  '';
 +
 +in
 +
@@ -316,12 +118,28 @@ index 000000000000..eb6f12475286
 +
 +  config = mkIf cfg.enable {
 +    inherit assertions;
-+    programs.tsmClient.dsmSysText = dsmSysText;
-+    programs.tsmClient.wrappedPackage = cfg.package.override rec {
-+      dsmSysCli = pkgs.writeText "dsm.sys" cfg.dsmSysText;
-+      dsmSysApi = dsmSysCli;
++    programs.tsmClient.enable = true;
++    programs.tsmClient.servers."${cfg.servername}".passwdDir =
++      mkDefault "/var/lib/tsm-backup/password";
++    systemd.services.tsm-backup = {
++      description = "IBM Spectrum Protect (Tivoli Storage Manager) Backup";
++      # DSM_LOG needs a trailing slash to have it treated as a directory.
++      # `/var/log` would be littered with TSM log files otherwise.
++      environment.DSM_LOG = "/var/log/tsm-backup/";
++      # TSM needs a HOME dir to store certificates.
++      environment.HOME = "/var/lib/tsm-backup";
++      # for exit status description see
++      # https://www.ibm.com/support/knowledgecenter/en/SSEQVQ_8.1.8/client/c_sched_rtncode.html
++      serviceConfig.SuccessExitStatus = "4 8";
++      # The `-se` option must come after the command.
++      # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
++      serviceConfig.ExecStart =
++        "${cfgPrg.wrappedPackage}/bin/dsmc ${cfg.command} -se='${cfg.servername}' -optfile=/dev/null";
++      serviceConfig.LogsDirectory = "tsm-backup";
++      serviceConfig.StateDirectory = "tsm-backup";
++      serviceConfig.StateDirectoryMode = "0750";
++      startAt = mkIf (cfg.autoTime!=null) cfg.autoTime;
 +    };
-+    environment.systemPackages = [ cfg.wrappedPackage ];
 +  };
 +
 +  meta.maintainers = [ lib.maintainers.yarny ];
