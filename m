@@ -1,15 +1,35 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regenerate `nodePackages`
-Date: Fri, 10 May 2019 23:52:52 +0000
-Message-ID: <61254.c491459621@nixpkgs.nixlore.dev>
-In-Reply-To: <61254@nixpkgs.nixlore.dev>
-References: <61254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitea: 1.8.0 -> 1.8.1
+Date: Sat, 11 May 2019 00:02:33 +0000
+Message-ID: <61258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61254#issuecomment-491459621
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61258
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!! :)
+###### Motivation for this change
+
+Gitea minor update to 1.8.1, see changelog under https://github.com/go-gitea/gitea/releases/tag/v1.8.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61258
+base-commit: 6602f322f94ef10f38e5638361ef8614b8a013ff
