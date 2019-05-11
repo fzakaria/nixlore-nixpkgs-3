@@ -1,12 +1,12 @@
 From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xss-lock: improve locker options passing
-Date: Sat, 11 May 2019 17:30:53 +0000
-Message-ID: <61311.rc283104995@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 17:36:38 +0000
+Message-ID: <61311.rc283105137@nixpkgs.nixlore.dev>
 In-Reply-To: <61311.rc283104954@nixpkgs.nixlore.dev>
 References: <61311@nixpkgs.nixlore.dev> <61311.rc283104954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61311#discussion_r283104995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61311#discussion_r283105137
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            "--"
 > +            "cfg.lockerCommand"
 
-wow of course. I wonder how is it possible it worked for me after rebuild :thinking:
+ok now I see. I've restarted `xauto-lock` service instead of `xss-lock` one :man_facepalming: Going to do some more testing.
