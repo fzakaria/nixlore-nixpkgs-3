@@ -1,33 +1,80 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpcfs: init at 0.85.4
-Date: Sat, 11 May 2019 15:05:10 +0000
-Message-ID: <61300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpcfs: init at 0.85.4
+Date: Sat, 11 May 2019 15:05:11 +0000
+Message-ID: <61300.patch.7b09727d37fc@nixpkgs.nixlore.dev>
+In-Reply-To: <61300@nixpkgs.nixlore.dev>
+References: <61300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61300/commits/7b09727d37fc96cf2fbacea1b9954cc119d4ec97
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/cpcfs/default.nix | 41 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/cpcfs/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61300
-base-commit: f9f3d6b210f0ca946ed202d3b7f89ec78988c130
+diff --git a/pkgs/tools/filesystems/cpcfs/default.nix b/pkgs/tools/filesystems/cpcfs/default.nix
+new file mode 100644
+index 000000000000..46635aa67412
+--- /dev/null
++++ b/pkgs/tools/filesystems/cpcfs/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, makeWrapper, ncurses, readline, ronn }:
++
++stdenv.mkDerivation rec {
++
++  pname = "cpcfs";
++  version = "0.85.4";
++  
++  src = fetchFromGitHub {
++    owner = "derikz";
++    repo = "cpcfs";
++    rev = "v${version}";
++    sha256 = "0rfbry0qy8mv746mzk9zdfffkdgq4w7invgb5cszjma2cp83q3i2";
++  };
++
++  sourceRoot = "source/src";
++
++  nativeBuildInputs = [ makeWrapper ncurses readline ronn ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace '-ltermcap' '-lncurses' \
++      --replace '-L /usr/lib/termcap' ' '
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    mkdir -p $out/man/man1
++    cp cpcfs $out/bin
++    ronn --roff ../template.doc --pipe > $out/man/man1/cpcfs.1
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Manipulating CPC dsk images and files";
++    homepage = "https://github.com/derikz/cpcfs/" ;
++    license = licenses.bsd2;
++    maintainers = [ maintainers.genesis ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 292f35962136..f0d8b3585fec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2261,6 +2261,8 @@ in
+ 
+   convoy = callPackage ../tools/filesystems/convoy { };
+ 
++  cpcfs = callPackage ../tools/filesystems/cpcfs { };
++
+   cool-retro-term = libsForQt5.callPackage ../applications/misc/cool-retro-term { };
+ 
+   coreutils = callPackage ../tools/misc/coreutils { };
