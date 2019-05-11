@@ -1,66 +1,34 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] nixos/udev: switch `networking.usePredicatableInterfaceNames` to a kernel param
-Date: Sat, 11 May 2019 21:28:58 +0000
-Message-ID: <61321.patch.1f03f6fc43a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] nixos/tests/radicale: be a bit more permissive when matching logs
+Date: Sat, 11 May 2019 21:28:59 +0000
+Message-ID: <61321.patch.4743ad739215@nixpkgs.nixlore.dev>
 In-Reply-To: <61321@nixpkgs.nixlore.dev>
 References: <61321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/1f03f6fc43a6f71b8204adf6cd02fb3685261add
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/4743ad7392152d3745dee552aebe8a6b67e189a1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The udev rules we are shipping no longer work with systemd v242 and were
-remove upstream some time ago. It seems like the entire renaming is now
-done in C and not in the udev rules.
+With the systemd update to v242 five lines are not longer sufficient to
+verify that the storage was verified. In order to reduce future test
+failures increasing it to 10 lines sounds like a sane amount.
 ---
- .../services/hardware/80-net-setup-link.rules       | 13 -------------
- nixos/modules/services/hardware/udev.nix            |  6 ++----
- 2 files changed, 2 insertions(+), 17 deletions(-)
- delete mode 100644 nixos/modules/services/hardware/80-net-setup-link.rules
+ nixos/tests/radicale.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/hardware/80-net-setup-link.rules b/nixos/modules/services/hardware/80-net-setup-link.rules
-deleted file mode 100644
-index 18547f170a3f..000000000000
---- a/nixos/modules/services/hardware/80-net-setup-link.rules
-+++ /dev/null
-@@ -1,13 +0,0 @@
--# Copied from systemd 203.
--ACTION=="remove", GOTO="net_name_slot_end"
--SUBSYSTEM!="net", GOTO="net_name_slot_end"
--NAME!="", GOTO="net_name_slot_end"
--
--IMPORT{cmdline}="net.ifnames"
--ENV{net.ifnames}=="0", GOTO="net_name_slot_end"
--
--NAME=="", ENV{ID_NET_NAME_ONBOARD}!="", NAME="$env{ID_NET_NAME_ONBOARD}"
--NAME=="", ENV{ID_NET_NAME_SLOT}!="", NAME="$env{ID_NET_NAME_SLOT}"
--NAME=="", ENV{ID_NET_NAME_PATH}!="", NAME="$env{ID_NET_NAME_PATH}"
--
--LABEL="net_name_slot_end"
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 0266286aaacf..cb2f1e6621ae 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -116,10 +116,6 @@ let
-         exit 1
-       fi
- 
--      ${optionalString config.networking.usePredictableInterfaceNames ''
--        cp ${./80-net-setup-link.rules} $out/80-net-setup-link.rules
--      ''}
--
-       # If auto-configuration is disabled, then remove
-       # udev's 80-drivers.rules file, which contains rules for
-       # automatically calling modprobe.
-@@ -282,6 +278,8 @@ in
- 
-     services.udev.path = [ pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.utillinux udev ];
- 
-+    boot.kernelParams = mkIf (!config.networking.usePredictableInterfaceNames) [ "net.ifnames=0" ];
-+
-     environment.etc =
-       [ { source = udevRules;
-           target = "udev/rules.d";
+diff --git a/nixos/tests/radicale.nix b/nixos/tests/radicale.nix
+index bf22fc9291af..607964255640 100644
+--- a/nixos/tests/radicale.nix
++++ b/nixos/tests/radicale.nix
+@@ -85,7 +85,7 @@ in
+       $radicale->succeed('mv /tmp/collections-new/collection-root /tmp/collections');
+       $radicale->succeed('${switchToConfig "radicale2_verify"} >&2');
+       $radicale->waitUntilFails('systemctl status radicale');
+-      my ($retcode, $logs) = $radicale->execute('journalctl -u radicale -n 5');
++      my ($retcode, $logs) = $radicale->execute('journalctl -u radicale -n 10');
+       if ($retcode != 0 || index($logs, 'Verifying storage') == -1) {
+         die "Radicale 2 didn't verify storage"
+       }
