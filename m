@@ -1,15 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: build with meson
-Date: Sat, 11 May 2019 16:07:08 +0000
-Message-ID: <56199.c491523585@nixpkgs.nixlore.dev>
-In-Reply-To: <56199@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev>
+Subject: Re: lxd service disables AppArmor support because it cannot find apparmor_parser
+Date: Sat, 11 May 2019 16:53:35 +0000
+Message-ID: <56535.c491527055@nixpkgs.nixlore.dev>
+In-Reply-To: <56535@nixpkgs.nixlore.dev>
+References: <56535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-491523585
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56535#issuecomment-491527055
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building this on my machine currently, we'll want to merge this into staging soon IMO because it seems that Mesa 19.1 will be the first release to remove the old build system, and require Meson.
+@stefano-m you could try addding `pkgs.apparmor-parser` to the lxd service's path. As long as the profiles are loaded, however, it shouldn't matter, unless lxd uses the presence of `apparmor_parser` to determine whether to load additional profiles or whatever.
+
+EDIT: typo'd the package name
