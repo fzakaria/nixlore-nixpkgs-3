@@ -1,17 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Sat, 11 May 2019 06:48:27 +0000
-Message-ID: <60788.c491485294@nixpkgs.nixlore.dev>
-In-Reply-To: <60788@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 07:01:21 +0000
+Message-ID: <60788.rc283085285@nixpkgs.nixlore.dev>
+In-Reply-To: <60788.rc283051556@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev> <60788.rc283051556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-491485294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r283085285
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must say I would appreciate the option to set the data storage path as well. Similar to @kampa I have a seperate data disk that is not mounted at /var/lib where I want the data to be stored. My solutions for now were symlinks or bind-mounts, and it mostly worked fine, but where a dataDir option is provided I prefer to use that.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -0,0 +1,339 @@
+> [...]
+> +  };
+> +
+> +in {
+> +
+> +  options = {
+> +    services.mastodon = {
+> +      enable = lib.mkEnableOption "Mastodon federated social network";
+> +      configureNginx = lib.mkEnableOption ''
 
-Because there is no really clean way to do that here, I will leave it like it is for now, unless the discussion comes to a different conclusion.
+I'm a bit confused, where should this text go instead? There is only one description/name for one option or is there a separate attribute for an extended description?
+Until now it was intended to describe the alternative in the description of configureNginx, since I didn't know where to put it.
