@@ -1,33 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive: add missing perl dependencies for latexindent
-Date: Sat, 11 May 2019 00:25:31 +0000
-Message-ID: <59537.c491463411@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 01:09:49 +0000
+Message-ID: <59537.c491467149@nixpkgs.nixlore.dev>
 In-Reply-To: <59537@nixpkgs.nixlore.dev>
 References: <59537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59537#issuecomment-491463411
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59537#issuecomment-491467149
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 10 May 2019 05:48:14 -0700, Dmitry Kalinkin <notifications@github.com> wrote:
-> @dtzWill Yes, it is needed. When doing the original #54518 I initially tried to add things manually, but there were too many needed "higher order" dependencies, so I had to go for `lib.closePropagation` there.
+> +1 for only propagating them reluctantly when other efforts were insufficient :)
 
-D'oh, okay.  Thanks and +1 for only propagating them reluctantly
-when other efforts were insufficient :).
+Actually the reason for adding dependencies manually was because the use of `lib.closePropagation` is discouraged for some reason. I'm not knowledgeable about Perl, but all imports there seemed unconditional, so I did not expect to be able to cut down any dependencies that way. If that was possible, then those should have been fixed in the relevant perl packages instead. Also, setting dependencies manually is not very maintainable.
 
-For now I've kludged it locally which seems to have
-fixed my problem but it's not really suitable otherwise.
-
-( 986fcbc6480ce7a9dbb88a58f113580fcab4011a for the curious)
-
-Hopefully the recent efforts re:managing perl deps will improve things,
-some of the shebang lines we create are just silly :D.
-
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/59537#issuecomment-491276726Non-text part: text/html
+Judging from conclusions of #55786 your workaround appears to be an actual canonical solution. Perhaps we should merge it to fix "latexindent" on macOS.
