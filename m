@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lxd service disables AppArmor support because it cannot find apparmor_parser
-Date: Sat, 11 May 2019 16:53:35 +0000
-Message-ID: <56535.c491527055@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 16:58:29 +0000
+Message-ID: <56535.c491527433@nixpkgs.nixlore.dev>
 In-Reply-To: <56535@nixpkgs.nixlore.dev>
 References: <56535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56535#issuecomment-491527055
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56535#issuecomment-491527433
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stefano-m you could try addding `pkgs.apparmor-parser` to the lxd service's path. As long as the profiles are loaded, however, it shouldn't matter, unless lxd uses the presence of `apparmor_parser` to determine whether to load additional profiles or whatever.
-
-EDIT: typo'd the package name
+Thanks @joachifm , will try. If that works, would it be worth adding the package to the nixos module?
