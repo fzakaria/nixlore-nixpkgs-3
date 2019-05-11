@@ -1,12 +1,12 @@
 From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Sat, 11 May 2019 07:25:42 +0000
-Message-ID: <56265.rc283085877@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 07:51:24 +0000
+Message-ID: <56265.rc283086607@nixpkgs.nixlore.dev>
 In-Reply-To: <56265.rc267020491@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev> <56265.rc267020491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r283085877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r283086607
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +22,12 @@ Content-Transfer-Encoding: 8bit
 > +      "d '${cfg.playlistDirectory}' - ${cfg.user} ${cfg.group} - -"
 > +    ];
 
-> A great solution (IMO) is to no longer provide users the option to specify state, configuration, runtime, and log directories. Other distros don't provide this option. It seems to have become a bit of a pattern in nixos to provide a stateDir option just because "we can" (which is not justification for doing so).
+>     * the name: surely the dataDir shouldn't be treated like a tmpdir
 
-I don't think this configuration is valid.
-First of, other distros usually give the user the option to change configuration anyway they want to via mutable `etc`.
-Second, and I think this is the most relevant, other distros do not change configuration under the covers but instead prompt for feedback if they detect differences in configuration that would otherwise be overridden. This is not something we should strive to do, naturally.
-Since I consider state THE most important, critical and most difficult part to handle correctly on any running system, taking away control over managing state feels like a really bad idea to me.
+I agree with this. The semantics of the systemd.tmpfiles is clearly towards storage of volatile data, eg.
+
+> systemd-tmpfiles uses this configuration to create volatile files and directories during boot and to do periodic cleanup afterwards.
+
+> d  Create a directory. The mode and ownership will be adjusted if specified. Contents of this directory are subject to time based cleanup if the age argument is specified. 
+
+Using tempfile as a manner to store persistent state is at the very least unexpected by the maintainer of a system. It also feels a lot like a hack that is used not because of correctness but because it's conveniently available. Since this change will impact how user data is stored and handled, relying on the implementation instead of the intention of a systemd feature makes me nervous.
