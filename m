@@ -1,33 +1,47 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] nixos/networkd: use `no` instead of `none` for `DHCP=` option
-Date: Sat, 11 May 2019 21:29:00 +0000
-Message-ID: <61321.patch.a32cd7d84a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] nixos/networkd: use the route section for default routes
+Date: Sat, 11 May 2019 21:29:01 +0000
+Message-ID: <61321.patch.d600da70457a@nixpkgs.nixlore.dev>
 In-Reply-To: <61321@nixpkgs.nixlore.dev>
 References: <61321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/a32cd7d84a7c832574ef0f09862e41bf84709baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321/commits/d600da70457a8ca8d9543eb48b73e7c5eae1656f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd has deprecated the use of `none` and recommends using `no`
-instead.
+With systemd v242 using the `Gateway` attribute of the `[Network]`
+section will lead to "onlink" routes on all the device that are matched
+by the default configuration (typically all devices) causing multiple
+default routes (even on localhost).
+
+We can only avoid that - while keeping our default route option - when
+we mark the route as explicitly not on link. Only gateways that are
+within a subnet of one of the assigned interface addresses will be
+installed into the routing table.
 ---
- nixos/modules/tasks/network-interfaces-systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/tasks/network-interfaces-systemd.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 2318bdd1d582..dd9ba9eec426 100644
+index dd9ba9eec426..b9c1387cea5a 100644
 --- a/nixos/modules/tasks/network-interfaces-systemd.nix
 +++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -12,7 +12,7 @@ let
-     i.ipv4.addresses
-     ++ optionals cfg.enableIPv6 i.ipv6.addresses;
- 
--  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "none";
-+  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "no";
- 
-   slaves =
-     concatLists (map (bond: bond.interfaces) (attrValues cfg.bonds))
+@@ -59,7 +59,14 @@ in
+           in {
+             DHCP = override (dhcpStr cfg.useDHCP);
+           } // optionalAttrs (gateway != [ ]) {
+-            gateway = override gateway;
++            routes = override [
++              {
++                routeConfig = {
++                  Gateway = gateway;
++                  GatewayOnlink = false;
++                };
++              }
++            ];
+           } // optionalAttrs (domains != [ ]) {
+             domains = override domains;
+           };
