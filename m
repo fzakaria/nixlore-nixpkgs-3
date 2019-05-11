@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: add qtmacextras to propagatedBuildInputs on darwin
-Date: Sat, 11 May 2019 22:13:57 +0000
-Message-ID: <61001.merged.1557612837@nixpkgs.nixlore.dev>
-In-Reply-To: <61001@nixpkgs.nixlore.dev>
-References: <61001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnsl: 1.1.0 -> 1.2.0, drop included patches
+Date: Sat, 11 May 2019 22:16:02 +0000
+Message-ID: <61039.c491547893@nixpkgs.nixlore.dev>
+In-Reply-To: <61039@nixpkgs.nixlore.dev>
+References: <61039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61001
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61039#issuecomment-491547893
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c162ccf1c78ce326c362feb70402364c07c3ade1.
+Builds for me, non-nixos linux x86_64. `nox-review` too much for me though.
