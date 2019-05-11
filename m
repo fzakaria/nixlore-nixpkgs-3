@@ -1,22 +1,25 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Sat, 11 May 2019 21:43:35 +0000
-Message-ID: <61321.rc283112391@nixpkgs.nixlore.dev>
-In-Reply-To: <61321.patch.1f03f6fc43a6@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev> <61321.patch.1f03f6fc43a6@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2019 21:46:30 +0000
+Message-ID: <61321.rc283112460@nixpkgs.nixlore.dev>
+In-Reply-To: <61321.patch.1b7b1dbe2f88@nixpkgs.nixlore.dev>
+References: <61321@nixpkgs.nixlore.dev> <61321.patch.1b7b1dbe2f88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#discussion_r283112391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#discussion_r283112460
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -282,6 +278,8 @@ in
->  
->      services.udev.path = [ pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.utillinux udev ];
->  
-> +    boot.kernelParams = mkIf (!config.networking.usePredictableInterfaceNames) [ "net.ifnames=0" ];
+> diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+> @@ -59,7 +59,14 @@ in
+>            in {
+>              DHCP = override (dhcpStr cfg.useDHCP);
+>            } // optionalAttrs (gateway != [ ]) {
+> -            gateway = override gateway;
+> +            routes = override [
 
-Does this work for all our cases? Previously we did exclude a udev rule. That could have affected containers and similar constructs. Now we only affect "real" systems.
+I am not convinced this is the best way to solve this right now.
+
+The issue was that we would add `onlink` routes for all network devices on the system. Introduced in https://github.com/systemd/systemd/commit/4912ab7774ccc1eed07bfbbc6b87e8a23b1f5495 systemd would set the `onlink` attribute for all routes that didn't come with static addresses.
