@@ -1,35 +1,39 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/apparmor: ensure that apparmor is selected at boot
-Date: Sat, 11 May 2019 16:23:09 +0000
-Message-ID: <61306.patch.68f5d1fa4cd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/hardened: check that apparmor is properly loaded
+Date: Sat, 11 May 2019 16:23:10 +0000
+Message-ID: <61306.patch.92d41f83fdf8@nixpkgs.nixlore.dev>
 In-Reply-To: <61306@nixpkgs.nixlore.dev>
 References: <61306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61306/commits/68f5d1fa4cd6400fa697cd7cf6dbb2cf8de17e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61306/commits/92d41f83fdf8153bd76440e88302d649ea6f7b9e
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise we're subject to whatever defaults were selected at kernel build
-time.
-
-See also: https://github.com/NixOS/nixpkgs/issues/61145
 ---
- nixos/modules/security/apparmor.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/hardened.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
-index 4512a7a80f6d..cfc65b347bc6 100644
---- a/nixos/modules/security/apparmor.nix
-+++ b/nixos/modules/security/apparmor.nix
-@@ -29,6 +29,8 @@ in
-    config = mkIf cfg.enable {
-      environment.systemPackages = [ pkgs.apparmor-utils ];
+diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
+index 07bd10963bab..614889c4d73c 100644
+--- a/nixos/tests/hardened.nix
++++ b/nixos/tests/hardened.nix
+@@ -30,6 +30,16 @@ import ./make-test.nix ({ pkgs, ...} : {
+     ''
+       $machine->waitForUnit("multi-user.target");
  
-+     boot.kernelParams = [ "apparmor=1" "security=apparmor" ];
++      subtest "apparmor-loaded", sub {
++          $machine->succeed("systemctl status apparmor.service");
++      };
 +
-      systemd.services.apparmor = let
-        paths = concatMapStrings (s: " -I ${s}/etc/apparmor.d")
-          ([ pkgs.apparmor-profiles ] ++ cfg.packages);
++      # AppArmor securityfs
++      subtest "apparmor-securityfs", sub {
++          $machine->succeed("mountpoint -q /sys/kernel/security");
++          $machine->succeed("cat /sys/kernel/security/apparmor/profiles");
++      };
++
+       # Test loading out-of-tree modules
+       subtest "extra-module-packages", sub {
+           $machine->succeed("grep -Fq wireguard /proc/modules");
