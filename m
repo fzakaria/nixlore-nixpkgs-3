@@ -1,17 +1,15 @@
-From: "vjeranc" <vjeranc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leptonica: enable tests on non-darwin
-Date: Sat, 11 May 2019 14:34:45 +0000
-Message-ID: <61259.c491515968@nixpkgs.nixlore.dev>
-In-Reply-To: <61259@nixpkgs.nixlore.dev>
-References: <61259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] electrum: 3.3.4 -> 3.3.5 (not your typical version bump)
+Date: Sat, 11 May 2019 14:43:36 +0000
+Message-ID: <61211.c491516656@nixpkgs.nixlore.dev>
+In-Reply-To: <61211@nixpkgs.nixlore.dev>
+References: <61211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61259#issuecomment-491515968
-X-GitHub-Login: vjeranc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61211#issuecomment-491516656
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This](https://gist.github.com/vjeranc/2567eea87c864111aba5ecd1bc0a0a31) is the output on my machine, with my fix applied. I had to have `gnuplot` installed.
-
-My interpretation of the output is that all tests pass.
+Thank you. I failed to notice that the sources had been changed, so I'm very happy they are changed back ... Given the nature of this app it is incredibly important to verify the provenance of the source.
