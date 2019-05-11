@@ -1,42 +1,33 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lz4: fix build on darwin
-Date: Sat, 11 May 2019 00:44:05 +0000
-Message-ID: <61260.patch.639ba823f651@nixpkgs.nixlore.dev>
-In-Reply-To: <61260@nixpkgs.nixlore.dev>
-References: <61260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proto-contrib: init at 0.9.0
+Date: Sat, 11 May 2019 00:46:01 +0000
+Message-ID: <61261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61260/commits/639ba823f651809e4c8b7d1476ff72c4b976706e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61261
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by fetching patch from upstream
----
- pkgs/tools/compression/lz4/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 3ca56e91a9ec..2685fdff8078 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, valgrind
-+{ stdenv, fetchFromGitHub, fetchpatch, valgrind
- , enableStatic ? false, enableShared ? true
- }:
- 
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
-     owner = "lz4";
-   };
- 
-+  patches = stdenv.lib.optional stdenv.isDarwin (fetchpatch {
-+    name = "fix-darwin-detection.patch";
-+    url = "https://github.com/lz4/lz4/commit/024216ef7394b6411eeaa5b52d0cec9953a44249.patch";
-+    sha256 = "0j0j2pr6pkplxf083hlwl5q4cfp86q3wd8mc64bcfcr7ysc5pzl3";
-+  });
-+
-   outputs = [ "out" "dev" ];
- 
-   buildInputs = stdenv.lib.optional doCheck valgrind;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61261
+base-commit: 725a100c73566eea2bd34ca8613d4da824e05824
