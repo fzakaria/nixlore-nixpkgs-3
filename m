@@ -1,8 +1,8 @@
 From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smlnjBootstrap: 110.84 -> 110.91
-Date: Sun, 12 May 2019 15:35:04 +0000
-Message-ID: <57916.closed.1557675304@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2019 15:35:08 +0000
+Message-ID: <57916.reopened.1557675308@nixpkgs.nixlore.dev>
 In-Reply-To: <57916@nixpkgs.nixlore.dev>
 References: <57916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
