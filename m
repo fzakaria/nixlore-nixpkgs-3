@@ -1,15 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack-qt: use gcc
-Date: Sun, 12 May 2019 19:22:31 +0000
-Message-ID: <61113.merged.1557688951@nixpkgs.nixlore.dev>
-In-Reply-To: <61113@nixpkgs.nixlore.dev>
-References: <61113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.1.1 -> 1.1.3
+Date: Sun, 12 May 2019 19:23:32 +0000
+Message-ID: <61314.c491621916@nixpkgs.nixlore.dev>
+In-Reply-To: <61314@nixpkgs.nixlore.dev>
+References: <61314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61113
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61314#issuecomment-491621916
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf13cea8fd530a8866578fa44c981503daca80e3.
+Indeed, well syncthing-gtk needs some updating anyway.
+thanks!
