@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
-Date: Sun, 12 May 2019 08:37:05 +0000
-Message-ID: <60682.rc283126052@nixpkgs.nixlore.dev>
-In-Reply-To: <60682.rc280263406@nixpkgs.nixlore.dev>
-References: <60682@nixpkgs.nixlore.dev> <60682.rc280263406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] DESCRIPTION CHANGE ONLY- NO CHECKS NEEDED.
+Date: Sun, 12 May 2019 12:20:51 +0000
+Message-ID: <60610.c491590861@nixpkgs.nixlore.dev>
+In-Reply-To: <60610@nixpkgs.nixlore.dev>
+References: <60610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r283126052
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60610#issuecomment-491590861
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-notes.chapter.md b/doc/package-specific-notes.chapter.md
-> @@ -0,0 +1,52 @@
-> [...]
-> +programs. The simplest way to mitigate this problem is exporting the
-> +`LOCALE_ARCHIVE` variable pointing to
-> +`${glibcLocales}/lib/locale/locale-archive`. The drawback (and the reason this
-> +is not the default) is the relatively large (a hundred MiB) size of the full
-> +set of locales. It is possible to build a custom set of locales by overriding
-> +parameters `allLocales` and `locales` of the package.
-> +
-> +## Unfree software
-
-Oh, it wasn't explicitly linked to #17126
+I think a good commit message would be- "[Fonts] Improved hanazono package description". But I think merge can be made such that a new commit message can be added easily.
