@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Add passthru.updateScript to gnome pkgs
-Date: Sun, 12 May 2019 20:32:41 +0000
-Message-ID: <60198.rc283153287@nixpkgs.nixlore.dev>
-In-Reply-To: <60198.patch.06fad89bd606@nixpkgs.nixlore.dev>
-References: <60198@nixpkgs.nixlore.dev> <60198.patch.06fad89bd606@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2019 20:50:04 +0000
+Message-ID: <60198.rc283154025@nixpkgs.nixlore.dev>
+In-Reply-To: <60198.rc283153287@nixpkgs.nixlore.dev>
+References: <60198@nixpkgs.nixlore.dev> <60198.rc283153287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#discussion_r283153287
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60198#discussion_r283154025
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,5 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = with maintainers; [ phreedom ];
 > +    repositories.git = "https://gitlab.gnome.org/GNOME/libxmlplusplus/";
 
-```suggestion
-```
-
-Think we're good for merge after that
+We've got `meta.repositories.git` in the tree 74 times.
+I think if the repo is neither at `src.url` or `meta.homepage` it's okay to have.
