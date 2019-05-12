@@ -1,33 +1,15 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "kovidgoyal" <kovidgoyal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update maintainer-list.nix
-Date: Sun, 12 May 2019 06:58:41 +0000
-Message-ID: <61345.patch.34b0d1b8f6a0@nixpkgs.nixlore.dev>
-In-Reply-To: <61345@nixpkgs.nixlore.dev>
-References: <61345@nixpkgs.nixlore.dev>
+Subject: Re: Kitty wrapper does not work on MacOS
+Date: Sun, 12 May 2019 07:18:27 +0000
+Message-ID: <61231.c491571599@nixpkgs.nixlore.dev>
+In-Reply-To: <61231@nixpkgs.nixlore.dev>
+References: <61231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61345/commits/34b0d1b8f6a04416a880ad5485e9e47b617f39d7
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61231#issuecomment-491571599
+X-GitHub-Login: kovidgoyal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have submitted a package for approval (and plan on submitting a few more), hence adding myself.
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fdf5f7dedd51..b78462230edf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5580,4 +5580,9 @@
-     github = "tesq0";
-     name = "Mikolaj Galkowski";
- 	};
-+  srgom = {
-+    email = "srgom@users.noreply.github.com";
-+    github = "srgom";
-+    name = "SRGOM";
-+  };
- }
+If you wish to use a symlink, use one that points to kitty-deref-symlink https://github.com/kovidgoyal/kitty/commit/bdeec612667f6976109247fe1750b10dda9c24c0
