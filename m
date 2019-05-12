@@ -1,47 +1,32 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Steam In-home-streaming has broken hardware decoding
-Date: Thu, 09 May 2019 18:29:59 +0000
-Message-ID: <52496.c491015816@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2019 21:23:32 +0000
+Message-ID: <52496.c491630433@nixpkgs.nixlore.dev>
 In-Reply-To: <52496@nixpkgs.nixlore.dev>
 References: <52496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52496#issuecomment-491015816
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52496#issuecomment-491630433
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clefru I'm trying to get hardware decoding in steam streaming working, so I applied this patch to runtime-wrapped.nix as you suggected:
-
-```patch
---- a/pkgs/games/steam/runtime-wrapped.nix
-+++ b/pkgs/games/steam/runtime-wrapped.nix
-@@ -8,7 +8,8 @@ let
-     libpulseaudio
-     alsaLib
-     openalSoft
--    libva1
-+    libva
-+    ffmpeg
-     libvdpau
-     vulkan-loader
-     gcc.cc.lib
+@uvNikita: A bit more than that is required unfortunately. You have to launch steam and before you start streaming manually overwrite files in the steam-runtime directory (ubuntu12_32) with updated so files. Then launch steam streaming from the UI and this should work. Here is list of files that you need to replace with update versions:
 ```
-
-Then I run `nix-build -A steam && ./result/bin/steam`, remove steam libraries `rm ~/.local/share/Steam/ubuntu12_32/libav*`, but I'm still getting this error in stdout:
-
++    ln -s /lib32/steam-runtime/lib/libavcodec*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libavutil*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libavresample*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libavformat*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libgpm*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libswscale*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libgmp*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libp11-kit*.so* /foo
++    ln -s /lib32/steam-runtime/lib/libvideo*.so* /foo
 ```
-ffmpeg verbose: Opened VA display via X11 display :0.
-ffmpeg verbose: libva: VA-API version 1.4.0
-ffmpeg verbose: libva: va_getDriverName() returns 0
-ffmpeg verbose: libva: Trying to open /run/opengl-driver-32/lib/dri/i965_drv_video.so
-ffmpeg verbose: libva: Trying to open /usr/lib/dri/i965_drv_video.so
-ffmpeg verbose: libva: Trying to open /usr/lib32/dri/i965_drv_video.so
-ffmpeg verbose: libva: va_openDriver() returns -1
-ffmpeg error: Failed to initialise VAAPI connection: -1 (unknown libva error).
-CVAAPIAccel: av_hwdevice_ctx_create() failed
-libavcodec software decoding with 4 threads
-```
+The fix will only be temporary and might screw up launching other games during that steam session. steam will also detect the changes on next launch and revert the modifications.
 
-Am I missing something?
+I do think the best strategy is to build a libva1 compatible compile of mesa.
+
+Alternatively switch to parsec. I found it to work much better than steam streaming (no RX480 AMD encoding artefacts anymore, wohoo) and is available from my overlay here:
+https://github.com/clefru/nur-packages/tree/master/pkgs/parsecgaming
