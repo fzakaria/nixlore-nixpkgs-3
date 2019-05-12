@@ -1,27 +1,15 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mkclean: init at 0.8.10
-Date: Sun, 12 May 2019 20:36:24 +0000
-Message-ID: <61109.rc283153440@nixpkgs.nixlore.dev>
-In-Reply-To: <61109.rc283153145@nixpkgs.nixlore.dev>
-References: <61109@nixpkgs.nixlore.dev> <61109.rc283153145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: enable pre-install checks
+Date: Sun, 12 May 2019 20:39:24 +0000
+Message-ID: <61395.c491627474@nixpkgs.nixlore.dev>
+In-Reply-To: <61395@nixpkgs.nixlore.dev>
+References: <61395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61109#discussion_r283153440
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61395#issuecomment-491627474
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkclean/default.nix b/pkgs/applications/video/mkclean/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    mkdir -p $out/{bin,lib}
-> +    mv release/gcc_linux_*/*.* $out/lib
-> +    mv release/gcc_linux_*/* $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "mkclean is a command line tool to clean and optimize Matroska (.mkv / .mka / .mks / .mk3d) and WebM (.webm / .weba) files that have already been muxed.";
-> +    homepage = https://www.matroska.org;
-
-@Lassulus Okie doke, I've added quotes around the homepage. :)
+You should set checkTarget instead i think.
