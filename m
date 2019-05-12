@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xss-lock: improve locker options passing
-Date: Sun, 12 May 2019 09:08:07 +0000
-Message-ID: <61311.c491578441@nixpkgs.nixlore.dev>
-In-Reply-To: <61311@nixpkgs.nixlore.dev>
-References: <61311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: document default build scripts filename
+Date: Sun, 12 May 2019 09:09:27 +0000
+Message-ID: <61350.c491578507@nixpkgs.nixlore.dev>
+In-Reply-To: <61350@nixpkgs.nixlore.dev>
+References: <61350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61311#issuecomment-491578441
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61350#issuecomment-491578507
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk thanks!
+The commit message is very unclear, other than a file is changed. Nothing about why or so. Clarification on what this commit does and the reasoning behind it would be great as well.
