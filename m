@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gimpPlugins.resynthesizer: drop
-Date: Sun, 12 May 2019 14:43:33 +0000
-Message-ID: <61365.c491601770@nixpkgs.nixlore.dev>
-In-Reply-To: <61365@nixpkgs.nixlore.dev>
-References: <61365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] miniupnpc_2: 2.1 -> 2.1.20190408, miniupnpd: 2.1 -> 2.1.20190502
+Date: Sun, 12 May 2019 14:52:26 +0000
+Message-ID: <61363.c491602500@nixpkgs.nixlore.dev>
+In-Reply-To: <61363@nixpkgs.nixlore.dev>
+References: <61363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61365#issuecomment-491601770
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61363#issuecomment-491602500
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/61341#issuecomment-491573991
+@GrahamcOfBorg build altcoins.bitcoind altcoins.wownero
