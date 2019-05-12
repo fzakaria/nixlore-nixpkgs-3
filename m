@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use ncg for x86 ghc cross compilation
-Date: Sun, 12 May 2019 19:25:00 +0000
-Message-ID: <61336.c491622014@nixpkgs.nixlore.dev>
-In-Reply-To: <61336@nixpkgs.nixlore.dev>
-References: <61336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.1.1 -> 1.1.3
+Date: Sun, 12 May 2019 19:25:32 +0000
+Message-ID: <61314.merged.1557689132@nixpkgs.nixlore.dev>
+In-Reply-To: <61314@nixpkgs.nixlore.dev>
+References: <61314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61336#issuecomment-491622014
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61314
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an alternative to https://github.com/NixOS/nixpkgs/pull/59865 after some feedback from @angerman: 
-
-https://github.com/NixOS/nixpkgs/pull/59865#issuecomment-484828943
+Merged into master as 0695bb6f4626f9cd237cdd84491ce917df2cb7ea.
