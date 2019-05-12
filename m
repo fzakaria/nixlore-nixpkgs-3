@@ -1,52 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gimpPlugins.resynthesizer: drop
-Date: Sun, 12 May 2019 12:43:53 +0000
-Message-ID: <61365.patch.e74e2e838d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gimpPlugins: use makeScope
+Date: Sun, 12 May 2019 12:43:54 +0000
+Message-ID: <61365.patch.d5dfc1cd8b31@nixpkgs.nixlore.dev>
 In-Reply-To: <61365@nixpkgs.nixlore.dev>
 References: <61365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61365/commits/e74e2e838d9fb331fb8e93daebb5b520e4d7a4f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61365/commits/d5dfc1cd8b3158548f8ffcc050d37f22d85fe39d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It breaks resynthesiser2 and there is actually no reason to keep the ancient version.
-
-https://github.com/bootchk/resynthesizer/issues/63#issuecomment-491591082
 ---
- .../graphics/gimp/plugins/default.nix         | 20 -------------------
- 1 file changed, 20 deletions(-)
+ pkgs/applications/graphics/gimp/plugins/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 714a1f921d62..16b6a0ccd8c1 100644
+index 16b6a0ccd8c1..ac68e3776961 100644
 --- a/pkgs/applications/graphics/gimp/plugins/default.nix
 +++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -90,26 +90,6 @@ rec {
-     meta.broken = true;
+@@ -35,7 +35,8 @@ let
    };
  
--  resynthesizer = pluginDerivation {
--    /* menu:
--      Filters/Map/Resynthesize
--      Filters/Enhance/Smart enlarge
--      Filters/Enhance/Smart sharpen
--      Filters/Enhance/Smart remove selection
--    */
--    name = "resynthesizer-0.16";
--    buildInputs = with pkgs; [ fftw ];
--    src = fetchurl {
--      url = http://www.logarithmic.net/pfh-files/resynthesizer/resynthesizer-0.16.tar.gz;
--      sha256 = "1k90a1jzswxmajn56rdxa4r60v9v34fmqsiwfdxqcvx3yf4yq96x";
--    };
--
--    installPhase = "
--      installPlugins resynth
--      installScripts smart-{enlarge,remove}.scm
--    ";
--  };
--
-   resynthesizer2 = pluginDerivation rec {
+ in
+-rec {
++
++stdenv.lib.makeScope pkgs.newScope (self: with self; {
+   gap = pluginDerivation {
      /* menu:
-       Filters/Map/Resynthesize
+        Video
+@@ -223,4 +224,4 @@ rec {
+   };
+   */
+ 
+-}
++})
