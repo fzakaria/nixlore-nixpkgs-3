@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/binfmt: handle emulatedSystems
-Date: Sun, 12 May 2019 23:11:53 +0000
-Message-ID: <61257.merged.1557702713@nixpkgs.nixlore.dev>
-In-Reply-To: <61257@nixpkgs.nixlore.dev>
-References: <61257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: add optional gtk3 support
+Date: Sun, 12 May 2019 23:27:39 +0000
+Message-ID: <61161.c491638098@nixpkgs.nixlore.dev>
+In-Reply-To: <61161@nixpkgs.nixlore.dev>
+References: <61161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61257
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61161#issuecomment-491638098
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 395bcc0b27ce0d3c8a9af09737ba076a089a8dd6.
+@stefano-m yeah, I don't see why not. Just submit a PR against `release-19.03` branch and cc me
