@@ -1,38 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gimpPlugins: use makeScope
-Date: Sun, 12 May 2019 12:43:54 +0000
-Message-ID: <61365.patch.d5dfc1cd8b31@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gimpPlugins.resynthesizer: rename from resynthesizer2
+Date: Sun, 12 May 2019 12:43:55 +0000
+Message-ID: <61365.patch.2d68295beac2@nixpkgs.nixlore.dev>
 In-Reply-To: <61365@nixpkgs.nixlore.dev>
 References: <61365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61365/commits/d5dfc1cd8b3158548f8ffcc050d37f22d85fe39d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61365/commits/2d68295beac21fd974948a7ce1c1f6bd20f39ff7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gimp/plugins/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/gimp/plugins/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 16b6a0ccd8c1..ac68e3776961 100644
+index ac68e3776961..f090ad30ae4f 100644
 --- a/pkgs/applications/graphics/gimp/plugins/default.nix
 +++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -35,7 +35,8 @@ let
+@@ -3,7 +3,7 @@
+ # preferences -> Folders -> Plug-ins
+ # same applies for the scripts
+ 
+-{ pkgs, gimp }:
++{ config, pkgs, gimp }:
+ let
+   inherit (pkgs) stdenv fetchurl pkgconfig intltool glib fetchFromGitHub;
+   inherit (gimp) targetPluginDir targetScriptDir;
+@@ -91,7 +91,7 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
+     meta.broken = true;
    };
  
- in
--rec {
-+
-+stdenv.lib.makeScope pkgs.newScope (self: with self; {
-   gap = pluginDerivation {
+-  resynthesizer2 = pluginDerivation rec {
++  resynthesizer = pluginDerivation rec {
      /* menu:
-        Video
-@@ -223,4 +224,4 @@ rec {
+       Filters/Map/Resynthesize
+       Filters/Enhance/Smart enlarge
+@@ -224,4 +224,8 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
    };
    */
  
--}
-+})
++} // stdenv.lib.optionalAttrs (config.allowAliases or true) {
++
++  resynthesizer2 = resynthesizer;
++
+ })
