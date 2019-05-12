@@ -1,16 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mp3cat init at 0.5
-Date: Sun, 12 May 2019 08:58:09 +0000
-Message-ID: <61107.c491577790@nixpkgs.nixlore.dev>
-In-Reply-To: <61107@nixpkgs.nixlore.dev>
-References: <61107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.6.0 -> 2.6.1
+Date: Sun, 12 May 2019 09:04:53 +0000
+Message-ID: <61323.c491578250@nixpkgs.nixlore.dev>
+In-Reply-To: <61323@nixpkgs.nixlore.dev>
+References: <61323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61107#issuecomment-491577790
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61323#issuecomment-491578250
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries.
-Your last pushed commit seems identical.
+Built and tested locally :+1:
