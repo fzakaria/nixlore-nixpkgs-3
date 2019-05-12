@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: elevate privileges when necessary
-Date: Sun, 12 May 2019 02:39:03 +0000
-Message-ID: <57333.c491559411@nixpkgs.nixlore.dev>
-In-Reply-To: <57333@nixpkgs.nixlore.dev>
-References: <57333@nixpkgs.nixlore.dev>
+Subject: Re: clang does not add executable rights to an existing output file on macOS
+Date: Sun, 12 May 2019 09:40:58 +0000
+Message-ID: <57120.c491580471@nixpkgs.nixlore.dev>
+In-Reply-To: <57120@nixpkgs.nixlore.dev>
+References: <57120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57333#issuecomment-491559411
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57120#issuecomment-491580471
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjanse yeah that's no problem, we can squash it on merge.
+The fixes of #56744 are now merged into master and this issue is fixed.
