@@ -1,22 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell-hist: init at 0.1.0
-Date: Sun, 12 May 2019 19:33:26 +0000
-Message-ID: <61373.rc283150797@nixpkgs.nixlore.dev>
-In-Reply-To: <61373.patch.30e58a38ce8a@nixpkgs.nixlore.dev>
-References: <61373@nixpkgs.nixlore.dev> <61373.patch.30e58a38ce8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] miniupnpc_2: 2.1 -> 2.1.20190408, miniupnpd: 2.1 -> 2.1.20190502
+Date: Sun, 12 May 2019 19:43:09 +0000
+Message-ID: <61363.c491623335@nixpkgs.nixlore.dev>
+In-Reply-To: <61363@nixpkgs.nixlore.dev>
+References: <61363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61373#discussion_r283150797
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61363#issuecomment-491623335
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/shell-hist/default.nix b/pkgs/tools/misc/shell-hist/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, fetchFromGitHub, rustPlatform }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  name = "shell-hist-${version}";
+@aanderse Nope, no reason why the test is using miniupnpc 1. I wasn't aware of the 2. Apparently there was a reason to switch to switch nixpkgs' `miniupnpc` to version 1 and let version 2 reside under `miniupnpc_2`. See https://github.com/NixOS/nixpkgs/commit/53b059ade536f7e9b238abb4d68eaa5bee2c31f1
 
-pname (without the version) seems to be in favor nowadays.
+That said, this PR looks good to me :+1:
