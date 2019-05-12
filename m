@@ -1,16 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 2.3.4 -> 2.5, unbreak?
-Date: Sun, 12 May 2019 13:05:59 +0000
-Message-ID: <58151.c491594198@nixpkgs.nixlore.dev>
-In-Reply-To: <58151@nixpkgs.nixlore.dev>
-References: <58151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
+Date: Sun, 12 May 2019 14:10:22 +0000
+Message-ID: <58464.rc283138612@nixpkgs.nixlore.dev>
+In-Reply-To: <58464.rc276498653@nixpkgs.nixlore.dev>
+References: <58464@nixpkgs.nixlore.dev> <58464.rc276498653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58151#issuecomment-491594198
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#discussion_r283138612
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can just mark winswitch as broken..
-Its last commit was in Nov. 2016 for compat with Xpra **1.0**
+> diff --git a/nixos/modules/virtualisation/digital-ocean-init.nix b/nixos/modules/virtualisation/digital-ocean-init.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +            if [[ -n "$channels" ]]; then
+> +              printf "%s" "$channels" > /root/.nix-channels
+> +              nix-channel --update
+> +            fi
+> +
+> +            echo "setting configuration from Digital Ocean user data"
+> +            cp "$userData" /etc/nixos/configuration.nix
+
+What @arianvp suggested sounds much better, I don't think there's much to discuss there. I'd just go ahead and do it this way, which can serve as an example for others.
