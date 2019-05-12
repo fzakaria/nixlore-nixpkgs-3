@@ -1,18 +1,23 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cfitsio: 3.430 -> 3.450
-Date: Sun, 12 May 2019 14:19:06 +0000
-Message-ID: <61242.c491599892@nixpkgs.nixlore.dev>
-In-Reply-To: <61242@nixpkgs.nixlore.dev>
-References: <61242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix ldc
+Date: Sun, 12 May 2019 14:32:59 +0000
+Message-ID: <61354.rc283139622@nixpkgs.nixlore.dev>
+In-Reply-To: <61354.patch.074be2ff85c3@nixpkgs.nixlore.dev>
+References: <61354@nixpkgs.nixlore.dev> <61354.patch.074be2ff85c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61242#issuecomment-491599892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61354#discussion_r283139622
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to mention: wrt security fixes, the grave public vulnerabilities (4 CVE published) were already fixed in v3.43 that we ship in release 19.03
+> diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+> @@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
+>    ++ stdenv.lib.optional (!bootstrapVersion && stdenv.hostPlatform.isDarwin) [
+>      # https://github.com/NixOS/nixpkgs/issues/57120
+>      # https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481972515
+> -    llvm
+> +    llvm_5
 
-Now 3.44 may have cleaned up some more codebase but it's undocumented what was fixed exactly and there is no CVE. So exploitability is very close to null.
-For this reason I think a backport to stable is not warranted here.
+Maybe one more comment above to explain why, link to last relevant issue, and explaining it can probably be changed to default LLVM7 on update to 1.16 ?
