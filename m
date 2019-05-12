@@ -1,60 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitwarden_rs: fix darwin build
-Date: Sun, 12 May 2019 09:27:56 +0000
-Message-ID: <61353.patch.1e9ad86cd3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <61353@nixpkgs.nixlore.dev>
-References: <61353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix ldc
+Date: Sun, 12 May 2019 09:34:19 +0000
+Message-ID: <61354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61353/commits/1e9ad86cd3aaa372a088e7e3024a5ec5956c8239
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61354
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden_rs/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix              | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/bitwarden_rs/default.nix b/pkgs/tools/security/bitwarden_rs/default.nix
-index 3db979767cbf..d22a2773fd9d 100644
---- a/pkgs/tools/security/bitwarden_rs/default.nix
-+++ b/pkgs/tools/security/bitwarden_rs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub, pkgconfig, openssl }:
-+{ stdenv, rustPlatform, fetchFromGitHub, pkgconfig, openssl, Security, CoreServices }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bitwarden_rs";
-@@ -12,13 +12,13 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ openssl ];
-+  buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [ Security CoreServices ];
- 
-   RUSTC_BOOTSTRAP = 1;
- 
-   cargoSha256 = "038l6alcdc0g4avpbzxgd2k09nr3wrsbry763bq2c77qqgwldj8r";
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "An unofficial lightweight implementation of the Bitwarden server API using Rust and SQLite";
-     homepage = https://github.com/dani-garcia/bitwarden_rs;
-     license = licenses.gpl3;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bca04615183..cfadb2e868d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -674,7 +674,9 @@ in
- 
-   bcachefs-tools = callPackage ../tools/filesystems/bcachefs-tools { };
- 
--  bitwarden_rs = callPackage ../tools/security/bitwarden_rs { };
-+  bitwarden_rs = callPackage ../tools/security/bitwarden_rs {
-+    inherit (darwin.apple_sdk.frameworks) Security CoreServices;
-+  };
- 
-   bitwarden_rs-vault = callPackage ../tools/security/bitwarden_rs/vault.nix { };
- 
+This fixes the ldc build. https://github.com/NixOS/nixpkgs/issues/61316
+Also enabled the dmd testsuite for the dmd package because #56744 fixed that.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61354
+base-commit: fa2c6dc3c2317f76e4253dab0b460a3cc0c30cad
