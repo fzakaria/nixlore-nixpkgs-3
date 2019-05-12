@@ -1,35 +1,67 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <roman@thethingsnetwork.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skhd: 0.3.0 -> 0.3.3
-Date: Sun, 12 May 2019 23:43:46 +0000
-Message-ID: <61408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skhd: 0.3.0 -> 0.3.3
+Date: Sun, 12 May 2019 23:43:47 +0000
+Message-ID: <61408.patch.748b7e34422f@nixpkgs.nixlore.dev>
+In-Reply-To: <61408@nixpkgs.nixlore.dev>
+References: <61408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61408/commits/748b7e34422f49d6b16c328d507596f3b8793690
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-`CoreAudio` is added to `nativeBuildInputs` due to https://github.com/koekeishiya/skhd/compare/v0.3.0..v0.3.3#diff-cd5dbf3629c558b0104ba8f0937d6816R1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/skhd/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61408
-base-commit: 395bcc0b27ce0d3c8a9af09737ba076a089a8dd6
+diff --git a/pkgs/os-specific/darwin/skhd/default.nix b/pkgs/os-specific/darwin/skhd/default.nix
+index 713847313c2c..7ec90c932361 100644
+--- a/pkgs/os-specific/darwin/skhd/default.nix
++++ b/pkgs/os-specific/darwin/skhd/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchFromGitHub, Carbon }:
++{ stdenv, fetchFromGitHub, Carbon, CoreAudio }:
+ 
+ stdenv.mkDerivation rec {
+   name = "skhd-${version}";
+-  version = "0.3.0";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "koekeishiya";
+     repo = "skhd";
+     rev = "v${version}";
+-    sha256 = "13pqnassmzppy2ipv995rh8lzw9rraxvi0ph6zgy63cbsdfzbhgl";
++    sha256 = "0bmsr4g2sm1hps9rqpcfp3b9yfp3bidjyfbhx8f8a7mlpk59ib4c";
+   };
+ 
+-  buildInputs = [ Carbon ];
++  buildInputs = [ Carbon CoreAudio ];
+ 
+   makeFlags = [ "BUILD_PATH=$(out)/bin" ];
+ 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     description = "Simple hotkey daemon for macOS";
+     homepage = https://github.com/koekeishiya/skhd;
+     platforms = platforms.darwin;
+-    maintainers = with maintainers; [ lnl7 periklis ];
++    maintainers = with maintainers; [ lnl7 periklis rvolosatovs ];
+     license = licenses.mit;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a2d5784d0a6..34d8618b8cd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -821,7 +821,7 @@ in
+   reattach-to-user-namespace = callPackage ../os-specific/darwin/reattach-to-user-namespace {};
+ 
+   skhd = callPackage ../os-specific/darwin/skhd {
+-    inherit (darwin.apple_sdk.frameworks) Carbon;
++    inherit (darwin.apple_sdk.frameworks) Carbon CoreAudio;
+   };
+ 
+   qes = callPackage ../os-specific/darwin/qes {
