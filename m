@@ -1,36 +1,55 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix ldc
-Date: Sun, 12 May 2019 09:34:19 +0000
-Message-ID: <61354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ldc: Fix #61316
+Date: Sun, 12 May 2019 09:34:20 +0000
+Message-ID: <61354.patch.074be2ff85c3@nixpkgs.nixlore.dev>
+In-Reply-To: <61354@nixpkgs.nixlore.dev>
+References: <61354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61354/commits/074be2ff85c3750f9c73331dc85cf76c36a8e3b3
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the ldc build. https://github.com/NixOS/nixpkgs/issues/61316
-Also enabled the dmd testsuite for the dmd package because #56744 fixed that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ldc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61354
-base-commit: fa2c6dc3c2317f76e4253dab0b460a3cc0c30cad
+diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+index 043347889c84..b3cf84fdd0f8 100644
+--- a/pkgs/development/compilers/ldc/default.nix
++++ b/pkgs/development/compilers/ldc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, ninja, llvm, llvm_8, curl, tzdata
++{ stdenv, fetchurl, cmake, ninja, llvm_5, llvm_8, curl, tzdata
+ , python, libconfig, lit, gdb, unzip, darwin, bash
+ , callPackage, makeWrapper, targetPackages
+ , bootstrapVersion ? false
+@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
+   ++ stdenv.lib.optional (!bootstrapVersion && stdenv.hostPlatform.isDarwin) [
+     # https://github.com/NixOS/nixpkgs/issues/57120
+     # https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481972515
+-    llvm
++    llvm_5
+   ]
+ 
+   ++ stdenv.lib.optional (!bootstrapVersion && !stdenv.hostPlatform.isDarwin) [
+@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
+   ]
+ 
+   ++ stdenv.lib.optional (bootstrapVersion) [
+-    libconfig llvm
++    libconfig llvm_5
+   ]
+ 
+   ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [
+@@ -150,7 +150,7 @@ stdenv.mkDerivation rec {
+   else
+     "";
+ 
+-  doCheck = !bootstrapVersion && !stdenv.isDarwin;
++  doCheck = !bootstrapVersion;
+ 
+   checkPhase = stdenv.lib.optionalString doCheck ''
+     # Build default lib test runners
