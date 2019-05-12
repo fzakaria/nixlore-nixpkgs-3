@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2019.04.30 -> 2019.05.11
-Date: Sun, 12 May 2019 20:27:33 +0000
-Message-ID: <61264.c491626618@nixpkgs.nixlore.dev>
-In-Reply-To: <61264@nixpkgs.nixlore.dev>
-References: <61264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mkclean: init at 0.8.10
+Date: Sun, 12 May 2019 20:29:41 +0000
+Message-ID: <61109.rc283153145@nixpkgs.nixlore.dev>
+In-Reply-To: <61109.patch.bcf52861a17a@nixpkgs.nixlore.dev>
+References: <61109@nixpkgs.nixlore.dev> <61109.patch.bcf52861a17a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61264#issuecomment-491626618
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61109#discussion_r283153145
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 7ab08db51ad8fb029b740891496f28b3daf5b33e
+> diff --git a/pkgs/applications/video/mkclean/default.nix b/pkgs/applications/video/mkclean/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    mkdir -p $out/{bin,lib}
+> +    mv release/gcc_linux_*/*.* $out/lib
+> +    mv release/gcc_linux_*/* $out/bin
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "mkclean is a command line tool to clean and optimize Matroska (.mkv / .mka / .mks / .mk3d) and WebM (.webm / .weba) files that have already been muxed.";
+> +    homepage = https://www.matroska.org;
+
+https://github.com/NixOS/rfcs/pull/45 we will probably deprecate the unqoted url syntax
