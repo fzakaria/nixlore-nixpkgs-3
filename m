@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcurse: fix python3 wrapper
-Date: Sun, 12 May 2019 10:58:37 +0000
-Message-ID: <61352.c491585232@nixpkgs.nixlore.dev>
-In-Reply-To: <61352@nixpkgs.nixlore.dev>
-References: <61352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilix: 1.9.0 -> 1.9.3
+Date: Sun, 12 May 2019 10:59:18 +0000
+Message-ID: <61222.c491585265@nixpkgs.nixlore.dev>
+In-Reply-To: <61222@nixpkgs.nixlore.dev>
+References: <61222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61352#issuecomment-491585232
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61222#issuecomment-491585265
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, non-nixos linux x86_64 - and much neater :+1:
+The ldc build will be fixed after https://github.com/NixOS/nixpkgs/pull/61354 was merged.
