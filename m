@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-doc: 1.29 -> 1.30
-Date: Sun, 12 May 2019 18:04:36 +0000
-Message-ID: <61317.merged.1557684276@nixpkgs.nixlore.dev>
-In-Reply-To: <61317@nixpkgs.nixlore.dev>
-References: <61317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.latexcodec: 1.0.6 -> 1.0.7
+Date: Sun, 12 May 2019 18:21:03 +0000
+Message-ID: <61377.merged.1557685263@nixpkgs.nixlore.dev>
+In-Reply-To: <61377@nixpkgs.nixlore.dev>
+References: <61377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61317
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61377
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as acb3af5fcf5496f4b3ceadd0cbaa87aa841086f7.
+Merged into master as 4def26f290570d305bf42ac8327fd11540f99d51.
