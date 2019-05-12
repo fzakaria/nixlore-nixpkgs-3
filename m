@@ -1,15 +1,17 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bind: binaries missing in nix run vs nix-env
-Date: Mon, 29 Apr 2019 16:29:10 +0000
-Message-ID: <51522.c487649069@nixpkgs.nixlore.dev>
-In-Reply-To: <51522@nixpkgs.nixlore.dev>
-References: <51522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmonad service: add .config option
+Date: Sun, 12 May 2019 06:48:55 +0000
+Message-ID: <51206.c491569950@nixpkgs.nixlore.dev>
+In-Reply-To: <51206@nixpkgs.nixlore.dev>
+References: <51206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51522#issuecomment-487649069
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51206#issuecomment-491569950
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #56576?
+> Does the attempt to recompile make sense here?
+
+These warnings are there regardless of this PR. I guess they are there, because there is no ~/.xmonad directory. Maybe they could be fixed, but they don't seem to cause any harm
