@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nividia Drivers with Linux 5.1 are broken
-Date: Sun, 12 May 2019 12:15:44 +0000
-Message-ID: <61165.c491590519@nixpkgs.nixlore.dev>
-In-Reply-To: <61165@nixpkgs.nixlore.dev>
-References: <61165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spl: fix build with linux 5.1
+Date: Sun, 12 May 2019 12:19:05 +0000
+Message-ID: <61181.merged.1557663545@nixpkgs.nixlore.dev>
+In-Reply-To: <61181@nixpkgs.nixlore.dev>
+References: <61181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61165#issuecomment-491590519
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61181
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I got confused, didn't know we were already at 418.56. We just need to update to 418.74, I'll make a PR.
+Merged into master as 17303da1c84e5a0a38f59ad66dfe1f1eb78bf229.
