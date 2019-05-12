@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.django_guardian: 1.5.0 -> 1.5.1
-Date: Sun, 12 May 2019 17:17:00 +0000
-Message-ID: <61364.c491612996@nixpkgs.nixlore.dev>
-In-Reply-To: <61364@nixpkgs.nixlore.dev>
-References: <61364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip2: enable parallel building
+Date: Sun, 12 May 2019 17:18:48 +0000
+Message-ID: <61379.r236428253@nixpkgs.nixlore.dev>
+In-Reply-To: <61379@nixpkgs.nixlore.dev>
+References: <61379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61364#issuecomment-491612996
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61379#pullrequestreview-236428253
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.django_guardian
+Approved.
+
+Sounds fine, though I'm not really convinced it makes a noticeable difference &ndash; for me it's 7s before and 5s after...
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
