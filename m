@@ -1,40 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/miniupnpd: update test to use pkgs.miniupnpc_2
-Date: Sun, 12 May 2019 12:03:03 +0000
-Message-ID: <61363.patch.496d9f97e687@nixpkgs.nixlore.dev>
-In-Reply-To: <61363@nixpkgs.nixlore.dev>
-References: <61363@nixpkgs.nixlore.dev>
+Subject: Re: Nividia Drivers with Linux 5.1 are broken
+Date: Sun, 12 May 2019 12:04:14 +0000
+Message-ID: <61165.c491589664@nixpkgs.nixlore.dev>
+In-Reply-To: <61165@nixpkgs.nixlore.dev>
+References: <61165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61363/commits/496d9f97e687d11cff32e83e462f70c0b91dcad3
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61165#issuecomment-491589664
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/upnp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/upnp.nix b/nixos/tests/upnp.nix
-index 3f2dd13fb560..98344aee3efa 100644
---- a/nixos/tests/upnp.nix
-+++ b/nixos/tests/upnp.nix
-@@ -47,7 +47,7 @@ in
- 
-       client1 =
-         { pkgs, nodes, ... }:
--        { environment.systemPackages = [ pkgs.miniupnpc pkgs.netcat ];
-+        { environment.systemPackages = [ pkgs.miniupnpc_2 pkgs.netcat ];
-           virtualisation.vlans = [ 2 ];
-           networking.defaultGateway = internalRouterAddress;
-           networking.interfaces.eth1.ipv4.addresses = [
-@@ -63,7 +63,7 @@ in
- 
-       client2 =
-         { pkgs, ... }:
--        { environment.systemPackages = [ pkgs.miniupnpc ];
-+        { environment.systemPackages = [ pkgs.miniupnpc_2 ];
-           virtualisation.vlans = [ 1 ];
-           networking.interfaces.eth1.ipv4.addresses = [
-             { address = externalClient2Address; prefixLength = 24; }
+I tried to patch this, but given the amount of patching that would be needed, I think it would be better to add driver 418.74 which works fine with kernel 5.1. It is trivial to update, I updated it locally and don't see problems.
