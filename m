@@ -1,27 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add ruby.withPackages
-Date: Sun, 12 May 2019 23:43:15 +0000
-Message-ID: <61114.rc283160509@nixpkgs.nixlore.dev>
-In-Reply-To: <61114.patch.28d7e50466b9@nixpkgs.nixlore.dev>
-References: <61114@nixpkgs.nixlore.dev> <61114.patch.28d7e50466b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skhd: 0.3.0 -> 0.3.3
+Date: Sun, 12 May 2019 23:43:46 +0000
+Message-ID: <61408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61114#discussion_r283160509
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61408
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/with-packages/test.nix b/pkgs/development/ruby-modules/with-packages/test.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    actionpack = "require 'action_pack'";
-> +    actionview = "require 'action_view'";
-> +    activejob = "require 'active_job'";
-> +    activemodel = "require 'active_model'";
-> +    activerecord = "require 'active_record'";
-> +    activestorage = "require 'active_storage'";
-> +    activesupport = "require 'active_support'";
-> +    atk = "puts 'skip'";
+###### Motivation for this change
+Upstream update
+`CoreAudio` is added to `nativeBuildInputs` due to https://github.com/koekeishiya/skhd/compare/v0.3.0..v0.3.3#diff-cd5dbf3629c558b0104ba8f0937d6816R1
 
-?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61408
+base-commit: 395bcc0b27ce0d3c8a9af09737ba076a089a8dd6
