@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyperscan: 5.1.0 -> 5.1.1
-Date: Sun, 12 May 2019 07:44:06 +0000
-Message-ID: <59500.merged.1557647046@nixpkgs.nixlore.dev>
-In-Reply-To: <59500@nixpkgs.nixlore.dev>
-References: <59500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] patchutils: 0.3.3 -> 0.3.4, keep 0.3.3 for fetchpatch
+Date: Sun, 12 May 2019 13:18:37 +0000
+Message-ID: <59422.r236418746@nixpkgs.nixlore.dev>
+In-Reply-To: <59422@nixpkgs.nixlore.dev>
+References: <59422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59500
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59422#pullrequestreview-236418746
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb327edc2a5f6b14908b872995133757d32f6ad7.
+Approved.
+
+Code seems good.  I also checked `fetchpatch` on a few places (like GitHub).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
