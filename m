@@ -1,33 +1,34 @@
 From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] MIN Patch get_species_taxids.sh to not use /bin/rm
-Date: Mon, 13 May 2019 05:52:31 +0000
-Message-ID: <61430.patch.67a5bdc01a42@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] MIN Restrict to Linux
+Date: Mon, 13 May 2019 05:52:32 +0000
+Message-ID: <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
 In-Reply-To: <61430@nixpkgs.nixlore.dev>
 References: <61430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430/commits/67a5bdc01a42cb612926057dc66c2beead286545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430/commits/43f14e6e98bc6d7dc139c1f4428e48ebaee557d4
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/blast/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/science/biology/blast/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
-index 0c22e4292513..f1b9242f855e 100644
+index f1b9242f855e..ad737c6699d6 100644
 --- a/pkgs/applications/science/biology/blast/default.nix
 +++ b/pkgs/applications/science/biology/blast/default.nix
-@@ -83,6 +83,10 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.isDarwin [ ApplicationServices ];
-   hardeningDisable = [ "format" ];
- 
-+  postInstall = ''
-+    substituteInPlace $out/bin/get_species_taxids.sh \
-+        --replace /bin/rm ${coreutils}/bin/rm
-+  '';
-   patches = [ ./no_slash_bin.patch ];
- 
-   enableParallelBuilding = true;
+@@ -99,7 +99,10 @@ stdenv.mkDerivation rec {
+     similarity between biological sequences'';
+     homepage = https://blast.ncbi.nlm.nih.gov/Blast.cgi;
+     license = licenses.publicDomain;
+-    platforms = platforms.unix;
++
++    # Version 2.10.0 fails on Darwin
++    # See https://github.com/NixOS/nixpkgs/pull/61430
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ luispedro ];
+   };
+ }
