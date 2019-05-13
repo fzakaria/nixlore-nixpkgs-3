@@ -1,22 +1,66 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix Kitty wrapper on MacOS
-Date: Mon, 13 May 2019 01:51:16 +0000
-Message-ID: <61369.rc283168751@nixpkgs.nixlore.dev>
-In-Reply-To: <61369.rc283168631@nixpkgs.nixlore.dev>
-References: <61369@nixpkgs.nixlore.dev> <61369.rc283168631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: fix musl cross compilation
+Date: Mon, 13 May 2019 02:08:58 +0000
+Message-ID: <61250.c491653080@nixpkgs.nixlore.dev>
+In-Reply-To: <61250@nixpkgs.nixlore.dev>
+References: <61250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61369#discussion_r283168751
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61250#issuecomment-491653080
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-> @@ -68,6 +68,7 @@ buildPythonApplication rec {
->      })
->    ] ++ stdenv.lib.optionals stdenv.isDarwin [
->      ./macos-10.11.patch
-> +    ./macos-symlink.patch
+I've started debugging a bit:
 
-https://github.com/kovidgoyal/kitty/commit/bdeec612667f6976109247fe1750b10dda9c24c0.patch
+In `coreutils`'s `debug_strfdatetime` the passed-in `struct tm const *tm` is different between musl and glibc.
+
+Printing:
+
+```c
+  fprintf(stderr, "tm_hour = %d\n", tm->tm_hour);
+  fprintf(stderr, "tm_isdst = %d\n", tm->tm_isdst);
+```
+
+glibc:
+
+```
+date: error: invalid date/time value:
+n = 100
+m = 27
+pc = 0x7ffc2239bb70
+pc->zones_seen = 0
+tm_hour = 2
+tm_isdst = -1
+date:     user provided time: '(Y-M-D) 2006-04-02 02:30:00'
+n = 100
+m = 27
+pc = 0x7ffc2239bb70
+pc->zones_seen = 0
+tm_hour = 3
+tm_isdst = 1
+date:        normalized time: '(Y-M-D) 2006-04-02 03:30:00'
+```
+
+musl:
+
+```
+date: error: invalid date/time value:
+n = 100
+m = 27
+pc = 0x7fff2808a0b0
+pc->zones_seen = 0
+tm_hour = 2
+tm_isdst = -1
+date:     user provided time: '(Y-M-D) 2006-04-02 02:30:00'
+n = 100
+m = 27
+pc = 0x7fff2808a0b0
+pc->zones_seen = 0
+tm_hour = 1
+tm_isdst = 0
+date:        normalized time: '(Y-M-D) 2006-04-02 01:30:00'
+```
+
+`tm_hour = 1` instead of `3`, and `tm_isdst = -1` insteead of `0`.
