@@ -1,39 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.qdarkstyle: 2.6.6 -> 2.6.8
-Date: Mon, 13 May 2019 18:05:49 +0000
-Message-ID: <61463.patch.38c0e04ed916@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] electrum: use system qdarkstyle, upstream loosened req due to fix
+Date: Mon, 13 May 2019 18:05:50 +0000
+Message-ID: <61463.patch.0ec02df42c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <61463@nixpkgs.nixlore.dev>
 References: <61463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61463/commits/38c0e04ed9162b46d95ea485f8209e7a46830b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61463/commits/0ec02df42c1f0833580c838135f9bbe17c0efd2e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ColinDuquesnoy/QDarkStyleSheet/releases/tag/2.6.8
-https://github.com/ColinDuquesnoy/QDarkStyleSheet/releases/tag/2.6.7
 ---
- pkgs/development/python-modules/qdarkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/electrum/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qdarkstyle/default.nix b/pkgs/development/python-modules/qdarkstyle/default.nix
-index 5f8c59584dcc..425bb21a687b 100644
---- a/pkgs/development/python-modules/qdarkstyle/default.nix
-+++ b/pkgs/development/python-modules/qdarkstyle/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 6185b7d228f8..9cabd6dda7c6 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -3,16 +3,6 @@
+ let
+   version = "3.3.5";
  
- buildPythonPackage rec {
-   pname = "qdarkstyle";
--  version = "2.6.6";
-+  version = "2.6.8";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "QDarkStyle";
--    sha256 = "1jbvvg36fnbvpzvg4ns7zx5jj8h1xsqdr05v5m98a0a9r8awdx3m";
-+    sha256 = "18l2ynq2x8jd380nr47xy947c3qdmhv8nnxnan03y5d51azm8yh3";
-   };
- 
-   # No tests available
+-  qdarkstyle = python3Packages.buildPythonPackage rec {
+-    pname = "QDarkStyle";
+-    version = "2.5.4";
+-    src = python3Packages.fetchPypi {
+-      inherit pname version;
+-      sha256 = "1w715m1i5pycfqcpkrggpn0rs9cakx6cm5v8rggcxnf4p0i0kdiy";
+-    };
+-    doCheck = false; # no tests
+-  };
+-
+   # Not provided in official source releases, which are what upstream signs.
+   tests = fetchFromGitHub {
+     owner = "spesmilo";
