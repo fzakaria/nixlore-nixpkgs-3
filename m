@@ -1,36 +1,43 @@
 From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] firefoxPackages.tor-browser: carry over more configureFlags from upstream
-Date: Mon, 13 May 2019 06:52:27 +0000
-Message-ID: <61436.patch.7471a5cbea8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] firefoxPackages.tor-browser: 8.0.8 -> 8.0.9
+Date: Mon, 13 May 2019 06:52:28 +0000
+Message-ID: <61436.patch.5726f09740a6@nixpkgs.nixlore.dev>
 In-Reply-To: <61436@nixpkgs.nixlore.dev>
 References: <61436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61436/commits/7471a5cbea8f2bef61c15c702b5c03263be89e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61436/commits/5726f09740a683dd3e0236fc6c3892816e0b4b35
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are taken from `tor-browser-build.git` repository.
-
-(cherry picked from commit ec4a7a02cabc2841333e60d5ab7270c86cc89cde)
+(cherry picked from commit 8b4d53168abd1c27e532c2708bebbfb33cd006a7)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 54703f5a20f4..15de1a763d90 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -251,8 +251,10 @@ stdenv.mkDerivation rec {
-   # and wants these
-   ++ lib.optionals isTorBrowserLike ([
-     "--with-tor-browser-version=${tbversion}"
-+    "--with-distribution-id=org.torproject"
-     "--enable-signmar"
-     "--enable-verify-mar"
-+    "--enable-bundled-fonts"
-   ])
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 45312e3ff7b0..f6eb4a668e85 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -238,15 +238,15 @@ in rec {
  
-   ++ flag alsaSupport "alsa"
+   tor-browser-8-0 = tbcommon rec {
+     ffversion = "60.6.1esr";
+-    tbversion = "8.0.8";
++    tbversion = "8.0.9";
+ 
+     # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
+     src = fetchFromGitHub {
+       owner = "SLNOS";
+       repo  = "tor-browser";
+-      # branch "tor-browser-60.6.1esr-8.0-1-slnos"
+-      rev   = "dda14213c550afc522ef0bb0bb1643289c298736";
+-      sha256 = "0lj79nczcix9mx6d0isbizg0f8apf6vgkp7r0q7id92691frj7fz";
++      # branch "tor-browser-60.6.1esr-8.0-1-r2-slnos"
++      rev   = "d311540ce07f1f4f5e5789f9107f6e6ecc23988d";
++      sha256 = "0nz8vxv53vnqyk3ahakrr5xg6sgapvlmsb6s1pwwsb86fxk6pm5f";
+     };
+   };
+ 
