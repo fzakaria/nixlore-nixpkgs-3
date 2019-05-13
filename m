@@ -1,43 +1,34 @@
-From: "SLNOS" <anonymous@wired>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] firefoxPackages.tor-browser: 8.0.8 -> 8.0.9
-Date: Mon, 13 May 2019 06:52:28 +0000
-Message-ID: <61436.patch.5726f09740a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tor-browser-bundle: inherit meta
+Date: Mon, 13 May 2019 06:52:29 +0000
+Message-ID: <61436.patch.30abdb8e38fd@nixpkgs.nixlore.dev>
 In-Reply-To: <61436@nixpkgs.nixlore.dev>
 References: <61436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61436/commits/5726f09740a683dd3e0236fc6c3892816e0b4b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61436/commits/30abdb8e38fd96714d1156047cd229398b5aa196
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b4d53168abd1c27e532c2708bebbfb33cd006a7)
+(cherry picked from commit e975d058cd310d71fdc2b1108a532d1d073f06f9)
 ---
- .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/browsers/tor-browser-bundle/default.nix        | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 45312e3ff7b0..f6eb4a668e85 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -238,15 +238,15 @@ in rec {
- 
-   tor-browser-8-0 = tbcommon rec {
-     ffversion = "60.6.1esr";
--    tbversion = "8.0.8";
-+    tbversion = "8.0.9";
- 
-     # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
-     src = fetchFromGitHub {
-       owner = "SLNOS";
-       repo  = "tor-browser";
--      # branch "tor-browser-60.6.1esr-8.0-1-slnos"
--      rev   = "dda14213c550afc522ef0bb0bb1643289c298736";
--      sha256 = "0lj79nczcix9mx6d0isbizg0f8apf6vgkp7r0q7id92691frj7fz";
-+      # branch "tor-browser-60.6.1esr-8.0-1-r2-slnos"
-+      rev   = "d311540ce07f1f4f5e5789f9107f6e6ecc23988d";
-+      sha256 = "0nz8vxv53vnqyk3ahakrr5xg6sgapvlmsb6s1pwwsb86fxk6pm5f";
-     };
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix
+index 8c8212e9e2c8..2c6940e037cd 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix
+@@ -340,9 +340,7 @@ stdenv.mkDerivation rec {
+       `tor-browser-bundle` needs for the bundling using a much simpler patch. See the
+       longDescription and expression of the `firefoxPackages.tor-browser` package for more info.
+     '';
+-    homepage = https://torproject.org/;
+-    license = licenses.free;
+-    platforms = [ "x86_64-linux" ];
++    inherit (tor-browser-unwrapped.meta) homepage platforms license;
+     hydraPlatforms = [ ];
+     maintainers = with maintainers; [ joachifm ];
    };
- 
