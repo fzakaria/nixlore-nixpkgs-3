@@ -1,37 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Issue 61250 coreutils disable test on musl
-Date: Mon, 13 May 2019 21:28:59 +0000
-Message-ID: <61471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coreutils: Refactor test patching.
+Date: Mon, 13 May 2019 21:29:00 +0000
+Message-ID: <61471.patch.eb149b0262e5@nixpkgs.nixlore.dev>
+In-Reply-To: <61471@nixpkgs.nixlore.dev>
+References: <61471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61471/commits/eb149b0262e557a7ee962c9d91cc696700eb27c7
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/pull/61250#issuecomment-491642024
-
-CC @matthewbauer @tobim
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+So that more patches can easily be added and commented.
 ---
+ pkgs/tools/misc/coreutils/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61471
-base-commit: 07ce48cc3a1c6551a754ad487d2d9a90361530e5
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index c80bb64d0bbd..d9dc1949845f 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -54,10 +54,12 @@ stdenv.mkDerivation rec {
+     for f in gnulib-tests/{test-chown.c,test-fchownat.c,test-lchown.c}; do
+       echo "int main() { return 77; }" > "$f"
+     done
+-  '' + optionalString (stdenv.hostPlatform.libc == "musl") ''
+-    echo "int main() { return 77; }" > gnulib-tests/test-parse-datetime.c
+-    echo "int main() { return 77; }" > gnulib-tests/test-getlogin.c
+-  '';
++  '' + optionalString (stdenv.hostPlatform.libc == "musl") (lib.concatStringsSep "\n" [
++    ''
++      echo "int main() { return 77; }" > gnulib-tests/test-parse-datetime.c
++      echo "int main() { return 77; }" > gnulib-tests/test-getlogin.c
++    ''
++  ]);
+ 
+   outputs = [ "out" "info" ];
+ 
