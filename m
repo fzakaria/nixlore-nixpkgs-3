@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gitFastExport: (old) -> v190107
-Date: Mon, 13 May 2019 07:04:15 +0000
-Message-ID: <60653.c491700815@nixpkgs.nixlore.dev>
-In-Reply-To: <60653@nixpkgs.nixlore.dev>
-References: <60653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfstools: build pfsalign (fix #60843)
+Date: Mon, 13 May 2019 07:14:04 +0000
+Message-ID: <61050.c491703246@nixpkgs.nixlore.dev>
+In-Reply-To: <61050@nixpkgs.nixlore.dev>
+References: <61050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60653#issuecomment-491700815
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61050#issuecomment-491703246
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitAndTools.gitFastExport
+Thanks for this review. I have updated the PR.
