@@ -1,80 +1,158 @@
 From: "Florian Peter" <florian.peter@gmx.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] thrift: re-add compatibility 0.10
-Date: Mon, 13 May 2019 07:55:37 +0000
-Message-ID: <61438.patch.53a4c3511bd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] scylladb: init at 3.0.5
+Date: Mon, 13 May 2019 07:55:38 +0000
+Message-ID: <61438.patch.72330fc275a7@nixpkgs.nixlore.dev>
 In-Reply-To: <61438@nixpkgs.nixlore.dev>
 References: <61438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438/commits/53a4c3511bd7ca0bb902a8014b171601e231dee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438/commits/72330fc275a7d0a5ad88d7c516e7aed22b1eeb9d
 X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/thrift/0.10.nix | 39 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 +++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/libraries/thrift/0.10.nix
+ pkgs/servers/scylladb/default.nix             | 96 +++++++++++++++++++
+ .../seastar-configure-script-paths.patch      | 13 +++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 3 files changed, 113 insertions(+)
+ create mode 100644 pkgs/servers/scylladb/default.nix
+ create mode 100644 pkgs/servers/scylladb/seastar-configure-script-paths.patch
 
-diff --git a/pkgs/development/libraries/thrift/0.10.nix b/pkgs/development/libraries/thrift/0.10.nix
+diff --git a/pkgs/servers/scylladb/default.nix b/pkgs/servers/scylladb/default.nix
 new file mode 100644
-index 000000000000..d626673a227a
+index 000000000000..1a168608bec2
 --- /dev/null
-+++ b/pkgs/development/libraries/thrift/0.10.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, boost, zlib, libevent, openssl, python, pkgconfig, bison
-+, flex, twisted
++++ b/pkgs/servers/scylladb/default.nix
+@@ -0,0 +1,96 @@
++{
++  stdenv,
++  fetchgit,
++  python3Packages,
++  pkgconfig,
++  gcc8Stdenv,
++  boost,
++  git,
++  systemd,
++  gnutls,
++  cmake,
++  makeWrapper,
++  ninja,
++  ragel,
++  hwloc,
++  jsoncpp,
++  antlr3,
++  numactl,
++  protobuf,
++  cryptopp,
++  libxfs,
++  libyamlcpp,
++  libsystemtap,
++  lksctp-tools,
++  lz4,
++  libxml2,
++  zlib,
++  libpciaccess,
++  snappy,
++  libtool,
++  thrift
 +}:
++gcc8Stdenv.mkDerivation rec {
++  pname = "scylladb";
++  version = "3.0.5";
 +
-+stdenv.mkDerivation rec {
-+  pname = "thrift";
-+  version = "0.10.0";
-+
-+  src = fetchurl {
-+    url = "https://archive.apache.org/dist/thrift/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "02x1xw0l669idkn6xww39j60kqxzcbmim4mvpb5h9nz8wqnx1292";
++  src = fetchgit {
++    url = "https://github.com/scylladb/scylla.git";
++    rev = "403f66ecad6bc773712c69c4a80ebd172eb48b13";
++    sha256 = "14mg0kzpkrxvwqyiy19ndy4rsc7s5gnv2gwd3xdwm1lx1ln8ywsi";
++    fetchSubmodules = true;
 +  };
 +
-+  #enableParallelBuilding = true; problems on hydra
++  patches = [ ./seastar-configure-script-paths.patch ];
 +
-+  # Workaround to make the python wrapper not drop this package:
-+  # pythonFull.buildEnv.override { extraLibs = [ thrift ]; }
-+  pythonPath = [];
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [
-+    boost zlib libevent openssl python bison flex twisted
++  nativeBuildInputs = [
++   pkgconfig
++   cmake
++   makeWrapper
++   ninja
 +  ];
 +
-+  preConfigure = "export PY_PREFIX=$out";
++  buildInputs = [
++   antlr3
++   python3Packages.pyparsing
++   boost
++   git
++   systemd
++   gnutls
++   ragel
++   jsoncpp
++   numactl
++   protobuf
++   cryptopp
++   libxfs
++   libyamlcpp
++   libsystemtap
++   lksctp-tools
++   lz4
++   libxml2
++   zlib
++   libpciaccess
++   snappy
++   libtool
++   thrift
++  ];
 +
-+  # TODO: package boost-test, so we can run the test suite. (Currently it fails
-+  # to find libboost_unit_test_framework.a.)
-+  configureFlags = [ "--enable-tests=no" ];
-+  doCheck = false;
++  postPatch = ''
++    patchShebangs ./configure.py
++  '';
 +
++  configurePhase = ''
++    ./configure.py --mode=release
++  '';
++  installPhase = ''
++    mkdir $out
++    cp -r * $out/
++  '';
 +  meta = with stdenv.lib; {
-+    description = "Library for scalable cross-language services";
-+    homepage = "http://thrift.apache.org/";
-+    license = licenses.asl20;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = [ maintainers.bjornfor ];
++    description = "NoSQL data store using the seastar framework, compatible with Apache Cassandra";
++    homepage = "https://scylladb.com";
++    license = licenses.agpl3;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.farlion ];
 +  };
 +}
+diff --git a/pkgs/servers/scylladb/seastar-configure-script-paths.patch b/pkgs/servers/scylladb/seastar-configure-script-paths.patch
+new file mode 100644
+index 000000000000..19c5c8161296
+--- /dev/null
++++ b/pkgs/servers/scylladb/seastar-configure-script-paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/seastar/configure.py b/seastar/configure.py
++index 62d9c204..f6520635 100755
++--- a/seastar/configure.py
+++++ b/seastar/configure.py
++@@ -924,7 +924,7 @@ with open(buildfile, 'w') as f:
++             command = ragel -G2 -o $out $in && sed -i -e '1h;2,$$H;$$!d;g' -re 's/static const char _nfa[^;]*;//g' $out
++             description = RAGEL $out
++         rule gen
++-            command = /bin/echo -e $text > $out
+++            command = echo -e $text > $out
++             description = GEN $out
++         rule swagger
++             command = json/json2code.py -f $in -o $out
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 596b4cbfefde..b8f281310d0b 100644
+index b8f281310d0b..f1d31a4ebbb1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13657,6 +13657,10 @@ in
-     inherit (pythonPackages) twisted;
-   };
+@@ -24142,6 +24142,10 @@ in
  
-+  thrift-0_10 = callPackage ../development/libraries/thrift/0.10.nix {
-+    inherit (pythonPackages) twisted;
-+  };
+   sct = callPackage ../tools/X11/sct {};
+ 
++  scylladb = callPackage ../servers/scylladb {
++   thrift = thrift-0_10;
++   };
 +
-   tidyp = callPackage ../development/libraries/tidyp { };
+   seafile-shared = callPackage ../misc/seafile-shared { };
  
-   tinyxml = tinyxml2;
+   serviio = callPackage ../servers/serviio {};
