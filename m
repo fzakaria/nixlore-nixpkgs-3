@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kernel config: use PREEMPT_VOLUNTARY
-Date: Mon, 13 May 2019 21:55:30 +0000
-Message-ID: <61162.c492001642@nixpkgs.nixlore.dev>
-In-Reply-To: <61162@nixpkgs.nixlore.dev>
-References: <61162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.03] Backport GDM PAM fix (cherry-picked from master)
+Date: Mon, 13 May 2019 22:02:10 +0000
+Message-ID: <61450.c492003542@nixpkgs.nixlore.dev>
+In-Reply-To: <61450@nixpkgs.nixlore.dev>
+References: <61450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61162#issuecomment-492001642
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61450#issuecomment-492003542
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @thoughtpolice who seems to be the only maintainer listed for the kernel, @NeQuissimus who does a lot of kernel stuff
+I think I can vm test it identically and see if there's no issues.
