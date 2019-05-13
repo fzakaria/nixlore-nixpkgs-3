@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 0.11.5 -> 0.11.6
-Date: Mon, 13 May 2019 22:23:18 +0000
-Message-ID: <61390.merged.1557786198@nixpkgs.nixlore.dev>
-In-Reply-To: <61390@nixpkgs.nixlore.dev>
-References: <61390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr: fix cross-compilation
+Date: Mon, 13 May 2019 22:36:57 +0000
+Message-ID: <61245.c492011980@nixpkgs.nixlore.dev>
+In-Reply-To: <61245@nixpkgs.nixlore.dev>
+References: <61245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61390
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-492011980
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeea224fa219ac181d4af4788517ee0837748d6e.
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.openexr
