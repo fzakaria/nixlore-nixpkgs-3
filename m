@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Mon, 13 May 2019 00:45:38 +0000
-Message-ID: <61202.c491643486@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infra-arcana: init at unstable-2019-04-22
+Date: Mon, 13 May 2019 00:56:22 +0000
+Message-ID: <61360.rc283164428@nixpkgs.nixlore.dev>
+In-Reply-To: <61360.patch.9b7532a79bdb@nixpkgs.nixlore.dev>
+References: <61360@nixpkgs.nixlore.dev> <61360.patch.9b7532a79bdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491643486
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61360#discussion_r283164428
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra @fridh @peti Does this all seem reasonable? I think it can simplify a lot of glibc special casing in Nixpkgs (https://github.com/NixOS/nixpkgs/search?q=glibclocales&unscoped_q=glibclocales).
+> diff --git a/pkgs/games/infra-arcana/default.nix b/pkgs/games/infra-arcana/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    i=0; for s in 16 32 48 64 128 256; do
+> +      iconPath=$out/share/icons/hicolor/$s"x"$s/apps
+> +      mkdir -p $iconPath
+> +      gm convert -transparent white ../icon/icon.ico\[$i\] \
+> +        $iconPath/infra-arcana.png
+> +      i=$((i+1))
+> +    done
+> +
+
+it looks like this package need missing dependency hicolor-icon-theme .
