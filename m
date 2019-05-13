@@ -1,15 +1,23 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k2pdfopt: patch custom leptonica with security fixes
-Date: Mon, 13 May 2019 21:13:29 +0000
-Message-ID: <61302.merged.1557782009@nixpkgs.nixlore.dev>
-In-Reply-To: <61302@nixpkgs.nixlore.dev>
-References: <61302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] py-radix: init at version 0.10.0
+Date: Mon, 13 May 2019 21:14:59 +0000
+Message-ID: <61251.r236922970@nixpkgs.nixlore.dev>
+In-Reply-To: <61251@nixpkgs.nixlore.dev>
+References: <61251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61251#pullrequestreview-236922970
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6722aafe7f6c2be15a8eec1fb5322b33b27c6fc4.
+Approved.
+
+Result of `nix-review pr 61251` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- python27Packages.py-radix
+  - python37Packages.py-radix
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
