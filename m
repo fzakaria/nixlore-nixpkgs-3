@@ -1,50 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] jbig2dec: 0.14 -> 0.16 (match gs27)
-Date: Mon, 13 May 2019 20:51:04 +0000
-Message-ID: <61469.patch.5b943aeaebdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] dvisvgm: kludge LDFLAGS to fix build :/
+Date: Mon, 13 May 2019 20:51:05 +0000
+Message-ID: <61469.patch.a80889798e4c@nixpkgs.nixlore.dev>
 In-Reply-To: <61469@nixpkgs.nixlore.dev>
 References: <61469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61469/commits/5b943aeaebdce936c3af3b0fa72f6b859772bc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61469/commits/a80889798e4c7146e95e5a861d300ca6894692b3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jbig2dec/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
-index 340be3510f79..0536b46750a9 100644
---- a/pkgs/development/libraries/jbig2dec/default.nix
-+++ b/pkgs/development/libraries/jbig2dec/default.nix
-@@ -1,20 +1,22 @@
--{ stdenv, fetchurl, python }:
-+{ stdenv, fetchurl, python, autoreconfHook }:
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 304699fdf02e..7444ffc940a4 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -257,7 +257,9 @@ dvisvgm = stdenv.mkDerivation {
+   preConfigure = "cd texk/dvisvgm";
  
- stdenv.mkDerivation rec {
-   pname = "jbig2dec";
--  version = "0.14";
-+  version = "0.16";
- 
-   src = fetchurl {
--    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs922/${pname}-${version}.tar.gz";
--    sha256 = "0k01hp0q4275fj4rbr1gy64svfraw5w7wvwl08yjhvsnpb1rid11";
-+    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs927/${pname}-${version}.tar.gz";
-+    sha256 = "00h61y7bh3z6mqfzxyb318gyh0f8jwarg4hvlrm83rqps8avzxm4";
-   };
- 
-   postPatch = ''
-     patchShebangs test_jbig2dec.py
-   '';
- 
-+  nativeBuildInputs = [ autoreconfHook ];
+   configureFlags = common.configureFlags
+-    ++ [ "--with-system-kpathsea" "--with-system-libgs" ];
++    ++ [ "--with-system-kpathsea" /* "--enable-bundled-libs" "--enable-static=no"*/ /*"--with-gs=yes" "--with-system-libgs" "--disable-debug"*/ ];
 +
-   checkInputs = [ python ];
--  # doCheck = false; # fails 1 of 4 tests
-+  doCheck = true;
++  NIX_CFLAGS_LINK = [ "-ldl" "-lgs" ];
  
-   meta = {
-     homepage = https://www.jbig2dec.com/;
+   enableParallelBuilding = true;
+ };
