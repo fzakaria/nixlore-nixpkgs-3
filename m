@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.0-rc4 -> 0.8.0-rc5
-Date: Mon, 13 May 2019 08:50:23 +0000
-Message-ID: <61234.c491734712@nixpkgs.nixlore.dev>
-In-Reply-To: <61234@nixpkgs.nixlore.dev>
-References: <61234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: fix musl cross compilation
+Date: Mon, 13 May 2019 09:04:55 +0000
+Message-ID: <61250.c491739791@nixpkgs.nixlore.dev>
+In-Reply-To: <61250@nixpkgs.nixlore.dev>
+References: <61250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61234#issuecomment-491734712
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61250#issuecomment-491739791
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to 19.03: 90be3405d9266cf5b76fbf428532be1c23bb7342
+I ran your command on 59a733edae6c08ec88d007a0ebcdcdb8f906e3ff (don't think the commits that came afterwards would change anything):
+```
+============================================================================
+Testsuite summary for GNU coreutils 8.31
+============================================================================
+# TOTAL: 332
+# PASS:  297
+# SKIP:  35
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+```
+The test that fails for you does not show up at all for me.
