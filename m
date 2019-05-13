@@ -1,15 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix Kitty wrapper on MacOS
-Date: Mon, 13 May 2019 14:31:26 +0000
-Message-ID: <61369.c491847149@nixpkgs.nixlore.dev>
-In-Reply-To: <61369@nixpkgs.nixlore.dev>
-References: <61369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-bloat: 0.6.3 -> 0.6.4
+Date: Mon, 13 May 2019 14:32:37 +0000
+Message-ID: <61459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61369#issuecomment-491847149
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61459
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvolosatovs Thank you!
+###### Motivation for this change
+
+Update `cargo-bloat` to the latest release.
+https://github.com/RazrFalcon/cargo-bloat/releases/tag/v0.6.4
+
+**I want to add another useful cargo subcommand `cargo-make` into `nixpkgs`.
+Can anyone review #61265, if possible?**
+Thank you!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61459
+base-commit: 73265c19c73311a600894a0d482b2a3da9a323f8
