@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.asyncssh: 1.15.1 -> 1.16.1, fixing build with some caveats around ec25519 support
-Date: Mon, 13 May 2019 18:45:07 +0000
-Message-ID: <60553.closed.1557773107@nixpkgs.nixlore.dev>
-In-Reply-To: <60553@nixpkgs.nixlore.dev>
-References: <60553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: configurable system-wide malloc
+Date: Mon, 13 May 2019 22:42:45 +0000
+Message-ID: <60187.c492013180@nixpkgs.nixlore.dev>
+In-Reply-To: <60187@nixpkgs.nixlore.dev>
+References: <60187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60553
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60187#issuecomment-492013180
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`graphene-hardened` more or less just breaks `nix` for me, making it error out with `out of memory`.
