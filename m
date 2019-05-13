@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nginxModules: update and add nginx modules
-Date: Mon, 13 May 2019 09:15:10 +0000
-Message-ID: <59949.merged.1557738910@nixpkgs.nixlore.dev>
-In-Reply-To: <59949@nixpkgs.nixlore.dev>
-References: <59949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Barco clickshare
+Date: Mon, 13 May 2019 14:42:15 +0000
+Message-ID: <59891.c491851530@nixpkgs.nixlore.dev>
+In-Reply-To: <59891@nixpkgs.nixlore.dev>
+References: <59891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59949
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59891#issuecomment-491851530
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0816c6917336f26ca39ad818df7325c2faca754f.
+Thanks, @flokli, for the review and your suggestions. I updated my branch accordingly. Regarding the group name check, I'm just used to adding lots of assertions to catch any mismatches. I removed it.
+
+I also rebased on current `nixos-unstable` channel and checked the 32bit version.
