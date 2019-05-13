@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] add patchwork
-Date: Mon, 13 May 2019 01:01:30 +0000
-Message-ID: <59111.c491645015@nixpkgs.nixlore.dev>
-In-Reply-To: <59111@nixpkgs.nixlore.dev>
-References: <59111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fprintd: use systemd.packages
+Date: Mon, 13 May 2019 07:30:19 +0000
+Message-ID: <59480.c491707817@nixpkgs.nixlore.dev>
+In-Reply-To: <59480@nixpkgs.nixlore.dev>
+References: <59480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#issuecomment-491645015
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59480#issuecomment-491707817
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When in doubt, [I check the history](https://github.com/NixOS/nixpkgs/commits/master/maintainers/maintainer-list.nix) and try to reason with the general rules.
-
-Here `maintainers: Add thedavidmeister` could be fine, as an example.
-
-Package inits and upgrades have rules that [allows automation](https://github.com/NixOS/ofborg/#automatic-building).
+Going for it :smile:
