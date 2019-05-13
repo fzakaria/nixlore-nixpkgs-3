@@ -1,31 +1,15 @@
-From: "pftbest" <pftbest@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wxPython build fails on staging
-Date: Wed, 08 May 2019 13:19:02 +0000
-Message-ID: <54865.c490482277@nixpkgs.nixlore.dev>
-In-Reply-To: <54865@nixpkgs.nixlore.dev>
-References: <54865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p11-kit: 0.23.14 -> 0.23.15
+Date: Mon, 13 May 2019 21:28:32 +0000
+Message-ID: <54750.merged.1557782912@nixpkgs.nixlore.dev>
+In-Reply-To: <54750@nixpkgs.nixlore.dev>
+References: <54750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54865#issuecomment-490482277
-X-GitHub-Login: pftbest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54750
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to compile wxPython on macos with this overlay
-```nix
-self: super: {
-  python27 = super.python27.override {
-    packageOverrides = pself: psuper: {
-      wxPython = psuper.wxPython.overrideAttrs (old: {
-
-        buildInputs = old.buildInputs ++ [
-          self.pkgs.darwin.apple_sdk.frameworks.Carbon
-          self.pkgs.darwin.apple_sdk.frameworks.Cocoa
-        ];
-
-      });
-    };
-  };
-}
-```
+Merged into staging as c739b09d85d0dab23a9d6ffaef2ec525c28e7086.
