@@ -1,24 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] simgrid: 3.21 -> 3.22.2
-Date: Mon, 13 May 2019 20:05:42 +0000
-Message-ID: <61462.rc283513378@nixpkgs.nixlore.dev>
-In-Reply-To: <61462.rc283463016@nixpkgs.nixlore.dev>
-References: <61462@nixpkgs.nixlore.dev> <61462.rc283463016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: 5.0.0 -> 5.1.0
+Date: Mon, 13 May 2019 20:07:44 +0000
+Message-ID: <61252.c491966886@nixpkgs.nixlore.dev>
+In-Reply-To: <61252@nixpkgs.nixlore.dev>
+References: <61252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61462#discussion_r283513378
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61252#issuecomment-491966886
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-> @@ -87,6 +86,7 @@ stdenv.mkDerivation rec {
->    checkPhase = ''
->      runHook preCheck
->  
-> +    make tests -j $NIX_BUILD_CORES
+My own tests and the NixOS VM tests (I ran `networking.{networkd,scripted}` and a few others) look fine, I'll merge it tomorrow if there are no objections.
 
-Took me a while but I solved it using those two resources:
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-- https://gitlab.kitware.com/cmake/community/wikis/doc/ctest/Testing-With-CTest
+cc @dtzWill: FYI, since you did the last update, but you don't have to test it (I assume you're already busy enough with other stuff).
