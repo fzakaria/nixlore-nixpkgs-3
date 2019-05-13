@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Mon, 13 May 2019 19:15:54 +0000
-Message-ID: <61366.rc283495113@nixpkgs.nixlore.dev>
-In-Reply-To: <61366.patch.e645c763b474@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev> <61366.patch.e645c763b474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: 14945 -> 15031
+Date: Mon, 13 May 2019 19:28:18 +0000
+Message-ID: <61327.c491954293@nixpkgs.nixlore.dev>
+In-Reply-To: <61327@nixpkgs.nixlore.dev>
+References: <61327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283495113
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61327#issuecomment-491954293
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
-> @@ -0,0 +1,235 @@
-> [...]
-> +  postFixup = ''
-> +    # debuging
-> +    unset LD_LIBRARY_PATH
-> +    searchForUnresolvedDLL $out
-> +    searchHardCodedPaths -a $out
-> +  '';
-> +
-> +  #enableParallelBuilding = false;
+(WFM non-nixos linux x86_64.)
 
-needed?
+Wonder if there's any interest in a from-source josm package? Because it builds quite easily as an ant project.
