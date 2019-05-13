@@ -1,35 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.bcc: use llvm 7.x
-Date: Mon, 13 May 2019 22:20:16 +0000
-Message-ID: <61474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.bcc: use llvm 7.x
+Date: Mon, 13 May 2019 22:20:17 +0000
+Message-ID: <61474.patch.2033835b5f08@nixpkgs.nixlore.dev>
+In-Reply-To: <61474@nixpkgs.nixlore.dev>
+References: <61474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61474/commits/2033835b5f08edfd08f8e5d92837e79bc6ad675c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes a number of the tools on aarch64.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61474
-base-commit: cdec6217d98bea9fbf8d88a1f9175ae09e332b8a
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d9284ef0480..9d1415a50996 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14786,6 +14786,7 @@ in
+ 
+     bcc = callPackage ../os-specific/linux/bcc {
+       python = python3;
++      llvmPackages = llvmPackages_7;
+     };
+ 
+     bpftrace = callPackage ../os-specific/linux/bpftrace { };
