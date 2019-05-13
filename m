@@ -1,37 +1,24 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "mpoquet" <mpoquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iwd: 0.17 -> 0.18
-Date: Mon, 13 May 2019 21:31:49 +0000
-Message-ID: <61472.patch.7bff53a8bc55@nixpkgs.nixlore.dev>
-In-Reply-To: <61472@nixpkgs.nixlore.dev>
-References: <61472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simgrid: 3.21 -> 3.22.2
+Date: Mon, 13 May 2019 21:34:19 +0000
+Message-ID: <61462.rc283546775@nixpkgs.nixlore.dev>
+In-Reply-To: <61462.rc283463016@nixpkgs.nixlore.dev>
+References: <61462@nixpkgs.nixlore.dev> <61462.rc283463016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61472/commits/7bff53a8bc55cc9fb88f05488a25d3c8ab421f94
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61462#discussion_r283546775
+X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iwd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
+> @@ -87,6 +86,7 @@ stdenv.mkDerivation rec {
+>    checkPhase = ''
+>      runHook preCheck
+>  
+> +    make tests -j $NIX_BUILD_CORES
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 1f8f8c902729..1ba463d1e9a6 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -3,12 +3,12 @@
- stdenv.mkDerivation rec {
-   pname = "iwd";
- 
--  version = "0.17";
-+  version = "0.18";
- 
-   src = fetchgit {
-     url = https://git.kernel.org/pub/scm/network/wireless/iwd.git;
-     rev = version;
--    sha256 = "1bqkzl03qvzfq5hqd9nsfc98k0iyz864nzcrnbf3fr0n9wnzqffz";
-+    sha256 = "19scrkdyfj92cycirm22in1jf6rb77sy419gki4m9j8zdyapcqm9";
-   };
- 
-   nativeBuildInputs = [
+I tried ([patch](https://pastebin.com/qSJaTT90)) to set `CTEST_CUSTOM_TESTS_IGNORE` (and friends: `CTEST_CUSTOM_MEMCHECK_IGNORE`, `CTEST_CUSTOM_COVERAGE_EXCLUDE`) via `cmakeFlags` but this is ignored by the default `checkPhase`: It runs the test and fails.
+
+I could generate a `CTestCustom.cmake` in the build tree but I'm not convinced this is the way to go. I feel like it would add more complexity than redefining `checkPhase`.
