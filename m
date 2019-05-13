@@ -1,15 +1,22 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix Kitty wrapper on MacOS
-Date: Mon, 13 May 2019 08:17:44 +0000
-Message-ID: <61369.c491722633@nixpkgs.nixlore.dev>
-In-Reply-To: <61369@nixpkgs.nixlore.dev>
-References: <61369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell-hist: init at 0.1.0
+Date: Mon, 13 May 2019 08:27:18 +0000
+Message-ID: <61373.rc283235083@nixpkgs.nixlore.dev>
+In-Reply-To: <61373.rc283195563@nixpkgs.nixlore.dev>
+References: <61373@nixpkgs.nixlore.dev> <61373.rc283195563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61369#issuecomment-491722633
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61373#discussion_r283235083
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl
+> diff --git a/pkgs/tools/misc/shell-hist/default.nix b/pkgs/tools/misc/shell-hist/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchFromGitHub, rustPlatform }:
+> +
+> +rustPlatform.buildRustPackage {
+> +  name = "shell-hist";
+
+Cool, done! :slightly_smiling_face:
