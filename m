@@ -1,33 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.WakaTime.vscode-wakatime: 2.0.9 -> 2.1.0
-Date: Mon, 13 May 2019 01:13:34 +0000
-Message-ID: <61412.patch.fd894b386811@nixpkgs.nixlore.dev>
-In-Reply-To: <61412@nixpkgs.nixlore.dev>
-References: <61412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.22.1 -> 0.23.0
+Date: Mon, 13 May 2019 01:13:40 +0000
+Message-ID: <61413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61412/commits/fd894b3868111ad0dee659dd0ac07bfd7b254f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61413
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/wakatime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
-index f4c8ca8647d9..034866d5b2fa 100644
---- a/pkgs/misc/vscode-extensions/wakatime/default.nix
-+++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
-@@ -8,8 +8,8 @@ in
-     mktplcRef = {
-       name = "vscode-wakatime";
-       publisher = "WakaTime";
--      version = "2.0.9";
--      sha256 = "0fbliim80ydq90c606jhl79fdcmmpb9fs402mvy3g9zmjixspnpb";
-+      version = "2.1.0";
-+      sha256 = "0a23l8vaj0yghfh9lbi453vjghaxgjmphfjy2s4lgrvq38j4bv9n";
-     };
- 
-     postPatch = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61413
+base-commit: a459734c253681eb3145d800514cf6a4efc88edb
