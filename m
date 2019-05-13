@@ -1,27 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infra-arcana: init at unstable-2019-04-22
-Date: Mon, 13 May 2019 00:56:22 +0000
-Message-ID: <61360.rc283164428@nixpkgs.nixlore.dev>
-In-Reply-To: <61360.patch.9b7532a79bdb@nixpkgs.nixlore.dev>
-References: <61360@nixpkgs.nixlore.dev> <61360.patch.9b7532a79bdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.av: 6.1.2 -> 6.2.0
+Date: Mon, 13 May 2019 00:57:23 +0000
+Message-ID: <61361.merged.1557709043@nixpkgs.nixlore.dev>
+In-Reply-To: <61361@nixpkgs.nixlore.dev>
+References: <61361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61360#discussion_r283164428
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61361
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/infra-arcana/default.nix b/pkgs/games/infra-arcana/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    i=0; for s in 16 32 48 64 128 256; do
-> +      iconPath=$out/share/icons/hicolor/$s"x"$s/apps
-> +      mkdir -p $iconPath
-> +      gm convert -transparent white ../icon/icon.ico\[$i\] \
-> +        $iconPath/infra-arcana.png
-> +      i=$((i+1))
-> +    done
-> +
-
-it looks like this package need missing dependency hicolor-icon-theme .
+Merged into master as 0da7b54a2a1a4da4b9b60f58f2a8ba6ceb073bab.
