@@ -1,29 +1,37 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infra-arcana: init at unstable-2019-04-22
-Date: Mon, 13 May 2019 01:21:03 +0000
-Message-ID: <61360.rc283166212@nixpkgs.nixlore.dev>
-In-Reply-To: <61360.rc283136779@nixpkgs.nixlore.dev>
-References: <61360@nixpkgs.nixlore.dev> <61360.rc283136779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: cleanup
+Date: Mon, 13 May 2019 01:21:19 +0000
+Message-ID: <61415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61360#discussion_r283166212
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61415
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/infra-arcana/release-date.patch b/pkgs/games/infra-arcana/release-date.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> + 
-> + const std::string version_str = "v19.2";
-> + 
-> +-const std::string date_str = __DATE__;
-> ++const std::string date_str = "Nov 6 2017";
-> + 
-> + const std::string tiles_img_name = "res/images/gfx_16x24.png";
-> + const std::string logo_img_name = "res/images/main_menu_logo.png";
+the call to fixCmakeFiles looks useless and just pollutes git status when developing
+on wireshark.
+I also removed an old variable that generated a warning.
 
-Fair enough. Updated to use `substituteInPlace`.
+###### Motivation for this change
 
-The only place the date is shown is on the main menu alongside the version number, so I think it makes more sense to use the release date rather than 0.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61415
+base-commit: 0da7b54a2a1a4da4b9b60f58f2a8ba6ceb073bab
