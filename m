@@ -1,30 +1,26 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] py-radix: init at version 0.10.0
-Date: Mon, 13 May 2019 20:20:18 +0000
-Message-ID: <61251.rc283518972@nixpkgs.nixlore.dev>
-In-Reply-To: <61251.patch.70d4f8bab786@nixpkgs.nixlore.dev>
-References: <61251@nixpkgs.nixlore.dev> <61251.patch.70d4f8bab786@nixpkgs.nixlore.dev>
+Subject: nheko (qt app) doesn't launch under Wayland
+Date: Mon, 13 May 2019 20:21:53 +0000
+Message-ID: <61467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61251#discussion_r283518972
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61467
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-radix/default.nix b/pkgs/development/python-modules/py-radix/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "py-radix";
-> +  version = "v0.10.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mjschultz";
-> +    repo = "py-radix";
-> +    rev = version;
+## Issue description
+`nheko` doesn't launch under a Sway session.
 
-```suggestion
-    rev = "v${version}";
-```
-With the correct version defined above
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61467
