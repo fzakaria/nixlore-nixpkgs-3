@@ -1,33 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pygame: 1.9.5 -> 1.9.6
-Date: Mon, 13 May 2019 10:03:31 +0000
-Message-ID: <61389.r236583551@nixpkgs.nixlore.dev>
-In-Reply-To: <61389@nixpkgs.nixlore.dev>
-References: <61389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] miniupnpc_2: 2.1 -> 2.1.20190408, miniupnpd: 2.1 -> 2.1.20190502
+Date: Mon, 13 May 2019 10:10:02 +0000
+Message-ID: <61363.c491761518@nixpkgs.nixlore.dev>
+In-Reply-To: <61363@nixpkgs.nixlore.dev>
+References: <61363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61389#pullrequestreview-236583551
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61363#issuecomment-491761518
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Result of `nix-review pr 61389` [1](https://github.com/Mic92/nix-review)
-
-  6 package were build:
-- _20kly
-  - endgame-singularity
-  - frescobaldi
-  - impressive
-  - python27Packages.pygame
-  - python37Packages.pygame
-
-**but**
-```shell
-$ ./results/_20kly/bin/lightyears --version
-
-Pygame does not appear to be installed.
-Please install the latest version from http://www.pygame.org/
-```
+I'm basing it off the official website http://miniupnp.free.fr/ on the download page. Unless the website were to explicitly state github is the official source I would continue to use the main website as the most up to date source I guess... but yes I agree it is odd the github page doesn't have that release.
