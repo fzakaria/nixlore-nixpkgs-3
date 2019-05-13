@@ -1,31 +1,27 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.bcc: use llvm 7.x
-Date: Mon, 13 May 2019 22:20:17 +0000
-Message-ID: <61474.patch.2033835b5f08@nixpkgs.nixlore.dev>
-In-Reply-To: <61474@nixpkgs.nixlore.dev>
-References: <61474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 0.11.5 -> 0.11.6
+Date: Mon, 13 May 2019 22:22:51 +0000
+Message-ID: <61390.r236948127@nixpkgs.nixlore.dev>
+In-Reply-To: <61390@nixpkgs.nixlore.dev>
+References: <61390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61474/commits/2033835b5f08edfd08f8e5d92837e79bc6ad675c
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61390#pullrequestreview-236948127
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a number of the tools on aarch64.
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d9284ef0480..9d1415a50996 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14786,6 +14786,7 @@ in
- 
-     bcc = callPackage ../os-specific/linux/bcc {
-       python = python3;
-+      llvmPackages = llvmPackages_7;
-     };
- 
-     bpftrace = callPackage ../os-specific/linux/bpftrace { };
+Result of `nix-review pr 61390` [1](https://github.com/Mic92/nix-review)
+
+  6 package were build:
+- php71Packages-unit.phpstan (php72Packages-unit.phpstan ,php72Packages.phpstan)
+  - php71Packages.phpstan (php72Packages-unit.phpstan ,php72Packages.phpstan)
+  - phpPackages-unit.phpstan (php72Packages-unit.phpstan ,php72Packages.phpstan)
+  - phpPackages.phpstan (php72Packages-unit.phpstan ,php72Packages.phpstan)
+  - php73Packages-unit.phpstan (php72Packages-unit.phpstan ,php72Packages.phpstan)
+  - php73Packages.phpstan (php72Packages-unit.phpstan ,php72Packages.phpstan)
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
