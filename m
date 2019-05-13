@@ -1,71 +1,41 @@
-From: "Stefano Mazzucco" <stefano@curso.re>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awesome: add optional gtk3 support
-Date: Mon, 13 May 2019 20:02:43 +0000
-Message-ID: <61465.patch.648cbeb36aa1@nixpkgs.nixlore.dev>
-In-Reply-To: <61465@nixpkgs.nixlore.dev>
-References: <61465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] phpPackages: add php packages
+Date: Mon, 13 May 2019 20:04:08 +0000
+Message-ID: <61466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61465/commits/648cbeb36aa16a89e99fdea9a5db70debcd611b9
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add optional gtk3 support to Awesome so that the `beautiful.gtk` module can be
-used.
+###### Motivation for this change
+Add php pakages:
+- pinba 1.1.1 (user for realtime monitoring)
+- event 2.5.0
+- protobuf 3.7.1
 
-The `beautiful.gtk` uses `lgi` to obtain Gtk via gobject-introspect:
+cc @etu
 
-    return require('lgi').Gtk
+Who can help build a package? - https://github.com/badoo/pinba2 - Pinba is a statistics server using MySQL as an interface.
 
-Since the current build does not include the typelib files needed, the above
-call fails.
+###### Things done
 
-It turns out that both `gtk3` and `atk` (Accessibility toolkit) are needed, so
-this commit adds them as optional build inputs.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Setting `gtk3Support` to `true` e.g. in an overlay will make `beautiful.gtk`
-work at the cost of an increased closure size (currently 99.6M vs 223.4M).
-
-Fixes https://github.com/NixOS/nixpkgs/issues/60538
 ---
- pkgs/applications/window-managers/awesome/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-index bbe514144a1a..2a8255c7a8bb 100644
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ b/pkgs/applications/window-managers/awesome/default.nix
-@@ -5,8 +5,12 @@
- , xmlto, docbook_xml_dtd_45, docbook_xsl, findXMLCatalogs
- , libxkbcommon, xcbutilxrm, hicolor-icon-theme
- , asciidoctor
-+, gtk3Support ? false, gtk3 ? null
- }:
- 
-+# needed for beautiful.gtk to work
-+assert gtk3Support -> gtk3 != null;
-+
- with luaPackages; stdenv.mkDerivation rec {
-   name = "awesome-${version}";
-   version = "4.3";
-@@ -36,7 +40,8 @@ with luaPackages; stdenv.mkDerivation rec {
-                   xorg.libXau xorg.libXdmcp xorg.libxcb xorg.libxshmfence
-                   xorg.xcbutil xorg.xcbutilimage xorg.xcbutilkeysyms
-                   xorg.xcbutilrenderutil xorg.xcbutilwm libxkbcommon
--                  xcbutilxrm ];
-+                  xcbutilxrm ]
-+                  ++ stdenv.lib.optional gtk3Support gtk3;
- 
-   #cmakeFlags = "-DGENERATE_MANPAGES=ON";
-   cmakeFlags = "-DOVERRIDE_VERSION=${version}";
-@@ -48,7 +53,7 @@ with luaPackages; stdenv.mkDerivation rec {
-   LUA_PATH  = "${lgi}/share/lua/${lua.luaversion}/?.lua;;";
- 
-   postInstall = ''
--    # Don't use wrapProgram or or the wrapper will duplicate the --search
-+    # Don't use wrapProgram or the wrapper will duplicate the --search
-     # arguments every restart
-     mv "$out/bin/awesome" "$out/bin/.awesome-wrapped"
-     makeWrapper "$out/bin/.awesome-wrapped" "$out/bin/awesome" \
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61466
+base-commit: 9d200707bad9e8494c36e9b1c6d184fc80fe3ec9
