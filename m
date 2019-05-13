@@ -1,34 +1,50 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] tor-browser-bundle: inherit meta
-Date: Mon, 13 May 2019 06:52:29 +0000
-Message-ID: <61436.patch.30abdb8e38fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] tor-browser-bundle-bin: 8.0.8 -> 8.0.9
+Date: Mon, 13 May 2019 06:52:30 +0000
+Message-ID: <61436.patch.3c5ddf363a43@nixpkgs.nixlore.dev>
 In-Reply-To: <61436@nixpkgs.nixlore.dev>
 References: <61436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61436/commits/30abdb8e38fd96714d1156047cd229398b5aa196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61436/commits/3c5ddf363a43974a9519b3acd72dba6262a3e41f
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e975d058cd310d71fdc2b1108a532d1d073f06f9)
+(cherry picked from commit 501c2c28a453b5d1732c92ea6b5d1f75d8878092)
 ---
- .../networking/browsers/tor-browser-bundle/default.nix        | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix
-index 8c8212e9e2c8..2c6940e037cd 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix
-@@ -340,9 +340,7 @@ stdenv.mkDerivation rec {
-       `tor-browser-bundle` needs for the bundling using a much simpler patch. See the
-       longDescription and expression of the `firefoxPackages.tor-browser` package for more info.
-     '';
--    homepage = https://torproject.org/;
--    license = licenses.free;
--    platforms = [ "x86_64-linux" ];
-+    inherit (tor-browser-unwrapped.meta) homepage platforms license;
-     hydraPlatforms = [ ];
-     maintainers = with maintainers; [ joachifm ];
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index f37677b05213..03bfbcb25cb4 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -89,7 +89,7 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+ 
+   # Upstream source
+-  version = "8.0.8";
++  version = "8.0.9";
+ 
+   lang = "en-US";
+ 
+@@ -99,7 +99,7 @@ let
+         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+       ];
+-      sha256 = "14ckbhfiyv01cxnd98iihfz7xvrgcd5k4j7pn9ag4a6xb2l80sxi";
++      sha256 = "0w11rnxpdql81gk618bmyrzl7q9ndyr5zps3cr9l331yhswq0sbc";
+     };
+ 
+     "i686-linux" = fetchurl {
+@@ -107,7 +107,7 @@ let
+         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+       ];
+-      sha256 = "0g9sd104b6xnbl2j3gbq1ga6j2h0x3jccays0gpbd235bxpjs39a";
++      sha256 = "02w1i6vi80ks5ch1pm1r426b9ip53fvg9qv9543r2dns4qzaf7zv";
+     };
    };
+ in
