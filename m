@@ -1,17 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for private subversion repositories
-Date: Mon, 13 May 2019 14:21:49 +0000
-Message-ID: <61457.c491843212@nixpkgs.nixlore.dev>
-In-Reply-To: <61457@nixpkgs.nixlore.dev>
-References: <61457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pynac: 0.7.24 -> 0.7.25
+Date: Mon, 13 May 2019 14:27:42 +0000
+Message-ID: <61458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61457#issuecomment-491843212
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61458
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really keen on adding more private repo fetchers because they are a pain-in-the-ass to configure/use. In particular, they don't work very well in conjunction with multi-user builds and the Nix daemon (since the nixbld* users somehow need access to the user's credentials).
+###### Motivation for this change
 
-Adding a `builtins.fetchSubversion` function (similar to `builtins.fetchGit`) would be better, because then fetching is done in the context of the calling user, so there are no issues with access to credentials.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61458
+base-commit: 73265c19c73311a600894a0d482b2a3da9a323f8
