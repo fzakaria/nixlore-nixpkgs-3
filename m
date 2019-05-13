@@ -1,23 +1,15 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-5.4.2 eats unterminated line in command output
-Date: Tue, 26 Mar 2019 13:58:30 +0000
-Message-ID: <30121.c476653673@nixpkgs.nixlore.dev>
-In-Reply-To: <30121@nixpkgs.nixlore.dev>
-References: <30121@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager unable to save OpenVPN settings properly
+Date: Mon, 13 May 2019 10:38:25 +0000
+Message-ID: <30235.c491770304@nixpkgs.nixlore.dev>
+In-Reply-To: <30235@nixpkgs.nixlore.dev>
+References: <30235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30121#issuecomment-476653673
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30235#issuecomment-491770304
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hit this issue, too. It took a lot of my time understanding that zsh's configuration was the problem, not my program.
-
-```
-autoload -U promptinit && promptinit && prompt walters
-```
-the last 'promp walters' is causing it.
-
-It could be fixed by setopt prompt_sp
-If you added this to promptInit after walter I think people (me ?) would be happy :)
+(triage) Is this issue still present in 19.03?
