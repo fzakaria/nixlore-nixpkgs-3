@@ -1,19 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "petrkr" <petrkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: refactor
-Date: Mon, 13 May 2019 12:22:08 +0000
-Message-ID: <60664.c491800072@nixpkgs.nixlore.dev>
-In-Reply-To: <60664@nixpkgs.nixlore.dev>
-References: <60664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Trezor LUKS initrd
+Date: Mon, 13 May 2019 13:17:44 +0000
+Message-ID: <60774.c491818235@nixpkgs.nixlore.dev>
+In-Reply-To: <60774@nixpkgs.nixlore.dev>
+References: <60774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60664#issuecomment-491800072
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60774#issuecomment-491818235
+X-GitHub-Login: petrkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: did the force push after the comment
-
-Force pushed update to 9.0.2. **TODO: I have not thoroughly checked for breakage and at least mkRunline probably needs to be updated to support the new (ip address + port) debug config scheme as opposed to just the port.**
-
-I have also suffixed the `name` attribute with `-bin`, and fixed a typo in headless-01.nix `./nixpkgs` -> `./nixpkgs.nix` from the previous force push. (I should run tests automatically before pushing...)
+Rebased, to latest master, fixed conflict with newest initrd from PR #60372. Also that luksroot will need refactor since it's littlebit messy by that GPG support. For first it makes collision with YubiKey (have same named methods "open by hardware". But that would be for maintainer of `luksroot.nix`. I did trezor support which is not breaking support of both now.
