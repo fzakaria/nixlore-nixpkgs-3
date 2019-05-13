@@ -1,50 +1,44 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] texlive: 2019 (wip)
-Date: Mon, 13 May 2019 20:50:51 +0000
-Message-ID: <61469@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] texlive: 2019 bin
+Date: Mon, 13 May 2019 20:50:52 +0000
+Message-ID: <61469.patch.2e2bba92ebf1@nixpkgs.nixlore.dev>
+In-Reply-To: <61469@nixpkgs.nixlore.dev>
+References: <61469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61469/commits/2e2bba92ebf1df534c0547183301dfa8fc18924a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Another year, another update!
-
-This uses snapshot hosted on wdtz.org,
-which may not be up to the task long-term.
-
-Not sure how hard folks hit our TL mirrors...
-
-Commit history is messy, showing path taken so far.
-(Will clean up if/when reach something ready to merge)
-
-Help testing and suggestions for cleanup appreciated!
-
-For example, dvisvgm was having troubles I ultimately resolved
-by setting `LDFLAGS` but likely has a better solution.
-
-Fixes #60890.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61469
-base-commit: fc029a64411f5bf94e5b47fca978d84fcd1ead2c
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 6122fcdba3f2..2d6dd81b71e2 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -14,16 +14,17 @@
+ let
+   withSystemLibs = map (libname: "--with-system-${libname}");
+ 
+-  year = "2018";
++  year = "2019";
++  snapshot = year + "0410";
+   version = year; # keep names simple for now
+ 
+   common = rec {
+     src = fetchurl {
+       urls = [
+-        "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${year}/texlive-${year}0414-source.tar.xz"
+-              "ftp://tug.ctan.org/pub/tex/historic/systems/texlive/${year}/texlive-${year}0414-source.tar.xz"
++        "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${year}/texlive-${snapshot}-source.tar.xz"
++              "ftp://tug.ctan.org/pub/tex/historic/systems/texlive/${year}/texlive-${snapshot}-source.tar.xz"
+       ];
+-      sha256 = "0khyi6h015r2zfqgg0a44a2j7vmr1cy42knw7jbss237yvakc07y";
++      sha256 = "1dfps39q6bdr1zsbp9p74mvalmy3bycihv19sb9c6kg30kprz8nj";
+     };
+ 
+     patches = [
