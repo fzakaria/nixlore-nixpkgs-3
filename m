@@ -1,19 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: fix musl cross compilation
-Date: Mon, 13 May 2019 18:51:12 +0000
-Message-ID: <61250.c491942172@nixpkgs.nixlore.dev>
-In-Reply-To: <61250@nixpkgs.nixlore.dev>
-References: <61250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
+Date: Mon, 13 May 2019 19:01:45 +0000
+Message-ID: <61366.rc283490076@nixpkgs.nixlore.dev>
+In-Reply-To: <61366.patch.e645c763b474@nixpkgs.nixlore.dev>
+References: <61366@nixpkgs.nixlore.dev> <61366.patch.e645c763b474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61250#issuecomment-491942172
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283490076
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've discussed with `dalias` on `#musl` freenode IRC and he confirmed that the line being different in this test failure is benign.
+> diff --git a/pkgs/desktops/deepin/dde-file-manager/dde-file-manager.fix-mime-cache-paths.patch b/pkgs/desktops/deepin/dde-file-manager/dde-file-manager.fix-mime-cache-paths.patch
+> @@ -0,0 +1,323 @@
+> [...]
+> +
+> +-QString MimesAppsManager::getDDEMimeTypeFile()
+> ++QStringList MimesAppsManager::getDDEMimeTypeFile()
+> + {
+> +-    return QString("%1/%2/%3").arg(getMimeInfoCacheFileRootPath(), "deepin", "dde-mimetype.list");
+> ++    QStringList paths;
+> ++    for (const QString path : getMimeInfoCacheFileRootPath())
+> ++       paths.append(QString("%1/%2/%3").arg(path, "deepin", "dde-mimetype.list"));
 
-He also replied to the mailing list thread, but it isn't in the archive yet so I can't link it yet.
-
-I think we should disable this test for now somehow, so that coreutils builds fine with musl even without sandbox.
+What package provides this file?
