@@ -1,48 +1,33 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginxModules.http_proxy_connect_module: 16.04.2019 -> 06.05.2019
-Date: Mon, 13 May 2019 09:46:12 +0000
-Message-ID: <61443.patch.fa3f68edab68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nginxModules.lua: 0.10.14 -> 0.10.15
+Date: Mon, 13 May 2019 09:46:13 +0000
+Message-ID: <61443.patch.872f056bb401@nixpkgs.nixlore.dev>
 In-Reply-To: <61443@nixpkgs.nixlore.dev>
 References: <61443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61443/commits/fa3f68edab6842273fdaec72acacfd5587fbf155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61443/commits/872f056bb40155f49a964255b80a235f7c241223
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/modules.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/servers/http/nginx/modules.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 347ac2903787..7da825b11fe9 100644
+index 7da825b11fe9..5e21e8734bf1 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -6,8 +6,8 @@ let
+@@ -132,8 +132,8 @@ in
      src = fetchFromGitHub {
-       owner = "chobits";
-       repo = "ngx_http_proxy_connect_module";
--      rev = "18e2520b361ffebde6c08c8119ecfba113a3b53c";
--      sha256 = "1nyil5n2a97nqsqarvnp4bazw4vnxifqizzw5aank4vi9xlq90b2";
-+      rev = "002f8f9ef15562dc3691b977134518ad216d7a90";
-+      sha256 = "163wg0xb7w5mwh6wrfarzcgaf6c7gb5qydgpi2wk35k551f7286s";
+       owner = "openresty";
+       repo = "lua-nginx-module";
+-      rev = "v0.10.14";
+-      sha256 = "1vg6pp9n8z42p6f3jqk15gvdyy7mfvs5ssfbiy83bydjx42fq7g0";
++      rev = "v0.10.15";
++      sha256 = "1j216isp0546hycklbr5wi8mlga5hq170hk7f2sm16sfavlkh5gz";
      };
- 
-     patches = [
-@@ -96,12 +96,8 @@ in
-     };
-   };
- 
--  http_proxy_connect_module_v15 = http_proxy_connect_module_generic "proxy_connect_rewrite_1015" // {
--    supports = with lib.versions; version: major version == "1" && minor version == "15";
--  };
--
--  http_proxy_connect_module_v14 = http_proxy_connect_module_generic "proxy_connect_rewrite_1014" // {
--    supports = with lib.versions; version: major version == "1" && minor version == "14";
-+  http_proxy_connect_module_v16 = http_proxy_connect_module_generic "proxy_connect_rewrite_101504" // {
-+    supports = with lib.versions; version: major version == "1" && minor version == "16";
-   };
- 
-   ipscrub = {
+     inputs = [ pkgs.luajit ];
+     preConfigure = ''
