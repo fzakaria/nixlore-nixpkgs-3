@@ -1,26 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nheko (qt app) doesn't launch under Wayland
-Date: Mon, 13 May 2019 20:21:53 +0000
-Message-ID: <61467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 2.0.0-RC5 -> 2.0.0-RC7
+Date: Mon, 13 May 2019 20:22:22 +0000
+Message-ID: <61153.r236897976@nixpkgs.nixlore.dev>
+In-Reply-To: <61153@nixpkgs.nixlore.dev>
+References: <61153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61467
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61153#pullrequestreview-236897976
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`nheko` doesn't launch under a Sway session.
+Approved.
 
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61467
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
