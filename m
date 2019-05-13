@@ -1,27 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mruby: 2.0.0 -> 2.0.1
-Date: Mon, 13 May 2019 23:28:00 +0000
-Message-ID: <61418.rc283575373@nixpkgs.nixlore.dev>
-In-Reply-To: <61418.rc283557948@nixpkgs.nixlore.dev>
-References: <61418@nixpkgs.nixlore.dev> <61418.rc283557948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
+Date: Mon, 13 May 2019 23:29:17 +0000
+Message-ID: <61366.rc283575612@nixpkgs.nixlore.dev>
+In-Reply-To: <61366.rc283490076@nixpkgs.nixlore.dev>
+References: <61366@nixpkgs.nixlore.dev> <61366.rc283490076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61418#discussion_r283575373
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283575612
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
-> @@ -1,18 +1,17 @@
+> diff --git a/pkgs/desktops/deepin/dde-file-manager/dde-file-manager.fix-mime-cache-paths.patch b/pkgs/desktops/deepin/dde-file-manager/dde-file-manager.fix-mime-cache-paths.patch
+> @@ -0,0 +1,323 @@
 > [...]
->      owner   = "mruby";
->      repo    = "mruby";
->      rev     = version;
-> -    sha256  = "1r6w1asjshff43ymdwa6xmrkggza99mi2kw88k7ic6ag2j81hcj5";
-> +    sha256  = "1zm2d5kj9fnfx8ifj8ysrrr838ipwmvz35byzjhprakrg64911p9";
->    };
->  
->    patches = [
+> +
+> +-QString MimesAppsManager::getDDEMimeTypeFile()
+> ++QStringList MimesAppsManager::getDDEMimeTypeFile()
+> + {
+> +-    return QString("%1/%2/%3").arg(getMimeInfoCacheFileRootPath(), "deepin", "dde-mimetype.list");
+> ++    QStringList paths;
+> ++    for (const QString path : getMimeInfoCacheFileRootPath())
+> ++       paths.append(QString("%1/%2/%3").arg(path, "deepin", "dde-mimetype.list"));
 
-What `patches`? :slightly_smiling_face:
+[deepin-default-settings](https://github.com/linuxdeepin/default-settings) installs [`/usr/share/applications/deepin/dde-mimetype.list`](https://github.com/linuxdeepin/default-settings/blob/master/usr.share.d/applications/deepin/dde-mimetype.list) in Deepin Linux..
+
+> Default settings for deepin destkop environment. This package does tweaking and to provide better experience of deepin desktop environment.
+
+According to [repology](https://repology.org/project/deepin-default-settings/packages)  it is available only in Deepin linux and Arch AUR.
