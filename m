@@ -1,15 +1,28 @@
-From: "petrkr" <petrkr@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Trezor LUKS initrd
-Date: Mon, 13 May 2019 13:17:44 +0000
-Message-ID: <60774.c491818235@nixpkgs.nixlore.dev>
-In-Reply-To: <60774@nixpkgs.nixlore.dev>
-References: <60774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: refactor
+Date: Mon, 13 May 2019 14:00:22 +0000
+Message-ID: <60664.rc283360196@nixpkgs.nixlore.dev>
+In-Reply-To: <60664.rc280287333@nixpkgs.nixlore.dev>
+References: <60664@nixpkgs.nixlore.dev> <60664.rc280287333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60774#issuecomment-491818235
-X-GitHub-Login: petrkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60664#discussion_r283360196
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, to latest master, fixed conflict with newest initrd from PR #60372. Also that luksroot will need refactor since it's littlebit messy by that GPG support. For first it makes collision with YubiKey (have same named methods "open by hardware". But that would be for maintainer of `luksroot.nix`. I did trezor support which is not breaking support of both now.
+> diff --git a/pkgs/tools/security/ghidra/doc/tests/eclipse-01.nix b/pkgs/tools/security/ghidra/doc/tests/eclipse-01.nix
+> @@ -0,0 +1,8 @@
+> +# Expected result:
+> +# An Eclipse instance should start, with the GhidraDev
+> +# plugin attached as a debugger to a headless Ghidra
+> +# that is built with an out-of-tree plugin. The debugger
+> +# should stop in a breakpoint in the plugin source code
+> +# and display the appropriate source location.
+> +
+> +#TODO not yet implemented
+
+Giving up on this for the moment, possible starting points:
+https://testing.bredex.de/test-machine-setup.html https://www.eclipse.org/rcptt/
+I have no idea how to work any of this stuff.
