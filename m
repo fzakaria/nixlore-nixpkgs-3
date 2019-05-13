@@ -1,33 +1,32 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.cpptools: 0.22.1 -> 0.23.0
-Date: Mon, 13 May 2019 01:13:41 +0000
-Message-ID: <61413.patch.509785c1275b@nixpkgs.nixlore.dev>
-In-Reply-To: <61413@nixpkgs.nixlore.dev>
-References: <61413@nixpkgs.nixlore.dev>
+Subject: Run tests when hostPlatform.system == buildPlatform.system
+Date: Mon, 13 May 2019 01:17:10 +0000
+Message-ID: <61414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61413/commits/509785c1275b43abf834dbbbdfb2de7ee7e53854
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61414
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/cpptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
-index ca44ccb8cd23..89ed98cd0a79 100644
---- a/pkgs/misc/vscode-extensions/cpptools/default.nix
-+++ b/pkgs/misc/vscode-extensions/cpptools/default.nix
-@@ -68,8 +68,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "cpptools";
-     publisher = "ms-vscode";
--    version = "0.22.1";
--    sha256 = "1f79vbp19k1zm2y5djr4vim0h5y5rnm96rg8fx2h9zb8i559230k";
-+    version = "0.23.0";
-+    sha256 = "1c7qia60fgak5pisl1qzp2kvm1cs30b29rxpydk7j3lqcpqr5ixj";
-   };
- 
-   buildInputs = [
+Right now, we run tests only when ```hostPlatform == buildPlatform```:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/make-derivation.nix#L96-L97
+
+This is a little too strict of a condition. We should be able to run tests when the CPU and Kernel match. This impacts things like pkgsStatic where we aren't running tests at all. So, I would like to change the condition to:
+
+```
+stdenv.hostPlatform.system == stdenv.buildPlatform.system
+```
+
+to allow some differences.
+
+/cc @Ericson2314 
+
+Somewhat related to this, it would be nice to build pkgsStatic in ```release-cross.nix```, or perhaps just build some cross jobs statically.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61414
