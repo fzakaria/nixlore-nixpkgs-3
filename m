@@ -1,15 +1,33 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
-Date: Mon, 13 May 2019 10:02:09 +0000
-Message-ID: <61424.c491759184@nixpkgs.nixlore.dev>
-In-Reply-To: <61424@nixpkgs.nixlore.dev>
-References: <61424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pygame: 1.9.5 -> 1.9.6
+Date: Mon, 13 May 2019 10:03:31 +0000
+Message-ID: <61389.r236583551@nixpkgs.nixlore.dev>
+In-Reply-To: <61389@nixpkgs.nixlore.dev>
+References: <61389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-491759184
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61389#pullrequestreview-236583551
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use Unifi at the moment, even though it might be possible I'll do in the future. Ping @0x4A6F as he uses it atm afaik.
+Changes requested.
+
+Result of `nix-review pr 61389` [1](https://github.com/Mic92/nix-review)
+
+  6 package were build:
+- _20kly
+  - endgame-singularity
+  - frescobaldi
+  - impressive
+  - python27Packages.pygame
+  - python37Packages.pygame
+
+**but**
+```shell
+$ ./results/_20kly/bin/lightyears --version
+
+Pygame does not appear to be installed.
+Please install the latest version from http://www.pygame.org/
+```
