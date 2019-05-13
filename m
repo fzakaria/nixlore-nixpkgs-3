@@ -1,15 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infra-arcana: init at unstable-2019-04-22
-Date: Mon, 13 May 2019 13:09:06 +0000
-Message-ID: <61360.c491815161@nixpkgs.nixlore.dev>
-In-Reply-To: <61360@nixpkgs.nixlore.dev>
-References: <61360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
+Date: Mon, 13 May 2019 13:13:41 +0000
+Message-ID: <61202.c491816766@nixpkgs.nixlore.dev>
+In-Reply-To: <61202@nixpkgs.nixlore.dev>
+References: <61202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61360#issuecomment-491815161
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491816766
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you can just let the PR opened. Btw, could be easiest to do a small substitutioninplace with a getenv(XDG_CONFIG_HOME)  ( look i'm also do such thing for stuff i package  https://github.com/ColinPitrat/caprice32/pull/137 ) . If you can point me where is the path, i'll have a look.
+@vcunat [Debian](https://manpages.debian.org/unstable/open-infrastructure-locales-c.utf-8/locales-c.utf-8.7.en.html) and [Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=902094)  have C.UTF-8 by default. Also systemd has now support for [this](https://github.com/systemd/systemd/blob/master/tools/choose-default-locale.sh).
