@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Mon, 13 May 2019 13:34:00 +0000
-Message-ID: <61202.c491824315@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] src: 1.24 -> 1.25
+Date: Mon, 13 May 2019 13:37:27 +0000
+Message-ID: <61427.merged.1557754647@nixpkgs.nixlore.dev>
+In-Reply-To: <61427@nixpkgs.nixlore.dev>
+References: <61427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-491824315
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61427
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems just like adding the locale, not selecting it **by default**.  I.e. so far it seems quite possible that almost noone is using `C.UTF-8` with glibc.  EDIT: well, except systemd, but [>= 241](https://github.com/systemd/systemd/commit/03475e2232d6) so probably not too widely tested yet.
+Merged into master as 300c205cf9bfd86f65dabcc1f3b4439cea42cbc1.
