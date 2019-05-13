@@ -1,49 +1,46 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] phpPackages.event: init at 2.5.0
-Date: Mon, 13 May 2019 20:04:10 +0000
-Message-ID: <61466.patch.fa064ffd3b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] phpPackages.protobuf: init at 3.7.1
+Date: Mon, 13 May 2019 20:04:11 +0000
+Message-ID: <61466.patch.0962aa7d544e@nixpkgs.nixlore.dev>
 In-Reply-To: <61466@nixpkgs.nixlore.dev>
 References: <61466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466/commits/fa064ffd3b407fc45698f1623c736bca50400d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466/commits/0962aa7d544e7bf6d5e1788c640a67bc2905fbf8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/php-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 1cc57ad833bd..e1e60b6a5d19 100644
+index e1e60b6a5d19..7f6db1401086 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -142,6 +142,26 @@ let
-     ];
+@@ -444,6 +444,23 @@ let
+     };
    };
  
-+  event = buildPecl rec {
-+    version = "2.5.0";
-+    pname = "event";
++  protobuf = buildPecl rec {
++    version = "3.7.1";
++    pname = "protobuf";
 +
-+    sha256 = "1igbxla4s784z7lw1jar6pjyfn596040a52kfmawwclqf9qcvx0v";
++    sha256 = "0fbf29851dpgjfdgi6i1dgy047dfiazm6qh943w22zbj35l7g2yc";
 +
-+    configureFlags = [ "--with-event-libevent-dir=${pkgs.libevent.dev}" ];
-+    nativeBuildInputs = [ pkgs.pkgconfig ];
-+    buildInputs = with pkgs; [ openssl libevent ];
++    buildInputs = with pkgs; [ (if isPhp73 then pcre2 else pcre) ];
 +
 +    meta = with pkgs.lib; {
 +      description = ''
-+        This is an extension to efficiently schedule I/O, time and signal based
-+        events using the best I/O notification mechanism available for specific platform.
++        Google's language-neutral, platform-neutral, extensible mechanism for serializing structured data.
 +      '';
-+      license = licenses.php301;
-+      homepage = "https://bitbucket.org/osmanov/pecl-event/";
++      license = licenses.bsd3;
++      homepage = "https://developers.google.com/protocol-buffers/";
 +    };
 +  };
 +
-   igbinary = buildPecl rec {
-     version = "3.0.1";
-     pname = "igbinary";
+   psysh = mkDerivation rec {
+     version = "0.9.9";
+     pname = "psysh";
