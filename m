@@ -1,42 +1,34 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "Florian Peter" <florian.peter@gmx.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] scylladb: init at 3.0.5
-Date: Mon, 13 May 2019 07:55:33 +0000
-Message-ID: <61438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Add farlion to maintainer list
+Date: Mon, 13 May 2019 07:55:34 +0000
+Message-ID: <61438.patch.56dc1247fff1@nixpkgs.nixlore.dev>
+In-Reply-To: <61438@nixpkgs.nixlore.dev>
+References: <61438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438/commits/56dc1247fff160631e79764563f669e151a90c37
 X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Initial build of [ScyllaDB](https://www.scylladb.com/), the real-time big data database.
-
-This is an MVP, let me know what should be cleaned up.
-
-Warning: [Long build ahead](https://en.wikipedia.org/wiki/Scylla)!
-
-cc: @dingxiangfei2009 @snawaz
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61438
-base-commit: 809b38a784ea413b36d188688eb1d2318e6438da
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 65095e785968..2312f3fe7558 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1763,6 +1763,11 @@
+     github = "fare";
+     name = "Francois-Rene Rideau";
+   };
++  farlion = {
++    email = "florian.peter@gmx.at";
++    github = "workflow";
++    name = "Florian Peter";
++  };
+   fdns = {
+     email = "fdns02@gmail.com";
+     github = "fdns";
