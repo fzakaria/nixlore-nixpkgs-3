@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] TSM client
-Date: Tue, 14 May 2019 20:36:38 +0000
-Message-ID: <61312.rc283989252@nixpkgs.nixlore.dev>
-In-Reply-To: <61312.patch.fe0bfb3fec22@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev> <61312.patch.fe0bfb3fec22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winstone: drop package and service
+Date: Tue, 14 May 2019 20:36:45 +0000
+Message-ID: <61512.c492399970@nixpkgs.nixlore.dev>
+In-Reply-To: <61512@nixpkgs.nixlore.dev>
+References: <61512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r283989252
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61512#issuecomment-492399970
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +  #   is occasionally looking for the `ps` binary.
-> +  #   `dsmj` wants the `java` binary,
-> +  #   we remove `dsmj` if `jdk` isn't provided.
-> +  #   $DSM_CONFIG and $DSM_LOG should be overridable by the user.
-> +  preFixup = ''
-> +    # Symlinks to dms.sys outside of the package:
-> +    ln --verbose --symbolic --no-target-directory \
-> +      "/etc/${etcDir}/cli.dsm.sys" $out/dsm_dir/dsm.sys
-
-I'm not sure if I like this passing around of `etcDir` too much - I guess we can just create symlinks to `/etc/tsm-client` and use that in the module consistently - no need to make the location overridable.
+Can you add at least a `mkRemovedOption` for `.enable` and replace the attributes with `throw "This is unmaintained"` or so? I'm not a fan of removing things without a trace.
