@@ -1,55 +1,61 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Tue, 14 May 2019 21:52:13 +0000
-Message-ID: <61321.c492423742@nixpkgs.nixlore.dev>
-In-Reply-To: <61321@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sdk-cpp: fix cross compilation
+Date: Tue, 14 May 2019 21:54:09 +0000
+Message-ID: <61519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61519
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I spent a bit of time on the systemd-timesyncd issue.
+###### Motivation for this change
 
-Removing the old symlink `/var/lib/systemd/timesync` fixed it for me
-locally. It pointed to `../private/systemd/timesync`
-(`/var/lib/private/systemd/timesync`) since the unit was previously
-running with `DyanmicUser=1`.
+Fix cross compilation of `nix`: `nix build nixpkgs.pkgsCross.aarch64-multiplatform.nix`
+```
+...
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Updating version info to 1.7.90
+-- Custom memory management disabled
+-- Performing Test CURL_HAS_H2
+CMake Error: TRY_RUN() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   CURL_HAS_H2_EXITCODE (advanced)
+   CURL_HAS_H2_EXITCODE__TRYRUN_OUTPUT (advanced)
+For details see /build/source/build/TryRunResults.cmake
+-- Performing Test CURL_HAS_H2 - Failed
+-- Configuring incomplete, errors occurred!
+See also "/build/source/build/CMakeFiles/CMakeOutput.log".
+See also "/build/source/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/wagq7k2fbgkl32alzfh5f4ysgpvsi4jw-aws-sdk-cpp-1.7.90-aarch64-unknown-linux-gnu.drv' failed with exit code 1
+cannot build derivation '/nix/store/lkbs04l8a4489pykvfrjj0r4vc8y2k2i-nix-2.2.2-aarch64-unknown-linux-gnu.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/lkbs04l8a4489pykvfrjj0r4vc8y2k2i-nix-2.2.2-aarch64-unknown-linux-gnu.drv' failed
+```
+I think the problem was introduced in https://github.com/aws/aws-sdk-cpp/commit/f024f1df634de8441414ba090d963af71254ebd8.
 
-The issue here seems to be that even though the permissions were okay
-timesyncd doesn't follow symlinks (anymore?) and thus fails to access
-the path that was symlinked.
+###### Things done
 
-Upon the next start the directory (/var/lib/systemd/timesync) was
-created.  That is definitly not a fix that I'd like to ship to users.
+Provided the expected result of a CMake `try_run` call. I'm really unsure about wether this is supposed to be `0` or `1`. The exit code of the test should be `0` and the [docs](https://cmake.org/cmake/help/latest/command/try_run.html#behavior-when-cross-compiling) say that the variable should be set to the exit code, but it might be better if someone double checked wether this really translates to `-DCURL_HAS_H2=0`.
 
-Looking at the changes bit more lead me to the upstream commit 162e0b7
-[0] where dynamic users was removed from systemd-timesyncd. Following
-that to the related PR 10117 [1] referrenced downstream issues from
-Debian and Fedora. The Debian issue seems to be about some confusion
-regarding "unknown users" from DBus. Following the Debian issue led to
-the bug 9503 [3] where a lengthy discussion and a commit that we've been
-shipping in v239 [4]. So I didn't chase that route further.
+I did not run the build result, as I have no access to `aarch64` hardware atm.
 
-Looking at how Fedora dealt with the issue brought me to their package
-spec [5] file. They check if `/var/lib/systemd/timesync` is a symlink
-and in that case they remove it and move the data from
-`/var/lib/private/systemd/timesync` to `/var/lib/systemd/timesync`.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-At this point I think it might be a safe way to do that in an automated
-fashion when switching to a new generation - before starting
-systemd-timesyncd.
+---
 
-Any thoughts?
-
-
-/cc @flokli @petabyteboy
-
-[0] https://github.com/systemd/systemd/commit/162e0b75f9c9f698f94c228c2f9148120f03e9a2
-[1] https://github.com/systemd/systemd/pull/10117
-[3] https://github.com/systemd/systemd/issues/9503
-[4] https://github.com/NixOS/systemd/commit/b179909d5af5318ec2b4270f1acbbc65d033d113
-[5] https://src.fedoraproject.org/rpms/systemd/blob/b9896dc2cebc3c4cfda0a6c355183f645e372765/f/systemd.spec#_606
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61519
+base-commit: 8c5ee6b4f44a0231bb9fd2a6457d04c49efe9df1
