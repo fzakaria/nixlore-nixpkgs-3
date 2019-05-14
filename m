@@ -1,15 +1,18 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.xdis: 3.8.10 -> 4.0.1
-Date: Tue, 14 May 2019 18:08:04 +0000
-Message-ID: <61409.c492347161@nixpkgs.nixlore.dev>
-In-Reply-To: <61409@nixpkgs.nixlore.dev>
-References: <61409@nixpkgs.nixlore.dev>
+Subject: unison: currently tied to OCaml 4.05, should switch to OCaml 4.06
+Date: Tue, 14 May 2019 18:25:01 +0000
+Message-ID: <61505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61409#issuecomment-492347161
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61505
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.uncompyle6 python27Packages.xdis python37Packages.uncompyle6
+The `unison` package is currently being pulled from the `ocaml-ng.ocamlPackages_4_05` set because it won't compile (with `enableX11`) when using OCaml 4.06. This was fixed in unison trunk but the latest release (2.51.2) does not include it. At such time as unison puts out a new release, we should change the top-level `unison` package to come from `ocamlPackages` instead of `ocaml-ng.ocamlPackages_4_05`.
+
+See https://github.com/bcpierce00/unison/issues/245 for tracking the release of a new unison version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61505
