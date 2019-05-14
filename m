@@ -1,35 +1,62 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "Mark Gardner" <mkg@vt.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytricia: init at version 2019-01-16
-Date: Tue, 14 May 2019 14:16:20 +0000
-Message-ID: <61494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytricia: init at version 2019-01-16
+Date: Tue, 14 May 2019 14:16:21 +0000
+Message-ID: <61494.patch.8102e2ce3bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <61494@nixpkgs.nixlore.dev>
+References: <61494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61494/commits/8102e2ce3bc60e9addd8ad5a2ea33211e30f60c5
 X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding new package.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytricia/default.nix       | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytricia/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61494
-base-commit: 227e980f0eb861a3b1b8456f82abd24ff58390f2
+diff --git a/pkgs/development/python-modules/pytricia/default.nix b/pkgs/development/python-modules/pytricia/default.nix
+new file mode 100644
+index 000000000000..2f95d7fcecb2
+--- /dev/null
++++ b/pkgs/development/python-modules/pytricia/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "pytricia";
++  version = "unstable-2019-01-16";
++
++  src = fetchFromGitHub {
++    owner = "jsommers";
++    repo = pname;
++    rev = "4ba88f68c3125f789ca8cd1cfae156e1464bde87";
++    sha256 = "0qp5774xkm700g35k5c76pck8pdzqlyzbaqgrz76a1yh67s2ri8h";
++  };
++
++  meta = with stdenv.lib; {
++    description = "A library for fast IP address lookup in Python";
++    homepage = https://github.com/jsommers/pytricia;
++    license = with licenses; [ lgpl3Plus ];
++    maintainers = with maintainers; [ mkg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d9ebd75b5c10..a97711193400 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -838,6 +838,8 @@ in {
+ 
+   pytimeparse =  callPackage ../development/python-modules/pytimeparse { };
+ 
++  pytricia =  callPackage ../development/python-modules/pytricia { };
++
+   PyWebDAV = callPackage ../development/python-modules/pywebdav { };
+ 
+   pyxml = disabledIf isPy3k (callPackage ../development/python-modules/pyxml{ });
