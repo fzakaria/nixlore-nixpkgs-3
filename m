@@ -1,98 +1,91 @@
 From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vapoursynth: split python module, mpv: use it
-Date: Tue, 14 May 2019 23:12:00 +0000
-Message-ID: <61522.patch.d88e94866e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vapoursynth-editor: init at R19
+Date: Tue, 14 May 2019 23:12:01 +0000
+Message-ID: <61522.patch.a956a594b426@nixpkgs.nixlore.dev>
 In-Reply-To: <61522@nixpkgs.nixlore.dev>
 References: <61522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61522/commits/d88e94866e55de7519954fc2b0e48599c55654c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61522/commits/a956a594b42675cd1efef5381a325513c51f79a4
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previously, vapoursynth was not a python module in how most python
-libraries are in nixpkgs. it would only work as part of a library or
-other program, and not with its included `vspipe` program.
-
-this fixes it by adding a new output for its python module and uses
-toPythonModule to allow it to work standalone, and without conflicting
-with other python packages in a nix-shell
 ---
- pkgs/applications/video/mpv/default.nix          |  2 +-
- .../libraries/vapoursynth/default.nix            | 16 +++++++++++++---
- pkgs/top-level/python-packages.nix               |  4 ++++
- 3 files changed, 18 insertions(+), 4 deletions(-)
+ .../libraries/vapoursynth/editor.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/vapoursynth/editor.nix
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index dcfeae52aae4..e5df4a3f0043 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -191,7 +191,7 @@ in stdenv.mkDerivation rec {
-   + optionalString youtubeSupport ''
-       --prefix PATH : "${youtube-dl}/bin" \
-   '' + optionalString vapoursynthSupport ''
--      --prefix PYTHONPATH : "${vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
-+      --prefix PYTHONPATH : "${python3.pkgs.vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
-   '';
- 
-   installPhase = ''
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index 7121b6fed02d..ab15a6b4f68c 100644
---- a/pkgs/development/libraries/vapoursynth/default.nix
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
-+{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, makeWrapper
- , zimg, libass, python3, libiconv
- , ApplicationServices, nasm
- , ocrSupport ?  false, tesseract ? null
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     sha256 = "09fj4k75cksx1imivqfyr945swlr8k392kkdgzldwc4404qv82s6";
-   };
- 
--  nativeBuildInputs = [ pkgconfig autoreconfHook nasm ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook nasm python3 makeWrapper ];
-   buildInputs = [
-     zimg libass
-     (python3.withPackages (ps: with ps; [ sphinx cython ]))
-@@ -37,12 +37,22 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  outputs = [ "out" "dev" "python" ];
+diff --git a/pkgs/development/libraries/vapoursynth/editor.nix b/pkgs/development/libraries/vapoursynth/editor.nix
+new file mode 100644
+index 000000000000..ec204451007c
+--- /dev/null
++++ b/pkgs/development/libraries/vapoursynth/editor.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromBitbucket, makeWrapper
++, python3, vapoursynth
++, qmake, qtbase, qtwebsockets
++}:
 +
-+  postInstall = ''
-+    moveToOutput include $dev
-+    moveToOutput lib/${python3.libPrefix} $python
-+    moveToOutput bin/vspipe $python
-+    wrapProgram $python/bin/vspipe \
-+        --prefix PYTHONPATH : $(toPythonPath $python)
++stdenv.mkDerivation rec {
++  pname = "vapoursynth-editor";
++  version = "R19";
++
++  src = fetchFromBitbucket {
++    owner = "mystery_keeper";
++    repo = pname;
++    rev = stdenv.lib.toLower version;
++    sha256 = "1zlaynkkvizf128ln50yvzz3b764f5a0yryp6993s9fkwa7djb6n";
++  };
++
++  nativeBuildInputs = [ qmake makeWrapper python3 ];
++  buildInputs = [ qtbase vapoursynth qtwebsockets ];
++
++  preConfigure = ''
++    cd pro
 +  '';
 +
-   meta = with stdenv.lib; {
-     description = "A video processing framework with the future in mind";
-     homepage    = http://www.vapoursynth.com/;
-     license     = licenses.lgpl21;
-     platforms   = platforms.x86_64;
--    maintainers = with maintainers; [ rnhmjoj ];
-+    maintainers = with maintainers; [ rnhmjoj tadeokondrak ];
++  installPhase = ''
++    cd ../build/release*
++    mkdir -p $out/bin
++    for bin in vsedit{,-job-server{,-watcher}}; do
++        mv $bin $out/bin
++
++        wrapProgram $out/bin/$bin \
++            --prefix PYTHONPATH : $(toPythonPath ${python3.pkgs.vapoursynth}) \
++            --prefix LD_LIBRARY_PATH : ${vapoursynth}/lib
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Cross-platform editor for VapourSynth scripts";
++    homepage = https://bitbucket.org/mystery_keeper/vapoursynth-editor;
++    license = licenses.mit;
++    maintainers = with maintainers; [ tadeokondrak ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b97691339f2..a2dbaafde232 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4885,7 +4885,7 @@ in
+ 
+   ola = callPackage ../applications/misc/ola { };
+ 
+-  olive-editor = libsForQt5.callPackage ../applications/video/olive-editor { 
++  olive-editor = libsForQt5.callPackage ../applications/video/olive-editor {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation;
    };
  
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9ebd75b5c10..b12b56756848 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5564,6 +5564,10 @@ in {
-   flickrapi = callPackage ../development/python-modules/flickrapi { };
+@@ -21814,6 +21814,8 @@ in
  
-   aioesphomeapi = callPackage ../development/python-modules/aioesphomeapi { };
+   vapoursynth-mvtools = callPackage ../development/libraries/vapoursynth-mvtools { };
+ 
++  vapoursynth-editor = libsForQt5.callPackage ../development/libraries/vapoursynth/editor.nix { };
 +
-+  vapoursynth = disabledIf (!pythonAtLeast "3.7") (toPythonModule (pkgs.vapoursynth.override {
-+    python3 = python;
-+  })).python;
- });
+   vassal = callPackage ../games/vassal { };
  
- in fix' (extends overrides packages)
+   vdrift = callPackage ../games/vdrift { };
