@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chefdk: 2.4.17 -> 3.3.23
-Date: Fri, 10 May 2019 14:21:48 +0000
-Message-ID: <48046.c491306674@nixpkgs.nixlore.dev>
-In-Reply-To: <48046@nixpkgs.nixlore.dev>
-References: <48046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sit: 0.4.0 -> 0.4.1
+Date: Tue, 14 May 2019 01:12:47 +0000
+Message-ID: <47643.c492041361@nixpkgs.nixlore.dev>
+In-Reply-To: <47643@nixpkgs.nixlore.dev>
+References: <47643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48046#issuecomment-491306674
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47643#issuecomment-492041361
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase this on current master and resolve conflicts?
+@yrashk are you able to continue with this PR?
