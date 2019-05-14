@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thelounge: init at 3.0.1
-Date: Tue, 14 May 2019 01:43:29 +0000
-Message-ID: <51947.r236992428@nixpkgs.nixlore.dev>
-In-Reply-To: <51947@nixpkgs.nixlore.dev>
-References: <51947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow skipping the use of the PYTHONNOUSERSITE variable
+Date: Tue, 14 May 2019 16:30:32 +0000
+Message-ID: <51641.c492311810@nixpkgs.nixlore.dev>
+In-Reply-To: <51641@nixpkgs.nixlore.dev>
+References: <51641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#pullrequestreview-236992428
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51641#issuecomment-492311810
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+You mean a followup PR? I can't add a commit here since this PR was merged.
