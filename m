@@ -1,73 +1,81 @@
 From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] vapoursynthPlugins.autocrop: init at 0.1
-Date: Tue, 14 May 2019 23:19:58 +0000
-Message-ID: <61524.patch.56d17ddd90b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] vapoursynthPlugins.beziercurve: init at r2
+Date: Tue, 14 May 2019 23:19:59 +0000
+Message-ID: <61524.patch.0318cbf6ace3@nixpkgs.nixlore.dev>
 In-Reply-To: <61524@nixpkgs.nixlore.dev>
 References: <61524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61524/commits/56d17ddd90b0db67c24e233f6574bb11e8e588d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61524/commits/0318cbf6ace34403dfd9cecd57992aa8501c0809
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vapoursynth/plugins/autocrop/default.nix  | 35 +++++++++++++++++++
- .../libraries/vapoursynth/plugins/default.nix |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/vapoursynth/plugins/autocrop/default.nix
+ .../plugins/beziercurve/default.nix           | 43 +++++++++++++++++++
+ .../libraries/vapoursynth/plugins/default.nix |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/vapoursynth/plugins/beziercurve/default.nix
 
-diff --git a/pkgs/development/libraries/vapoursynth/plugins/autocrop/default.nix b/pkgs/development/libraries/vapoursynth/plugins/autocrop/default.nix
+diff --git a/pkgs/development/libraries/vapoursynth/plugins/beziercurve/default.nix b/pkgs/development/libraries/vapoursynth/plugins/beziercurve/default.nix
 new file mode 100644
-index 000000000000..4a5e90b0ca3d
+index 000000000000..f82f53daf397
 --- /dev/null
-+++ b/pkgs/development/libraries/vapoursynth/plugins/autocrop/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, pkg-config, vapoursynth }:
++++ b/pkgs/development/libraries/vapoursynth/plugins/beziercurve/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromGitHub, vapoursynth }:
 +
 +let
 +  ext = stdenv.targetPlatform.extensions.sharedLibrary;
 +in stdenv.mkDerivation rec {
-+  pname = "vapoursynth-autocrop";
-+  version = "0.1";
++  pname = "vapoursynth-beziercurve";
++  version = "r2";
 +
 +  src = fetchFromGitHub {
-+    owner = "Irrational-Encoding-Wizardry";
-+    repo = pname;
++    owner = "kewenyu";
++    repo = "VapourSynth-BezierCurve";
 +    rev = version;
-+    sha256 = "15ph5w78d0p56n6x5ys24a1n0xs1bd1fbc783349px1l8606h1ac";
++    sha256 = "0c96gqa3f2wrm2d22q9qwqq3mk8jir7dl4chxqb2kpcjv4wh3xjg";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [ vapoursynth ];
 +
++  patchPhase = ''
++    substituteInPlace VapourSynth-BezierCurve/BezierCurve.h \
++        --replace '<vapoursynth\' '<vapoursynth/'
++  '';
++
 +  buildPhase = ''
-+    c++ -std=c++11 -shared -fPIC -O2 -I${vapoursynth.dev}/include/vapoursynth \
-+        autocrop.cpp -o libautocrop${ext}
++    c++ -fPIC -shared -I${vapoursynth.dev}/include/vapoursynth \
++        -o VapourSynth-BezierCurve${ext} \
++	      VapourSynth-BezierCurve/BezierCurve.cpp \
++        VapourSynth-BezierCurve/CubicBezierCurve.cpp \
++        VapourSynth-BezierCurve/QuadraticBezierCurve.cpp \
++        VapourSynth-BezierCurve/VapourSynth-BezierCurve.cpp
 +  '';
 +
 +  installPhase = ''
-+    install -D libautocrop${ext} $out/lib/vapoursynth/libautocrop${ext}
++    install -D VapourSynth-BezierCurve${ext} $out/lib/vapoursynth/VapourSynth-BezierCurve${ext}
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Autocrop for VapourSynth";
-+    homepage = https://github.com/Irrational-Encoding-Wizardry/vapoursynth-autocrop;
-+    license = licenses.unfree; # no license
++    description = "A bézier curve plugin for VapourSynth";
++    homepage = https://github.com/kewenyu/VapourSynth-BezierCurve;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ tadeokondrak ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/development/libraries/vapoursynth/plugins/default.nix b/pkgs/development/libraries/vapoursynth/plugins/default.nix
-index 405a98e59f94..3ecf16e7ba04 100644
+index 3ecf16e7ba04..95787eb4f69a 100644
 --- a/pkgs/development/libraries/vapoursynth/plugins/default.nix
 +++ b/pkgs/development/libraries/vapoursynth/plugins/default.nix
-@@ -1,6 +1,8 @@
- { pkgs }:
- 
+@@ -3,6 +3,8 @@
  {
-+  autocrop = pkgs.callPackage ./autocrop { };
+   autocrop = pkgs.callPackage ./autocrop { };
+ 
++  beziercurve = pkgs.callPackage ./beziercurve { };
 +
    # why ffms2? it's the real name of the library and how it's referred to in vapoursynth
    ffms2 = pkgs.ffms;
