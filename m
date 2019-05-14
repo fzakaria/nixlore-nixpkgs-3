@@ -1,27 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Tue, 14 May 2019 21:25:20 +0000
-Message-ID: <61366.rc284007051@nixpkgs.nixlore.dev>
-In-Reply-To: <61366.rc283494353@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev> <61366.rc283494353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] gnome3.gnome-desktop: 3.30.2.1 -> 3.30.2.2
+Date: Tue, 14 May 2019 21:28:08 +0000
+Message-ID: <61496.c492416630@nixpkgs.nixlore.dev>
+In-Reply-To: <61496@nixpkgs.nixlore.dev>
+References: <61496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r284007051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61496#issuecomment-492416630
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
-> @@ -0,0 +1,235 @@
-> [...]
-> +      dde-desktop/data/applications/dde-computer.desktop
-> +
-> +    sed -i -e "s,/usr/lib/gvfs/gvfsd,${gvfs}/libexec/gvfsd," \
-> +      dde-file-manager-lib/gvfs/networkmanager.cpp
-> +
-> +    # I do not know yet how to fix the ocurrence of QString("/etc/xdg/%1/%2") in 
-> +    #   dde-file-manager-lib/interfaces/dfmsettings.cpp
-> +    # Should it be fixed somehow, or can it stay as it is?
-
-Great.
+Thanks @hedning :smile:
