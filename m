@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restructure driver selection to be more architecture-neutral
-Date: Thu, 09 May 2019 01:39:40 +0000
-Message-ID: <45474.merged.1557365980@nixpkgs.nixlore.dev>
-In-Reply-To: <45474@nixpkgs.nixlore.dev>
-References: <45474@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.elm-test: No such file or directory
+Date: Tue, 14 May 2019 16:01:59 +0000
+Message-ID: <45280.c492301353@nixpkgs.nixlore.dev>
+In-Reply-To: <45280@nixpkgs.nixlore.dev>
+References: <45280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45474
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45280#issuecomment-492301353
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9d3d5e98bc415935265d48f59f538cdda52fc3bb.
+This is what I do to fix it for now https://github.com/turboMaCk/nix-elm-tools/blob/master/patch-bin-wrap.nix
+
+basically, I mock `binwrap` with noop script and put `elmi-to-json` to the expected location in derivation itself.
+
+you can use my thing https://github.com/turboMaCk/nix-elm-tools just note that at this point elmi-to-json itself is downloaded as a binary (darwin or linux).
