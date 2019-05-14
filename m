@@ -1,39 +1,98 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [blocked] vapoursynth-editor: init at R19
-Date: Tue, 14 May 2019 23:11:59 +0000
-Message-ID: <61522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vapoursynth: split python module, mpv: use it
+Date: Tue, 14 May 2019 23:12:00 +0000
+Message-ID: <61522.patch.d88e94866e55@nixpkgs.nixlore.dev>
+In-Reply-To: <61522@nixpkgs.nixlore.dev>
+References: <61522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61522/commits/d88e94866e55de7519954fc2b0e48599c55654c3
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-depends on #58859, don't merge before (I can't mark a PR as draft after it's made)
+previously, vapoursynth was not a python module in how most python
+libraries are in nixpkgs. it would only work as part of a library or
+other program, and not with its included `vspipe` program.
 
-###### Motivation for this change
-
-More vapoursynth changes. This is the most popular (only?) script editor for vapoursynth.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this fixes it by adding a new output for its python module and uses
+toPythonModule to allow it to work standalone, and without conflicting
+with other python packages in a nix-shell
 ---
+ pkgs/applications/video/mpv/default.nix          |  2 +-
+ .../libraries/vapoursynth/default.nix            | 16 +++++++++++++---
+ pkgs/top-level/python-packages.nix               |  4 ++++
+ 3 files changed, 18 insertions(+), 4 deletions(-)
 
-LD_LIBRARY_PATH is needed since the library is loaded at runtime.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61522
-base-commit: 619492c03ecfc6cde541a680a1ac1e5250584acc
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index dcfeae52aae4..e5df4a3f0043 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -191,7 +191,7 @@ in stdenv.mkDerivation rec {
+   + optionalString youtubeSupport ''
+       --prefix PATH : "${youtube-dl}/bin" \
+   '' + optionalString vapoursynthSupport ''
+-      --prefix PYTHONPATH : "${vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
++      --prefix PYTHONPATH : "${python3.pkgs.vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
+   '';
+ 
+   installPhase = ''
+diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+index 7121b6fed02d..ab15a6b4f68c 100644
+--- a/pkgs/development/libraries/vapoursynth/default.nix
++++ b/pkgs/development/libraries/vapoursynth/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
++{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, makeWrapper
+ , zimg, libass, python3, libiconv
+ , ApplicationServices, nasm
+ , ocrSupport ?  false, tesseract ? null
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     sha256 = "09fj4k75cksx1imivqfyr945swlr8k392kkdgzldwc4404qv82s6";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig autoreconfHook nasm ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook nasm python3 makeWrapper ];
+   buildInputs = [
+     zimg libass
+     (python3.withPackages (ps: with ps; [ sphinx cython ]))
+@@ -37,12 +37,22 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  outputs = [ "out" "dev" "python" ];
++
++  postInstall = ''
++    moveToOutput include $dev
++    moveToOutput lib/${python3.libPrefix} $python
++    moveToOutput bin/vspipe $python
++    wrapProgram $python/bin/vspipe \
++        --prefix PYTHONPATH : $(toPythonPath $python)
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A video processing framework with the future in mind";
+     homepage    = http://www.vapoursynth.com/;
+     license     = licenses.lgpl21;
+     platforms   = platforms.x86_64;
+-    maintainers = with maintainers; [ rnhmjoj ];
++    maintainers = with maintainers; [ rnhmjoj tadeokondrak ];
+   };
+ 
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d9ebd75b5c10..b12b56756848 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5564,6 +5564,10 @@ in {
+   flickrapi = callPackage ../development/python-modules/flickrapi { };
+ 
+   aioesphomeapi = callPackage ../development/python-modules/aioesphomeapi { };
++
++  vapoursynth = disabledIf (!pythonAtLeast "3.7") (toPythonModule (pkgs.vapoursynth.override {
++    python3 = python;
++  })).python;
+ });
+ 
+ in fix' (extends overrides packages)
