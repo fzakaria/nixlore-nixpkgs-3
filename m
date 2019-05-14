@@ -1,15 +1,35 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] graalvm: rc15->19.0.0
-Date: Tue, 14 May 2019 15:05:58 +0000
-Message-ID: <61475.c492277909@nixpkgs.nixlore.dev>
-In-Reply-To: <61475@nixpkgs.nixlore.dev>
-References: <61475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_coq:_init_at_8.10+=CE=B21?=
+Date: Tue, 14 May 2019 15:20:48 +0000
+Message-ID: <61499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61475#issuecomment-492277909
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61499
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failed on linux, no idea where it failed
+###### Motivation for this change
+
+Prepare for next major version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61499
+base-commit: faf5e8ad8cf2a4b4a09f86b1a6474f1c32479af9
