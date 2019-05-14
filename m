@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.qtconsole: 4.4.3 -> 4.4.4
-Date: Tue, 14 May 2019 07:52:41 +0000
-Message-ID: <61401.merged.1557820361@nixpkgs.nixlore.dev>
-In-Reply-To: <61401@nixpkgs.nixlore.dev>
-References: <61401@nixpkgs.nixlore.dev>
+Subject: Re: networking.nameservers does not work with networkmanager
+Date: Tue, 14 May 2019 07:52:50 +0000
+Message-ID: <61230.c492120281@nixpkgs.nixlore.dev>
+In-Reply-To: <61230@nixpkgs.nixlore.dev>
+References: <61230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61401
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61230#issuecomment-492120281
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb86340a1a9e8086c4be2f2bad49de8a5b19f638.
+So it seems like it would be a good idea to either  use `networking.nameservers` in the networkmanager configuration or at least alert the user when `networking.nameservers` is set and networkmanager is enabled.
