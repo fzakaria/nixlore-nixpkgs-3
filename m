@@ -1,17 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] simgrid: 3.21 -> 3.22.2
-Date: Tue, 14 May 2019 17:58:56 +0000
-Message-ID: <61462.r237409946@nixpkgs.nixlore.dev>
-In-Reply-To: <61462@nixpkgs.nixlore.dev>
-References: <61462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chirp: 20190304 -> 20190511
+Date: Tue, 14 May 2019 18:03:43 +0000
+Message-ID: <61279.r237412588@nixpkgs.nixlore.dev>
+In-Reply-To: <61279@nixpkgs.nixlore.dev>
+References: <61279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61462#pullrequestreview-237409946
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61279#pullrequestreview-237412588
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+Tested locally
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
