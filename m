@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx mime types
-Date: Tue, 14 May 2019 14:13:22 +0000
-Message-ID: <61186.c492255123@nixpkgs.nixlore.dev>
-In-Reply-To: <61186@nixpkgs.nixlore.dev>
-References: <61186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] graalvm: rc15->19.0.0
+Date: Tue, 14 May 2019 14:16:02 +0000
+Message-ID: <61475.rc283821395@nixpkgs.nixlore.dev>
+In-Reply-To: <61475.patch.8e630764865a@nixpkgs.nixlore.dev>
+References: <61475@nixpkgs.nixlore.dev> <61475.patch.8e630764865a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61186#issuecomment-492255123
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61475#discussion_r283821395
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, but I think the mime types should be customizable in the nginx module. I will take a look and make a draft PR at some point.
+> diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
+> @@ -225,13 +225,13 @@ in rec {
+>    };
+
+fixed
