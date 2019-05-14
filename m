@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add support for Epson network scanners
-Date: Tue, 14 May 2019 02:43:41 +0000
-Message-ID: <60568.c492057452@nixpkgs.nixlore.dev>
-In-Reply-To: <60568@nixpkgs.nixlore.dev>
-References: <60568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: add 'namespace' option to set interface netns
+Date: Tue, 14 May 2019 09:08:30 +0000
+Message-ID: <60983.c492154360@nixpkgs.nixlore.dev>
+In-Reply-To: <60983@nixpkgs.nixlore.dev>
+References: <60983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60568#issuecomment-492057452
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60983#issuecomment-492154360
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle these build tools are amazing! I've just built a VM with my configuration and this branch (that is based on master) and validated that `scanimage -L` shows the remote scanner and that `scanimage > file` generates an image.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/understanding-wireguard-network-namespaces-and-running-services-in-them/2829/2
