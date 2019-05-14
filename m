@@ -1,27 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Tue, 14 May 2019 11:49:03 +0000
-Message-ID: <61366.rc283756850@nixpkgs.nixlore.dev>
-In-Reply-To: <61366.rc283495113@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev> <61366.rc283495113@nixpkgs.nixlore.dev>
+Subject: Re: Sublime 3 is broken
+Date: Tue, 14 May 2019 11:50:44 +0000
+Message-ID: <61488.c492204994@nixpkgs.nixlore.dev>
+In-Reply-To: <61488@nixpkgs.nixlore.dev>
+References: <61488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283756850
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61488#issuecomment-492204994
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
-> @@ -0,0 +1,235 @@
-> [...]
-> +  postFixup = ''
-> +    # debuging
-> +    unset LD_LIBRARY_PATH
-> +    searchForUnresolvedDLL $out
-> +    searchHardCodedPaths -a $out
-> +  '';
-> +
-> +  #enableParallelBuilding = false;
+<s>Sublime Text 3 is working in nixpkgs master for me, what are you running?</s>
 
-Not really. I have been setting `enableParallelBuilding` to false in order to have intelligible error messages.
+I forgot I patched my nixpkgs
