@@ -1,155 +1,50 @@
 From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] vapoursynth: restructure plugins by adding vapoursynthPlugins
-Date: Tue, 14 May 2019 23:19:56 +0000
-Message-ID: <61524.patch.c6fc4c277809@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] vapoursynthPlugins.ffms2: init as alias
+Date: Tue, 14 May 2019 23:19:57 +0000
+Message-ID: <61524.patch.abf778862434@nixpkgs.nixlore.dev>
 In-Reply-To: <61524@nixpkgs.nixlore.dev>
 References: <61524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61524/commits/c6fc4c2778099e3d05739756d13d963c0b66937c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61524/commits/abf778862434c8999462842248f17d2e2ffb06b4
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/vapoursynth-mvtools/default.nix | 30 -------------------
- .../libraries/vapoursynth/default.nix         |  6 +++-
- .../libraries/vapoursynth/plugins/default.nix |  5 ++++
- .../vapoursynth/plugins/mvtools/default.nix   | 30 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 6 files changed, 42 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/libraries/vapoursynth-mvtools/default.nix
- create mode 100644 pkgs/development/libraries/vapoursynth/plugins/default.nix
- create mode 100644 pkgs/development/libraries/vapoursynth/plugins/mvtools/default.nix
+ pkgs/development/libraries/ffms/default.nix                | 7 +++++++
+ pkgs/development/libraries/vapoursynth/plugins/default.nix | 3 +++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/vapoursynth-mvtools/default.nix b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-deleted file mode 100644
-index abdf9fbeed3c..000000000000
---- a/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook,
--  vapoursynth, nasm, fftwFloat
--}:
--
--stdenv.mkDerivation rec {
--  name = "vapoursynth-mvtools-${version}";
--  version = "21";
--
--  src = fetchFromGitHub {
--    owner  = "dubhater";
--    repo   = "vapoursynth-mvtools";
--    rev    = "v${version}";
--    sha256 = "0vjxpp4jmmjhcp8z81idsbgq6jyx0l4r4i32b8alnp6c9fahjh6p";
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [
--    autoreconfHook
--    nasm vapoursynth fftwFloat
--  ];
--
--  configureFlags = [ "--libdir=$(out)/lib/vapoursynth" ];
--
--  meta = with stdenv.lib; {
--    description = "A set of filters for motion estimation and compensation";
--    homepage = https://github.com/dubhater/vapoursynth-mvtools;
--    license  = licenses.gpl2;
--    maintainers = with maintainers; [ rnhmjoj ];
--  };
--}
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index ab15a6b4f68c..795c2adb69af 100644
---- a/pkgs/development/libraries/vapoursynth/default.nix
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, makeWrapper
-+{ stdenv, pkgs, fetchFromGitHub, pkgconfig, autoreconfHook, makeWrapper
- , zimg, libass, python3, libiconv
- , ApplicationServices, nasm
- , ocrSupport ?  false, tesseract ? null
-@@ -47,6 +47,10 @@ stdenv.mkDerivation rec {
-         --prefix PYTHONPATH : $(toPythonPath $python)
-   '';
+diff --git a/pkgs/development/libraries/ffms/default.nix b/pkgs/development/libraries/ffms/default.nix
+index 8a5a9705cb22..1ad861fc63d8 100644
+--- a/pkgs/development/libraries/ffms/default.nix
++++ b/pkgs/development/libraries/ffms/default.nix
+@@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ zlib ffmpeg ];
  
-+  passthru = {
-+    plugins = import ./plugins { inherit pkgs; };
-+  };
++  # ffms includes a built-in vapoursynth plugin, see:
++  # https://github.com/FFMS/ffms2#avisynth-and-vapoursynth-plugin
++  postInstall = ''
++    mkdir $out/lib/vapoursynth
++    ln -s $out/lib/libffms2.so $out/lib/vapoursynth/libffms2.so
++  '';
 +
    meta = with stdenv.lib; {
-     description = "A video processing framework with the future in mind";
-     homepage    = http://www.vapoursynth.com/;
+     homepage = https://github.com/FFMS/ffms2/;
+     description = "Libav/ffmpeg based source library for easy frame accurate access";
 diff --git a/pkgs/development/libraries/vapoursynth/plugins/default.nix b/pkgs/development/libraries/vapoursynth/plugins/default.nix
-new file mode 100644
-index 000000000000..7207ef4f4eab
---- /dev/null
+index 7207ef4f4eab..405a98e59f94 100644
+--- a/pkgs/development/libraries/vapoursynth/plugins/default.nix
 +++ b/pkgs/development/libraries/vapoursynth/plugins/default.nix
-@@ -0,0 +1,5 @@
-+{ pkgs }:
-+
-+{
-+  mvtools = pkgs.callPackage ./mvtools { };
-+}
-diff --git a/pkgs/development/libraries/vapoursynth/plugins/mvtools/default.nix b/pkgs/development/libraries/vapoursynth/plugins/mvtools/default.nix
-new file mode 100644
-index 000000000000..abdf9fbeed3c
---- /dev/null
-+++ b/pkgs/development/libraries/vapoursynth/plugins/mvtools/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook,
-+  vapoursynth, nasm, fftwFloat
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "vapoursynth-mvtools-${version}";
-+  version = "21";
-+
-+  src = fetchFromGitHub {
-+    owner  = "dubhater";
-+    repo   = "vapoursynth-mvtools";
-+    rev    = "v${version}";
-+    sha256 = "0vjxpp4jmmjhcp8z81idsbgq6jyx0l4r4i32b8alnp6c9fahjh6p";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [
-+    autoreconfHook
-+    nasm vapoursynth fftwFloat
-+  ];
-+
-+  configureFlags = [ "--libdir=$(out)/lib/vapoursynth" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A set of filters for motion estimation and compensation";
-+    homepage = https://github.com/dubhater/vapoursynth-mvtools;
-+    license  = licenses.gpl2;
-+    maintainers = with maintainers; [ rnhmjoj ];
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a4bea8b80334..c249bf49ef87 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -338,6 +338,7 @@ mapAliases ({
-   ucsFonts = ucs-fonts; # added 2016-07-15
-   ultrastardx-beta = ultrastardx; # added 2017-08-12
-   usb_modeswitch = usb-modeswitch; # added 2016-05-10
-+  vapoursynth-mvtools = vapoursynthPlugins.mvtools; # added 2019-05-14
-   vimbWrapper = vimb; # added 2015-01
-   vimprobable2Wrapper = vimprobable2; # added 2015-01
-   virtviewer = virt-viewer; # added 2015-12-24
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b97691339f2..9afebc375cd2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21812,7 +21812,7 @@ in
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+@@ -1,5 +1,8 @@
+ { pkgs }:
  
--  vapoursynth-mvtools = callPackage ../development/libraries/vapoursynth-mvtools { };
-+  vapoursynthPlugins = recurseIntoAttrs vapoursynth.plugins;
- 
-   vassal = callPackage ../games/vassal { };
- 
+ {
++  # why ffms2? it's the real name of the library and how it's referred to in vapoursynth
++  ffms2 = pkgs.ffms;
++
+   mvtools = pkgs.callPackage ./mvtools { };
+ }
