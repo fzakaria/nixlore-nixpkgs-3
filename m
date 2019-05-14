@@ -1,15 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "lloydhazlett" <lloydhazlett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NetworkManager unable to save OpenVPN settings properly
-Date: Mon, 13 May 2019 10:38:25 +0000
-Message-ID: <30235.c491770304@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2019 12:00:18 +0000
+Message-ID: <30235.c492207681@nixpkgs.nixlore.dev>
 In-Reply-To: <30235@nixpkgs.nixlore.dev>
 References: <30235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30235#issuecomment-491770304
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30235#issuecomment-492207681
+X-GitHub-Login: lloydhazlett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Is this issue still present in 19.03?
+@baracoder No, thankfully it is fixed for me in 19.03.
