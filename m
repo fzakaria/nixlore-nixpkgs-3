@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
+Subject: Re: [PATCH 0/1] pkgs: remove souper-2017-03-23
 Date: Tue, 14 May 2019 20:00:43 +0000
-Message-ID: <61366.rc283975357@nixpkgs.nixlore.dev>
-In-Reply-To: <61366.rc283503612@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev> <61366.rc283503612@nixpkgs.nixlore.dev>
+Message-ID: <61509.c492387565@nixpkgs.nixlore.dev>
+In-Reply-To: <61509@nixpkgs.nixlore.dev>
+References: <61509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283975357
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61509#issuecomment-492387565
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
-> @@ -0,0 +1,235 @@
-> [...]
-> +    xorg.libX11           # build ?
-> +    xorg.xorgproto        # build ?
-> +    xorg.libxcb           # build ?
-> +    xorg.xcbutilwm        # build ?
-> +    xorg.xcbutil          # build fedora ?
-> +
-> +    # run command by QProcess
-> +    #deepin-desktop       # fedora
-
-Right.
+@GrahamcOfBorg eval
