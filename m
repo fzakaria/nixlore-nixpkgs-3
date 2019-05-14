@@ -1,17 +1,31 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coq:_init_at_8.10+=CE=B21?=
-Date: Tue, 14 May 2019 19:50:28 +0000
-Message-ID: <61499.r237464782@nixpkgs.nixlore.dev>
-In-Reply-To: <61499@nixpkgs.nixlore.dev>
-References: <61499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
+Date: Tue, 14 May 2019 19:56:15 +0000
+Message-ID: <61366.rc283973527@nixpkgs.nixlore.dev>
+In-Reply-To: <61366.rc283501920@nixpkgs.nixlore.dev>
+References: <61366@nixpkgs.nixlore.dev> <61366.rc283501920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61499#pullrequestreview-237464782
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283973527
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    avfs                   # recommended
+> +    dde-dock                # build
+> +    dde-polkit-agent
+> +    dde-qt-dbus-factory    # build arch ?
+> +    deepin-anything        # build run [amd64 i386]
+> +    deepin-movie-reborn      # build arch
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+> I think they need this for `dde-video-preview-plugin` and properly `libdmr` in `deepin-movie-reborn`.
+> 
+> With that setup we should make `deepin-movie-reborn` a split package/multi output derivation I think.
+
+I didn't understand well what you mean here.
