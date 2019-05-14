@@ -1,23 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Tue, 14 May 2019 09:49:35 +0000
-Message-ID: <61321.c492168737@nixpkgs.nixlore.dev>
-In-Reply-To: <61321@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyancat: init at 1.5.2
+Date: Tue, 14 May 2019 09:53:21 +0000
+Message-ID: <61356.c492170032@nixpkgs.nixlore.dev>
+In-Reply-To: <61356@nixpkgs.nixlore.dev>
+References: <61356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492168737
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61356#issuecomment-492170032
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not 100% certain this is related
-After switching to a new system configuration, systemd-timesyncd started crashing:
-
-```
-May 14 11:47:12 tachyon.pbb.lc systemd[21126]: systemd-timesyncd.service: Failed to set up special execution directory in /var/lib: Not a directory
-May 14 11:47:12 tachyon.pbb.lc systemd[21126]: systemd-timesyncd.service: Failed at step STATE_DIRECTORY spawning /nix/store/5rnzb2cr3vw536px3p156d1g3arf18v0-systemd-242/lib/systemd/systemd-timesyncd: Not a directory
-```
-
-/var/lib exists and is a directory.
+I mean, not putting the module in nixpkgs due to the current performance problems is just my opinion. If a lot of people want the module in nixpkgs we can do that too.
