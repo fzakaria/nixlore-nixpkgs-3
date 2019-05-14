@@ -1,16 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sublime 3 is broken
-Date: Tue, 14 May 2019 09:15:07 +0000
-Message-ID: <61488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules: update nginx modules
+Date: Tue, 14 May 2019 09:15:41 +0000
+Message-ID: <61443.merged.1557825341@nixpkgs.nixlore.dev>
+In-Reply-To: <61443@nixpkgs.nixlore.dev>
+References: <61443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61488
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61443
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sublime 3 output: https://gist.github.com/suhr/c4a5f12e3101627435dbd557bbf71ff8
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61488
+Merged into master as b2481d683069c218888eaa77aa56a8afacd42d19.
