@@ -1,37 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: unbreak on aarch64
-Date: Tue, 14 May 2019 16:45:52 +0000
-Message-ID: <61504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: unbreak on aarch64
+Date: Tue, 14 May 2019 16:45:53 +0000
+Message-ID: <61504.patch.462984ef0ca0@nixpkgs.nixlore.dev>
+In-Reply-To: <61504@nixpkgs.nixlore.dev>
+References: <61504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61504/commits/462984ef0ca05d0e74da01b803daa6891c0e7953
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`neovim` now works on `aarch64`: https://github.com/neovim/neovim/issues/7879
-
-I've only tested this with QEMU user emulation so far (`nvim` runs fine).  I'll also backport this to `release-19.03`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61504
-base-commit: 2b13c29c3ce5db1a0265fe29d1cdba073d2655ff
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index a53c499fe5c2..18aea7b15366 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -122,8 +122,5 @@ in
+       license = with licenses; [ asl20 vim ];
+       maintainers = with maintainers; [ manveru garbas rvolosatovs ];
+       platforms   = platforms.unix;
+-      # `lua: bad light userdata pointer`
+-      # https://nix-cache.s3.amazonaws.com/log/9ahcb52905d9d417zsskjpc331iailpq-neovim-unwrapped-0.2.2.drv
+-      broken = stdenv.isAarch64;
+     };
+   }
