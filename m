@@ -1,35 +1,34 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coq:_init_at_8.10+=CE=B21?=
-Date: Tue, 14 May 2019 15:20:48 +0000
-Message-ID: <61499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_coq:_make_=E2=80=9Ccoq-version=E2=80=9D_more_genera?= =?utf-8?q?l?=
+Date: Tue, 14 May 2019 15:20:49 +0000
+Message-ID: <61499.patch.ea8ee2838e71@nixpkgs.nixlore.dev>
+In-Reply-To: <61499@nixpkgs.nixlore.dev>
+References: <61499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61499/commits/ea8ee2838e711b80c8e8e4c33fafaa6f879861d6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Prepare for next major version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/coq/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61499
-base-commit: faf5e8ad8cf2a4b4a09f86b1a6474f1c32479af9
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 0a4e1dddcae3..2488147d2145 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -27,7 +27,10 @@ let
+    "8.8.2" = "1lip3xja924dm6qblisk1bk0x8ai24s5xxqxphbdxj6djglj68fd";
+    "8.9.0" = "1dkgdjc4n1m15m1p724hhi5cyxpqbjw6rxc5na6fl3v4qjjfnizh";
+   }."${version}";
+-  coq-version = builtins.substring 0 3 version;
++  coq-version =
++    let inherit (builtins) concatStringsSep head map; in
++    let inherit (stdenv.lib) take splitString; in
++    concatStringsSep "." (take 2 (map head (map (splitString "pl") (splitString "." version))));
+   ideFlags = if buildIde then "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt" else "";
+   csdpPatch = if csdp != null then ''
+     substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
