@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.15.0-01 -> 3.16.1-02
-Date: Tue, 14 May 2019 20:33:26 +0000
-Message-ID: <61304.merged.1557866006@nixpkgs.nixlore.dev>
-In-Reply-To: <61304@nixpkgs.nixlore.dev>
-References: <61304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
+Date: Tue, 14 May 2019 20:35:32 +0000
+Message-ID: <61366.rc283988822@nixpkgs.nixlore.dev>
+In-Reply-To: <61366.rc283506153@nixpkgs.nixlore.dev>
+References: <61366@nixpkgs.nixlore.dev> <61366.rc283506153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61304
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r283988822
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c6b5c12d02fdbb4ed2fa985334f0bb5b52d374e.
+> diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +    deepin-terminal          # arch fedora ?
+> +    dtkcore
+> +    dtkcore
+> +    dtkwidget             # build
+> +    ffmpegthumbnailer     # build
+> +    file                  # build arch fedora ?
+> +    #gnome3.file-roller    # arch fedora ?
+> +    gnome3.libsecret      # build
+
+Fixed.
