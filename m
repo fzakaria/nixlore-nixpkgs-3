@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chit: init at 0.1.12
-Date: Tue, 14 May 2019 00:29:20 +0000
-Message-ID: <61428.c492033770@nixpkgs.nixlore.dev>
-In-Reply-To: <61428@nixpkgs.nixlore.dev>
-References: <61428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: document default build scripts filename
+Date: Tue, 14 May 2019 00:29:35 +0000
+Message-ID: <61350.c492033806@nixpkgs.nixlore.dev>
+In-Reply-To: <61350@nixpkgs.nixlore.dev>
+References: <61350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61428#issuecomment-492033770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61350#issuecomment-492033806
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build chit
+Please prefix the commit message with `doc/stdenv` as well. (see git history)
