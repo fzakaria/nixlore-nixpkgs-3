@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Tue, 14 May 2019 20:46:53 +0000
-Message-ID: <61366.c492403403@nixpkgs.nixlore.dev>
-In-Reply-To: <61366@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlitebrowser: 3.10.1 -> 3.11.2
+Date: Tue, 14 May 2019 21:00:08 +0000
+Message-ID: <61287.rc283998251@nixpkgs.nixlore.dev>
+In-Reply-To: <61287.rc283673858@nixpkgs.nixlore.dev>
+References: <61287@nixpkgs.nixlore.dev> <61287.rc283673858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#issuecomment-492403403
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61287#discussion_r283998251
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build deepin.dde-file-manager
+> diff --git a/pkgs/development/tools/database/sqlitebrowser/default.nix b/pkgs/development/tools/database/sqlitebrowser/default.nix
+> @@ -1,38 +1,29 @@
+> [...]
+>    };
+>  
+> -  buildInputs = [ qtbase qscintilla sqlite ];
+> +  buildInputs = [ qtbase sqlite ];
+>  
+>    nativeBuildInputs = [ cmake antlr qttools ];
+>  
+> +  cmakeFlags = [ "-DFORCE_INTERNAL_QSCINTILLA=ON" ];
+
+fixed :)
