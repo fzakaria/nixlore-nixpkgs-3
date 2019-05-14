@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adafruit-ampy: init at 1.0.7
-Date: Tue, 14 May 2019 19:09:21 +0000
-Message-ID: <61495.r237445660@nixpkgs.nixlore.dev>
-In-Reply-To: <61495@nixpkgs.nixlore.dev>
-References: <61495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pympler: 0.6 -> 0.7
+Date: Tue, 14 May 2019 19:09:45 +0000
+Message-ID: <61392.merged.1557860985@nixpkgs.nixlore.dev>
+In-Reply-To: <61392@nixpkgs.nixlore.dev>
+References: <61392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61495#pullrequestreview-237445660
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61392
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Have `python3` as argument
+Merged into master as 87ba28d641e0a26ff49fba9c465c441b57a4afc7.
