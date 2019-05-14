@@ -1,29 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] TSM client
-Date: Tue, 14 May 2019 21:01:04 +0000
-Message-ID: <61312.rc283998572@nixpkgs.nixlore.dev>
-In-Reply-To: <61312.patch.d99462ff5a23@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev> <61312.patch.d99462ff5a23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: fix building on macOS with enableX11 = false
+Date: Tue, 14 May 2019 21:09:20 +0000
+Message-ID: <61483.rc284001503@nixpkgs.nixlore.dev>
+In-Reply-To: <61483.patch.193018687cdf@nixpkgs.nixlore.dev>
+References: <61483@nixpkgs.nixlore.dev> <61483.patch.193018687cdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r283998572
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61483#discussion_r284001503
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +    # TSM needs a HOME dir to store certificates.
-> +    environment.HOME = "/var/lib/${serviceConfig.StateDirectory}/home";
-> +    serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/mkdir --parents $HOME";
-> +    # for exit status description see
-> +    # https://www.ibm.com/support/knowledgecenter/en/SSEQVQ_8.1.7/client/c_sched_rtncode.html
-> +    serviceConfig.SuccessExitStatus = "4 8";
-> +    serviceConfig.ExecStart = "${tsmPkg}/bin/dsmc backup";
-> +    serviceConfig.StateDirectory = etcDir;
+> diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation (rec {
+>    echo -e '\ninstall:\n\tcp $(FSMONITOR)$(EXEC_EXT) $(INSTALLDIR)' >> src/fsmonitor/linux/Makefile
+>    '';
+>  
+> -  makeFlags = "INSTALLDIR=$(out)/bin/" + (if enableX11 then " UISTYLE=gtk2" else "")
+> +  makeFlags = "INSTALLDIR=$(out)/bin/ UISTYLE=" + (if enableX11 then "gtk2" else "text")
+>      + (if ! ocaml.nativeCompilers then " NATIVE=false" else "");
 
-This will create `/var/lib/tsm-client`.
-
-Can you explain a bit what lands where, and why `HOME` is set like above?
+Since you're already touching this code, I suggest this cleanup (untested):
+```nix
+{
+  makeFlags = [
+    "INSTALLDIR=$(out)/bin/"
+    "UISTYLE=${if enableX11 then "gtk2" else "text"}"
+  ] ++ lib.optional ocaml.nativeCompilers "NATIVE=false";
+}
+```
