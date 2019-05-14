@@ -1,41 +1,39 @@
-From: "Adelbert Chang" <Adelbert.Chang@target.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildRustPackage: use optionalString instead of empty else branch
-Date: Tue, 14 May 2019 23:04:08 +0000
-Message-ID: <61521.patch.8a734e34f3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <61521@nixpkgs.nixlore.dev>
-References: <61521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [blocked] vapoursynth-editor: init at R19
+Date: Tue, 14 May 2019 23:11:59 +0000
+Message-ID: <61522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61521/commits/8a734e34f3babee69fe5815107d149d54ca217cd
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61522
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+depends on #58859, don't merge before (I can't mark a PR as draft after it's made)
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 7768ee54a2a3..78c39d88d454 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -45,9 +45,6 @@ let
-   ccForHost="${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
-   cxxForHost="${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-   releaseDir = "target/${stdenv.hostPlatform.config}/${buildType}";
--
--  releaseFlag = if buildType == "release" then "--release" else "";
--
- in stdenv.mkDerivation (args // {
-   inherit cargoDeps;
- 
-@@ -105,7 +102,7 @@ in stdenv.mkDerivation (args // {
-       "CC_${stdenv.hostPlatform.config}"="${ccForHost}" \
-       "CXX_${stdenv.hostPlatform.config}"="${cxxForHost}" \
-       cargo build \
--        ${releaseFlag} \
-+        ${stdenv.lib.optionalString (buildType == "release") "--release"} \
-         --target ${stdenv.hostPlatform.config} \
-         --frozen ${concatStringsSep " " cargoBuildFlags}
-     )
+###### Motivation for this change
+
+More vapoursynth changes. This is the most popular (only?) script editor for vapoursynth.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+LD_LIBRARY_PATH is needed since the library is loaded at runtime.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61522
+base-commit: 619492c03ecfc6cde541a680a1ac1e5250584acc
