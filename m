@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Help needed] Openmodelica 1.13.0 [WIP]
-Date: Tue, 14 May 2019 00:48:26 +0000
-Message-ID: <54383.c492037018@nixpkgs.nixlore.dev>
-In-Reply-To: <54383@nixpkgs.nixlore.dev>
-References: <54383@nixpkgs.nixlore.dev>
+Subject: Re: consul: cluster encryption key ends up in world-readable /nix/store
+Date: Tue, 14 May 2019 07:26:08 +0000
+Message-ID: <54334.c492112013@nixpkgs.nixlore.dev>
+In-Reply-To: <54334@nixpkgs.nixlore.dev>
+References: <54334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54383#issuecomment-492037018
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54334#issuecomment-492112013
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine any motivation to rebase and continue?
+You might be better off using `services.consul.extraConfigFiles`. AFAICT from looking at the service module, it can be used at the same time as `services.consul.extraConfig`
