@@ -1,17 +1,23 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openexr: fix cross-compilation
-Date: Tue, 14 May 2019 09:48:18 +0000
-Message-ID: <61245.c492168289@nixpkgs.nixlore.dev>
-In-Reply-To: <61245@nixpkgs.nixlore.dev>
-References: <61245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] systemd: 239 -> 242
+Date: Tue, 14 May 2019 09:49:35 +0000
+Message-ID: <61321.c492168737@nixpkgs.nixlore.dev>
+In-Reply-To: <61321@nixpkgs.nixlore.dev>
+References: <61321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-492168289
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492168737
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if Linux has a way to disable binfmt in a process? That would help avoid cases like this.
+Not 100% certain this is related
+After switching to a new system configuration, systemd-timesyncd started crashing:
 
-I dug around for a bit, and it doesn't look like it. This might be worth filing a kernel feature request for.
+```
+May 14 11:47:12 tachyon.pbb.lc systemd[21126]: systemd-timesyncd.service: Failed to set up special execution directory in /var/lib: Not a directory
+May 14 11:47:12 tachyon.pbb.lc systemd[21126]: systemd-timesyncd.service: Failed at step STATE_DIRECTORY spawning /nix/store/5rnzb2cr3vw536px3p156d1g3arf18v0-systemd-242/lib/systemd/systemd-timesyncd: Not a directory
+```
+
+/var/lib exists and is a directory.
