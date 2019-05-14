@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.4.21 -> 9.4.22, 9.5.16 -> 9.5.17, 9.6.12 -> 9.6.13, 10.7 -> 10.8, 11.2 -> 11.3
-Date: Tue, 14 May 2019 08:09:21 +0000
-Message-ID: <61298.c492125728@nixpkgs.nixlore.dev>
-In-Reply-To: <61298@nixpkgs.nixlore.dev>
-References: <61298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] blast: init at 2.10.0
+Date: Tue, 14 May 2019 08:10:53 +0000
+Message-ID: <61430.c492126203@nixpkgs.nixlore.dev>
+In-Reply-To: <61430@nixpkgs.nixlore.dev>
+References: <61430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61298#issuecomment-492125728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#issuecomment-492126203
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to staging-19.03.
+The build seems to fail.
