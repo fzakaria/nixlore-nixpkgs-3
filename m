@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitebrowser: 3.10.1 -> 3.11.2
-Date: Tue, 14 May 2019 08:08:24 +0000
-Message-ID: <61287.rc283673858@nixpkgs.nixlore.dev>
-In-Reply-To: <61287.patch.629edeeda589@nixpkgs.nixlore.dev>
-References: <61287@nixpkgs.nixlore.dev> <61287.patch.629edeeda589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 9.4.21 -> 9.4.22, 9.5.16 -> 9.5.17, 9.6.12 -> 9.6.13, 10.7 -> 10.8, 11.2 -> 11.3
+Date: Tue, 14 May 2019 08:09:21 +0000
+Message-ID: <61298.c492125728@nixpkgs.nixlore.dev>
+In-Reply-To: <61298@nixpkgs.nixlore.dev>
+References: <61298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61287#discussion_r283673858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61298#issuecomment-492125728
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sqlitebrowser/default.nix b/pkgs/development/tools/database/sqlitebrowser/default.nix
-> @@ -1,38 +1,29 @@
-> [...]
->    };
->  
-> -  buildInputs = [ qtbase qscintilla sqlite ];
-> +  buildInputs = [ qtbase sqlite ];
->  
->    nativeBuildInputs = [ cmake antlr qttools ];
->  
-> +  cmakeFlags = [ "-DFORCE_INTERNAL_QSCINTILLA=ON" ];
-
-you've explained this in the message, but please do so here as well
+Backported to staging-19.03.
