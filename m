@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 2019-05-03
-Date: Wed, 15 May 2019 01:15:37 +0000
-Message-ID: <58312.r237570093@nixpkgs.nixlore.dev>
-In-Reply-To: <58312@nixpkgs.nixlore.dev>
-References: <58312@nixpkgs.nixlore.dev>
+Subject: Re: iwlwifi firmware fails to load after several suspends to RAM
+Date: Wed, 15 May 2019 14:39:20 +0000
+Message-ID: <58482.c492683393@nixpkgs.nixlore.dev>
+In-Reply-To: <58482@nixpkgs.nixlore.dev>
+References: <58482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58312#pullrequestreview-237570093
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58482#issuecomment-492683393
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just some tiny things. Thanks for packaging this :+1:
+@schmittlauch thanks! I will try 5.1 as soon as it is available in 19.03 as well :)
