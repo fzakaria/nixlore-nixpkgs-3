@@ -1,30 +1,24 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] configuration-hackage2nix.yaml: lattices is not broken
-Date: Wed, 15 May 2019 09:46:27 +0000
-Message-ID: <61536.patch.b8c8d4ba11a9@nixpkgs.nixlore.dev>
-In-Reply-To: <61536@nixpkgs.nixlore.dev>
-References: <61536@nixpkgs.nixlore.dev>
+Subject: External state leaking into the Nix enviornment: binfmt_misc
+Date: Wed, 15 May 2019 09:57:21 +0000
+Message-ID: <61537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61536/commits/b8c8d4ba11a9394a95042ee2a2c60e42989ab56f
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61537
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index fe76c581edaa..9b0c3d2d799c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6497,7 +6497,6 @@ broken-packages:
-   - latex-formulae-image
-   - latex-formulae-pandoc
-   - LATS
--  - lattices
-   - launchpad-control
-   - lawless-concurrent-machines
-   - layers
+See: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-491885339
+
+`binfmt_misc` causes "it works on my machine" issues. 
+
+A potential solution would be to patch the kernel to be able to disable disable binfmt_misc for certain processes. 
+
+cc @matthewbauer @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61537
