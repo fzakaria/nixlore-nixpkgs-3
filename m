@@ -1,15 +1,19 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-manager doesn't work
-Date: Wed, 15 May 2019 08:11:43 +0000
-Message-ID: <61531.c492553329@nixpkgs.nixlore.dev>
-In-Reply-To: <61531@nixpkgs.nixlore.dev>
-References: <61531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] icr: 0.5.0 -> 0.6.0
+Date: Wed, 15 May 2019 08:19:43 +0000
+Message-ID: <61156.c492555901@nixpkgs.nixlore.dev>
+In-Reply-To: <61156@nixpkgs.nixlore.dev>
+References: <61156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61531#issuecomment-492553329
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61156#issuecomment-492555901
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens to me too, I believe the issue is a duplicate of #61490
+Sorry about the late reply guys. 
+
+> but I guess it was done on purpose, to allow using icr with different crystal version, not just a fixed one.
+
+Indeed. Although an argument can of course also be made for having it work out of the box. I'll open a PR to remove the wrapper.
