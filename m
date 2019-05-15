@@ -1,10 +1,12 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] pythonPackages.rednose: disable test suite
-Date: Wed, 15 May 2019 14:01:03 +0000
-Message-ID: <61542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.rednose: disable test suite
+Date: Wed, 15 May 2019 14:01:04 +0000
+Message-ID: <61542.patch.921d40dc7508@nixpkgs.nixlore.dev>
+In-Reply-To: <61542@nixpkgs.nixlore.dev>
+References: <61542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61542/commits/921d40dc7508bc2aab882bc731633a5bf1169a93
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +17,24 @@ python test suite stalls when building rednose. The test suite had previously be
 (cherry picked from commit 6600115a03b3046f401e464d101ef8dc13dc048c)
 
 Reason: Building nixops without substitutes fails if the test suite stalls for rednose. This should be included in stable to prevent people building from release 19.03 from having stalled installations.
-
-###### Motivation for this change
-
-Backport of #60805
-/cc @FRidh @worldofpeace
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/rednose/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61542
-base-commit: efc84cb159e8536153fda392ac55c3448bd1a2ee
+diff --git a/pkgs/development/python-modules/rednose/default.nix b/pkgs/development/python-modules/rednose/default.nix
+index 8257ca87dd99..fa142cf87236 100644
+--- a/pkgs/development/python-modules/rednose/default.nix
++++ b/pkgs/development/python-modules/rednose/default.nix
+@@ -13,9 +13,9 @@ buildPythonPackage rec {
+     substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
+   '';
+ 
+-  # Do not test on Python 2 darwin because the tests suite gets stuck
+-  # https://github.com/JBKahn/rednose/issues/23
+-  doCheck = !(stdenv.isDarwin && isPy27);
++  # Do not test on Python 2 because the tests suite gets stuck
++  # https://github.com/NixOS/nixpkgs/issues/60786
++  doCheck = !(isPy27);
+ 
+   checkInputs = [ six ];
+   propagatedBuildInputs = [ nose colorama termstyle ];
