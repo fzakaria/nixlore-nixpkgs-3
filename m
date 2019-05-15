@@ -1,15 +1,35 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcc: use llvm 7.x
-Date: Wed, 15 May 2019 07:18:49 +0000
-Message-ID: <61474.c492535074@nixpkgs.nixlore.dev>
-In-Reply-To: <61474@nixpkgs.nixlore.dev>
-References: <61474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linbox: 1.6.1 -> 1.6.2
+Date: Wed, 15 May 2019 07:57:39 +0000
+Message-ID: <61535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61474#issuecomment-492535074
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61535
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what's going on here, `git log origin/release-19.03..bcc-llvm7` only reports the one commit for me.
+###### Motivation for this change
+
+Packaging a pre-release to abuse ofBorg to answer [this](https://trac.sagemath.org/ticket/26932#comment:23) question by upstream.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61535
+base-commit: 822634681ee1c8ed85ed4e06fee45ecc33779e10
