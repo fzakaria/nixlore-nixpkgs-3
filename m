@@ -1,15 +1,29 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chit: 0.1.12 -> 0.1.13
-Date: Wed, 15 May 2019 12:57:42 +0000
-Message-ID: <61532.merged.1557925062@nixpkgs.nixlore.dev>
-In-Reply-To: <61532@nixpkgs.nixlore.dev>
-References: <61532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] systemd: 239 -> 242
+Date: Wed, 15 May 2019 13:02:24 +0000
+Message-ID: <61321.rc284242689@nixpkgs.nixlore.dev>
+In-Reply-To: <61321.patch.9077623324d9@nixpkgs.nixlore.dev>
+References: <61321@nixpkgs.nixlore.dev> <61321.patch.9077623324d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#discussion_r284242689
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ec7a6eda993986a2e0e00c999e92e290e9dccac.
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -153,7 +163,21 @@
+> [...]
+>       </listitem>
+>      </itemizedlist>
+> -   </listitem>
+> -  </itemizedlist>
+> +  </listitem>
+> +  <listitem>
+> +    <para>
+> +      With the upgrade to systemd version 242 the <literal>systemd-timesync</literal>
+
+```suggestion
+      With the upgrade to systemd version 242 the <literal>systemd-timesyncd</literal>
+```
