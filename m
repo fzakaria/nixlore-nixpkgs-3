@@ -1,15 +1,27 @@
-From: "jhaasdijk" <jhaasdijk@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 8.2.1 -> 8.3
-Date: Wed, 15 May 2019 19:00:45 +0000
-Message-ID: <61545.c492782256@nixpkgs.nixlore.dev>
-In-Reply-To: <61545@nixpkgs.nixlore.dev>
-References: <61545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint: added a fork for Lenovo ThinkPad
+Date: Wed, 15 May 2019 19:11:12 +0000
+Message-ID: <61546.rc284408864@nixpkgs.nixlore.dev>
+In-Reply-To: <61546.patch.394b43f1fd8a@nixpkgs.nixlore.dev>
+References: <61546@nixpkgs.nixlore.dev> <61546.patch.394b43f1fd8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61545#issuecomment-492782256
-X-GitHub-Login: jhaasdijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546#discussion_r284408864
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh alright. Smart bot :smile:
+> diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
+> @@ -1,14 +1,19 @@
+> [...]
+>    name = "libfprint-${version}";
+>    version = "0.99.0";
+>  
+> -  src = fetchurl {
+> -    url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/82ba3cef5bdf72997df711eacdb13c0f/libfprint-${version}.tar.xz";
+> -    sha256 = "16r4nl40y0jri57jiqmdz4s87byblx22lbhyvqpljd6mqm5rg187";
+> -  };
+> +  src = fetchurl (
+
+You should probably use fetchFromGitHub here
