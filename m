@@ -1,16 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskell: 1.4.2 -> 1.4.3
-Date: Wed, 15 May 2019 02:39:50 +0000
-Message-ID: <61126.c492481568@nixpkgs.nixlore.dev>
-In-Reply-To: <61126@nixpkgs.nixlore.dev>
-References: <61126@nixpkgs.nixlore.dev>
+Subject: expose fetchcargo in rustPlatform?
+Date: Wed, 15 May 2019 02:39:57 +0000
+Message-ID: <61528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61126#issuecomment-492481568
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61528
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed a minor issue in the last commit, I hope you don't mind
-Thanks!
+When building my external Rust projects for embedded systems using Nix, I find myself having to copy-paste the ``fetchcargo.nix`` file from nixpkgs into every project's repository.
+
+I could import it with ``<nixpkgs/pkgs/build-support/rust/fetchcargo.nix>``, but this does not play nice with the common coding pattern ``pkgs ? import <nixpkgs>`` which allows overriding ``pkgs``.
+
+Is there opposition to making it accessible e.g. as ``pkgs.rustPlatform.fetchcargo``?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61528
