@@ -1,24 +1,42 @@
-From: "cizra" <cizra@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint: added a fork for Lenovo ThinkPad
-Date: Wed, 15 May 2019 19:31:27 +0000
-Message-ID: <61546.rc284416343@nixpkgs.nixlore.dev>
-In-Reply-To: <61546.rc284410293@nixpkgs.nixlore.dev>
-References: <61546@nixpkgs.nixlore.dev> <61546.rc284410293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gegl_0_4: 0.4.14 -> 0.4.16
+Date: Wed, 15 May 2019 19:46:19 +0000
+Message-ID: <61292.c492797349@nixpkgs.nixlore.dev>
+In-Reply-To: <61292@nixpkgs.nixlore.dev>
+References: <61292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546#discussion_r284416343
-X-GitHub-Login: cizra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61292#issuecomment-492797349
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-> @@ -1,14 +1,19 @@
-> -{ stdenv, fetchurl, pkgconfig, meson, ninja, libusb, pixman, glib, nss, gtk3
-> +{ thinkpad ? false, stdenv, fetchurl, pkgconfig, meson, ninja, libusb, pixman, glib, nss, gtk3
->  , coreutils, gtk-doc, docbook_xsl, docbook_xml_dtd_43 }:
->  
->  stdenv.mkDerivation rec {
->    name = "libfprint-${version}";
+Result of `nix-review pr 61292` [1](https://github.com/Mic92/nix-review)
 
-OK
+  2 package are marked as broken and were skipped:
+- gimpPlugins.focusblur
+  - gimpPlugins.texturize
+
+  18 package were build:
+- gegl_0_4
+  - gimp
+  - gimp-with-plugins
+  - gimpPlugins.exposureBlend
+  - gimpPlugins.fourier
+  - gimpPlugins.gap
+  - gimpPlugins.gimplensfun
+  - gimpPlugins.gmic
+  - gimpPlugins.lightning
+  - gimpPlugins.lqrPlugin
+  - gimpPlugins.resynthesizer
+  - gimpPlugins.resynthesizer2
+  - gimpPlugins.ufraw
+  - gimpPlugins.waveletSharpen
+  - gmic
+  - gnome3.gegl_0_4
+  - gnome3.gnome-photos
+  - ufraw
+
+---
+The failing two are `meta.broken = true;`
