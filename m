@@ -1,37 +1,30 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] configuration-hackage2nix.yaml: lattices is not broken
-Date: Wed, 15 May 2019 09:46:26 +0000
-Message-ID: <61536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] configuration-hackage2nix.yaml: lattices is not broken
+Date: Wed, 15 May 2019 09:46:27 +0000
+Message-ID: <61536.patch.b8c8d4ba11a9@nixpkgs.nixlore.dev>
+In-Reply-To: <61536@nixpkgs.nixlore.dev>
+References: <61536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61536/commits/b8c8d4ba11a9394a95042ee2a2c60e42989ab56f
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some guy at the airport asked me why lattices was broken. The following command built successfully in my checkout of master.
-```
-nix-build -E '(import ./. { config.allowBroken = true; }).haskellPackages.lattices'
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61536
-base-commit: 05815e5b91ae628386d964a36397b4504716e195
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fe76c581edaa..9b0c3d2d799c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6497,7 +6497,6 @@ broken-packages:
+   - latex-formulae-image
+   - latex-formulae-pandoc
+   - LATS
+-  - lattices
+   - launchpad-control
+   - lawless-concurrent-machines
+   - layers
