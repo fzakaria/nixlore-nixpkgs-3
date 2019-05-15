@@ -1,15 +1,24 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Wed, 15 May 2019 13:14:51 +0000
-Message-ID: <61321.c492649287@nixpkgs.nixlore.dev>
-In-Reply-To: <61321@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.171 -> 32.0.0.192 [Critical security fix]
+Date: Wed, 15 May 2019 13:24:13 +0000
+Message-ID: <61540.r237817387@nixpkgs.nixlore.dev>
+In-Reply-To: <61540@nixpkgs.nixlore.dev>
+References: <61540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492649287
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61540#pullrequestreview-237817387
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will eventually test the rollback on my laptop and then the forward migration to verify my theories. Everyone else is welcome as well :)
+Approved.
+
+Result of `nix-review pr 61540` [1](https://github.com/Mic92/nix-review)
+
+  3 package were build:
+- flashplayer
+  - flashplayer-standalone
+  - flashplayer-standalone-debugger
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
