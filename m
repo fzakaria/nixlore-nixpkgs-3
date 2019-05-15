@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Depend on curl.dev to provide `curl-config`.
-Date: Wed, 15 May 2019 00:12:13 +0000
-Message-ID: <61527.r237559051@nixpkgs.nixlore.dev>
-In-Reply-To: <61527@nixpkgs.nixlore.dev>
-References: <61527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: remove souper-2017-03-23
+Date: Wed, 15 May 2019 00:12:33 +0000
+Message-ID: <61509.c492455960@nixpkgs.nixlore.dev>
+In-Reply-To: <61509@nixpkgs.nixlore.dev>
+References: <61509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61527#pullrequestreview-237559051
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61509#issuecomment-492455960
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a —with-curl option for git? I think that would be better. Otherwise you wind up linking to the nonstatic curl I think
+While I'm not entirely knowledgeable on clang/llvm, I'm with @thoughtpolice in that we should get rid of old/unused/unmaintained software over time. Additionally we have a huge advantage with nixpkgs + hydra in that users are able to just use an older nixpkgs version and use hydra's builds, years after packages have been removed.
