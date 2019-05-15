@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyftdi: init at 0.29.4
-Date: Wed, 15 May 2019 01:30:10 +0000
-Message-ID: <61256.c492469756@nixpkgs.nixlore.dev>
-In-Reply-To: <61256@nixpkgs.nixlore.dev>
-References: <61256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: servant: Don't write to $doc if disabled.
+Date: Wed, 15 May 2019 01:33:10 +0000
+Message-ID: <61526.rc284059243@nixpkgs.nixlore.dev>
+In-Reply-To: <61526.rc284053311@nixpkgs.nixlore.dev>
+References: <61526@nixpkgs.nixlore.dev> <61526.rc284053311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61256#issuecomment-492469756
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61526#discussion_r284059243
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.pyftdi
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -764,8 +764,16 @@ self: super: {
+>          '';
+>        };
+>      in overrideCabal super.servant (old: {
+> +      # If `enableSeparateDocOutput` is false, `$doc` is not set.
+> +      # Unfortunately we can't check `enableSeparateDocOutput` directly
+> +      # here in nix, so we have to check it in bash.
+>        postInstall = old.postInstall or "" + ''
+> -        ln -s ${docs} $doc/share/doc/servant
+
+What does `!outputDoc` do? Is that negating a string somehow?
