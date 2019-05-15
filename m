@@ -1,27 +1,25 @@
 From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
-Date: Wed, 15 May 2019 15:01:16 +0000
-Message-ID: <60423.rc284302972@nixpkgs.nixlore.dev>
-In-Reply-To: <60423.rc284266719@nixpkgs.nixlore.dev>
-References: <60423@nixpkgs.nixlore.dev> <60423.rc284266719@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 15:20:43 +0000
+Message-ID: <60423.c492700531@nixpkgs.nixlore.dev>
+In-Reply-To: <60423@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284302972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#issuecomment-492700531
 X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  sha256 = {
-> +    "i686-linux" = "c45be9ff32a5acef91befc85d545402daac5cef627fe8f17fea40ae387b35b22";
-> +    "x86_64-linux" = "7a87f19bc48cbe017321c72da244d879a7da364b92b3a89b742d437ffcd585d3";
-> +    "x86_64-darwin" = "e393be5dd82ea1900e3a0597b6cb2e4c924b6acda4297d9d3eff5abcc857f32c";
-> +  }.${system};
-> +
-> +  src = fetchurl {
-> +    name = "VSCodium_${version}_${plat}.${archive_fmt}";
+With my latest commit:
 
-oops, thanks :sweat_smile:
+```nix
+error: anonymous function at /home/stanislas/nixpkgs/pkgs/applications/editors/vscode/generic.nix:1:1 called without required argument 'sha256', at /home/stanislas/nixpkgs/lib/customisation.nix:69:12
+```
+
+If I drop rec as you suggested above:
+
+```
+error: undefined variable 'version' at /home/stanislas/nixpkgs/pkgs/applications/editors/vscode/vscode.nix:32:22
+```
