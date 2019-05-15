@@ -1,26 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: servant: Don't write to $doc if disabled.
-Date: Wed, 15 May 2019 01:33:10 +0000
-Message-ID: <61526.rc284059243@nixpkgs.nixlore.dev>
-In-Reply-To: <61526.rc284053311@nixpkgs.nixlore.dev>
-References: <61526@nixpkgs.nixlore.dev> <61526.rc284053311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: fix building on macOS with enableX11 = false
+Date: Wed, 15 May 2019 01:39:43 +0000
+Message-ID: <61483.rc284060155@nixpkgs.nixlore.dev>
+In-Reply-To: <61483.rc284001503@nixpkgs.nixlore.dev>
+References: <61483@nixpkgs.nixlore.dev> <61483.rc284001503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61526#discussion_r284059243
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61483#discussion_r284060155
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -764,8 +764,16 @@ self: super: {
->          '';
->        };
->      in overrideCabal super.servant (old: {
-> +      # If `enableSeparateDocOutput` is false, `$doc` is not set.
-> +      # Unfortunately we can't check `enableSeparateDocOutput` directly
-> +      # here in nix, so we have to check it in bash.
->        postInstall = old.postInstall or "" + ''
-> -        ln -s ${docs} $doc/share/doc/servant
+> diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation (rec {
+>    echo -e '\ninstall:\n\tcp $(FSMONITOR)$(EXEC_EXT) $(INSTALLDIR)' >> src/fsmonitor/linux/Makefile
+>    '';
+>  
+> -  makeFlags = "INSTALLDIR=$(out)/bin/" + (if enableX11 then " UISTYLE=gtk2" else "")
+> +  makeFlags = "INSTALLDIR=$(out)/bin/ UISTYLE=" + (if enableX11 then "gtk2" else "text")
+>      + (if ! ocaml.nativeCompilers then " NATIVE=false" else "");
 
-What does `!outputDoc` do? Is that negating a string somehow?
+Done. I tested (on macOS) and the resulting derivation is identical to the previous version (both with and without `enableX11`).
