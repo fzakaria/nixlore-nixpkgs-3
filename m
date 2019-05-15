@@ -1,41 +1,75 @@
-From: "cizra" <cizra@users.noreply.github.com>
+From: "Elmo Todurov" <elmo.todurov@eesti.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libfprint: added a fork for Lenovo ThinkPad
-Date: Wed, 15 May 2019 15:25:26 +0000
-Message-ID: <61546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfprint: added option to use fork for Lenovo ThinkPad
+Date: Wed, 15 May 2019 15:25:27 +0000
+Message-ID: <61546.patch.394b43f1fd8a@nixpkgs.nixlore.dev>
+In-Reply-To: <61546@nixpkgs.nixlore.dev>
+References: <61546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546/commits/394b43f1fd8a937798c99a9eb4a380f479c39d5b
 X-GitHub-Login: cizra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lenovo ThinkPads have a fingerprint sensor with special needs. There's a fork of libfprintd available that supports it.
-
-###### Things done
-1. Added `thinkpad` option to `pkgs/development/libraries/libfprint/default.nix`
-2. Added `thinkpad` option to `fprintd` (package and service)
-
-Usage:
-```
-  services.fprintd.package = pkgs.fprintd-thinkpad;
-  services.fprintd.enable = true;
-```
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libfprint/default.nix           | 29 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 2 files changed, 24 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61546
-base-commit: c00a043ce2f7630e0564ba4ff3738161a9aa6349
+diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
+index 3f3062e3c081..410496a7bb77 100644
+--- a/pkgs/development/libraries/libfprint/default.nix
++++ b/pkgs/development/libraries/libfprint/default.nix
+@@ -1,16 +1,29 @@
+-{ stdenv, fetchurl, pkgconfig, meson, ninja, libusb, pixman, glib, nss, gtk3
+-, coreutils, gtk-doc, docbook_xsl, docbook_xml_dtd_43 }:
++{ thinkpad ? false, stdenv, fetchFromGitHub, fetchurl, pkgconfig, meson, ninja, libusb, pixman, glib, nss, gtk3
++, coreutils, gtk-doc, docbook_xsl, docbook_xml_dtd_43, openssl ? null }:
++
++assert thinkpad -> openssl != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "libfprint-${version}";
++  pname = "libfprint" + stdenv.lib.optionalString thinkpad "-thinkpad";
+   version = "0.99.0";
+ 
+-  src = fetchurl {
+-    url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/82ba3cef5bdf72997df711eacdb13c0f/libfprint-${version}.tar.xz";
+-    sha256 = "16r4nl40y0jri57jiqmdz4s87byblx22lbhyvqpljd6mqm5rg187";
+-  };
++  src = {
++    libfprint-thinkpad =
++      fetchFromGitHub {
++        owner = "3v1n0";
++        repo = "libfprint";
++        rev = "2e2e3821717e9042e93a995bdbd3d00f2df0be9c";
++        sha256 = "1vps1wrp7hskf13f7jrv0dwry2fcid76x2w463wplngp63cj7b3b";
++      };
++    libfprint = fetchurl {
++      url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/82ba3cef5bdf72997df711eacdb13c0f/libfprint-${version}.tar.xz";
++      sha256 = "16r4nl40y0jri57jiqmdz4s87byblx22lbhyvqpljd6mqm5rg187";
++    };
++  }.${pname};
++
++  buildInputs = [ libusb pixman glib nss gtk3 ]
++    ++ stdenv.lib.optional thinkpad openssl;
+ 
+-  buildInputs = [ libusb pixman glib nss gtk3 ];
+   nativeBuildInputs = [ pkgconfig meson ninja gtk-doc docbook_xsl docbook_xml_dtd_43 ];
+ 
+   mesonFlags = [ "-Dudev_rules_dir=lib/udev/rules.d" "-Dx11-examples=false" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2dab6fdba34..f9655363a90d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11299,6 +11299,9 @@ in
+   };
+ 
+   libfprint = callPackage ../development/libraries/libfprint { };
++  libfprint-thinkpad = libfprint.override {
++    thinkpad = true;
++  };
+ 
+   libfpx = callPackage ../development/libraries/libfpx { };
+ 
