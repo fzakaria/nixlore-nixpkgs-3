@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] k2pdfopt: patch custom leptonica with security fixes
-Date: Wed, 15 May 2019 16:23:52 +0000
-Message-ID: <61476.merged.1557937432@nixpkgs.nixlore.dev>
-In-Reply-To: <61476@nixpkgs.nixlore.dev>
-References: <61476@nixpkgs.nixlore.dev>
+Subject: Re: regression in clang 8 package with regards to -cc1as parameters
+Date: Wed, 15 May 2019 16:24:00 +0000
+Message-ID: <61501.c492725202@nixpkgs.nixlore.dev>
+In-Reply-To: <61501@nixpkgs.nixlore.dev>
+References: <61501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61476
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61501#issuecomment-492725202
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 08b14d4d36602a85d151dc8a8f3c2992235bdf60.
+I just tried to reproduce this in a separate gist and I was unable to. There's still a mysterious difference between the nixos package and a build from source, but I'll close this until I can come back with an easier repro. Thanks for your time
