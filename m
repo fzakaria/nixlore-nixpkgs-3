@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Biber shebang error
-Date: Wed, 15 May 2019 11:41:12 +0000
-Message-ID: <61520.c492619637@nixpkgs.nixlore.dev>
-In-Reply-To: <61520@nixpkgs.nixlore.dev>
-References: <61520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr: fix cross-compilation
+Date: Wed, 15 May 2019 11:56:28 +0000
+Message-ID: <61245.c492623792@nixpkgs.nixlore.dev>
+In-Reply-To: <61245@nixpkgs.nixlore.dev>
+References: <61245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61520#issuecomment-492619637
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-492623792
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't finished yet but https://github.com/NixOS/nixpkgs/commit/a1533dfc414961bb723937c111f5fe0925411f75 or https://github.com/NixOS/nixpkgs/commit/61bc03c017f18e2fe54d209ae8ba8a42033b9564 is likely the culprit
+BTW this sort of patch is the sort that really makes me doubt whether it's a good idea to support cross-compilation, because it adds considerable complexity and makes it harder to maintain/update the openexr package.
