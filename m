@@ -1,20 +1,36 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: expose fetchcargo in rustPlatform?
-Date: Wed, 15 May 2019 02:39:57 +0000
-Message-ID: <61528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.funcsigs: fix tests on pypy3
+Date: Wed, 15 May 2019 02:59:27 +0000
+Message-ID: <61529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61528
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61529
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building my external Rust projects for embedded systems using Nix, I find myself having to copy-paste the ``fetchcargo.nix`` file from nixpkgs into every project's repository.
+###### Motivation for this change
 
-I could import it with ``<nixpkgs/pkgs/build-support/rust/fetchcargo.nix>``, but this does not play nice with the common coding pattern ``pkgs ? import <nixpkgs>`` which allows overriding ``pkgs``.
+This package has a spurious test failure on PyPy3, which was reported
+upstream a while ago: https://github.com/testing-cabal/funcsigs/issues/10
 
-Is there opposition to making it accessible e.g. as ``pkgs.rustPlatform.fetchcargo``?
+This is fixed thanks to the included patch, which was authored and is
+also used by the Gentoo Python team.
+
+With this, packages like 'pytest' and 'click' now work under PyPy3.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61528
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61529
+base-commit: 1d9aaf65697cee18f8ddd8c79ef87f392202c41e
