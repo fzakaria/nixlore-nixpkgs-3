@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Wed, 15 May 2019 18:40:54 +0000
-Message-ID: <61202.c492775093@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable job fails to evaluate/run on hydra
+Date: Wed, 15 May 2019 18:41:27 +0000
+Message-ID: <61498.c492775310@nixpkgs.nixlore.dev>
+In-Reply-To: <61498@nixpkgs.nixlore.dev>
+References: <61498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-492775093
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61498#issuecomment-492775310
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do these even use the huge full `glibcLocales` and not one with only this single language?  :woman_shrugging:
+up and running again it seems
