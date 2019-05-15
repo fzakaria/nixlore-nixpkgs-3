@@ -1,17 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] phpPackages: add php packages
-Date: Wed, 15 May 2019 17:58:48 +0000
-Message-ID: <61466.r237981237@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 18:02:22 +0000
+Message-ID: <61466.c492760496@nixpkgs.nixlore.dev>
 In-Reply-To: <61466@nixpkgs.nixlore.dev>
 References: <61466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466#pullrequestreview-237981237
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466#issuecomment-492760496
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I also don't see the need for: [02a5410](https://github.com/NixOS/nixpkgs/commit/02a5410e9526aacc86b261b88668c929a0c0339b)
+> 
+> Because it adds more complexity than needed. And if you want to override libcouchbase, you can do it by on overlay or possibly using overrideAttrs.
 
-See left notes.
+How to use overrideAttrs in nur-packages?
