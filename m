@@ -1,27 +1,17 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] phpPackages: add php packages
-Date: Wed, 15 May 2019 17:55:13 +0000
-Message-ID: <61466.rc284378881@nixpkgs.nixlore.dev>
-In-Reply-To: <61466.patch.0962aa7d544e@nixpkgs.nixlore.dev>
-References: <61466@nixpkgs.nixlore.dev> <61466.patch.0962aa7d544e@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 17:58:19 +0000
+Message-ID: <61466.c492759054@nixpkgs.nixlore.dev>
+In-Reply-To: <61466@nixpkgs.nixlore.dev>
+References: <61466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466#discussion_r284378881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61466#issuecomment-492759054
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -142,6 +142,17 @@ let
-> [...]
->  
-> +  event = buildPecl rec {
-> +    version = "2.5.0";
-> +    pname = "event";
-> +
-> +    sha256 = "1igbxla4s784z7lw1jar6pjyfn596040a52kfmawwclqf9qcvx0v";
-> +
-> +    configureFlags = [ "--with-event-libevent-dir=${libevent.dev}" ];
+I also don't see the need for: https://github.com/NixOS/nixpkgs/pull/61466/commits/02a5410e9526aacc86b261b88668c929a0c0339b
 
-`pkgs.libevent.dev`
+Because it adds more complexity than needed. And if you want to override libcouchbase, you can do it by on overlay or possibly using overrideAttrs.
