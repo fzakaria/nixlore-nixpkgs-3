@@ -1,56 +1,46 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discount: 2.2.4 -> 2.2.6, tests
-Date: Wed, 15 May 2019 22:20:20 +0000
-Message-ID: <61569.patch.cb1cf0959d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <61569@nixpkgs.nixlore.dev>
-References: <61569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Move renames to their appropriate places
+Date: Wed, 15 May 2019 22:41:37 +0000
+Message-ID: <61570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61569/commits/cb1cf0959d0c42a274581064959bf23d33291db8
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61570
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now using the GitHub source.
+Having a centralized list of renamed/changed/removed options is bad
+because
+- It breaks `disabledModules`, because disabling a module that has a
+renamed option wouldn't disable the rename, but of course if the module
+is disabled, the rename doesn't actually work because the option it
+renames to doesn't exist anymore.
+- Modules don't see their renames right next to them, and people need to
+edit this file instead of declaring renames right where it makes sense.
 
-https://github.com/Orc/discount/releases/tag/v2.2.5
-https://github.com/Orc/discount/releases/tag/v2.2.6
+This is only a partial PR. I can update this PR with the rest if nobody has any complaints.
+
+###### Motivation for this change
+
+###### Things done
+
+I have not tested this.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/text/discount/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/text/discount/default.nix b/pkgs/tools/text/discount/default.nix
-index 69fce7a109cc..34e1c3b0ace4 100644
---- a/pkgs/tools/text/discount/default.nix
-+++ b/pkgs/tools/text/discount/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  version = "2.2.4";
--  name = "discount-${version}";
-+  version = "2.2.6";
-+  pname = "discount";
- 
--  src = fetchurl {
--    url = "http://www.pell.portland.or.us/~orc/Code/discount/discount-${version}.tar.bz2";
--    sha256 = "199hwajpspqil0a4y3yxsmhdp2dm73gqkzfk4mrwzsmlq8y1xzbl";
-+  src = fetchFromGitHub {
-+    owner = "Orc";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1y066jkxfas0vdixbqq66j9p00a102sbfgq5gbrblfczqjrmc38w";
-   };
- 
-   patches = ./fix-configure-path.patch;
-@@ -19,6 +21,8 @@ stdenv.mkDerivation rec {
-     "--with-fenced-code"
-   ];
- 
-+  doCheck = true;
-+
-   meta = with stdenv.lib; {
-     description = "Implementation of Markdown markup language in C";
-     homepage = http://www.pell.portland.or.us/~orc/Code/discount/;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61570
+base-commit: 6cb987607cc71a89f7a51c0b050ccd8a828859cd
