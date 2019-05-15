@@ -1,15 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] graalvm: rc15->19.0.0
-Date: Tue, 14 May 2019 23:59:28 +0000
-Message-ID: <61475.c492453509@nixpkgs.nixlore.dev>
-In-Reply-To: <61475@nixpkgs.nixlore.dev>
-References: <61475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: Depend on curl.dev to provide `curl-config`.
+Date: Wed, 15 May 2019 00:12:13 +0000
+Message-ID: <61527.r237559051@nixpkgs.nixlore.dev>
+In-Reply-To: <61527@nixpkgs.nixlore.dev>
+References: <61527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61475#issuecomment-492453509
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61527#pullrequestreview-237559051
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to try again after your commit myself... (may take 40 mins), but the errors comes relatively early, they changes the spec of the mx config files where language isn't a valid key anymore.
+Is there a —with-curl option for git? I think that would be better. Otherwise you wind up linking to the nonstatic curl I think
