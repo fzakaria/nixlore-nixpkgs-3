@@ -1,27 +1,27 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
-Date: Wed, 15 May 2019 13:52:32 +0000
-Message-ID: <60423.rc284266220@nixpkgs.nixlore.dev>
-In-Reply-To: <60423.patch.c549f3c89d51@nixpkgs.nixlore.dev>
-References: <60423@nixpkgs.nixlore.dev> <60423.patch.c549f3c89d51@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 13:53:28 +0000
+Message-ID: <60423.rc284266719@nixpkgs.nixlore.dev>
+In-Reply-To: <60423.patch.407988726501@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev> <60423.patch.407988726501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284266220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284266719
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    "i686-linux" = "linux-ia32";
-> +    "x86_64-linux" = "linux-x64";
-> +    "x86_64-darwin" = "darwin";
+> +  sha256 = {
+> +    "i686-linux" = "c45be9ff32a5acef91befc85d545402daac5cef627fe8f17fea40ae387b35b22";
+> +    "x86_64-linux" = "7a87f19bc48cbe017321c72da244d879a7da364b92b3a89b742d437ffcd585d3";
+> +    "x86_64-darwin" = "e393be5dd82ea1900e3a0597b6cb2e4c924b6acda4297d9d3eff5abcc857f32c";
 > +  }.${system};
 > +
-> +  archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
-> +
-> +  inherit (stdenv.hostPlatform) system;
+> +  src = fetchurl {
+> +    name = "VSCodium_${version}_${plat}.${archive_fmt}";
 
-`plat`, `archive_fmt`, `system` and `sha256` are not used arguments for a call to generic.nix, move them to a `let ... in`.
+Not sure if `archive_fmt` is useful here, you seem to download .tar.gz in all cases.
