@@ -1,24 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Don't depend `curl-config` when cross-compiling.
-Date: Wed, 15 May 2019 20:50:01 +0000
-Message-ID: <61552.rc284445048@nixpkgs.nixlore.dev>
-In-Reply-To: <61552.patch.dd8fad19669e@nixpkgs.nixlore.dev>
-References: <61552@nixpkgs.nixlore.dev> <61552.patch.dd8fad19669e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr: fix cross-compilation
+Date: Wed, 15 May 2019 20:51:34 +0000
+Message-ID: <61245.c492818983@nixpkgs.nixlore.dev>
+In-Reply-To: <61245@nixpkgs.nixlore.dev>
+References: <61245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61552#discussion_r284445048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-492818983
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-> @@ -76,6 +77,9 @@ stdenv.mkDerivation {
->    configureFlags = stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
->      "ac_cv_fread_reads_directories=yes"
->      "ac_cv_snprintf_returns_bogus=no"
-> +    # Provide curl manually, do not rely on `curl-config`
-> +    # See also `CURL_LDFLAGS` below.
-> +    "--with-curl=${symlinkJoin { name = "curl-libs-and-headers"; paths = [ curl.out curl.dev ]; }}"
-
-Actually maybe try `CURL_CONFIG=${curl.dev}/bin/curl-config`? from here: https://github.com/git/git/blob/master/configure.ac#L597
+It's definitely ugly, but I would hope we can improve it over time. It is possible to write build script that work elegantly, openexr just doesn't. I meant to approve a025f8535e88d21124998ae79cf4de636a77771d not a347ec5a35db056ada40f289d12297033d943e98.
