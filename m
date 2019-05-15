@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p11-kit: 0.23.14 -> 0.23.15
-Date: Mon, 13 May 2019 21:28:32 +0000
-Message-ID: <54750.merged.1557782912@nixpkgs.nixlore.dev>
-In-Reply-To: <54750@nixpkgs.nixlore.dev>
-References: <54750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a programs.podman module
+Date: Wed, 15 May 2019 23:01:56 +0000
+Message-ID: <54925.c492855359@nixpkgs.nixlore.dev>
+In-Reply-To: <54925@nixpkgs.nixlore.dev>
+References: <54925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54750
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54925#issuecomment-492855359
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c739b09d85d0dab23a9d6ffaef2ec525c28e7086.
+Um, so this is a pretty much fully hard-coded configuration? Relevant for NixOS/rfcs#42
