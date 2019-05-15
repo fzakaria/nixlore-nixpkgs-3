@@ -1,29 +1,42 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint: added a fork for Lenovo ThinkPad
-Date: Wed, 15 May 2019 19:15:39 +0000
-Message-ID: <61546.rc284410603@nixpkgs.nixlore.dev>
-In-Reply-To: <61546.patch.394b43f1fd8a@nixpkgs.nixlore.dev>
-References: <61546@nixpkgs.nixlore.dev> <61546.patch.394b43f1fd8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xbill: init at 2.1
+Date: Wed, 15 May 2019 19:15:56 +0000
+Message-ID: <61548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546#discussion_r284410603
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61548
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-> @@ -1,14 +1,19 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/82ba3cef5bdf72997df711eacdb13c0f/libfprint-${version}.tar.xz";
-> -    sha256 = "16r4nl40y0jri57jiqmdz4s87byblx22lbhyvqpljd6mqm5rg187";
-> -  };
-> +  src = fetchurl (
-> +    if thinkpad then {
-> +      url = "https://github.com/3v1n0/libfprint/archive/V_0_99_0.tar.gz";  # how to transform 0.99.0 into 0_99_0?
+Old game, once more popular than Quake (but not Quake Ⅱ).
 
-```suggestion
-      url = "https://github.com/3v1n0/libfprint/archive/V_${stdenv.lib.replaceStrings ["."] ["_"] version}.tar.gz";
-```
+From the homepage:
+
+Ever get the feeling that nothing is going right? You're a sysadmin, and
+someone's trying to destroy your computers. The little people running
+around the screen are trying to infect your computers with Wingdows
+[TM], a virus cleverly designed to resemble a popular operating system.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61548
+base-commit: a468035cc0a7ea2ea37c7da09f638690818427e6
