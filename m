@@ -1,31 +1,37 @@
-From: "Svein Ove Aas" <svein@google.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/games/adom/default.nix
-Date: Wed, 15 May 2019 14:55:36 +0000
-Message-ID: <61543.patch.985c5b2dd810@nixpkgs.nixlore.dev>
-In-Reply-To: <61543@nixpkgs.nixlore.dev>
-References: <61543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packer: 1.3.3 -> 1.4.0
+Date: Wed, 15 May 2019 14:57:27 +0000
+Message-ID: <61544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61543/commits/985c5b2dd81012ff81dc92e19f04a4b5632ce61f
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61544
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Renaud <c0bw3b@users.noreply.github.com>
----
- pkgs/games/adom/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+New version available upstream: https://github.com/hashicorp/packer/blob/master/CHANGELOG.md
 
-diff --git a/pkgs/games/adom/default.nix b/pkgs/games/adom/default.nix
-index 2f0e5518ec49..7f1ea56a07a2 100644
---- a/pkgs/games/adom/default.nix
-+++ b/pkgs/games/adom/default.nix
-@@ -65,6 +65,7 @@ let
-       cd $out/share/adom; exec adom
-       EOF
-       chmod +x $out/bin/adom
-+      runHook postInstall
-     '';
- 
-     meta = with stdenv.lib; {
+Would be great if we can backport it to 19.03.
+The commit applies cleanly on top of release-19.03 and was tested same as this one by me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61544
+base-commit: dba7af031d9052e70dcb864cb423f0ca4fba47c5
