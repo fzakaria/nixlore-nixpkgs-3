@@ -1,22 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] k2pdfopt: patch custom leptonica with security fixes
-Date: Wed, 15 May 2019 09:03:11 +0000
-Message-ID: <61476.rc284155061@nixpkgs.nixlore.dev>
-In-Reply-To: <61476.rc283777612@nixpkgs.nixlore.dev>
-References: <61476@nixpkgs.nixlore.dev> <61476.rc283777612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linbox: 1.6.1 -> 1.6.2
+Date: Wed, 15 May 2019 09:07:58 +0000
+Message-ID: <61535.c492572023@nixpkgs.nixlore.dev>
+In-Reply-To: <61535@nixpkgs.nixlore.dev>
+References: <61535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61476#discussion_r284155061
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61535#issuecomment-492572023
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
-> @@ -57,7 +57,28 @@ stdenv.mkDerivation rec {
->        prePatch = ''
->          cp ${src}/leptonica_mod/{allheaders.h,dewarp2.c,leptwin.c} src/
->        '';
-> -      patches = [];
-
-Ah ok. Damn.
+@GrahamcOfBorg build linbox
