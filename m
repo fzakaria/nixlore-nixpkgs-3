@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] foundationdb: add fdb 6.1 with cmake build
-Date: Wed, 15 May 2019 14:54:40 +0000
-Message-ID: <61009.merged.1557932080@nixpkgs.nixlore.dev>
-In-Reply-To: <61009@nixpkgs.nixlore.dev>
-References: <61009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/geoclue2: restructure module made by worldofpeace
+Date: Wed, 15 May 2019 17:55:55 +0000
+Message-ID: <60681.c492758114@nixpkgs.nixlore.dev>
+In-Reply-To: <60681@nixpkgs.nixlore.dev>
+References: <60681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60681#issuecomment-492758114
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dba7af031d9052e70dcb864cb423f0ca4fba47c5.
+@worldofpeace I hope that was what you meant? I hope so, otherwise @ me and I will revert and change what is needed.
