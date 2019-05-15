@@ -1,20 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression in clang 8 package with regards to -cc1as parameters
-Date: Wed, 15 May 2019 14:26:26 +0000
-Message-ID: <61501.c492677750@nixpkgs.nixlore.dev>
-In-Reply-To: <61501@nixpkgs.nixlore.dev>
-References: <61501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr: fix cross-compilation
+Date: Wed, 15 May 2019 14:31:57 +0000
+Message-ID: <61245.c492680220@nixpkgs.nixlore.dev>
+In-Reply-To: <61245@nixpkgs.nixlore.dev>
+References: <61245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61501#issuecomment-492677750
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-492680220
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to dump what flags zig is passing? I tried doing this with plain clang, and it seems to work as expected:
+@edolstra I don't know how you can draw a general story about cross compilation support from this. Maybe `openexr` is a bridge to far, but other packages aren't? Then again, `openexr` has barely changed in years. Per the upcoming RFC, I think people have a right to rip out any per-package cross patch that interferes with something important for a high tier, so what's the practical damage then?
 
-```
-touch a.s
-nix run -f https://github.com/NixOS/nixpkgs-channels/archive/190727db4ea.tar.gz llvmPackages_8.clang-unwrapped -c clang -cc1as -triple x86_64-unknown-linux-gnu a.s
-```
+I'm basically finished making big infra overhauls for cross; it works now. If somebody else wants a package to work a take that as external demand, not my own dream, and try to assist them. I'm obviously biased, but I think the feature is pretty popular?
