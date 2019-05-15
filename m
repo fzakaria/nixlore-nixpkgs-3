@@ -1,37 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] slirp4netns: 0.3.0-alpha2 -> 0.3.0, deps
-Date: Wed, 15 May 2019 22:08:03 +0000
-Message-ID: <61562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] slirp4netns: 0.3.0-alpha.2 -> 0.3.0
+Date: Wed, 15 May 2019 22:08:04 +0000
+Message-ID: <61562.patch.f559e9dfef25@nixpkgs.nixlore.dev>
+In-Reply-To: <61562@nixpkgs.nixlore.dev>
+References: <61562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61562/commits/f559e9dfef25ef5c56b8aa02c0f2c8c708adc61a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Prefer release versions.
-
-Not sure how to test this properly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/slirp4netns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61562
-base-commit: d0ea2df4fbc9db734f8e422e75fa062ab9d417eb
+diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
+index 3515a127510f..20db6cdfb5c7 100644
+--- a/pkgs/tools/networking/slirp4netns/default.nix
++++ b/pkgs/tools/networking/slirp4netns/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "slirp4netns-${version}";
+-  version = "0.3.0-alpha.2";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rootless-containers";
+     repo = "slirp4netns";
+     rev = "v${version}";
+-    sha256 = "163nwdwi1qigma1c5svm8llgd8pn4sbkchw67ry3v0gfxa9mxibk";
++    sha256 = "079m44l4l0p1c2sbkpzsy6zpv94glwmrc72ip2djcscnaq4b1763";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
