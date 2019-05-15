@@ -1,27 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Wed, 15 May 2019 01:39:51 +0000
-Message-ID: <61366.rc284060166@nixpkgs.nixlore.dev>
-In-Reply-To: <61366.rc283501920@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev> <61366.rc283501920@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 01:40:36 +0000
+Message-ID: <61366.rc284060277@nixpkgs.nixlore.dev>
+In-Reply-To: <61366.patch.e645c763b474@nixpkgs.nixlore.dev>
+References: <61366@nixpkgs.nixlore.dev> <61366.patch.e645c763b474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r284060166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#discussion_r284060277
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/deepin/dde-file-manager/default.nix b/pkgs/desktops/deepin/dde-file-manager/default.nix
-> @@ -0,0 +1,235 @@
+> @@ -0,0 +1,250 @@
 > [...]
 > +
-> +  buildInputs = [
-> +    avfs                   # recommended
-> +    dde-dock                # build
-> +    dde-polkit-agent
-> +    dde-qt-dbus-factory    # build arch ?
-> +    deepin-anything        # build run [amd64 i386]
-> +    deepin-movie-reborn      # build arch
+> +  preBuild = ''
+> +    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${zlib}/lib";
+> +    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${libX11}/lib";
+> +  '';
+> +
+> +  postInstall = ''
+> +    # shebang will be fixed in fixup pahse only if file is executable
 
-`outputs = [ "out" "dev" ];` for `deepin-movie-reborn`.
+```suggestion
+    # shebang will be fixed in fixup phase only if file is executable
+```
