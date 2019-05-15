@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
-Date: Wed, 15 May 2019 14:56:39 +0000
-Message-ID: <60423.rc284300387@nixpkgs.nixlore.dev>
-In-Reply-To: <60423.rc284266220@nixpkgs.nixlore.dev>
-References: <60423@nixpkgs.nixlore.dev> <60423.rc284266220@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 15:01:16 +0000
+Message-ID: <60423.rc284302972@nixpkgs.nixlore.dev>
+In-Reply-To: <60423.rc284266719@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev> <60423.rc284266719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284300387
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284302972
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    "i686-linux" = "linux-ia32";
-> +    "x86_64-linux" = "linux-x64";
-> +    "x86_64-darwin" = "darwin";
+> +  sha256 = {
+> +    "i686-linux" = "c45be9ff32a5acef91befc85d545402daac5cef627fe8f17fea40ae387b35b22";
+> +    "x86_64-linux" = "7a87f19bc48cbe017321c72da244d879a7da364b92b3a89b742d437ffcd585d3";
+> +    "x86_64-darwin" = "e393be5dd82ea1900e3a0597b6cb2e4c924b6acda4297d9d3eff5abcc857f32c";
 > +  }.${system};
 > +
-> +  archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
-> +
-> +  inherit (stdenv.hostPlatform) system;
+> +  src = fetchurl {
+> +    name = "VSCodium_${version}_${plat}.${archive_fmt}";
 
-Yes. Can drop `rec` probably.
+oops, thanks :sweat_smile:
