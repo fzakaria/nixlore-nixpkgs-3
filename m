@@ -1,24 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: add defaults option
-Date: Sun, 12 May 2019 23:51:52 +0000
-Message-ID: <49506.rc283160952@nixpkgs.nixlore.dev>
-In-Reply-To: <49506.rc283153071@nixpkgs.nixlore.dev>
-References: <49506@nixpkgs.nixlore.dev> <49506.rc283153071@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 21:04:56 +0000
+Message-ID: <49506.c492823372@nixpkgs.nixlore.dev>
+In-Reply-To: <49506@nixpkgs.nixlore.dev>
+References: <49506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49506#discussion_r283160952
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49506#issuecomment-492823372
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -426,6 +426,11 @@ let
->                "session optional ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start"}
->            ${optionalString (config.virtualisation.lxc.lxcfs.enable)
->                 "session optional ${pkgs.lxc}/lib/security/pam_cgfs.so -c all"}
-> +
-> +          ${optionalString (config.security.pam.defaults != null) ''
-> +            ("# Lines appended via security.pam.defaults.
+Man, this PAM config sure is a mess..
 
-Can't believe I missed that. Thanks.
+I'm pretty sure this option here isn't strictly needed actually, the module system itself should allow you to set `text = mkDefault "some extra text"` which should concatenate with the default specified there. It would probably even make more sense to change the PAM module to not use `mkDefault` there such that you don't need a `mkDefault` to add to it, oh well. Note that you might need `mkAfter` to control the ordering of it, so `text = mkDefault (mkAfter "some extra text after the default definition")` should work.
