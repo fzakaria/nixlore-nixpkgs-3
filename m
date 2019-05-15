@@ -1,17 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openexr: fix cross-compilation
-Date: Wed, 15 May 2019 14:31:57 +0000
-Message-ID: <61245.c492680220@nixpkgs.nixlore.dev>
-In-Reply-To: <61245@nixpkgs.nixlore.dev>
-References: <61245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] systemd: 239 -> 242
+Date: Wed, 15 May 2019 14:32:32 +0000
+Message-ID: <61321.rc284287720@nixpkgs.nixlore.dev>
+In-Reply-To: <61321.rc284274781@nixpkgs.nixlore.dev>
+References: <61321@nixpkgs.nixlore.dev> <61321.rc284274781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61245#issuecomment-492680220
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#discussion_r284287720
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I don't know how you can draw a general story about cross compilation support from this. Maybe `openexr` is a bridge to far, but other packages aren't? Then again, `openexr` has barely changed in years. Per the upcoming RFC, I think people have a right to rip out any per-package cross patch that interferes with something important for a high tier, so what's the practical damage then?
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -153,7 +163,21 @@
+> [...]
+> +      service is no longer using <literal>DynamicUser=yes</literal>. In order for the
+> +      upgrade to work we rely on an activation script to move the state from the old
+> +      to the new directory. The older directory (prior <literal>19.09</literal>) was
+> +      <literal>/var/lib/private/systemd/timesync</literal>.
+> +    </para>
+> +    <para>
+> +      As long as the <literal>system.config.stateVersion</literal> is below
+> +      <literal>19.09</literal> we will migrate the state folder to it's proper location
 
-I'm basically finished making big infra overhauls for cross; it works now. If somebody else wants a package to work a take that as external demand, not my own dream, and try to assist them. I'm obviously biased, but I think the feature is pretty popular?
+Done
