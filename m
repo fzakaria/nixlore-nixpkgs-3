@@ -1,24 +1,17 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
-Date: Wed, 15 May 2019 19:16:05 +0000
-Message-ID: <60422.rc284410751@nixpkgs.nixlore.dev>
-In-Reply-To: <60422.rc282442652@nixpkgs.nixlore.dev>
-References: <60422@nixpkgs.nixlore.dev> <60422.rc282442652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
+Date: Wed, 15 May 2019 19:29:35 +0000
+Message-ID: <60423.c492792159@nixpkgs.nixlore.dev>
+In-Reply-To: <60423@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#discussion_r284410751
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#issuecomment-492792159
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -159,6 +159,10 @@ in
->  
->    demoit = callPackage ../servers/demoit { };
->  
-> +  deviceTree = callPackage ../os-specific/linux/device-tree {};
+> Can squash the current progress then. Ideally we want to see that the deduplication doesn't change the hash of the derivation for vscode (the "name to pname" change will need to be split off before we can see that).
 
-`deviceTree` is not a package, it currently only contains the `applyOverlays` attribute, which is for applying overlays to derivations containing device-tree files. Should this still be renamed?
-
-`deviceTree_rpi` is a package, I will rename this to `device-tree_rpi` (to parallel `linux_rpi`) unless somebody suggests a better name.
+Can you clarify this? I agree with " Ideally we want to see that the deduplication doesn't change the hash of the derivation for vscode", but how? ''the "name to pname" change will need to be split off before we can see that'' -> does it change the derivation?
