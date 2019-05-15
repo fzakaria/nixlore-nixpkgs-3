@@ -1,49 +1,35 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
-Date: Wed, 15 May 2019 14:22:29 +0000
-Message-ID: <60423.rc284282404@nixpkgs.nixlore.dev>
-In-Reply-To: <60423.rc284266220@nixpkgs.nixlore.dev>
-References: <60423@nixpkgs.nixlore.dev> <60423.rc284266220@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 14:51:12 +0000
+Message-ID: <60423.rc284297313@nixpkgs.nixlore.dev>
+In-Reply-To: <60423.rc284266719@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev> <60423.rc284266719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284282404
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284297313
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    "i686-linux" = "linux-ia32";
-> +    "x86_64-linux" = "linux-x64";
-> +    "x86_64-darwin" = "darwin";
+> +  sha256 = {
+> +    "i686-linux" = "c45be9ff32a5acef91befc85d545402daac5cef627fe8f17fea40ae387b35b22";
+> +    "x86_64-linux" = "7a87f19bc48cbe017321c72da244d879a7da364b92b3a89b742d437ffcd585d3";
+> +    "x86_64-darwin" = "e393be5dd82ea1900e3a0597b6cb2e4c924b6acda4297d9d3eff5abcc857f32c";
 > +  }.${system};
 > +
-> +  archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
-> +
-> +  inherit (stdenv.hostPlatform) system;
+> +  src = fetchurl {
+> +    name = "VSCodium_${version}_${plat}.${archive_fmt}";
 
-Like this?
-
-```nix
-let
-  inherit (stdenv.hostPlatform) system;
-
-  plat = {
-    "i686-linux" = "linux-ia32";
-    "x86_64-linux" = "linux-x64";
-    "x86_64-darwin" = "darwin";
-  }.${system};
-
-  archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
-
-  sha256 = {
-    "i686-linux" = "0n2k134yx0zirddi5xig4zihn73s8xiga11pwk90f01wp1i0hygg";
-    "x86_64-linux" = "0ljijcqfyrfck5imldis3hx9d9iacnspgnm58kvlziam8y0imwzv";
-    "x86_64-darwin" = "00fg106rggsbng90k1jjp1c6nmnwni5s0fgmbz6k45shfa3iqamc";
-  }.${system};
-in
-  callPackage ./generic.nix (args // rec {
-...
+I look at the line just below
 ```
+url = "https://github.com/VSCodium/vscodium/releases/download/${version}/VSCodium-${plat}-${version}.tar.gz";
+```
+for darwin evaluates to
+```
+url = "https://github.com/VSCodium/vscodium/releases/download/1.33.1/VSCodium-darwin-1.33.1.tar.gz";
+```
+and that is a broken link, so you need to use `archive_fmt` in your definition of `url`, and you can drop `name` attribute as it can be derived from url.
