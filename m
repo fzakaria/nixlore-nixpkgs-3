@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.xcffib: 0.7.0 -> 0.8.0
-Date: Wed, 15 May 2019 03:32:36 +0000
-Message-ID: <61410.merged.1557891156@nixpkgs.nixlore.dev>
-In-Reply-To: <61410@nixpkgs.nixlore.dev>
-References: <61410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.funcsigs: fix tests on pypy3
+Date: Wed, 15 May 2019 03:34:03 +0000
+Message-ID: <61529.c492490465@nixpkgs.nixlore.dev>
+In-Reply-To: <61529@nixpkgs.nixlore.dev>
+References: <61529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61410
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61529#issuecomment-492490465
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90b21e029a565a578d08c1dd3a7cd015ea80e660.
+@GrahamcOfBorg build pypy3Packages.funcsigs pypy3Packages.click
