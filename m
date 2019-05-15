@@ -1,24 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Don't depend `curl-config` when cross-compiling.
-Date: Wed, 15 May 2019 20:54:16 +0000
-Message-ID: <61552.rc284446680@nixpkgs.nixlore.dev>
-In-Reply-To: <61552.rc284445048@nixpkgs.nixlore.dev>
-References: <61552@nixpkgs.nixlore.dev> <61552.rc284445048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: servant: Don't write to $doc if disabled.
+Date: Wed, 15 May 2019 20:55:11 +0000
+Message-ID: <61526.merged.1557953711@nixpkgs.nixlore.dev>
+In-Reply-To: <61526@nixpkgs.nixlore.dev>
+References: <61526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61552#discussion_r284446680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61526
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-> @@ -76,6 +77,9 @@ stdenv.mkDerivation {
->    configureFlags = stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
->      "ac_cv_fread_reads_directories=yes"
->      "ac_cv_snprintf_returns_bogus=no"
-> +    # Provide curl manually, do not rely on `curl-config`
-> +    # See also `CURL_LDFLAGS` below.
-> +    "--with-curl=${symlinkJoin { name = "curl-libs-and-headers"; paths = [ curl.out curl.dev ]; }}"
-
-Using symlinkJoin is usually a bad idea
+Merged into master as d0ea2df4fbc9db734f8e422e75fa062ab9d417eb.
