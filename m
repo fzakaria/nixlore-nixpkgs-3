@@ -1,21 +1,27 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] [WIP] vscodium: init at 1.33.1
-Date: Wed, 15 May 2019 16:53:30 +0000
-Message-ID: <60423.c492735576@nixpkgs.nixlore.dev>
-In-Reply-To: <60423@nixpkgs.nixlore.dev>
-References: <60423@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2019 16:57:12 +0000
+Message-ID: <60423.rc284355652@nixpkgs.nixlore.dev>
+In-Reply-To: <60423.patch.c549f3c89d51@nixpkgs.nixlore.dev>
+References: <60423@nixpkgs.nixlore.dev> <60423.patch.c549f3c89d51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#issuecomment-492735576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60423#discussion_r284355652
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK, last commit is building.
+> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +    src = fetchurl {
+> +      name = "VSCode_${version}_${plat}.${archive_fmt}";
+> +      url = "https://vscode-update.azurewebsites.net/${version}/${plat}/stable";
+> +      inherit sha256;
+> +    };
+> +
+> +  sourceRoot = "";
 
-Can squash the current progress then. Ideally we want to see that the deduplication doesn't change the hash of the derivation for vscode (the "`name` to `pname`" change will need to be split off before we can see that).
-
-> Now, I created a `common.nix` file. Is this what you had in mind? I tried to import it but without luck.
-
-Yes. Though, I think we can leave it without it. The pieces for `plat` and `archive_fmt` are quite small and they are not as important.
+Indentation here
