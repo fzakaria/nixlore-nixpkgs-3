@@ -1,17 +1,22 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NUC8i7HVK kernel panic
+Subject: nmap broken on new Darwin stdenv
 Date: Thu, 16 May 2019 14:42:42 +0000
-Message-ID: <61594@nixpkgs.nixlore.dev>
+Message-ID: <61595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61594
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61595
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`nmap` broke with the new Darwin stdenv changes. See log file here:
 
-![20190516_232237](https://user-images.githubusercontent.com/1218365/57863011-469f7a80-7834-11e9-8750-c6c11807e2c0.jpg)
+https://gist.github.com/dhess/6036918826b8fc97ac38947b082a75e3
+
+This is a bit odd because Homebrew doesn't appear to be doing anything special to compile it:
+
+https://github.com/Homebrew/homebrew-core/blob/master/Formula/nmap.rb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61594
+GitHub: https://github.com/NixOS/nixpkgs/issues/61595
