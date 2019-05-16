@@ -1,20 +1,18 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: Make systemd support configurable
-Date: Thu, 16 May 2019 03:20:29 +0000
-Message-ID: <61581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: Make systemd support configurable. See #61580.
+Date: Thu, 16 May 2019 03:20:30 +0000
+Message-ID: <61581.patch.549ad30497e4@nixpkgs.nixlore.dev>
+In-Reply-To: <61581@nixpkgs.nixlore.dev>
+References: <61581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581/commits/549ad30497e4f8afdf88d7d36878961848585384
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #61580.
-
-On by default, as was before. No evaluations should change.
+On by default, as was before.
 
 The systemd dependency means that all libraries or applications using only libpq
 will also pull systemd into their closures.
@@ -24,23 +22,39 @@ systemd relies on glibc-only features and thus does not build with musl.
 
 With it being configurable, packages that need only the library can at
 least turn it off to reduce their closure size.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61581
-base-commit: 73e116a4953077de17d56b87651f973439666419
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 6e62aee13752..eea94c9c8aed 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -6,6 +6,9 @@ let
+       , glibc, zlib, readline, openssl, icu, systemd, libossp_uuid
+       , pkgconfig, libxml2, tzdata
+ 
++      # This is important to obtain a version of `libpq` that does not depend on systemd.
++      , enableSystemd ? (lib.versionAtLeast "9.6" version && !stdenv.isDarwin)
++
+       # for postgreql.pkgs
+       , this, self, newScope, buildEnv
+ 
+@@ -31,7 +34,7 @@ let
+     buildInputs =
+       [ zlib readline openssl libxml2 makeWrapper ]
+       ++ lib.optionals icuEnabled [ icu ]
+-      ++ lib.optionals (atLeast "9.6" && !stdenv.isDarwin) [ systemd ]
++      ++ lib.optionals enableSystemd [ systemd ]
+       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
+ 
+     nativeBuildInputs = lib.optionals icuEnabled [ pkgconfig ];
+@@ -51,7 +54,7 @@ let
+       "--sysconfdir=/etc"
+       "--libdir=$(lib)/lib"
+       "--with-system-tzdata=${tzdata}/share/zoneinfo"
+-      (lib.optionalString (atLeast "9.6" && !stdenv.isDarwin) "--with-systemd")
++      (lib.optionalString enableSystemd "--with-systemd")
+       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
+     ] ++ lib.optionals icuEnabled [ "--with-icu" ];
+ 
