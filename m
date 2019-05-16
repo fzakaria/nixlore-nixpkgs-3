@@ -1,38 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: 3.3.5 -> 3.3.6
-Date: Thu, 16 May 2019 20:41:20 +0000
-Message-ID: <61603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 3.3.5 -> 3.3.6
+Date: Thu, 16 May 2019 20:41:21 +0000
+Message-ID: <61603.patch.44d938348388@nixpkgs.nixlore.dev>
+In-Reply-To: <61603@nixpkgs.nixlore.dev>
+References: <61603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61603/commits/44d9383483883904231333b6d35368f1d5e8ae5e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/spesmilo/electrum/blob/3.3.6/RELEASE-NOTES
-
-Manually checked source tarball with signature from electrum.org,
-but please check as well :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electrum/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61603
-base-commit: e2bbc6fb469a43384b593f3018920a0f2a090a5e
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 9cabd6dda7c6..6e69665da2bc 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, fetchFromGitHub, python3, python3Packages, zbar, secp256k1 }:
+ 
+ let
+-  version = "3.3.5";
++  version = "3.3.6";
+ 
+   # Not provided in official source releases, which are what upstream signs.
+   tests = fetchFromGitHub {
+     owner = "spesmilo";
+     repo = "electrum";
+     rev = version;
+-    sha256 = "11rzzrv5xxqazcb7q1ig93d6cisqmd1x0jrgvfgzysbzvi51gg11";
++    sha256 = "0s8i6fn1jwk80d036n4c7csv4qnx2k15f6347kr4mllglcpa9hb3";
+ 
+     extraPostFetch = ''
+       mv $out ./all
+@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "1csj0n96zlajnrs39wsazfj5lmy7v7n77cdz56lr8nkmchh6k9z1";
++    sha256 = "0am5ki3z0yvhrz16vp2jjy5fkxxqph0mj9qqpbw3kpql65shykwz";
+   };
+ 
+   postUnpack = ''
