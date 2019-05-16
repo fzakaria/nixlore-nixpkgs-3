@@ -1,17 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: xserver.displayManager: use slim for automatic logins
-Date: Thu, 16 May 2019 14:12:50 +0000
-Message-ID: <46396.c493084660@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2019 14:41:51 +0000
+Message-ID: <46396.c493096725@nixpkgs.nixlore.dev>
 In-Reply-To: <46396@nixpkgs.nixlore.dev>
 References: <46396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46396#issuecomment-493084660
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46396#issuecomment-493096725
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "bug" about lightdm not doing auto-login on crash (haven't checked, but I suspect it's when the session exits non-zero) is imo not a bug. This reduces the risk of a broken session causing a tight loop with the display manager `logging-in → starting session → crashing → restarting`, in those situations switching to a VT could be problematic since AFAIK most DMs will throw away the X server and start a new one, thus pulling the user back to the looping VT.
+@samueldr IMO your scenario is more appropriately handled by lightdm exiting with a non-zero status (assuming the DM exited with a non-zero status) and letting systemd auto-restart the `display-manager` service. This would probably work better because systemd already has in-built mechanisms to prevent a service from entering an infinite start-fail loop (after a few tries, systemd stops trying to restart the service when the service fails relatively quickly after being restarted).
 
-I do not know how to approach this appropriately, but maybe some tip in the documentation that for unattended autologin slim would be more appropriate due to that behaviour, while the behaviour from lightdm is preferred on an end-user's machine.
+This might be what slim does already, although I haven't verified it yet.
