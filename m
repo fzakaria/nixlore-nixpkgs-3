@@ -1,35 +1,64 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: add test for tinydns
-Date: Thu, 16 May 2019 21:48:10 +0000
-Message-ID: <61604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: add test for tinydns
+Date: Thu, 16 May 2019 21:48:11 +0000
+Message-ID: <61604.patch.71fdb6931436@nixpkgs.nixlore.dev>
+In-Reply-To: <61604@nixpkgs.nixlore.dev>
+References: <61604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61604/commits/71fdb6931436e98259dcb65dbcd1f656c1b2d194
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I used the `tinydns` service today and discovered there was no associated NixOS test. That always makes me a bit uneasy so I added this little test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/tinydns.nix   | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 nixos/tests/tinydns.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61604
-base-commit: e2bbc6fb469a43384b593f3018920a0f2a090a5e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d495b2fa6333..7ac6aba4ab3b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -236,6 +236,7 @@ in
+   pdns-recursor = handleTest ./pdns-recursor.nix {};
+   taskserver = handleTest ./taskserver.nix {};
+   telegraf = handleTest ./telegraf.nix {};
++  tinydns = handleTest ./tinydns.nix {};
+   tomcat = handleTest ./tomcat.nix {};
+   tor = handleTest ./tor.nix {};
+   transmission = handleTest ./transmission.nix {};
+diff --git a/nixos/tests/tinydns.nix b/nixos/tests/tinydns.nix
+new file mode 100644
+index 000000000000..cb7ee0c5fb5e
+--- /dev/null
++++ b/nixos/tests/tinydns.nix
+@@ -0,0 +1,26 @@
++import ./make-test.nix ({ lib, ...} : {
++  name = "tinydns";
++  meta = {
++    maintainers = with lib.maintainers; [ basvandijk ];
++  };
++  nodes = {
++    nameserver = { config, lib, ... } : let
++      ip = (lib.head config.networking.interfaces.eth1.ipv4.addresses).address;
++    in {
++      networking.nameservers = [ ip ];
++      services.tinydns = {
++        enable = true;
++        inherit ip;
++        data = ''
++          .foo.bar:${ip}
++          +.bla.foo.bar:1.2.3.4:300
++        '';
++      };
++    };
++  };
++  testScript = ''
++    $nameserver->start;
++    $nameserver->waitForUnit("tinydns.service");
++    $nameserver->succeed("host bla.foo.bar | grep '1\.2\.3\.4'");
++  '';
++})
