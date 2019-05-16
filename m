@@ -1,37 +1,93 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] gnome3.seahorse: 3.32.1 -> 3.32.2
-Date: Thu, 16 May 2019 01:33:43 +0000
-Message-ID: <61576.patch.2be5edbbbba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] gnome3.accerciser: use buildPythonPackage, add xlib
+Date: Thu, 16 May 2019 01:33:44 +0000
+Message-ID: <61576.patch.ea222ae04ea3@nixpkgs.nixlore.dev>
 In-Reply-To: <61576@nixpkgs.nixlore.dev>
 References: <61576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/2be5edbbbba4969a06f07309cadc536b2043319a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/ea222ae04ea37424f38ebe4e14fc5a0a4dfe00ef
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.gnome.org/sources/seahorse/3.32/seahorse-3.32.2.news
+This application will now actually work.
 ---
- pkgs/desktops/gnome-3/apps/seahorse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-3/apps/accerciser/default.nix       | 51 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-index b3feb230d0f4..a1bcb406eb3a 100644
---- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/accerciser/default.nix b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
+index 94ecc5f4a324..f7d22220e644 100644
+--- a/pkgs/desktops/gnome-3/apps/accerciser/default.nix
++++ b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
+@@ -1,27 +1,60 @@
+-{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gobject-introspection
+-, itstool, libxml2, python3Packages, at-spi2-core
+-, dbus, gettext, libwnck3 }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, gnome3
++, gtk3
++, glib
++, wrapGAppsHook
++, gobject-introspection
++, itstool
++, libxml2
++, python3
++, at-spi2-core
++, dbus
++, gettext
++, libwnck3
++, adwaita-icon-theme
++}:
  
- stdenv.mkDerivation rec {
-   pname = "seahorse";
--  version = "3.32.1";
-+  version = "3.32.2";
+-stdenv.mkDerivation rec {
++ python3.pkgs.buildPythonApplication rec {
+   name = "accerciser-${version}";
+   version = "3.32.2";
  
++  format = "other";
++
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1nh2gahiixj661a3l008yhidx952q50fqgdckg8l0d237wnwp7f6";
-+    sha256 = "0d8zdzmlz7fjv9xl20zl4ckidf465mvdjnbpxy3k08y9iw423q4x";
+     url = "mirror://gnome/sources/accerciser/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+     sha256 = "05ssj8whzhf98lpcaca7m45h03g0wx0i8jlsrh3yn943mshzidy8";
    };
  
-   doCheck = true;
+   nativeBuildInputs = [
+-    pkgconfig wrapGAppsHook itstool gettext
++    gettext
+     gobject-introspection # For setup hook
++    itstool
++    libxml2
++    pkgconfig
++    dbus
++    wrapGAppsHook
+   ];
++
+   buildInputs = [
+-    gtk3 libxml2 python3Packages.python python3Packages.pyatspi
+-    python3Packages.pygobject3 python3Packages.ipython
+-    at-spi2-core dbus libwnck3 gnome3.adwaita-icon-theme
++    adwaita-icon-theme
++    at-spi2-core
++    gtk3
++    libwnck3
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    ipython
++    pyatspi
++    pycairo
++    pygobject3
++    xlib
+   ];
+ 
+-  wrapPrefixVariables = [ "PYTHONPATH" ];
++  # Strict deps breaks accerciser
++  # and https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
