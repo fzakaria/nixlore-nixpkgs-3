@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] scylladb: init at 3.0.5
-Date: Thu, 16 May 2019 16:59:14 +0000
-Message-ID: <61438.rc284806172@nixpkgs.nixlore.dev>
-In-Reply-To: <61438.patch.72330fc275a7@nixpkgs.nixlore.dev>
-References: <61438@nixpkgs.nixlore.dev> <61438.patch.72330fc275a7@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2019 16:59:41 +0000
+Message-ID: <61438.rc284806334@nixpkgs.nixlore.dev>
+In-Reply-To: <61438.patch.b0a480147b56@nixpkgs.nixlore.dev>
+References: <61438@nixpkgs.nixlore.dev> <61438.patch.b0a480147b56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438#discussion_r284806172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438#discussion_r284806334
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/scylladb/default.nix b/pkgs/servers/scylladb/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/development/libraries/libsystemtap/default.nix b/pkgs/development/libraries/libsystemtap/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +}:
-> +let
-> +  thriftNixpkgs = builtins.fetchGit {
-> +    name = "thrift-0.10";
-> +    url = https://github.com/nixos/nixpkgs/;
-> +    rev = "fbaa12bad90e3c8726a5427fdd981dc60c7f08ff";
-> +  };
-> +  thriftPkgs = import thriftNixpkgs {};
+> +  installPhase = ''
+> +    mkdir -p $out/include
+> +    cp -r includes/* $out/include/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "systemtap-sdt-dev - statically defined probes development files";
+> +    homepage = http://sourceware.org/systemtap/;
 
-You can't do stuff like this in nixpkgs, you need to make the package work with master nixpkgs.
+Supports HTTPS, so use that
