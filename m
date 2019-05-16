@@ -1,136 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] enchant: 1.6.1 -> 2.2.3
-Date: Thu, 16 May 2019 18:18:33 +0000
-Message-ID: <60348.c493177494@nixpkgs.nixlore.dev>
-In-Reply-To: <60348@nixpkgs.nixlore.dev>
-References: <60348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-jsonnet: init at v0.13.0
+Date: Thu, 16 May 2019 19:44:28 +0000
+Message-ID: <60529.c493206078@nixpkgs.nixlore.dev>
+In-Reply-To: <60529@nixpkgs.nixlore.dev>
+References: <60529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60348#issuecomment-493177494
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60529#issuecomment-493206078
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested a nix-review of this:
-
-Result of `nix-review pr 60348` [1](https://github.com/Mic92/nix-review)
-
-  9 package are marked as broken and were skipped:
-- gtk-sharp-3_0 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - mmex (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - monodevelop (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - notify-sharp (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python27Packages.pywebkitgtk (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - uzbl (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - vimprobable2-unwrapped (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - webkitgtk24x-gtk2 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - webkitgtk24x-gtk3 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-
-  53 package failed to build:
-- buildbot (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - buildbot-full (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - buildbot-ui (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - dotnetPackages.MonoAddins (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gio-sharp (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gnome-sharp (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gnome2.gtkhtml (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gnome2.gtkhtml4 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gnome3.gtkhtml (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gtk-sharp-2_0 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gtk-sharp-beans (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gtkspell2 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gummi (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - gxneur (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - haskellPackages.enchant (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - hyena (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - mono-addins (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pdfmod (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-carbons (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-latex (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-mra (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-msn-pecan (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-opensteamworks (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-osd (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-otr (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-sipe (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-skypeweb (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-window-merge (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pidgin-xmpp-receipts (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - pinta (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - poedit (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-discord (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-facebook (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-hangouts (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-lurch (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-matrix (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-plugin-pack (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-vk-plugin (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - purple-xmpp-http-upload (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.buildbot-plugins.console-view (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.buildbot-plugins.grid-view (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.buildbot-plugins.waterfall-view (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.buildbot-plugins.wsgi-dashboards (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - skype4pidgin (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - subtitleeditor (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - supertux-editor (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - telegram-purple (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - telepathy-haze (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - tomboy (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - toxprpl (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - xiphos (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - xneur (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-
-  47 package were build:
-- abiword (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - beets (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - bluefish (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - buku (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - conan (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - empathy (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - enchant (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - enchant1 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-configtool (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.anthy (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.chewing (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.cloudpinyin (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.hangul (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.libpinyin (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.m17n (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.mozc (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.rime (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.skk (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.table-extra (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.table-other (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - fcitx-engines.unikey (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - libsForQt5.fcitx-qt5 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - libsForQt511.fcitx-qt5 (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - mate.pluma (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - psi (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.azure-mgmt-common (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.azure-mgmt-compute (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.azure-mgmt-network (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.azure-mgmt-resource (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.azure-mgmt-storage (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.diff_cover (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.msrest (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.msrestazure (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.pamqp (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.pylint (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.pyls-black (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.pyls-isort (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.pyls-mypy (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.pytest-pylint (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.python-language-server (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.rabbitpy (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.soco (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - python37Packages.trio (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - spyder (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - thonny (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-  - topydo (gnome3.empathy ,libsForQt512.fcitx-qt5 ,python37Packages.buildbot ,python37Packages.buildbot-full ,python37Packages.buildbot-ui)
-
----
-Patch available for gtkhtml 4.10 at least :
-https://gitweb.gentoo.org/repo/gentoo.git/tree/gnome-extra/gtkhtml/files/enchant-2.patch
+I'm going to wait for upstream to cut a new release and point to that tag. I'll add myself as a maintainer at the same time.
