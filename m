@@ -1,93 +1,35 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] gnome3.accerciser: use buildPythonPackage, add xlib
-Date: Thu, 16 May 2019 01:33:44 +0000
-Message-ID: <61576.patch.ea222ae04ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <61576@nixpkgs.nixlore.dev>
-References: <61576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsoup: 2.66.1 -> 2.66.2
+Date: Thu, 16 May 2019 01:39:24 +0000
+Message-ID: <61577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/ea222ae04ea37424f38ebe4e14fc5a0a4dfe00ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61577
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This application will now actually work.
----
- .../gnome-3/apps/accerciser/default.nix       | 51 +++++++++++++++----
- 1 file changed, 42 insertions(+), 9 deletions(-)
+https://gitlab.gnome.org/GNOME/libsoup/blob/2.66.2/NEWS
 
-diff --git a/pkgs/desktops/gnome-3/apps/accerciser/default.nix b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
-index 94ecc5f4a324..f7d22220e644 100644
---- a/pkgs/desktops/gnome-3/apps/accerciser/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
-@@ -1,27 +1,60 @@
--{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gobject-introspection
--, itstool, libxml2, python3Packages, at-spi2-core
--, dbus, gettext, libwnck3 }:
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, gnome3
-+, gtk3
-+, glib
-+, wrapGAppsHook
-+, gobject-introspection
-+, itstool
-+, libxml2
-+, python3
-+, at-spi2-core
-+, dbus
-+, gettext
-+, libwnck3
-+, adwaita-icon-theme
-+}:
- 
--stdenv.mkDerivation rec {
-+ python3.pkgs.buildPythonApplication rec {
-   name = "accerciser-${version}";
-   version = "3.32.2";
- 
-+  format = "other";
-+
-   src = fetchurl {
-     url = "mirror://gnome/sources/accerciser/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-     sha256 = "05ssj8whzhf98lpcaca7m45h03g0wx0i8jlsrh3yn943mshzidy8";
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig wrapGAppsHook itstool gettext
-+    gettext
-     gobject-introspection # For setup hook
-+    itstool
-+    libxml2
-+    pkgconfig
-+    dbus
-+    wrapGAppsHook
-   ];
-+
-   buildInputs = [
--    gtk3 libxml2 python3Packages.python python3Packages.pyatspi
--    python3Packages.pygobject3 python3Packages.ipython
--    at-spi2-core dbus libwnck3 gnome3.adwaita-icon-theme
-+    adwaita-icon-theme
-+    at-spi2-core
-+    gtk3
-+    libwnck3
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    ipython
-+    pyatspi
-+    pycairo
-+    pygobject3
-+    xlib
-   ];
- 
--  wrapPrefixVariables = [ "PYTHONPATH" ];
-+  # Strict deps breaks accerciser
-+  # and https://github.com/NixOS/nixpkgs/issues/56943
-+  strictDeps = false;
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (on master)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61577
+base-commit: 03badf6e3052eb4bd321436e2ce3f3d3df41cdc7
