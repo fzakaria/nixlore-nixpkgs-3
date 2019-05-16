@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Referencing source dependencies lead to shadowed dependency error
-Date: Mon, 13 May 2019 20:25:04 +0000
-Message-ID: <44001.closed.1557779104@nixpkgs.nixlore.dev>
-In-Reply-To: <44001@nixpkgs.nixlore.dev>
-References: <44001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dRonin: init at 2018-06-30. breakpad: init at 2018-07-06
+Date: Thu, 16 May 2019 19:41:56 +0000
+Message-ID: <43572.c493205272@nixpkgs.nixlore.dev>
+In-Reply-To: <43572@nixpkgs.nixlore.dev>
+References: <43572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44001
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43572#issuecomment-493205272
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@expipiplus1 are you able to address the requested changes and continue with this PR?
