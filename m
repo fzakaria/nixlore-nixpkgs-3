@@ -1,140 +1,57 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/mysql: reformat, move logical steps into variables
-Date: Thu, 16 May 2019 12:13:55 +0000
-Message-ID: <61589.patch.25494cc19388@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/mysql: run as mysql user and group
+Date: Thu, 16 May 2019 12:13:56 +0000
+Message-ID: <61589.patch.edd10c12f761@nixpkgs.nixlore.dev>
 In-Reply-To: <61589@nixpkgs.nixlore.dev>
 References: <61589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589/commits/25494cc19388c63f620051fa7e60f6e5f0af4d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589/commits/edd10c12f76145decf19f81e9c86ad5ad4a01c0e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-define commands like "waiting for the mysql socket to appear" or "setup
-initial databases" in a let expression, so the main control flow becomes
-more readable.
+As we don't need to setup data directories from ExecStartPre= scripts
+anymore, which required root, but use systemd.tmpfiles.rules instead,
+everything can be run as just the mysql user.
 ---
- nixos/modules/services/databases/mysql.nix | 98 +++++++++++-----------
- 1 file changed, 49 insertions(+), 49 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml | 11 +++++++++++
+ nixos/modules/services/databases/mysql.nix |  2 ++
+ 2 files changed, 13 insertions(+)
 
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 60b4a3bc17b6..ef2b1d341893 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -161,6 +161,17 @@
+       The <literal>hunspellDicts.fr-any</literal> dictionary now ships with <literal>fr_FR.{aff,dic}</literal>
+       which is linked to <literal>fr-toutesvariantes.{aff,dic}</literal>.
+     </para>
++  </listitem>
++  <listitem>
++    <para>
++      The <literal>mysql</literal> service now runs as <literal>mysql</literal>
++      user. Previously, systemd did execute it as root, and mysql dropped privileges
++      itself.
++      This includes <literal>ExecStartPre=</literal> and
++      <literal>ExecStartPost=</literal> phases.
++      To accomplish that, runtime and data directory setup was delegated to
++      RuntimeDirectory and tmpfiles.
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
 diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index daa3b6c34dd4..7b097e95e14b 100644
+index 7b097e95e14b..97e58fd228f4 100644
 --- a/nixos/modules/services/databases/mysql.nix
 +++ b/nixos/modules/services/databases/mysql.nix
-@@ -318,14 +318,12 @@ in
-           pkgs.nettools
-         ];
- 
--        preStart =
--          ''
--            if ! test -e ${cfg.dataDir}/mysql; then
--                ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
--                touch /tmp/mysql_init
--            fi
--
--          '';
-+        preStart = ''
-+          if ! test -e ${cfg.dataDir}/mysql; then
-+            ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
-+            touch /tmp/mysql_init
-+          fi
-+        '';
+@@ -326,6 +326,8 @@ in
+         '';
  
          serviceConfig = {
++          User = cfg.user;
++          Group = "mysql";
            Type = if hasNotify then "notify" else "simple";
-@@ -336,50 +334,52 @@ in
-           ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
-         };
- 
--        postStart = ''
--          ${lib.optionalString (!hasNotify) ''
--            # Wait until the MySQL server is available for use
--            count=0
--            while [ ! -e /run/mysqld/mysqld.sock ]
--            do
--                if [ $count -eq 30 ]
--                then
--                    echo "Tried 30 times, giving up..."
--                    exit 1
--                fi
--
--                echo "MySQL daemon not yet started. Waiting for 1 second..."
--                count=$((count++))
--                sleep 1
--            done
--          ''}
-+        postStart =
-+          let
-+            cmdWatchForMysqlSocket = ''
-+              # Wait until the MySQL server is available for use
-+              count=0
-+              while [ ! -e /run/mysqld/mysqld.sock ]
-+              do
-+                  if [ $count -eq 30 ]
-+                  then
-+                      echo "Tried 30 times, giving up..."
-+                      exit 1
-+                  fi
-+
-+                  echo "MySQL daemon not yet started. Waiting for 1 second..."
-+                  count=$((count++))
-+                  sleep 1
-+              done
-+            '';
-+            cmdInitialDatabases = concatMapStrings (database: ''
-+              # Create initial databases
-+              if ! test -e "${cfg.dataDir}/${database.name}"; then
-+                  echo "Creating initial database: ${database.name}"
-+                  ( echo 'create database `${database.name}`;'
-+
-+                    ${optionalString (database.schema != null) ''
-+                    echo 'use `${database.name}`;'
-+
-+                    # TODO: this silently falls through if database.schema does not exist,
-+                    # we should catch this somehow and exit, but can't do it here because we're in a subshell.
-+                    if [ -f "${database.schema}" ]
-+                    then
-+                        cat ${database.schema}
-+                    elif [ -d "${database.schema}" ]
-+                    then
-+                        cat ${database.schema}/mysql-databases/*.sql
-+                    fi
-+                    ''}
-+                  ) | ${mysql}/bin/mysql -u root -N
-+              fi
-+            '') cfg.initialDatabases;
-+          in
- 
-+          lib.optionalString (!hasNotify) cmdWatchForMysqlSocket + ''
-             if [ -f /tmp/mysql_init ]
-             then
--                ${concatMapStrings (database:
--                  ''
--                    # Create initial databases
--                    if ! test -e "${cfg.dataDir}/${database.name}"; then
--                        echo "Creating initial database: ${database.name}"
--                        ( echo 'create database `${database.name}`;'
--
--                          ${optionalString (database.schema != null) ''
--                          echo 'use `${database.name}`;'
--
--                          # TODO: this silently falls through if database.schema does not exist,
--                          # we should catch this somehow and exit, but can't do it here because we're in a subshell.
--                          if [ -f "${database.schema}" ]
--                          then
--                              cat ${database.schema}
--                          elif [ -d "${database.schema}" ]
--                          then
--                              cat ${database.schema}/mysql-databases/*.sql
--                          fi
--                          ''}
--                        ) | ${mysql}/bin/mysql -u root -N
--                    fi
--                  '') cfg.initialDatabases}
--
-+                ${cmdInitialDatabases}
-                 ${optionalString (cfg.replication.role == "master")
-                   ''
-                     # Set up the replication master
+           # /run/mysqld needs to be created in addition to pidDir, as they could point to different locations
+           RuntimeDirectory = "mysqld";
