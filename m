@@ -1,15 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] g2o: init at 2019-04-07
-Date: Thu, 16 May 2019 01:45:36 +0000
-Message-ID: <61344.c492884577@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2019 01:46:01 +0000
+Message-ID: <61344.r238145628@nixpkgs.nixlore.dev>
 In-Reply-To: <61344@nixpkgs.nixlore.dev>
 References: <61344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61344#issuecomment-492884577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61344#pullrequestreview-238145628
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build g2o
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
