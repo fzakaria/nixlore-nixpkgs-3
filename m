@@ -1,29 +1,24 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
-Date: Thu, 16 May 2019 20:19:35 +0000
-Message-ID: <60559.rc284880775@nixpkgs.nixlore.dev>
-In-Reply-To: <60559.rc284872588@nixpkgs.nixlore.dev>
-References: <60559@nixpkgs.nixlore.dev> <60559.rc284872588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
+Date: Thu, 16 May 2019 20:37:50 +0000
+Message-ID: <60646.rc284887600@nixpkgs.nixlore.dev>
+In-Reply-To: <60646.rc280246019@nixpkgs.nixlore.dev>
+References: <60646@nixpkgs.nixlore.dev> <60646.rc280246019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r284880775
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#discussion_r284887600
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -95,7 +94,7 @@ patchShebangs() {
->                  rm "$timestamp"
->              fi
->          fi
-> -    done < <(find "$dir" -type f -perm -0100 -print0)
-> +    done < <(find "$@" -type f -perm -0100 -print0)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -442,10 +437,10 @@ in
+>          ";
+>        };
+>  
+> -      stateDir = mkOption {
+> -        default = "/var/spool/nginx";
+> +      stateDirName = mkOption {
 
-What about we check if there are no arguments supplied in line 43?
-```bash
-  if [ $# -eq 0 ]; then
-      echo "No arguments supplied to patchShebangs" >&2
-      return 3141592  # Not sure which return code is best, maybe just 1
-  fi
-```
+It is possible to leave use custom folder?
