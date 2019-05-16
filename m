@@ -1,48 +1,52 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] gnome3.gnome-applets: 3.30.0 -> 3.32.0
-Date: Thu, 16 May 2019 01:33:36 +0000
-Message-ID: <61576.patch.6ec263488ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] gnome3.gnome-panel: 3.30.0 -> 3.32.0
+Date: Thu, 16 May 2019 01:33:37 +0000
+Message-ID: <61576.patch.b0651d564c38@nixpkgs.nixlore.dev>
 In-Reply-To: <61576@nixpkgs.nixlore.dev>
 References: <61576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/6ec263488ae18f42b658d85ac22f31322404635c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/b0651d564c38e45ea227dd08ee28737d80e792e4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-applets/blob/3.32.0/NEWS
+https://gitlab.gnome.org/GNOME/gnome-panel/blob/3.32.0/NEWS
 ---
- pkgs/desktops/gnome-3/misc/gnome-applets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/misc/gnome-panel/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix b/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix
-index de0d70ae42f4..7bb162b7b8b4 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
+index db00758fb55f..b1f0de9ba32c 100644
+--- a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
+@@ -24,7 +24,7 @@
  
  let
-   pname = "gnome-applets";
+   pname = "gnome-panel";
 -  version = "3.30.0";
 +  version = "3.32.0";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
+@@ -32,18 +32,9 @@ in stdenv.mkDerivation rec {
+ 
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1cvl32486kqw301wy40l1a1sdhanra7bx4smq0a3lmnl3x01zg43";
-+    sha256 = "10kd19ymxl2z65121g90mx96m6vcn2a8a50g6a56prrdjsgbgia1";
+-    sha256 = "12q0l7wy6hzl46i7xpvv82ka3bn14z0jg6fhv5xhnk7j9mkbmgqw";
++    sha256 = "0a9zi1jb0b42zd6wx3251cnns9v1w0cbwasmrx9hsj1dsb9pjq3a";
    };
  
-   nativeBuildInputs = [
-@@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   configureFlags = [
--    "--with-libpanel-applet-dir=$(out)/share/gnome-panel/applets"
-+    "--with-libpanel-applet-dir=${placeholder ''out''}/share/gnome-panel/applets"
-   ];
- 
-   passthru = {
+-  patches = [
+-    # https://github.com/NixOS/nixpkgs/issues/36468
+-    # https://gitlab.gnome.org/GNOME/gnome-panel/issues/8
+-    (fetchpatch {
+-      url = https://gitlab.gnome.org/GNOME/gnome-panel/commit/77be9c3507bd1b5d70d97649b85ec9f47f6c359c.patch;
+-      sha256 = "00b1ihnc6hp2g6x1v1njbc6mhsk44izl2wigviibmka2znfk03nv";
+-    })
+-  ];
+-
+   # make .desktop Exec absolute
+   postPatch = ''
+     patch -p0 <<END_PATCH
