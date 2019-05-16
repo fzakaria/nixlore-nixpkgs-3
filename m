@@ -1,45 +1,59 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/mysql: don't run parts of mysqld.service as root
-Date: Thu, 16 May 2019 12:13:53 +0000
-Message-ID: <61589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/mysql: use systemd.tmpfiles to setup dataDir and pidDir
+Date: Thu, 16 May 2019 12:13:54 +0000
+Message-ID: <61589.patch.50dda813e24d@nixpkgs.nixlore.dev>
+In-Reply-To: <61589@nixpkgs.nixlore.dev>
+References: <61589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589/commits/50dda813e24db454b376866906e9281b7dafcb3a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also don't use `RuntimeDirectory=mysqld`, which translates to
-`/run/mysqld`, which is `cfg.pidDir`, but only if `cfg.pidDir` isn't set
-to something else.
-
-Use `systemd.tmpfiles.rules` to create `dataDir` and `pidDir`, instead
-of relying on the deprecated PermissionsStartOnly=yes [0][1] to setup
-filesystem structure.
-
-Also group some of the different steps together for better readability.
-
-###### Motivation for this change
-[0] https://github.com/systemd/systemd/pull/10802
-[1] https://github.com/NixOS/nixpkgs/issues/53852
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We need to keep using `RuntimeDirectory=mysqld`, which translates to
+`/run/mysqld`, as this is used for the location of the file socket, that
+could differ with what is configured via `cfg.pidDir`.
 ---
+ nixos/modules/services/databases/mysql.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61589
-base-commit: 6c7586228c70ce119cef4209ee288d0a3316086f
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 7e3c230fff71..daa3b6c34dd4 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -296,6 +296,11 @@ in
+       ${cfg.extraOptions}
+     '';
+ 
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' 0700 ${cfg.user} mysql -"
++      "d '${cfg.pidDir}' 0755 ${cfg.user} mysql -"
++    ];
++
+     systemd.services.mysql = let
+       hasNotify = (cfg.package == pkgs.mariadb);
+     in {
+@@ -316,19 +321,17 @@ in
+         preStart =
+           ''
+             if ! test -e ${cfg.dataDir}/mysql; then
+-                mkdir -m 0700 -p ${cfg.dataDir}
+-                chown -R ${cfg.user} ${cfg.dataDir}
+                 ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
+                 touch /tmp/mysql_init
+             fi
+ 
+-            mkdir -m 0755 -p ${cfg.pidDir}
+-            chown -R ${cfg.user} ${cfg.pidDir}
+           '';
+ 
+         serviceConfig = {
+           Type = if hasNotify then "notify" else "simple";
++          # /run/mysqld needs to be created in addition to pidDir, as they could point to different locations
+           RuntimeDirectory = "mysqld";
++          RuntimeDirectoryMode = "0755";
+           # The last two environment variables are used for starting Galera clusters
+           ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
+         };
