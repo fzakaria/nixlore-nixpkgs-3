@@ -1,13 +1,13 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql: Make systemd support configurable
-Date: Thu, 16 May 2019 07:19:37 +0000
-Message-ID: <61581.rc284568070@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2019 07:30:20 +0000
+Message-ID: <61581.rc284571561@nixpkgs.nixlore.dev>
 In-Reply-To: <61581.rc284537539@nixpkgs.nixlore.dev>
 References: <61581@nixpkgs.nixlore.dev> <61581.rc284537539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581#discussion_r284568070
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581#discussion_r284571561
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      # This is important to obtain a version of `libpq` that does not depend on systemd.
 > +      , enableSystemd ? (lib.versionAtLeast "9.6" && !stdenv.isDarwin)
 
-Maybe do something like `enableSystemd ? true` and then `assert enableSystemd -> (atLeast "9.6" && !stdenv.isDarwin)`?
+`version` is already among the args, so just fixing a typo should work; your proposal gives a bad default on macOS.
