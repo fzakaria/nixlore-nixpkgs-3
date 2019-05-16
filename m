@@ -1,19 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-modules/generated: regen for formatting, luv -> 1.28
-Date: Thu, 16 May 2019 16:17:43 +0000
-Message-ID: <61561.c493135111@nixpkgs.nixlore.dev>
-In-Reply-To: <61561@nixpkgs.nixlore.dev>
-References: <61561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: remove unnecessary patch, unbreak
+Date: Thu, 16 May 2019 16:40:48 +0000
+Message-ID: <61593.c493143222@nixpkgs.nixlore.dev>
+In-Reply-To: <61593@nixpkgs.nixlore.dev>
+References: <61593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61561#issuecomment-493135111
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61593#issuecomment-493143222
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it appears there are bundled copies of `libuv` that are used instead of our provided system version-- favoring a statically linked variant but AFAICT it doesn't look for a provided copy by default regardless.
+I think you should instead remove `hakyll` (and dependents of it, if they build) from the list of broken packages here: https://github.com/NixOS/nixpkgs/blob/eca09e0d997546e005241d7c8cd6f8c999bf8496/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L5088
 
-I've pushed a commit that addresses this (and ensures our system copy is what is used), but not especially fond of where that ended up.
-
-Suggestions/thoughts?
+on the haskell-updates branch. Then the next automated update (probably by @peti) of `hackage-packages.nix` will not mark is at broken anymore. Remove the patch on that branch too.
