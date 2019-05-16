@@ -1,39 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/25] gnome3.gnome-maps: 3.32.1 -> 3.32.2
-Date: Thu, 16 May 2019 01:33:24 +0000
-Message-ID: <61576.patch.5cd950982ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/25] gnome3.gnome-music: 3.32.1 -> 3.32.2
+Date: Thu, 16 May 2019 01:33:25 +0000
+Message-ID: <61576.patch.f82dd09e928d@nixpkgs.nixlore.dev>
 In-Reply-To: <61576@nixpkgs.nixlore.dev>
 References: <61576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/5cd950982ec43a6d888088f655a467efdd7de3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576/commits/f82dd09e928def459a401d203bfb53a9a451956d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/blob/v3.32.2/NEWS
+https://gitlab.gnome.org/GNOME/gnome-music/blob/3.32.2/NEWS
 ---
- pkgs/desktops/gnome-3/apps/gnome-maps/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/gnome-music/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix b/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-index b3b9fb0dddd6..a059ec3ac3ce 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+index 4e601849a35f..1f1bfafb5950 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+@@ -6,13 +6,13 @@
  
- let
-   pname = "gnome-maps";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
 -  version = "3.32.1";
 +  version = "3.32.2";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1q15qsp0ca67y4l0x31518cfakrj85x9g0cbcm0wysnbddi1aik0";
-+    sha256 = "1yvwzdfxjdgx4478l2i240ssvbr8hm5sg4krc1gw2ps08sgap7yx";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "11fdij1jznjsph1q5rkkvdhikzdh2lls921lv2m2di9x7i2xn3h4";
++    sha256 = "0cn7l1d3ayima1w3bxpshijabd7ibhnvqxv2mpvffzizk04ln6hk";
    };
  
-   doCheck = true;
+   nativeBuildInputs = [ meson ninja gettext itstool pkgconfig libxml2 wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
