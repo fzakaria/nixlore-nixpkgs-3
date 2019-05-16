@@ -1,42 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librsvg: 2.44.13 -> 2.44.14
-Date: Thu, 16 May 2019 00:03:02 +0000
-Message-ID: <61573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librsvg: 2.44.13 -> 2.44.14
+Date: Thu, 16 May 2019 00:03:03 +0000
+Message-ID: <61573.patch.fa7c6b83cb57@nixpkgs.nixlore.dev>
+In-Reply-To: <61573@nixpkgs.nixlore.dev>
+References: <61573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61573/commits/fa7c6b83cb5735d0c08356ee4c240211457b71cf
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-News:
-
-https://gitlab.gnome.org/GNOME/librsvg/blob/2.44.14/NEWS
-
-At least if we're sticking with 2.44 still[1].
-
-[1] moving to 2.45 was reverted in 4cb7743b09fbacfe107b4d6f997ea92b99b4abe7,
-IIRC due to Darwin breakage?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/librsvg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61573
-base-commit: 03badf6e3052eb4bd321436e2ce3f3d3df41cdc7
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index d46c7f7367a8..0cbd60409b43 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -5,14 +5,14 @@
+ 
+ let
+   pname = "librsvg";
+-  version = "2.44.13";
++  version = "2.44.14";
+ in
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "13ybdfx1agp0is81hy699nqvzb4zg1msjyvsmqcx0hb41jzn1mnj";
++    sha256 = "00z3qimpk909pcqq0jlsis5sskc6kn7cqia20smd9k9rhs3ag1ba";
+   };
+ 
+   outputs = [ "out" "dev" "installedTests" ];
