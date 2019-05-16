@@ -1,25 +1,40 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: Fix build with pkgsMusl.
-Date: Thu, 16 May 2019 03:36:38 +0000
-Message-ID: <61574.rc284528384@nixpkgs.nixlore.dev>
-In-Reply-To: <61574.rc284502625@nixpkgs.nixlore.dev>
-References: <61574@nixpkgs.nixlore.dev> <61574.rc284502625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] analog: 6.0.13 -> 6.0.15
+Date: Thu, 16 May 2019 03:56:41 +0000
+Message-ID: <61582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61574#discussion_r284528384
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61582
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-> @@ -15,7 +17,7 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "bin" "dev" "out" "man" ];
->  
-> -  depsBuildBuild = [ buildPackages.stdenv.cc ];
-> +  depsBuildBuild = [ buildPackages.stdenv.cc autoconf automake libtool ];
+* Updates src so it can be auto updated.
+* Changes output paths to be only the pname, which seems more
+  consistent with other packages in nixpkgs
+* minor cleanups
 
-That should not be the case. If it is the case, then upstream might be generating `configure` etc using weird versions of the autotools.
+###### Motivation for this change
 
-Whether or not every package should depend on autofoo to allow swapping `src` seems like a higher-level question than this package.
+New version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61582
+base-commit: 67dc6319cf3006fa8f4f0579893164946f79edbf
