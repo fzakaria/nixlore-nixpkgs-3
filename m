@@ -1,16 +1,29 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Issue 61250 coreutils disable test on musl
-Date: Thu, 16 May 2019 07:41:10 +0000
-Message-ID: <61471.c492955782@nixpkgs.nixlore.dev>
-In-Reply-To: <61471@nixpkgs.nixlore.dev>
-References: <61471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] TSM client
+Date: Thu, 16 May 2019 08:34:38 +0000
+Message-ID: <61312.rc284595311@nixpkgs.nixlore.dev>
+In-Reply-To: <61312.patch.d99462ff5a23@nixpkgs.nixlore.dev>
+References: <61312@nixpkgs.nixlore.dev> <61312.patch.d99462ff5a23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61471#issuecomment-492955782
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r284595311
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work tracking that down.
-I wonder if coreutils should have `tzdata`  included in `buildInputs`, so that these are actually executed in sandboxed mode?
+> diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +let
+> +
+> +  options.services.tsmBackup = {
+> +    enable = lib.options.mkEnableOption ''
+> +      IBM Spectrum Protect (Tivoli Storage Manager, TSM)
+> +      client system configuration and backup service
+> +    '';
+> +    ip6 = lib.options.mkEnableOption
+
+```suggestion
+    enableIPv6 = lib.options.mkEnableOption
+```
