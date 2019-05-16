@@ -1,27 +1,46 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make a libpq package
-Date: Thu, 16 May 2019 03:15:40 +0000
-Message-ID: <61580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: Make systemd support configurable
+Date: Thu, 16 May 2019 03:20:29 +0000
+Message-ID: <61581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now nixpkgs only has `postgresql`, which contains much more than `libpq`.
+###### Motivation for this change
 
-By offering a `libpq` package like other distros, the closure size of many packages could be reduced significantly.
+See #61580.
 
-Even more so because `postgresql` currently depends on `systemd`. And that also means that no application or library using `libpq` can be built against `musl`, as `systemd` relies on glibc-only features and thus does not build with musl.
+On by default, as was before. No evaluations should change.
 
-Tasks:
+The systemd dependency means that all libraries or applications using only libpq
+will also pull systemd into their closures.
 
-* [x] Make `postgresql` -> `systemd` dependency configurable
-* [ ] Add `libpq` package containing only libpq
-* [ ] Change Haskell packages so that they depend on `libpq` instead of all of postgresql
-* [ ] Change other packages that can benefit from this (help wanted for the other programming languages!)
+Further, no application or library using libpq can be built against musl, as
+systemd relies on glibc-only features and thus does not build with musl.
+
+With it being configurable, packages that need only the library can at
+least turn it off to reduce their closure size.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61580
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61581
+base-commit: 73e116a4953077de17d56b87651f973439666419
