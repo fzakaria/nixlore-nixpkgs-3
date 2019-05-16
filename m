@@ -1,15 +1,42 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discount: 2.2.4 -> 2.2.6, tests
-Date: Wed, 15 May 2019 23:54:37 +0000
-Message-ID: <61569.merged.1557964477@nixpkgs.nixlore.dev>
-In-Reply-To: <61569@nixpkgs.nixlore.dev>
-References: <61569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librsvg: 2.44.13 -> 2.44.14
+Date: Thu, 16 May 2019 00:03:02 +0000
+Message-ID: <61573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61569
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61573
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc9df0f66110039e495b6debe3a6cda4a1bb0fed.
+###### Motivation for this change
+
+News:
+
+https://gitlab.gnome.org/GNOME/librsvg/blob/2.44.14/NEWS
+
+At least if we're sticking with 2.44 still[1].
+
+[1] moving to 2.45 was reverted in 4cb7743b09fbacfe107b4d6f997ea92b99b4abe7,
+IIRC due to Darwin breakage?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61573
+base-commit: 03badf6e3052eb4bd321436e2ce3f3d3df41cdc7
