@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk-doc: build with meson, etc
-Date: Thu, 16 May 2019 19:01:20 +0000
-Message-ID: <61598.rc284853563@nixpkgs.nixlore.dev>
-In-Reply-To: <61598.patch.0e2768050a7f@nixpkgs.nixlore.dev>
-References: <61598@nixpkgs.nixlore.dev> <61598.patch.0e2768050a7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: Make systemd support configurable
+Date: Thu, 16 May 2019 19:18:56 +0000
+Message-ID: <61581.c493197903@nixpkgs.nixlore.dev>
+In-Reply-To: <61581@nixpkgs.nixlore.dev>
+References: <61581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61598#discussion_r284853563
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581#issuecomment-493197903
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-> @@ -1,15 +1,28 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "gtk-doc";
->    version = "1.30";
->  
-> -  src = fetchurl {
-> -    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-> -    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
-> +  src = fetchFromGitLab {
+And, actually: in this case, of adopting my suggested change from the last comment -- I probably would just not even include `useSystemd ? false` as a parameter, since there is, AFAICS, little reason to avoid it otherwise.
 
-Some reason the `meson.build` aren't dist by gnome?
+I wouldn't block this change if it was left in -- it's just that I don't think it's very useful at all, given the proposed change, and if we add it, we can't easily remove it later since someone might use it (even for odd or strange reasons), effectively locking us into supporting it.
