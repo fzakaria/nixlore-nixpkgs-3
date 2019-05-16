@@ -1,12 +1,12 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: elevate privileges when necessary
-Date: Thu, 16 May 2019 12:33:42 +0000
-Message-ID: <57333.rc284682436@nixpkgs.nixlore.dev>
-In-Reply-To: <57333.patch.a8db0437d0e1@nixpkgs.nixlore.dev>
-References: <57333@nixpkgs.nixlore.dev> <57333.patch.a8db0437d0e1@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2019 12:34:41 +0000
+Message-ID: <57333.rc284682869@nixpkgs.nixlore.dev>
+In-Reply-To: <57333.rc284682436@nixpkgs.nixlore.dev>
+References: <57333@nixpkgs.nixlore.dev> <57333.rc284682436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57333#discussion_r284682436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57333#discussion_r284682869
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    	if [ -x "$(which sudo 2>/dev/null)" ]; then
 > +            sudo "$0" "$origArgs"
 
-Change to `exec sudo...`?
+Also I don't think "$origArgs" works, it should be `"${origArgs[@]}"`.
