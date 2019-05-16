@@ -1,39 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: 2.44.13 -> 2.44.14
-Date: Thu, 16 May 2019 00:03:03 +0000
-Message-ID: <61573.patch.fa7c6b83cb57@nixpkgs.nixlore.dev>
-In-Reply-To: <61573@nixpkgs.nixlore.dev>
-References: <61573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: 0.56.2 -> 0.56.3
+Date: Thu, 16 May 2019 00:03:13 +0000
+Message-ID: <61567.c492866958@nixpkgs.nixlore.dev>
+In-Reply-To: <61567@nixpkgs.nixlore.dev>
+References: <61567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61573/commits/fa7c6b83cb5735d0c08356ee4c240211457b71cf
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61567#issuecomment-492866958
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index d46c7f7367a8..0cbd60409b43 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -5,14 +5,14 @@
- 
- let
-   pname = "librsvg";
--  version = "2.44.13";
-+  version = "2.44.14";
- in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "13ybdfx1agp0is81hy699nqvzb4zg1msjyvsmqcx0hb41jzn1mnj";
-+    sha256 = "00z3qimpk909pcqq0jlsis5sskc6kn7cqia20smd9k9rhs3ag1ba";
-   };
- 
-   outputs = [ "out" "dev" "installedTests" ];
+Changes: https://gitlab.gnome.org/GNOME/vte/compare/0.56.2...0.56.3
