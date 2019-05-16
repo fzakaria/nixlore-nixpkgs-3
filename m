@@ -1,99 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Gnome/3.32.2
-Date: Thu, 16 May 2019 03:15:31 +0000
-Message-ID: <61576.c492900409@nixpkgs.nixlore.dev>
-In-Reply-To: <61576@nixpkgs.nixlore.dev>
-References: <61576@nixpkgs.nixlore.dev>
+Subject: Make a libpq package
+Date: Thu, 16 May 2019 03:15:40 +0000
+Message-ID: <61580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61576#issuecomment-492900409
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review` [1](https://github.com/Mic92/nix-review)
+Right now nixpkgs only has `postgresql`, which contains much more than `libpq`.
 
-  82 package were build:
-- adapta-gtk-theme (xmonad_log_applet_gnome3)
-  - almanah (xmonad_log_applet_gnome3)
-  - arc-theme (xmonad_log_applet_gnome3)
-  - bluefish (xmonad_log_applet_gnome3)
-  - buildah (xmonad_log_applet_gnome3)
-  - chrome-gnome-shell (xmonad_log_applet_gnome3)
-  - deepin.dde-session-ui (xmonad_log_applet_gnome3)
-  - deja-dup (xmonad_log_applet_gnome3)
-  - denemo (xmonad_log_applet_gnome3)
-  - discover (xmonad_log_applet_gnome3)
-  - dropbox-cli (xmonad_log_applet_gnome3)
-  - empathy (xmonad_log_applet_gnome3)
-  - evince (xmonad_log_applet_gnome3)
-  - flatpak (xmonad_log_applet_gnome3)
-  - flatpak-builder (xmonad_log_applet_gnome3)
-  - font-manager (xmonad_log_applet_gnome3)
-  - glabels (xmonad_log_applet_gnome3)
-  - glom (xmonad_log_applet_gnome3)
-  - gnome-builder (xmonad_log_applet_gnome3)
-  - gnome3.anjuta (xmonad_log_applet_gnome3)
-  - gnome3.cheese (xmonad_log_applet_gnome3)
-  - gnome3.evolution (xmonad_log_applet_gnome3)
-  - gnome3.file-roller (xmonad_log_applet_gnome3)
-  - gnome3.gedit (xmonad_log_applet_gnome3)
-  - gnome3.gjs (xmonad_log_applet_gnome3)
-  - gnome3.gnome-applets (xmonad_log_applet_gnome3)
-  - gnome3.gnome-books (xmonad_log_applet_gnome3)
-  - gnome3.gnome-boxes (xmonad_log_applet_gnome3)
-  - gnome3.gnome-calendar (xmonad_log_applet_gnome3)
-  - gnome3.gnome-characters (xmonad_log_applet_gnome3)
-  - gnome3.gnome-contacts (xmonad_log_applet_gnome3)
-  - gnome3.gnome-control-center (xmonad_log_applet_gnome3)
-  - gnome3.gnome-documents (xmonad_log_applet_gnome3)
-  - gnome3.gnome-flashback (xmonad_log_applet_gnome3)
-  - gnome3.gnome-maps (xmonad_log_applet_gnome3)
-  - gnome3.gnome-mines (xmonad_log_applet_gnome3)
-  - gnome3.gnome-music (xmonad_log_applet_gnome3)
-  - gnome3.gnome-panel (xmonad_log_applet_gnome3)
-  - gnome3.gnome-session (xmonad_log_applet_gnome3)
-  - gnome3.gnome-shell (xmonad_log_applet_gnome3)
-  - gnome3.gnome-software (xmonad_log_applet_gnome3)
-  - gnome3.gnome-sound-recorder (xmonad_log_applet_gnome3)
-  - gnome3.gnome-terminal (xmonad_log_applet_gnome3)
-  - gnome3.gnome-tweak-tool (xmonad_log_applet_gnome3)
-  - gnome3.gnome-user-docs (xmonad_log_applet_gnome3)
-  - gnome3.gnome-user-share (xmonad_log_applet_gnome3)
-  - gnome3.gnome-weather (xmonad_log_applet_gnome3)
-  - gnome3.gpaste (xmonad_log_applet_gnome3)
-  - gnome3.gucharmap (xmonad_log_applet_gnome3)
-  - gnome3.metacity (xmonad_log_applet_gnome3)
-  - gnome3.nautilus (xmonad_log_applet_gnome3)
-  - gnome3.nautilus-python (xmonad_log_applet_gnome3)
-  - gnome3.orca (xmonad_log_applet_gnome3)
-  - gnome3.polari (xmonad_log_applet_gnome3)
-  - gnome3.pomodoro (xmonad_log_applet_gnome3)
-  - gnome3.simple-scan (xmonad_log_applet_gnome3)
-  - gnome3.sushi (xmonad_log_applet_gnome3)
-  - gnome3.totem (xmonad_log_applet_gnome3)
-  - gnome3.yelp (xmonad_log_applet_gnome3)
-  - gnome3.yelp-tools (xmonad_log_applet_gnome3)
-  - gnomeExtensions.gsconnect (xmonad_log_applet_gnome3)
-  - gobby5 (xmonad_log_applet_gnome3)
-  - gtkpod (xmonad_log_applet_gnome3)
-  - lightdm (xmonad_log_applet_gnome3)
-  - lightdm-enso-os-greeter (xmonad_log_applet_gnome3)
-  - lightdm-mini-greeter (xmonad_log_applet_gnome3)
-  - lightdm_gtk_greeter (xmonad_log_applet_gnome3)
-  - lightdm_qt (xmonad_log_applet_gnome3)
-  - mate.mate-applets (xmonad_log_applet_gnome3)
-  - mate.mate-user-guide (xmonad_log_applet_gnome3)
-  - minishift (xmonad_log_applet_gnome3)
-  - nix-prefetch-docker (xmonad_log_applet_gnome3)
-  - onboard (xmonad_log_applet_gnome3)
-  - ostree (xmonad_log_applet_gnome3)
-  - pantheon.elementary-greeter (xmonad_log_applet_gnome3)
-  - pantheon.elementary-session-settings (xmonad_log_applet_gnome3)
-  - pantheon.extra-elementary-contracts (xmonad_log_applet_gnome3)
-  - rpm-ostree (xmonad_log_applet_gnome3)
-  - skopeo (xmonad_log_applet_gnome3)
-  - xdg-desktop-portal (xmonad_log_applet_gnome3)
-  - xdg-desktop-portal-gtk (xmonad_log_applet_gnome3)
-  - xmonad_log_applet (xmonad_log_applet_gnome3)
+By offering a `libpq` package like other distros, the closure size of many packages could be reduced significantly.
+
+Even more so because `postgresql` currently depends on `systemd`. And that also means that no application or library using `libpq` can be built against `musl`, as `systemd` relies on glibc-only features and thus does not build with musl.
+
+Tasks:
+
+* [x] Make `postgresql` -> `systemd` dependency configurable
+* [ ] Add `libpq` package containing only libpq
+* [ ] Change Haskell packages so that they depend on `libpq` instead of all of postgresql
+* [ ] Change other packages that can benefit from this (help wanted for the other programming languages!)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61580
