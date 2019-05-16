@@ -1,36 +1,34 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjpeg_turbo: Fix tests with musl.
-Date: Thu, 16 May 2019 01:55:19 +0000
-Message-ID: <61579.patch.b2f53bfd39d8@nixpkgs.nixlore.dev>
-In-Reply-To: <61579@nixpkgs.nixlore.dev>
-References: <61579@nixpkgs.nixlore.dev>
+Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
+Date: Thu, 16 May 2019 01:58:28 +0000
+Message-ID: <61575.c492886856@nixpkgs.nixlore.dev>
+In-Reply-To: <61575@nixpkgs.nixlore.dev>
+References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61579/commits/b2f53bfd39d80e4106195ada4ad77f933fb3e521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-492886856
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The path given in LD_LIBRARY_PATH was wrong; the .so files were in
-a `build` subdir of what was set.
+Related: I asked on `#ghc`:
 
-For glibc that doesn't seem to matter at all, but with `pkgsMusl`
-the tests complained about the lack of `.so` file and many tests failed.
----
- pkgs/development/libraries/libjpeg-turbo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Can ghc currently load static libs when evaluating TH, e.g. `libgmp.a`? My musl based builds fail in `pkgsStatic` when I don't have `libgmp.so`
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index ebcf51dfd030..e38160e39e5e 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-   doCheck = true; # not cross;
-   checkTarget = "test";
-   preCheck = ''
--    export LD_LIBRARY_PATH="$NIX_BUILD_TOP/${name}:$LD_LIBRARY_PATH"
-+    export LD_LIBRARY_PATH="$NIX_BUILD_TOP/${name}/build:$LD_LIBRARY_PATH"
-   '';
- 
-   meta = with stdenv.lib; {
+@angerman said:
+
+> yes it can. If you disable the DYNAMIC define.
+> there is a call called loadDLL or something that just defaults to shared objects unless ghc is explicitly set to not use dynamic libraries.
+angerman
+> https://github.com/ghc/ghc/blob/610ec224a49e092c802a336570fd9613ea15ef3c/compiler/ghci/Linker.hs#L1467
+
+@cocreature said:
+
+> angerman: that line only applies to Haskell libraries (which funnily enough is why you can get GHC to load static Haskell libraries in TH by putting them in extra-libraries instead of hs-libraries) so it shouldn’t be relevant for libgmp
+>
+> we actually use the extra-libraries trick at work (for various reason that are probably better explained at ZuriHac :)) and surprisingly it hasn’t exploded so far
+>
+> the logic for C libraries should fall back to static libs afaik so not sure what issue nh2 is seeing
+>
+> it looks like if findArchive fails it will fall into the assumeDll so maybe GHC doesn’t find the libgmp.a that nh2 has lying around?
