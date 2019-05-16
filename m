@@ -1,15 +1,16 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-jsonnet: init at v0.13.0
-Date: Thu, 16 May 2019 19:44:28 +0000
-Message-ID: <60529.c493206078@nixpkgs.nixlore.dev>
-In-Reply-To: <60529@nixpkgs.nixlore.dev>
-References: <60529@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 66: samba-4.10.2: 2 advisories
+Date: Thu, 16 May 2019 20:47:26 +0000
+Message-ID: <60114.c493226110@nixpkgs.nixlore.dev>
+In-Reply-To: <60114@nixpkgs.nixlore.dev>
+References: <60114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60529#issuecomment-493206078
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60114#issuecomment-493226110
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to wait for upstream to cut a new release and point to that tag. I'll add myself as a maintainer at the same time.
+False positives hre, those 2 CVE were fixed in Samba 4.7.6, 4.6.14 and 4.5.16
+Source: https://www.samba.org/samba/history/security.html
