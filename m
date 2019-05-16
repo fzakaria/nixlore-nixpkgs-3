@@ -1,23 +1,17 @@
 From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
-Date: Thu, 16 May 2019 19:56:38 +0000
-Message-ID: <60559.rc284872588@nixpkgs.nixlore.dev>
-In-Reply-To: <60559.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
-References: <60559@nixpkgs.nixlore.dev> <60559.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
+Date: Thu, 16 May 2019 20:06:15 +0000
+Message-ID: <60646.c493213136@nixpkgs.nixlore.dev>
+In-Reply-To: <60646@nixpkgs.nixlore.dev>
+References: <60646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r284872588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#issuecomment-493213136
 X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -95,7 +94,7 @@ patchShebangs() {
->                  rm "$timestamp"
->              fi
->          fi
-> -    done < <(find "$dir" -type f -perm -0100 -print0)
-> +    done < <(find "$@" -type f -perm -0100 -print0)
+That makes sense, people can indeed include this module. My reason for suggesting inclusion was knowing how important it is to break down patches into something that can get merged before they rot or the submitter runs out of steam. But of course the approach I suggested might not be workable. :)
 
-This change, combined with the removal of line 43, means the function will fail clumsily if no arguments are passed to it. But considering that the old version silently and surprisingly ignores nonexistent files, this could be considered an improvement. ;) However, since it's a change in behavior, might it cause build failures? Should we let them happen? (Serious question.)
+One reason to add an option for such an experimental feature, though, would be to increase discoverability. I only found this PR because I'm taking a random walk through the repo; who else might be out there who could try this and report back if only they knew about it? Would the additional feedback justify giving people a sharp edge to play with?
