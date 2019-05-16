@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
-Date: Thu, 16 May 2019 19:45:57 +0000
-Message-ID: <60646.c493206577@nixpkgs.nixlore.dev>
-In-Reply-To: <60646@nixpkgs.nixlore.dev>
-References: <60646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
+Date: Thu, 16 May 2019 19:56:38 +0000
+Message-ID: <60559.rc284872588@nixpkgs.nixlore.dev>
+In-Reply-To: <60559.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
+References: <60559@nixpkgs.nixlore.dev> <60559.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#issuecomment-493206577
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r284872588
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chreekat the brave are free to include this module in their own configurations and report results back here. Given how easy it is to replace a module in your own configuration.nix I fail to see the value of including such an experimental option on such an important piece of software. I'm happy to hear reasoning on differing opinions, though.
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -95,7 +94,7 @@ patchShebangs() {
+>                  rm "$timestamp"
+>              fi
+>          fi
+> -    done < <(find "$dir" -type f -perm -0100 -print0)
+> +    done < <(find "$@" -type f -perm -0100 -print0)
+
+This change, combined with the removal of line 43, means the function will fail clumsily if no arguments are passed to it. But considering that the old version silently and surprisingly ignores nonexistent files, this could be considered an improvement. ;) However, since it's a change in behavior, might it cause build failures? Should we let them happen? (Serious question.)
