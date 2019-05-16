@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add defaults option
-Date: Thu, 16 May 2019 01:30:51 +0000
-Message-ID: <49506.closed.1557970251@nixpkgs.nixlore.dev>
-In-Reply-To: <49506@nixpkgs.nixlore.dev>
-References: <49506@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 50 (release-18.09)
+Date: Thu, 16 May 2019 20:54:09 +0000
+Message-ID: <49464.c493228258@nixpkgs.nixlore.dev>
+In-Reply-To: <49464@nixpkgs.nixlore.dev>
+References: <49464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49506
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49464#issuecomment-493228258
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+elfutils fixed in #47081 (now in 19.03)
