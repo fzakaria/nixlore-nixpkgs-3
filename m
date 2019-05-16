@@ -1,23 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Make systemd support configurable
-Date: Thu, 16 May 2019 07:30:20 +0000
-Message-ID: <61581.rc284571561@nixpkgs.nixlore.dev>
-In-Reply-To: <61581.rc284537539@nixpkgs.nixlore.dev>
-References: <61581@nixpkgs.nixlore.dev> <61581.rc284537539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: 7.2 -> 7.3
+Date: Thu, 16 May 2019 08:06:07 +0000
+Message-ID: <61584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581#discussion_r284571561
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61584
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -6,6 +6,9 @@ let
->        , glibc, zlib, readline, openssl, icu, systemd, libossp_uuid
->        , pkgconfig, libxml2, tzdata
->  
-> +      # This is important to obtain a version of `libpq` that does not depend on systemd.
-> +      , enableSystemd ? (lib.versionAtLeast "9.6" && !stdenv.isDarwin)
+###### Motivation for this change
 
-`version` is already among the args, so just fixing a typo should work; your proposal gives a bad default on macOS.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61584
+base-commit: ab1ac905b43a1dc64a00cacd0ccf31a6d0bc572c
