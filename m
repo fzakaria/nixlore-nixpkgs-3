@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] simgrid: 3.21 -> 3.22.2
-Date: Thu, 16 May 2019 16:04:45 +0000
-Message-ID: <61462.merged.1558022685@nixpkgs.nixlore.dev>
-In-Reply-To: <61462@nixpkgs.nixlore.dev>
-References: <61462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Issue 61250 coreutils disable test on musl
+Date: Thu, 16 May 2019 16:30:25 +0000
+Message-ID: <61471.c493139641@nixpkgs.nixlore.dev>
+In-Reply-To: <61471@nixpkgs.nixlore.dev>
+References: <61471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61462
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61471#issuecomment-493139641
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b3350cf153029985f4a5ce81e1e769a2bd4a87b.
+Awesome investigation! Minor nit: if only needed for testing, should be added to `checkInputs`.  Although I don't think `tzdata` will help although I could be wrong.
+
+As for this PR, I would prefer using upstream patch if possible... is it correct that the best patch available is the one from the mailing list? ( https://lists.gnu.org/archive/html/coreutils/2019-05/txtrygo35HvcI.txt or so )
