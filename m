@@ -1,91 +1,40 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audit: Fix build with pkgsMusl.
-Date: Thu, 16 May 2019 00:12:39 +0000
-Message-ID: <61574.patch.bb04ef538ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <61574@nixpkgs.nixlore.dev>
-References: <61574@nixpkgs.nixlore.dev>
+Subject: Provide middle-ground overlay between pkgsMusl and pkgsStatic
+Date: Thu, 16 May 2019 00:37:12 +0000
+Message-ID: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61574/commits/bb04ef538ba21978a8e0eed1896aa6f6e4822b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous patches no longer applied to the current code.
+## Issue description
 
-Also declare necessary autoconf, automake, libtool dependencies.
+For my work on [static-haskell-nix](https://github.com/nh2/static-haskell-nix) I need an overlay that has both `.so` files and `.a` files.
 
-Without them, the musl build gets:
+This is because I need `.a`s for linking Haskell exes statically, but `.so` files for executing TemplateHaskell.
 
-		/build/audit-2.8.5/missing: line 81: aclocal-1.16: command not found
-		configure.ac:16: warning: macro 'AM_PROG_LIBTOOL' not found in library
-		sh: autom4te: not found
+Right now `pkgsStatic` not only adds `.a` files, but also disables `.so` files:
+
+* [`makeStaticBinaries` and `makeStaticLibraries`](https://github.com/NixOS/nixpkgs/blob/7e6a411c7e5f84cb2ff35c4bdb8e333a387901f3/pkgs/stdenv/adapters.nix#L32-L64) set `--disable-shared`
+* `static.nix` [uses those](https://github.com/NixOS/nixpkgs/blob/7e6a411c7e5f84cb2ff35c4bdb8e333a387901f3/pkgs/top-level/static.nix#L34-L38)
+* `static.nix` [disables shared Haskell libs that TH needs](https://github.com/NixOS/nixpkgs/blob/7e6a411c7e5f84cb2ff35c4bdb8e333a387901f3/pkgs/top-level/static.nix#L49)
+
+## Proposal
+
+I think we should have the following stack of overlays:
+```
+pkgsMusl <- pkgsStatic <- pkgsStaticOnly
+```
+* `pkgsMusl` is what it is now: All packages using musl libc
+* `pkgsStatic` should be the one that has `.a` files added to all libraries (in addition to `.so` files), and all binaries (including Haskell ones) linked statically where possible
+* `pkgsStaticOnly` should be what `pkgsStatic` is now: Having only static libraries and binaries, getting rid of `.so` files.
+
 ---
- pkgs/os-specific/linux/audit/default.nix | 33 +++++++++++++++---------
- 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index d05eaf4b84e7..c7d0a25d9fee 100644
---- a/pkgs/os-specific/linux/audit/default.nix
-+++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -1,12 +1,14 @@
- {
-   stdenv, buildPackages, fetchurl, fetchpatch,
-+  runCommand,
-+  autoconf, automake, libtool,
-   enablePython ? false, python ? null,
- }:
- 
- assert enablePython -> python != null;
- 
- stdenv.mkDerivation rec {
--  name = "audit-2.8.5";
-+  name = "audit-2.8.5"; # at the next release, remove the patches below!
- 
-   src = fetchurl {
-     url = "https://people.redhat.com/sgrubb/audit/${name}.tar.gz";
-@@ -15,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "bin" "dev" "out" "man" ];
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc autoconf automake libtool ];
-   buildInputs = stdenv.lib.optional enablePython python;
- 
-   configureFlags = [
-@@ -29,17 +31,24 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  # TODO: Remove the musl patches when
-+  #         https://github.com/linux-audit/audit-userspace/pull/25
-+  #       is available with the next release.
-   patches = stdenv.lib.optional stdenv.hostPlatform.isMusl [
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/cgit/aports/plain/main/audit/0002-auparse-remove-use-of-rawmemchr.patch?id=3e57180fdf3f90c30a25aea44f57846efc93a696";
--      name = "0002-auparse-remove-use-of-rawmemchr.patch";
--      sha256 = "1caaqbfgb2rq3ria5bz4n8x30ihgihln6w9w9a46k62ba0wh9rkz";
--    })
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/cgit/aports/plain/main/audit/0003-all-get-rid-of-strndupa.patch?id=3e57180fdf3f90c30a25aea44f57846efc93a696";
--      name = "0003-all-get-rid-of-strndupa.patch";
--      sha256 = "1ddrm6a0ijrf7caw1wpw2kkbjp2lkxkmc16v51j5j7dvdalc6591";
--    })
-+    (
-+      let patch = fetchpatch {
-+            url = "https://github.com/linux-audit/audit-userspace/commit/d579a08bb1cde71f939c13ac6b2261052ae9f77e.patch";
-+            name = "Add-substitue-functions-for-strndupa-rawmemchr.patch";
-+            sha256 = "015bvzflg1s1k5viap30nznlpjj44a66khyc8yq0waa68qwvdlsd";
-+          };
-+      in
-+        runCommand "Add-substitue-functions-for-strndupa-rawmemchr.patch-fix-copyright-merge-conflict" {} ''
-+          cp ${patch} $out
-+          substituteInPlace $out --replace \
-+              '-* Copyright (c) 2007-09,2011-16,2018 Red Hat Inc., Durham, North Carolina.' \
-+              '-* Copyright (c) 2007-09,2011-16 Red Hat Inc., Durham, North Carolina.'
-+        ''
-+    )
-   ];
- 
-   prePatch = ''
+CC @matthewbauer @Ericson2314 @dtzWill @nmattia
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61575
