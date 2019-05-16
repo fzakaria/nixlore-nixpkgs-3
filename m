@@ -1,42 +1,52 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "xbreak" <xbreak@alphaware.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sloccount: Wrap shell scripts
-Date: Thu, 16 May 2019 16:08:47 +0000
-Message-ID: <61597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sloccount: Wrap shell scripts
+Date: Thu, 16 May 2019 16:08:48 +0000
+Message-ID: <61597.patch.d54ea3e42b75@nixpkgs.nixlore.dev>
+In-Reply-To: <61597@nixpkgs.nixlore.dev>
+References: <61597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61597/commits/d54ea3e42b7553f9a880615c02dc5b8acec7db1a
 X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`sloccount` scripts are not wrapped so invoking `sloccount` fails because it doesn't find its companion scripts and binaries:
-```
-$ sloccount .
-/nix/store/ankhdwbyalcvh3xm3kswzm57wyy9cysm-sloccount-2.26/bin/sloccount: line 215: make_filelists: command not found
-```
-I avoid wrapping the compiled binaries (`c_count`, `java_count` and `jsp_count` for example) because they don't seem to need it. I can change this to wrap everything as well if it's preferable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (CentOS 7.4 single user)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] *Tested execution of a number of scripts and binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-\* I also ran `sloccount` on the sloccount provided "testcode" as well, which exercises a number of languages,  without problems.
-
+This fixes the issue that when `sloccount` is invoked it would fail
+due to missing PATH to companion scripts.
 ---
+ pkgs/development/tools/misc/sloccount/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61597
-base-commit: 79e492e7fdb652fc500c08b73c6091d40e013483
+diff --git a/pkgs/development/tools/misc/sloccount/default.nix b/pkgs/development/tools/misc/sloccount/default.nix
+index 28500ee08eee..965f0ed096cd 100644
+--- a/pkgs/development/tools/misc/sloccount/default.nix
++++ b/pkgs/development/tools/misc/sloccount/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, perl }:
++{ fetchurl, stdenv, perl, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   name = "sloccount-2.26";
+@@ -8,6 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0ayiwfjdh1946asah861ah9269s5xkc8p5fv1wnxs9znyaxs4zzs";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ perl ];
+ 
+   # Make sure the Flex-generated files are newer than the `.l' files, so that
+@@ -40,6 +41,13 @@ stdenv.mkDerivation rec {
+     mkdir -p "$out/share/doc"
+   '';
+ 
++  postInstall = ''
++    for w in "$out/bin"/*; do
++      isScript "$w" || continue
++      wrapProgram "$w" --prefix PATH : "$out/bin"
++    done
++    '';
++
+   meta = {
+     description = "Set of tools for counting physical Source Lines of Code (SLOC)";
+ 
