@@ -1,12 +1,12 @@
 From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] scopes: init
-Date: Fri, 17 May 2019 23:27:19 +0000
-Message-ID: <61209.rc285314773@nixpkgs.nixlore.dev>
-In-Reply-To: <61209.rc283020282@nixpkgs.nixlore.dev>
-References: <61209@nixpkgs.nixlore.dev> <61209.rc283020282@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2019 23:27:30 +0000
+Message-ID: <61209.rc285314789@nixpkgs.nixlore.dev>
+In-Reply-To: <61209.rc283019610@nixpkgs.nixlore.dev>
+References: <61209@nixpkgs.nixlore.dev> <61209.rc283019610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209#discussion_r285314773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209#discussion_r285314789
 X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/scopes/default.nix b/pkgs/development/compilers/scopes/default.nix
 > @@ -0,0 +1,63 @@
 > [...]
-> +      --replace 'scopes_clang_include_dir = format' 'scopes_clang_include_dir = "${clang-hdrs}"; // format' \
-> +      --replace 'scopes_include_dir = format' 'scopes_include_dir = "${libc-hdrs}"; // format'
-> +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-> +    sed -i "s^#include <limits.h>^#include <inttypes.h>\n#include <limits.h>^g" src/cache.cpp
-> +    substituteInPlace src/cache.cpp --replace ', SCOPES_KEY16_FORMAT' ', "%016" PRIx64'
-> +  '';
-> +  configurePhase = ''
-> +    genie gmake
+> +    repo = "scopes";
+> +    rev = "3c5fd78";
+> +    sha256 = "1im9lm0j4j4d797mwn97zfsfh91rls1arw52filzdi3wlq4zgxfi";
+> +  };
+> +  nativeBuildInputs = [ genie spirv-tools spirv-cross ];
+> +  buildInputs = [ llvm clang-unwrapped ];
+> +  postPatch = ''
+> +    substituteInPlace genie.lua \
 
-Moved it to top-level and added a `setupHook`.
+Done.
