@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Fri, 17 May 2019 08:23:02 +0000
-Message-ID: <60035.c493367801@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: fix darwin build
+Date: Fri, 17 May 2019 10:21:26 +0000
+Message-ID: <59795.c493404130@nixpkgs.nixlore.dev>
+In-Reply-To: <59795@nixpkgs.nixlore.dev>
+References: <59795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-493367801
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59795#issuecomment-493404130
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill I updated the PR with the new versions
+In any case I would merge this, since it's preventing things like `ffmpeg-full` from building.
