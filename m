@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.7.3 -> 1.8.1
-Date: Fri, 17 May 2019 08:27:10 +0000
-Message-ID: <61293.merged.1558081630@nixpkgs.nixlore.dev>
-In-Reply-To: <61293@nixpkgs.nixlore.dev>
-References: <61293@nixpkgs.nixlore.dev>
+Subject: Re: Biber shebang error
+Date: Fri, 17 May 2019 08:29:03 +0000
+Message-ID: <61520.c493369617@nixpkgs.nixlore.dev>
+In-Reply-To: <61520@nixpkgs.nixlore.dev>
+References: <61520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61293
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61520#issuecomment-493369617
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15eb98dceced918c336599730548e289375b3929.
+arg I lost much time before a deadline before realizing biber failed. Vimtex hid the error from me. guess that's part of the fun being on unstable xD
