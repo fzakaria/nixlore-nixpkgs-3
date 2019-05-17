@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.r2pipe: 1.2.0 -> 1.3.1
-Date: Fri, 17 May 2019 22:00:18 +0000
-Message-ID: <61647.merged.1558130418@nixpkgs.nixlore.dev>
-In-Reply-To: <61647@nixpkgs.nixlore.dev>
-References: <61647@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Scribes
+Date: Fri, 17 May 2019 22:07:04 +0000
+Message-ID: <61638.c493612982@nixpkgs.nixlore.dev>
+In-Reply-To: <61638@nixpkgs.nixlore.dev>
+References: <61638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61647
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61638#issuecomment-493612982
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66c091c52c2ecd374a6ddb580b58cf7fc33a947f.
+Also https://github.com/mystilleef/scribes
+
+Scribes was amazing editor. Unfortunately, it is no longer maintained and depends on some ancient abandoned libraries like pygtk and gconf :crying_cat_face:
