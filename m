@@ -1,17 +1,20 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: get perl in HOST_PATH for patch-shebangs
-Date: Fri, 17 May 2019 20:21:25 +0000
-Message-ID: <61631.c493587214@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2019 20:30:16 +0000
+Message-ID: <61631.c493589764@nixpkgs.nixlore.dev>
 In-Reply-To: <61631@nixpkgs.nixlore.dev>
 References: <61631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61631#issuecomment-493587214
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61631#issuecomment-493589764
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I'm very glad this sort of thing was the cause--I've been experiencing all manner of perl shebang madness and it was so close but still requiring attention in a few places (such as biber).
+> > Maybe that's unrelated to this change https://hydra.nixos.org/build/92065248
+> 
+> Yes, it was broken in April but already fixed in #60861
 
-Will pull in and test a bit, don't delay on my account but I'll hopefully report back with some positive news once in a $rebuild_completion_period or so. :watch:
+This pr clearly doesn't have that commit https://github.com/NixOS/nixpkgs/commit/0a64e79596639742e7535bd4bb9a0885e00ba2aa.
+Thinking maybe I should check if this is still an issue on staging then.
