@@ -1,16 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update buildah, podman, conmon
-Date: Fri, 17 May 2019 14:08:08 +0000
-Message-ID: <61634.c493466999@nixpkgs.nixlore.dev>
-In-Reply-To: <61634@nixpkgs.nixlore.dev>
-References: <61634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: remove unnecessary patch, unbreak
+Date: Fri, 17 May 2019 14:31:50 +0000
+Message-ID: <61593.c493475262@nixpkgs.nixlore.dev>
+In-Reply-To: <61593@nixpkgs.nixlore.dev>
+References: <61593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61634#issuecomment-493466999
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61593#issuecomment-493475262
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Buildah previously updated in #61293
-But you can still bump it from 1.8.1 to 1.8.2 with this PR
+I pushed a commit to fix a dependency of hakyll on that branch.
+
+The packages unmarked as broken often still don't build, but I think that's still fine.
