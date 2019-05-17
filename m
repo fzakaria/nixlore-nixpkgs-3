@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdcm: 2.8.9 -> 3.0.0
-Date: Fri, 17 May 2019 01:26:20 +0000
-Message-ID: <61291.merged.1558056380@nixpkgs.nixlore.dev>
-In-Reply-To: <61291@nixpkgs.nixlore.dev>
-References: <61291@nixpkgs.nixlore.dev>
+Subject: Re: Biber shebang error
+Date: Fri, 17 May 2019 03:38:49 +0000
+Message-ID: <61520.c493307726@nixpkgs.nixlore.dev>
+In-Reply-To: <61520@nixpkgs.nixlore.dev>
+References: <61520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61291
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61520#issuecomment-493307726
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73e116a4953077de17d56b87651f973439666419.
+Thanks for tracking this down!  I think we can modify the perl builder to address this:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic/default.nix#L39
+
+by adding perl to buildInputs. I'm hoping that perl is the only thing effected...
