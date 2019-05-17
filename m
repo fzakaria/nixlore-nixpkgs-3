@@ -1,15 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
-Date: Fri, 17 May 2019 16:58:15 +0000
-Message-ID: <61606.c493524945@nixpkgs.nixlore.dev>
-In-Reply-To: <61606@nixpkgs.nixlore.dev>
-References: <61606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.09] spectre-meltdown-checker: 0.39 -> 0.41
+Date: Fri, 17 May 2019 17:11:04 +0000
+Message-ID: <61637.c493528970@nixpkgs.nixlore.dev>
+In-Reply-To: <61637@nixpkgs.nixlore.dev>
+References: <61637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#issuecomment-493524945
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61637#issuecomment-493528970
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests now passing for `jsonschema`
+I don't think we still do backports to 18.09, as support for it ended last month
