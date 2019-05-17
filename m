@@ -1,23 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Make systemd support configurable
-Date: Fri, 17 May 2019 03:59:06 +0000
-Message-ID: <61581.rc284971372@nixpkgs.nixlore.dev>
-In-Reply-To: <61581.rc284537539@nixpkgs.nixlore.dev>
-References: <61581@nixpkgs.nixlore.dev> <61581.rc284537539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sweep: fix cargoSha256
+Date: Fri, 17 May 2019 04:13:54 +0000
+Message-ID: <61592.c493312940@nixpkgs.nixlore.dev>
+In-Reply-To: <61592@nixpkgs.nixlore.dev>
+References: <61592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61581#discussion_r284971372
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61592#issuecomment-493312940
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -6,6 +6,9 @@ let
->        , glibc, zlib, readline, openssl, icu, systemd, libossp_uuid
->        , pkgconfig, libxml2, tzdata
->  
-> +      # This is important to obtain a version of `libpq` that does not depend on systemd.
-> +      , enableSystemd ? (lib.versionAtLeast "9.6" && !stdenv.isDarwin)
-
-Sorry, fixed.
+Thanks! I get the same hash, but just in case @GrahamcOfBorg build cargo-sweep
