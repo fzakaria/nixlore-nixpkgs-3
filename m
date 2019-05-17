@@ -1,24 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deprecate `networking.defaultGateway{,6}`
-Date: Fri, 17 May 2019 11:01:30 +0000
-Message-ID: <61629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] molden: 5.9.5 -> 6.1
+Date: Fri, 17 May 2019 11:10:11 +0000
+Message-ID: <61630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61629
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61630
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Regular update
 
-Currently we are supporting setting a global default gateway for each NixOS system. This is problematic in a few ways.
-What do we do if we have multiple interfaces? When, where and how it will be added? Will it always be added to all interfaces or just the first or some magic solution?
-Should be only support that if we also have a static address and add it to the interface where the route fits best? Is it feasible to expose all those knobs?
+###### Things done
+Tested: works as expected
 
-The topic came up (again) while I did work on the Systemd v242 migration (#61321). We have to deploy a hack to keep the semantics the same while still not creating multiple (invalid) default routes. @fpletz pointed out https://github.com/NixOS/nixpkgs/pull/61321#pullrequestreview-236393403 that want to deprecate that we should deprecate the interface.
-
-This issue should serve as a place to track and potentially discuss further steps.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61629
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61630
+base-commit: fc1129c8af5705039d197d133e15a090052ebb24
