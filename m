@@ -1,15 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
-Date: Fri, 17 May 2019 02:26:52 +0000
-Message-ID: <61606.c493295876@nixpkgs.nixlore.dev>
-In-Reply-To: <61606@nixpkgs.nixlore.dev>
-References: <61606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openblas: Add enableStatic flag
+Date: Fri, 17 May 2019 02:48:48 +0000
+Message-ID: <61611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#issuecomment-493295876
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61611
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-better use nix run nixpkgs.nix-review. As for the tox testing, nixpkgs' hypothesis seems to remove the tox.ini . IIRC, you can look into the tox.ini and run the test directly in the checkPhase.
+* [x] ~Based on #61614, merge that first.~ Merge #60573 first.
+
+###### Motivation for this change
+
+Building static Haskell executables involving `hmatrix`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61611
+base-commit: 73e116a4953077de17d56b87651f973439666419
