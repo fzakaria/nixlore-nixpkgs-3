@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildah: 1.8.1 -> 1.8.2
-Date: Fri, 17 May 2019 14:01:52 +0000
-Message-ID: <61634.patch.9b7dce920063@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] conmon: unstable-2019-03-19 -> 0.0.1pre52_6905a4d
+Date: Fri, 17 May 2019 14:01:53 +0000
+Message-ID: <61634.patch.3991921453ce@nixpkgs.nixlore.dev>
 In-Reply-To: <61634@nixpkgs.nixlore.dev>
 References: <61634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61634/commits/9b7dce92006332d234c5a0d3272acbf18eba21d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61634/commits/3991921453ce9abd6617715c4720271f0f5fabc3
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/tools/buildah/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../virtualization/podman/conmon.nix             | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 002d90e3f1f8..9d429ab9ba31 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -3,14 +3,15 @@
- , go-md2man }:
+diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
+index 7ddfc2ebab06..a8e15d075b30 100644
+--- a/pkgs/applications/virtualization/podman/conmon.nix
++++ b/pkgs/applications/virtualization/podman/conmon.nix
+@@ -1,23 +1,21 @@
+ { stdenv, lib, fetchFromGitHub, pkgconfig, glib }:
  
- let
--  version = "1.8.1";
-+  version = "1.8.2";
+ with lib;
++with builtins;
+ 
+ stdenv.mkDerivation rec {
+   name = "conmon-${version}";
+-  version = "unstable-2019-03-19";
+-  rev = "84c860029893e2e2dd71d62231f009c9dcd3c0b4";
++  version = "0.0.1pre52_${substring 0 7 src.rev}";
  
    src = fetchFromGitHub {
--    rev = "v${version}";
 -    owner = "containers";
--    repo = "buildah";
--    sha256 = "1w8w10pw5mpr3lc78z2dx3vck40cl7s3zsizsxhs0a9kxnfp01j9";
-+    rev    = "v${version}";
+-    repo = "conmon";
+-    sha256 = "1ydidl3s7s5rfwk9gx0k80nxcixlilxw61g7x0vqsdy3mkylysv5";
+-    inherit rev;
 +    owner  = "containers";
-+    repo   = "buildah";
-+    sha256 = "1r91ndnc3ysrfdjybsnlnbkw26n25mfwc9i8ys5y3c26fq8ic3zd";
++    repo   = "conmon";
++    rev    = "6905a4dc47830fbd1110e937228057c0b073ebe1";
++    sha256 = "1igny1hr2q1zrhsaxcx7l8xkdr5ragl8pj18qbr1lpa2v5v2f6hs";
    };
-+
-   goPackagePath = "github.com/containers/buildah";
  
- in buildGoPackage rec {
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [
+-    glib
+-  ];
++  buildInputs = [ glib ];
+ 
+   installPhase = ''
+     install -D -m 555 bin/conmon $out/bin/conmon
