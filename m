@@ -1,34 +1,34 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime3: 3200 -> 3207
-Date: Fri, 17 May 2019 16:43:09 +0000
-Message-ID: <61636.patch.96c66ee6094d@nixpkgs.nixlore.dev>
-In-Reply-To: <61636@nixpkgs.nixlore.dev>
-References: <61636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.09] spectre-meltdown-checker: 0.39 -> 0.41
+Date: Fri, 17 May 2019 16:46:56 +0000
+Message-ID: <61637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61636/commits/96c66ee6094d5b076b05003fd31d8dfa250980a3
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61637
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/sublime/3/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+People using a stable release may want to check their systems' exposure wrt latest MDS vulnerabilities (ZombieLoad, RIDL and Fallout)
 
-diff --git a/pkgs/applications/editors/sublime/3/packages.nix b/pkgs/applications/editors/sublime/3/packages.nix
-index ebceb4a8b352..b8fef39d3ea2 100644
---- a/pkgs/applications/editors/sublime/3/packages.nix
-+++ b/pkgs/applications/editors/sublime/3/packages.nix
-@@ -12,8 +12,8 @@ in
-     } {};
- 
-     sublime3 = common {
--      buildVersion = "3200";
--      x32sha256 = "01krmbji8z62x4kl1hf3c1nfj4c4n4xmg1df62ljiwhkcfm74izr";
--      x64sha256 = "1gagc50fqb0d2bszi8m5spzb64shkaylvrwl6fxah55xcmy2kmdr";
-+      buildVersion = "3207";
-+      x32sha256 = "14hfb8x8zb49zjq0pd8s73xk333gmf38h5b7g979czcmbhdxiyqy";
-+      x64sha256 = "1i1q9592sc8idvlpygksdkclh7h506hsz5l0i02g1814w0flzdmc";
-     } {};
-   }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61637
+base-commit: 2296f0fc9559d0b6e08a7c07b25bd0a5f03eebe5
