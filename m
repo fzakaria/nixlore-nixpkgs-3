@@ -1,38 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: 2.3.1 -> 2.3.2
-Date: Fri, 17 May 2019 08:53:51 +0000
-Message-ID: <61626.patch.ff884c83715f@nixpkgs.nixlore.dev>
-In-Reply-To: <61626@nixpkgs.nixlore.dev>
-References: <61626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectre-meltdown-checker: 0.40 -> 0.41
+Date: Fri, 17 May 2019 08:55:39 +0000
+Message-ID: <61627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61626/commits/ff884c83715f8eda9b1d5e3a0593baa9ae7aa936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61627
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.audacityteam.org/audacity-2-3-2-released/
----
- pkgs/applications/audio/audacity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index 3b12ffe3463f..b685fda7683d 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -7,12 +7,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "2.3.1";
-+  version = "2.3.2";
-   name = "audacity-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/audacity/audacity/archive/Audacity-${version}.tar.gz";
--    sha256 = "089kz6hgqg0caz33sps19wpkfnza5gf7brdq2p9y6bnwkipw1w9f";
-+    sha256 = "0cf7fr1qhyyylj8g9ax1rq5sb887bcv5b8d7hwlcfwamzxqpliyc";
-   };
- 
-   preConfigure = /* we prefer system-wide libs */ ''
+Runs and complained until I rebooted for microcode update (past few
+days).
+
+https://github.com/speed47/spectre-meltdown-checker/releases/tag/v0.41
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61627
+base-commit: 15eb98dceced918c336599730548e289375b3929
