@@ -1,15 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.hakyll: remove unnecessary patch, unbreak
-Date: Fri, 17 May 2019 16:06:39 +0000
-Message-ID: <61593.r239009771@nixpkgs.nixlore.dev>
-In-Reply-To: <61593@nixpkgs.nixlore.dev>
-References: <61593@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2019 16:08:38 +0000
+Message-ID: <61593.rc285191727@nixpkgs.nixlore.dev>
+In-Reply-To: <61593.rc285190613@nixpkgs.nixlore.dev>
+References: <61593@nixpkgs.nixlore.dev> <61593.rc285190613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61593#pullrequestreview-239009771
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61593#discussion_r285191727
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -5085,27 +5084,6 @@ broken-packages:
+>    - hakismet
+>    - hakka
+>    - hako
+> -  - hakyll
+
+Okay let's only mark hakyll as unbroken then. I have tested a couple others and yeah a lot of them still fail to build.
