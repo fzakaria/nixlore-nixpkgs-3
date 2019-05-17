@@ -1,15 +1,15 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia building failure for linux 5
-Date: Thu, 16 May 2019 20:09:13 +0000
-Message-ID: <57062.c493214033@nixpkgs.nixlore.dev>
-In-Reply-To: <57062@nixpkgs.nixlore.dev>
-References: <57062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ephemeral: init at 4.2.0
+Date: Fri, 17 May 2019 23:07:49 +0000
+Message-ID: <57246.closed.1558134469@nixpkgs.nixlore.dev>
+In-Reply-To: <57246@nixpkgs.nixlore.dev>
+References: <57246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-493214033
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57246
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also an issue for me building nvidiaLegacy390 with the current linux_latest kernel...
+Closed without merging.
