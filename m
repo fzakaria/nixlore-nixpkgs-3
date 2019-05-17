@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME keyboard shortcuts settings incomplete
-Date: Wed, 17 Apr 2019 19:05:19 +0000
-Message-ID: <19590.closed.1555527919@nixpkgs.nixlore.dev>
-In-Reply-To: <19590@nixpkgs.nixlore.dev>
-References: <19590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bareos: add service module for bareos
+Date: Fri, 17 May 2019 10:36:22 +0000
+Message-ID: <19607.c493408165@nixpkgs.nixlore.dev>
+In-Reply-To: <19607@nixpkgs.nixlore.dev>
+References: <19607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19590
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19607#issuecomment-493408165
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@derchrisuk are you able to address to the requested changes?
