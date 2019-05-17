@@ -1,17 +1,15 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yandex-disk: 0.1.5.978 -> 0.1.5.1010
-Date: Thu, 16 May 2019 18:12:22 +0000
-Message-ID: <58926.c493175331@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2019 11:14:41 +0000
+Message-ID: <58926.merged.1558091681@nixpkgs.nixlore.dev>
 In-Reply-To: <58926@nixpkgs.nixlore.dev>
 References: <58926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58926#issuecomment-493175331
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58926
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @grwlf did you get a chance to test the update?
-
-Sorry, I am afraid I can't find an opportunity to maintain yandex-disk now.
+Merged into master as 82435a53e9a94eb9cecbed95a50fd5265b4a9ddd.
