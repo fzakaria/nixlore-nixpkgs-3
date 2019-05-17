@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/factorio: sandbox service using systemd
-Date: Fri, 17 May 2019 11:40:02 +0000
-Message-ID: <60670.merged.1558093202@nixpkgs.nixlore.dev>
-In-Reply-To: <60670@nixpkgs.nixlore.dev>
-References: <60670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.5 -> 0.3.6
+Date: Fri, 17 May 2019 15:02:11 +0000
+Message-ID: <60573.merged.1558105331@nixpkgs.nixlore.dev>
+In-Reply-To: <60573@nixpkgs.nixlore.dev>
+References: <60573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60670
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60573
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5fd2a457e90f12b168cce9660e395b9816a1ba9.
+Merged into staging as 2de2bc4be10637a7d8b11d40731954034ae3be57.
