@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll: remove unnecessary patch, unbreak
-Date: Fri, 17 May 2019 14:31:50 +0000
-Message-ID: <61593.c493475262@nixpkgs.nixlore.dev>
-In-Reply-To: <61593@nixpkgs.nixlore.dev>
-References: <61593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.5 -> 0.3.6
+Date: Fri, 17 May 2019 14:54:51 +0000
+Message-ID: <61614.c493483680@nixpkgs.nixlore.dev>
+In-Reply-To: <61614@nixpkgs.nixlore.dev>
+References: <61614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61593#issuecomment-493475262
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61614#issuecomment-493483680
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a commit to fix a dependency of hakyll on that branch.
-
-The packages unmarked as broken often still don't build, but I think that's still fine.
+Closing in favour of #60573.
