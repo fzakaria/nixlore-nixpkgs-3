@@ -1,35 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] molden: 5.9.5 -> 6.1
-Date: Fri, 17 May 2019 11:10:11 +0000
-Message-ID: <61630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] molden: 5.9.5 -> 6.1
+Date: Fri, 17 May 2019 11:10:12 +0000
+Message-ID: <61630.patch.dce18eefd182@nixpkgs.nixlore.dev>
+In-Reply-To: <61630@nixpkgs.nixlore.dev>
+References: <61630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61630/commits/dce18eefd182864543ffbb0f83550a2610a4940a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular update
-
-###### Things done
-Tested: works as expected
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/chemistry/molden/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61630
-base-commit: fc1129c8af5705039d197d133e15a090052ebb24
+diff --git a/pkgs/applications/science/chemistry/molden/default.nix b/pkgs/applications/science/chemistry/molden/default.nix
+index 35d21848e2b3..274afd5fc3d8 100644
+--- a/pkgs/applications/science/chemistry/molden/default.nix
++++ b/pkgs/applications/science/chemistry/molden/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, which, gfortran, libGLU, xorg } :
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.9.5";
++  version = "6.1";
+   name = "molden-${version}";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.cmbi.ru.nl/pub/molgraph/molden/molden${version}.tar.gz";
+-    sha256 = "0va5g03kvnzydx0b77y1p536iy7swzvnx6yknp87qgpw1bgrzdj9";
++    sha256 = "0swbjnqlkwhy8lvjkbx8yklqj4zfphwdg6s3haawxi3dd65ij539";
+   };
+ 
+   nativeBuildInputs = [ which ];
