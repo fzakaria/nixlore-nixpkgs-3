@@ -1,34 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus: 1.12.14
-Date: Fri, 17 May 2019 19:55:16 +0000
-Message-ID: <61639.patch.c0af744b18a5@nixpkgs.nixlore.dev>
-In-Reply-To: <61639@nixpkgs.nixlore.dev>
-References: <61639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ethtool: 5.0 -> 5.1
+Date: Fri, 17 May 2019 19:58:50 +0000
+Message-ID: <61640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61639/commits/c0af744b18a588aa8d5789cc9cdac074b7f007c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61640
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/dbus/dbus/blob/dbus-1.12.14/NEWS
----
- pkgs/development/libraries/dbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index 6d85fe1233cf..60d0cc81d2bc 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -6,8 +6,8 @@ assert x11Support -> libX11 != null
-                   && libSM != null;
- 
- let
--  version = "1.12.12";
--  sha256 = "1y7mxhkw2shd9mi9s62k81lz8npjkrafapr4fyfms7hs04kg4ilm";
-+  version = "1.12.14";
-+  sha256 = "13aca7gzgl7z1dfdipfs23773w8n6z01d4rj5kmssv4gms8c5ya4";
- 
- self = stdenv.mkDerivation {
-     name = "dbus-${version}";
+https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/NEWS?id=cabc523cd2c398f63cd6198deb35039b2f08484f
+
+Staging since network-manager and other net-infra bits use this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61640
+base-commit: 2de2bc4be10637a7d8b11d40731954034ae3be57
