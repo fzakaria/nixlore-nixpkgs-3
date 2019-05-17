@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbill: init at 2.1
-Date: Fri, 17 May 2019 21:55:55 +0000
-Message-ID: <61548.merged.1558130155@nixpkgs.nixlore.dev>
-In-Reply-To: <61548@nixpkgs.nixlore.dev>
-References: <61548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scopes: init
+Date: Fri, 17 May 2019 23:26:42 +0000
+Message-ID: <61209.rc285314709@nixpkgs.nixlore.dev>
+In-Reply-To: <61209.rc283019990@nixpkgs.nixlore.dev>
+References: <61209@nixpkgs.nixlore.dev> <61209.rc283019990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61548
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209#discussion_r285314709
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4148fb8399fac33ba27624070c3fae843f9ee59.
+> diff --git a/pkgs/development/compilers/scopes/default.nix b/pkgs/development/compilers/scopes/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    install -d $out/lib
+> +    cp bin/scopes $out/bin
+> +    cp bin/lib* $out/lib
+> +    cp -R lib/* $out/lib/
+> +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+> +    install_name_tool -change @executable_path/libscopesrt.dylib $out/lib/libscopesrt.dylib $out/bin/scopes
+> +  '';
+> +  doInstallCheck = false; # Uses ~/.cache
+
+Seems to work with HOME=$TMPDIR
