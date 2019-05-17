@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
-Date: Wed, 15 May 2019 16:40:24 +0000
-Message-ID: <42127.c492730956@nixpkgs.nixlore.dev>
-In-Reply-To: <42127@nixpkgs.nixlore.dev>
-References: <42127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: add checkPhase
+Date: Fri, 17 May 2019 16:52:43 +0000
+Message-ID: <42374.c493523149@nixpkgs.nixlore.dev>
+In-Reply-To: <42374@nixpkgs.nixlore.dev>
+References: <42374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-492730956
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42374#issuecomment-493523149
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #53901
+Approach with `checkPhase` seems to not work, this might need to become a nixos test instead. We also have singularity updated to 3.x branch by now. Closing this unless anyone has objections.
