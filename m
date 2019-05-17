@@ -1,28 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devede: fix runtime error
-Date: Fri, 17 May 2019 01:52:12 +0000
-Message-ID: <61609.rc284954855@nixpkgs.nixlore.dev>
-In-Reply-To: <61609.rc284952855@nixpkgs.nixlore.dev>
-References: <61609@nixpkgs.nixlore.dev> <61609.rc284952855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
+Date: Fri, 17 May 2019 02:22:23 +0000
+Message-ID: <61606.rc284958695@nixpkgs.nixlore.dev>
+In-Reply-To: <61606.r238713926@nixpkgs.nixlore.dev>
+References: <61606@nixpkgs.nixlore.dev> <61606.r238713926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61609#discussion_r284954855
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#discussion_r284958695
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/devede/default.nix b/pkgs/applications/video/devede/default.nix
-> @@ -21,6 +21,11 @@ in buildPythonApplication rec {
->  
->    buildInputs = [
->      ffmpeg
-> +
-> +    # Temporary fix
-> +    # See https://github.com/NixOS/nixpkgs/issues/61578
-> +    # and https://github.com/NixOS/nixpkgs/issues/56943
-> +    gobject-introspection
+> diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+> @@ -1,26 +1,44 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    attrs
+> +    functools32
+> +    pyrsistent
+> +    six
+> +    twisted
+> +    perf
+> +    tox
 
-Checked locally, I didn't work with `strictDeps = false;` only if it's not a `nativeBuildInputs` and didn't check that it wasn't here because I expected it to be.
-
-So adding it to `nativeBuildInputs` and disabling `strictDeps` should work.
+tox should go to checkInputs I think ?
