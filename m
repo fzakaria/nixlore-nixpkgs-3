@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Biber shebang error
-Date: Fri, 17 May 2019 09:07:26 +0000
-Message-ID: <61520.c493381784@nixpkgs.nixlore.dev>
-In-Reply-To: <61520@nixpkgs.nixlore.dev>
-References: <61520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint: added a fork for Lenovo ThinkPad
+Date: Fri, 17 May 2019 09:18:28 +0000
+Message-ID: <61546.r238820019@nixpkgs.nixlore.dev>
+In-Reply-To: <61546@nixpkgs.nixlore.dev>
+References: <61546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61520#issuecomment-493381784
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546#pullrequestreview-238820019
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess this is the proper way to fix this then https://github.com/worldofpeace/nixpkgs/commit/d8d2231f3ef792ad04594c921762369459a09a43.
+Approved.
 
-Haven't tested it though.
+LGTM
+
+Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
