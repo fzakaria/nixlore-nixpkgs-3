@@ -1,17 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Thu, 16 May 2019 22:54:04 +0000
-Message-ID: <61366.c493258417@nixpkgs.nixlore.dev>
-In-Reply-To: <61366@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anbox: unstable-2019-03-07 -> unstable-2019-05-03
+Date: Fri, 17 May 2019 01:08:12 +0000
+Message-ID: <61477.r238701557@nixpkgs.nixlore.dev>
+In-Reply-To: <61477@nixpkgs.nixlore.dev>
+References: <61477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#issuecomment-493258417
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61477#pullrequestreview-238701557
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added two more changes:
-- fix for `/usr/share/pixmaps`
-- fix for `groupadd` and `adduser`
+Approved.
+
+aarch64-linux failure seems to be existing before this change anyways :disappointed: 
+
+@danielfullmer thanks for your testing
+@Lucus16 LGTM :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
