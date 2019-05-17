@@ -1,62 +1,26 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.graphene: init
-Date: Fri, 17 May 2019 01:33:47 +0000
-Message-ID: <61610.patch.cc7c76f2061e@nixpkgs.nixlore.dev>
-In-Reply-To: <61610@nixpkgs.nixlore.dev>
-References: <61610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devede: fix runtime error
+Date: Fri, 17 May 2019 01:37:03 +0000
+Message-ID: <61609.rc284952855@nixpkgs.nixlore.dev>
+In-Reply-To: <61609.patch.a370641c0830@nixpkgs.nixlore.dev>
+References: <61609@nixpkgs.nixlore.dev> <61609.patch.a370641c0830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61610/commits/cc7c76f2061e3f8cf0c0573340b8fa3444aa582d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61609#discussion_r284952855
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  3 ++-
- nixos/tests/graphene.nix  | 18 ++++++++++++++++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/graphene.nix
+> diff --git a/pkgs/applications/video/devede/default.nix b/pkgs/applications/video/devede/default.nix
+> @@ -21,6 +21,11 @@ in buildPythonApplication rec {
+>  
+>    buildInputs = [
+>      ffmpeg
+> +
+> +    # Temporary fix
+> +    # See https://github.com/NixOS/nixpkgs/issues/61578
+> +    # and https://github.com/NixOS/nixpkgs/issues/56943
+> +    gobject-introspection
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d495b2fa6333..eb4655012364 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -89,11 +89,12 @@ in
-   gitlab = handleTest ./gitlab.nix {};
-   gitolite = handleTest ./gitolite.nix {};
-   gjs = handleTest ./gjs.nix {};
--  google-oslogin = handleTest ./google-oslogin {};
-   gnome3 = handleTestOn ["x86_64-linux"] ./gnome3.nix {}; # libsmbios is unsupported on aarch64
-   gnome3-gdm = handleTestOn ["x86_64-linux"] ./gnome3-gdm.nix {}; # libsmbios is unsupported on aarch64
-   gocd-agent = handleTest ./gocd-agent.nix {};
-   gocd-server = handleTest ./gocd-server.nix {};
-+  google-oslogin = handleTest ./google-oslogin {};
-+  graphene = handleTest ./graphene.nix {};
-   grafana = handleTest ./grafana.nix {};
-   graphite = handleTest ./graphite.nix {};
-   hadoop.hdfs = handleTestOn [ "x86_64-linux" ] ./hadoop/hdfs.nix {};
-diff --git a/nixos/tests/graphene.nix b/nixos/tests/graphene.nix
-new file mode 100644
-index 000000000000..5591bcc30c07
---- /dev/null
-+++ b/nixos/tests/graphene.nix
-@@ -0,0 +1,18 @@
-+# run installed tests
-+import ./make-test.nix ({ pkgs, ... }:
-+
-+{
-+  name = "graphene";
-+
-+  meta = {
-+    maintainers = pkgs.graphene.meta.maintainers;
-+  };
-+
-+  machine = { pkgs, ... }: {
-+    environment.systemPackages = with pkgs; [ gnome-desktop-testing ];
-+  };
-+
-+  testScript = ''
-+    $machine->succeed("gnome-desktop-testing-runner -d '${pkgs.graphene.installedTests}/share'");
-+  '';
-+})
+atm I think we're preferring just disabling `strictDeps`. https://github.com/NixOS/nixpkgs/commit/b12b1e2f42841b47b3d1e2e44078dd5b18f6d78f
