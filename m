@@ -1,27 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Sandbox the service using systemd
-Date: Fri, 17 May 2019 17:01:18 +0000
-Message-ID: <60646.rc285209325@nixpkgs.nixlore.dev>
-In-Reply-To: <60646.rc280955157@nixpkgs.nixlore.dev>
-References: <60646@nixpkgs.nixlore.dev> <60646.rc280955157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: add 'namespace' option to set interface netns
+Date: Fri, 17 May 2019 19:56:05 +0000
+Message-ID: <60983.rc285268516@nixpkgs.nixlore.dev>
+In-Reply-To: <60983.patch.8c9b9e7edd18@nixpkgs.nixlore.dev>
+References: <60983@nixpkgs.nixlore.dev> <60983.patch.8c9b9e7edd18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60646#discussion_r285209325
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60983#discussion_r285268516
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -640,14 +635,38 @@ in
-> [...]
-> +        ProtectSystem = "strict";
-> +        ProtectHome = true;
-> +        PrivateTmp = true;
-> +        PrivateDevices = true;
-> +        ProtectKernelTunables = true;
-> +        ProtectKernelModules = true;
-> +        ProtectControlGroups = true;
-> +        StateDirectory = [ "${cfg.stateDirName} ${cfg.stateDirName}/logs" ];
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -255,38 +270,43 @@ let
+>            ${values.preSetup}
+>  
+>            ip link add dev ${name} type wireguard
+> +          ${lib.optionalString (!isNull values.namespace) ''
 
-We just pass that through to systemd, and systemd splits that with spaces.
+In the previous conditional you have the `!` outside of the parentheses - maybe do the same here for consistency?
