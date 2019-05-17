@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add ruby.withPackages
-Date: Fri, 17 May 2019 11:46:45 +0000
-Message-ID: <61114.r238877432@nixpkgs.nixlore.dev>
-In-Reply-To: <61114@nixpkgs.nixlore.dev>
-References: <61114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memtest86+: update / remove legacy memtest86
+Date: Fri, 17 May 2019 11:46:58 +0000
+Message-ID: <61147.c493424889@nixpkgs.nixlore.dev>
+In-Reply-To: <61147@nixpkgs.nixlore.dev>
+References: <61147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61114#pullrequestreview-238877432
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61147#issuecomment-493424889
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d like the `defaultGemConfig` changes to be in their own commit.
+@GrahamcOfBorg build memtest86plus
