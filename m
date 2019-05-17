@@ -1,32 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] e2fsprogs: fix w/musl, tweak patch
-Date: Fri, 17 May 2019 20:06:25 +0000
-Message-ID: <61643.patch.09684bb73ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <61643@nixpkgs.nixlore.dev>
-References: <61643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightdm: 1.28.0 -> 1.30.0
+Date: Fri, 17 May 2019 20:09:20 +0000
+Message-ID: <61644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61643/commits/09684bb73ed9f7b2207da1a6facb6f7cebec107e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61644
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/e2fsprogs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 01138a4469b4..92b61d21aeea 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -20,7 +20,8 @@ stdenv.mkDerivation rec {
-     else [
-       (fetchpatch {
-       url = "https://raw.githubusercontent.com/void-linux/void-packages/9583597eb3e6e6b33f61dbc615d511ce030bc443/srcpkgs/e2fsprogs/patches/fix-glibcism.patch";
--      sha256 = "1fyml1iwrs412xn2w36ra28am3sq4klrrj60lnf7rysyw069nxk3";
-+      sha256 = "1gfcsr0i3q8q2f0lqza8na0iy4l4p3cbii51ds6zmj0y4hz2dwhb";
-+      excludes = [ "lib/ext2fs/hashmap.h" ];
-       extraPrefix = "";
-       })
-     ];
+Waiting on rebuild all day :P,
+so marking draft to make it clear
+it hasn't had usual baseline of testing :).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61644
+base-commit: 3cebc9a390305e33d719a967d1deeabc87e47db3
