@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] nixos/lxd-container.nix: init
-Date: Sat, 18 May 2019 19:56:26 +0000
-Message-ID: <61583.closed.1558209386@nixpkgs.nixlore.dev>
-In-Reply-To: <61583@nixpkgs.nixlore.dev>
-References: <61583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: fixed missing python path
+Date: Sat, 18 May 2019 19:59:06 +0000
+Message-ID: <61653.c493703231@nixpkgs.nixlore.dev>
+In-Reply-To: <61653@nixpkgs.nixlore.dev>
+References: <61653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61583
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61653#issuecomment-493703231
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build krita
