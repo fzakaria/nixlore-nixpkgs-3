@@ -1,22 +1,33 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g2o: build g2o_viewer, libqglviewer: 2.6.3 -> 2.7.1
-Date: Sat, 18 May 2019 16:23:45 +0000
-Message-ID: <61655.rc285347904@nixpkgs.nixlore.dev>
-In-Reply-To: <61655.rc285347745@nixpkgs.nixlore.dev>
-References: <61655@nixpkgs.nixlore.dev> <61655.rc285347745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Elm: fix "Map.! when compiling with --debug"
+Date: Sat, 18 May 2019 16:27:03 +0000
+Message-ID: <61680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61655#discussion_r285347904
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61680
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12771,6 +12767,10 @@ in
->  
->      libopenshot-audio = callPackage ../applications/video/openshot-qt/libopenshot-audio.nix { };
->  
-> +    libqglviewer = callPackage ../development/libraries/libqglviewer {
+###### Motivation for this change
+The elm compiler has a long standing bug that may prevent compiling in debugging mode. The extremely slow pace of release means that this bug is open since months and will be open for many more. While it seems like there will be a 0.19.1, we have no idea on the timeframe, so we apply a proposed patch in the meantime.
+This patch is a fix for [#1851](https://github.com/elm/compiler/issues/1851).
 
-Why would I do that? The package is being defined within the `mkLibsForQt5` function, which allows building the package with multiple versions of Qt5 (and helps prevent accidental mixing of versions), while `libsForQt5` is the package set for the latest version of Qt5.
+###### Things done
+- [X] Regenerated `versions.dat` using [`update.sh`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/elm/update.sh)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61680
+base-commit: 8932e2c30a97ed78e253dd552ac4a78bcdc5b919
