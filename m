@@ -1,34 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsass: add patch for CVE-2018-19827
-Date: Sat, 18 May 2019 12:04:22 +0000
-Message-ID: <61673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsass: add patch for CVE-2018-19827
+Date: Sat, 18 May 2019 12:04:23 +0000
+Message-ID: <61673.patch.ae691eb12ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <61673@nixpkgs.nixlore.dev>
+References: <61673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61673/commits/ae691eb12ae4fa0e8ba85c63e3a89dbcd879ae68
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Of the 4 open CVEs against `libsass` (https://github.com/NixOS/nixpkgs/issues/60842), **one** of them _does_ have an apply-able patch available for it, so we should probably add that. Better than nothing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libsass/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61673
-base-commit: 1377b98bd25d1f7cae8cb76c9da8e4900de0c740
+diff --git a/pkgs/development/libraries/libsass/default.nix b/pkgs/development/libraries/libsass/default.nix
+index 54108e1a007b..5b530d93cd40 100644
+--- a/pkgs/development/libraries/libsass/default.nix
++++ b/pkgs/development/libraries/libsass/default.nix
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0w6v1xa00jvfyk4b29ir7dfkhiq72anz015gg580bi7x3n7saz28";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2018-19827.patch";
++      url = "https://github.com/sass/libsass/commit/67a3f4ff9b790ed016197e6da4ef4e1d4c9da09f.patch";
++      sha256 = "0ix12x9plmpgs3xda2fjdcykca687h16qfwqr57i5qphjr9vp33l";
++    })
++  ];
++
+   preConfigure = ''
+     export LIBSASS_VERSION=${version}
+   '';
