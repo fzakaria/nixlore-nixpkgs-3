@@ -1,27 +1,26 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add mutter nvidiga eglstream support
-Date: Fri, 17 May 2019 23:37:18 +0000
-Message-ID: <60100.c493627504@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2019 02:06:19 +0000
+Message-ID: <60100.c493640450@nixpkgs.nixlore.dev>
 In-Reply-To: <60100@nixpkgs.nixlore.dev>
 References: <60100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100#issuecomment-493627504
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100#issuecomment-493640450
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this support gdm?
-
-I wasn't able to do:
+There's this assertion in nixos
 ```nix
-services.xserver.displayManager.gdm.enable = true;
-services.xserver.displayManager.gdm.wayland = true;
-services.xserver.desktopManager.gnome3.enable = true;
-services.xserver.videoDrivers = [ "nvidia" ];
+ {
+    assertion = with config.services.xserver.displayManager; gdm.enable -> !gdm.wayland;
+    message = "NVIDIA drivers don't support wayland, set services.xserver.displayManager.gdm.wayland=false";
+}
 ```
 
-I get `- NVIDIA drivers don't support wayland, set services.xserver.displayManager.gdm.wayland=false`.
+But upstream disables wayland with a udev rule when using a proprietary nvidia driver. 
+see https://gitlab.gnome.org/GNOME/gdm/commit/5cd78602d3d4c8355869151875fc317e8bcd5f08 and this should have opt-in behavior in nixos. (opt in to enable that is)
 
-I also tried to run `mutter --wayland --nested` from the console (x11 was still running) and I got a "no display" error or something like that.
+~We should probably respect what upstream is doing in this pr, but to test you can just disable wayland for gdm.~
