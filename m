@@ -1,145 +1,40 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/96] folks: 0.11.4 -> 0.12.1
-Date: Sat, 18 May 2019 06:19:22 +0000
-Message-ID: <61657.patch.1f1a9649effd@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/96] glib-networking: 2.60.1 -> 2.60.2
+Date: Sat, 18 May 2019 06:19:23 +0000
+Message-ID: <61657.patch.0a12272f6558@nixpkgs.nixlore.dev>
 In-Reply-To: <61657@nixpkgs.nixlore.dev>
 References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/1f1a9649effd5e436ff79037cb7ae6cfa2134094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/0a12272f6558e2fa8c4c6c364ffe94c7742f1462
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/folks/blob/0.12.1/NEWS
+https://gitlab.gnome.org/GNOME/glib-networking/blob/2.60.2/NEWS
 ---
- pkgs/development/libraries/folks/default.nix | 92 ++++++++++++++++----
- 1 file changed, 75 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/glib-networking/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-index 57edbaef2984..84ab5fedebcd 100644
---- a/pkgs/development/libraries/folks/default.nix
-+++ b/pkgs/development/libraries/folks/default.nix
-@@ -1,34 +1,92 @@
--{ fetchurl, stdenv, pkgconfig, glib, gnome3, nspr, intltool, gobject-introspection
--, vala, sqlite, libxml2, dbus-glib, libsoup, nss, dbus, libgee
--, telepathy-glib, evolution-data-server, libsecret, db }:
-+{ fetchurl
-+, stdenv
-+, pkgconfig
-+, meson
-+, ninja
-+, glib
-+, gnome3
-+, nspr
-+, gettext
-+, gobject-introspection
-+, vala
-+, sqlite
-+, libxml2
-+, dbus-glib
-+, libsoup
-+, nss
-+, dbus
-+, libgee
-+, telepathy-glib
-+, evolution-data-server
-+, libsecret
-+, db
-+, python3
-+, python
-+, readline
-+, gtk3
-+}:
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index ab5826bc796c..a51183e4e11a 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -3,14 +3,14 @@
  
- # TODO: enable more folks backends
- 
+ let
+   pname = "glib-networking";
+-  version = "2.60.1";
++  version = "2.60.2";
+ in
  stdenv.mkDerivation rec {
-   pname = "folks";
--  version = "0.11.4";
-+  version = "0.12.1";
-+
-+  outputs = [ "out" "dev" ];
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "16hqh2gxlbx0b0hgq216hndr1m72vj54jvryzii9zqkk0g9kxc57";
-+    sha256 = "0xfl6rnzhdbmw1q26xiq34cdiy7a9karpi2r7wyplnnz1zaz5a9w";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "14jx8ca7plgh196629ghj41gsaha0aza222g64093hjsm8pnn76p";
++    sha256 = "0cl74q7hvq4xqqc88vlzmfw1sh5n9hdh1yvn2v1vg9am1z8z68n0";
    };
  
--  propagatedBuildInputs = [ glib libgee sqlite ];
-+  mesonFlags = [
-+    # TODO: https://gitlab.gnome.org/GNOME/folks/issues/108
-+    "-Ddocs=false"
-+  ];
- 
--  buildInputs = [
--    dbus-glib telepathy-glib evolution-data-server
--    libsecret libxml2 libsoup nspr nss db
-+  nativeBuildInputs = [
-+    gettext
-+    gobject-introspection
-+    gtk3
-+    meson
-+    ninja
-+    pkgconfig
-+    python
-+    python3
-+    vala
-   ];
- 
--  checkInputs = [ dbus ];
-+  buildInputs = [
-+    db
-+    dbus-glib
-+    evolution-data-server
-+    libsecret
-+    libsoup
-+    libxml2
-+    nspr
-+    nss
-+    readline
-+    telepathy-glib
-+  ];
- 
--  nativeBuildInputs = [ pkgconfig intltool vala gobject-introspection ];
-+  propagatedBuildInputs = [
-+    glib
-+    libgee
-+    sqlite
-+  ];
- 
--  configureFlags = [ "--disable-fatal-warnings" ];
-+  checkInputs = [
-+    dbus
-+  ];
- 
--  enableParallelBuilding = true;
-+  # TODO: enable tests
-+  # doCheck = true;
- 
--  postBuild = "rm -rf $out/share/gtk-doc";
-+  postPatch = ''
-+    chmod +x meson_post_install.py
-+    patchShebangs meson_post_install.py
-+    patchShebangs tests/tools/manager-file.py
-+  '';
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
-@@ -37,11 +95,11 @@ stdenv.mkDerivation rec {
-     };
-   };
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A library that aggregates people from multiple sources to create metacontacts";
-     homepage = https://wiki.gnome.org/Projects/Folks;
--    license = stdenv.lib.licenses.lgpl2Plus;
-+    license = licenses.lgpl2Plus;
-     maintainers = gnome3.maintainers;
--    platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.linux;  # arbitrary choice
-+    platforms = platforms.gnu ++ platforms.linux;  # arbitrary choice
-   };
- }
+   outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
