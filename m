@@ -1,33 +1,63 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Jona Stubbe" <nixos@crystalgamma.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/96] Staging next
-Date: Sat, 18 May 2019 06:18:58 +0000
-Message-ID: <61657@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/96] mesa: restructure driver selection to be more architecture-neutral
+Date: Sat, 18 May 2019 06:18:59 +0000
+Message-ID: <61657.patch.a1f57027551c@nixpkgs.nixlore.dev>
+In-Reply-To: <61657@nixpkgs.nixlore.dev>
+References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/a1f57027551caac627c56f085233744533576f11
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows Mesa to also build on ppc64le.
 ---
+ pkgs/development/libraries/mesa/default.nix | 29 +++++++++++----------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61657
-base-commit: 2a56ea3593aa0702a61313572c2211ef947f4d1f
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index e1a9477dcd63..2f8a4bda88a9 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -24,24 +24,25 @@
+ with stdenv.lib;
+ 
+ if ! lists.elem stdenv.system platforms.mesaPlatforms then
+-  throw "unsupported platform for Mesa"
++  throw "${stdenv.system}: unsupported platform for Mesa"
+ else
+ 
+ let
+-  defaultGalliumDrivers =
+-    if stdenv.isAarch32
+-    then ["virgl" "nouveau" "freedreno" "vc4" "etnaviv" "imx"]
+-    else if stdenv.isAarch64
+-    then ["virgl" "nouveau" "vc4" ]
+-    else ["virgl" "svga" "i915" "r300" "r600" "radeonsi" "nouveau"];
+-  defaultDriDrivers =
+-    if (stdenv.isAarch32 || stdenv.isAarch64)
+-    then ["nouveau"]
+-    else ["i915" "i965" "nouveau" "radeon" "r200"];
++  inherit (stdenv) hostPlatform;
++  defaultGalliumDrivers = [ "virgl" "nouveau" ]
++    ++ (if hostPlatform.isAarch32 || hostPlatform.isAarch64 then
++      [ "vc4" ]
++      ++ lib.optionals hostPlatform.isAarch64 [ "freedreno" "etnaviv" "imx" ]
++    else
++      [ "r300" "r600" "radeonsi"]
++      ++ lib.optionals hostPlatform.isx86 [ "i915" "svga" ]
++    );
++  defaultDriDrivers = [ "nouveau" ]
++    ++ lib.optionals (!hostPlatform.isAarch32 && !hostPlatform.isAarch64) [ "radeon" "r200" ]
++    ++ lib.optionals hostPlatform.isx86 [ "i915" "i965" ];
+   defaultVulkanDrivers =
+-    if (stdenv.isAarch32 || stdenv.isAarch64)
+-    then []
+-    else ["intel"] ++ lib.optional enableRadv "radeon";
++    lib.optional hostPlatform.isx86 "intel"
++    ++ lib.optional enableRadv "radeon";
+ in
+ 
+ let gallium_ = galliumDrivers; dri_ = driDrivers; vulkan_ = vulkanDrivers; in
