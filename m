@@ -1,15 +1,77 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/96] Merge pull request #61447 from r-ryantm/auto-update/v4l-utils
-Date: Sat, 18 May 2019 06:20:07 +0000
-Message-ID: <61657.patch.678efddd57be@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/96] pkg-config: enable check
+Date: Sat, 18 May 2019 06:20:08 +0000
+Message-ID: <61657.patch.6d8b114efaa0@nixpkgs.nixlore.dev>
 In-Reply-To: <61657@nixpkgs.nixlore.dev>
 References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/678efddd57be079d4fa7744065f211c1cc0a192f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/6d8b114efaa0c6ccbfcc5961991a34ba7ef7eca1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 678efddd57be079d4fa7744065f211c1cc0a192f is a merge and has no patch of its own.]
+The pkg-config test suite does pass, except for 3 tests related to functionality
+we've modified regarding Requires.private and --static.
+---
+ .../tools/misc/pkg-config/default.nix         | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
+index 81fb7f8b13ff..13855eb4e742 100644
+--- a/pkgs/development/tools/misc/pkg-config/default.nix
++++ b/pkgs/development/tools/misc/pkg-config/default.nix
+@@ -1,24 +1,28 @@
+-{stdenv, fetchurl, libiconv, vanilla ? false }:
++{ stdenv, fetchurl, libiconv, vanilla ? false }:
+ 
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "pkg-config-0.29.2";
++  pname = "pkg-config";
++  version = "0.29.2";
+ 
+   setupHook = ./setup-hook.sh;
+ 
+   src = fetchurl {
+-    urls = [
+-      "https://pkgconfig.freedesktop.org/releases/${name}.tar.gz"
+-      "http://fossies.org/linux/misc/${name}.tar.gz"
+-    ];
++    url = "https://pkgconfig.freedesktop.org/releases/${pname}-${version}.tar.gz";
+     sha256 = "14fmwzki1rlz8bs2p810lk6jqdxsk966d8drgsjmi54cd00rrikg";
+   };
+-    # Process Requires.private properly, see
+-    # http://bugs.freedesktop.org/show_bug.cgi?id=4738.
++
++  # Process Requires.private properly, see
++  # http://bugs.freedesktop.org/show_bug.cgi?id=4738.
+   patches = optional (!vanilla) ./requires-private.patch
+     ++ optional stdenv.isCygwin ./2.36.3-not-win32.patch;
+ 
++  # These three tests fail due to a (desired) behavior change from our ./requires-private.patch
++  postPatch = ''
++    rm -f check/check-requires-private check/check-gtk check/missing
++  '';
++
+   buildInputs = optional (stdenv.isCygwin || stdenv.isDarwin || stdenv.isSunOS) libiconv;
+ 
+   configureFlags = [ "--with-internal-glib" ]
+@@ -31,7 +35,8 @@ stdenv.mkDerivation rec {
+          "ac_cv_func_posix_getgrgid_r=yes"
+        ];
+ 
+-  doCheck = false; # fails
++  enableParallelBuilding = true;
++  doCheck = true;
+ 
+   postInstall = ''rm -f "$out"/bin/*-pkg-config''; # clean the duplicate file
+ 
+@@ -41,5 +46,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     license = licenses.gpl2Plus;
+   };
+-
+ }
