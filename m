@@ -1,15 +1,24 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaPlugins: 1.1.8 -> 1.1.9
-Date: Sat, 18 May 2019 10:35:06 +0000
-Message-ID: <61268.merged.1558175706@nixpkgs.nixlore.dev>
-In-Reply-To: <61268@nixpkgs.nixlore.dev>
-References: <61268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parity: 2.4.5 -> 2.4.6
+Date: Sat, 18 May 2019 12:00:37 +0000
+Message-ID: <61534.r239196053@nixpkgs.nixlore.dev>
+In-Reply-To: <61534@nixpkgs.nixlore.dev>
+References: <61534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61268
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61534#pullrequestreview-239196053
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 920d066ded1f60dc2d9194a18fe390d543819a82.
+Approved.
+
+On NixOS:
+Result of `nix-review pr 61534` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- parity (altcoins.parity ,altcoins.parity-beta)
+  - parity-beta (altcoins.parity ,altcoins.parity-beta)
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
