@@ -1,16 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok2: 2.3.18 -> 2.3.29
-Date: Sat, 18 May 2019 14:57:47 +0000
-Message-ID: <60946.c493683309@nixpkgs.nixlore.dev>
-In-Reply-To: <60946@nixpkgs.nixlore.dev>
-References: <60946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix home-assistant fitbit support
+Date: Sat, 18 May 2019 16:36:54 +0000
+Message-ID: <60953.c493690019@nixpkgs.nixlore.dev>
+In-Reply-To: <60953@nixpkgs.nixlore.dev>
+References: <60953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60946#issuecomment-493683309
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60953#issuecomment-493690019
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#60944 is merged
-Could you rebase this and keep just the ngrok2 commit?
+@dotlambda rebased onto 0.92 changes. GitHub never sent me an email notification about you changing the base branch of the PR so I was just waiting for 0.92 to get into master...
+
+(And GitHub sucks as usual and decided to put everyone as reviewer. Sorry for the spam.)
