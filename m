@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] g2o: build g2o_viewer, libqglviewer: 2.6.3 -> 2.7.1
-Date: Sat, 18 May 2019 16:18:05 +0000
-Message-ID: <61655.rc285347745@nixpkgs.nixlore.dev>
-In-Reply-To: <61655.patch.f22a56140252@nixpkgs.nixlore.dev>
-References: <61655@nixpkgs.nixlore.dev> <61655.patch.f22a56140252@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2019 16:23:45 +0000
+Message-ID: <61655.rc285347904@nixpkgs.nixlore.dev>
+In-Reply-To: <61655.rc285347745@nixpkgs.nixlore.dev>
+References: <61655@nixpkgs.nixlore.dev> <61655.rc285347745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61655#discussion_r285347745
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61655#discussion_r285347904
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    libqglviewer = callPackage ../development/libraries/libqglviewer {
 
-Why not call `libsForQt5.callPackage` directly here?
+Why would I do that? The package is being defined within the `mkLibsForQt5` function, which allows building the package with multiple versions of Qt5 (and helps prevent accidental mixing of versions), while `libsForQt5` is the package set for the latest version of Qt5.
