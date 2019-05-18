@@ -1,37 +1,31 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <neil_mayhew@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/modules: Ensure the colord user is a system user
-Date: Sat, 18 May 2019 23:19:06 +0000
-Message-ID: <61689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules: Ensure the colord user is a system user
+Date: Sat, 18 May 2019 23:19:07 +0000
+Message-ID: <61689.patch.f14cf438b418@nixpkgs.nixlore.dev>
+In-Reply-To: <61689@nixpkgs.nixlore.dev>
+References: <61689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61689/commits/f14cf438b4187ac2c13f2ff268bb573b93c08177
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Ideally, it should have an assigned uid and gid
-
-###### Motivation for this change
-
-The `colord` user ends up with a uid in the range reserved for normal users.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/colord.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61689
-base-commit: cb3c214602e25826ed53edb1bc00876903a483fd
+diff --git a/nixos/modules/services/x11/colord.nix b/nixos/modules/services/x11/colord.nix
+index 17568df091d4..cf113ad2af8c 100644
+--- a/nixos/modules/services/x11/colord.nix
++++ b/nixos/modules/services/x11/colord.nix
+@@ -29,6 +29,7 @@ in {
+     environment.etc."tmpfiles.d/colord.conf".source = "${pkgs.colord}/lib/tmpfiles.d/colord.conf";
+ 
+     users.users.colord = {
++      isSystemUser = true;
+       home = "/var/lib/colord";
+       group = "colord";
+     };
