@@ -1,18 +1,15 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rev different betwen nix-prefetch-git and prefetch-github
-Date: Sat, 18 May 2019 15:56:49 +0000
-Message-ID: <61678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 389-ds-base: 1.3.5.19 -> 1.3.9.1
+Date: Sat, 18 May 2019 15:58:54 +0000
+Message-ID: <61675.c493687523@nixpkgs.nixlore.dev>
+In-Reply-To: <61675@nixpkgs.nixlore.dev>
+References: <61675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61678
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61675#issuecomment-493687523
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, if I am running `nix-prefetch-github --nix` without specify `--rev` option, why the result is different from `nix-prefetch-git` command?
-
-`nix-prefetch-github` seems prefetch old `rev` instead of newest like `nix-prefetch-git` did. Can you explain about this?Is this intended result from `nix-prefetch-github`?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61678
+@GrahamcOfBorg build _389-ds-base
