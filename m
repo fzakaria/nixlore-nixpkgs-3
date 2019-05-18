@@ -1,33 +1,18 @@
-From: "smithtim" <smithtim@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MATE keyboard shortcuts settings incomplete
-Date: Sat, 18 May 2019 15:39:51 +0000
-Message-ID: <61677@nixpkgs.nixlore.dev>
+Subject: rev different betwen nix-prefetch-git and prefetch-github
+Date: Sat, 18 May 2019 15:56:49 +0000
+Message-ID: <61678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61677
-X-GitHub-Login: smithtim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61678
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Hi, if I am running `nix-prefetch-github --nix` without specify `--rev` option, why the result is different from `nix-prefetch-git` command?
 
-Using MATE, under Keyboard Shortcuts, the only two categories are "Sound" and "Desktop". I do not see "Window Management", "Accessibility", or any other categories.
-
-There was a similar issue with GNOME: #19590.
-
-### Steps to reproduce
-
-In MATE, go to System -> Preferences -> Hardware -> Keyboard Shortcuts.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.97, NixOS, 18.09.2096.2ff7ef373e5 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+`nix-prefetch-github` seems prefetch old `rev` instead of newest like `nix-prefetch-git` did. Can you explain about this?Is this intended result from `nix-prefetch-github`?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61677
+GitHub: https://github.com/NixOS/nixpkgs/issues/61678
