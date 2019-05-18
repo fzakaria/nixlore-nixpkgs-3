@@ -1,65 +1,45 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnstrokeorder: init at 0.0.4.7
-Date: Sat, 18 May 2019 09:44:39 +0000
-Message-ID: <61667.patch.e8a24831634f@nixpkgs.nixlore.dev>
-In-Reply-To: <61667@nixpkgs.nixlore.dev>
-References: <61667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin: add bundled libraries to LD_LIBRARY_PATH
+Date: Sat, 18 May 2019 10:27:30 +0000
+Message-ID: <61668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61667/commits/e8a24831634f7209dbba06fe6384c1bac6595197
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61668
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/cnstrokeorder/default.nix | 26 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/data/fonts/cnstrokeorder/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/cnstrokeorder/default.nix b/pkgs/data/fonts/cnstrokeorder/default.nix
-new file mode 100644
-index 000000000000..965bf119f6e7
---- /dev/null
-+++ b/pkgs/data/fonts/cnstrokeorder/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, fetchurl }:
-+
-+let
-+  version = "0.0.4.7";
-+in fetchurl {
-+  name = "cnstrokeorder-${version}";
-+
-+  url = "http://rtega.be/chmn/CNstrokeorder-${version}.ttf";
-+
-+  recursiveHash = true;
-+  downloadToTemp = true;
-+
-+  postFetch = ''
-+    install -D $downloadedFile $out/share/fonts/truetype/CNstrokeorder-${version}.ttf
-+  '';
-+
-+  sha256 = "0cizgfdgbq9av5c8234mysr2q54iw9pkxrmq5ga8gv32hxhl5bx4";
-+
-+  meta = with lib; {
-+    description = "Chinese font that shows stroke order for HSK 1-4";
-+    homepage = "http://rtega.be/chmn/index.php?subpage=68";
-+    license = [ licenses.arphicpl ];
-+    maintainers = with maintainers; [ johnazoidberg ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c28665f1b61d..39c08f1143bd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16022,6 +16022,8 @@ in
- 
-   cherry = callPackage ../data/fonts/cherry { };
- 
-+  cnstrokeorder = callPackage ../data/fonts/cnstrokeorder {};
-+
-   comfortaa = callPackage ../data/fonts/comfortaa {};
- 
-   comic-neue = callPackage ../data/fonts/comic-neue { };
+- Jellyfin uses the Skia library to do some image processing.
+- Jellyfin bundles the library.
+
+Without this, we have this error:
+```
+[10:51:42] [INF] Skia not available. Will fallback to NullIMageEncoder. {0}
+System.DllNotFoundException: Unable to load shared library 'libSkiaSharp' or one of its dependencies. In order to help diagnose loading problems, consider setting the LD_DEBUG environment variable: liblibSkiaSharp: cannot open shared >
+   at SkiaSharp.SkiaApi.sk_color_premultiply(SKColor color)
+   at SkiaSharp.SKPMColor.PreMultiply(SKColor color)
+   at Jellyfin.Drawing.Skia.SkiaEncoder.LogVersion()
+   at Jellyfin.Server.Program.GetImageEncoder(IFileSystem fileSystem, IApplicationPaths appPaths, ILocalizationManager localizationManager)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61668
+base-commit: 43aa2e30c3da3b9167e09dfbd4fdf669855dae8e
