@@ -1,38 +1,30 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.6.1 -> 0.6.5
-Date: Sat, 18 May 2019 08:24:14 +0000
-Message-ID: <61661.patch.53947f19c245@nixpkgs.nixlore.dev>
-In-Reply-To: <61661@nixpkgs.nixlore.dev>
-References: <61661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanji-stroke-order-font: init at 4.002
+Date: Sat, 18 May 2019 08:24:26 +0000
+Message-ID: <61659.rc285333969@nixpkgs.nixlore.dev>
+In-Reply-To: <61659.patch.52dca1c459b2@nixpkgs.nixlore.dev>
+References: <61659@nixpkgs.nixlore.dev> <61659.patch.52dca1c459b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61661/commits/53947f19c2459f1f3fb045d2017b899f55b7e701
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61659#discussion_r285333969
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/kanji-stroke-order-font/default.nix b/pkgs/data/fonts/kanji-stroke-order-font/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    unzip -j $downloadedFile \*.txt -d $out/share/doc/kanji-stroke-order
+> +  '';
+> +
+> +  sha256 = "194ylkx5p7r1461wnnd3hisv5dz1xl07fyxmg8gv47zcwvdmwkc0";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Font containing stroke order diagrams for over 6500 kanji, 180 kana and other characters";
+> +    homepage = https://sites.google.com/site/nihilistorguk/;
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 776ba8f081e3..cdd78866cdcb 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -9,13 +9,13 @@
- }:
-   stdenv.mkDerivation rec {
-     name = "waybar-${version}";
--    version = "0.6.1";
-+    version = "0.6.5";
- 
-     src = fetchFromGitHub {
-       owner = "Alexays";
-       repo = "Waybar";
-       rev = version;
--      sha256 = "1hzwqg22sjiirx6743512271p3jlakrw0155av1phrv5b7p3ws8a";
-+      sha256 = "1k3ynx5ssq7ji0nlx0n7zrgrshxv5abj8fa8c5lcyxr2wxffna9z";
-     };
- 
-     nativeBuildInputs = [
+HInt: We're probably going to deprecate unquoted URL syntax if RFC 45 is approved.
+```suggestion
+    homepage = "https://sites.google.com/site/nihilistorguk/";
+```
