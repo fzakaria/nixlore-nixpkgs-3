@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin.dde-file-manager: init at 4.8.6.2
-Date: Sat, 18 May 2019 12:20:45 +0000
-Message-ID: <61366.c493673056@nixpkgs.nixlore.dev>
-In-Reply-To: <61366@nixpkgs.nixlore.dev>
-References: <61366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpcfs: init at 0.85.4
+Date: Sat, 18 May 2019 12:40:07 +0000
+Message-ID: <61300.c493674218@nixpkgs.nixlore.dev>
+In-Reply-To: <61300@nixpkgs.nixlore.dev>
+References: <61300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61366#issuecomment-493673056
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61300#issuecomment-493674218
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace can this PR be merged?
+Thanks for review.
