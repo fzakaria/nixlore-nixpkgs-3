@@ -1,42 +1,38 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.6.1 -> 0.6.5
-Date: Sat, 18 May 2019 08:24:13 +0000
-Message-ID: <61661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.6.1 -> 0.6.5
+Date: Sat, 18 May 2019 08:24:14 +0000
+Message-ID: <61661.patch.53947f19c245@nixpkgs.nixlore.dev>
+In-Reply-To: <61661@nixpkgs.nixlore.dev>
+References: <61661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61661/commits/53947f19c2459f1f3fb045d2017b899f55b7e701
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelogs:
-
-- https://github.com/Alexays/Waybar/releases/tag/0.6.5
-- https://github.com/Alexays/Waybar/releases/tag/0.6.4
-- https://github.com/Alexays/Waybar/releases/tag/0.6.3
-- https://github.com/Alexays/Waybar/releases/tag/0.6.2
-
-Edit: 0.6.5 was released in the meantime, updated this PR to reflect that
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/waybar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61661
-base-commit: 96e513df82579114bb95f899d7dae7b8eefb9219
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 776ba8f081e3..cdd78866cdcb 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -9,13 +9,13 @@
+ }:
+   stdenv.mkDerivation rec {
+     name = "waybar-${version}";
+-    version = "0.6.1";
++    version = "0.6.5";
+ 
+     src = fetchFromGitHub {
+       owner = "Alexays";
+       repo = "Waybar";
+       rev = version;
+-      sha256 = "1hzwqg22sjiirx6743512271p3jlakrw0155av1phrv5b7p3ws8a";
++      sha256 = "1k3ynx5ssq7ji0nlx0n7zrgrshxv5abj8fa8c5lcyxr2wxffna9z";
+     };
+ 
+     nativeBuildInputs = [
