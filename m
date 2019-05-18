@@ -1,17 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-repo-updater: init at 0.5
-Date: Sat, 18 May 2019 13:15:56 +0000
-Message-ID: <61266.r239198033@nixpkgs.nixlore.dev>
-In-Reply-To: <61266@nixpkgs.nixlore.dev>
-References: <61266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpcfs: init at 0.85.4
+Date: Sat, 18 May 2019 13:45:57 +0000
+Message-ID: <61300.r239199056@nixpkgs.nixlore.dev>
+In-Reply-To: <61300@nixpkgs.nixlore.dev>
+References: <61300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61266#pullrequestreview-239198033
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61300#pullrequestreview-239199056
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Cool program :D Works fine.
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
