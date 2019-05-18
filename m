@@ -1,15 +1,37 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-file-transfer: 3.7 -> 3.8
-Date: Sat, 18 May 2019 23:02:22 +0000
-Message-ID: <61674.c493713199@nixpkgs.nixlore.dev>
-In-Reply-To: <61674@nixpkgs.nixlore.dev>
-References: <61674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules: Ensure the colord user is a system user
+Date: Sat, 18 May 2019 23:19:06 +0000
+Message-ID: <61689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61674#issuecomment-493713199
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61689
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened https://github.com/NixOS/nixpkgs/pull/61688, but we really should find out why that worked in the first place...
+Ideally, it should have an assigned uid and gid
+
+###### Motivation for this change
+
+The `colord` user ends up with a uid in the range reserved for normal users.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61689
+base-commit: cb3c214602e25826ed53edb1bc00876903a483fd
