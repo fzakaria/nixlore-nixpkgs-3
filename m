@@ -1,33 +1,57 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/96] postgresql: enable pre-install checks
-Date: Sat, 18 May 2019 06:19:56 +0000
-Message-ID: <61657.patch.d7f36ecb3d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/96] iproute: 5.0.0 -> 5.1.0
+Date: Sat, 18 May 2019 06:19:57 +0000
+Message-ID: <61657.patch.9aca862326ef@nixpkgs.nixlore.dev>
 In-Reply-To: <61657@nixpkgs.nixlore.dev>
 References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/d7f36ecb3d5fe077e420ce70861823f9d8056ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/9aca862326ef7813957cab2cbb7d1aa2e1dfbbd3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+"Most of the new features for this release are in the devlink and rdma utilities.
+And most of the bug fixes are in fixing the output format glitches
+that resulted from converting most of the tools to have JSON
+output." [0]
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 6e62aee13752..20d662666a82 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -101,6 +101,10 @@ let
-         wrapProgram $out/bin/initdb --prefix PATH ":" ${glibc.bin}/bin
-       '';
+File changes:
++share/man/man8/devlink-health.8.gz
+
+nix path-info -S:
+5.0.0 46661416
+5.1.0 46677880
+
+[0]: https://www.spinics.net/lists/netdev/msg569915.html
+---
+ pkgs/os-specific/linux/iproute/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 87f27a2db074..1e53112d360d 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
  
-+    doCheck = true;
-+    # autodetection doesn't seem to able to find this, but it's there.
-+    checkTarget = "check";
-+
-     doInstallCheck = false; # needs a running daemon?
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.0.0";
++  version = "5.1.0";
  
-     disallowedReferences = [ stdenv.cc ];
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1fi03lb8dqr8hq633gcqsf6228vsvysxms075j1yyl4nlc17616z";
++    sha256 = "1kvvrz5mlpjxqcm7vl6i8w6l1cb2amp6p5xyq006pgzafc49hnnw";
+   };
+ 
+   preConfigure = ''
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     description = "A collection of utilities for controlling TCP/IP networking and traffic control in Linux";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ eelco fpletz ];
++    maintainers = with maintainers; [ primeos eelco fpletz ];
+   };
+ }
