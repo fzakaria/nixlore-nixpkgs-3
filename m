@@ -1,34 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-file-transfer: fix hash of version 3.8
-Date: Sat, 18 May 2019 22:25:11 +0000
-Message-ID: <61688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-file-transfer: fix hash of version 3.8
+Date: Sat, 18 May 2019 22:25:12 +0000
+Message-ID: <61688.patch.9c46f16eac1b@nixpkgs.nixlore.dev>
+In-Reply-To: <61688@nixpkgs.nixlore.dev>
+References: <61688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61688/commits/9c46f16eac1bdbeabe39f52cbf563151d8360ff4
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the hash which was accidentally left unchanged in the update to version 3.8 (8857abb3b687be2bbf5381d7cb65b2d01426be16).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/android-file-transfer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61688
-base-commit: cb3c214602e25826ed53edb1bc00876903a483fd
+diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
+index bd3c24281328..015408351fde 100644
+--- a/pkgs/tools/filesystems/android-file-transfer/default.nix
++++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     owner = "whoozle";
+     repo = "android-file-transfer-linux";
+     rev = "v${version}";
+-    sha256 = "0a388pqc0azgn0wy85wb1mjk3b5zb6vcr58l4warwfzhca400zn0";
++    sha256 = "0sym33a0ccdka2cpzv003n2xniid70z0gkjxx93gd2bajkgs9ggc";
+   };
+ 
+   nativeBuildInputs = [ cmake readline pkgconfig ];
