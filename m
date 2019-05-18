@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-file-transfer: 3.7 -> 3.8
-Date: Sat, 18 May 2019 22:16:55 +0000
-Message-ID: <61674.c493711135@nixpkgs.nixlore.dev>
-In-Reply-To: <61674@nixpkgs.nixlore.dev>
-References: <61674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: 1.28.0 -> 1.30.0
+Date: Sat, 18 May 2019 22:18:35 +0000
+Message-ID: <61644.merged.1558217915@nixpkgs.nixlore.dev>
+In-Reply-To: <61644@nixpkgs.nixlore.dev>
+References: <61644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61674#issuecomment-493711135
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61644
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you forget to update the hash (to "0sym33a0ccdka2cpzv003n2xniid70z0gkjxx93gd2bajkgs9ggc") ?
+Merged into master as cb3c214602e25826ed53edb1bc00876903a483fd.
