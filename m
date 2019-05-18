@@ -1,15 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: 1.28.0 -> 1.30.0
-Date: Sat, 18 May 2019 22:18:35 +0000
-Message-ID: <61644.merged.1558217915@nixpkgs.nixlore.dev>
-In-Reply-To: <61644@nixpkgs.nixlore.dev>
-References: <61644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-file-transfer: fix hash of version 3.8
+Date: Sat, 18 May 2019 22:25:11 +0000
+Message-ID: <61688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61644
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61688
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb3c214602e25826ed53edb1bc00876903a483fd.
+###### Motivation for this change
+Fix the hash which was accidentally left unchanged in the update to version 3.8 (8857abb3b687be2bbf5381d7cb65b2d01426be16).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61688
+base-commit: cb3c214602e25826ed53edb1bc00876903a483fd
