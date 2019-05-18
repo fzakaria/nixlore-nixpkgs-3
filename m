@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket racket-minimal: 7.2 -> 7.3
-Date: Sat, 18 May 2019 14:11:39 +0000
-Message-ID: <61587.closed.1558188699@nixpkgs.nixlore.dev>
-In-Reply-To: <61587@nixpkgs.nixlore.dev>
-References: <61587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatstyle: init at 0.1.7
+Date: Sat, 18 May 2019 14:40:31 +0000
+Message-ID: <61600.c493682027@nixpkgs.nixlore.dev>
+In-Reply-To: <61600@nixpkgs.nixlore.dev>
+References: <61600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61587
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61600#issuecomment-493682027
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+tested with nix-review, seems to work fine
