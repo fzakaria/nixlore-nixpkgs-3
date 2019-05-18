@@ -1,43 +1,86 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] g2o: build g2o_viewer, libqglviewer: 2.6.3 -> 2.7.1
-Date: Sat, 18 May 2019 04:36:32 +0000
-Message-ID: <61655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libqglviewer: 2.6.3 -> 2.7.1
+Date: Sat, 18 May 2019 04:36:33 +0000
+Message-ID: <61655.patch.f22a56140252@nixpkgs.nixlore.dev>
+In-Reply-To: <61655@nixpkgs.nixlore.dev>
+References: <61655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61655/commits/f22a56140252d2855639c6e2e738b0645e0f3b43
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I recently added a basic derivation for `g2o` in #61344, but this package was missing support for the graph viewer application (`g2o_viewer`). It also performed impure CPU feature (SSE) detection.
-
-`g2o_viewer` requires `libqglviewer`, but the version currently in nixpkgs is too old, so this package was updated. This moved it from using Qt4 to using Qt5.
-
-###### Things done
-
-Updated `libqglviewer` to the latest version. It now uses Qt5 so it was moved to `libsForQt5`. There were no users of this package within nixpkgs. I did not add an alias because this change would almost certainly break any out of tree usage anyway due to the Qt upgrade.
-
-I am not able to test the Darwin build, so it would be helpful if someone could ask ofborg to build it.
-
-I added the `libqglviewer` dependency to `g2o` in order to build `g2o_viewer`. I also added a patch that removes an unnecessary reference to the compiler that was just used in a [debug message](https://github.com/RainerKuemmerle/g2o/blob/master/g2o/apps/g2o_cli/g2o.cpp#L174). Lastly, I added CPU feature tables as done in #59148. This prevents the build from impurely detecting SSE support on the build machine and potentially generating code that cannot run on all supported machines.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This transitions from Qt4 to Qt5.
 ---
+ .../libraries/libqglviewer/default.nix        | 20 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  8 ++++----
+ 2 files changed, 14 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61655
-base-commit: 619492c03ecfc6cde541a680a1ac1e5250584acc
+diff --git a/pkgs/development/libraries/libqglviewer/default.nix b/pkgs/development/libraries/libqglviewer/default.nix
+index e68c5052beb8..34b396a71026 100644
+--- a/pkgs/development/libraries/libqglviewer/default.nix
++++ b/pkgs/development/libraries/libqglviewer/default.nix
+@@ -1,25 +1,25 @@
+-{ stdenv, fetchurl, qt4, qmake4Hook, AGL }:
++{ stdenv, fetchurl, qmake, qtbase, libGLU, AGL }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libqglviewer-2.6.3";
+-  version = "2.6.3";
++  pname = "libqglviewer";
++  version = "2.7.1";
+ 
+   src = fetchurl {
+     url = "http://www.libqglviewer.com/src/libQGLViewer-${version}.tar.gz";
+-    sha256 = "00jdkyk4wg1356c3ar6nk3hyp494ya3yvshq9m57kfmqpn3inqdy";
++    sha256 = "08f10yk22kjdsvrqhd063gqa8nxnl749c20mwhaxij4f7rzdkixz";
+   };
+ 
+-  buildInputs = [ qt4 qmake4Hook ]
++  nativeBuildInputs = [ qmake ];
++  buildInputs = [ qtbase libGLU ]
+     ++ stdenv.lib.optional stdenv.isDarwin AGL;
+ 
+-  postPatch =
+-    ''
+-      cd QGLViewer
+-    '';
++  postPatch = ''
++    cd QGLViewer
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "C++ library based on Qt that eases the creation of OpenGL 3D viewers";
+-    homepage = http://libqglviewer.com/;
++    homepage = "http://libqglviewer.com";
+     license = licenses.gpl2;
+     platforms = platforms.all;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 50cd07c2f1bf..a64408fe56b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11538,10 +11538,6 @@ in
+ 
+   libplist = callPackage ../development/libraries/libplist { };
+ 
+-  libqglviewer = callPackage ../development/libraries/libqglviewer {
+-    inherit (darwin.apple_sdk.frameworks) AGL;
+-  };
+-
+   libre = callPackage ../development/libraries/libre {};
+   librem = callPackage ../development/libraries/librem {};
+ 
+@@ -12771,6 +12767,10 @@ in
+ 
+     libopenshot-audio = callPackage ../applications/video/openshot-qt/libopenshot-audio.nix { };
+ 
++    libqglviewer = callPackage ../development/libraries/libqglviewer {
++      inherit (darwin.apple_sdk.frameworks) AGL;
++    };
++
+     libqtav = callPackage ../development/libraries/libqtav { };
+ 
+     kpmcore = callPackage ../development/libraries/kpmcore { };
