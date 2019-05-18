@@ -1,15 +1,15 @@
-From: "ptrhlm" <ptrhlm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanji-stroke-order-font: init at 4.002
-Date: Sat, 18 May 2019 10:52:45 +0000
-Message-ID: <61659.c493667857@nixpkgs.nixlore.dev>
-In-Reply-To: <61659@nixpkgs.nixlore.dev>
-References: <61659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.3.2 -> 10.3.3
+Date: Sat, 18 May 2019 11:06:10 +0000
+Message-ID: <61663.c493668546@nixpkgs.nixlore.dev>
+In-Reply-To: <61663@nixpkgs.nixlore.dev>
+References: <61663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61659#issuecomment-493667857
-X-GitHub-Login: ptrhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61663#issuecomment-493668546
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg Thank you for your suggestions! I've committed the requested changes :)
+@GrahamcOfBorg test jellyfin
