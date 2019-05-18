@@ -1,15 +1,35 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] analog: 6.0.13 -> 6.0.15
-Date: Sat, 18 May 2019 11:19:31 +0000
-Message-ID: <61582.merged.1558178371@nixpkgs.nixlore.dev>
-In-Reply-To: <61582@nixpkgs.nixlore.dev>
-References: <61582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackaudio: restrict aften dependency to Darwin
+Date: Sat, 18 May 2019 11:47:40 +0000
+Message-ID: <61670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61582
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61670
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34a71d7a8df32579f0b4df7eb916899f3af25bc4.
+###### Motivation for this change
+
+The jackaudio package was changed in #60447, which brought in the aften dependency on linux, but aften doesn't build on aarch64.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61670
+base-commit: 2439b3049b114f6ba25e8cd5353d83e322e45c2e
