@@ -1,18 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: --disable-rubygems for baseruby
-Date: Sat, 18 May 2019 21:37:09 +0000
-Message-ID: <61684.c493708981@nixpkgs.nixlore.dev>
-In-Reply-To: <61684@nixpkgs.nixlore.dev>
-References: <61684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: 1.28.0 -> 1.30.0
+Date: Sat, 18 May 2019 22:16:30 +0000
+Message-ID: <61644.r239214567@nixpkgs.nixlore.dev>
+In-Reply-To: <61644@nixpkgs.nixlore.dev>
+References: <61644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61684#issuecomment-493708981
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61644#pullrequestreview-239214567
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At a glance, this looks safe for backporting to 19.03, since its rubies are exhibiting this issue. Do you think this is wrong?
+Approved.
 
-I think this should be safe to backport, providing it does actually fix
-the issue.
+Looked over the changes, looks fine.
+
+Ran it in a vm I don't see any new issues popping up in the output.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
