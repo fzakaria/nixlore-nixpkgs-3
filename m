@@ -1,17 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix home-assistant netatmo support
-Date: Sat, 18 May 2019 16:37:18 +0000
-Message-ID: <60947.c493690050@nixpkgs.nixlore.dev>
-In-Reply-To: <60947@nixpkgs.nixlore.dev>
-References: <60947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guile-lib: 0.2.2 -> 0.2.6.1
+Date: Sat, 18 May 2019 17:07:31 +0000
+Message-ID: <60978.r239205590@nixpkgs.nixlore.dev>
+In-Reply-To: <60978@nixpkgs.nixlore.dev>
+References: <60978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60947#issuecomment-493690050
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60978#pullrequestreview-239205590
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda rebased onto 0.92 changes. GitHub never sent me an email notification about you changing the base branch of the PR so I was just waiting for 0.92 to get into master...
+Approved.
 
-(And GitHub sucks as usual and decided to put everyone as reviewer. Sorry for the spam.)
+Result of `nix-review pr 60978` [1](https://github.com/Mic92/nix-review)
+
+  6 package were build:
+- guileCairo (guile-cairo ,guile-gnome ,guile_lib)
+  - guileGnome (guile-cairo ,guile-gnome ,guile_lib)
+  - guile-lib (guile-cairo ,guile-gnome ,guile_lib)
+  - guile-reader (guile-cairo ,guile-gnome ,guile_lib)
+  - gwrap (guile-cairo ,guile-gnome ,guile_lib)
+  - skribilo (guile-cairo ,guile-gnome ,guile_lib)
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
