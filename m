@@ -1,29 +1,32 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/96] libnl: disable pythonSupport for cross
-Date: Sat, 18 May 2019 06:19:16 +0000
-Message-ID: <61657.patch.d8a74e9a0c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/96] xorg.libXi: fix cross
+Date: Sat, 18 May 2019 06:19:17 +0000
+Message-ID: <61657.patch.abb10fe7aed4@nixpkgs.nixlore.dev>
 In-Reply-To: <61657@nixpkgs.nixlore.dev>
 References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/d8a74e9a0c85bf0f9a862084b8603b161fc6461e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/abb10fe7aed454e2fde6ab1bcb11107b736fd5d4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libnl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/x11/xorg/overrides.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
-index 1caf91b0bb69..34d10d3aa5fb 100644
---- a/pkgs/os-specific/linux/libnl/default.nix
-+++ b/pkgs/os-specific/linux/libnl/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, file, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig
--, pythonSupport ? true, swig ? null, python}:
-+, pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform, swig ? null, python}:
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 068130f9c768..8a1eef6ac1d3 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -198,6 +198,9 @@ self: super:
+   libXi = super.libXi.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" "man" "doc" ];
+     propagatedBuildInputs = [ self.libXfixes ];
++    configureFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++      "xorg_cv_malloc0_returns_null=no"
++    ];
+   });
  
- stdenv.mkDerivation rec {
-   name = "libnl-${version}";
+   libXinerama = super.libXinerama.overrideAttrs (attrs: {
