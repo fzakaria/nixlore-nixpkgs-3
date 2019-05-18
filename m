@@ -1,12 +1,12 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ansible_2_7: 2.7.10 -> 2.7.11
-Date: Sat, 18 May 2019 09:00:51 +0000
-Message-ID: <61664.patch.69a45144d590@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ansible_2_6: 2.6.15 -> 2.6.17
+Date: Sat, 18 May 2019 09:00:52 +0000
+Message-ID: <61664.patch.e38bbb01eb73@nixpkgs.nixlore.dev>
 In-Reply-To: <61664@nixpkgs.nixlore.dev>
 References: <61664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61664/commits/69a45144d59049b02ba74e5803b1d9579cea3b37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61664/commits/e38bbb01eb73ab08f86ce7859aa17f9c80a2d4e8
 X-GitHub-Login: gabibbo97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index 85877f668e5e..df9a7ae49f52 100644
+index df9a7ae49f52..385e844bdb04 100644
 --- a/pkgs/tools/admin/ansible/default.nix
 +++ b/pkgs/tools/admin/ansible/default.nix
-@@ -7,11 +7,11 @@
+@@ -17,11 +17,11 @@
  
-   ansible_2_7 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
+   ansible_2_6 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
      pname = "ansible";
--    version = "2.7.10";
-+    version = "2.7.11";
+-    version = "2.6.15";
++    version = "2.6.17";
  
      src = fetchurl {
        url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "15721d0bxymghxnlnknq43lszlxg3ybbcp2p5v424hhw6wg2v944";
-+      sha256 = "0zipzm9al6k74h88b6zkddpcbxqs4cms7lidid6wn1vx3d3dxrp7";
+-      sha256 = "1l4ji9sryfn0l651hy6cf5zqq8fpwi956c7qzjm4sihz5ps6wyhd";
++      sha256 = "0ixr3g1nb02xblqyk87bzag8sj8phy37m24xflabfl1k2zfh0313";
      };
    }));
  
