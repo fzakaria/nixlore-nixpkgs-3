@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "deadloko" <deadloko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iwd: 0.17 -> 0.18, ell: 0.19 -> 0.20
-Date: Sat, 18 May 2019 18:48:02 +0000
-Message-ID: <61472.c493698763@nixpkgs.nixlore.dev>
-In-Reply-To: <61472@nixpkgs.nixlore.dev>
-References: <61472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Feature/qt clang integration
+Date: Sat, 18 May 2019 18:58:52 +0000
+Message-ID: <61348.c493699444@nixpkgs.nixlore.dev>
+In-Reply-To: <61348@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61472#issuecomment-493698763
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#issuecomment-493699444
+X-GitHub-Login: deadloko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://iwd.wiki.kernel.org/interface_lifecycle
+ping @matthewbauer
