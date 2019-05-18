@@ -1,23 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add mutter nvidiga eglstream support
-Date: Sat, 18 May 2019 02:21:36 +0000
-Message-ID: <60100.c493641257@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2019 02:30:26 +0000
+Message-ID: <60100.c493641689@nixpkgs.nixlore.dev>
 In-Reply-To: <60100@nixpkgs.nixlore.dev>
 References: <60100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100#issuecomment-493641257
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100#issuecomment-493641689
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I should use `services.xserver.displayManager.gdm.wayland = false` but I didn't see "wayland" when I clicked on the gear icon.
+I seem to be on x11.
 
-Huh so doing that does https://gitlab.gnome.org/GNOME/gdm/blob/master/data/gdm.conf-custom.in#L4
-but I don't see how GDM would no longer disable a wayland session. That isn't related.
+![image](https://user-images.githubusercontent.com/24027/57963493-ddcb0780-78f2-11e9-8a11-cc04ecb76a3b.png)
 
-What sessions does it display? The wayland one will be just `GNOME`.
+```
+$ echo $XDG_SESSION_TYPE
+x11
 
-**Edit:** that actually is the behavior of said option, don't know why I thought otherwise.
-I'll push something that should make it actually usable.
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.37, NixOS, 19.09.git.35f1250 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(bbigras): `"home-manager-19.03, unstable-19.09pre177249.dfd8f84aef1"`
+ - channels(root): `"nixos-19.03.172396.d740b2ee855"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+```
+services.xserver.enable = true;
+services.xserver.displayManager.gdm.enable = true;
+services.xserver.displayManager.gdm.wayland = false;
+services.xserver.desktopManager.gnome3.enable = true;
+services.xserver.videoDrivers = [ "nvidia" ];
+```
