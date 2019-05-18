@@ -1,40 +1,53 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] u-boot: 2018-09 -> 2019.04
-Date: Sat, 18 May 2019 02:22:41 +0000
-Message-ID: <61652.patch.ba6f1a1e829f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] u-boot: Adds Pine64LTS
+Date: Sat, 18 May 2019 02:22:42 +0000
+Message-ID: <61652.patch.6d961ec9225a@nixpkgs.nixlore.dev>
 In-Reply-To: <61652@nixpkgs.nixlore.dev>
 References: <61652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61652/commits/ba6f1a1e829fb691e1577d630077db2ca3b611e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61652/commits/6d961ec9225a44fa8ea447361a75dea377365046
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The name of the board is indeed A64-LTS, but upstream U-Boot names it
+pine64-lts so let's keep the U-Boot moniker.
+
+This previously was supported using the SOPINE build.
 ---
- pkgs/misc/uboot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/uboot/default.nix     | 7 +++++++
+ pkgs/top-level/all-packages.nix | 1 +
+ 2 files changed, 8 insertions(+)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index a17ddf440ed5..875267885aae 100644
+index 875267885aae..b9325db9d51e 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -4,7 +4,7 @@
- }:
+@@ -195,6 +195,13 @@ in rec {
+     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
+   };
  
- let
--  buildUBoot = { version ? "2018.09"
-+  buildUBoot = { version ? "2019.04"
-             , filesToInstall
-             , installDir ? "$out"
-             , defconfig
-@@ -20,7 +20,7 @@ let
- 
-     src = fetchurl {
-       url = "ftp://ftp.denx.de/pub/u-boot/u-boot-${version}.tar.bz2";
--      sha256 = "0s122kyz1svvs2yjzj4j9qravl3ra4vn0fjqgski7rlczqyg56w3";
-+      sha256 = "1vwv4bgbl7fjcm073zrphn17hnz5h5h778f88ivdsgbb2lnpgdvn";
-     };
- 
-     patches = [
++  ubootPine64LTS = buildUBoot rec {
++    defconfig = "pine64-lts_defconfig";
++    extraMeta.platforms = ["aarch64-linux"];
++    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++    filesToInstall = ["u-boot-sunxi-with-spl.bin"];
++  };
++
+   ubootQemuAarch64 = buildUBoot rec {
+     defconfig = "qemu_arm64_defconfig";
+     extraMeta.platforms = ["aarch64-linux"];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c923ff2d9b40..ba95e21298cc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15881,6 +15881,7 @@ in
+     ubootOrangePiZeroPlus2H5
+     ubootPcduino3Nano
+     ubootPine64
++    ubootPine64LTS
+     ubootQemuAarch64
+     ubootQemuArm
+     ubootRaspberryPi
