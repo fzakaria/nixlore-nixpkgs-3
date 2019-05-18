@@ -1,15 +1,37 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatstyle: init at 0.1.7
-Date: Sat, 18 May 2019 14:40:40 +0000
-Message-ID: <61600.merged.1558190440@nixpkgs.nixlore.dev>
-In-Reply-To: <61600@nixpkgs.nixlore.dev>
-References: <61600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-file-transfer: 3.7 -> 3.8
+Date: Sat, 18 May 2019 15:06:09 +0000
+Message-ID: <61674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61600
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61674
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8672602224e674248b828ab9b870c883587c14b.
+###### Motivation for this change
+
+https://github.com/whoozle/android-file-transfer-linux/releases/tag/v3.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @xaverdh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61674
+base-commit: 96e513df82579114bb95f899d7dae7b8eefb9219
