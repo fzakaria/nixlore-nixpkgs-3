@@ -1,15 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.mutter328: 3.28.3 -> 3.28.4
-Date: Fri, 17 May 2019 22:51:54 +0000
-Message-ID: <61615.c493620834@nixpkgs.nixlore.dev>
-In-Reply-To: <61615@nixpkgs.nixlore.dev>
-References: <61615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devede: fix runtime error
+Date: Sat, 18 May 2019 00:43:16 +0000
+Message-ID: <61609.rc285321653@nixpkgs.nixlore.dev>
+In-Reply-To: <61609.rc284952855@nixpkgs.nixlore.dev>
+References: <61609@nixpkgs.nixlore.dev> <61609.rc284952855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61615#issuecomment-493620834
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61609#discussion_r285321653
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported de07276108906b189a7098d982e64e2ae720aca5
+> diff --git a/pkgs/applications/video/devede/default.nix b/pkgs/applications/video/devede/default.nix
+> @@ -21,6 +21,11 @@ in buildPythonApplication rec {
+>  
+>    buildInputs = [
+>      ffmpeg
+> +
+> +    # Temporary fix
+> +    # See https://github.com/NixOS/nixpkgs/issues/61578
+> +    # and https://github.com/NixOS/nixpkgs/issues/56943
+> +    gobject-introspection
+
+@worldofpeace Thanks!
