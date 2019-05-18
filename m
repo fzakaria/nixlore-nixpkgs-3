@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guile-lib: 0.2.2 -> 0.2.6.1
-Date: Sat, 18 May 2019 17:07:57 +0000
-Message-ID: <60978.merged.1558199277@nixpkgs.nixlore.dev>
-In-Reply-To: <60978@nixpkgs.nixlore.dev>
-References: <60978@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes control-plane-online won't start... again
+Date: Sat, 18 May 2019 19:00:18 +0000
+Message-ID: <60687.c493699528@nixpkgs.nixlore.dev>
+In-Reply-To: <60687@nixpkgs.nixlore.dev>
+References: <60687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60978
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60687#issuecomment-493699528
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96e513df82579114bb95f899d7dae7b8eefb9219.
+Hey, I'm really looking forward tot his fix, since unstable is currently broken because of this issue. 😕 Is there any workaround?
