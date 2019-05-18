@@ -1,15 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-repo-updater: init at 0.5
-Date: Sat, 18 May 2019 16:31:12 +0000
-Message-ID: <61266.c493689650@nixpkgs.nixlore.dev>
-In-Reply-To: <61266@nixpkgs.nixlore.dev>
-References: <61266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwd: 0.17 -> 0.18, ell: 0.19 -> 0.20
+Date: Sat, 18 May 2019 18:48:02 +0000
+Message-ID: <61472.c493698763@nixpkgs.nixlore.dev>
+In-Reply-To: <61472@nixpkgs.nixlore.dev>
+References: <61472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61266#issuecomment-493689650
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61472#issuecomment-493698763
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg Thank you for the great feedback! I incorporated all of your suggestions (and removed the extra dependencies) in a new commit.
+Related: https://iwd.wiki.kernel.org/interface_lifecycle
