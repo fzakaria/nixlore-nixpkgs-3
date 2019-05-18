@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/96] Staging next
-Date: Sat, 18 May 2019 18:24:11 +0000
-Message-ID: <61657.c493697111@nixpkgs.nixlore.dev>
-In-Reply-To: <61657@nixpkgs.nixlore.dev>
-References: <61657@nixpkgs.nixlore.dev>
+Subject: Re: Cannot override zlib with .extend overlay
+Date: Sat, 18 May 2019 18:25:25 +0000
+Message-ID: <61682.c493697208@nixpkgs.nixlore.dev>
+In-Reply-To: <61682@nixpkgs.nixlore.dev>
+References: <61682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657#issuecomment-493697111
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61682#issuecomment-493697208
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace glib seems to fail https://hydra.nixos.org/build/93629754
+What can we do about it?
 
-Fix for that will be moved here shortly https://github.com/NixOS/nixpkgs/pull/61598
+Overriding `zlib` is very useful, and necessary for some use cases.
