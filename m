@@ -1,106 +1,34 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anbox installation fails
-Date: Sat, 18 May 2019 09:32:31 +0000
-Message-ID: <61666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnstrokeorder: init at 0.0.4.7
+Date: Sat, 18 May 2019 09:44:38 +0000
+Message-ID: <61667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61666
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61667
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+I saw #61659 and thought it'd be cool to have the same for proper Mandarin characters.
 
-When I try installing `anbox` I am met with an error.
+###### Things done
 
-### Steps to reproduce
+Builds fine and displays nicely in LibreOffice Writer.
 
-```
-$uilding CXX object external/xdg/CMakeFiles/xdg_test.dir/xdg_test.cpp.o
-Scanning dependencies of target list_cpu_features
-[ 33%] Building C object external/cpu_features/CMakeFiles/list_cpu_features.dir/src/utils/list_cpu_features.c.o
-/build/source/external/cpu_features/src/utils/list_cpu_features.c: In function 'PrintEscapedAscii':
-/build/source/external/cpu_features/src/utils/list_cpu_features.c:29:5: warning: switch missing default case [-Wswitch-default]
-     switch (*str) {
-     ^~~~~~
-[ 33%] Linking C executable list_cpu_features
-[ 33%] Built target list_cpu_features
-[ 34%] Linking CXX static library libGLESv1_dec.a
-[ 34%] Built target GLESv1_dec
-[ 35%] Linking CXX static library libGLESv2_dec.a
-[ 35%] Built target GLESv2_dec
-Scanning dependencies of target OpenGLESDispatch
-[ 36%] Building CXX object external/android-emugl/host/libs/libOpenGLESDispatch/CMakeFiles/OpenGLESDispatch.dir/EGLDispatch.cpp.o
-[ 36%] Building CXX object external/android-emugl/host/libs/libOpenGLESDispatch/CMakeFiles/OpenGLESDispatch.dir/GLESv2Dispatch.cpp.o
-[ 36%] Building CXX object external/android-emugl/host/libs/libOpenGLESDispatch/CMakeFiles/OpenGLESDispatch.dir/GLESv1Dispatch.cpp.o
-[ 37%] Linking CXX executable xdg_test
-[ 37%] Linking CXX static library libOpenGLESDispatch.a
-[ 37%] Built target OpenGLESDispatch
-[ 37%] Built target xdg_test
-Scanning dependencies of target anbox-core
-[ 37%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/android/intent.cpp.o
-[ 37%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/android/ip_config_builder.cpp.o
-[ 38%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/application/database.cpp.o
-[ 38%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/application/launcher_storage.cpp.o
-[ 39%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/audio/server.cpp.o
-[ 39%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/bridge/android_api_stub.cpp.o
-[ 39%] Building CXX object src/CMakeFiles/anbox-core.dir/anbox/bridge/platform_api_skeleton.cpp.o
-/build/source/src/anbox/bridge/android_api_stub.cpp: In member function 'virtual void anbox::bridge::AndroidApiStub::launch(const anbox::android::Intent&, const anbox::graphics::Rect&, const anbox::wm::Stack::Id&)':
-/build/source/src/anbox/bridge/android_api_stub.cpp:107:25: error: 'NewCallback' is not a member of 'google::protobuf'
-       google::protobuf::NewCallback(this, &AndroidApiStub::application_launched,
-                         ^~~~~~~~~~~
-/build/source/src/anbox/bridge/android_api_stub.cpp: In member function 'void anbox::bridge::AndroidApiStub::set_focused_task(const int32_t&)':
-/build/source/src/anbox/bridge/android_api_stub.cpp:141:43: error: 'NewCallback' is not a member of 'google::protobuf'
-                         google::protobuf::NewCallback(
-                                           ^~~~~~~~~~~
-/build/source/src/anbox/bridge/android_api_stub.cpp: In member function 'void anbox::bridge::AndroidApiStub::remove_task(const int32_t&)':
-/build/source/src/anbox/bridge/android_api_stub.cpp:170:43: error: 'NewCallback' is not a member of 'google::protobuf'
-                         google::protobuf::NewCallback(
-                                           ^~~~~~~~~~~
-/build/source/src/anbox/bridge/android_api_stub.cpp: In member function 'void anbox::bridge::AndroidApiStub::resize_task(const int32_t&, const anbox::graphics::Rect&, const int32_t&)':
-/build/source/src/anbox/bridge/android_api_stub.cpp:208:43: error: 'NewCallback' is not a member of 'google::protobuf'
-                         google::protobuf::NewCallback(
-                                           ^~~~~~~~~~~
-make[2]: *** [src/CMakeFiles/anbox-core.dir/build.make:128: src/CMakeFiles/anbox-core.dir/anbox/bridge/android_api_stub.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-/build/source/src/anbox/bridge/platform_api_skeleton.cpp: In member function 'void anbox::bridge::PlatformApiSkeleton::set_clipboard_data(const anbox::protobuf::bridge::ClipboardData*, anbox::protobuf::rpc::Void*, google::protobuf::Closure*)':
-/build/source/src/anbox/bridge/platform_api_skeleton.cpp:54:7: error: invalid use of incomplete type 'class google::protobuf::Closure'
-   done->Run();
-       ^~
-In file included from /build/source/src/anbox/bridge/platform_api_skeleton.cpp:18:0:
-/build/source/src/anbox/bridge/platform_api_skeleton.h:26:7: note: forward declaration of 'class google::protobuf::Closure'
- class Closure;
-       ^~~~~~~
-/build/source/src/anbox/bridge/platform_api_skeleton.cpp: In member function 'void anbox::bridge::PlatformApiSkeleton::get_clipboard_data(const anbox::protobuf::rpc::Void*, anbox::protobuf::bridge::ClipboardData*, google::protobuf::Closure*)':
-/build/source/src/anbox/bridge/platform_api_skeleton.cpp:66:7: error: invalid use of incomplete type 'class google::protobuf::Closure'
-   done->Run();
-       ^~
-In file included from /build/source/src/anbox/bridge/platform_api_skeleton.cpp:18:0:
-/build/source/src/anbox/bridge/platform_api_skeleton.h:26:7: note: forward declaration of 'class google::protobuf::Closure'
- class Closure;
-       ^~~~~~~
-make[2]: *** [src/CMakeFiles/anbox-core.dir/build.make:141: src/CMakeFiles/anbox-core.dir/anbox/bridge/platform_api_skeleton.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1074: src/CMakeFiles/anbox-core.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/4nari1x9lw64gxw6gc4h5g3y8f1kzm3g-anbox-unstable-2019-03-07.drv' failed with exit code 2
-error: build of '/nix/store/4nari1x9lw64gxw6gc4h5g3y8f1kzm3g-anbox-unstable-2019-03-07.drv' failed
-```
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.0, NixOS, 19.09pre173166.373488e6f4c (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(tycho): `"nixos-unstable-small-19.09pre172431.b854767dac6"`
- - channels(root): `"nixos-19.09pre176329.d2602779281"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-@ maintainers: @edwtjo
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61666
+GitHub: https://github.com/NixOS/nixpkgs/pull/61667
+base-commit: 6cf583cf2f8d3cb89fa8a4d6edd86f4236862ea6
