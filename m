@@ -1,38 +1,90 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/96] gtk-doc: add missing pygments
-Date: Sat, 18 May 2019 06:20:21 +0000
-Message-ID: <61657.patch.f73ffce2d4c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/96] gtk-doc: build with meson
+Date: Sat, 18 May 2019 06:20:22 +0000
+Message-ID: <61657.patch.064ca0afe9c9@nixpkgs.nixlore.dev>
 In-Reply-To: <61657@nixpkgs.nixlore.dev>
 References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/f73ffce2d4c01011bc5454b203718f8187c189aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/064ca0afe9c9983d6735cf10d28be6c430409cae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also drop six since it was removed in the last release[0]
-
-[0]: https://gitlab.gnome.org/GNOME/gtk-doc/blob/GTK_DOC_1_29/NEWS#L4
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/documentation/gtk-doc/default.nix   | 49 ++++++++++++++-----
+ 1 file changed, 38 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 9d617e671271..91bd12a90a23 100644
+index 91bd12a90a23..ee2ca64ffebf 100644
 --- a/pkgs/development/tools/documentation/gtk-doc/default.nix
 +++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -26,10 +26,10 @@ stdenv.mkDerivation rec {
+@@ -1,5 +1,15 @@
+-{ stdenv, fetchurl, autoreconfHook, pkgconfig, perl, python3, libxml2Python, libxslt, which
+-, docbook_xml_dtd_43, docbook_xsl, gnome-doc-utils, gettext, itstool, gnome3
++{ stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, pkgconfig
++, python3
++, libxml2Python
++, docbook_xml_dtd_43
++, docbook_xsl
++, libxslt
++, gettext
++, gnome3
+ , withDblatex ? false, dblatex
+ }:
  
-   configureFlags = [ "--disable-scrollkeeper" ];
+@@ -7,9 +17,12 @@ stdenv.mkDerivation rec {
+   pname = "gtk-doc";
+   version = "1.30";
  
--  # Make six available for binaries, python.withPackages creates a wrapper
-+  # Make pygments available for binaries, python.withPackages creates a wrapper
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = pname;
++    rev = "GTK_DOC_${stdenv.lib.replaceStrings ["."] ["_"] version }";
++    sha256 = "05lr6apj3pd3s59a7k6p45k9ywwrp577ra4pvkhxvb5p7v90c2fi";
+   };
+ 
+   patches = [
+@@ -18,13 +31,27 @@ stdenv.mkDerivation rec {
+ 
+   outputDevdoc = "out";
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs =
+-    [ pkgconfig perl python3 libxml2Python libxslt docbook_xml_dtd_43 docbook_xsl
+-      gnome-doc-utils gettext which itstool
+-    ] ++ stdenv.lib.optional withDblatex dblatex;
++  nativeBuildInputs = [
++    gettext
++    meson
++    ninja
++  ];
++
++  buildInputs = [
++    docbook_xml_dtd_43
++    docbook_xsl
++    libxslt
++    pkgconfig
++    python3
++    libxml2Python
++  ]
++  ++ stdenv.lib.optional withDblatex dblatex
++  ;
+ 
+-  configureFlags = [ "--disable-scrollkeeper" ];
++  mesonFlags = [
++    "-Dtests=false"
++    "-Dyelp_manual=false"
++  ];
+ 
+   # Make pygments available for binaries, python.withPackages creates a wrapper
    # but scripts are not allowed in shebangs so we link it into sys.path.
-   postInstall = ''
--    ln -s ${python3.pkgs.six}/${python3.sitePackages}/* $out/share/gtk-doc/python/
-+    ln -s ${python3.pkgs.pygments}/${python3.sitePackages}/* $out/share/gtk-doc/python/
-   '';
- 
-   doCheck = false; # requires a lot of stuff
