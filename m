@@ -1,37 +1,53 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-file-transfer: 3.7 -> 3.8
-Date: Sat, 18 May 2019 15:06:09 +0000
-Message-ID: <61674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-file-transfer: 3.7 -> 3.8
+Date: Sat, 18 May 2019 15:06:10 +0000
+Message-ID: <61674.patch.8857abb3b687@nixpkgs.nixlore.dev>
+In-Reply-To: <61674@nixpkgs.nixlore.dev>
+References: <61674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61674/commits/8857abb3b687be2bbf5381d7cb65b2d01426be16
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/whoozle/android-file-transfer-linux/releases/tag/v3.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../android-file-transfer/default.nix         | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-cc @xaverdh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61674
-base-commit: 96e513df82579114bb95f899d7dae7b8eefb9219
+diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
+index 6441ae5dbd1b..bd3c24281328 100644
+--- a/pkgs/tools/filesystems/android-file-transfer/default.nix
++++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
+@@ -1,22 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
++{ stdenv, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "android-file-transfer-${version}";
+-  version = "3.7";
++  pname = "android-file-transfer";
++  version = "3.8";
++
+   src = fetchFromGitHub {
+     owner = "whoozle";
+     repo = "android-file-transfer-linux";
+     rev = "v${version}";
+     sha256 = "0a388pqc0azgn0wy85wb1mjk3b5zb6vcr58l4warwfzhca400zn0";
+   };
+-  buildInputs = [ cmake fuse readline pkgconfig qtbase ];
+-  buildPhase = ''
+-    cmake .
+-    make
+-  '';
+-  installPhase = ''
+-    make install
+-  '';
++
++  nativeBuildInputs = [ cmake readline pkgconfig ];
++  buildInputs = [ fuse qtbase ];
++
+   meta = with stdenv.lib; {
+     description = "Reliable MTP client with minimalistic UI";
+     homepage = https://whoozle.github.io/android-file-transfer-linux/;
