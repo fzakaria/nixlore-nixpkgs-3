@@ -1,12 +1,12 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix home-assistant fitbit support
-Date: Sat, 18 May 2019 16:36:54 +0000
-Message-ID: <60953.c493690019@nixpkgs.nixlore.dev>
-In-Reply-To: <60953@nixpkgs.nixlore.dev>
-References: <60953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix home-assistant netatmo support
+Date: Sat, 18 May 2019 16:37:18 +0000
+Message-ID: <60947.c493690050@nixpkgs.nixlore.dev>
+In-Reply-To: <60947@nixpkgs.nixlore.dev>
+References: <60947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60953#issuecomment-493690019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60947#issuecomment-493690050
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
