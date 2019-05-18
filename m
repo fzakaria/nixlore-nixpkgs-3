@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/96] nss: 3.42.1 -> 3.44 (#61560)
-Date: Sat, 18 May 2019 06:20:17 +0000
-Message-ID: <61657.patch.c3c0d561503f@nixpkgs.nixlore.dev>
-In-Reply-To: <61657@nixpkgs.nixlore.dev>
-References: <61657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 2.3.1 -> 2.3.2
+Date: Sat, 18 May 2019 06:20:18 +0000
+Message-ID: <61626.c493652281@nixpkgs.nixlore.dev>
+In-Reply-To: <61626@nixpkgs.nixlore.dev>
+References: <61626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/c3c0d561503f02fc2ab545ff4c9f3f91b0920063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61626#issuecomment-493652281
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c3c0d561503f02fc2ab545ff4c9f3f91b0920063 is a merge and has no patch of its own.]
+If I recall correctly they only vendor it on non-Linux platforms.
