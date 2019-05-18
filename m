@@ -1,311 +1,365 @@
-From: "volth" <volth@volth.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/96] data/fonts: fonts made with fontforge are not fixed-output
-Date: Sat, 18 May 2019 06:19:48 +0000
-Message-ID: <61657.patch.e9784b1219b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/96] treewide: Update meta of packages hosted on gnome
+Date: Sat, 18 May 2019 06:19:49 +0000
+Message-ID: <61657.patch.06fad89bd606@nixpkgs.nixlore.dev>
 In-Reply-To: <61657@nixpkgs.nixlore.dev>
 References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/e9784b1219b94b884d22c69e7f674484c48216c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657/commits/06fad89bd6069b82fdd5a74103142e32d004640c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Update homepage URLs
+- Add missing meta entries
 ---
- pkgs/data/fonts/dejavu-fonts/default.nix      | 21 ++++---------------
- pkgs/data/fonts/inconsolata/lgc.nix           | 16 +++-----------
- pkgs/data/fonts/libertine/default.nix         | 17 +++++----------
- pkgs/data/fonts/monoid/default.nix            |  9 ++------
- .../fonts/redhat-liberation-fonts/default.nix | 19 +++++++----------
- .../rictydiminished-with-firacode/default.nix |  7 +------
- pkgs/data/fonts/unscii/default.nix            | 19 ++++++-----------
- pkgs/data/fonts/xits-math/default.nix         |  7 +------
- 8 files changed, 29 insertions(+), 86 deletions(-)
+ pkgs/applications/graphics/gthumb/default.nix     |  2 +-
+ pkgs/applications/misc/pdfmod/default.nix         |  2 +-
+ .../instant-messengers/ekiga/default.nix          | 15 ++++++++-------
+ .../gnome-3/apps/gnome-nettool/default.nix        |  2 +-
+ pkgs/development/libraries/cairomm/default.nix    |  2 +-
+ pkgs/development/libraries/gcab/default.nix       |  1 +
+ .../development/libraries/gnome-menus/default.nix |  8 +++++---
+ pkgs/development/libraries/goocanvas/default.nix  |  7 ++++---
+ .../libraries/gstreamer/gstreamermm/default.nix   |  2 +-
+ pkgs/development/libraries/hyena/default.nix      |  2 +-
+ .../libraries/libgnome-keyring/default.nix        |  1 +
+ pkgs/development/libraries/libunique/default.nix  |  2 +-
+ pkgs/development/libraries/libwnck/default.nix    |  2 ++
+ pkgs/development/libraries/libxmlxx/default.nix   |  2 +-
+ pkgs/development/libraries/opal/default.nix       |  1 +
+ .../libraries/pangox-compat/default.nix           |  2 +-
+ pkgs/development/libraries/ptlib/default.nix      |  1 +
+ .../documentation/gnome-doc-utils/default.nix     |  4 ++--
+ .../tools/documentation/gtk-doc/default.nix       |  2 +-
+ pkgs/development/tools/misc/gob2/default.nix      |  2 +-
+ .../themes/gtk2/gtk-engine-murrine/default.nix    |  1 +
+ pkgs/tools/security/polkit-gnome/default.nix      |  4 ++--
+ 22 files changed, 39 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/data/fonts/dejavu-fonts/default.nix b/pkgs/data/fonts/dejavu-fonts/default.nix
-index fa877ea6ed53..e563d201ff3d 100644
---- a/pkgs/data/fonts/dejavu-fonts/default.nix
-+++ b/pkgs/data/fonts/dejavu-fonts/default.nix
-@@ -38,38 +38,25 @@ let
- 
-     preBuild = "patchShebangs scripts";
- 
--    installPhase = ''
--      mkdir -p $out/share/fonts/truetype
--      cp build/*.ttf $out/share/fonts/truetype/
--    '';
-+    installPhase = "install -m444 -Dt $out/share/fonts/truetype build/*.ttf";
- 
--    outputHashAlgo = "sha256";
--    outputHashMode = "recursive";
--    outputHash = "1cxprzsr826d888ha4zxx28i9jfj1k74q9kfv3v2rf603460iha9";
-     inherit meta;
+diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
+index 6bcd16934e30..6f4ddf27b90d 100644
+--- a/pkgs/applications/graphics/gthumb/default.nix
++++ b/pkgs/applications/graphics/gthumb/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
    };
  
-   minimal = stdenv.mkDerivation {
-     name = "dejavu-fonts-minimal-${version}";
-     buildCommand = ''
--      install -D ${full-ttf}/share/fonts/truetype/DejaVuSans.ttf $out/share/fonts/truetype/DejaVuSans.ttf
-+      install -m444 -Dt $out/share/fonts/truetype ${full-ttf}/share/fonts/truetype/DejaVuSans.ttf
-     '';
--    outputHashAlgo = "sha256";
--    outputHashMode = "recursive";
--    outputHash = "0ybsynp9904vmd3qv5b438swhx43m5q6gfih3i32iw33rks8nkpj";
-     inherit meta;
-   };
- in stdenv.mkDerivation {
-   name = "dejavu-fonts-${version}";
-   buildCommand = ''
--    mkdir -p $out/share/fonts/truetype
--    cp ${full-ttf}/share/fonts/truetype/*.ttf $out/share/fonts/truetype/
-+    install -m444 -Dt $out/share/fonts/truetype ${full-ttf}/share/fonts/truetype/*.ttf
-     ln -s --relative --force --target-directory=$out/share/fonts/truetype ${minimal}/share/fonts/truetype/DejaVuSans.ttf
-   '';
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "15l93xm9mg2ziaxv4nqy2a4jaz54d05xf0hfz1h84bclzb882llh";
-   inherit meta;
- 
--  passthru.minimal = minimal;
-+  passthru = { inherit minimal full-ttf; };
- }
-diff --git a/pkgs/data/fonts/inconsolata/lgc.nix b/pkgs/data/fonts/inconsolata/lgc.nix
-index 8563e0e112ac..8b5570081757 100644
---- a/pkgs/data/fonts/inconsolata/lgc.nix
-+++ b/pkgs/data/fonts/inconsolata/lgc.nix
-@@ -14,20 +14,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ fontforge ];
- 
-   installPhase = ''
--    mkdir -p $out/share/fonts/truetype
--    cp -v $(find . -name '*.ttf') $out/share/fonts/truetype
--
--    mkdir -p $out/share/fonts/opentype
--    cp -v $(find . -name '*.otf') $out/share/fonts/opentype
--
--    mkdir -p "$out/doc/${name}"
--    cp -v AUTHORS ChangeLog COPYING License.txt README "$out/doc/${name}" || true
-+    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
-+    find . -name '*.otf' -exec install -m444 -Dt $out/share/fonts/opentype {} \;
-+    install -m444 -Dt $out/share/doc/${name} LICENSE README
-   '';
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "18brmw0h4hjq1m2l0abwc3zmib4rnfalpywdk68djm711zldxr76";
--
    meta = with stdenv.lib; {
-     description = "Fork of Inconsolata font, with proper support of Cyrillic and Greek";
-     longDescription = ''
-@@ -57,6 +48,5 @@ stdenv.mkDerivation rec {
-     license = licenses.ofl;
-     homepage = https://github.com/MihailJP/Inconsolata-LGC;
-     maintainers = with maintainers; [ avnik rht ];
+-    homepage = https://wiki.gnome.org/Apps/gthumb;
++    homepage = "https://wiki.gnome.org/Apps/Gthumb";
+     description = "Image browser and viewer for GNOME";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
+diff --git a/pkgs/applications/misc/pdfmod/default.nix b/pkgs/applications/misc/pdfmod/default.nix
+index d0b9a685a778..90107be64c72 100644
+--- a/pkgs/applications/misc/pdfmod/default.nix
++++ b/pkgs/applications/misc/pdfmod/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   dontStrip = true;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://wiki.gnome.org/Apps/PdfMod;
++    homepage = "https://wiki.gnome.org/Attic/PdfMod";
+     description = "A simple application for modifying PDF documents";
+     platforms = platforms.all;
+     maintainers = with maintainers; [ obadz ];
+diff --git a/pkgs/applications/networking/instant-messengers/ekiga/default.nix b/pkgs/applications/networking/instant-messengers/ekiga/default.nix
+index 7e8f83e19777..9886c2fa2ed9 100644
+--- a/pkgs/applications/networking/instant-messengers/ekiga/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ekiga/default.nix
+@@ -53,13 +53,6 @@ stdenv.mkDerivation rec {
+       --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+   '';
+ 
+-  meta = with stdenv.lib; {
+-    description = "VOIP/Videoconferencing app with full SIP and H.323 support";
+-    maintainers = [ maintainers.raskin ];
 -    platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/data/fonts/libertine/default.nix b/pkgs/data/fonts/libertine/default.nix
-index 748c0268a80f..2152b960cdc2 100644
---- a/pkgs/data/fonts/libertine/default.nix
-+++ b/pkgs/data/fonts/libertine/default.nix
-@@ -31,23 +31,16 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/share/fonts/{opentype,truetype,type1}/public
--    mkdir -p $out/share/texmf/fonts/{enc,map}
--    cp *.otf $out/share/fonts/opentype/public
--    cp *.ttf $out/share/fonts/truetype/public
--    cp *.pfb $out/share/fonts/type1/public
--    cp *.enc $out/share/texmf/fonts/enc
--    cp *.map $out/share/texmf/fonts/map
-+    install -m444 -Dt $out/share/fonts/opentype/public *.otf
-+    install -m444 -Dt $out/share/fonts/truetype/public *.ttf
-+    install -m444 -Dt $out/share/fonts/type1/public    *.pfb
-+    install -m444 -Dt $out/share/texmf/fonts/enc       *.enc
-+    install -m444 -Dt $out/share/texmf/fonts/map       *.map
-   '';
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "1mj0j0hkp8pn7jcs4pvcan6whba60bfd671g3vhx3s9kxwf7xjvr";
+-    license = licenses.gpl2Plus;
+-  };
 -
-   meta = with stdenv.lib; {
-     description = "Linux Libertine Fonts";
-     homepage = http://linuxlibertine.sf.net;
--    platforms = platforms.linux;
-     maintainers = [ maintainers.volth ];
-     license = licenses.ofl;
-   };
-diff --git a/pkgs/data/fonts/monoid/default.nix b/pkgs/data/fonts/monoid/default.nix
-index 77c311ce364c..2bc5a82fa94f 100644
---- a/pkgs/data/fonts/monoid/default.nix
-+++ b/pkgs/data/fonts/monoid/default.nix
-@@ -24,15 +24,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/share/{doc,fonts/truetype}
--    cp -va _release/* $out/share/fonts/truetype
--    cp -va Readme.md $out/share/doc
-+    install -m444 -Dt $out/share/fonts/truetype _release/*
-+    install -m444 -Dt $out/share/doc            Readme.md
-   '';
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "0lbipgygiva3gg1pqw07phpnnf0s6ka9vqdk1pw7bkybjw3f7wzm";
--
-   meta = with stdenv.lib; {
-     homepage = http://larsenwork.com/monoid;
-     description = "Customisable coding font with alternates, ligatures and contextual positioning";
-diff --git a/pkgs/data/fonts/redhat-liberation-fonts/default.nix b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
-index 0ee2a0c308c5..61206ca5d14b 100644
---- a/pkgs/data/fonts/redhat-liberation-fonts/default.nix
-+++ b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
-@@ -4,7 +4,7 @@ let
-   inherit (python3.pkgs) fonttools;
- 
-   common =
--    { version, repo, sha256, nativeBuildInputs, postPatch ? null, outputHash }:
-+    { version, repo, sha256, nativeBuildInputs, postPatch ? null }:
-     stdenv.mkDerivation rec {
-       pname = "liberation-fonts";
-       inherit version;
-@@ -18,17 +18,15 @@ let
-       inherit nativeBuildInputs postPatch;
- 
-       installPhase = ''
--        mkdir -p $out/share/fonts/truetype
--        cp -v $( find . -name '*.ttf') $out/share/fonts/truetype
-+        find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
- 
--        mkdir -p "$out/share/doc/${pname}-${version}"
--        cp -v AUTHORS ChangeLog COPYING License.txt README "$out/share/doc/${pname}-${version}" || true
-+        install -m444 -Dt $out/share/doc/${pname}-${version} AUTHORS     || true
-+        install -m444 -Dt $out/share/doc/${pname}-${version} ChangeLog   || true
-+        install -m444 -Dt $out/share/doc/${pname}-${version} COPYING     || true
-+        install -m444 -Dt $out/share/doc/${pname}-${version} License.txt || true
-+        install -m444 -Dt $out/share/doc/${pname}-${version} README      || true
-       '';
- 
--      outputHashAlgo = "sha256";
--      outputHashMode = "recursive";
--      inherit outputHash;
--
-       meta = with stdenv.lib; {
-         description = "Liberation Fonts, replacements for Times New Roman, Arial, and Courier New";
-         longDescription = ''
-@@ -48,7 +46,6 @@ let
-         maintainers = [
-           maintainers.raskin
-         ];
--        platforms = platforms.unix;
-       };
+   passthru = {
+     updateInfo = {
+       downloadPage = "mirror://gnome/sources/ekiga";
+@@ -68,5 +61,13 @@ stdenv.mkDerivation rec {
+       packageName = pname;
      };
- 
-@@ -58,7 +55,6 @@ in {
-     version = "1.07.5";
-     nativeBuildInputs = [ fontforge ];
-     sha256 = "1ffl10mf78hx598sy9qr5m6q2b8n3mpnsj73bwixnd4985gsz56v";
--    outputHash = "16jn17p22z2vip58aza2dfg1ri31ki6z3hsnmidfqfi7v8k83vq4";
    };
-   liberation_ttf_v2 = common rec {
-     repo = "liberation-fonts";
-@@ -70,6 +66,5 @@ in {
-         'font = ttLib.TTFont(fontfile, recalcTimestamp=False)'
++
++  meta = with stdenv.lib; {
++    description = "VOIP/Videoconferencing app with full SIP and H.323 support";
++    homepage = "https://www.ekiga.org/";
++    maintainers = [ maintainers.raskin ];
++    platforms = platforms.linux;
++    license = licenses.gpl2Plus;
++  };
+ }
+ 
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-nettool/default.nix b/pkgs/desktops/gnome-3/apps/gnome-nettool/default.nix
+index 598c24581a20..00a76318b697 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-nettool/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-nettool/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with stdenv.lib; {
+-    homepage = http://projects.gnome.org/gnome-network;
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-nettool";
+     description = "A collection of networking tools";
+     maintainers = gnome3.maintainers;
+     license = licenses.gpl2;
+diff --git a/pkgs/development/libraries/cairomm/default.nix b/pkgs/development/libraries/cairomm/default.nix
+index 2936f48fc8e6..13550bf3faba 100644
+--- a/pkgs/development/libraries/cairomm/default.nix
++++ b/pkgs/development/libraries/cairomm/default.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+       when available (e.g., through the X Render Extension).
      '';
-     sha256 = "14bn1zlhyr4qaz5z2sx4h115pnbd41ix1vky8fxm2lx76xrjjiaa";
--    outputHash = "14c0c5n4vzd5y0hf9jkh48h12kkd8hlg94npbmv41j449g6wv6vn";
+ 
+-    homepage = http://cairographics.org/;
++    homepage = "https://www.cairographics.org/";
+ 
+     license = with licenses; [ lgpl2Plus mpl10 ];
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/gcab/default.nix b/pkgs/development/libraries/gcab/default.nix
+index 397fee3f34c1..ee5988b30f57 100644
+--- a/pkgs/development/libraries/gcab/default.nix
++++ b/pkgs/development/libraries/gcab/default.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
+     license = licenses.lgpl21;
++    homepage = "https://wiki.gnome.org/msitools";
+     maintainers = [ maintainers.lethalman ];
    };
  }
-diff --git a/pkgs/data/fonts/rictydiminished-with-firacode/default.nix b/pkgs/data/fonts/rictydiminished-with-firacode/default.nix
-index 10d4678de059..2bdb96228d9c 100644
---- a/pkgs/data/fonts/rictydiminished-with-firacode/default.nix
-+++ b/pkgs/data/fonts/rictydiminished-with-firacode/default.nix
-@@ -22,8 +22,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/share/fonts/rictydiminished-with-firacode
--    cp *.ttf $out/share/fonts/rictydiminished-with-firacode
-+    install -m444 -Dt $out/share/fonts/rictydiminished-with-firacode *.ttf
-   '';
- 
-   nativeBuildInputs = [
-@@ -35,10 +34,6 @@ stdenv.mkDerivation rec {
-     ]))
-   ];
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "09ldviapljn4bb1mcxap2pkz7cq3wr2k2qialbnav5y7ii82acd4";
--
-   meta = with stdenv.lib; {
-     homepage = https://github.com/hakatashi/RictyDiminished-with-FiraCode;
-     description = "The best Japanese programming font meets the awesone ligatures of Firacode";
-diff --git a/pkgs/data/fonts/unscii/default.nix b/pkgs/data/fonts/unscii/default.nix
-index c4969d046d48..6d169e940cf9 100644
---- a/pkgs/data/fonts/unscii/default.nix
-+++ b/pkgs/data/fonts/unscii/default.nix
-@@ -8,25 +8,19 @@ stdenv.mkDerivation rec {
-     url = "http://pelulamu.net/${pname}/${name}-src.tar.gz";
-     sha256 = "0qcxcnqz2nlwfzlrn115kkp3n8dd7593h762vxs6vfqm13i39lq1";
+diff --git a/pkgs/development/libraries/gnome-menus/default.nix b/pkgs/development/libraries/gnome-menus/default.nix
+index 5919380dc703..501fe4d0849f 100644
+--- a/pkgs/development/libraries/gnome-menus/default.nix
++++ b/pkgs/development/libraries/gnome-menus/default.nix
+@@ -20,12 +20,14 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
++      versionPolicy = "none";
+     };
    };
--  nativeBuildInputs = [perl bdftopcf perlPackages.TextCharWidth fontforge 
-+  nativeBuildInputs = [perl bdftopcf perlPackages.TextCharWidth fontforge
-     SDL SDL_image];
-   preConfigure = ''
-     patchShebangs .
-   '';
-   installPhase = ''
--    mkdir -p "$out/share/fonts"/{truetype,opentype,web,svg}
--    cp *.hex "$out/share/fonts/"
--    cp *.pcf "$out/share/fonts/"
--    cp *.ttf "$out/share/fonts/truetype"
--    cp *.otf "$out/share/fonts/opentype"
--    cp *.svg "$out/share/fonts/svg"
--    cp *.woff "$out/share/fonts/web"
-+    install -m444 -Dt $out/share/fonts          *.hex *.pcf
-+    install -m444 -Dt $out/share/fonts/truetype *.ttf
-+    install -m444 -Dt $out/share/fonts/opentype *.otf
-+    install -m444 -Dt $out/share/fonts/svg      *.svg
-+    install -m444 -Dt $out/share/fonts/web      *.woff
-   '';
  
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "03zvczdka665zcyf9fjrnx434mwpr5q8396j34kjmc67w7nhc49r";
--
-   meta = {
-     inherit version;
-     description = ''Bitmapped character-art-friendly Unicode fonts'';
-@@ -34,7 +28,6 @@ stdenv.mkDerivation rec {
-     # version. The reduced version is public domain.
-     license = http://unifoundry.com/LICENSE.txt;
-     maintainers = [stdenv.lib.maintainers.raskin];
+-  meta = {
+-    homepage = https://www.gnome.org;
++  meta = with stdenv.lib; {
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-menus";
+     description = "Library that implements freedesktops's Desktop Menu Specification in GNOME";
 -    platforms = stdenv.lib.platforms.linux;
-     homepage = http://pelulamu.net/unscii/;
++    license = with licenses; [ gpl2 lgpl2 ];
++    platforms = platforms.linux;
    };
  }
-diff --git a/pkgs/data/fonts/xits-math/default.nix b/pkgs/data/fonts/xits-math/default.nix
-index 25431c7f9d70..1aa103adefbb 100644
---- a/pkgs/data/fonts/xits-math/default.nix
-+++ b/pkgs/data/fonts/xits-math/default.nix
-@@ -22,14 +22,9 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/goocanvas/default.nix b/pkgs/development/libraries/goocanvas/default.nix
+index 52383ebdf5dc..435c1f30bace 100644
+--- a/pkgs/development/libraries/goocanvas/default.nix
++++ b/pkgs/development/libraries/goocanvas/default.nix
+@@ -15,13 +15,14 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
++      versionPolicy = "none";
+     };
+   };
  
-   installPhase = ''
--    mkdir -p $out/share/fonts/opentype
--    cp *.otf $out/share/fonts/opentype
-+    install -m444 -Dt $out/share/fonts/opentype *.otf
-   '';
+-  meta = { 
++  meta = with stdenv.lib; {
+     description = "Canvas widget for GTK+ based on the the Cairo 2D library";
+-    homepage = http://goocanvas.sourceforge.net/;
+-    license = ["GPL" "LGPL"];
++    homepage = "https://wiki.gnome.org/Projects/GooCanvas";
++    license = licenses.lgpl2;
+     platforms = stdenv.lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+index e321edcf6e08..35c278da03b1 100644
+--- a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
++++ b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "00xycmb9ka67j5s66nkng53y8q6362igisxz04zb58r2717jk50m";
--
    meta = with stdenv.lib; {
-     homepage = https://github.com/khaledhosny/xits-math;
-     description = "OpenType implementation of STIX fonts with math support";
+     description = "C++ interface for GStreamer";
+-    homepage = https://gstreamer.freedesktop.org/bindings/cplusplus.html;
++    homepage = "https://gstreamer.freedesktop.org/bindings/cplusplus.html";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ romildo ];
+diff --git a/pkgs/development/libraries/hyena/default.nix b/pkgs/development/libraries/hyena/default.nix
+index 3be37bbefced..09b7751c8284 100644
+--- a/pkgs/development/libraries/hyena/default.nix
++++ b/pkgs/development/libraries/hyena/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   inherit monoDLLFixer;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://wiki.gnome.org/Hyena;
++    homepage = "https://wiki.gnome.org/Attic/Hyena";
+     description = "A C# library which contains a hodge-podge of random stuff";
+     longDescription = ''
+       Hyena is a C# library used to make awesome applications. It contains a lot of random things,
+diff --git a/pkgs/development/libraries/libgnome-keyring/default.nix b/pkgs/development/libraries/libgnome-keyring/default.nix
+index 94c092069463..33a6a075ae44 100644
+--- a/pkgs/development/libraries/libgnome-keyring/default.nix
++++ b/pkgs/development/libraries/libgnome-keyring/default.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     inherit (glib.meta) platforms maintainers;
++    homepage = "https://wiki.gnome.org/Projects/GnomeKeyring";
+     license = with stdenv.lib.licenses; [ gpl2 lgpl2 ];
+   };
+ }
+diff --git a/pkgs/development/libraries/libunique/default.nix b/pkgs/development/libraries/libunique/default.nix
+index d4ef5d99430d..b96fdf5eeddc 100644
+--- a/pkgs/development/libraries/libunique/default.nix
++++ b/pkgs/development/libraries/libunique/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = {
+-    homepage = https://wiki.gnome.org/Attic/LibUnique;
++    homepage = "https://wiki.gnome.org/Attic/LibUnique";
+     description = "A library for writing single instance applications";
+     license = stdenv.lib.licenses.lgpl21;
+     platforms = stdenv.lib.platforms.linux;
+diff --git a/pkgs/development/libraries/libwnck/default.nix b/pkgs/development/libraries/libwnck/default.nix
+index 558fb30584fc..2872181a36d8 100644
+--- a/pkgs/development/libraries/libwnck/default.nix
++++ b/pkgs/development/libraries/libwnck/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A library for creating task lists and pagers";
++    homepage = "https://gitlab.gnome.org/GNOME/libwnck";
+     license = stdenv.lib.licenses.lgpl21;
++    maintainers = with stdenv.lib.maintainers; [ johnazoidberg ];
+   };
+ }
+diff --git a/pkgs/development/libraries/libxmlxx/default.nix b/pkgs/development/libraries/libxmlxx/default.nix
+index bf154b462ef1..c80808081ffb 100644
+--- a/pkgs/development/libraries/libxmlxx/default.nix
++++ b/pkgs/development/libraries/libxmlxx/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with stdenv.lib; {
+-    homepage = http://libxmlplusplus.sourceforge.net/;
++    homepage = "http://libxmlplusplus.sourceforge.net/";
+     description = "C++ wrapper for the libxml2 XML parser library";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/opal/default.nix b/pkgs/development/libraries/opal/default.nix
+index 3527dc4bfacf..dd19fccd822a 100644
+--- a/pkgs/development/libraries/opal/default.nix
++++ b/pkgs/development/libraries/opal/default.nix
+@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
+     description = "VoIP library";
+     maintainers = [ maintainers.raskin ];
+     platforms = platforms.linux;
++    homepage = "http://www.opalvoip.org/";
+     license = with licenses; [ bsdOriginal mpl10 gpl2Plus lgpl21 ];
+   };
+ 
+diff --git a/pkgs/development/libraries/pangox-compat/default.nix b/pkgs/development/libraries/pangox-compat/default.nix
+index 8059d20386fd..1ae2f1b81321 100644
+--- a/pkgs/development/libraries/pangox-compat/default.nix
++++ b/pkgs/development/libraries/pangox-compat/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A compatibility library for pango>1.30.*";
+-    homepage = https://www.pango.org/;
++    homepage = "https://gitlab.gnome.org/Archive/pangox-compat";
+     license = stdenv.lib.licenses.lgpl2Plus;
+     platforms = stdenv.lib.platforms.unix;
+   };
+diff --git a/pkgs/development/libraries/ptlib/default.nix b/pkgs/development/libraries/ptlib/default.nix
+index 4b194a13ef87..d1dcc5fdb97a 100644
+--- a/pkgs/development/libraries/ptlib/default.nix
++++ b/pkgs/development/libraries/ptlib/default.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Portable Tools from OPAL VoIP";
+     maintainers = [ maintainers.raskin ];
++    homepage = "http://www.opalvoip.org/";
+     platforms = platforms.linux;
+     license = with licenses; [ beerware bsdOriginal mpl10 ];
+   };
+diff --git a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
+index 0f33500a1940..2f29fb2fbad2 100644
+--- a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
++++ b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
+@@ -30,8 +30,8 @@ python2Packages.buildPythonApplication rec {
+   };
+ 
+   meta = with stdenv.lib; {
+-    description = "Collection of documentation utilities for the Gnome project";
+-    homepage = https://gitlab.gnome.org/GNOME/gnome-doc-utils;
++    description = "Collection of documentation utilities for the GNOME project";
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-doc-utils";
+     license = with licenses; [ gpl2Plus lgpl2Plus ];
+     platforms = platforms.all;
+   };
+diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+index c4a53e5e3fd4..9d617e671271 100644
+--- a/pkgs/development/tools/documentation/gtk-doc/default.nix
++++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
+@@ -45,8 +45,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://www.gtk.org/gtk-doc;
+     description = "Tools to extract documentation embedded in GTK+ and GNOME source code";
++    homepage = "https://www.gtk.org/gtk-doc";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ pSub ];
+   };
+diff --git a/pkgs/development/tools/misc/gob2/default.nix b/pkgs/development/tools/misc/gob2/default.nix
+index 4c00d2c10252..b1e107368ba7 100644
+--- a/pkgs/development/tools/misc/gob2/default.nix
++++ b/pkgs/development/tools/misc/gob2/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Preprocessor for making GObjects with inline C code";
+-    homepage = https://www.jirka.org/gob.html;
++    homepage = "https://www.jirka.org/gob.html";
+     license = stdenv.lib.licenses.gpl2Plus;
+     platforms = stdenv.lib.platforms.unix;
+   };
+diff --git a/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix b/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix
+index a3afea817d57..9acb7b25a0dd 100644
+--- a/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix
++++ b/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A very flexible theme engine";
++    homepage = "https://gitlab.gnome.org/Archive/murrine";
+     license = stdenv.lib.licenses.lgpl3;
+     platforms = stdenv.lib.platforms.linux;
+   };
+diff --git a/pkgs/tools/security/polkit-gnome/default.nix b/pkgs/tools/security/polkit-gnome/default.nix
+index 822a86e5fac9..559911699680 100644
+--- a/pkgs/tools/security/polkit-gnome/default.nix
++++ b/pkgs/tools/security/polkit-gnome/default.nix
+@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = https://hal.freedesktop.org/docs/PolicyKit/;
++    homepage = "https://gitlab.gnome.org/Archive/policykit-gnome";
+     description = "A dbus session bus service that is used to bring up authentication dialogs";
+-    license = stdenv.lib.licenses.gpl2;
++    license = stdenv.lib.licenses.lgpl2Plus;
+     maintainers = with stdenv.lib.maintainers; [ phreedom ];
+     platforms = stdenv.lib.platforms.linux;
+   };
