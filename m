@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/icingaweb2: Fix environment.etc assignment
-Date: Sat, 18 May 2019 10:03:41 +0000
-Message-ID: <60087.merged.1558173821@nixpkgs.nixlore.dev>
-In-Reply-To: <60087@nixpkgs.nixlore.dev>
-References: <60087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] check-meta: use system tuple in platforms
+Date: Sat, 18 May 2019 15:49:42 +0000
+Message-ID: <60349.c493686882@nixpkgs.nixlore.dev>
+In-Reply-To: <60349@nixpkgs.nixlore.dev>
+References: <60349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60087
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60349#issuecomment-493686882
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e546e0326b175830fd449014188395fff6cba36.
+Yeah probably ok to do that
