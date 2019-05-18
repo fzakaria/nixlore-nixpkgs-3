@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
-Date: Thu, 09 May 2019 00:04:01 +0000
-Message-ID: <25075.c490694681@nixpkgs.nixlore.dev>
-In-Reply-To: <25075@nixpkgs.nixlore.dev>
-References: <25075@nixpkgs.nixlore.dev>
+Subject: Re: Telegram Desktop doesn't work if installed from user space
+Date: Sat, 18 May 2019 10:25:46 +0000
+Message-ID: <25527.c493666205@nixpkgs.nixlore.dev>
+In-Reply-To: <25527@nixpkgs.nixlore.dev>
+References: <25527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-490694681
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25527#issuecomment-493666205
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it works - someone just need to write the module. I personally don't use the nvidia card any longer as it was just too much trouble and the onboard intel gfx are fine for my case.
+Unfortunately, it seems that the bug resurfaced.
+
+On a perhaps two weeks old nixos-unstable, `nix-shell -p tdesktop` does not result in a usable Telegram desktop client (SIGABRT immediately on startup), while installing it using `/etc/nixos/configuration.nix` works nicely.
