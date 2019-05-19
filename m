@@ -1,34 +1,38 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chit: 0.1.13 -> 0.1.14
-Date: Sun, 19 May 2019 22:21:33 +0000
-Message-ID: <61727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chit: 0.1.13 -> 0.1.14
+Date: Sun, 19 May 2019 22:21:34 +0000
+Message-ID: <61727.patch.16e37f0c7f0d@nixpkgs.nixlore.dev>
+In-Reply-To: <61727@nixpkgs.nixlore.dev>
+References: <61727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61727/commits/16e37f0c7f0d293b5b11ae02a0171de160020168
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/peterheesterman/chit/releases/tag/0.1.14
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/chit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61727
-base-commit: 3f488fd36bfc7248ac3d9f3924c4416ebaeb9f91
+diff --git a/pkgs/development/tools/chit/default.nix b/pkgs/development/tools/chit/default.nix
+index c0fa754e1e9d..b312b888e908 100644
+--- a/pkgs/development/tools/chit/default.nix
++++ b/pkgs/development/tools/chit/default.nix
+@@ -6,13 +6,13 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   pname = "chit";
+-  version = "0.1.13";
++  version = "0.1.14";
+ 
+   src = fetchFromGitHub {
+     owner = "peterheesterman";
+     repo = pname;
+     rev = version;
+-    sha256 = "1qp5ad83lvfz9l4ihz1l500p8bgf7q0z1k4f3i13nd5n7i3ksdjc";
++    sha256 = "1rzy15xwlf87c8kpy9pwvir6s9z3qc8d9iz4pk0gfdj2il3vmjwv";
+   };
+ 
+   cargoSha256 = "1jqnnf4jgjpm1i310hda15423nxfw9frgpmc2kbrs66qcsj7avaw";
