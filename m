@@ -1,29 +1,35 @@
-From: "miniBill" <miniBill@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Elm: fix "Map.! when compiling with --debug"
-Date: Sun, 19 May 2019 08:53:59 +0000
-Message-ID: <61680.c493739034@nixpkgs.nixlore.dev>
-In-Reply-To: <61680@nixpkgs.nixlore.dev>
-References: <61680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: 1.34.0 -> 1.34.2, security
+Date: Sun, 19 May 2019 08:57:19 +0000
+Message-ID: <61699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61680#issuecomment-493739034
-X-GitHub-Login: miniBill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61699
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the PR. I have no push access to Nixpkgs but I'd like to provide a first review to help committers.
+###### Motivation for this change
 
-Thank you very much =)
+https://blog.rust-lang.org/2019/05/14/Rust-1.34.2.html
 
-> Could you provide some more information about the bug you want to fix, e.g. an upstream ticket? Could you also list under "Things done", how you regenerated that `versions.dat` file? Is the change of `versions.dat` a requirement for fixing the bug or could it be left out to be applied later with a version bump of `elm`?
+###### Things done
 
-Added the info to "Things done". I've used the provided script from this repo, to be completely honest I'm not sure whether updating it is required and what may happen if we don't update it (I fear heisenbugs).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> I noticed that neither of the two proposed patches are merged upstream yet. Personally I'd have a better feeling if they would be. Any chance that happens soon?
+---
 
-I'd say that the patches will probably never be merged upstream, as the code was reworked [in a different way](https://github.com/elm/compiler/commit/af2ea2b5baf6e47dcccca4385f6a773a981c6df2), but there is [a fork](https://github.com/CurrySoftware/compiler) that has actually included this.
-This is one of the most annoying bugs, as it's impossible to work around.
-
-> Also:
-> @GrahamcOfBorg build elmPackages.elm
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61699
+base-commit: 8932e2c30a97ed78e253dd552ac4a78bcdc5b919
