@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MCFM: init at 8.2
-Date: Fri, 17 May 2019 14:55:18 +0000
-Message-ID: <48674.closed.1558104918@nixpkgs.nixlore.dev>
-In-Reply-To: <48674@nixpkgs.nixlore.dev>
-References: <48674@nixpkgs.nixlore.dev>
+Subject: Re: vaapi won't work with intel hd graphics
+Date: Sun, 19 May 2019 19:48:53 +0000
+Message-ID: <48807.closed.1558295333@nixpkgs.nixlore.dev>
+In-Reply-To: <48807@nixpkgs.nixlore.dev>
+References: <48807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48674
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48807
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
