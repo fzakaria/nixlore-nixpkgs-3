@@ -1,25 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: --disable-rubygems for baseruby
-Date: Sun, 19 May 2019 15:23:51 +0000
-Message-ID: <61684.c493766300@nixpkgs.nixlore.dev>
-In-Reply-To: <61684@nixpkgs.nixlore.dev>
-References: <61684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: fixed missing python path
+Date: Sun, 19 May 2019 15:29:37 +0000
+Message-ID: <61653.rc285385836@nixpkgs.nixlore.dev>
+In-Reply-To: <61653.rc285370065@nixpkgs.nixlore.dev>
+References: <61653@nixpkgs.nixlore.dev> <61653.rc285370065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61684#issuecomment-493766300
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61653#discussion_r285385836
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a new commit. Please try again.
+> diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+> @@ -44,6 +44,15 @@ mkDerivation rec {
+>      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+>    ];
+>  
+> +  postInstall = ''
+> +    mkdir -p $out/${python3Packages.python.sitePackages}
+> +    ln -s ${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/ $out/${python3Packages.python.sitePackages}/PyQt5
+> +    export PYTHONPATH=$PYTHONPATH:$out/${python3Packages.python.sitePackages}
 
-It feels very strange that we now include a seperately-versioned
-RubyGems with Ruby, but with Bundler, you get the default version, and
-can use the bundler package to get the "latest" version.
-
-I'm inclined to say that we should distribute a rubygems package for the
-latest version of RubyGems, and distribute stock RubyGems (with our
-patches) with Ruby. I haven't thought much about the implications of
-this, but it instintively feels right to me... Thoughts?
-(cc @zimbatm @manveru)
+Runtime dependencies are *discovered* by scanning for hashes when registering the resulting /nix/store paths.  There were some suggestions to disallow `nativeBuildInputs` from this, but I'm not sure how far this has gone, and anyway it's not a risk _here_ (unless we cared for cross-compiling krita, but that doesn't seem a likely use case).
