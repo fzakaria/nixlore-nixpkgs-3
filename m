@@ -1,53 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuki-themes: 3.32-1 -> 3.32-3
-Date: Sun, 19 May 2019 11:53:59 +0000
-Message-ID: <61705.patch.65d289c8e27b@nixpkgs.nixlore.dev>
-In-Reply-To: <61705@nixpkgs.nixlore.dev>
-References: <61705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flare: init at 1.10
+Date: Sun, 19 May 2019 12:08:55 +0000
+Message-ID: <61706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61705/commits/65d289c8e27b06d63106d8552e4ae4363d8b5292
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61706
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/zuki/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/zuki/default.nix b/pkgs/data/themes/zuki/default.nix
-index 2e74e2819e38..69399bdb0eb5 100644
---- a/pkgs/data/themes/zuki/default.nix
-+++ b/pkgs/data/themes/zuki/default.nix
-@@ -1,24 +1,21 @@
--{ stdenv, fetchFromGitHub, gdk_pixbuf, librsvg, gtk-engine-murrine }:
-+{ stdenv, fetchFromGitHub, meson, ninja, sassc, gdk_pixbuf, librsvg, gtk_engines, gtk-engine-murrine }:
- 
- stdenv.mkDerivation rec {
-   pname = "zuki-themes";
--  version = "3.32-1";
-+  version = "3.32-3";
- 
-   src = fetchFromGitHub {
-     owner = "lassekongo83";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0x6ghc7n5y7p0agm2yp7rygz9154f58s891zxzhd07wc2c4mzp0s";
-+    sha256 = "1al1fb7pqrcdi4g6llz8ka4sc9hsprv2ba0kkc21r6vajs0qp83n";
-   };
- 
--  buildInputs = [ gdk_pixbuf librsvg ];
-+  nativeBuildInputs = [ meson ninja sassc ];
- 
--  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+  buildInputs = [ gdk_pixbuf librsvg gtk_engines ];
- 
--  installPhase = ''
--    install -dm 755 $out/share/themes
--    cp -a Zuki* $out/share/themes/
--  '';
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
- 
-   meta = with stdenv.lib; {
-     description = "Themes for GTK3, gnome-shell and more";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61706
+base-commit: 3f488fd36bfc7248ac3d9f3924c4416ebaeb9f91
