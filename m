@@ -1,37 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: 1.34.0 -> 1.34.2, security
-Date: Sun, 19 May 2019 08:57:20 +0000
-Message-ID: <61699.patch.915c2de37091@nixpkgs.nixlore.dev>
-In-Reply-To: <61699@nixpkgs.nixlore.dev>
-References: <61699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo.map: fix URL
+Date: Sun, 19 May 2019 08:58:53 +0000
+Message-ID: <61698.c493739355@nixpkgs.nixlore.dev>
+In-Reply-To: <61698@nixpkgs.nixlore.dev>
+References: <61698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61699/commits/915c2de37091518daa06f1f9248c8239715ccab9
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61698#issuecomment-493739355
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.rust-lang.org/2019/05/14/Rust-1.34.2.html
----
- pkgs/development/compilers/rust/rustc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 9b9800431005..59264ca6efad 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -17,11 +17,11 @@ let
-   llvmShared = llvm_7.override { enableSharedLibraries = true; };
- in stdenv.mkDerivation rec {
-   pname = "rustc";
--  version = "1.34.0";
-+  version = "1.34.2";
- 
-   src = fetchurl {
-     url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
--    sha256 = "0n8z1wngkxab1rvixqg6w8b727hzpnm9wp9h8iy3mpbrzp7mmj3s";
-+    sha256 = "0mig0prkmlnpbba1cmi17vlsl88ikv5pi26zjy2kcr64l62lm6n6";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+It's in the docs linked from CONTRIBUTING.md: https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches
