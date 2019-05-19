@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare: init at 1.10
-Date: Sun, 19 May 2019 22:45:14 +0000
-Message-ID: <61706.merged.1558305914@nixpkgs.nixlore.dev>
-In-Reply-To: <61706@nixpkgs.nixlore.dev>
-References: <61706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] compton: 0.1_beta2.5 -> 6.2
+Date: Sun, 19 May 2019 22:46:35 +0000
+Message-ID: <61681.rc285400990@nixpkgs.nixlore.dev>
+In-Reply-To: <61681.rc285359370@nixpkgs.nixlore.dev>
+References: <61681@nixpkgs.nixlore.dev> <61681.rc285359370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61706
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61681#discussion_r285400990
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68d0d556b9466dafc861456500cfa5b79d4a12e1.
+> diff --git a/nixos/modules/services/x11/compton.nix b/nixos/modules/services/x11/compton.nix
+> @@ -189,15 +194,11 @@ in {
+>      };
+>  
+>      vSync = mkOption {
+> -      type = types.enum [
+
+Ohh, thanks! I didn't know that
