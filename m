@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Package some DNS security tools
-Date: Sun, 19 May 2019 18:27:51 +0000
-Message-ID: <61714.c493780139@nixpkgs.nixlore.dev>
-In-Reply-To: <61714@nixpkgs.nixlore.dev>
-References: <61714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.0.0 -> 2.5.0, module
+Date: Sun, 19 May 2019 18:28:03 +0000
+Message-ID: <61713.c493780153@nixpkgs.nixlore.dev>
+In-Reply-To: <61713@nixpkgs.nixlore.dev>
+References: <61713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61714#issuecomment-493780139
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61713#issuecomment-493780153
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perl528Packages.NetNetmask perl528Packages.NetWhoisIP perl528Packages.StringRandom dnsenum dnsrecon fierce theharvester
+Tested on x86_64-linux, works for me.
