@@ -1,37 +1,38 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Package some DNS security tools
-Date: Sun, 19 May 2019 16:53:43 +0000
-Message-ID: <61714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] perlPackages.StringRandom: init at 0.30
+Date: Sun, 19 May 2019 16:53:44 +0000
+Message-ID: <61714.patch.e53479a048a0@nixpkgs.nixlore.dev>
+In-Reply-To: <61714@nixpkgs.nixlore.dev>
+References: <61714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61714/commits/e53479a048a005453b4bd6661f5f078ee91fc00b
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Refresh of #30542
-And I'd like to have these tools available from nixpkgs
-
-cc @globin @treemo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Robin Gloster <mail@glob.in>
 ---
+ pkgs/top-level/perl-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61714
-base-commit: 73b959d1b19f184fdfad0f756407a8de6b3f11fd
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f2726810819d..d20f4cf920b8 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14141,6 +14141,14 @@ let
+     };
+   };
+ 
++  StringRandom = buildPerlModule rec {
++    name = "String-Random-0.30";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
++      sha256 = "06xdpyjc53al0a4ib2lw1m388v41z97hzqbdkd00w3nmjsdrn4w1";
++    };
++  };
++
+   StringRewritePrefix = buildPerlPackage {
+     name = "String-RewritePrefix-0.007";
+     src = fetchurl {
