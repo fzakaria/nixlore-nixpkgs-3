@@ -1,20 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: --disable-rubygems for baseruby
-Date: Sun, 19 May 2019 22:59:50 +0000
-Message-ID: <61684.c493799424@nixpkgs.nixlore.dev>
-In-Reply-To: <61684@nixpkgs.nixlore.dev>
-References: <61684@nixpkgs.nixlore.dev>
+Subject: Pytorch build fails with MKL
+Date: Sun, 19 May 2019 23:07:28 +0000
+Message-ID: <61728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61684#issuecomment-493799424
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61728
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm have prepared a couple tests to see how the behaviour compares, it is descriptive of the situation, and not necessarily prescriptive; meaning that you do what you feel is right with the data.
+## Issue description
+When trying to build pytorch on NixOS unstable with MKL, I get this error: https://github.com/pytorch/pytorch/issues/14152
 
-Thanks very much for these. They've been very helpful.
+Perhaps we should package MKL-DNN separately? https://github.com/pytorch/pytorch/issues/18365
 
-An observation: Ruby 2.3 in 18.09 includes a `bundler' executable. In
-19.03 it does not.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61728
