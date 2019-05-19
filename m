@@ -1,47 +1,47 @@
-From: "kjuvi" <quentin.vaucher@protonmail.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spark: 2.2.1 -> 2.4.3
-Date: Sun, 19 May 2019 15:16:14 +0000
-Message-ID: <61711.patch.9c17484327ee@nixpkgs.nixlore.dev>
-In-Reply-To: <61711@nixpkgs.nixlore.dev>
-References: <61711@nixpkgs.nixlore.dev>
+Subject: teamviewer 14 shows black screen for incoming connections
+Date: Sun, 19 May 2019 15:22:00 +0000
+Message-ID: <61712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61711/commits/9c17484327eed89b15b907e7b2357a80bb8d2a99
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61712
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/spark/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                        | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+Connect TO teamviewer 14 on Nixos 19.03 Koi - it shows black screen with control elements, similar to this: https://i.imgur.com/tObHogP.png providing no control.
 
-diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
-index 6401194eac20..3572bfe7f5ba 100644
---- a/pkgs/applications/networking/cluster/spark/default.nix
-+++ b/pkgs/applications/networking/cluster/spark/default.nix
-@@ -7,7 +7,7 @@
- let
-   sha256 = {
-     "1.6.3" = "142hw73wf20d846l83ydx0yg7qj5qxywm4h7qrhwnd7lsy2sbnjf";
--    "2.2.1" = "10nxsf9a6hj1263sxv0cbdqxdb8mb4cl6iqq32ljq9ydvk32s99c";
-+    "2.4.3" = "1dvvr1q3dz961bl7qigxngrp4ssrbll3g1s6nkra6gyr83pis96c"; 
-   }.${version};
- in
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ac9475e2780..90537d1c737d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8535,8 +8535,8 @@ in
- 
-   self = pkgsi686Linux.callPackage ../development/interpreters/self { };
- 
--  spark = spark_22;
--  spark_22 = callPackage ../applications/networking/cluster/spark { version = "2.2.1"; };
-+  spark = spark_24;
-+  spark_24 = callPackage ../applications/networking/cluster/spark { version = "2.4.3"; };
- 
-   spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix { };
-   spidermonkey_38 = callPackage ../development/interpreters/spidermonkey/38.nix ({
+Connecting OS plays no role (connected FROM teamviewer 14 on Nixos 19.03 Koi and FROM teamviewer 14 on Ubuntu 16.04;  to teamviewer 14 on Nixos 19.03 Koi - same result).
+
+There are no errors or warnings in the log, except this entry:
+
+StartServiceByName: com.teamviewer.TeamViewer.Desktop - DBus: 'org.freedesktop.DBus.Error.ServiceUnknown' (The name com.teamviewer.TeamViewer.Desktop was not provided by any .service files) when calling 'org.freedesktop.DBus.StartServiceByName' on '/org/freedesktop/DBus', Errorcode=11
+
+### Steps to reproduce
+in /etc/nixos/configuration.nix:
+services.teamviewer.enable = true; 
+...
+environment.systemPackages = with pkgs; [
+...
+teamviewer
+];
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.1, NixOS, 19.03.172655.705986f5a98 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(userp): `""`
+ - channels(root): `"nixos-19.03.172655.705986f5a98"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61712
