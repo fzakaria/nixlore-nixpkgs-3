@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] netsurf: 3.5 -> 3.8
-Date: Sun, 19 May 2019 19:17:50 +0000
-Message-ID: <54610.c493783710@nixpkgs.nixlore.dev>
-In-Reply-To: <54610@nixpkgs.nixlore.dev>
-References: <54610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
+Date: Sun, 19 May 2019 22:44:14 +0000
+Message-ID: <54582.c493798406@nixpkgs.nixlore.dev>
+In-Reply-To: <54582@nixpkgs.nixlore.dev>
+References: <54582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54610#issuecomment-493783710
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-493798406
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build netsurf
+With all commits in staging concerning ruby and those from the PR you mentioned cherry-picked I still run into the same problem.
+
+Edit: Nevermind, with this tree it worked: https://github.com/petabyteboy/nixpkgs/commits/feature/ruby
