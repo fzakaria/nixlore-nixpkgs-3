@@ -1,17 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/all-firmware.nix: only include firware for the host platform
-Date: Sun, 19 May 2019 20:11:13 +0000
-Message-ID: <61716.r239253162@nixpkgs.nixlore.dev>
-In-Reply-To: <61716@nixpkgs.nixlore.dev>
-References: <61716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby: --disable-rubygems for baseruby
+Date: Sun, 19 May 2019 20:14:24 +0000
+Message-ID: <61684.c493787965@nixpkgs.nixlore.dev>
+In-Reply-To: <61684@nixpkgs.nixlore.dev>
+References: <61684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61716#pullrequestreview-239253162
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61684#issuecomment-493787965
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Oh, you're right it only fails with `bundler`. (Seems I never internalised there was `bundle` and `bundler` and that they could differ in behaviour?)
 
-I think this is a bad idea. Firmware should be platform independent. If it’s not, it shouldn’t be in /lib/firmware. Especially using something with weird rules surrounding brokenness like platformMatch is not good.. Setting enableAllFirmware should give you all of the firmware we have, not some of the firmware.
+I'm have prepared a couple tests to see how the behaviour compares, it is descriptive of the situation, and not necessarily prescriptive; meaning that you do what you feel is right with the data.
+
+Though, I am not confident that the test tests @immae's case.
+
+* * *
+
+The stuff required to run it:
+
+ * https://gist.github.com/samueldr/597a0a44671e0b4150c332b37b485d88
+
+Results:
+
+ * https://gist.github.com/samueldr/005d9f3c25590b7a74a5501a82c07a64
+
+* * *
+
+My take on the results:
+
+ * Between 18.09 and 19.03 there was a change that made `bundle` not work with the non-default ruby. (Excluding 2.6.)
+ * The PR currently doesn't seem to cause regressions for using `bundle` and `bundler` imperatively compared to the current state of `nixos-unstable`.
+
+Additionally, I do not know what should be happening with `bundler` vs `bundle`.
