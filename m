@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Pharo VM (64b) for Pharo 7 and Pharo 8 images
-Date: Sun, 19 May 2019 09:26:54 +0000
-Message-ID: <60649.c493741038@nixpkgs.nixlore.dev>
-In-Reply-To: <60649@nixpkgs.nixlore.dev>
-References: <60649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moc: refactor options, add patches
+Date: Sun, 19 May 2019 10:01:42 +0000
+Message-ID: <60859.merged.1558260102@nixpkgs.nixlore.dev>
+In-Reply-To: <60859@nixpkgs.nixlore.dev>
+References: <60859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60649#issuecomment-493741038
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60859
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase this on nixpkgs master.
+Merged into master as c6f7545209676dfa6aef29c2a9c3687b6742e183.
