@@ -1,35 +1,47 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "kjuvi" <quentin.vaucher@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spark: 2.2.1 -> 2.4.3
-Date: Sun, 19 May 2019 15:16:13 +0000
-Message-ID: <61711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spark: 2.2.1 -> 2.4.3
+Date: Sun, 19 May 2019 15:16:14 +0000
+Message-ID: <61711.patch.9c17484327ee@nixpkgs.nixlore.dev>
+In-Reply-To: <61711@nixpkgs.nixlore.dev>
+References: <61711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61711/commits/9c17484327eed89b15b907e7b2357a80bb8d2a99
 X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Spark to latest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/spark/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                        | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61711
-base-commit: 589907bd38786420b7eb2628830c3f029614453d
+diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
+index 6401194eac20..3572bfe7f5ba 100644
+--- a/pkgs/applications/networking/cluster/spark/default.nix
++++ b/pkgs/applications/networking/cluster/spark/default.nix
+@@ -7,7 +7,7 @@
+ let
+   sha256 = {
+     "1.6.3" = "142hw73wf20d846l83ydx0yg7qj5qxywm4h7qrhwnd7lsy2sbnjf";
+-    "2.2.1" = "10nxsf9a6hj1263sxv0cbdqxdb8mb4cl6iqq32ljq9ydvk32s99c";
++    "2.4.3" = "1dvvr1q3dz961bl7qigxngrp4ssrbll3g1s6nkra6gyr83pis96c"; 
+   }.${version};
+ in
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ac9475e2780..90537d1c737d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8535,8 +8535,8 @@ in
+ 
+   self = pkgsi686Linux.callPackage ../development/interpreters/self { };
+ 
+-  spark = spark_22;
+-  spark_22 = callPackage ../applications/networking/cluster/spark { version = "2.2.1"; };
++  spark = spark_24;
++  spark_24 = callPackage ../applications/networking/cluster/spark { version = "2.4.3"; };
+ 
+   spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix { };
+   spidermonkey_38 = callPackage ../development/interpreters/spidermonkey/38.nix ({
