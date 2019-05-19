@@ -1,38 +1,29 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpstan: 0.11.6 -> 0.11.7
-Date: Sun, 19 May 2019 20:47:58 +0000
-Message-ID: <61720.patch.45afc645c7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <61720@nixpkgs.nixlore.dev>
-References: <61720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flare: init at 1.10
+Date: Sun, 19 May 2019 20:48:39 +0000
+Message-ID: <61706.rc285397095@nixpkgs.nixlore.dev>
+In-Reply-To: <61706.patch.784812cc5c2f@nixpkgs.nixlore.dev>
+References: <61706@nixpkgs.nixlore.dev> <61706.patch.784812cc5c2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61720/commits/45afc645c7ba3571363e1bcc5d4b29fda92ec292
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61706#discussion_r285397095
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.7
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/flare/game.nix b/pkgs/games/flare/game.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "1lfra4ww8za08vcgza2jvh3jrwi6zryk4ljyj32lpp9v4ws9hdh4";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Fantasy action RPG using the FLARE engine";
+> +    homepage = "http://flarerpg.org/";
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index f07f3d692389..f680f0952753 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -367,12 +367,12 @@ let
-   };
- 
-   phpstan = mkDerivation rec {
--    version = "0.11.6";
-+    version = "0.11.7";
-     pname = "phpstan";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
--      sha256 = "016zm9ynh0zi40kclvzql7zxs3pl69cacln2c7n3gsicpswr0qa4";
-+      sha256 = "0148ygnmj8wwal432isfq3zhf7qw902sfd2llwl6nw4wf0a6kf73";
-     };
- 
-     phases = [ "installPhase" ];
+```suggestion
+    homepage = "https://github.com/flareteam/flare-game";
+```
