@@ -1,37 +1,44 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_hardkernel_4_14: 4.14.102-156 -> 4.14.120-160
-Date: Sun, 19 May 2019 17:16:59 +0000
-Message-ID: <61715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_hardkernel_4_14: 4.14.102-156 -> 4.14.120-160
+Date: Sun, 19 May 2019 17:17:00 +0000
+Message-ID: <61715.patch.f4695724a8c1@nixpkgs.nixlore.dev>
+In-Reply-To: <61715@nixpkgs.nixlore.dev>
+References: <61715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61715/commits/f4695724a8c161ac17a77cfa777d7aaf6428cc58
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates `linux_hardkernel_4_14` to the latest version. This contains fixes for the recent MDS vulnerabilities in Intel processors.
-
-###### Things done
-
-Updated and cross-compiled for armv7l.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61715
-base-commit: 589907bd38786420b7eb2628830c3f029614453d
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+index 3fcb2fcbb24a..df741d9a029b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+@@ -1,10 +1,10 @@
+ { stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.14.102-156";
++  version = "4.14.120-160";
+ 
+   # modDirVersion needs to be x.y.z.
+-  modDirVersion = "4.14.102";
++  modDirVersion = "4.14.120";
+ 
+   # branchVersion needs to be x.y.
+   extraMeta.branch = "4.14";
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+     owner = "hardkernel";
+     repo = "linux";
+     rev = version;
+-    sha256 = "12af0n1lg2w2qm9aq1v8w3x8npaka60ks9xp6jwaw0l06j23ryyv";
++    sha256 = "0sb7k8kpbm4h98jsqjnjmj0ysp55n9cpczpw0jsg0x0sj9qp73nr";
+   };
+ 
+   defconfig = "odroidxu4_defconfig";
