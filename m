@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk-doc: build with meson, etc
-Date: Sun, 19 May 2019 10:50:20 +0000
-Message-ID: <61598.c493746547@nixpkgs.nixlore.dev>
-In-Reply-To: <61598@nixpkgs.nixlore.dev>
-References: <61598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cointop: unstable -> 1.2.0
+Date: Sun, 19 May 2019 11:15:30 +0000
+Message-ID: <61669.c493748114@nixpkgs.nixlore.dev>
+In-Reply-To: <61669@nixpkgs.nixlore.dev>
+References: <61669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61598#issuecomment-493746547
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61669#issuecomment-493748114
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this related?
-https://hydra.nixos.org/build/93859876
+I don't really see one. I just see their place holder text. Or am I missing something?
