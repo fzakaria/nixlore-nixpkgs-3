@@ -1,31 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare: init at 1.10
-Date: Sun, 19 May 2019 20:47:48 +0000
-Message-ID: <61706.rc285397067@nixpkgs.nixlore.dev>
-In-Reply-To: <61706.patch.784812cc5c2f@nixpkgs.nixlore.dev>
-References: <61706@nixpkgs.nixlore.dev> <61706.patch.784812cc5c2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpstan: 0.11.6 -> 0.11.7
+Date: Sun, 19 May 2019 20:47:57 +0000
+Message-ID: <61720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61706#discussion_r285397067
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61720
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/flare/engine.nix b/pkgs/games/flare/engine.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_ttf ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Free/Libre Action Roleplaying Engine";
-> +    homepage = "http://flarerpg.org/";
+###### Motivation for this change
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.7
 
-```suggestion
-    homepage = "https://github.com/flareteam/flare-engine";
-```
+###### Things done
 
-Seems more correct to me.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61720
+base-commit: 87f62e8f0fad823af3e6f0eb1bf39e36d346f44d
