@@ -1,33 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brakeman: 4.5.0 -> 4.5.1
-Date: Sun, 19 May 2019 01:18:15 +0000
-Message-ID: <61693.patch.af1176230794@nixpkgs.nixlore.dev>
-In-Reply-To: <61693@nixpkgs.nixlore.dev>
-References: <61693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pylint: 2.2.3 -> 2.3.1
+Date: Sun, 19 May 2019 01:43:11 +0000
+Message-ID: <61648.c493719807@nixpkgs.nixlore.dev>
+In-Reply-To: <61648@nixpkgs.nixlore.dev>
+References: <61648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61693/commits/af1176230794cfb1e0f4422ee9e3ccf05adff17b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61648#issuecomment-493719807
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/brakeman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/brakeman/default.nix b/pkgs/development/tools/analysis/brakeman/default.nix
-index 90eeffd58da1..78a4396698b6 100644
---- a/pkgs/development/tools/analysis/brakeman/default.nix
-+++ b/pkgs/development/tools/analysis/brakeman/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "brakeman";
--  version = "4.5.0";
--  source.sha256 = "0c11i01yw87fssmwbybaqf5rdxsjp44hvxdw54c3iqb8fvj76b68";
-+  version = "4.5.1";
-+  source.sha256 = "0vqnhlswvrg5fpxszfkjmla85gdlvgspz0whlli730ydx648mi68";
- 
-   meta = with lib; {
-     description = "Static analysis security scanner for Ruby on Rails";
+@GrahamcOfBorg build pythonPackages.pylint python3Packages.pylint python36Packages.pylint python35Packages.pylint
