@@ -1,24 +1,27 @@
 From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] scylladb: init at 3.0.5
-Date: Sun, 19 May 2019 12:32:57 +0000
-Message-ID: <61438.rc285378257@nixpkgs.nixlore.dev>
-In-Reply-To: <61438.rc284806847@nixpkgs.nixlore.dev>
-References: <61438@nixpkgs.nixlore.dev> <61438.rc284806847@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2019 12:42:46 +0000
+Message-ID: <61438.rc285378666@nixpkgs.nixlore.dev>
+In-Reply-To: <61438.rc284807166@nixpkgs.nixlore.dev>
+References: <61438@nixpkgs.nixlore.dev> <61438.rc284807166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438#discussion_r285378257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438#discussion_r285378666
 X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libantlr3cpp/default.nix b/pkgs/development/libraries/libantlr3cpp/default.nix
-> @@ -0,0 +1,25 @@
-> +{stdenv, fetchgit}:
-> +
-> +stdenv.mkDerivation {
-> +  name = "libantlr3cpp-3.5";
-> +  src = fetchgit {
-> +    url = "https://github.com/antlr/antlr3.git";
+> diff --git a/pkgs/servers/scylladb/seastar-configure-script-paths.patch b/pkgs/servers/scylladb/seastar-configure-script-paths.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/seastar/configure.py
+> ++++ b/seastar/configure.py
+> +@@ -924,7 +924,7 @@ with open(buildfile, 'w') as f:
+> +             command = ragel -G2 -o $out $in && sed -i -e '1h;2,$$H;$$!d;g' -re 's/static const char _nfa[^;]*;//g' $out
+> +             description = RAGEL $out
+> +         rule gen
+> +-            command = /bin/echo -e $text > $out
+> ++            command = echo -e $text > $out
 
-Nice, thanks.
+Unfortunately, yep, it's well hidden because of git submodules: https://github.com/scylladb/scylla-seastar/blob/f541231a3011420e26fb33e71355415334dcb861/configure.py#L927
