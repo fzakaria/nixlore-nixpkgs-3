@@ -1,35 +1,66 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stilo-themes: init at 3.32-3
-Date: Sun, 19 May 2019 12:39:27 +0000
-Message-ID: <61708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stilo-themes: init at 3.32-3
+Date: Sun, 19 May 2019 12:39:28 +0000
+Message-ID: <61708.patch.1f44657241b0@nixpkgs.nixlore.dev>
+In-Reply-To: <61708@nixpkgs.nixlore.dev>
+References: <61708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61708/commits/1f44657241b0d8df2a4c4c677d5573b673e8ee2a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [`stilo-themes`](https://github.com/lassekongo83/stilo-themes) (minimalistic GTK themes)
-
-![preview](https://user-images.githubusercontent.com/1217934/57982306-ec600e80-7a19-11e9-8339-c7ad4b9e4a33.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/61708
-base-commit: b5a0c38e554eddac6c44cf63f6d63d7803c301f3
+ pkgs/data/themes/stilo/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/data/themes/stilo/default.nix
+
+diff --git a/pkgs/data/themes/stilo/default.nix b/pkgs/data/themes/stilo/default.nix
+new file mode 100644
+index 000000000000..48f29ad31113
+--- /dev/null
++++ b/pkgs/data/themes/stilo/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, meson, ninja, sassc, gdk_pixbuf, librsvg, gtk_engines, gtk-engine-murrine }:
++
++stdenv.mkDerivation rec {
++  pname = "stilo-themes";
++  version = "3.32-3";
++
++  src = fetchFromGitHub {
++    owner = "lassekongo83";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0xcndr5mfa91f0ln0az3m79pidjy882v65w5fi5w05kykrmvv81z";
++  };
++
++  nativeBuildInputs = [ meson ninja sassc ];
++
++  buildInputs = [ gdk_pixbuf librsvg gtk_engines ];
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  meta = with stdenv.lib; {
++    description = "Minimalistic GTK themes";
++    homepage = https://github.com/lassekongo83/stilo-themes;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ea68589358b..380789a96bbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16515,6 +16515,8 @@ in
+ 
+   spleen = callPackage ../data/fonts/spleen { };
+ 
++  stilo-themes = callPackage ../data/themes/stilo { };
++
+   sudo-font = callPackage ../data/fonts/sudo { };
+ 
+   inherit (callPackages ../data/fonts/tai-languages { }) tai-ahom;
