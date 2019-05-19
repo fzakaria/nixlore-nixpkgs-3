@@ -1,21 +1,24 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS release lifecycle
-Date: Sun, 19 May 2019 13:54:13 +0000
-Message-ID: <61694.c493759354@nixpkgs.nixlore.dev>
-In-Reply-To: <61694@nixpkgs.nixlore.dev>
-References: <61694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: add bundled libraries to LD_LIBRARY_PATH
+Date: Sun, 19 May 2019 13:56:41 +0000
+Message-ID: <61668.rc285381748@nixpkgs.nixlore.dev>
+In-Reply-To: <61668.patch.5251cbb05126@nixpkgs.nixlore.dev>
+References: <61668@nixpkgs.nixlore.dev> <61668.patch.5251cbb05126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61694#issuecomment-493759354
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61668#discussion_r285381748
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what you're asking. If it's about length of support, every six months we make a release (.03 and .09) and there's at least one month of overlap in the support (mainly backporting security fixes). Very critical fixes usually get backported for longer time.
+> diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+> @@ -28,8 +44,8 @@ stdenv.mkDerivation rec {
+>  
+>      makeWrapper "${dotnet-sdk}/bin/dotnet" $out/bin/jellyfin \
+>        --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
+> -        sqlite
+> -      ]}" \
+> +        sqlite fontconfig freetype stdenv.cc.cc.lib
 
-I'm asking about general NixOS release life cycle.
-
-joachifm lead me towards some documentation, but I'm also interested in maintenance/security support time (at least one month after current release, like you said) and EOL of a release.
-
-Asking because 18.09 (I'm on it) is open to recent intel flaws.
+Are you sure these are needed? I would think it should at least link to the cc lib correctly.
