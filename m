@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: allows building for aarch64
-Date: Sun, 19 May 2019 21:52:44 +0000
-Message-ID: <61726.c493794954@nixpkgs.nixlore.dev>
-In-Reply-To: <61726@nixpkgs.nixlore.dev>
-References: <61726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.1.0 -> 2.3.0
+Date: Sun, 19 May 2019 21:57:37 +0000
+Message-ID: <61723.c493795296@nixpkgs.nixlore.dev>
+In-Reply-To: <61723@nixpkgs.nixlore.dev>
+References: <61723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61726#issuecomment-493794954
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61723#issuecomment-493795296
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely confident on the patch for `Make.conf`, but it seemed the less convoluted way to make their build system use the right tools. Otherwise the makefile **strongly** assumes cross-compilation with the specified toolchain.
-
-The actual `prefix` variable was already neutered via make flags, it could be kept or removed from the patch. It doesn't really matter.
-
-cc @matthewbauer
+That failure looks like a transient test timeout.
