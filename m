@@ -1,19 +1,19 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pytorch build fails with MKL
-Date: Sun, 19 May 2019 23:07:28 +0000
-Message-ID: <61728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.1.0 -> 2.3.0
+Date: Sun, 19 May 2019 23:21:29 +0000
+Message-ID: <61723.r239260012@nixpkgs.nixlore.dev>
+In-Reply-To: <61723@nixpkgs.nixlore.dev>
+References: <61723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61728
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61723#pullrequestreview-239260012
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When trying to build pytorch on NixOS unstable with MKL, I get this error: https://github.com/pytorch/pytorch/issues/14152
+Approved.
 
-Perhaps we should package MKL-DNN separately? https://github.com/pytorch/pytorch/issues/18365
+x86_64-linux tests fail on ofborg (just like in #57988) but pass locally.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61728
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
