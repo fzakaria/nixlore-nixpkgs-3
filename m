@@ -1,24 +1,35 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] compton: 0.1_beta2.5 -> 6.2
-Date: Sun, 19 May 2019 21:23:05 +0000
-Message-ID: <61681.rc285398250@nixpkgs.nixlore.dev>
-In-Reply-To: <61681.rc285359370@nixpkgs.nixlore.dev>
-References: <61681@nixpkgs.nixlore.dev> <61681.rc285359370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.99.3.2 -> 0.99.4
+Date: Sun, 19 May 2019 21:24:50 +0000
+Message-ID: <61721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61681#discussion_r285398250
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61721
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/compton.nix b/nixos/modules/services/x11/compton.nix
-> @@ -189,15 +194,11 @@ in {
->      };
->  
->      vSync = mkOption {
-> -      type = types.enum [
+###### Motivation for this change
 
-Nice! But I was thinking of using the actual [`apply` function](https://github.com/NixOS/nixpkgs/blob/6d3b7390bc683eea884f9e1d5846632e4fe10428/lib/options.nix#L43-L44) of the `mkOption` argument.
+###### Things done
 
-See, for example, in `system-environment.nix`: https://github.com/NixOS/nixpkgs/blob/6d3b7390bc683eea884f9e1d5846632e4fe10428/nixos/modules/config/system-environment.nix#L17-L28
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Please backport to 19.03
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61721
+base-commit: 6d3b7390bc683eea884f9e1d5846632e4fe10428
