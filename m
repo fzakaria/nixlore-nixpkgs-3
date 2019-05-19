@@ -1,15 +1,15 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unity3d webgl build module error.
-Date: Sun, 19 May 2019 09:38:53 +0000
-Message-ID: <59830.closed.1558258733@nixpkgs.nixlore.dev>
-In-Reply-To: <59830@nixpkgs.nixlore.dev>
-References: <59830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Sun, 19 May 2019 17:45:59 +0000
+Message-ID: <60035.c493776931@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59830
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-493776931
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've also built this and done a quick video edit and render with `kdenlive`. 👍
