@@ -1,17 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint: added a fork for Lenovo ThinkPad
-Date: Mon, 20 May 2019 09:30:49 +0000
-Message-ID: <61546.c493909919@nixpkgs.nixlore.dev>
-In-Reply-To: <61546@nixpkgs.nixlore.dev>
-References: <61546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra: 20181215 -> 20190314 + updated other engine releases and mods
+Date: Mon, 20 May 2019 10:36:59 +0000
+Message-ID: <61394.merged.1558348619@nixpkgs.nixlore.dev>
+In-Reply-To: <61394@nixpkgs.nixlore.dev>
+References: <61394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61546#issuecomment-493909919
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61394
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are Nix expressions lazily evaluated?
-
-They are :)
+Merged into master as 2256b5674838a7c6276fb660df7862998a4b92fe.
