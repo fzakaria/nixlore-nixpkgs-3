@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Mon, 20 May 2019 08:58:49 +0000
-Message-ID: <56720.merged.1558342729@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] datovka, libisds: init at 4.12.0 and 0.10.8; added maintainer cptMikky
+Date: Mon, 20 May 2019 13:26:41 +0000
+Message-ID: <57031.c493986641@nixpkgs.nixlore.dev>
+In-Reply-To: <57031@nixpkgs.nixlore.dev>
+References: <57031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#issuecomment-493986641
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd96b50d909c39871ab41079705e484b9edc9e65.
+@cptMikky any update on this pull request?
