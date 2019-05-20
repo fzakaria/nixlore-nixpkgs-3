@@ -1,15 +1,17 @@
-From: "nicowilliams-work" <nicowilliams-work@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LyX should support more spellcheckers
-Date: Mon, 20 May 2019 19:50:19 +0000
-Message-ID: <61761.c494126342@nixpkgs.nixlore.dev>
-In-Reply-To: <61761@nixpkgs.nixlore.dev>
-References: <61761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [19.03] openvpn backport
+Date: Mon, 20 May 2019 20:05:35 +0000
+Message-ID: <61762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61761#issuecomment-494126342
-X-GitHub-Login: nicowilliams-work
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61762
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LyX [supports](https://www.lyx.org/AdditionalSoftware#toc4) Hunspell, GNU Aspell, and Enchant.
+backport openvpn patches & fixes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61762
+base-commit: cdec6217d98bea9fbf8d88a1f9175ae09e332b8a
