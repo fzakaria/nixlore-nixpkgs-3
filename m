@@ -1,68 +1,60 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dumb: init at 2.0.3
-Date: Mon, 20 May 2019 10:13:19 +0000
-Message-ID: <61742.patch.3f3c7a03b661@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sndio: init at 1.2.0
+Date: Mon, 20 May 2019 10:13:20 +0000
+Message-ID: <61742.patch.8eba6d4ae9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <61742@nixpkgs.nixlore.dev>
 References: <61742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742/commits/3f3c7a03b661328dd99a33720ccb796c617288f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742/commits/8eba6d4ae9b6d61c7c897554156a0ebc274a09fd
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/dumb/default.nix      | 29 +++++++++++++++++++++++++++++
+ pkgs/misc/sndio/default.nix     | 21 +++++++++++++++++++++
  pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/misc/dumb/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/misc/sndio/default.nix
 
-diff --git a/pkgs/misc/dumb/default.nix b/pkgs/misc/dumb/default.nix
+diff --git a/pkgs/misc/sndio/default.nix b/pkgs/misc/sndio/default.nix
 new file mode 100644
-index 000000000000..36f6ca5b8c0c
+index 000000000000..957acbaa4068
 --- /dev/null
-+++ b/pkgs/misc/dumb/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, cmake, allegro, SDL2 }:
++++ b/pkgs/misc/sndio/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, alsaLib }:
 +
 +stdenv.mkDerivation rec {
-+  name = "dumb-${version}";
-+  version = "2.0.3";
++  name = "sndio-${version}";
++  version = "1.2.0";
 +  enableParallelBuilding = true;
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ allegro SDL2 ];
++  buildInputs = [ alsaLib ];
 +
-+  src = fetchFromGitHub {
-+    owner = "kode54";
-+    repo = "dumb";
-+    rev = version;
-+    sha256 = "1cnq6rb14d4yllr0yi32p9jmcig8avs3f43bvdjrx4r1mpawspi6";
++  src = fetchurl {
++    url = "http://www.sndio.org/sndio-${version}.tar.gz";
++    sha256 = "1p3cw7s6ylmvafbf9a5w5bkh3cy4s1d73hdh0i24m441jhc8x05r";
 +  };
 +
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE='Release'"
-+    "-DBUILD_EXAMPLES='OFF'"
-+  ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/kode54/dumb";
-+    description = "Module/tracker based music format parser and player library";
-+    license = licenses.free;  # Derivative of GPL
++    homepage = "http://www.sndio.org";
++    description = "Small audio and MIDI framework part of the OpenBSD project";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ chiiruno ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a2d5784d0a6..9d7ef638a6f7 100644
+index 9d7ef638a6f7..ea63882fce12 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22960,6 +22960,8 @@ in
+@@ -23367,6 +23367,8 @@ in
  
-   ekiga = callPackage ../applications/networking/instant-messengers/ekiga { };
+   sam-ba = callPackage ../tools/misc/sam-ba { };
  
-+  dumb = callPackage ../misc/dumb { };
++  sndio = callPackage ../misc/sndio { };
 +
-   emulationstation = callPackage ../misc/emulators/emulationstation {
-     stdenv = overrideCC stdenv gcc5;
-   };
+   opkg = callPackage ../tools/package-management/opkg { };
+ 
+   opkg-utils = callPackage ../tools/package-management/opkg-utils { };
