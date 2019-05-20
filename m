@@ -1,35 +1,40 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-esr-60: 60.6.3esr -> 60.7.0esr
-Date: Mon, 20 May 2019 17:22:29 +0000
-Message-ID: <61757.patch.e57d93af0ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <61757@nixpkgs.nixlore.dev>
-References: <61757@nixpkgs.nixlore.dev>
+Subject: Re: grub efi fails on latest nixos-unstable
+Date: Mon, 20 May 2019 17:24:17 +0000
+Message-ID: <61718.c494078023@nixpkgs.nixlore.dev>
+In-Reply-To: <61718@nixpkgs.nixlore.dev>
+References: <61718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61757/commits/e57d93af0ce6d06b00690beb800ab6a629944c90
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-494078023
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@TomSmeets Unfortunately its not the case. My config is the following:
+```nix
+  fileSystems."/boot/efi" =
+    { device = "/dev/disk/by-uuid/58D0-2B0F";
+      fsType = "vfat";
+      options = [ "defaults,noauto" ];
+    };
+  boot.loader.efi.efiSysMountPoint = "/boot/efi";
+  boot.loader.grub = {
+    efiSupport = true;
+    device = "nodev";
+  };
+```
+So fat partition only stores
+```
+/boot/efi
+└── EFI
+    ├── BOOT
+    │   └── BOOTX64.EFI
+    └── grub
+        └── grubx64.efi
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index ceacf0d41c60..60d677f96064 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -72,10 +72,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    ffversion = "60.6.3esr";
-+    ffversion = "60.7.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3zg75djd7mbr9alhkp7zqrky7g41apyf6ka0acv500dmpnhvn5v5i0wy9ks8v6vh7kcgw7bngf6msb7vbbps6whwdcqv3v4dqbg6yr2";
-+      sha512 = "1armp7nmzn864l42nasw0zqsp8y1zj4vhgbm99c49a435m44c8p66qrjxy6rn2haqsy76i9x5zf8ph2d014ap6g5yhidj7iymbjh5f2";
-     };
- 
-     patches = [
+3 directories, 2 files
+```
+While system partition (/boot folder) stores everything else so I never run into #23926
+It worked great for year or so until I got above issue. The latest nixos-unstable that currently works for me is bc94dcf500286495e3c478a9f9322debc94c4304 Perhaps its a time for bisect :disappointed:
