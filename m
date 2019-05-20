@@ -1,60 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.units: init at 0.07
-Date: Mon, 20 May 2019 13:32:25 +0000
-Message-ID: <61751.patch.9856c9eb9b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.stravalib: init at 0.10.2
+Date: Mon, 20 May 2019 13:32:26 +0000
+Message-ID: <61751.patch.bfb64b92005c@nixpkgs.nixlore.dev>
 In-Reply-To: <61751@nixpkgs.nixlore.dev>
 References: <61751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61751/commits/9856c9eb9b5a33e6392c21256ad996f601b146a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61751/commits/bfb64b92005c93acc96885e3a5531c1d6e249a5e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/units/default.nix          | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/units/default.nix
+ .../python-modules/stravalib/default.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stravalib/default.nix
 
-diff --git a/pkgs/development/python-modules/units/default.nix b/pkgs/development/python-modules/units/default.nix
+diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
 new file mode 100644
-index 000000000000..02a3fc940aee
+index 000000000000..e8e4eb4bf35b
 --- /dev/null
-+++ b/pkgs/development/python-modules/units/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/stravalib/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, nose
++, arrow
++, requests
++, units
++, pytz
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "units";
-+  version = "0.07";
++  pname = "stravalib";
++  version = "0.10.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "43eb3e073e1b11289df7b1c3f184b5b917ccad178b717b03933298716f200e14";
++    sha256 = "76db248b24cbd6c51cf93b475d8a8df04ec4b6c6287dca244e47f37a433276d7";
 +  };
 +
++  checkInputs = [
++    nose
++  ];
++
++  propagatedBuildInputs = [
++    arrow
++    requests
++    units
++    pytz
++    six
++  ];
++
++  # tests require network access
++  # testing strava api
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Python support for quantities with units";
-+    homepage = https://bitbucket.org/adonohue/units/;
-+    license = licenses.psfl;
++    description = "Python library for interacting with Strava v3 REST API";
++    homepage = https://github.com/hozn/stravalib;
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4deb92358f48..1e260730d52d 100644
+index 1e260730d52d..e75b62bda2a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4800,6 +4800,8 @@ in {
+@@ -4378,6 +4378,8 @@ in {
  
-   unidiff = callPackage ../development/python-modules/unidiff { };
+   statsmodels = callPackage ../development/python-modules/statsmodels { };
  
-+  units = callPackage ../development/python-modules/units { };
++  stravalib = callPackage ../development/python-modules/stravalib { };
 +
-   unittest2 = callPackage ../development/python-modules/unittest2 { };
+   streamz = callPackage ../development/python-modules/streamz { };
  
-   unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
+   structlog = callPackage ../development/python-modules/structlog { };
