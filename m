@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: encrypt swap partitions by default
-Date: Sat, 20 Apr 2019 21:14:35 +0000
-Message-ID: <18443.closed.1555794875@nixpkgs.nixlore.dev>
-In-Reply-To: <18443@nixpkgs.nixlore.dev>
-References: <18443@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox nixos guest missing 3D acceleration
+Date: Mon, 20 May 2019 16:11:44 +0000
+Message-ID: <18457.c494053014@nixpkgs.nixlore.dev>
+In-Reply-To: <18457@nixpkgs.nixlore.dev>
+References: <18457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18443
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18457#issuecomment-494053014
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should get fixed by https://github.com/NixOS/nixpkgs/pull/60985.
