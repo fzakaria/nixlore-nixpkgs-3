@@ -1,36 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: readline does not install pkgconfig files.
-Date: Mon, 20 May 2019 18:00:23 +0000
-Message-ID: <61750.c494090357@nixpkgs.nixlore.dev>
-In-Reply-To: <61750@nixpkgs.nixlore.dev>
-References: <61750@nixpkgs.nixlore.dev>
+Subject: Re: Can't install polybar with i3 support using `--arg i3Support`
+Date: Mon, 20 May 2019 18:03:54 +0000
+Message-ID: <61724.c494091495@nixpkgs.nixlore.dev>
+In-Reply-To: <61724@nixpkgs.nixlore.dev>
+References: <61724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61750#issuecomment-494090357
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61724#issuecomment-494091495
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However `readline80` does. (`readline` is `6.3p08`)
+I can't reproduce this issue, I ran
+`nix-build --arg i3Support true -A polybar`
+and then ran `result/bin/polybar -v
 ```
-❯ tree result-dev                                            ~/Code/nix/nixpkgs
-result-dev
-├── include
-│   └── readline
-│       ├── chardefs.h
-│       ├── history.h
-│       ├── keymaps.h
-│       ├── readline.h
-│       ├── rlconf.h
-│       ├── rlstdc.h
-│       ├── rltypedefs.h
-│       └── tilde.h
-├── lib
-│   └── pkgconfig
-│       └── readline.pc
-└── nix-support
-    └── propagated-build-inputs
-```
+polybar 3.3.1
 
-Perhaps that's the version you want?
++alsa -curl +i3 -mpd +network(libnl) -pulseaudio +xkeyboard
+```
+is this not what is expected?
