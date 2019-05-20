@@ -1,40 +1,55 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arandr: Stop crashing when trying to open dialog boxes
-Date: Mon, 20 May 2019 08:42:42 +0000
-Message-ID: <61738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arandr: Use wrapGAppsHook
+Date: Mon, 20 May 2019 08:42:43 +0000
+Message-ID: <61738.patch.1c3aa30c3d81@nixpkgs.nixlore.dev>
+In-Reply-To: <61738@nixpkgs.nixlore.dev>
+References: <61738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61738/commits/1c3aa30c3d812cea7127cfa4be6763c19d4b7eb3
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This stops arandr from crashing if it tries to open a dialog box.
 
-arandr crashes if you try to do anything involving a dialog box:
-https://github.com/NixOS/nixpkgs/pull/61216#issuecomment-493884859
-
-This _might_ fix it - It worked for me both before and after this change on my nix-on-ubuntu system.
-
-I cargo-culted the `$GSETTINGS_SCHEMAS_PATH` stuff from https://github.com/NixOS/nixpkgs/pull/26614/files , but I'm unsure if the icon stuff needs to come across also.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Note: the hook doesn't play nicely with gobject-introspection unless
+strictDeps = false. See NixOS#56943.
 ---
+ pkgs/tools/X11/arandr/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61738
-base-commit: e94d85737383ccbb6e221945646dce4551190e1d
+diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
+index 5baba1171571..51f2f5ec2494 100644
+--- a/pkgs/tools/X11/arandr/default.nix
++++ b/pkgs/tools/X11/arandr/default.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchurl, gobject-introspection, gtk3, xrandr, python3Packages }:
++{ stdenv, fetchurl, python3Packages
++, gobject-introspection, gsettings-desktop-schemas, gtk3
++, wrapGAppsHook, xrandr
++}:
+ 
+ let
+   inherit (python3Packages) buildPythonApplication docutils pygobject3;
+@@ -17,13 +20,13 @@ in buildPythonApplication rec {
+   # no tests
+   doCheck = false;
+ 
+-  buildInputs = [ docutils ];
+-  nativeBuildInputs = [ gobject-introspection gtk3 ];
+-  propagatedBuildInputs = [ xrandr pygobject3 ];
++  # hook for gobject-introspection doesn't like strictDeps
++  # https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
+ 
+-  makeWrapperArgs = [
+-    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
+-  ];
++  buildInputs = [ docutils gsettings-desktop-schemas gtk3 ];
++  nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
++  propagatedBuildInputs = [ xrandr pygobject3 ];
+ 
+   meta = {
+     homepage = http://christian.amsuess.com/tools/arandr/;
