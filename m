@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lutris: init at 0.5.2.1
-Date: Mon, 20 May 2019 18:12:43 +0000
-Message-ID: <61742.c494094431@nixpkgs.nixlore.dev>
-In-Reply-To: <61742@nixpkgs.nixlore.dev>
-References: <61742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] compton: 0.1_beta2.5 -> 6.2
+Date: Mon, 20 May 2019 18:22:05 +0000
+Message-ID: <61681.c494097602@nixpkgs.nixlore.dev>
+In-Reply-To: <61681@nixpkgs.nixlore.dev>
+References: <61681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742#issuecomment-494094431
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61681#issuecomment-494097602
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I don't quite remember, it may have been fixed by pulling in the python and gtk/gnome nix stuff. So, maybe not necessary anymore.
+Add an alias `compton-git = compton` to avoid breaking existing users' configs
