@@ -1,17 +1,19 @@
-From: "joseph-long" <joseph-long@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No -lgfortran when gcc and gfortran are installed
-Date: Mon, 20 May 2019 07:14:57 +0000
-Message-ID: <61736.c493865712@nixpkgs.nixlore.dev>
-In-Reply-To: <61736@nixpkgs.nixlore.dev>
-References: <61736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passff-host: 1.0.2 -> 1.2.1
+Date: Mon, 20 May 2019 07:23:26 +0000
+Message-ID: <61735.c493868046@nixpkgs.nixlore.dev>
+In-Reply-To: <61735@nixpkgs.nixlore.dev>
+References: <61735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61736#issuecomment-493865712
-X-GitHub-Login: joseph-long
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61735#issuecomment-493868046
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh well, much later (after giving up) I saw https://github.com/NixOS/nixpkgs/issues/20270. I was able to fix by requiring `pkgs.gfortran.cc` as a build input, and omitting gcc. This is pretty unintuitive, and I'm not sure how it would translate to (e.g.) NixOS `configuration.nix`.
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review for a reasonable amount of time without any failures (or marked preexisting failures as broken)
 
-Is it even possible to have this work as I'd (naively) expect it to by simply having gcc and gfortran both available at build time?
+LGTM
