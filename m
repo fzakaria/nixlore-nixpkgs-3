@@ -1,23 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: 3.9 -> 3.11
-Date: Mon, 20 May 2019 15:23:49 +0000
-Message-ID: <61745.r239569892@nixpkgs.nixlore.dev>
-In-Reply-To: <61745@nixpkgs.nixlore.dev>
-References: <61745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphene: init at 1.8.6
+Date: Mon, 20 May 2019 15:28:04 +0000
+Message-ID: <61610.c494036024@nixpkgs.nixlore.dev>
+In-Reply-To: <61610@nixpkgs.nixlore.dev>
+References: <61610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61745#pullrequestreview-239569892
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61610#issuecomment-494036024
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-
-LGTM
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+@GrahamcOfBorg build nixosTests.graphene
