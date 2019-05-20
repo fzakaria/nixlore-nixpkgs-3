@@ -1,37 +1,42 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] firefox: 66.0.5 -> 67.0,firefox-bin: 66.0.5 -> 67.0, firefox-esr-60: 60.6.3esr -> 60.7.0esr
-Date: Mon, 20 May 2019 17:22:25 +0000
-Message-ID: <61757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefox: prepare for firefox 67.0 release
+Date: Mon, 20 May 2019 17:22:26 +0000
+Message-ID: <61757.patch.7f65d06c4f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <61757@nixpkgs.nixlore.dev>
+References: <61757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61757/commits/7f65d06c4f6b3e9760926ac65a0f78c700f445b9
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updated firefox to the latest version. Writing this message using the x86_64 built for unstable.
-
-https://www.mozilla.org/en-US/firefox/67.0/releasenotes/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Firefox now requires `llvm-objdump` during the build phase. The aarch64
+patches do no longer apply. So far I am guessing that they have been
+merged. We should verify that.
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61757
-base-commit: c00a043ce2f7630e0564ba4ff3738161a9aa6349
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index c0cfcf412c5e..6e39904d27ba 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -94,7 +94,7 @@ let
+ 
+   browserPatches = [
+     ./env_var_for_system_dir.patch
+-  ] ++ lib.optionals (stdenv.isAarch64 && lib.versionAtLeast ffversion "66") [
++  ] ++ lib.optionals (stdenv.isAarch64 && lib.versionAtLeast ffversion "66" && lib.versionOlder ffversion "67") [
+     (fetchpatch {
+       url = "https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/09c7fa0dc1d87922e3b464c0fa084df1227fca79/extra/firefox/arm.patch";
+       sha256 = "1vbpih23imhv5r3g21m3m541z08n9n9j1nvmqax76bmyhn7mxp32";
+@@ -164,6 +164,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional gtk3Support wrapGAppsHook
+     ++ lib.optionals stdenv.isDarwin [ xcbuild rsync ]
+     ++ lib.optionals (lib.versionAtLeast ffversion "63.0") [ rust-cbindgen nodejs ]
++    ++ lib.optionals (lib.versionAtLeast ffversion "67.0") [ llvmPackages.llvm ] # llvm-objdump is required in version >=67.0
+     ++ extraNativeBuildInputs;
+ 
+   preConfigure = ''
