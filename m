@@ -1,55 +1,36 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/geoclue2: don't run as root
-Date: Mon, 20 May 2019 00:13:02 +0000
-Message-ID: <61729.patch.82135b6c8134@nixpkgs.nixlore.dev>
-In-Reply-To: <61729@nixpkgs.nixlore.dev>
-References: <61729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_openra:_20181215_->_20190314=E2=80=A6?=
+Date: Mon, 20 May 2019 01:25:38 +0000
+Message-ID: <61730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61729/commits/82135b6c81342f02b4c6f71cda5d0465d29a70a3
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61730
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/geoclue2.nix   | 13 +++++++++++++
- pkgs/development/libraries/geoclue/default.nix |  1 +
- 2 files changed, 14 insertions(+)
+…, openraPackages.engines.playtest: 20190106 -> 20190302, openraPackages.engines.bleed: 9c9cad1 -> 07dc2a1
 
-diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-index a16dbc04a5f7..040fe157d52d 100644
---- a/nixos/modules/services/desktops/geoclue2.nix
-+++ b/nixos/modules/services/desktops/geoclue2.nix
-@@ -188,6 +188,19 @@ in
- 
-     systemd.packages = [ package ];
- 
-+    users.users.geoclue = {
-+      isSystemUser = true;
-+      home = "/var/lib/geoclue";
-+      group = "geoclue";
-+      description = "Geoinformation service";
-+    };
-+
-+    users.groups.geoclue = {};
-+
-+    systemd.tmpfiles.rules = [
-+      "d /var/lib/geoclue 0755 geoclue geoclue"
-+    ];
-+
-     # restart geoclue service when the configuration changes
-     systemd.services."geoclue".restartTriggers = [
-       config.environment.etc."geoclue/geoclue.conf".source
-diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
-index 70319c9151f5..6a44f01d0110 100644
---- a/pkgs/development/libraries/geoclue/default.nix
-+++ b/pkgs/development/libraries/geoclue/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-     "-Ddemo-agent=${if withDemoAgent then "true" else "false"}"
-     "--sysconfdir=/etc"
-     "-Dsysconfdir_install=${placeholder "out"}/etc"
-+    "-Ddbus-srv-user=geoclue"
-   ] ++ optionals stdenv.isDarwin [
-     "-D3g-source=false"
-     "-Dcdma-source=false"
+###### Motivation for this change
+version bump requested by najibpuchong on irc
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61730
+base-commit: 971b731fc18c86569211a460ef62e1d8001799e9
