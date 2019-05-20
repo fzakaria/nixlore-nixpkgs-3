@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.stravalib: init at 0.10.2
-Date: Mon, 20 May 2019 23:01:35 +0000
-Message-ID: <61751.c494179713@nixpkgs.nixlore.dev>
-In-Reply-To: <61751@nixpkgs.nixlore.dev>
-References: <61751@nixpkgs.nixlore.dev>
+Subject: indent(1) is empty
+Date: Mon, 20 May 2019 23:14:42 +0000
+Message-ID: <61768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61751#issuecomment-494179713
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61768
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## Issue description
+
+
+
+### Steps to reproduce
+
+nix-shell -p indent --run 'man indent'
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61768
