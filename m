@@ -1,47 +1,15 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmap: fix build with new Darwin stdenv
-Date: Mon, 20 May 2019 03:29:38 +0000
-Message-ID: <61733.patch.652045176c7b@nixpkgs.nixlore.dev>
-In-Reply-To: <61733@nixpkgs.nixlore.dev>
-References: <61733@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openra:_20181215_->_20190314=E2=80=A6?=
+Date: Mon, 20 May 2019 03:44:59 +0000
+Message-ID: <61730.c493829556@nixpkgs.nixlore.dev>
+In-Reply-To: <61730@nixpkgs.nixlore.dev>
+References: <61730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61733/commits/652045176c7babafdb488aa966ae30c5b02987e5
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61730#issuecomment-493829556
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nmap/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
-index bd5930909659..3bc5758aad44 100644
---- a/pkgs/tools/security/nmap/default.nix
-+++ b/pkgs/tools/security/nmap/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libpcap, pkgconfig, openssl, lua5_3
-+{ stdenv, fetchurl, fetchpatch, libpcap, pkgconfig, openssl, lua5_3
- , graphicalSupport ? false
- , libX11 ? null
- , gtk2 ? null
-@@ -27,7 +27,17 @@ in stdenv.mkDerivation rec {
-     sha256 = "063fg8adx23l4irrh5kn57hsmi1xvjkar4vm4k6g94ppan4hcyw4";
-   };
- 
--  patches = ./zenmap.patch;
-+  patches = [ ./zenmap.patch ]
-+    ++ optionals stdenv.cc.isClang [(
-+      # Fixes a compile error due an ambiguous reference to bind(2) in
-+      # nping/EchoServer.cc, which is otherwise resolved to std::bind.
-+      # Also fixes a missing include.
-+      # https://github.com/nmap/nmap/pull/1363
-+      fetchpatch {
-+        url = "https://github.com/nmap/nmap/commit/5bbe66f1bd8cbd3718f5805139e2e8139e6849bb.diff";
-+        sha256 = "088r8ylpc9hachsxs4r17cqfa1ncyspbjvkc573lill7rk1r9m0s";
-+      }
-+    )];
- 
-   prePatch = optionalString stdenv.isDarwin ''
-     substituteInPlace libz/configure \
+There were a few commits where in the man-page make target depended on the 'default' make target, which no longer existed&mdash;you're building one of them. This issue was fixed in OpenRA/OpenRA#16511. Now, man pages need to be built with the `all` make target and installed (i.e. moved to their appropriate locations) with the `install-man-page` target. But, sadly, that won't fix all the build problems recently introduced, as now OpenRA requires the [MSBuild Mono package](https://github.com/mono/msbuild) and Mono 5.10.x or later (preferably 5.12.x or later). Not sure if NixOS presently uses Mono 5.12.x or later, probably does.
