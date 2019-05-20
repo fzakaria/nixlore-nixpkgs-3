@@ -1,27 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Package some DNS security tools
-Date: Mon, 20 May 2019 20:15:04 +0000
-Message-ID: <61714.c494134287@nixpkgs.nixlore.dev>
-In-Reply-To: <61714@nixpkgs.nixlore.dev>
-References: <61714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pstree: re-init at 2.39 (reverts #60994)
+Date: Mon, 20 May 2019 20:34:53 +0000
+Message-ID: <61763.c494140801@nixpkgs.nixlore.dev>
+In-Reply-To: <61763@nixpkgs.nixlore.dev>
+References: <61763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61714#issuecomment-494134287
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61763#issuecomment-494140801
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 61714` [1](https://github.com/Mic92/nix-review)
-
-  7 package were build:
-- dnsenum
-  - dnsrecon
-  - fierce
-  - perl528Packages.NetNetmask
-  - perl528Packages.NetWhoisIP
-  - perl528Packages.StringRandom
-  - theharvester
-
----
-I've been using all 4 tools successfully too
+Would it be reasonable to leave a note in the package acknowledging that it's abandonware but stating that we're keeping it around to support non-linux platforms?
