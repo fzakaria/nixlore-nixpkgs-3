@@ -1,36 +1,23 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 15.0.7 -> 15.0.8
-Date: Mon, 20 May 2019 13:33:01 +0000
-Message-ID: <61752.patch.c04607803e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <61752@nixpkgs.nixlore.dev>
-References: <61752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.stravalib: init at 0.10.2
+Date: Mon, 20 May 2019 13:37:43 +0000
+Message-ID: <61751.c493990943@nixpkgs.nixlore.dev>
+In-Reply-To: <61751@nixpkgs.nixlore.dev>
+References: <61751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61752/commits/c04607803e7caa79d210def21544aa4f22619941
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61751#issuecomment-493990943
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nix review passes
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 3e3bd8a46532..b62ddbf7b29a 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "nextcloud-${version}";
--  version = "15.0.7";
-+  version = "15.0.8";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "0jcxza0p1vc9dhf2mimvyy1j25nzv02srghdsp6108573yamhq9y";
-+    sha256 = "1w7jwni3iv8ixh92v6iaw9nwshjd9wvvdkwkdpcyq6crlfgmk0mp";
-   };
- 
-   installPhase = ''
+Result of `nix-review pr 61751` [1](https://github.com/Mic92/nix-review)
+
+  4 package were build:
+- python27Packages.stravalib
+  - python27Packages.units
+  - python37Packages.stravalib
+  - python37Packages.units
