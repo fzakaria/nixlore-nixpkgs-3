@@ -1,19 +1,21 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passff-host: 1.0.2 -> 1.2.1
-Date: Mon, 20 May 2019 07:23:26 +0000
-Message-ID: <61735.c493868046@nixpkgs.nixlore.dev>
-In-Reply-To: <61735@nixpkgs.nixlore.dev>
-References: <61735@nixpkgs.nixlore.dev>
+Subject: Re: No -lgfortran when gcc and gfortran are installed
+Date: Mon, 20 May 2019 07:57:53 +0000
+Message-ID: <61736.c493878658@nixpkgs.nixlore.dev>
+In-Reply-To: <61736@nixpkgs.nixlore.dev>
+References: <61736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61735#issuecomment-493868046
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61736#issuecomment-493878658
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review for a reasonable amount of time without any failures (or marked preexisting failures as broken)
-
-LGTM
+You will probably want
+```
+  nativeBuildInputs = [
+    buildPackages.gfortran
+    buildPackages.stdenv.cc
+  ];
+```
