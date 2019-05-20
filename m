@@ -1,102 +1,78 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/sylkserver: init
-Date: Mon, 20 May 2019 17:00:36 +0000
-Message-ID: <61756.patch.a1ffed80f6dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] sylkserver: init at 5.5.0
+Date: Mon, 20 May 2019 17:00:37 +0000
+Message-ID: <61756.patch.554a0b8941ac@nixpkgs.nixlore.dev>
 In-Reply-To: <61756@nixpkgs.nixlore.dev>
 References: <61756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61756/commits/a1ffed80f6dd5ec091ab13c7481a9ad6f30feba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61756/commits/554a0b8941ac4511ea1e607739cd47cbd43bb551
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  3 +-
- .../services/networking/sylkserver.nix        | 60 +++++++++++++++++++
- 2 files changed, 62 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/networking/sylkserver.nix
+ pkgs/servers/sip/sylkserver/default.nix | 39 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/sip/sylkserver/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 8c6e8766cd9c..8de7fc686f74 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -725,9 +725,10 @@
-   ./services/networking/stubby.nix
-   ./services/networking/supplicant.nix
-   ./services/networking/supybot.nix
--  ./services/networking/syncthing.nix
-+  ./services/networking/sylkserver.nix
-   ./services/networking/syncthing-relay.nix
-   ./services/networking/syncplay.nix
-+  ./services/networking/syncthing.nix
-   ./services/networking/tcpcrypt.nix
-   ./services/networking/teamspeak3.nix
-   ./services/networking/tedicross.nix
-diff --git a/nixos/modules/services/networking/sylkserver.nix b/nixos/modules/services/networking/sylkserver.nix
+diff --git a/pkgs/servers/sip/sylkserver/default.nix b/pkgs/servers/sip/sylkserver/default.nix
 new file mode 100644
-index 000000000000..55666c066c6e
+index 000000000000..ed2e8ab1f076
 --- /dev/null
-+++ b/nixos/modules/services/networking/sylkserver.nix
-@@ -0,0 +1,60 @@
-+{ config, lib, pkgs, ... }:
++++ b/pkgs/servers/sip/sylkserver/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, python2, python2Packages }:
 +
-+with lib;
++python2Packages.buildPythonApplication rec {
++  pname = "sylkserver";
++  version = "5.5.0";
 +
-+let
-+  cfg = config.services.sylkserver;
-+in
-+{
-+  options.services.sylkserver = {
-+    enable = mkEnableOption "SIP/WebRTC Application Server";
-+
-+    package = mkOption {
-+      default = pkgs.sylkserver;
-+      defaultText = "pkgs.sylkserver";
-+      type = types.package;
-+      description = "
-+        Sylk server package to use.
-+      ";
-+    };
-+
-+    configDir = mkOption {
-+      type = types.path;
-+      default = "/etc/sylkserver";
-+      description = ''
-+        Path that contains all the configuration files.
-+
-+        See <link
-+        xlink:href="https://github.com/AGProjects/sylkserver/"/>
-+        for a configuration examples.
-+      '';
-+    };
++  src = fetchFromGitHub {
++    owner = "AGProjects";
++    repo = "sylkserver";
++    rev = "release-${version}";
++    hash = "sha256-8ngqq5zxWdjFaNts/rQkC4uuc/k0umBnFwLHm/dPajo=";
 +  };
 +
-+  config = mkIf cfg.enable {
-+    systemd.services.sylkserver = {
-+      description = "Sylk server service";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "networking.target" ];
-+      serviceConfig = {
-+        DynamicUser = true;
-+        Environment = [
-+          # Disable i/o buffering on Python
-+          "PYTHONUNBUFFERED=yes"
-+          "HOME=%S/sylkserver"
-+        ];
-+        ExecStart = ''
-+          ${cfg.package}/bin/sylk-server \
-+            --no-fork \
-+            --runtime-dir=$RUNTIME_DIRECTORY \
-+            --config-dir=${cfg.configDir}
-+        '';
-+        PrivateTmp = true;
-+        Restart = "on-abnormal";
-+        RuntimeDirectory = "sylkserver";
-+        StateDirectory = "sylkserver";
-+        WorkingDirectory = "%S/sylkserver";
-+      };
-+    };
++  propagatedBuildInputs = with python2Packages; [
++    application
++    autobahn
++    eventlib
++    klein
++    lxml
++    pyopenssl
++    service-identity
++    sipsimple
++    twisted
++    typing
++  ];
++
++  meta = with stdenv.lib; {
++    description = "SIP/WebRTC Application Server";
++    longDescription = ''
++      Extensible real-time-communications application server SylkServer is a
++      SIP applications server that provides applications like echo, playback
++      and conference, as well as act as a gateway between SIP and IRC, XMPP
++      and WEBRTC.
++    '';
++    homepage = "http://sylkserver.com";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ zimbatm ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e1244f84bac..d94d2a2690ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14499,6 +14499,8 @@ in
+ 
+   svxlink = libsForQt5.callPackage ../applications/radio/svxlink { };
+ 
++  sylkserver = callPackage ../servers/sip/sylkserver { };
++
+   swiftclient = python3.pkgs.callPackage ../tools/admin/swiftclient { };
+ 
+   sword = callPackage ../development/libraries/sword { };
