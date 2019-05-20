@@ -1,35 +1,69 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pwsafe: 1.07 -> 1.08.1
-Date: Mon, 20 May 2019 21:59:17 +0000
-Message-ID: <61766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pwsafe: 1.07 -> 1.08.1
+Date: Mon, 20 May 2019 21:59:18 +0000
+Message-ID: <61766.patch.3dc84036d59f@nixpkgs.nixlore.dev>
+In-Reply-To: <61766@nixpkgs.nixlore.dev>
+References: <61766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61766/commits/3dc84036d59f1b23cef7688077fb02ce6df0330f
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
-\+ now ships 'pwsafe-cli' in addition to wx GUI
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+now ships 'pwsafe-cli' in addition to wx GUI
 ---
+ pkgs/applications/misc/pwsafe/default.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61766
-base-commit: 650a295621b27c4ebe0fa64a63fd25323e64deb3
+diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
+index 82b8f2cf8471..1ed54b05ec8c 100644
+--- a/pkgs/applications/misc/pwsafe/default.nix
++++ b/pkgs/applications/misc/pwsafe/default.nix
+@@ -6,17 +6,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pwsafe";
+-  version = "1.07";
++  version = "1.08.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "${pname}";
+-    repo = "${pname}";
++    owner = pname;
++    repo = pname;
+     rev = "${version}BETA";
+-    sha256 = "0syxmliybgvm9j6d426l7j12ryrl42azy80m66jc56fv9nkqwaya";
++    sha256 = "0x89pn056h8b4yvxbd6l3qwrghslxc7vlxnblmcmsx7xx4i041ng";
+   };
+ 
+   nativeBuildInputs = [ 
+-  	cmake gettext perl pkgconfig zip
++    cmake gettext perl pkgconfig zip
+   ];
+   buildInputs = [
+     libXext libXi libXt libXtst wxGTK31
+@@ -49,11 +49,10 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  installFlags = [ "PREFIX=$(out)" ];
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+   meta = with stdenv.lib; {
+     description = "A password database utility";
+-
+     longDescription = ''
+       Password Safe is a password database utility. Like many other
+       such products, commercial and otherwise, it stores your
+@@ -61,8 +60,7 @@ stdenv.mkDerivation rec {
+       one password (the "safe combination"), instead of all the
+       username/password combinations that you use.
+     '';
+-
+-    homepage = https://pwsafe.org/;
++    homepage = "https://pwsafe.org/";
+     maintainers = with maintainers; [ c0bw3b pjones ];
+     platforms = platforms.linux;
+     license = licenses.artistic2;
