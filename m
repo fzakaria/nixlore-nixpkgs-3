@@ -1,15 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arandr: 0.1.9 -> 0.1.10
-Date: Mon, 20 May 2019 08:43:02 +0000
-Message-ID: <61216.c493893505@nixpkgs.nixlore.dev>
-In-Reply-To: <61216@nixpkgs.nixlore.dev>
-References: <61216@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant does not work with multiple interfaces
+Date: Mon, 20 May 2019 08:59:52 +0000
+Message-ID: <61391.c493899284@nixpkgs.nixlore.dev>
+In-Reply-To: <61391@nixpkgs.nixlore.dev>
+References: <61391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61216#issuecomment-493893505
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61391#issuecomment-493899284
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @vbgl . I have tried to fix this in https://github.com/NixOS/nixpkgs/pull/61738 , are you able to test it?
+@lopsided98 we already have a module for separate configs per interface, its options are at `networking.supplicant`. For just `networking.wireless`, I think it's ok to just reuse the same config file for each interface.
