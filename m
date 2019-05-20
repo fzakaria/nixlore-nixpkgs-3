@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra: 20181215 -> 20190314 + updated other engine releases and mods
-Date: Mon, 20 May 2019 11:52:15 +0000
-Message-ID: <61394.c493954265@nixpkgs.nixlore.dev>
-In-Reply-To: <61394@nixpkgs.nixlore.dev>
-References: <61394@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant does not work with multiple interfaces
+Date: Mon, 20 May 2019 13:01:23 +0000
+Message-ID: <61391.c493977390@nixpkgs.nixlore.dev>
+In-Reply-To: <61391@nixpkgs.nixlore.dev>
+References: <61391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61394#issuecomment-493954265
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61391#issuecomment-493977390
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b you are correct. Please see https://github.com/NixOS/nixpkgs/pull/61749
+Thanks. It is quite unexpected that there are two separate modules with overlapping but slightly different features sets. It should definitely be better documented.
