@@ -1,17 +1,32 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't run flyway withouut jarDirs option
-Date: Mon, 20 May 2019 11:12:51 +0000
-Message-ID: <59687.c493942818@nixpkgs.nixlore.dev>
-In-Reply-To: <59687@nixpkgs.nixlore.dev>
-References: <59687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.loo-py: init at 2017.2
+Date: Mon, 20 May 2019 13:18:46 +0000
+Message-ID: <59657.c493983672@nixpkgs.nixlore.dev>
+In-Reply-To: <59657@nixpkgs.nixlore.dev>
+References: <59657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59687#issuecomment-493942818
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59657#issuecomment-493983672
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just hit this error as well. I reported it on: https://github.com/flyway/flyway/issues/2390
+Ready for merge passes nix-review
 
-Basically we need to change the `default.nix` for flyway so that the `jarDirs` can be set by default to the proper location of `share/flyway/jars`. And then allow the user to override if they need to. I found that if you set `-jarDirs` twice the second invocation will be used. But any wrapper override we use must then be lower precedence than the list here: https://stackoverflow.com/questions/51519491/flywaydb-multiple-config-files-for-migration-is-failing So that even environment variables and config files take precedence.
+Result of `nix-review pr 59657` [1](https://github.com/Mic92/nix-review)
+
+  13 package were build:
+- python27Packages.cgen
+  - python27Packages.genpy
+  - python27Packages.islpy
+  - python27Packages.loo-py
+  - python27Packages.pymbolic
+  - python27Packages.symengine
+  - python37Packages.cgen
+  - python37Packages.genpy
+  - python37Packages.islpy
+  - python37Packages.loo-py
+  - python37Packages.pymbolic
+  - python37Packages.symengine
+  - symengine
