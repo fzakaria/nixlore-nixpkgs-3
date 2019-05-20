@@ -1,21 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No -lgfortran when gcc and gfortran are installed
-Date: Mon, 20 May 2019 07:57:53 +0000
-Message-ID: <61736.c493878658@nixpkgs.nixlore.dev>
-In-Reply-To: <61736@nixpkgs.nixlore.dev>
-References: <61736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.34.0 -> 1.34.2, security
+Date: Mon, 20 May 2019 08:08:24 +0000
+Message-ID: <61699.merged.1558339704@nixpkgs.nixlore.dev>
+In-Reply-To: <61699@nixpkgs.nixlore.dev>
+References: <61699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61736#issuecomment-493878658
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61699
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will probably want
-```
-  nativeBuildInputs = [
-    buildPackages.gfortran
-    buildPackages.stdenv.cc
-  ];
-```
+Merged into master as 75bc4369eefab3157613ed4a46194d5035e35a48.
