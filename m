@@ -1,35 +1,61 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redhat-official-fonts: init at 2.2.0
-Date: Mon, 20 May 2019 01:52:16 +0000
-Message-ID: <61731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redhat-official-fonts: init at 2.2.0
+Date: Mon, 20 May 2019 01:52:17 +0000
+Message-ID: <61731.patch.c03630a579ac@nixpkgs.nixlore.dev>
+In-Reply-To: <61731@nixpkgs.nixlore.dev>
+References: <61731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61731/commits/c03630a579acb251bfe710d2eabbac9cab255b72
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add for use by all! :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/redhat-official/default.nix | 22 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/data/fonts/redhat-official/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61731
-base-commit: 971b731fc18c86569211a460ef62e1d8001799e9
+diff --git a/pkgs/data/fonts/redhat-official/default.nix b/pkgs/data/fonts/redhat-official/default.nix
+new file mode 100644
+index 000000000000..c05b9c69aef5
+--- /dev/null
++++ b/pkgs/data/fonts/redhat-official/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchzip }:
++
++let version = "2.2.0"; in
++fetchzip rec {
++  name = "redhat-official-${version}";
++  url = "https://github.com/RedHatOfficial/RedHatFont/archive/${version}.zip";
++
++  postFetch = ''
++    mkdir -p $out/share/fonts/opentype
++    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
++  '';
++
++  sha256 = "0yb6shgq6jrv3kq9faky66qpdbv4g580c3jl942844grwyngymyj";
++
++  meta = with lib; {
++    homepage = https://github.com/RedHatOfficial/RedHatFont;
++    description = "Red Hat's Open Source Fonts - Red Hat Display and Red Hat Text";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f89abd88584..0619b5660358 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16420,6 +16420,8 @@ in
+ 
+   qogir-theme = callPackage ../data/themes/qogir { };
+ 
++  redhat-official-fonts = callPackage ../data/fonts/redhat-official { };
++
+   route159 = callPackage ../data/fonts/route159 { };
+ 
+   sampradaya = callPackage ../data/fonts/sampradaya { };
