@@ -1,50 +1,32 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openra: 20181215 -> 20190314, openraPackages.engines.playtest: 20190106 -> 20190302, openraPackages.engines.bleed: 9c9cad1 -> 07dc2a1
-Date: Mon, 20 May 2019 01:25:39 +0000
-Message-ID: <61730.patch.8885887b254a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openra:_20181215_->_20190314=E2=80=A6?=
+Date: Mon, 20 May 2019 01:35:44 +0000
+Message-ID: <61730.c493812412@nixpkgs.nixlore.dev>
 In-Reply-To: <61730@nixpkgs.nixlore.dev>
 References: <61730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61730/commits/8885887b254aa08665186b0c7fd12cc506be4ffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61730#issuecomment-493812412
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openra/engines.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/games/openra/engines.nix b/pkgs/games/openra/engines.nix
-index 7454d32c1139..8d320033a618 100644
---- a/pkgs/games/openra/engines.nix
-+++ b/pkgs/games/openra/engines.nix
-@@ -22,20 +22,20 @@ let
- 
- in {
-   release = name: (buildUpstreamOpenRAEngine rec {
--    version = "20181215";
-+    version = "20190314";
-     rev = "${name}-${version}";
--    sha256 = "0p0izykjnz7pz02g2khp7msqa00jhjsrzk9y0g29dirmdv75qa4r";
-+    sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
-   } name);
- 
-   playtest = name: (buildUpstreamOpenRAEngine rec {
--    version = "20190106";
-+    version = "20190302";
-     rev = "${name}-${version}";
--    sha256 = "0ps9x379plrrj1hnj4fpr26lc46mzgxknv5imxi0bmrh5y4781ql";
-+    sha256 = "1vqvfk2p2lpk3m0d3rpvj34i8cmk3mfc7w4cn4llqd9zp4kk9pya";
-   } name);
- 
-   bleed = buildUpstreamOpenRAEngine {
--    version = "9c9cad1";
--    rev = "9c9cad1a15c3a34dc2a61b305e4a9a735381a5f8";
--    sha256 = "0100p7wrnnlvkmy581m0gbyg3cvi4i1w3lzx2gq91ndz1sbm8nd2";
-+    version = "07dc2a1";
-+    rev = "07dc2a1132d3ac9cb65b4533af0c6ab2b1aef8b9";
-+    sha256 = "1ryry3kz4d4rgcd3la9rc854211qaxzzj7ghmn6xkaxhkd3d3fd3";
-   };
- }
+@fusion809 @msteen @rardiol building `openraPackages.engines.bleed` fails when I build locally:
+```
+~/nixpkgs> nix-build -A openraPackages.engines.bleed
+these derivations will be built:
+  /nix/store/bmwmbb5rw0xy9l92r3qp2g8dmwr1205a-openra-bleed-07dc2a1.drv
+building '/nix/store/bmwmbb5rw0xy9l92r3qp2g8dmwr1205a-openra-bleed-07dc2a1.drv'...
+unpacking sources
+unpacking source archive /nix/store/92ab04n0wz5kfcfjmx8zp63by3c7mb7v-source
+source root is source
+patching sources
+configuring
+building
+build flags: SHELL=/nix/store/x0mlaj4z4ciycaycfwc36l1932mwywfj-bash-4.4-p23/bin/bash prefix=\$\(out\) DEBUG=false default man-page
+make: *** No rule to make target 'default'.  Stop.
+builder for '/nix/store/bmwmbb5rw0xy9l92r3qp2g8dmwr1205a-openra-bleed-07dc2a1.drv' failed with exit code 2
+error: build of '/nix/store/bmwmbb5rw0xy9l92r3qp2g8dmwr1205a-openra-bleed-07dc2a1.drv' failed
+```
+Any thoughts?
