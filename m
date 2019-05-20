@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/96] Staging next
-Date: Mon, 20 May 2019 23:31:11 +0000
-Message-ID: <61657.c494185549@nixpkgs.nixlore.dev>
-In-Reply-To: <61657@nixpkgs.nixlore.dev>
-References: <61657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: 2.2.1 -> 2.4.3
+Date: Mon, 20 May 2019 23:38:51 +0000
+Message-ID: <61711.r239768078@nixpkgs.nixlore.dev>
+In-Reply-To: <61711@nixpkgs.nixlore.dev>
+References: <61711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657#issuecomment-494185549
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61711#pullrequestreview-239768078
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh For the failing things for the docs in `libpsl`; it appears that they never were installed  even before this so I guess nobody will miss disabling them :smile:
+Approved.
+
+Builds, runs on Ubuntu. No reverse dependencies.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
