@@ -1,33 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Juanjo Presa" <juanjop@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: add sonos component dependencies
-Date: Mon, 20 May 2019 11:18:58 +0000
-Message-ID: <61748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add juaningan
+Date: Mon, 20 May 2019 11:18:59 +0000
+Message-ID: <61748.patch.1a046e14a009@nixpkgs.nixlore.dev>
+In-Reply-To: <61748@nixpkgs.nixlore.dev>
+References: <61748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61748/commits/1a046e14a009fb3bca1f56f58d4bc82325165d49
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61748
-base-commit: 2256b5674838a7c6276fb660df7862998a4b92fe
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cd264bd5a777..9161dd04ae1e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2445,6 +2445,11 @@
+     github = "jtojnar";
+     name = "Jan Tojnar";
+   };
++  juaningan = {
++    email = "juaningan@gmail.com";
++    github = "juaningan";
++    name = "Juan Rodal";
++  };
+   juliendehos = {
+     email = "dehos@lisic.univ-littoral.fr";
+     github = "juliendehos";
