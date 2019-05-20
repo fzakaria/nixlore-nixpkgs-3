@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-fish: init at 6
-Date: Mon, 20 May 2019 17:17:48 +0000
-Message-ID: <42458.closed.1558372668@nixpkgs.nixlore.dev>
-In-Reply-To: <42458@nixpkgs.nixlore.dev>
-References: <42458@nixpkgs.nixlore.dev>
+Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
+Date: Mon, 20 May 2019 20:19:58 +0000
+Message-ID: <42117.c494135845@nixpkgs.nixlore.dev>
+In-Reply-To: <42117@nixpkgs.nixlore.dev>
+References: <42117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42458
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-494135845
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Pinging this: I'm trying to use `exim` from a Rails app run under systemd, and I trigger this same assertion.
