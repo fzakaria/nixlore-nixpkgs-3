@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openra:_20181215_->_20190314=E2=80=A6?=
-Date: Mon, 20 May 2019 10:25:12 +0000
-Message-ID: <61730.closed.1558347912@nixpkgs.nixlore.dev>
-In-Reply-To: <61730@nixpkgs.nixlore.dev>
-References: <61730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.3.2 -> 0.99.4
+Date: Mon, 20 May 2019 10:27:16 +0000
+Message-ID: <61721.c493929099@nixpkgs.nixlore.dev>
+In-Reply-To: <61721@nixpkgs.nixlore.dev>
+References: <61721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61730
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61721#issuecomment-493929099
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I agree, we can continue jumping some version that don't include a security issues.
+That means `0.99.4` would not go into 19.03 but `0.99.4.1` might need to be backported, thus jumping 0.99.4.
