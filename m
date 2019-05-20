@@ -1,33 +1,67 @@
-From: "ecoughlan" <ecoughlan@users.noreply.github.com>
+From: "Eamonn Coughlan" <eamonn+nix@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-xhtml2pdf: init at 0.2.3
-Date: Mon, 20 May 2019 17:24:43 +0000
-Message-ID: <61758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-xhtml2pdf: init at 0.2.3
+Date: Mon, 20 May 2019 17:24:44 +0000
+Message-ID: <61758.patch.344bdc8cee45@nixpkgs.nixlore.dev>
+In-Reply-To: <61758@nixpkgs.nixlore.dev>
+References: <61758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61758/commits/344bdc8cee4594afd96bc7e0ada3e5de3e20d15f
 X-GitHub-Login: ecoughlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xhtml2pdf/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xhtml2pdf/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61758
-base-commit: c00a043ce2f7630e0564ba4ff3738161a9aa6349
+diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
+new file mode 100644
+index 000000000000..d5a666856464
+--- /dev/null
++++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pillow
++, html5lib
++, pypdf2
++, reportlab
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "xhtml2pdf";
++  version = "0.2.3";
++
++  propagatedBuildInputs = [pillow html5lib pypdf2 reportlab six];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "10kg8cmn7zgql2lb6cfmqj94sa0jkraksv3lc4kvpn58sxw7x8w6";
++  };
++
++  meta = with stdenv.lib; {
++    description = "A PDF generator using HTML and CSS";
++    homepage = https://github.com/xhtml2pdf/xhtml2pdf;
++    license = licenses.asl20;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fde30019bc94..ee359d21fdae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5165,6 +5165,8 @@ in {
+     xgboost = pkgs.xgboost;
+   };
+ 
++  xhtml2pdf = callPackage ../development/python-modules/xhtml2pdf { };
++
+   xkcdpass = callPackage ../development/python-modules/xkcdpass { };
+ 
+   xlsx2csv = callPackage ../development/python-modules/xlsx2csv { };
