@@ -1,36 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openraPackages.engines.bleed: fix hash
-Date: Mon, 20 May 2019 11:51:56 +0000
-Message-ID: <61749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openraPackages.engines.bleed: fix hash
+Date: Mon, 20 May 2019 11:51:57 +0000
+Message-ID: <61749.patch.92ba38dbb320@nixpkgs.nixlore.dev>
+In-Reply-To: <61749@nixpkgs.nixlore.dev>
+References: <61749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61749/commits/92ba38dbb320dc5acb74fc71c2a0f630f678c764
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/61394#issuecomment-493948737
-
-cc @msteen
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/openra/engines.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61749
-base-commit: e94d85737383ccbb6e221945646dce4551190e1d
+diff --git a/pkgs/games/openra/engines.nix b/pkgs/games/openra/engines.nix
+index a6eb363dcb7d..2bdbce6d939d 100644
+--- a/pkgs/games/openra/engines.nix
++++ b/pkgs/games/openra/engines.nix
+@@ -36,6 +36,6 @@ in {
+   bleed = buildUpstreamOpenRAEngine {
+     version = "8ee1102";
+     rev = "8ee11028d72cde7556b31d45f556b40be65b4b70";
+-    sha256 = "19fjzwgmfdf832c6b1x885kaiyck03kpiba0qpsxvps04i7b3vj4";
++    sha256 = "0f1fpf37ms8d7fhlh3rjzsxsk9w23iyi3phs2i7g561292d5rk3l";
+   };
+ }
