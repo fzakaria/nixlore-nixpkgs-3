@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.macropy: init at 1.10b2
-Date: Mon, 20 May 2019 13:08:18 +0000
-Message-ID: <61094.c493979909@nixpkgs.nixlore.dev>
-In-Reply-To: <61094@nixpkgs.nixlore.dev>
-References: <61094@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant does not work with multiple interfaces
+Date: Mon, 20 May 2019 14:05:17 +0000
+Message-ID: <61391.c494001784@nixpkgs.nixlore.dev>
+In-Reply-To: <61391@nixpkgs.nixlore.dev>
+References: <61391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61094#issuecomment-493979909
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61391#issuecomment-494001784
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @costrouc
+They should be merged, introducing `networking.supplicant` was a mistake in my opinion.
