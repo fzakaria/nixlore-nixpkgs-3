@@ -1,24 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: fixing generation of mathcomp extra packages
-Date: Mon, 20 May 2019 13:08:44 +0000
-Message-ID: <61747.c493980061@nixpkgs.nixlore.dev>
-In-Reply-To: <61747@nixpkgs.nixlore.dev>
-References: <61747@nixpkgs.nixlore.dev>
+Subject: Re: ghcjs tests not running because the compiler version check is nonsensical
+Date: Mon, 20 May 2019 13:25:32 +0000
+Message-ID: <61710.c493986213@nixpkgs.nixlore.dev>
+In-Reply-To: <61710@nixpkgs.nixlore.dev>
+References: <61710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61747#issuecomment-493980061
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61710#issuecomment-493986213
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evaluation is still broken:
+@peti Ah, I thought you might know because of https://github.com/NixOS/nixpkgs/commit/a1b6c5f5d6f22088dc017552c94d133128059ad8, but I see that was just a revert.
 
-> nix-build -A coqPackages_8_5 --show-trace
-error: while evaluating the attribute 'coqPackages_8_5' at …/nixpkgs/pkgs/top-level/coq-packages.nix:114:3:
-while evaluating 'mkCoqPackages' at …/nixpkgs/pkgs/top-level/coq-packages.nix:88:19, called from …/nixpkgs/pkgs/top-level/coq-packages.nix:114:21:
-while evaluating 'filterCoqPackages' at …/nixpkgs/pkgs/top-level/coq-packages.nix:65:28, called from …/nixpkgs/pkgs/top-level/coq-packages.nix:91:10:
-while evaluating anonymous function at …/nixpkgs/pkgs/top-level/coq-packages.nix:67:22, called from …/nixpkgs/pkgs/top-level/coq-packages.nix:67:7:
-while evaluating 'optional' at …/nixpkgs/lib/lists.nix:241:20, called from …/nixpkgs/pkgs/top-level/coq-packages.nix:70:9:
-while evaluating the attribute 'mathcomp-analysis' at …/nixpkgs/pkgs/top-level/coq-packages.nix:46:78:
-attribute 'mathcomp-analysis' missing, at …/nixpkgs/pkgs/top-level/coq-packages.nix:6:45
+Maybe @basvandijk knows from https://github.com/NixOS/nixpkgs/commit/1c656d2f351275b1d620ad43355430078c0ab37a?
