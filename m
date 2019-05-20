@@ -1,34 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: use Fedora's PulseAudio configuration
-Date: Mon, 20 May 2019 14:44:28 +0000
-Message-ID: <61746.c494017759@nixpkgs.nixlore.dev>
-In-Reply-To: <61746@nixpkgs.nixlore.dev>
-References: <61746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.accupy: init at 0.1.4
+Date: Mon, 20 May 2019 14:57:04 +0000
+Message-ID: <61753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61746#issuecomment-494017759
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61753
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could put this to the wiki but I'm still in favor of fixing this by default for our users; why not fix upstream now and drop the fix later when we have something proper in place? I just don't see any serious disadvantages given even Debian a11y team didn't seem to have big objections. Generally fixing upstream bugs and stacking additional patches is what distros do, provided they also report it upstream.
+###### Motivation for this change
 
-On May 20, 2019 3:48:49 PM GMT+03:00, worldofpeace <notifications@github.com> wrote:
->Latest traction to fix this issue upstream appears to be
->https://gitlab.freedesktop.org/pulseaudio/pulseaudio/merge_requests/10
->from gazing at that debian bug thread. Though that does nothing for the
->networking issue.
->
->It seems arch users use
->https://aur.archlinux.org/packages/pulseaudio-bluetooth-a2dp-gdm-fix/
->so perhaps if we want to have this we can put it in the wiki adapted so
->it's trivial to get working in NixOS?
->
->--
->You are receiving this because you authored the thread.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/61746#issuecomment-493972894
+Heard a great talk at pycon about accurate floating point math wanted to play with package.
 
---
-Nikolay.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61753
+base-commit: 5711eb56926181c70c54a643fd2557512fb42def
