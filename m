@@ -1,33 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] firefox: prepare for firefox 67.0 release
-Date: Mon, 20 May 2019 21:09:45 +0000
-Message-ID: <61765.patch.11ba7bd328ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] firefox: 66.0.5 -> 67.0
+Date: Mon, 20 May 2019 21:09:46 +0000
+Message-ID: <61765.patch.a67b519e55e1@nixpkgs.nixlore.dev>
 In-Reply-To: <61765@nixpkgs.nixlore.dev>
 References: <61765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61765/commits/11ba7bd328eea80851c617bbedd3a247c4c712de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61765/commits/a67b519e55e1ddcd720bb36e95bc8a619ca9fa15
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox now requires `llvm-objdump` during the build phase.
-
-(cherry picked from commit 7f65d06c4f6b3e9760926ac65a0f78c700f445b9)
+(cherry picked from commit f353c0e95873927345b0298b7cc949cc9234cf27)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 15de1a763d90..9262b755f35b 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -158,6 +158,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional gtk3Support wrapGAppsHook
-     ++ lib.optionals stdenv.isDarwin [ xcbuild rsync ]
-     ++ lib.optionals (lib.versionAtLeast ffversion "63.0") [ rust-cbindgen nodejs ]
-+    ++ lib.optionals (lib.versionAtLeast ffversion "67.0") [ llvmPackages.llvm ] # llvm-objdump is required in version >=67.0
-     ++ extraNativeBuildInputs;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index f6eb4a668e85..99615649e9b2 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -10,10 +10,10 @@ rec {
  
-   preConfigure = ''
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "66.0.5";
++    ffversion = "67.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "18bcpbwzhc2fi6cqhxhh6jiw5akhzr7qqs6s8irjbvh7q8f3z2n046vrlvpblhbkc2kv1n0s14n49yzv432adqwa9qi8d57jnxyfqkf";
++      sha512 = "0lwljfcbb1avnlafyrw5z08l3wxixfk6nv91blp6sc45mvsk89l77ckfyay7jy4v6c84q4a9h0wbh2mnx0r1xm3fhy9lshlm1n0s051";
+     };
+ 
+     patches = [
