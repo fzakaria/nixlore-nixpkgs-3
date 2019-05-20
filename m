@@ -1,76 +1,36 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] criu: 3.9 -> 3.11
-Date: Mon, 20 May 2019 10:44:11 +0000
-Message-ID: <61745.patch.0e61cff58d46@nixpkgs.nixlore.dev>
-In-Reply-To: <61745@nixpkgs.nixlore.dev>
-References: <61745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gdm: use Fedora's PulseAudio configuration
+Date: Mon, 20 May 2019 10:50:03 +0000
+Message-ID: <61746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61745/commits/0e61cff58d4623f3bed6f4d340b475a8f326cf15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61746
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/criu/default.nix | 27 +++++++++++++++----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+This is needed to avoid GDM PulseAudio instance acting as a network
+source/sink which is most certainly don't wanted.
 
-diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
-index 832167b6f26a..aa08160871e0 100644
---- a/pkgs/os-specific/linux/criu/default.nix
-+++ b/pkgs/os-specific/linux/criu/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, fetchurl, protobuf, protobufc, asciidoc
-+{ stdenv, lib, fetchurl, protobuf, protobufc, asciidoc, iptables
- , xmlto, docbook_xsl, libpaper, libnl, libcap, libnet, pkgconfig
--, python }:
-+, which, python, makeWrapper, docbook_xml_dtd_45 }:
- 
- stdenv.mkDerivation rec {
-   name    = "criu-${version}";
--  version = "3.9";
-+  version = "3.11";
- 
-   src = fetchurl {
-     url    = "https://download.openvz.org/criu/${name}.tar.bz2";
--    sha256 = "0l71lmklr42pc2bj37pkp7y8va8bx42n9f6i4q4idsx4wrdd75fx";
-+    sha256 = "03nimyn3wy5mlw30gq7bvlzvvprqjv8f25240yj5arzlld8mhsw8";
-   };
- 
-   enableParallelBuilding = true;
--  nativeBuildInputs = [ pkgconfig docbook_xsl ];
--  buildInputs = [ protobuf protobufc asciidoc xmlto libpaper libnl libcap libnet python ];
-+  nativeBuildInputs = [ pkgconfig docbook_xsl which makeWrapper docbook_xml_dtd_45 ];
-+  buildInputs = [ protobuf protobufc asciidoc xmlto libpaper libnl libcap libnet python iptables ];
- 
-   postPatch = ''
-     substituteInPlace ./Documentation/Makefile --replace "2>/dev/null" ""
-@@ -23,17 +23,22 @@ stdenv.mkDerivation rec {
-     ln -sf ${protobuf}/include/google/protobuf/descriptor.proto ./images/google/protobuf/descriptor.proto
-   '';
- 
--  buildPhase = "make PREFIX=$out";
-+  makeFlags = [ "PREFIX=$(out)" "ASCIIDOC=${asciidoc}/bin/asciidoc" "XMLTO=${xmlto}/bin/xmlto" ];
- 
--  makeFlags = "PREFIX=$(out)";
-+  outputs = [ "out" "dev" "man" ];
-+
-+  preBuild = ''
-+    # No idea why but configure scripts break otherwise.
-+    export SHELL=""
-+  '';
- 
-   hardeningDisable = [ "stackprotector" "fortify" ];
-   # dropping fortify here as well as package uses it by default:
-   # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
- 
--  installPhase = ''
--    mkdir -p $out/etc/logrotate.d
--    make install PREFIX=$out LIBDIR=$out/lib ASCIIDOC=${asciidoc}/bin/asciidoc XMLTO=${xmlto}/bin/xmlto
-+  postFixup = ''
-+    wrapProgram $out/bin/criu \
-+      --prefix PATH : ${lib.makeBinPath [ iptables ]}
-   '';
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61746
+base-commit: 1e9b1818f6ba577471aa28f112dc2582f6f4f7fb
