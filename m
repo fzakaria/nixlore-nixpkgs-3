@@ -1,52 +1,48 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lbdb: fix build
-Date: Tue, 21 May 2019 08:24:24 +0000
-Message-ID: <61795.patch.ffbea964ad8e@nixpkgs.nixlore.dev>
-In-Reply-To: <61795@nixpkgs.nixlore.dev>
-References: <61795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 0.92.2 -> 0.93.2
+Date: Tue, 21 May 2019 08:26:20 +0000
+Message-ID: <61754.c494292600@nixpkgs.nixlore.dev>
+In-Reply-To: <61754@nixpkgs.nixlore.dev>
+References: <61754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61795/commits/ffbea964ad8eb9899976dbc449893935cd2020b3
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61754#issuecomment-494292600
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lbdb/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+~It seems the asynctest bump leads to one `mitmproxy` check failing:~
 
-diff --git a/pkgs/tools/misc/lbdb/default.nix b/pkgs/tools/misc/lbdb/default.nix
-index a00da33d8c91..e48d6354eb53 100644
---- a/pkgs/tools/misc/lbdb/default.nix
-+++ b/pkgs/tools/misc/lbdb/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, perl, perlPackages, finger_bsd, makeWrapper
-+{ stdenv, fetchurl, fetchpatch, perl, perlPackages, finger_bsd, makeWrapper
- , abook ? null
- , gnupg ? null
- , goobook ? null
-@@ -32,7 +32,14 @@ stdenv.mkDerivation {
-     ++ optional   (khard != null) "--with-khard"
-     ++ optional      (mu != null) "--with-mu";
- 
--  patches = [ ./add-methods-to-rc.patch ];
-+  patches = [ ./add-methods-to-rc.patch
-+    # fix undefined exec_prefix. Remove with the next release
-+    (fetchpatch {
-+      url = "https://github.com/RolandRosenfeld/lbdb/commit/60b7bae255011f59212d96adfbded459d6a27129.patch";
-+      sha256 = "129zg086glmlalrg395jq8ljcp787dl3rxjf9v7apsd8mqfdkl2v";
-+      excludes = [ "debian/changelog" ];
-+    })
-+  ];
-   postFixup = "wrapProgram $out/lib/mutt_ldap_query --prefix PERL5LIB : "
-     + "${AuthenSASL}/${perl.libPrefix}"
-     + ":${ConvertASN1}/${perl.libPrefix}"
-@@ -43,6 +50,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl2;
-     platforms = platforms.all;
-     description = "The Little Brother's Database";
--    maintainers = [ maintainers.kaiha ];
-+    maintainers = [ maintainers.kaiha maintainers.bfortz ];
-   };
- }
+Result of `nix-review pr 61754`
+
+  1 package failed to build:
+- mitmproxy
+
+  7 package were build:
+- home-assistant
+  - home-assistant-cli
+  - python37Packages.aioresponses
+  - python37Packages.asynctest
+  - python37Packages.pyatv
+  - python37Packages.pyhomematic
+  - python37Packages.zeep
+
+---
+The failing test trace:
+```log
+__________ TestTermLog.test_output[None-expected_out0-expected_err0] ___________
+
+self = <test.mitmproxy.addons.test_termlog.TestTermLog object at 0x7fffeb8d4940>
+outfile = None, expected_out = ['one', 'three'], expected_err = ['four']
+capfd = <_pytest.capture.CaptureFixture object at 0x7fffeb8cc5c0>
+
+    @pytest.mark.usefixtures('capfd')
+    @pytest.mark.parametrize('outfile, expected_out, expected_err', [
+        (None, ['one', 'three'], ['four']),
+        (sys.stdout, ['one', 'three', 'four'], []),
+        (sys.stderr, [], ['one', 'three', 'four']),
+    ])
+    def test_output(self, outfile, expected_out, expected_err, capfd):
+    # ...
+```
