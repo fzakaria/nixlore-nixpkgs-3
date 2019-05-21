@@ -1,39 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.applicationinsights: init at 0.11.9
-Date: Tue, 21 May 2019 01:53:15 +0000
-Message-ID: <61778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jonringer
+Date: Tue, 21 May 2019 01:53:16 +0000
+Message-ID: <61778.patch.2c9cde88b88c@nixpkgs.nixlore.dev>
+In-Reply-To: <61778@nixpkgs.nixlore.dev>
+References: <61778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61778/commits/2c9cde88b88c690cd485e5d5f4b57931b4a3a514
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add more azure support to Nix.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-```
-nix path-info -Sh /nix/store/ib84i5id755i296v65faczaf77s02izj-python3.6-applicationinsights-0.11.9
-/nix/store/ib84i5id755i296v65faczaf77s02izj-python3.6-applicationinsights-0.11.9          95.4M
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61778
-base-commit: afd8f69d945e26e499a894dc10fe44a3c4d0a42c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7f8fb9bad2f2..6632709fddb6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2451,6 +2451,11 @@
+     github = "joncojonathan";
+     name = "Jonathan Haddock";
+   };
++  jonringer = {
++    name = "Jon Ringer";
++    email = "jonringer117@gmail.com";
++    github = "jonringer";
++  };
+   jorsn = {
+     name = "Johannes Rosenberger";
+     email = "johannes@jorsn.eu";
