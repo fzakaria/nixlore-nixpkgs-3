@@ -1,30 +1,24 @@
-From: "soner.cirit" <sonercirit@gmail.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs-slim_latest: init at v12
-Date: Tue, 21 May 2019 22:09:43 +0000
-Message-ID: <61838.patch.4f0a2d5db816@nixpkgs.nixlore.dev>
-In-Reply-To: <61838@nixpkgs.nixlore.dev>
-References: <61838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adds nodejs_latest packages
+Date: Tue, 21 May 2019 22:27:05 +0000
+Message-ID: <61838.rc286249020@nixpkgs.nixlore.dev>
+In-Reply-To: <61838.patch.4f0a2d5db816@nixpkgs.nixlore.dev>
+References: <61838@nixpkgs.nixlore.dev> <61838.patch.4f0a2d5db816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61838/commits/4f0a2d5db816d754e98c75e7f64e20fa9fff8319
-X-GitHub-Login: sonercirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61838#discussion_r286249020
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4184,6 +4184,13 @@ in
+>      enableNpm = false;
+>      openssl = openssl_1_1;
+>    };
+> +  nodejs-latest = callPackage ../development/web/nodejs/v12.nix {
+> +    openssl = openssl_1_1;
+> +  };
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9ff4badcb8c..6f1342e86001 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4187,6 +4187,7 @@ in
- 
-   # Update this when adding the newest nodejs major version!
-   nodejs_latest = nodejs-12_x;
-+  nodejs-slim_latest = nodejs-slim-12_x;
- 
-   nodePackages_10_x = dontRecurseIntoAttrs (callPackage ../development/node-packages/default-v10.nix {
-     nodejs = pkgs.nodejs-10_x;
+Would probably be neater to do this as in https://github.com/NixOS/nixpkgs/blob/86bd1d6dedb271f59e9ef42fa8da2ad2521aab0d/pkgs/top-level/all-packages.nix#L15428
