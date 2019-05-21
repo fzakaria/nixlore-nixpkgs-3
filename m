@@ -1,15 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cd-hit: init at 4.8.1
-Date: Tue, 21 May 2019 07:38:57 +0000
-Message-ID: <58362.c494276563@nixpkgs.nixlore.dev>
-In-Reply-To: <58362@nixpkgs.nixlore.dev>
-References: <58362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libfido2: init at 1.1.0 (and libcor dep)
+Date: Tue, 21 May 2019 08:25:52 +0000
+Message-ID: <58543.merged.1558427152@nixpkgs.nixlore.dev>
+In-Reply-To: <58543@nixpkgs.nixlore.dev>
+References: <58543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58362#issuecomment-494276563
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58543
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pong @globin , sorry, I had some personal contingencies, so a bit late with almost every lines of my TODO list ;-)
+Merged into master as 3c3085bb7104c6c4f955caeaa82fd45a51a5c98c.
