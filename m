@@ -1,37 +1,51 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wanger" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: made module more NixOps friendly
-Date: Tue, 21 May 2019 20:30:37 +0000
-Message-ID: <61833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: made module more NixOps friendly
+Date: Tue, 21 May 2019 20:30:38 +0000
+Message-ID: <61833.patch.a1987c0e0339@nixpkgs.nixlore.dev>
+In-Reply-To: <61833@nixpkgs.nixlore.dev>
+References: <61833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61833/commits/a1987c0e0339fa74539b57dce6353d04345a7737
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The new syncthing module is great, but there is room for improvements for people who use NixOps for example.
-
-Now you can configure *ALL* folders shared across *ALL* your machines in one place, and selectively enable folders on each machine by setting the path or the device parameter.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/syncthing.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61833
-base-commit: d35692126f384536963df9cc99bd7fff5ae08a10
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 89dae7bb3f86..d495703fc539 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -18,7 +18,10 @@ let
+     fsWatcherEnabled = folder.watch;
+     fsWatcherDelayS = folder.watchDelay;
+     ignorePerms = folder.ignorePerms;
+-  }) cfg.declarative.folders;
++  }) (filterAttrs (
++    _: folder:
++    folder.enable
++  ) cfg.declarative.folders);
+ 
+   # get the api key by parsing the config.xml
+   getApiKey = pkgs.writers.writeDash "getAPIKey" ''
+@@ -169,6 +172,16 @@ in {
+           type = types.attrsOf (types.submodule ({ config, ... }: {
+             options = {
+ 
++              enable = mkOption {
++                type = types.bool;
++                default = true;
++                description = ''
++                  share this folder.
++                  This option is useful when you want to define all folders
++                  in one place, but not every machine should share all folders.
++                '';
++              };
++
+               path = mkOption {
+                 type = types.str;
+                 default = config._module.args.name;
