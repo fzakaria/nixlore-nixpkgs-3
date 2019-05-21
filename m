@@ -1,22 +1,35 @@
-From: "cizra" <cizra@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdm: init at 2.07
-Date: Tue, 21 May 2019 20:17:23 +0000
-Message-ID: <61764.c494542097@nixpkgs.nixlore.dev>
-In-Reply-To: <61764@nixpkgs.nixlore.dev>
-References: <61764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.earley: 1.0.2 -> 2.0.0
+Date: Tue, 21 May 2019 20:20:54 +0000
+Message-ID: <61832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61764#issuecomment-494542097
-X-GitHub-Login: cizra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61832
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus 
+###### Motivation for this change
 
-The Dark Mod was originally released as a total conversion modification for Doom 3, but with the release of version 2.0 it became completely standalone on the id Tech 4 game engine. The game's source code is licensed under the GNU General Public License 3 and all other non-software components are under Creative Commons BY-NC-SA.[3]
+Major update.
 
-https://en.wikipedia.org/wiki/The_Dark_Mod
-https://svn.thedarkmod.com/publicsvn/darkmod_src/trunk/LICENSE.txt
+###### Things done
 
-The package only contains code. Game assets get downloaded by the user with `tdm_update`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61832
+base-commit: 760a5bf813edd221948fdbdc625091c4ee89fd62
