@@ -1,63 +1,31 @@
-From: "Markus Schneider" <mschneider@linkdot.org>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] leftwm: enable service
-Date: Tue, 21 May 2019 15:46:50 +0000
-Message-ID: <61809.patch.1776429043e4@nixpkgs.nixlore.dev>
-In-Reply-To: <61809@nixpkgs.nixlore.dev>
-References: <61809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liburing: 1.0.0pre92 -> 1.0.0pre116
+Date: Tue, 21 May 2019 15:47:46 +0000
+Message-ID: <61810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61809/commits/1776429043e43a66402b8da26c498e0a931c4702
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61810
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/window-managers/default.nix  |  1 +
- .../services/x11/window-managers/leftwm.nix   | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/leftwm.nix
+Notably, this includes non-x86 platform support, eventfd registration
+for completion events, "drained" events that must have all outstanding
+prior events/further events drained (e.g. for fsync), and linked CQEs
+that can express completion ordering dependencies.
 
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index 06c59342b45a..2a1f22fa9a4c 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -19,6 +19,7 @@ in
-     ./herbstluftwm.nix
-     ./i3.nix
-     ./jwm.nix
-+    ./leftwm.nix
-     ./metacity.nix
-     ./mwm.nix
-     ./openbox.nix
-diff --git a/nixos/modules/services/x11/window-managers/leftwm.nix b/nixos/modules/services/x11/window-managers/leftwm.nix
-new file mode 100644
-index 000000000000..3ef40df95df2
---- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/leftwm.nix
-@@ -0,0 +1,25 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.xserver.windowManager.leftwm;
-+in
-+{
-+  ###### interface
-+  options = {
-+    services.xserver.windowManager.leftwm.enable = mkEnableOption "leftwm";
-+  };
-+
-+  ###### implementation
-+  config = mkIf cfg.enable {
-+    services.xserver.windowManager.session = singleton {
-+      name = "leftwm";
-+      start = ''
-+        ${pkgs.leftwm}/bin/leftwm &
-+        waitPID=$!
-+      '';
-+    };
-+    environment.systemPackages = [ pkgs.leftwm ];
-+  };
-+}
+Most of these require 5.2-rc1, and linked CQEs require custom patches
+from Jens' linux-block tree (that didn't hit the 5.2 merge window,
+apparently.)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61810
+base-commit: 852c142c82eeb50205c55b300b28a070d7ba792a
