@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Carton: init at 1.0.34
-Date: Mon, 20 May 2019 22:33:23 +0000
-Message-ID: <60702.c494173901@nixpkgs.nixlore.dev>
-In-Reply-To: <60702@nixpkgs.nixlore.dev>
-References: <60702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: add support for memtest86 EFI app
+Date: Tue, 21 May 2019 02:34:54 +0000
+Message-ID: <61036.rc285831764@nixpkgs.nixlore.dev>
+In-Reply-To: <61036.rc281278908@nixpkgs.nixlore.dev>
+References: <61036@nixpkgs.nixlore.dev> <61036.rc281278908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60702#issuecomment-494173901
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61036#discussion_r285831764
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thanks @volth! I'll just wait till it hits master first. Please notify @rissson when it's ready so we can rebase and merge.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -86,6 +88,19 @@ in {
+> [...]
+> +    memtest86 = {
+> +      enable = mkOption {
+> +        default = false;
+> +        type = types.bool;
+> +        description = ''
+> +          Make MemTest86 available from the systemd-boot menu. MemTest86 is a
+> +          program for testing memory.  MemTest86 is a non-open-source program, so
+> +          this requires <literal>allowUnfree</literal> to be set to
+
+In commit d88d675, I changed `non-open-source` to `unfree`.
