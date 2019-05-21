@@ -1,24 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
-Date: Tue, 21 May 2019 12:55:26 +0000
-Message-ID: <60682.rc286008420@nixpkgs.nixlore.dev>
-In-Reply-To: <60682.patch.207edba3d923@nixpkgs.nixlore.dev>
-References: <60682@nixpkgs.nixlore.dev> <60682.patch.207edba3d923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
+Date: Tue, 21 May 2019 15:17:44 +0000
+Message-ID: <60985.rc286082442@nixpkgs.nixlore.dev>
+In-Reply-To: <60985.rc285964924@nixpkgs.nixlore.dev>
+References: <60985@nixpkgs.nixlore.dev> <60985.rc285964924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#discussion_r286008420
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#discussion_r286082442
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-user-notes.xml b/doc/package-specific-user-notes.xml
-> @@ -0,0 +1,468 @@
-> +<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="package-specific-user-notes">
-> + <title>Package-specific usage notes</title>
-> + <para>
-> +         This chapters includes some notes
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -80,6 +81,16 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  # Set RUNPATH so that libcuda and libnvrtc in /run/opengl-driver(-32)/lib can be
+> +  # found. See the explanation in libglvnd.
+> +  postFixup = optionalString cudaSupport ''
+> +    for program in $out/bin/blender $out/bin/.blender-wrapped; do
+> +      isELF "$program" || continue
+> +      origRpath=$(patchelf --print-rpath "$program")
+> +      patchelf --set-rpath "$origRpath:${libGL_driver.driverLink}/lib" "$program"
 
-```suggestion
-         These chapters includes some notes
-```
+There is only one libGL that can be linked to, that is the one from `libglvnd`. Neither the `mesa_drivers` nor `nvidia-x11` provide a libGL that can be linked to, only `libGL_vendor` that is dlopen-ed from `libglvnd`. I do not see any case where this RPATH adjustment would need to override some default library. Adding the RPATH at the end should reduce the performance impact to normal library loading.
