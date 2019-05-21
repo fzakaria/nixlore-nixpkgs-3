@@ -1,57 +1,74 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.midiutil: init at 1.2.1
-Date: Tue, 21 May 2019 18:37:25 +0000
-Message-ID: <61826.patch.699a32e5ff8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] video2midi: init at 0.3.7
+Date: Tue, 21 May 2019 18:37:26 +0000
+Message-ID: <61826.patch.1dc8c1375798@nixpkgs.nixlore.dev>
 In-Reply-To: <61826@nixpkgs.nixlore.dev>
 References: <61826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61826/commits/699a32e5ff8ae18e068398b7da3466bf993d9be9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61826/commits/1dc8c1375798a14b7aac584c1657deed37032d20
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/midiutil/default.nix        | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/midiutil/default.nix
+ pkgs/tools/audio/video2midi/default.nix | 35 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/audio/video2midi/default.nix
 
-diff --git a/pkgs/development/python-modules/midiutil/default.nix b/pkgs/development/python-modules/midiutil/default.nix
+diff --git a/pkgs/tools/audio/video2midi/default.nix b/pkgs/tools/audio/video2midi/default.nix
 new file mode 100644
-index 000000000000..0b9945f97d3d
+index 000000000000..4452aea280a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/midiutil/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/tools/audio/video2midi/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, python2Packages, opencv3 }:
 +
-+buildPythonPackage rec {
-+  pname = "MIDIUtil";
-+  version = "1.2.1";
++let
++  opencv3_ = python2Packages.toPythonModule (opencv3.override {
++    enablePython = true;
++    pythonPackages = python2Packages;
++    enableFfmpeg = true;
++  });
++in stdenv.mkDerivation rec {
++  pname = "video2midi";
++  version = "0.3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "02m9sqv36zrzgz5zg2w9qmz8snzlm27yg3ways2hgipgs4xriykr";
++  src = fetchFromGitHub {
++    owner = "svsdval";
++    repo = pname;
++    rev = version;
++    sha256 = "00ms9iqam3ml6fxf8djki3gyifn8sfzfkkfrdgrvs0sq47wrkc39";
 +  };
++
++  pythonPath = with python2Packages; [ opencv3_ midiutil pygame pyopengl ];
++  nativeBuildInputs = with python2Packages; [ python wrapPython ];
++
++  installPhase = ''
++    install -Dm755 v2m.py $out/bin/v2m.py
++    wrapPythonPrograms
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/MarkCWirt/MIDIUtil";
-+    description = "A pure python library for creating multi-track MIDI files";
-+    license = licenses.mit;
++    description = "Youtube synthesia video to midi conversion tool";
++    homepage = src.meta.homepage;
++    license = licenses.gpl3;
 +    maintainers = [ maintainers.gnidorah ];
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2df56150e16b..ef709e9d0bff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2189,6 +2189,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6246cc4a5fb5..0ace7acb99db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6425,6 +6425,8 @@ in
  
-   python-mapnik = callPackage ../development/python-modules/python-mapnik { };
+   vfdecrypt = callPackage ../tools/misc/vfdecrypt { };
  
-+  midiutil = callPackage ../development/python-modules/midiutil {};
++  video2midi = callPackage ../tools/audio/video2midi { };
 +
-   misaka = callPackage ../development/python-modules/misaka {};
+   vifm = callPackage ../applications/misc/vifm { };
  
-   mt-940 = callPackage ../development/python-modules/mt-940 { };
+   viking = callPackage ../applications/misc/viking {
