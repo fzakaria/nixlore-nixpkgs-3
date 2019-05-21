@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-protocol: 0.12.15 -> 0.14.0
-Date: Tue, 21 May 2019 15:52:37 +0000
-Message-ID: <60794.closed.1558453957@nixpkgs.nixlore.dev>
-In-Reply-To: <60794@nixpkgs.nixlore.dev>
-References: <60794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
+Date: Tue, 21 May 2019 16:27:46 +0000
+Message-ID: <60985.c494463205@nixpkgs.nixlore.dev>
+In-Reply-To: <60985@nixpkgs.nixlore.dev>
+References: <60985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60794
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#issuecomment-494463205
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested that all packages with these R(UN)PATH adjustments build and get the correct R(UN)PATH (using `readelf -d`): libglvnd, ocl-icd, vulkan-loader, cudatoolkit, cudnn, nccl, blender(cudaSupport=true). Also cudatoolkit correctly gets RPATH instead of RUNPATH.
+
+I will now rebase locally on top of channels/nixos-unstable and rebuild and test with my system (including the LD_LIBRARY_PATH removal).
