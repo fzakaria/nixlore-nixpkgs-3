@@ -1,33 +1,26 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ragelDev: 7.0.0.11 -> 7.0.0.12
-Date: Tue, 21 May 2019 09:45:08 +0000
-Message-ID: <61799.patch.429d71d520d2@nixpkgs.nixlore.dev>
-In-Reply-To: <61799@nixpkgs.nixlore.dev>
-References: <61799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Add services.nextcloud.autoUpdateApps
+Date: Tue, 21 May 2019 09:49:46 +0000
+Message-ID: <61717.rc285942487@nixpkgs.nixlore.dev>
+In-Reply-To: <61717.patch.49f05a176043@nixpkgs.nixlore.dev>
+References: <61717@nixpkgs.nixlore.dev> <61717.patch.49f05a176043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61799/commits/429d71d520d2033bad6ea3cdc6c79f6a6732170a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61717#discussion_r285942487
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/ragel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
+> @@ -111,5 +111,11 @@
+>     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/49783">#49783</link>,
+>     for now it's unfortunately necessary to manually work around these issues.
+>    </para>
+> +
+> +  <para>
+> +   Right now app installation and configuration is done imperatively in the nextcloud web ui or via the <literal>nextcloud-occ</literal> comandline utility.
 
-diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
-index f418229f893b..d08df8265b0a 100644
---- a/pkgs/development/tools/parsing/ragel/default.nix
-+++ b/pkgs/development/tools/parsing/ragel/default.nix
-@@ -43,8 +43,8 @@ in
-   };
- 
-   ragelDev = generic {
--    version = "7.0.0.11";
--    sha256 = "0h2k9bfz9i7x9mvr9rbsrzz8fk17756zwwrkf3fppvm9ivzwdfh8";
-+    version = "7.0.0.12";
-+    sha256 = "0x3si355lv6q051lgpg8bpclpiq5brpri5lv3p8kk2qhzfbyz69r";
-     license = stdenv.lib.licenses.mit;
-   };
- }
+```suggestion
+   Right now app installation and configuration is done imperatively in the nextcloud web ui or via the <literal>nextcloud-occ</literal> command line utility.
+```
