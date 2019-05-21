@@ -1,35 +1,52 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nrfutil: init at 5.2.0
-Date: Tue, 21 May 2019 18:51:21 +0000
-Message-ID: <61831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.intelhex: 2.1 -> 2.2.1
+Date: Tue, 21 May 2019 18:51:22 +0000
+Message-ID: <61831.patch.b62a4c0d7029@nixpkgs.nixlore.dev>
+In-Reply-To: <61831@nixpkgs.nixlore.dev>
+References: <61831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61831/commits/b62a4c0d7029cd3067eb9b18e2e90a2e68625282
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[nrfutil](https://github.com/NordicSemiconductor/pc-nrfutil) is a firmware flash utility for nRF microcontrollers.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/intelhex/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61831
-base-commit: ff497b7b08085f5aa963c1d01e5339924967e1e0
+diff --git a/pkgs/development/python-modules/intelhex/default.nix b/pkgs/development/python-modules/intelhex/default.nix
+index 82b5880f4658..6ed21597aff0 100644
+--- a/pkgs/development/python-modules/intelhex/default.nix
++++ b/pkgs/development/python-modules/intelhex/default.nix
+@@ -1,22 +1,24 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , fetchurl
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "intelhex";
+-  version = "2.1";
++  version = "2.2.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0k5l1mn3gv1vb0jd24ygxksx8xqr57y1ivgyj37jsrwpzrp167kw";
++    sha256 = "0ckqjbxd8gwcg98gfzpn4vq1qxzfvq3rdbrr1hikj1nmw08qb780";
+   };
+ 
+   patches = [
+-    (fetchurl {
+-      url = https://github.com/bialix/intelhex/commit/f251aef214daa2116e15ff7f7dcec1639eb12d5b.patch;
+-      sha256 = "02i15qjmcz7mwbwvyj3agl5y7098rag2iwypdilkaadhbslsl9b9";
++    # patch the tests to check for the correct version string (2.2.1)
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/bialix/intelhex/pull/26.patch";
++      sha256 = "1f3f2cyf9ipb9zdifmjs8rqhg028dhy91vabxxn3l7br657s8r2l";
+     })
+   ];
+ 
