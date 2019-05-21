@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbdb: fix build for 0.48.1
-Date: Tue, 21 May 2019 14:20:35 +0000
-Message-ID: <61795.r240078771@nixpkgs.nixlore.dev>
-In-Reply-To: <61795@nixpkgs.nixlore.dev>
-References: <61795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e2fsprogs: 1.45.0 -> 1.45.1
+Date: Tue, 21 May 2019 14:39:23 +0000
+Message-ID: <61643.r240092235@nixpkgs.nixlore.dev>
+In-Reply-To: <61643@nixpkgs.nixlore.dev>
+References: <61643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61795#pullrequestreview-240078771
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61643#pullrequestreview-240092235
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Builds, runs, functions on Ubuntu. (x86_64)
