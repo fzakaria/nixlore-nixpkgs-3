@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gdm: use Fedora's PulseAudio configuration
-Date: Tue, 21 May 2019 00:00:19 +0000
-Message-ID: <61746.rc285808355@nixpkgs.nixlore.dev>
-In-Reply-To: <61746.patch.00972dc89ce0@nixpkgs.nixlore.dev>
-References: <61746@nixpkgs.nixlore.dev> <61746.patch.00972dc89ce0@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2019 00:01:18 +0000
+Message-ID: <61746.rc285808537@nixpkgs.nixlore.dev>
+In-Reply-To: <61746.rc285808355@nixpkgs.nixlore.dev>
+References: <61746@nixpkgs.nixlore.dev> <61746.rc285808355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61746#discussion_r285808355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61746#discussion_r285808537
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  pulseConfig = pkgs.writeText "default.pa" ''
 > +    #!/usr/bin/pulseaudio -nF
 
-This path won't exist on nixos.
+Does this need an executable bit? ( `writeText` doesn't do that)
