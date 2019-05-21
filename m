@@ -1,37 +1,34 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <vlaci@balabit.hu>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] multipath-tools: download URL points to tag for easier package updates
-Date: Tue, 21 May 2019 18:29:06 +0000
-Message-ID: <61824.patch.c3b6b00bcfdd@nixpkgs.nixlore.dev>
-In-Reply-To: <61824@nixpkgs.nixlore.dev>
-References: <61824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmodsecurity: 3.0.2 -> 3.0.3
+Date: Tue, 21 May 2019 18:32:38 +0000
+Message-ID: <61825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61824/commits/c3b6b00bcfdde5c02ddaf7f567bde76b5ac62d44
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61825
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/multipath-tools/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update libmodsecurity to 3.0.3
 
-diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
-index 2ec74a222438..14996fd76be5 100644
---- a/pkgs/os-specific/linux/multipath-tools/default.nix
-+++ b/pkgs/os-specific/linux/multipath-tools/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, lvm2, libaio, gzip, readline, systemd, liburcu }:
- 
- stdenv.mkDerivation rec {
--  name = "multipath-tools-0.6.2";
-+  name = "multipath-tools-${version}";
-+  version = "0.6.2";
- 
-   src = fetchurl {
-     name = "${name}.tar.gz";
--    url = "https://git.opensvc.com/?p=multipath-tools/.git;a=snapshot;h=e165b73a16fc9027aa3306df40052038c175be1b;sf=tgz";
-+    url = "https://git.opensvc.com/?p=multipath-tools/.git;a=snapshot;h=${version};sf=tgz";
-     sha256 = "159hxvbk9kh1qay9x04w0gsqzg0hkl5yghfc1wi9kv2n5pcwbkpm";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61825
+base-commit: 4dd5c93998da55002fdec1c715c680531420381c
