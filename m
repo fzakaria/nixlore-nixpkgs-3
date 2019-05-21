@@ -1,36 +1,39 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Datadog: update packages
-Date: Tue, 21 May 2019 18:08:06 +0000
-Message-ID: <61821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] datadog-agent: 6.11.0 -> 6.11.2
+Date: Tue, 21 May 2019 18:08:07 +0000
+Message-ID: <61821.patch.2a93096a5385@nixpkgs.nixlore.dev>
+In-Reply-To: <61821@nixpkgs.nixlore.dev>
+References: <61821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61821/commits/2a93096a5385b8cfeddbe461dadecfcfa4df7ae9
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update datadog packages:
-- datadog agent to 6.11.0;
-- datadog process agent to 6.11.0;
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61821
-base-commit: f04b6fc4fccd013a9c39996ddd783596d2970d1b
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index d751b32a869c..a65f4c63f373 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -6,14 +6,14 @@ let
+ 
+ in buildGoPackage rec {
+   name = "datadog-agent-${version}";
+-  version = "6.11.0";
++  version = "6.11.2";
+   owner   = "DataDog";
+   repo    = "datadog-agent";
+ 
+   src = fetchFromGitHub {
+     inherit owner repo;
+     rev    = "${version}";
+-    sha256 = "1gvawsrm3qlrciahnqa9793hwm586jiccmnz1pp0z889508wbg07";
++    sha256 = "194ml6sh4i3gszcy1rcffcaw0419imlgbnzvgihydlh7pwc3sl83";
+   };
+ 
+   subPackages = [
