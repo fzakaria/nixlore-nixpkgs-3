@@ -1,43 +1,39 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lua*Packages.luaossl: 20170903 -> 20181207
-Date: Tue, 21 May 2019 17:33:27 +0000
-Message-ID: <61818.patch.06b043013e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lua*Packages.luasec: 0.6 -> 0.8
+Date: Tue, 21 May 2019 17:33:28 +0000
+Message-ID: <61818.patch.7043d23093d7@nixpkgs.nixlore.dev>
 In-Reply-To: <61818@nixpkgs.nixlore.dev>
 References: <61818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61818/commits/06b043013e190f5aff9214421bc1640c6385a9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61818/commits/7043d23093d71a6199a05ee2f0eae75948ae5752
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in particular interested in :setCertificateChain()
+https://github.com/brunoos/luasec/blob/luasec-0.8/CHANGELOG
 ---
- pkgs/top-level/lua-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/lua-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index c26f031a0893..84c300205d8c 100644
+index 84c300205d8c..57cd6de1b5a4 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -324,15 +324,16 @@ with self; {
+@@ -380,13 +380,13 @@ with self; {
+   };
  
-   luaossl = buildLuaPackage rec {
-     name = "luaossl-${version}";
--    version = "20170903";
-+    version = "20181207";
+   luasec = buildLuaPackage rec {
+-    name = "sec-0.6";
++    name = "sec-0.8";
  
-     src = fetchurl {
--      url = "https://www.25thandclement.com/~william/projects/releases/${name}.tgz";
--      sha256 = "10392bvd0lzyibipblgiss09zlqh3a5zgqg1b9lgbybpqb9cv2k3";
-+      url = "https://github.com/wahern/luaossl/releases/download/rel-${version}/luaossl-rel-${version}.zip";
-+      sha256 = "194r6db80ksh4zh8d2k35q6vci9zbrfvkanjl280y6ij2xyhkvj7";
+     src = fetchFromGitHub {
+       owner = "brunoos";
+       repo = "luasec";
+       rev = "lua${name}";
+-      sha256 = "0wv8l7f7na7kw5xn8mjik2wpxbizl7zvvp5s7fcwvz9kl5jdpk5b";
++      sha256 = "1cgb7ihnrrfr59a2da4d3chr7lqpid98xpglmzhv3hrpg4x5sksz";
      };
  
-     preConfigure = ''export prefix=$out'';
- 
-+    nativeBuildInputs = [ unzip ];
-     buildInputs = [ openssl ];
- 
-     meta = with stdenv.lib; {
+     propagatedBuildInputs = [ luasocket ];
