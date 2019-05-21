@@ -1,40 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing_bcachefs: prune outdated patch
-Date: Tue, 21 May 2019 02:15:07 +0000
-Message-ID: <61779.patch.bc5ecf3be7e9@nixpkgs.nixlore.dev>
-In-Reply-To: <61779@nixpkgs.nixlore.dev>
-References: <61779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: 2.1.0 -> 2.1.1
+Date: Tue, 21 May 2019 02:15:16 +0000
+Message-ID: <61780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61779/commits/bc5ecf3be7e9964291e4336508a898cb8dedbefc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61780
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer necessary since by the current revision it is already included.
-Closes https://github.com/NixOS/nixpkgs/issues/61775.
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 45e55e03c817..3718a8f636a2 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -12,15 +12,6 @@ buildLinux (args // rec {
- 
-   extraConfig = "BCACHEFS_FS m";
- 
--  kernelPatches = [
--    { name = "export-bio_iov_iter_get_pages";
--      patch = fetchpatch {
--        name = "export-bio_iov_iter_get_pages.patch";
--        url = "https://evilpiepirate.org/git/bcachefs.git/patch/?id=bd8be01aa04eb9cc33fcdce89ac6e0fac0ae0fcf";
--        sha256 = "0h5z98krx8077wwhiqp3bwc1h4nwnifxsn8mpxr2lcxnqmky3hz0";
--      }; }
--  ];
--
-   extraMeta = {
-     branch = "master";
-     hydraPlatforms = []; # Should the testing kernels ever be built on Hydra?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61780
+base-commit: afd8f69d945e26e499a894dc10fe44a3c4d0a42c
