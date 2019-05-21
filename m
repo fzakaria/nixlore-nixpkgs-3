@@ -1,18 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.2 -> 3.0.3
-Date: Tue, 21 May 2019 21:29:30 +0000
-Message-ID: <61825.c494566060@nixpkgs.nixlore.dev>
-In-Reply-To: <61825@nixpkgs.nixlore.dev>
-References: <61825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] indent: 2.2.10 -> 2.2.12
+Date: Tue, 21 May 2019 21:29:31 +0000
+Message-ID: <61808.c494566066@nixpkgs.nixlore.dev>
+In-Reply-To: <61808@nixpkgs.nixlore.dev>
+References: <61808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61825#issuecomment-494566060
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61808#issuecomment-494566066
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is faster to build with `enableParallelBuilding = true;`
-
-`doxygen` should be into nativeBuildInputs.
-And I think `valgrind` too but I'm not sure how it is used.. Needed for unit tests?
+Looks like something glibc specific was added, 7790868 should do the trick.
