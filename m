@@ -1,52 +1,69 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vimPlugins.LanguageClient-neovim: 0.1.140->0.1.146
-Date: Tue, 21 May 2019 08:46:09 +0000
-Message-ID: <61796.patch.4f02d8c6c466@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vimPlugins.coc-nvim: init at v0.0.67
+Date: Tue, 21 May 2019 08:46:10 +0000
+Message-ID: <61796.patch.7ec21fa1625a@nixpkgs.nixlore.dev>
 In-Reply-To: <61796@nixpkgs.nixlore.dev>
 References: <61796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796/commits/4f02d8c6c4661587900fe7d09e81cabed872c363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796/commits/7ec21fa1625a4522473329c2fc281ea45c66b004
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also factorized version so that it needs to be changed in only one location.
+you still need to enable the node js provider in your nvim config
+yarn is optional.
+Run :checkhealth within neovim if you have any doubt.
 ---
- pkgs/misc/vim-plugins/overrides.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/misc/vim-plugins/overrides.nix    | 18 +++++++++++++++++-
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 68ec903e613e..74bd7d8eeb06 100644
+index 74bd7d8eeb06..e48d427d4100 100644
 --- a/pkgs/misc/vim-plugins/overrides.nix
 +++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -43,15 +43,16 @@ self: super: {
-   };
+@@ -1,6 +1,6 @@
+ { lib, stdenv
+ , python, cmake, meson, vim, ruby
+-, which, fetchgit, fetchurl
++, which, fetchgit, fetchurl, fetchzip
+ , llvmPackages, rustPlatform
+ , xkb-switch, fzf, skim, stylish-haskell
+ , python3, boost, icu, ncurses
+@@ -109,6 +109,22 @@ self: super: {
+     '';
+   });
  
-   LanguageClient-neovim = let
-+    version = "0.1.146";
-     LanguageClient-neovim-src = fetchurl {
--      url = "https://github.com/autozimu/LanguageClient-neovim/archive/0.1.140.tar.gz";
--      sha256 = "0cixwm9wnn6vlam6mp57j436n92c4bvj5rs6j2qcv7qip8d2ggyw";
-+      url = "https://github.com/autozimu/LanguageClient-neovim/archive/${version}.tar.gz";
-+      sha256 = "1xm98pyzf2dlh04ijjf3nkh37lyqspbbjddkjny1g06xxb4kfxnk";
-     };
-     LanguageClient-neovim-bin = rustPlatform.buildRustPackage {
-       name = "LanguageClient-neovim-bin";
-       src = LanguageClient-neovim-src;
- 
--      cargoSha256 = "0f591zv4f7spks2hx22nkq78sj42259gi7flnnpr1nfs40d7n13n";
-+      cargoSha256 = "0dixvmwq611wg2g3rp1n1gqali46904fnhb90gcpl9a1diqb34sh";
-       buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-       # FIXME: Use impure version of CoreFoundation because of missing symbols.
-@@ -62,7 +63,7 @@ self: super: {
-     };
-   in buildVimPluginFrom2Nix {
-     pname = "LanguageClient-neovim";
--    version = "0.1.140";
-+    inherit version;
-     src = LanguageClient-neovim-src;
- 
-     propagatedBuildInputs = [ LanguageClient-neovim-bin ];
++
++  coc-nvim = let
++    version = "0.0.67";
++    index_js = fetchzip {
++        url = "https://github.com/neoclide/coc.nvim/releases/download/v${version}/coc.tar.gz";
++        sha256 = "0cqgrfyaq9nck1y6mb63gmwgdrxqzgdgns5gjshpp1xzfq6asrqj";
++      };
++  in super.coc-nvim.overrideAttrs(old: {
++    # you still need to enable the node js provider in your nvim config
++    postInstall = ''
++      mkdir -p $out/share/vim-plugins/coc-nvim/build
++      cp ${index_js}/index.js $out/share/vim-plugins/coc-nvim/build/
++    '';
++
++  });
++
+   command-t = super.command-t.overrideAttrs(old: {
+     buildInputs = [ ruby rake ];
+     buildPhase = ''
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 6324064c18fa..33946b2fc12d 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -215,6 +215,7 @@ ncm2/ncm2-jedi
+ ncm2/ncm2-path
+ ncm2/ncm2-tmux
+ ncm2/ncm2-ultisnips
++neoclide/coc.nvim
+ neoclide/vim-easygit
+ neovimhaskell/haskell-vim
+ neovim/nvimdev.nvim
