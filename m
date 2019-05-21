@@ -1,19 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certigo: init at 1.11.0
-Date: Tue, 21 May 2019 13:46:24 +0000
-Message-ID: <61782.r240055696@nixpkgs.nixlore.dev>
-In-Reply-To: <61782@nixpkgs.nixlore.dev>
-References: <61782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stilo-themes: init at 3.32-3
+Date: Tue, 21 May 2019 13:49:41 +0000
+Message-ID: <61708.r240058104@nixpkgs.nixlore.dev>
+In-Reply-To: <61708@nixpkgs.nixlore.dev>
+References: <61708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61782#pullrequestreview-240055696
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61708#pullrequestreview-240058104
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM with a nitpick.
-
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
