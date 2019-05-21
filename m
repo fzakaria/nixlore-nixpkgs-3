@@ -1,59 +1,30 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.applicationinsights: init at 0.11.9
-Date: Tue, 21 May 2019 01:53:17 +0000
-Message-ID: <61778.patch.d8f4a31a3dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <61778@nixpkgs.nixlore.dev>
-References: <61778@nixpkgs.nixlore.dev>
+Subject: Re: bash 5 & nix-info: unrecognized flag '-m'
+Date: Tue, 21 May 2019 01:54:18 +0000
+Message-ID: <61777.c494209730@nixpkgs.nixlore.dev>
+In-Reply-To: <61777@nixpkgs.nixlore.dev>
+References: <61777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61778/commits/d8f4a31a3dc2fec160a30b96d6aac57c9646dd84
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61777#issuecomment-494209730
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applicationinsights/default.nix           | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/applicationinsights/default.nix
+I'm not getting this on linux:
 
-diff --git a/pkgs/development/python-modules/applicationinsights/default.nix b/pkgs/development/python-modules/applicationinsights/default.nix
-new file mode 100644
-index 000000000000..33d1734e54fb
---- /dev/null
-+++ b/pkgs/development/python-modules/applicationinsights/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+   pname = "applicationinsights";
-+   version = "0.11.9";
-+
-+   src = fetchPypi {
-+     inherit pname version;
-+     sha256 = "1hyjdv6xnswgqvip8y164piwfach9hjkbp7vc2qzhd7amjpim89h";
-+   };
-+
-+  meta = with lib; {
-+    homepage = https://github.com/microsoft/ApplicationInsights-Python;
-+    description = "This project extends the Application Insights API surface to support Python";
-+    platforms = platforms.all;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+
-+ }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe2fc7eff36e..d6beb404ef30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -187,6 +187,8 @@ in {
- 
-   aplpy = callPackage ../development/python-modules/aplpy { };
- 
-+  applicationinsights = callPackage ../development/python-modules/applicationinsights { };
-+
-   argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
- 
-   asana = callPackage ../development/python-modules/asana { };
+```
+mjbauer95@penguin:~ $ nix build nixpkgs.bashInteractive_5
+mjbauer95@penguin:~ $ ./result/bin/bash
+mjbauer95@penguin:~$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 4.19.34-04457-g5b63d4390e96, Debian GNU/Linux, 9 (stretch)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(mjbauer95): `"nixpkgs-19.09pre180301.650a295621b"`
+ - nixpkgs: `/home/mjbauer95/.nix-defexpr/channels/nixpkgs`
+mjbauer95@penguin:~$ echo $BASH_VERSION
+5.0.7(1)-release
+```
