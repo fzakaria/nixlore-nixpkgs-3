@@ -1,39 +1,51 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] spotify: add at-spi2-core dependency
-Date: Tue, 21 May 2019 13:39:30 +0000
-Message-ID: <61804.patch.98b53b9cf4a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spotify: sort dependencies
+Date: Tue, 21 May 2019 13:39:31 +0000
+Message-ID: <61804.patch.780f7b950320@nixpkgs.nixlore.dev>
 In-Reply-To: <61804@nixpkgs.nixlore.dev>
 References: <61804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61804/commits/98b53b9cf4a4203e78cafb4487904b595adc40db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61804/commits/780f7b95032054efbf4d20efe42a28c334cafb7b
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spotify/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/spotify/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 0de5ef205449..f96d830adae8 100644
+index f96d830adae8..a0fac19f7c41 100644
 --- a/pkgs/applications/audio/spotify/default.nix
 +++ b/pkgs/applications/audio/spotify/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
- , glib, pango, cairo, atk, gdk_pixbuf, gtk2, cups, nspr, nss, libpng, libnotify
- , libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg_3, curl, zlib, gnome3
--, at-spi2-atk
-+, at-spi2-atk, at-spi2-core
- }:
+@@ -22,8 +22,9 @@ let
  
- let
-@@ -55,6 +55,7 @@ let
-     xorg.libXtst
-     xorg.libxcb
-     zlib
+   deps = [
+     alsaLib
+-    atk
+     at-spi2-atk
 +    at-spi2-core
++    atk
+     cairo
+     cups
+     curl
+@@ -43,6 +44,7 @@ let
+     stdenv.cc.cc
+     systemd
+     xorg.libX11
++    xorg.libxcb
+     xorg.libXcomposite
+     xorg.libXcursor
+     xorg.libXdamage
+@@ -53,9 +55,7 @@ let
+     xorg.libXrender
+     xorg.libXScrnSaver
+     xorg.libXtst
+-    xorg.libxcb
+     zlib
+-    at-spi2-core
    ];
  
  in
