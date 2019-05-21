@@ -1,33 +1,52 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Vim plugins
-Date: Tue, 21 May 2019 08:46:08 +0000
-Message-ID: <61796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.LanguageClient-neovim: 0.1.140->0.1.146
+Date: Tue, 21 May 2019 08:46:09 +0000
+Message-ID: <61796.patch.4f02d8c6c466@nixpkgs.nixlore.dev>
+In-Reply-To: <61796@nixpkgs.nixlore.dev>
+References: <61796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796/commits/4f02d8c6c4661587900fe7d09e81cabed872c363
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also factorized version so that it needs to be changed in only one location.
 ---
+ pkgs/misc/vim-plugins/overrides.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61796
-base-commit: 1aea6627597ffe5159121573cb99987722ee3eac
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 68ec903e613e..74bd7d8eeb06 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -43,15 +43,16 @@ self: super: {
+   };
+ 
+   LanguageClient-neovim = let
++    version = "0.1.146";
+     LanguageClient-neovim-src = fetchurl {
+-      url = "https://github.com/autozimu/LanguageClient-neovim/archive/0.1.140.tar.gz";
+-      sha256 = "0cixwm9wnn6vlam6mp57j436n92c4bvj5rs6j2qcv7qip8d2ggyw";
++      url = "https://github.com/autozimu/LanguageClient-neovim/archive/${version}.tar.gz";
++      sha256 = "1xm98pyzf2dlh04ijjf3nkh37lyqspbbjddkjny1g06xxb4kfxnk";
+     };
+     LanguageClient-neovim-bin = rustPlatform.buildRustPackage {
+       name = "LanguageClient-neovim-bin";
+       src = LanguageClient-neovim-src;
+ 
+-      cargoSha256 = "0f591zv4f7spks2hx22nkq78sj42259gi7flnnpr1nfs40d7n13n";
++      cargoSha256 = "0dixvmwq611wg2g3rp1n1gqali46904fnhb90gcpl9a1diqb34sh";
+       buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+       # FIXME: Use impure version of CoreFoundation because of missing symbols.
+@@ -62,7 +63,7 @@ self: super: {
+     };
+   in buildVimPluginFrom2Nix {
+     pname = "LanguageClient-neovim";
+-    version = "0.1.140";
++    inherit version;
+     src = LanguageClient-neovim-src;
+ 
+     propagatedBuildInputs = [ LanguageClient-neovim-bin ];
