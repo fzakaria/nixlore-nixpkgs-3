@@ -1,27 +1,18 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssh: 7.9p1 -> 8.1p1
-Date: Tue, 21 May 2019 09:04:25 +0000
-Message-ID: <59806.rc285923152@nixpkgs.nixlore.dev>
-In-Reply-To: <59806@nixpkgs.nixlore.dev>
-References: <59806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lua: merge lua5.X interpreters
+Date: Tue, 21 May 2019 11:02:31 +0000
+Message-ID: <59919.c494344436@nixpkgs.nixlore.dev>
+In-Reply-To: <59919@nixpkgs.nixlore.dev>
+References: <59919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59806#discussion_r285923152
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#issuecomment-494344436
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -135,6 +135,14 @@
->       </listitem>
->      </itemizedlist>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     OpenSSH has been upgraded from 7.9 to 8.0, improving security and adding features
-> +     but with potential incompatibilities.  Consult the
-> +     <link xlink:href="https://www.openwall.com/lists/oss-security/2019/04/18/1">release announcement</link>
-
-Or directly from https://www.openssh.com/txt/release-8.0
-(nitpick)
+I think the flags are wrong, looking at lua5.2 pkgconfig, it advises to link with -llua, not -llua5.2:
+`Libs: -L/nix/store/l00fyl6fqhgbw2rg3nkw0qwd3jh32ibp-lua-5.2.4/lib -llua -lm
+Maybe the maintainer could bump the package to today's version as there seems to be activity but no release on the github https://github.com/UltraStar-Deluxe/USDX
+`
