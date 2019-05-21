@@ -1,35 +1,51 @@
-From: "royneary" <royneary@users.noreply.github.com>
+From: "royneary" <christian@ulrich.earth>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nim: 0.19.4 -> 0.19.6
-Date: Tue, 21 May 2019 03:55:21 +0000
-Message-ID: <61786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nim: 0.19.4 -> 0.19.6
+Date: Tue, 21 May 2019 03:55:22 +0000
+Message-ID: <61786.patch.ba3f7a3b00cb@nixpkgs.nixlore.dev>
+In-Reply-To: <61786@nixpkgs.nixlore.dev>
+References: <61786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61786/commits/ba3f7a3b00cb9c865aadddc3ddc85197423dba17
 X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 - update to 0.19.6
 - update nodejs dependency to 11.x
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/nim/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61786
-base-commit: 554d6cf07f1b9a4e2388db11e3be2b1b0b2ca10e
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index 0d319d235fd3..d7811b7e42cf 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -1,14 +1,14 @@
+ # based on https://github.com/nim-lang/Nim/blob/v0.18.0/.travis.yml
+ 
+-{ stdenv, lib, fetchurl, makeWrapper, nodejs-slim-10_x, openssl, pcre, readline, boehmgc, sfml, tzdata, coreutils }:
++{ stdenv, lib, fetchurl, makeWrapper, nodejs-slim-11_x, openssl, pcre, readline, boehmgc, sfml, tzdata, coreutils }:
+ 
+ stdenv.mkDerivation rec {
+   name = "nim-${version}";
+-  version = "0.19.4";
++  version = "0.19.6";
+ 
+   src = fetchurl {
+     url = "https://nim-lang.org/download/${name}.tar.xz";
+-    sha256 = "0k59dhfsg5wnkc3nxg5a336pjd9jnfxabns63bl9n28iwdg16hgl";
++    sha256 = "0a9sgvb370iv4fwkqha8x4x02zngb505vlfn9x6l74lks9c0r7x0";
+   };
+ 
+   doCheck = !stdenv.isDarwin;
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   #    as part of building it, so it cannot be read-only
+ 
+   nativeBuildInputs = [
+-    makeWrapper nodejs-slim-10_x tzdata coreutils
++    makeWrapper nodejs-slim-11_x tzdata coreutils
+   ];
+ 
+   buildInputs = [
