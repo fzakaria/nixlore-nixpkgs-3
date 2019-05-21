@@ -1,49 +1,17 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove amdadlsdk and amdappsdk.
-Date: Tue, 21 May 2019 18:24:29 +0000
-Message-ID: <61823.patch.08ea7c7ee28a@nixpkgs.nixlore.dev>
-In-Reply-To: <61823@nixpkgs.nixlore.dev>
-References: <61823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] featherpad: 0.9.4 -> 0.10.0
+Date: Tue, 21 May 2019 18:25:38 +0000
+Message-ID: <61803.r240222826@nixpkgs.nixlore.dev>
+In-Reply-To: <61803@nixpkgs.nixlore.dev>
+References: <61803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61823/commits/08ea7c7ee28a24226c051b467ae0fef0584cfe40
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61803#pullrequestreview-240222826
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 20 --------------------
- 1 file changed, 20 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 835522cf641c..c67fe8f81e12 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8575,26 +8575,6 @@ in
- 
-   ### DEVELOPMENT / MISC
- 
--  amdadlsdk = callPackage ../development/misc/amdadl-sdk { };
--
--  amdappsdk26 = amdappsdk.override {
--    version = "2.6";
--  };
--
--  amdappsdk27 = amdappsdk.override {
--    version = "2.7";
--  };
--
--  amdappsdk28 = amdappsdk.override {
--    version = "2.8";
--  };
--
--  amdappsdk = callPackage ../development/misc/amdapp-sdk { };
--
--  amdappsdkFull = amdappsdk.override {
--    samples = true;
--  };
--
-   amtk = callPackage ../development/libraries/amtk { };
- 
-   avrlibc      = callPackage ../development/misc/avr/libc {};
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
