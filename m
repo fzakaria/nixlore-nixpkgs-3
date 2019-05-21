@@ -1,15 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frostwire-bin: 6.7.4 -> 6.8.3
-Date: Tue, 21 May 2019 16:55:01 +0000
-Message-ID: <60971.c494472639@nixpkgs.nixlore.dev>
-In-Reply-To: <60971@nixpkgs.nixlore.dev>
-References: <60971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spice updates
+Date: Tue, 21 May 2019 17:53:50 +0000
+Message-ID: <60787.r240206219@nixpkgs.nixlore.dev>
+In-Reply-To: <60787@nixpkgs.nixlore.dev>
+References: <60787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60971#issuecomment-494472639
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60787#pullrequestreview-240206219
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, so at least it's not a regression, but ?broken? on non-NixOS.
+Approved.
+
+nix-review ok too
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
