@@ -1,34 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lua*Packages TLS updates
-Date: Tue, 21 May 2019 17:33:26 +0000
-Message-ID: <61818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lua*Packages.luaossl: 20170903 -> 20181207
+Date: Tue, 21 May 2019 17:33:27 +0000
+Message-ID: <61818.patch.06b043013e19@nixpkgs.nixlore.dev>
+In-Reply-To: <61818@nixpkgs.nixlore.dev>
+References: <61818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61818/commits/06b043013e190f5aff9214421bc1640c6385a9b6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via all NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))  `prosody.x86_64-linux`
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] N/A Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after).  A couple kilobytes added.
-- [ ] N/A, I think. Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I'm in particular interested in :setCertificateChain()
 ---
-I tried generating these, but they wouldn't build, even if I overrode them to depend on openssl.  (I don't know what's wrong.)
+ pkgs/top-level/lua-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-So far I've done mainly basic testing around `knot-resolver`, but even https with TLS 1.3 seemed to work when I added the `openssl-1.1` branch locally.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61818
-base-commit: 3354bd90a1e97adc98c87fefe9bb3c54bb813c5b
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index c26f031a0893..84c300205d8c 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -324,15 +324,16 @@ with self; {
+ 
+   luaossl = buildLuaPackage rec {
+     name = "luaossl-${version}";
+-    version = "20170903";
++    version = "20181207";
+ 
+     src = fetchurl {
+-      url = "https://www.25thandclement.com/~william/projects/releases/${name}.tgz";
+-      sha256 = "10392bvd0lzyibipblgiss09zlqh3a5zgqg1b9lgbybpqb9cv2k3";
++      url = "https://github.com/wahern/luaossl/releases/download/rel-${version}/luaossl-rel-${version}.zip";
++      sha256 = "194r6db80ksh4zh8d2k35q6vci9zbrfvkanjl280y6ij2xyhkvj7";
+     };
+ 
+     preConfigure = ''export prefix=$out'';
+ 
++    nativeBuildInputs = [ unzip ];
+     buildInputs = [ openssl ];
+ 
+     meta = with stdenv.lib; {
