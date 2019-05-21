@@ -1,38 +1,33 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <vlaci@balabit.hu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multipath-tools: fix download URL and adjust download URL
-Date: Tue, 21 May 2019 18:29:04 +0000
-Message-ID: <61824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] multipath-tools: fix download URL
+Date: Tue, 21 May 2019 18:29:05 +0000
+Message-ID: <61824.patch.3c66a05a7bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <61824@nixpkgs.nixlore.dev>
+References: <61824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61824/commits/3c66a05a7bfcc3530b04c422b8747fec7f1e6e55
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The URL was mistakenly truncated in 57bccb3cb8f `treewide: http -> https sources (#42676)`
-
-I have also adjusted the URL to point to the git tag instead of the hash.
-This makes updating the version easier.
-(In separate PR because it is a much more complex change)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The URL was mistakenly truncated in the following commit:
+    57bccb3cb8f treewide: http -> https sources (#42676)
 ---
+ pkgs/os-specific/linux/multipath-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61824
-base-commit: ff497b7b08085f5aa963c1d01e5339924967e1e0
+diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+index 6488f98565a9..2ec74a222438 100644
+--- a/pkgs/os-specific/linux/multipath-tools/default.nix
++++ b/pkgs/os-specific/linux/multipath-tools/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     name = "${name}.tar.gz";
+-    url = "https://git.opensvc.com/";
++    url = "https://git.opensvc.com/?p=multipath-tools/.git;a=snapshot;h=e165b73a16fc9027aa3306df40052038c175be1b;sf=tgz";
+     sha256 = "159hxvbk9kh1qay9x04w0gsqzg0hkl5yghfc1wi9kv2n5pcwbkpm";
+   };
+ 
