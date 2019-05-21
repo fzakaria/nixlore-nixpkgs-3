@@ -1,27 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Vim plugins
-Date: Tue, 21 May 2019 12:33:32 +0000
-Message-ID: <61796.rc285999390@nixpkgs.nixlore.dev>
-In-Reply-To: <61796.rc285985000@nixpkgs.nixlore.dev>
-References: <61796@nixpkgs.nixlore.dev> <61796.rc285985000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: 1.1.9 -> 1.1.10
+Date: Tue, 21 May 2019 12:39:41 +0000
+Message-ID: <61793.c494373795@nixpkgs.nixlore.dev>
+In-Reply-To: <61793@nixpkgs.nixlore.dev>
+References: <61793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796#discussion_r285999390
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61793#issuecomment-494373795
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -108,6 +109,22 @@ self: super: {
-> [...]
-> +  coc-nvim = let
-> +    version = "v0.0.67";
-> +    index_js = fetchzip {
-> +        url = "https://github.com/neoclide/coc.nvim/releases/download/${version}/coc.tar.gz";
-> +        sha256 = "0cqgrfyaq9nck1y6mb63gmwgdrxqzgdgns5gjshpp1xzfq6asrqj";
-> +      };
-> +  in super.coc-nvim.overrideAttrs(old: {
-> +    # you still need to enable the node js provider in your nvim config
+I updated the derivation to not pass in any msgpack-python, instead use the one bundled with borgbackup itself, as the former seems to be strongly discouraged:
 
-Would be happy to know but I can't think of any. Ideally the vim infrastructure could enrich the vimrc config. Might be possible after my neovim PR but that will take ages and coc.nvim is really really good so even if it can only be managed imperatively it's a fundation :p
+> optionally, we still support using an external msgpack (see hints in setup.py), but this requires solid requirements management within distributions and is not recommended. borgbackup will break if you upgrade msgpack to an unsupported version.
+
+with that change, borgbackup vm tests still pass, so this seems to work :-)
