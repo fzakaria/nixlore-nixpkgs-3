@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: 0.19.4 -> 0.19.6
-Date: Tue, 21 May 2019 15:19:54 +0000
-Message-ID: <61786.r240120777@nixpkgs.nixlore.dev>
-In-Reply-To: <61786@nixpkgs.nixlore.dev>
-References: <61786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [19.03] firefox 66.0.5 -> 67.0, firefox-bin: 66.0.5 -> 67.0, firefox-esr-60: 60.6.3esr -> 60.7.0esr
+Date: Tue, 21 May 2019 15:29:17 +0000
+Message-ID: <61765.c494440902@nixpkgs.nixlore.dev>
+In-Reply-To: <61765@nixpkgs.nixlore.dev>
+References: <61765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61786#pullrequestreview-240120777
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61765#issuecomment-494440902
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds, runs, functions on Ubuntu. Nim REPL (nrpl) tested.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Due to the rebuild amount merged into staging-19.03 in 3fab4f7e02cf8d1048ac1f15e617dfca36ea6878. If the changelog (especially the security related changes) ever get published/updated by Mozilla we can still revisit merging this into the release branch.
