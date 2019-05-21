@@ -1,22 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: indent(1) is empty
-Date: Tue, 21 May 2019 14:45:14 +0000
-Message-ID: <61768.c494422646@nixpkgs.nixlore.dev>
-In-Reply-To: <61768@nixpkgs.nixlore.dev>
-References: <61768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_8: 1.8.1 -> 1.8.2
+Date: Tue, 21 May 2019 14:46:15 +0000
+Message-ID: <61802.r240097159@nixpkgs.nixlore.dev>
+In-Reply-To: <61802@nixpkgs.nixlore.dev>
+References: <61802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61768#issuecomment-494422646
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61802#pullrequestreview-240097159
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like upstream issue.
+Approved.
 
-```
-$ du -sh */man/indent.1
-0	indent-2.2.10/man/indent.1
-60K	indent-2.2.12/man/indent.1
-48K	indent-2.2.9/man/indent.1
-```
+Builds, runs, functions (up to HelloWorld) on Ubuntu. No reverse dependencies.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
