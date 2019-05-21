@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-modules/generated: regen for formatting, luv -> 1.28
-Date: Tue, 21 May 2019 13:09:06 +0000
-Message-ID: <61561.c494383726@nixpkgs.nixlore.dev>
-In-Reply-To: <61561@nixpkgs.nixlore.dev>
-References: <61561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.applicationinsights: init at 0.11.9
+Date: Tue, 21 May 2019 13:16:34 +0000
+Message-ID: <61778.c494386352@nixpkgs.nixlore.dev>
+In-Reply-To: <61778@nixpkgs.nixlore.dev>
+References: <61778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61561#issuecomment-494383726
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61778#issuecomment-494386352
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah the README mentions WITH_SHARED_LIBUV. Have you tried via  cmakeFlags = [ -D WITH_SHARED_LIBUV ]  ? (is there a specific error for "   # This is a hacky way to specify -DWITH_SHARED_LIBUV=ON which # should be possible but I'm unable to make work." or it just doens't work xD ? )
+@GrahamcOfBorg build python3Packages.applicationinsights python35Packages.applicationinsights python36Packages.applicationinsights pythonPackages.applicationinsights
