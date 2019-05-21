@@ -1,19 +1,22 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] featherpad: 0.9.4 -> 0.10.0
-Date: Tue, 21 May 2019 14:41:37 +0000
-Message-ID: <61803.r240093822@nixpkgs.nixlore.dev>
-In-Reply-To: <61803@nixpkgs.nixlore.dev>
-References: <61803@nixpkgs.nixlore.dev>
+Subject: Re: indent(1) is empty
+Date: Tue, 21 May 2019 14:45:14 +0000
+Message-ID: <61768.c494422646@nixpkgs.nixlore.dev>
+In-Reply-To: <61768@nixpkgs.nixlore.dev>
+References: <61768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61803#pullrequestreview-240093822
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61768#issuecomment-494422646
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This looks like upstream issue.
 
-Builds, runs, functions on Ubuntu. No reverse dependencies.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+```
+$ du -sh */man/indent.1
+0	indent-2.2.10/man/indent.1
+60K	indent-2.2.12/man/indent.1
+48K	indent-2.2.9/man/indent.1
+```
