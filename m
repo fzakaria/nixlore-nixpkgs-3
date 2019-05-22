@@ -1,19 +1,20 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Sun, 19 May 2019 14:27:19 +0000
-Message-ID: <44183.c493761850@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
+Date: Wed, 22 May 2019 14:17:39 +0000
+Message-ID: <44505.c494822639@nixpkgs.nixlore.dev>
+In-Reply-To: <44505@nixpkgs.nixlore.dev>
+References: <44505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-493761850
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#issuecomment-494822639
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to bump an old issue, but I seem to be observing the same behavior. For anyone who has solved this, did you need to add any relevant kernel modules / kernel parameters to get this to work or rather any additional config?
+Started hitting the same issue as @jtojnar when trying to open a PDF with Zathura, which used to work just before the last channel update about 2 weeks ago.
 
-I haven't tried the package override, but I assumed as it's nearly a year old this would be on the stable channel by now? 
-
-I've tried the `amdgpu`, `amdgpu-pro` and the `*_unfree` driver variants as well with no luck, I either get a frozen screen or no output at all (though the machine does not hang - I can SSH etc), though I can't switch TTY consoles (crtl-alt-f1 etc).
+```
+/nix/store/cvzabqj2wiymkkrdw0l0mk6pw9rkdx4v-gvfs-1.40.1/lib/gio/modules/libgioremote-volume-monitor.so: undefined symbol: g_mount_operation_get_is_tcrypt_system_volume
+Failed to load module: /nix/store/cvzabqj2wiymkkrdw0l0mk6pw9rkdx4v-gvfs-1.40.1/lib/gio/modules/libgioremote-volume-monitor.so
+```
