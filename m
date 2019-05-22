@@ -1,36 +1,35 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "Ding Xiang Fei" <dingxiangfei2009@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Pin filesystem type on Google Compute Engine image to ext4
-Date: Wed, 22 May 2019 07:03:35 +0000
-Message-ID: <61860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules/virtualisation/google-compute-config.nix: pin filesystem type to ext4 for now
+Date: Wed, 22 May 2019 07:03:36 +0000
+Message-ID: <61860.patch.359fd5b7298d@nixpkgs.nixlore.dev>
+In-Reply-To: <61860@nixpkgs.nixlore.dev>
+References: <61860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61860/commits/359fd5b7298d1e063a7c99047d3882101aeab957
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fix #61859.
-This PR fixes the mentioned issue by pinning the filesystem type of GCE disk image to `ext4`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Assertion fails when a Google Compute Engine image is built, because
+now choices of filesystem types are restricted to `f2fs` and `ext` family if
+auto-resizing is enabled.
+This change will pin the filesystem used on such an image to be `ext4` for now.
 ---
+ nixos/modules/virtualisation/google-compute-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61860
-base-commit: 9745c3b64a6976cb5e7873316feab0c15d5c4874
+diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
+index 8c7331fe4d2b..2ee22b80f2f5 100644
+--- a/nixos/modules/virtualisation/google-compute-config.nix
++++ b/nixos/modules/virtualisation/google-compute-config.nix
+@@ -12,6 +12,7 @@ in
+ 
+ 
+   fileSystems."/" = {
++    fsType = "ext4";
+     device = "/dev/disk/by-label/nixos";
+     autoResize = true;
+   };
