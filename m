@@ -1,37 +1,36 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 0.99.4 -> 0.99.5
-Date: Wed, 22 May 2019 16:35:17 +0000
-Message-ID: <61899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 0.99.4 -> 0.99.5
+Date: Wed, 22 May 2019 16:35:18 +0000
+Message-ID: <61899.patch.cff544bc99c2@nixpkgs.nixlore.dev>
+In-Reply-To: <61899@nixpkgs.nixlore.dev>
+References: <61899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61899/commits/cff544bc99c2cc64a21bf1f305fa329632593945
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/matrix-org/synapse/releases/tag/v0.99.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Relevant discussion of previous update/PR: #61721
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61899
-base-commit: 42c0ce80e6bb1c27c233ba0ec1fd136bced7b0be
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 824aacb599db..cde8ae16a332 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "0.99.4";
++  version = "0.99.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "136041apawi05mzc0s4s2chrwgql6l9f1i2iinrgi9dabwlb1qpc";
++    sha256 = "0f50nfddrd4zxyv27wn9k5fxhqqa9kgvk2ijby0pgf61b054dhfn";
+   };
+ 
+   patches = [
