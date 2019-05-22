@@ -1,37 +1,47 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hakyll: remove obsolete patch
-Date: Wed, 22 May 2019 11:04:22 +0000
-Message-ID: <61875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hakyll: remove obsolete patch
+Date: Wed, 22 May 2019 11:04:23 +0000
+Message-ID: <61875.patch.933b1ec3a00f@nixpkgs.nixlore.dev>
+In-Reply-To: <61875@nixpkgs.nixlore.dev>
+References: <61875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61875/commits/933b1ec3a00f26e9604059e2476405441f2438a9
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to use hakyll, it's marked as broken, but the problem seems to be an obsolete patch breaking the build.
-
-###### Things done
-
-I have also tested this by using the de-patched hakyll to rebuild my static website. It's fine.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +----
+ .../haskell-modules/configuration-hackage2nix.yaml           | 1 -
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61875
-base-commit: 05815e5b91ae628386d964a36397b4504716e195
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 548f9750d7e9..9a7fef86621e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -165,10 +165,7 @@ self: super: {
+     then dontCheck (overrideCabal super.hakyll (drv: {
+       testToolDepends = [];
+     }))
+-    else appendPatch super.hakyll (pkgs.fetchpatch {
+-      url = "https://github.com/jaspervdj/hakyll/pull/691/commits/a44ad37cd15310812e78f7dab58d6d460451f20c.patch";
+-      sha256 = "13xpznm19rjp51ds165ll9ahyps1r4131c77b8r7gpjd6i505832";
+-    });
++    else super.hakyll;
+ 
+   double-conversion = if !pkgs.stdenv.isDarwin
+     then super.double-conversion
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 0f942bb25b47..a6cc4085b048 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5094,7 +5094,6 @@ broken-packages:
+   - hakismet
+   - hakka
+   - hako
+-  - hakyll
+   - hakyll-agda
+   - hakyll-blaze-templates
+   - hakyll-contrib
