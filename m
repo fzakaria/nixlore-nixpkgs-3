@@ -1,16 +1,36 @@
-From: "JonnyHaystack" <JonnyHaystack@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install polybar with i3 support using `--arg i3Support`
-Date: Wed, 22 May 2019 21:43:09 +0000
-Message-ID: <61724.c494985072@nixpkgs.nixlore.dev>
-In-Reply-To: <61724@nixpkgs.nixlore.dev>
-References: <61724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] castxml: 20180403 -> 0.2.0
+Date: Wed, 22 May 2019 21:44:53 +0000
+Message-ID: <61913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61724#issuecomment-494985072
-X-GitHub-Login: JonnyHaystack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61913
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danielakhterov I don't have those files. Maybe because my setup is different. I'm using Nix installed in a proot environment (~/.nix is mounted to /nix) and I have set `sandbox = false` in ~/.config/nix/nix.conf
-I only have folders in /nix/store for packages that are installed or were used to build something that I installed
+###### Motivation for this change
+Fix its build on Hydra
+v0.2.0 is the first tagged release from upstream
+Published 2019-04-18
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61913
+base-commit: 2ed6903da5121a32a9acbb2afcc4e5524c06931b
