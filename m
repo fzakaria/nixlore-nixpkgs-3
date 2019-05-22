@@ -1,65 +1,44 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] exiv2: enable docs and po
-Date: Wed, 22 May 2019 03:40:50 +0000
-Message-ID: <61853.patch.91a3b41967e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] gwenview: fix build with exiv2 0.27.1
+Date: Wed, 22 May 2019 03:40:51 +0000
+Message-ID: <61853.patch.ea2fb569d1fc@nixpkgs.nixlore.dev>
 In-Reply-To: <61853@nixpkgs.nixlore.dev>
 References: <61853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853/commits/91a3b41967e1ef368d123303342d3c42d857a38f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853/commits/ea2fb569d1fc3abda9dfe46e9f61b11c0897ef96
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also multiout man
 ---
- pkgs/development/libraries/exiv2/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/gwenview.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index c37bacefcabb..9b05165e1b2b 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -7,6 +7,9 @@
- , libxml2
- , python3
- , gettext
-+, doxygen
-+, graphviz
-+, libxslt
+diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
+index 3d03d1dea3e7..ceb928acdf2f 100644
+--- a/pkgs/applications/kde/gwenview.nix
++++ b/pkgs/applications/kde/gwenview.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules, kdoctools,
+   exiv2, lcms2,
+   baloo, kactivities, kdelibs4support, kio, kipi-plugins, libkdcraw, libkipi,
+-  phonon, qtimageformats, qtsvg, qtx11extras, kinit
++  phonon, qtimageformats, qtsvg, qtx11extras, kinit, fetchpatch
  }:
  
- stdenv.mkDerivation rec {
-@@ -25,11 +28,19 @@ stdenv.mkDerivation rec {
-     ./fix-cmake.patch
+ mkDerivation {
+@@ -18,4 +18,12 @@ mkDerivation {
+     qtimageformats qtsvg qtx11extras
    ];
- 
--  outputs = [ "out" "dev" ];
-+  cmakeFlags = [
-+    "-DEXIV2_BUILD_PO=ON"
-+    "-DEXIV2_BUILD_DOC=ON"
-+  ];
+   propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
 +
-+  outputs = [ "out" "dev" "doc" "man" ];
- 
-   nativeBuildInputs = [
-     cmake
-+    doxygen
-     gettext
-+    graphviz
-+    libxslt
-   ];
- 
-   propagatedBuildInputs = [
-@@ -43,6 +54,10 @@ stdenv.mkDerivation rec {
-     which
-   ];
- 
-+  buildFlags = [
-+    "doc"
++  # Fixes build with exiv2-0.27.1. Drop in 19.04.2
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/KDE/gwenview/commit/172560b845460b6121154f88221c855542219943.patch";
++      sha256 = "0y1l34h2s7rhfknvg6ggcc389jfzhpq69wf0s3xd5ccwfw7c0ycq";
++    })
 +  ];
-+
-   doCheck = stdenv.isLinux;
- 
-   # Test setup found by inspecting ${src}/.travis/run.sh; problems without cmake.
+ }
