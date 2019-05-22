@@ -1,15 +1,17 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ack` installs, but reports "use: command not found"
-Date: Thu, 09 May 2019 19:28:27 +0000
-Message-ID: <47302.c491034929@nixpkgs.nixlore.dev>
-In-Reply-To: <47302@nixpkgs.nixlore.dev>
-References: <47302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDict.fr-any: Link `fr-moderne.dic` to `fr_FR.dic`
+Date: Wed, 22 May 2019 01:47:46 +0000
+Message-ID: <47153.c494620540@nixpkgs.nixlore.dev>
+In-Reply-To: <47153@nixpkgs.nixlore.dev>
+References: <47153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47302#issuecomment-491034929
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47153#issuecomment-494620540
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm modifying the shebang to remove the duplicate includes fixes `ack`. I agree it appears to be the line length. Good find, this was puzzling!
+@Ma27 I don't see any reasons here for this not to be merged. 
+
+19.03 has past now, can we have the release note in 19.09?
