@@ -1,27 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes meson for systemd-boot AArch64 cross-build
-Date: Wed, 22 May 2019 09:27:02 +0000
-Message-ID: <61847.rc286395702@nixpkgs.nixlore.dev>
-In-Reply-To: <61847.rc286394729@nixpkgs.nixlore.dev>
-References: <61847@nixpkgs.nixlore.dev> <61847.rc286394729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plata-theme: 0.7.6 -> 0.8.0
+Date: Wed, 22 May 2019 09:32:54 +0000
+Message-ID: <61844.rc286398365@nixpkgs.nixlore.dev>
+In-Reply-To: <61844.patch.87783a2900ba@nixpkgs.nixlore.dev>
+References: <61844@nixpkgs.nixlore.dev> <61844.patch.87783a2900ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847#discussion_r286395702
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61844#discussion_r286398365
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -62,13 +62,16 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      [properties]
->      needs_exe_wrapper = true
->  
->      [host_machine]
->      system = '${targetPackages.stdenv.targetPlatform.parsed.kernel.name}'
-> -    cpu_family = '${targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
-> +    # http://mesonbuild.com/Reference-tables.html#cpu-families
-> +    cpu_family = '${if targetPackages.stdenv.isAarch64 then "aarch64" else targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
+> diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
+> @@ -37,7 +42,9 @@ stdenv.mkDerivation rec {
+>      inkscape
+>      libxml2
+>      gnome2.glib.dev
+> -  ];
+> +  ]
+> +  ++ stdenv.lib.optional parallelSupport parallel
 
-This is correct for `x86_64` too - `x86` would need to be special-cased, given `cpu.name` is `i686` there, and while it might work, it's not guaranteed to stay, according to meson docs.
+You still have `parallel` in the list above, so I guess building with `parallelSupport = false` may fail.
+
+What's the reason for having a conditional parallel build now?
