@@ -1,33 +1,33 @@
-From: "mkenigs" <40775676+mkenigs@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: fix typo
-Date: Wed, 22 May 2019 15:43:53 +0000
-Message-ID: <61894.patch.42232ebea405@nixpkgs.nixlore.dev>
-In-Reply-To: <61894@nixpkgs.nixlore.dev>
-References: <61894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gildas: 20190401_a -> 20190501_a
+Date: Wed, 22 May 2019 15:49:39 +0000
+Message-ID: <61895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61894/commits/42232ebea405a1b1ff4692bd0f33b131e4eadf08
-X-GitHub-Login: mkenigs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61895
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/docker.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index ba04dfd57942..7d196a46276a 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -46,8 +46,8 @@ in
-         description =
-           ''
-             When enabled dockerd is started on boot. This is required for
--            container, which are created with the
--            <literal>--restart=always</literal> flag, to work. If this option is
-+            containers which are created with the
-+            <literal>--restart=always</literal> flag to work. If this option is
-             disabled, docker might be started on demand by socket activation.
-           '';
-       };
+Update Gildas package to the latest upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61895
+base-commit: c89b2de425db938a06a418a11f792ca1ab7ea9ff
