@@ -1,36 +1,15 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 60.6.0 -> 60.7.0
-Date: Wed, 22 May 2019 11:39:57 +0000
-Message-ID: <61877.patch.f397dda22abb@nixpkgs.nixlore.dev>
-In-Reply-To: <61877@nixpkgs.nixlore.dev>
-References: <61877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: 1.13.6.2 -> 1.15.8.1
+Date: Wed, 22 May 2019 11:51:10 +0000
+Message-ID: <61870.merged.1558525870@nixpkgs.nixlore.dev>
+In-Reply-To: <61870@nixpkgs.nixlore.dev>
+References: <61870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61877/commits/f397dda22abb686dfe75788ef8c5fac0a32ecc89
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61870
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 2531e414cc13..d08ccc0ad606 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -24,11 +24,11 @@ let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in stdenv.mkDerivation rec {
-   name = "thunderbird-${version}";
--  version = "60.6.0";
-+  version = "60.7.0";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "2s8h6z3rkylrclng1cpmj5dvsbhqymrdwvjy3g2s8rq66xca13wkyswdhgh8671d0dw9bmminikk53d2xqg7lqvvd1rdsminwscln4z";
-+    sha512 = "0l773bl9kkrz905rm4ipsic5ykkrw2lmg3i9c5vxpc0j1qgmz3p3x5db1kbk2yy2i5hx9lkn5szhgjf71d7dgvf7935z67d5djqnhk0";
-   };
- 
-   # from firefox, but without sound libraries
+Merged into master as 4dda834ee3d76e6306b24744a6c9f08935c9f854.
