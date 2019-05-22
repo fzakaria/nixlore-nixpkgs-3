@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
-Date: Wed, 22 May 2019 08:30:57 +0000
-Message-ID: <60985.c494707029@nixpkgs.nixlore.dev>
-In-Reply-To: <60985@nixpkgs.nixlore.dev>
-References: <60985@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_[RFC]_manual:_rename_to_users_and_contributors_?= =?utf-8?q?manual,_add_some_user_notes_=E2=80=A6?=
+Date: Wed, 22 May 2019 12:26:19 +0000
+Message-ID: <60682.r240594465@nixpkgs.nixlore.dev>
+In-Reply-To: <60682@nixpkgs.nixlore.dev>
+References: <60682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#issuecomment-494707029
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60682#pullrequestreview-240594465
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambrop72 agreed. Could you squash things together a bit and drop 2f056afdc63ecd8595b43179aa6097aa6d53ece6?
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
