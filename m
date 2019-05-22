@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iio-sensor-proxy: 2.5 -> 2.7
-Date: Wed, 22 May 2019 11:53:31 +0000
-Message-ID: <61841.merged.1558526011@nixpkgs.nixlore.dev>
-In-Reply-To: <61841@nixpkgs.nixlore.dev>
-References: <61841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdk-pixbuf: rename from gdk_pixbuf
+Date: Wed, 22 May 2019 11:57:55 +0000
+Message-ID: <61876.c494771789@nixpkgs.nixlore.dev>
+In-Reply-To: <61876@nixpkgs.nixlore.dev>
+References: <61876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61841
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61876#issuecomment-494771789
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b542f551ad175669e5502db8b33fba2a44475c2.
+Cannot review at the moment but the main problem I had with this the last time I attempted this is that `gdk_pixbuf` appears in patches as a part of projects’ source code very often. And also since `gdk-pixbuf` is not a valid bash variable, we cannot use it in `substituteAll`.
