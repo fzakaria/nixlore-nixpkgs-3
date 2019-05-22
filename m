@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.1.6 -> 6.2.0
-Date: Wed, 22 May 2019 18:13:43 +0000
-Message-ID: <61882.merged.1558548823@nixpkgs.nixlore.dev>
-In-Reply-To: <61882@nixpkgs.nixlore.dev>
-References: <61882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.4 -> 0.99.5
+Date: Wed, 22 May 2019 18:15:01 +0000
+Message-ID: <61899.c494909365@nixpkgs.nixlore.dev>
+In-Reply-To: <61899@nixpkgs.nixlore.dev>
+References: <61899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61899#issuecomment-494909365
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a713e6bbe21d3658b1bef059884cd2184021eb0.
+@GrahamcOfBorg test matrix-synapse
