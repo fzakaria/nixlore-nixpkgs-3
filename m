@@ -1,95 +1,67 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] gpscorrelate: 1.6.1 -> unstable-2019-06-05
-Date: Wed, 22 May 2019 03:40:57 +0000
-Message-ID: <61853.patch.248014f053c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] nomacs: add missing headers
+Date: Wed, 22 May 2019 03:40:58 +0000
+Message-ID: <61853.patch.c74d21a38cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <61853@nixpkgs.nixlore.dev>
 References: <61853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853/commits/248014f053c38a7b794cd6dd05064813bc651ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853/commits/c74d21a38cc833d70e47221fa097e27bbd449f00
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GPSCorrelate was originally written by Daniel Foote.
-The maintainer is now Dan Fandrich and we now fetch
-from their repo.
-
-This default builds the newly ported gtk3 application
-and should build with exiv2 0.27.1.
 ---
- .../misc/gpscorrelate/default.nix             | 47 ++++++++++++-------
- 1 file changed, 30 insertions(+), 17 deletions(-)
+ pkgs/applications/graphics/nomacs/default.nix |  4 +++
+ .../graphics/nomacs/nomacs-iostream.patch     | 26 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/graphics/nomacs/nomacs-iostream.patch
 
-diff --git a/pkgs/applications/misc/gpscorrelate/default.nix b/pkgs/applications/misc/gpscorrelate/default.nix
-index e691c79d85c0..5bcaccb43bcf 100644
---- a/pkgs/applications/misc/gpscorrelate/default.nix
-+++ b/pkgs/applications/misc/gpscorrelate/default.nix
-@@ -1,28 +1,41 @@
--{ fetchFromGitHub, stdenv, pkgconfig, exiv2, libxml2, gtk2
--, libxslt, docbook_xsl, docbook_xml_dtd_42 }:
-+{ fetchFromGitHub, stdenv, fetchpatch, pkgconfig, exiv2, libxml2, gtk3
-+, libxslt, docbook_xsl, docbook_xml_dtd_42, desktop-file-utils }:
- 
- stdenv.mkDerivation rec {
--  name = "gpscorrelate-${version}";
--  version = "1.6.1";
-+  pname = "gpscorrelate";
-+  version = "unstable-2019-06-05";
- 
-   src = fetchFromGitHub {
--    owner = "freefoote";
--    repo = "gpscorrelate";
--    rev = version;
--    sha256 = "1z0fc75rx7dl6nnydksa578qv116j2c2xs1czfiijzxjghx8njdj";
-+    owner = "dfandrich";
-+    repo = pname;
-+    rev = "80b14fe7c10c1cc8f62c13f517c062577ce88c85";
-+    sha256 = "1gaan0nd7ai0bwilfnkza7lg5mz87804mvlygj0gjc672izr37r6";
+diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
+index 14a28fc55b7f..d0838070262a 100644
+--- a/pkgs/applications/graphics/nomacs/default.nix
++++ b/pkgs/applications/graphics/nomacs/default.nix
+@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+     sha256 = "12582i5v85da7vwjxj8grj99hxg34ij5cn3b1578wspdfw1xfy1i";
    };
  
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [
--    exiv2 libxml2 gtk2
--    libxslt docbook_xsl 
-+  nativeBuildInputs = [
-+    desktop-file-utils
-     docbook_xml_dtd_42
-+    docbook_xsl
-+    libxslt
-+    pkgconfig
++  patches = [
++    ./nomacs-iostream.patch
 +  ];
 +
-+  buildInputs = [
-+    exiv2
-+    gtk3
-+    libxml2
-   ];
+   enableParallelBuilding = true;
  
--  patchPhase = ''
--    sed -i "Makefile" \
--        -es",^[[:blank:]]*prefix[[:blank:]]*=.*$,prefix = $out,g"
--  '';
-+  makeFlags = [
-+    "prefix=${placeholder ''out''}"
-+    "GTK=3"
-+    "CC=cc"
-+    "CXX=c++"
-+  ];
+   setSourceRoot = ''
+diff --git a/pkgs/applications/graphics/nomacs/nomacs-iostream.patch b/pkgs/applications/graphics/nomacs/nomacs-iostream.patch
+new file mode 100644
+index 000000000000..53224e0260eb
+--- /dev/null
++++ b/pkgs/applications/graphics/nomacs/nomacs-iostream.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/DkCore/DkMetaData.cpp b/src/DkCore/DkMetaData.cpp
++index d195757e..affec7be 100644
++--- a/src/DkCore/DkMetaData.cpp
+++++ b/src/DkCore/DkMetaData.cpp
++@@ -42,6 +42,8 @@
++ #include <QApplication>
++ #pragma warning(pop)		// no warnings from includes - end
 +
-+  doCheck = true;
+++#include <iostream>
+++
++ namespace nmc {
 +
-+  installTargets = [ "install" "install-desktop-file" ];
- 
-   meta = with stdenv.lib; {
-     description = "A GPS photo correlation tool, to add EXIF geotags";
-@@ -44,7 +57,7 @@ stdenv.mkDerivation rec {
-     '';
- 
-     license = licenses.gpl2Plus;
--    homepage = https://github.com/freefoote/gpscorrelate;
-+    homepage = "https://github.com/dfandrich/gpscorrelate";
-     platforms = platforms.linux;
-   };
- }
++ // DkMetaDataT --------------------------------------------------------------------
++diff --git a/src/DkGui/DkNoMacs.cpp b/src/DkGui/DkNoMacs.cpp
++index 6a412f70..bbfba233 100644
++--- a/src/DkGui/DkNoMacs.cpp
+++++ b/src/DkGui/DkNoMacs.cpp
++@@ -96,6 +96,8 @@
++ #include <QWinTaskbarButton>
++ #endif
++
+++#include <iostream>
+++
++ namespace nmc {
++
++ DkNomacsOSXEventFilter::DkNomacsOSXEventFilter(QObject *parent) : QObject(parent) {
