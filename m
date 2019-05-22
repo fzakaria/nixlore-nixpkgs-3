@@ -1,35 +1,32 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dconf: Disable tests on armv7l-linux
-Date: Wed, 22 May 2019 15:03:19 +0000
-Message-ID: <61890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dconf: Disable tests on armv7l-linux
+Date: Wed, 22 May 2019 15:03:20 +0000
+Message-ID: <61890.patch.180f6a82f792@nixpkgs.nixlore.dev>
+In-Reply-To: <61890@nixpkgs.nixlore.dev>
+References: <61890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61890/commits/180f6a82f792bfcf04407c90018a108e34599c41
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes: #59590
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (armv7l-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61890
-base-commit: 6e714be04831b1c6059a1eddecbf7a5f7e1b9dca
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index 1a9516430d9a..43f8dd08dbff 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=true"
+   ];
+ 
+-  doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
++  doCheck = !stdenv.isAarch32 && !stdenv.isAarch64 && !stdenv.isDarwin;
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
