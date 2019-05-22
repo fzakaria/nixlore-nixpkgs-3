@@ -1,27 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Vim plugins
-Date: Wed, 22 May 2019 00:25:20 +0000
-Message-ID: <61796.rc286272996@nixpkgs.nixlore.dev>
-In-Reply-To: <61796.rc285985000@nixpkgs.nixlore.dev>
-References: <61796@nixpkgs.nixlore.dev> <61796.rc285985000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plata-theme: 0.7.6 -> 0.8.0
+Date: Wed, 22 May 2019 00:28:19 +0000
+Message-ID: <61844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796#discussion_r286272996
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61844
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -108,6 +109,22 @@ self: super: {
-> [...]
-> +  coc-nvim = let
-> +    version = "v0.0.67";
-> +    index_js = fetchzip {
-> +        url = "https://github.com/neoclide/coc.nvim/releases/download/${version}/coc.tar.gz";
-> +        sha256 = "0cqgrfyaq9nck1y6mb63gmwgdrxqzgdgns5gjshpp1xzfq6asrqj";
-> +      };
-> +  in super.coc-nvim.overrideAttrs(old: {
-> +    # you still need to enable the node js provider in your nvim config
+###### Motivation for this change
 
-I mean it feels hackish while solving very little (and maybe add confusion as to why the neovim node provider isn't used). It's not possible to provide an out of the box experience for coc.nvim. If you want I can add some documentation on the wiki.
+Update `plata-theme` to 0.8.0.
+
+Add flags for parallel and steam support, and fix building with tweetdeck support.
+
+Add GtkSourceView support (versions 3.0 and 4).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61844
+base-commit: 42c0ce80e6bb1c27c233ba0ec1fd136bced7b0be
