@@ -1,26 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Wed, 22 May 2019 00:43:10 +0000
-Message-ID: <60035.c494609522@nixpkgs.nixlore.dev>
-In-Reply-To: <60035@nixpkgs.nixlore.dev>
-References: <60035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lua: merge lua5.X interpreters
+Date: Wed, 22 May 2019 11:59:16 +0000
+Message-ID: <59919.c494772200@nixpkgs.nixlore.dev>
+In-Reply-To: <59919@nixpkgs.nixlore.dev>
+References: <59919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-494609522
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#issuecomment-494772200
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Result of nix-review](https://gist.github.com/worldofpeace/4c1ac8f702653558682e2a4bb1d0db60)
+@teto I'm not sure if I understand the problem. lua 5.2 pkgconfig did say `-llua` before and after 672c3c1, so this can't be the reason for the build to fail.
 
- Failures that are new and should be fixed
-
-  - krita
-
-      build log
-https://gist.github.com/worldofpeace/c8248ff92b0ced199124bdcfdb59420f
-
-  - kdeApplications.krdc
-    build log
-https://gist.github.com/worldofpeace/c1ea091a8ba41ced9e375d6ef4b12548
+The `ultrastardx` package is already at the latest release, and there seem to be no lua-related changes in the diff.
