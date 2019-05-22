@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: indent(1) is empty
-Date: Wed, 22 May 2019 07:08:17 +0000
-Message-ID: <61768.c494680694@nixpkgs.nixlore.dev>
-In-Reply-To: <61768@nixpkgs.nixlore.dev>
-References: <61768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdc: 1.21 -> 1.22
+Date: Wed, 22 May 2019 07:23:41 +0000
+Message-ID: <61857.merged.1558509821@nixpkgs.nixlore.dev>
+In-Reply-To: <61857@nixpkgs.nixlore.dev>
+References: <61857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61768#issuecomment-494680694
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61857
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been fixed by upgrading the package.
+Merged into master as 760a5bf813edd221948fdbdc625091c4ee89fd62.
