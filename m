@@ -1,17 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Wed, 22 May 2019 01:12:24 +0000
-Message-ID: <61321.c494614281@nixpkgs.nixlore.dev>
-In-Reply-To: <61321@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infra-arcana: init at unstable-2019-04-22
+Date: Wed, 22 May 2019 03:24:32 +0000
+Message-ID: <61360.c494637703@nixpkgs.nixlore.dev>
+In-Reply-To: <61360@nixpkgs.nixlore.dev>
+References: <61360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-494614281
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61360#issuecomment-494637703
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the update wasn't needed, as the behaviour is identical. #61847 fixes meson so systemd can find what's required.
+Pull request to fix the user directory submitted: https://gitlab.com/martin-tornqvist/ia/merge_requests/210
 
-The change made to the meson configuration isn't affecting current cross-builds of systemd, it seems that only `systemd-boot` used `cpu_family` from meson.
+I won't include it as a patch just yet as it needs a little work. Once it's ready I'll add it to the derivation.
+
+Icon patch is still TODO.
