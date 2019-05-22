@@ -1,37 +1,41 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: fix cross compilation
-Date: Wed, 22 May 2019 10:25:51 +0000
-Message-ID: <61872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: fix cross compilation
+Date: Wed, 22 May 2019 10:25:52 +0000
+Message-ID: <61872.patch.7409ec7e1ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <61872@nixpkgs.nixlore.dev>
+References: <61872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61872/commits/7409ec7e1ed6528c1727bb8c2764e73204ea9ebe
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix e2fsprogs cross-compilation: `nix build nixpkgs.pkgsCross.aarch64-multiplatform.e2fsprogs`.
-
-Previously, it would try to install a script to `/etc/cron.d` during cross-compilation, and would subsequently fail.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61872
-base-commit: 62f9685a609a158007e76c0fb26cebf22aaed23c
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 11f107e994f9..787d6e10a571 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -27,9 +27,15 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags =
+     if stdenv.isLinux then [
+-      "--enable-elf-shlibs" "--enable-symlink-install" "--enable-relative-symlinks"
+-      # libuuid, libblkid, uuidd and fsck are in util-linux-ng (the "libuuid" dependency).
+-      "--disable-libuuid" "--disable-uuidd" "--disable-libblkid" "--disable-fsck"
++      "--enable-elf-shlibs"
++      "--enable-symlink-install"
++      "--enable-relative-symlinks"
++      "--with-crond-dir=no"
++      # fsck, libblkid, libuuid and uuidd are in util-linux-ng (the "libuuid" dependency)
++      "--disable-fsck"
++      "--disable-libblkid"
++      "--disable-libuuid"
++      "--disable-uuidd"
+     ] else [
+       "--enable-libuuid --disable-e2initrd-helper"
+     ];
