@@ -1,27 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] betaflight-configurator: init at 10.5.1
-Date: Mon, 13 May 2019 18:24:14 +0000
-Message-ID: <53013.rc283475535@nixpkgs.nixlore.dev>
-In-Reply-To: <53013.rc253976468@nixpkgs.nixlore.dev>
-References: <53013@nixpkgs.nixlore.dev> <53013.rc253976468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: 59.1 -> 63.1
+Date: Wed, 22 May 2019 11:37:53 +0000
+Message-ID: <52632.c494765872@nixpkgs.nixlore.dev>
+In-Reply-To: <52632@nixpkgs.nixlore.dev>
+References: <52632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53013#discussion_r283475535
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52632#issuecomment-494765872
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/betaflight-configurator/default.nix b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin \
-> +             $out/opt/${strippedName} \
-> +             $out/share/icons
-> +
-> +    cp -r . $out/opt/${strippedName}/
-> +
-> +    cat <<EOF > $out/bin/${strippedName}
-
-Did you try this ? It would simplify it a bit
+64.2 is out
