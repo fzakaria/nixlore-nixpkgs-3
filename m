@@ -1,19 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "janaakhterov" <janaakhterov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system regularly freezing
-Date: Wed, 22 May 2019 20:08:23 +0000
-Message-ID: <61851.c494951573@nixpkgs.nixlore.dev>
-In-Reply-To: <61851@nixpkgs.nixlore.dev>
-References: <61851@nixpkgs.nixlore.dev>
+Subject: Re: Can't install polybar with i3 support using `--arg i3Support`
+Date: Wed, 22 May 2019 20:19:31 +0000
+Message-ID: <61724.c494955714@nixpkgs.nixlore.dev>
+In-Reply-To: <61724@nixpkgs.nixlore.dev>
+References: <61724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61851#issuecomment-494951573
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61724#issuecomment-494955714
+X-GitHub-Login: janaakhterov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My mouse won't use and the shortcuts to switch out of x11 don't work.
-
-In case it helps (this saved me a couple of times): If it's only X11 you should be able to switch to another virtual console after leaving the RAW mode: https://en.wikipedia.org/wiki/Magic_SysRq_key#Commands ("Switch the keyboard from raw mode, used by programs such as X11 and SVGALib, to XLATE mode"). 
-
-If that works you might be able to obtain more debug information / logs (these issues are unfortunately difficult to track down...).
+@JonnyHaystack The file I edited was not in my home directory. Here is the full file path:
+`/nix/store/a9lvdqpdndvx0dw12vlgswcbwbcbfl5m-nixpkgs-19.09pre178895.9ebc6ad944c/nixpkgs/pkgs/applications/misc/polybar` Not sure if it matters if you edit this one or the one inside your home directory, but for me `nix-env -i polybar` installed completely updating the file in `nix/store`.
