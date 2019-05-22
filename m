@@ -1,12 +1,12 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tdm: init at 2.07
-Date: Wed, 22 May 2019 04:31:28 +0000
-Message-ID: <61764.rc286308904@nixpkgs.nixlore.dev>
-In-Reply-To: <61764.patch.affe452edbaa@nixpkgs.nixlore.dev>
-References: <61764@nixpkgs.nixlore.dev> <61764.patch.affe452edbaa@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2019 04:31:42 +0000
+Message-ID: <61764.rc286308936@nixpkgs.nixlore.dev>
+In-Reply-To: <61764.rc286308904@nixpkgs.nixlore.dev>
+References: <61764@nixpkgs.nixlore.dev> <61764.rc286308904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61764#discussion_r286308904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61764#discussion_r286308936
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "The Dark Mod - stealth FPS inspired by the Thief series";
 > +    homepage = http://www.thedarkmod.com;
 
-```suggestion
-    homepage = "http://www.thedarkmod.com";
-```
+https://github.com/NixOS/rfcs/pull/45
