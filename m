@@ -1,58 +1,31 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] meson: fix cpu_family for aarch64
-Date: Wed, 22 May 2019 01:10:24 +0000
-Message-ID: <61847.patch.ef6320bbcd0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] meson: Adds more binaries, needed for systemd-boot
+Date: Wed, 22 May 2019 01:10:25 +0000
+Message-ID: <61847.patch.d35dfd0ccb70@nixpkgs.nixlore.dev>
 In-Reply-To: <61847@nixpkgs.nixlore.dev>
 References: <61847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847/commits/ef6320bbcd0c01b1dd759e6c1a429e6dc31fea8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847/commits/d35dfd0ccb70e44187c20b0dcb2bef1c15f9cad5
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As documented, it should be `aarch64` for AArch64.
-
- * https://mesonbuild.com/Reference-tables.html#cpu-families
-
-```
- $ nix eval '((import <nixpkgs> {}).pkgsCross.aarch64-multiplatform.stdenv.targetPlatform.parsed.cpu.family)'
-"arm"
-```
-
-The lookup table will ensure that, at any point, meson does not pick the
-wrong family.
 ---
- .../tools/build-managers/meson/default.nix           | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/tools/build-managers/meson/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index 92a0ae3eb85b..3ae7df0ed82a 100644
+index 3ae7df0ed82a..638fd2eaa43f 100644
 --- a/pkgs/development/tools/build-managers/meson/default.nix
 +++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -1,5 +1,15 @@
- { lib, python3Packages, stdenv, writeTextDir, substituteAll, targetPackages }:
+@@ -72,6 +72,8 @@ python3Packages.buildPythonApplication rec {
+     ar = '${targetPackages.stdenv.cc.bintools.targetPrefix}ar'
+     strip = '${targetPackages.stdenv.cc.bintools.targetPrefix}strip'
+     pkgconfig = 'pkg-config'
++    ld = '${targetPackages.stdenv.cc.targetPrefix}ld'
++    objcopy = '${targetPackages.stdenv.cc.targetPrefix}objcopy'
  
-+let
-+  # See https://mesonbuild.com/Reference-tables.html#cpu-families
-+  cpuFamilies = {
-+    "aarch64" = "aarch64";
-+    "armv6l"  = "arm";
-+    "armv7l"  = "arm";
-+    "i686"    = "x86";
-+    "x86_64"  = "x86_64";
-+  };
-+in
- python3Packages.buildPythonApplication rec {
-   version = "0.49.2";
-   pname = "meson";
-@@ -68,7 +78,7 @@ python3Packages.buildPythonApplication rec {
- 
-     [host_machine]
-     system = '${targetPackages.stdenv.targetPlatform.parsed.kernel.name}'
--    cpu_family = '${targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
-+    cpu_family = '${cpuFamilies.${targetPackages.stdenv.targetPlatform.parsed.cpu.name}}'
-     cpu = '${targetPackages.stdenv.targetPlatform.parsed.cpu.name}'
-     endian = ${if targetPackages.stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
-   '';
+     [properties]
+     needs_exe_wrapper = true
