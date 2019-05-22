@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: Add a NixOS service
-Date: Sat, 18 May 2019 20:37:27 +0000
-Message-ID: <31880.closed.1558211847@nixpkgs.nixlore.dev>
-In-Reply-To: <31880@nixpkgs.nixlore.dev>
-References: <31880@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs does not evaluate
+Date: Wed, 22 May 2019 22:20:12 +0000
+Message-ID: <31884.c494995664@nixpkgs.nixlore.dev>
+In-Reply-To: <31884@nixpkgs.nixlore.dev>
+References: <31884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31880
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31884#issuecomment-494995664
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) Closing as this appears to have been superseded by https://github.com/NixOS/nixpkgs/issues/36229
