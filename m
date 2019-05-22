@@ -1,34 +1,75 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.signal-desktop: add test
-Date: Wed, 22 May 2019 22:59:59 +0000
-Message-ID: <61916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.signal-desktop: add test
+Date: Wed, 22 May 2019 23:00:00 +0000
+Message-ID: <61916.patch.569569666490@nixpkgs.nixlore.dev>
+In-Reply-To: <61916@nixpkgs.nixlore.dev>
+References: <61916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61916/commits/569569666490524a99a1f64ee6f7f5ac18a9e609
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds a test up starting signal-desktop, and runs OCR to see we're asked to link our phone to it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix      |  1 +
+ nixos/tests/signal-desktop.nix | 37 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/tests/signal-desktop.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61916
-base-commit: a86fa90ff986336e422a97c64c4499b7822f1866
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c1c9e7e5037b..9bce49c9e302 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -222,6 +222,7 @@ in
+   rxe = handleTest ./rxe.nix {};
+   samba = handleTest ./samba.nix {};
+   sddm = handleTest ./sddm.nix {};
++  signal-desktop = handleTest ./signal-desktop.nix {};
+   simple = handleTest ./simple.nix {};
+   slim = handleTest ./slim.nix {};
+   slurm = handleTest ./slurm.nix {};
+diff --git a/nixos/tests/signal-desktop.nix b/nixos/tests/signal-desktop.nix
+new file mode 100644
+index 000000000000..605b9c3e1301
+--- /dev/null
++++ b/nixos/tests/signal-desktop.nix
+@@ -0,0 +1,37 @@
++import ./make-test.nix ({ pkgs, ...} :
++
++{
++  name = "signal-desktop";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ flokli ];
++  };
++
++  machine = { ... }:
++
++  {
++    imports = [
++      ./common/user-account.nix
++      ./common/x11.nix
++    ];
++
++    services.xserver.enable = true;
++    services.xserver.displayManager.auto.user = "alice";
++    environment.systemPackages = [ pkgs.signal-desktop ];
++  };
++
++  enableOCR = true;
++
++  testScript = { nodes, ... }: let
++    user = nodes.machine.config.users.users.alice;
++  in ''
++    startAll;
++    $machine->waitForX;
++
++    # start signal desktop
++    $machine->execute("su - alice -c signal-desktop &");
++
++    # wait for the "Link your phone to Signal Desktop" message
++    $machine->waitForText(qr/Link your phone to Signal Desktop/);
++    $machine->screenshot("signal_desktop");
++  '';
++})
