@@ -1,18 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Rstudio upgrade
-Date: Wed, 22 May 2019 00:20:39 +0000
-Message-ID: <59512.c494605874@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2019 09:46:29 +0000
+Message-ID: <59512.r240521776@nixpkgs.nixlore.dev>
 In-Reply-To: <59512@nixpkgs.nixlore.dev>
 References: <59512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59512#issuecomment-494605874
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59512#pullrequestreview-240521776
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@averelld after going through this in more detail I don't see any issues.
-If I don't hear anything back from @ehmry, @changlinli, or @ciil in the next day or two we can go ahead and merge.
+Approved.
 
-Thanks for your work on this :+1:
+Just tested some of my use cases, nothing broke, so lgtm. Thanks for updating!
+
+Reviewed-by: ciil <ciil@users.noreply.github.com>
