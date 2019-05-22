@@ -1,44 +1,45 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] gwenview: fix build with exiv2 0.27.1
-Date: Wed, 22 May 2019 03:40:51 +0000
-Message-ID: <61853.patch.ea2fb569d1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] libextractor: fix build with exiv2 0.27.1
+Date: Wed, 22 May 2019 03:40:52 +0000
+Message-ID: <61853.patch.be579502287d@nixpkgs.nixlore.dev>
 In-Reply-To: <61853@nixpkgs.nixlore.dev>
 References: <61853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853/commits/ea2fb569d1fc3abda9dfe46e9f61b11c0897ef96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853/commits/be579502287d0290e053c44620865258807c9bce
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/gwenview.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libextractor/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
-index 3d03d1dea3e7..ceb928acdf2f 100644
---- a/pkgs/applications/kde/gwenview.nix
-+++ b/pkgs/applications/kde/gwenview.nix
-@@ -3,7 +3,7 @@
-   extra-cmake-modules, kdoctools,
-   exiv2, lcms2,
-   baloo, kactivities, kdelibs4support, kio, kipi-plugins, libkdcraw, libkipi,
--  phonon, qtimageformats, qtsvg, qtx11extras, kinit
-+  phonon, qtimageformats, qtsvg, qtx11extras, kinit, fetchpatch
- }:
+diff --git a/pkgs/development/libraries/libextractor/default.nix b/pkgs/development/libraries/libextractor/default.nix
+index bc371423e439..43e6abe1a39f 100644
+--- a/pkgs/development/libraries/libextractor/default.nix
++++ b/pkgs/development/libraries/libextractor/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, libtool, gettext, zlib, bzip2, flac, libvorbis
+-, exiv2, libgsf, rpm, pkgconfig
++, exiv2, libgsf, rpm, pkgconfig, fetchpatch
+ , gtkSupport ? true, glib ? null, gtk3 ? null
+ , videoSupport ? true, ffmpeg ? null, libmpeg2 ? null}:
  
- mkDerivation {
-@@ -18,4 +18,12 @@ mkDerivation {
-     qtimageformats qtsvg qtx11extras
-   ];
-   propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
-+
-+  # Fixes build with exiv2-0.27.1. Drop in 19.04.2
+@@ -14,6 +14,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1zz2zvikvfibxnk1va3kgzs7djsmiqy7bmk8y01vbsf54ryjb3zh";
+   };
+ 
 +  patches = [
++    # Fixes build with exiv2 0.27
 +    (fetchpatch {
-+      url = "https://github.com/KDE/gwenview/commit/172560b845460b6121154f88221c855542219943.patch";
-+      sha256 = "0y1l34h2s7rhfknvg6ggcc389jfzhpq69wf0s3xd5ccwfw7c0ycq";
++      name = "libextractor-exiv2-0.27.patch";
++      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/libextractor-exiv2-0.27.patch?h=packages/libextractor&id=4dc53f7fc69210ae571285dface108ed65d8ee53";
++      sha256 = "0w4gc1q1m1yxsd4hv105nblmif465nw3g5nxzldy0x2rl9mdncg6";
 +    })
 +  ];
- }
++
+   preConfigure =
+     '' echo "patching installation directory in \`extractor.c'..."
+        sed -i "src/main/extractor.c" \
