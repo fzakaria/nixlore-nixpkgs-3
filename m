@@ -1,15 +1,20 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x264: 20170731-2245 -> 20190517-2245; add myself as maintainer
-Date: Wed, 22 May 2019 13:57:49 +0000
-Message-ID: <61683.merged.1558533469@nixpkgs.nixlore.dev>
-In-Reply-To: <61683@nixpkgs.nixlore.dev>
-References: <61683@nixpkgs.nixlore.dev>
+Subject: emacs elpy package with python dependencies
+Date: Wed, 22 May 2019 14:01:21 +0000
+Message-ID: <61885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61683
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61885
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e59b8789c42187b991fe9985d858830246b611b.
+## Issue description
+
+Elpy is a popular extension to the python mode in emacs. Currently the setup is tricky because the mode requires several python packages to be in the python path. Currently am stuck on how to properly do this. How to have these packages be within the PYTHONPATH of emacs?
+
+cc: @ardumont you opened an issue earlier somewhat about this https://github.com/NixOS/nixpkgs/issues/10072
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61885
