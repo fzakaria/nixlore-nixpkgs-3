@@ -1,33 +1,41 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk{2,3}-x11: build against cairo with X11 support enabled
-Date: Wed, 22 May 2019 21:20:00 +0000
-Message-ID: <61912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk{2,3}-x11: build against cairo with X11 support enabled
+Date: Wed, 22 May 2019 21:20:01 +0000
+Message-ID: <61912.patch.f3ced69e8e34@nixpkgs.nixlore.dev>
+In-Reply-To: <61912@nixpkgs.nixlore.dev>
+References: <61912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61912/commits/f3ced69e8e349893b071fa8695aea49fd0645f4e
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-On Darwin cairo does not have X11 support enabled by default, but gtk{2,3}-x11 requires it. Force gtk{2,3}-x11 to be built against cairo with X11 support enabled. Fixes #61891.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+On Darwin cairo does not have X11 support enabled by default, but
+gtk{2,3}-x11 requires it. Force gtk{2,3}-x11 to be built against cairo
+with X11 support enabled. Fixes #61891.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/61912
-base-commit: 7d250222df7b2941585c74ad530b089028b45228
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8fcb68aeba5..5127862b130f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10732,6 +10732,7 @@ in
+   };
+ 
+   gtk2-x11 = gtk2.override {
++    cairo = cairo.override { x11Support = true; };
+     gdktarget = "x11";
+   };
+ 
+@@ -10741,6 +10742,7 @@ in
+ 
+   # On darwin gtk uses cocoa by default instead of x11.
+   gtk3-x11 = gtk3.override {
++    cairo = cairo.override { x11Support = true; };
+     x11Support = true;
+   };
+ 
