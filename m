@@ -1,31 +1,31 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] meson: Adds more binaries, needed for systemd-boot
-Date: Wed, 22 May 2019 01:10:25 +0000
-Message-ID: <61847.patch.d35dfd0ccb70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] systemd: Enables systemd-boot for ARM platforms
+Date: Wed, 22 May 2019 01:10:26 +0000
+Message-ID: <61847.patch.066a90546fc5@nixpkgs.nixlore.dev>
 In-Reply-To: <61847@nixpkgs.nixlore.dev>
 References: <61847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847/commits/d35dfd0ccb70e44187c20b0dcb2bef1c15f9cad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847/commits/066a90546fc5bd155e8ac7e3882600cf4aa20f21
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/meson/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index 3ae7df0ed82a..638fd2eaa43f 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -72,6 +72,8 @@ python3Packages.buildPythonApplication rec {
-     ar = '${targetPackages.stdenv.cc.bintools.targetPrefix}ar'
-     strip = '${targetPackages.stdenv.cc.bintools.targetPrefix}strip'
-     pkgconfig = 'pkg-config'
-+    ld = '${targetPackages.stdenv.cc.targetPrefix}ld'
-+    objcopy = '${targetPackages.stdenv.cc.targetPrefix}objcopy'
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 9d95269daa92..84890b569163 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -96,7 +96,7 @@ in stdenv.mkDerivation rec {
+     "-Dsystem-gid-max=499"
+     # "-Dtime-epoch=1"
  
-     [properties]
-     needs_exe_wrapper = true
+-    (if stdenv.isAarch32 || stdenv.isAarch64 || !stdenv.hostPlatform.isEfi then "-Dgnu-efi=false" else "-Dgnu-efi=true")
++    (if !stdenv.hostPlatform.isEfi then "-Dgnu-efi=false" else "-Dgnu-efi=true")
+     "-Defi-libdir=${toString gnu-efi}/lib"
+     "-Defi-includedir=${toString gnu-efi}/include/efi"
+     "-Defi-ldsdir=${toString gnu-efi}/lib"
