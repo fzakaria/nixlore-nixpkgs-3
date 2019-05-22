@@ -1,42 +1,37 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.folium: 0.8.3 -> 0.9.0
-Date: Wed, 22 May 2019 18:11:35 +0000
-Message-ID: <61901.r240795797@nixpkgs.nixlore.dev>
-In-Reply-To: <61901@nixpkgs.nixlore.dev>
-References: <61901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages: prefix PATH rather than replacing
+Date: Wed, 22 May 2019 18:12:41 +0000
+Message-ID: <61839.r240796336@nixpkgs.nixlore.dev>
+In-Reply-To: <61839@nixpkgs.nixlore.dev>
+References: <61839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61901#pullrequestreview-240795797
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61839#pullrequestreview-240796336
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-0.9.0 Changelog
-This version drops support for Python 2.7. (#1100, #1104, #1111)
-Python 3.5+ is required.
-...
-```suggestion
-diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
-index bb3bea12623..c1f65017dff 100644
---- a/pkgs/development/python-modules/folium/default.nix
-+++ b/pkgs/development/python-modules/folium/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchPypi
- , pytest
- , numpy
-@@ -26,6 +27,7 @@ buildPythonPackage rec {
+This is a good idea, thanks for the PR.
 
-   # No tests in archive
-   doCheck = false;
-+  disabled = pythonOlder "3.5";
+Unfortunately the current solution doesn't work because `$PATH` is set to `/run/wrappers/bin:/usr/bin:/usr/sbin` before the wrapper for Android Studio will be called (see https://github.com/NixOS/nixpkgs/issues/29513#issuecomment-330215878 and [pkgs/build-support/build-fhs-userenv/env.nix](https://github.com/NixOS/nixpkgs/blob/977d1d8413230bac31bb2b7ebb72ee30a3ca9d46/pkgs/build-support/build-fhs-userenv/env.nix)). You can e.g. verify this with the built-in terminal.
 
-   checkPhase = ''
-     py.test
+But what we could do is something like this (https://github.com/NixOS/nixpkgs/issues/29513#issuecomment-330215878):
+> We could e.g. append /home/xyz/.nix-profile/bin ($HOME is set) and/or /run/current-system/sw/bin but AFAIK we can't keep the original $PATH without modifying buildFHSUserEnv.
 
+The default `$PATH` on NixOS looks like this:
 ```
+[michael@quorra:~]$ less /nix/store/62rf4xzq9slkc37g72hvvpxywhj9c83q-set-environment | grep " PATH="
+export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/etc/profiles/per-user/$USER/bin"
+export PATH="/run/wrappers/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+```
+
+Which we could replicate but then it wouldn't work on non-NixOS systems.
+
+To make it work reasonably on both NixOS and non-NixOS systems it might make sense to append something like this to `$PATH`:
+/home/$USER/.nix-profile/bin:/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin
+
+To cover the most important paths (note: maybe also `/nix/var/nix/profiles/default/bin` and/or `/etc/profiles/per-user/$USER/bin` - I haven't looked into that).
