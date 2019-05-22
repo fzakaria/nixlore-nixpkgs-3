@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solr: 8.0.0 -> 8.1.0
-Date: Wed, 22 May 2019 11:58:08 +0000
-Message-ID: <61845.merged.1558526288@nixpkgs.nixlore.dev>
-In-Reply-To: <61845@nixpkgs.nixlore.dev>
-References: <61845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.ltac2: init at 0.1
+Date: Wed, 22 May 2019 12:00:48 +0000
+Message-ID: <61871.c494772698@nixpkgs.nixlore.dev>
+In-Reply-To: <61871@nixpkgs.nixlore.dev>
+References: <61871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61845
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61871#issuecomment-494772698
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f944be20751fef69d03c59ba4bea2dd20a91bb8.
+@GrahamcOfBorg build coqPackages.ltac2
