@@ -1,28 +1,29 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python.pkgs.rasterio: scope isPy3k
-Date: Wed, 22 May 2019 22:48:44 +0000
-Message-ID: <61915.patch.19accad91956@nixpkgs.nixlore.dev>
-In-Reply-To: <61915@nixpkgs.nixlore.dev>
-References: <61915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes meson for systemd-boot AArch64 cross-build
+Date: Wed, 22 May 2019 22:49:02 +0000
+Message-ID: <61847.rc286717730@nixpkgs.nixlore.dev>
+In-Reply-To: <61847.rc286394729@nixpkgs.nixlore.dev>
+References: <61847@nixpkgs.nixlore.dev> <61847.rc286394729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61915/commits/19accad91956762226ce67e4d5db7e78af3655ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847#discussion_r286717730
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rasterio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -62,13 +62,16 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      [properties]
+>      needs_exe_wrapper = true
+>  
+>      [host_machine]
+>      system = '${targetPackages.stdenv.targetPlatform.parsed.kernel.name}'
+> -    cpu_family = '${targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
+> +    # http://mesonbuild.com/Reference-tables.html#cpu-families
+> +    cpu_family = '${if targetPackages.stdenv.isAarch64 then "aarch64" else targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index dbd125f47ea5..5d825f7579e2 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -1,4 +1,4 @@
--{ buildPythonPackage, lib, fetchFromGitHub
-+{ buildPythonPackage, lib, fetchFromGitHub, isPy3k
- , cython
- , numpy, affine, attrs, cligj, click-plugins, snuggs, gdal
- , pytest, pytestcov, packaging, hypothesis, boto3, mock
+> it's not guaranteed to stay, according to meson docs.
+
+I'm not sure I follow, I don't see anything special about `x86` in their docs, but I don't really know where too look.
