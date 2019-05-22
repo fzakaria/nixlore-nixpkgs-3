@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Vim plugins
-Date: Wed, 22 May 2019 13:00:40 +0000
-Message-ID: <61796.merged.1558530040@nixpkgs.nixlore.dev>
-In-Reply-To: <61796@nixpkgs.nixlore.dev>
-References: <61796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infiniband-diags: 2.1.0 -> 2.2.0
+Date: Wed, 22 May 2019 13:03:56 +0000
+Message-ID: <61842.r240614814@nixpkgs.nixlore.dev>
+In-Reply-To: <61842@nixpkgs.nixlore.dev>
+References: <61842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61796
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61842#pullrequestreview-240614814
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86d2c685f6321a9469b236c486479e61eff7c609.
+Approved.
+
+Looks good to me, FWIW
+
+Reviewed-by: aij <aij@users.noreply.github.com>
