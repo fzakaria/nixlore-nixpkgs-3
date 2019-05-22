@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: cve-2019-1543
-Date: Wed, 22 May 2019 13:11:37 +0000
-Message-ID: <61827.c494795612@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2019 13:11:46 +0000
+Message-ID: <61827.r240619321@nixpkgs.nixlore.dev>
 In-Reply-To: <61827@nixpkgs.nixlore.dev>
 References: <61827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61827#issuecomment-494795612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61827#pullrequestreview-240619321
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openssl openssl_1_1
+Approved.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
