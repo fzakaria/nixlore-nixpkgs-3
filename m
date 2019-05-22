@@ -1,43 +1,46 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sassc: 3.5.0 -> 3.6.0
-Date: Wed, 22 May 2019 02:29:37 +0000
-Message-ID: <61850.patch.69a7856825c7@nixpkgs.nixlore.dev>
-In-Reply-To: <61850@nixpkgs.nixlore.dev>
-References: <61850@nixpkgs.nixlore.dev>
+Subject: system regularly freezing
+Date: Wed, 22 May 2019 02:48:08 +0000
+Message-ID: <61851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61850/commits/69a7856825c72ad856b14798f808970dd7dce033
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61851
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sassc/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/sassc/default.nix b/pkgs/development/tools/sassc/default.nix
-index 5598dc1606d9..db4d9dcd1aca 100644
---- a/pkgs/development/tools/sassc/default.nix
-+++ b/pkgs/development/tools/sassc/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl, autoreconfHook, libsass }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, libsass }:
- 
- stdenv.mkDerivation rec {
--  name = "sassc-${version}";
--  version = "3.5.0";
-+  pname = "sassc";
-+  version = "3.6.0";
- 
--  src = fetchurl {
--    url = "https://github.com/sass/sassc/archive/${version}.tar.gz";
--    sha256 = "0hl0j4ky13fzcv2y7w352gaq8fjmypwgazf7ddqdv0sbj8qlxx96";
-+  src = fetchFromGitHub {
-+    owner = "sass";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "14cbprnz70bv9qcs1aglvj9kkhf22as5xxz7gkv2ni8yjy8rp8q2";
-   };
- 
-   patchPhase = ''
+As far as I can tell, this is reproducible with my [dotfiles](https://github.com/aaronjanse/dotfiles) on a MacbookPro 12,1.
+
+I reinstalled a few days ago (with the same dotfiles) and still have the same issue.
+
+Anywhere between 30 minutes and 12+ hours of booting my computer, my system suddenly freezes. My mouse won't move and the shortcuts to switch out of x11 don't work.
+
+### Steps to reproduce
+
+1. Install my [dotfiles](https://github.com/aaronjanse/dotfiles) on a Macbook Pro 12,1.
+2. Use computer for 30 min to 12+ hours
+3. Computer freezes
+
+## Technical details
+
+journalctl:
+https://gist.github.com/aaronjanse/255b76ffac65f7e943a33ad89a59804f
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.44, NixOS, 19.09pre180136.f9f3d6b210f (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(ajanse): `"nixos-19.09pre180136.f9f3d6b210f"`
+ - channels(root): `"nixos-19.09pre180136.f9f3d6b210f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/61851
