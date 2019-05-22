@@ -1,15 +1,17 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: renamed from slic3r-prusa3d and updated 1.41.3 -> 2.0.0
-Date: Tue, 21 May 2019 13:47:11 +0000
-Message-ID: <55475.c494398461@nixpkgs.nixlore.dev>
-In-Reply-To: <55475@nixpkgs.nixlore.dev>
-References: <55475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gImageReader fixed missing Icons
+Date: Wed, 22 May 2019 01:37:40 +0000
+Message-ID: <55451.c494618696@nixpkgs.nixlore.dev>
+In-Reply-To: <55451@nixpkgs.nixlore.dev>
+References: <55451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55475#issuecomment-494398461
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55451#issuecomment-494618696
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, looks good! thank you!
+Closing due to inactivity.
+
+The solutions provided by jtojnar still stand though, but I feel in the future we're going to prefer having an icon theme just installed globally.
