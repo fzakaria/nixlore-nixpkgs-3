@@ -1,57 +1,36 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.livereload: fix v2.6.1 build
-Date: Wed, 22 May 2019 18:16:53 +0000
-Message-ID: <61905.patch.4dadf5a9af00@nixpkgs.nixlore.dev>
-In-Reply-To: <61905@nixpkgs.nixlore.dev>
-References: <61905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cocoapods: 1.6.2 -> 1.7.1
+Date: Wed, 22 May 2019 18:24:29 +0000
+Message-ID: <61906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61905/commits/4dadf5a9af004349b4609cb825485610abee350d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61906
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the newly added test 'test_watch_multiple_dirs'
-is failing consistently
----
- .../python-modules/livereload/default.nix        | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+Also cocoapods-beta: 1.7.0.rc.2 -> 1.7.1.
 
-diff --git a/pkgs/development/python-modules/livereload/default.nix b/pkgs/development/python-modules/livereload/default.nix
-index d095aea2e9ba..e329f36a7169 100644
---- a/pkgs/development/python-modules/livereload/default.nix
-+++ b/pkgs/development/python-modules/livereload/default.nix
-@@ -5,7 +5,6 @@
- , django
- , tornado
- , six
--, pytest
- }:
- 
- buildPythonPackage rec {
-@@ -19,20 +18,13 @@ buildPythonPackage rec {
-     sha256 = "15v2a0af897ijnsfjh2r8f7l5zi5i2jdm6z0xzlyyvp9pxd6mpfm";
-   };
- 
--  buildInputs = [ nose django ];
-+  buildInputs = [ django ];
- 
-   propagatedBuildInputs = [ tornado six ];
- 
--  # Remove this patch when PR merged
--  # https://github.com/lepture/python-livereload/pull/173
--  postPatch = ''
--   substituteInPlace tests/test_watcher.py \
--     --replace 'watcher.watch(filepath, add_count)' \
--               'add_count.repr_str = "add_count test task"; watcher.watch(filepath, add_count)'
--  '';
--
--  checkInputs = [ pytest ];
--  checkPhase = "pytest tests";
-+  checkInputs = [ nose ];
-+  # TODO: retry running all tests after v2.6.1
-+  checkPhase = "NOSE_EXCLUDE=test_watch_multiple_dirs nosetests -s";
- 
-   meta = {
-     description = "Runs a local server that reloads as you develop";
+###### Motivation for this change
+https://github.com/CocoaPods/CocoaPods/releases/tag/1.7.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61906
+base-commit: f093847dd4ae09d8e74b2c3721eeb712ccabff11
