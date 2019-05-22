@@ -1,19 +1,15 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "livnev" <livnev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rstudio upgrade
-Date: Wed, 22 May 2019 09:46:29 +0000
-Message-ID: <59512.r240521776@nixpkgs.nixlore.dev>
-In-Reply-To: <59512@nixpkgs.nixlore.dev>
-References: <59512@nixpkgs.nixlore.dev>
+Subject: Re: add patchbay (secure scuttlebutt)
+Date: Wed, 22 May 2019 13:47:25 +0000
+Message-ID: <59100.c494809900@nixpkgs.nixlore.dev>
+In-Reply-To: <59100@nixpkgs.nixlore.dev>
+References: <59100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59512#pullrequestreview-240521776
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59100#issuecomment-494809900
+X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just tested some of my use cases, nothing broke, so lgtm. Thanks for updating!
-
-Reviewed-by: ciil <ciil@users.noreply.github.com>
+@thedavidmeister Let's hope the PR gets merged into `master` soon. It's working well for me.
