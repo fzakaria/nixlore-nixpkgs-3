@@ -1,54 +1,29 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "j0xaf" <j0xaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi blanks display after a few minutes idle
-Date: Thu, 23 May 2019 15:02:40 +0000
-Message-ID: <61719.c495257166@nixpkgs.nixlore.dev>
-In-Reply-To: <61719@nixpkgs.nixlore.dev>
-References: <61719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kind: 0.2.1 -> v0.3.0
+Date: Thu, 23 May 2019 15:03:58 +0000
+Message-ID: <61964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-495257166
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61964
+X-GitHub-Login: j0xaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny enough it does not only work (controller) but I could even kick out all xboxdrv code, which I tested after I wrote this bug report so the removal did not cause that problem just to be clear.
+###### Motivation for this change
 
-The desktop environment is xserver or do you mean the desktop manager? that would be kodi that should be the relevant parts of the config:
-```
-  environment.systemPackages = with pkgs; [
-      nmap python3 youtube-dl libvdpau-va-gl vaapiVdpau glxinfo
-      vdpauinfo certbot openssl retroarch kodiPlugins.advanced-launcher
-      kodiPlugins.pdfreader zsnes dmidecode nixops
-  ];
+Upgrade kind from 0.2.1 to v0.3.0.
 
-  # Enable the X11 windowing system.
-  services.xserver = {
-    enable = true;
-    layout = "dvorak";
-    xkbOptions = "eurosign:e";
-    displayManager.lightdm.autoLogin = {
-      user = "my-user";
-      enable = true;
-    };
-    desktopManager.default = "kodi";
-    desktopManager.kodi.enable = true;
-  };  
+###### Things done
 
-  services.logind.extraConfig = "IdleAction=ignore";
-  nixpkgs.config.KodiPlugin = {
-    advanced-launcher = true;
-    enablePeripheralJoystick = true;
-    # enableControllers = true; # might not be needed  
-  };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  nixpkgs.config = {
-    kodi = {
-      enableJoystick = true;
-    };
-  };
+---
 
-  hardware.opengl.enable = true;
-  hardware.opengl.extraPackages = [ pkgs.libvdpau-va-gl pkgs.vaapiVdpau pkgs.vaapiIntel];
- 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61964
+base-commit: 3055ae4f793f1f4ae6ac855c2daca49ed323b73a
