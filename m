@@ -1,40 +1,30 @@
-From: "John Children" <john.a.children@gmail.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: pre-initialize module cache
-Date: Thu, 23 May 2019 16:46:43 +0000
-Message-ID: <61967.patch.33f335ceb3f0@nixpkgs.nixlore.dev>
-In-Reply-To: <61967@nixpkgs.nixlore.dev>
-References: <61967@nixpkgs.nixlore.dev>
+Subject: Re: system regularly freezing
+Date: Thu, 23 May 2019 16:52:46 +0000
+Message-ID: <61851.c495299011@nixpkgs.nixlore.dev>
+In-Reply-To: <61851@nixpkgs.nixlore.dev>
+References: <61851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61967/commits/33f335ceb3f0e081997815c01a8bca3259ba6379
-X-GitHub-Login: johnchildren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61851#issuecomment-495299011
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some Go projects a go.mod file is included but there are no listed
-dependencies. When this is encountered the Go toolchain will not create
-a cache folder for downloaded dependencies which causes buildGoModule to
-fail.
+Hmmm, it seems difficult to do this on a MacBook [1]. Next time my system freezes, I'll try to attach an external keyboard.
 
-An example of a project like this that is widely used is:
-https://github.com/golang/protobuf
+[1] https://superuser.com/questions/652385/how-do-i-use-magic-sysreq-keys-on-a-mac
 
-This commit adds a mkdir command to ensure that the directory always
-exists so it can be copied and prevent the failure.
----
- pkgs/development/go-modules/generic/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+-------- Original Message --------
+On May 22, 2019, 13:08, Michael Weiss wrote:
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index fed0234b46c2..ca1bab1e087e 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -54,6 +54,7 @@ let
- 
-       export GOCACHE=$TMPDIR/go-cache
-       export GOPATH="$TMPDIR/go"
-+      mkdir -p "''${GOPATH}/pkg/mod/cache/download"
- 
-       runHook postConfigure
-     '';
+>> My mouse won't use and the shortcuts to switch out of x11 don't work.
+>
+> In case it helps (this saved me a couple of times): If it's only X11 you should be able to switch to another virtual console after leaving the RAW mode: https://en.wikipedia.org/wiki/Magic_SysRq_key#Commands ("Switch the keyboard from raw mode, used by programs such as X11 and SVGALib, to XLATE mode").
+>
+> If that works you might be able to obtain more debug information / logs (these issues are unfortunately difficult to track down...).
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/issues/61851?email_source=notifications&email_token=AEAMYRXIZZ334OATRYNN553PWWR4DA5CNFSM4HOQGVZKYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGODWAFZFI#issuecomment-494951573), or [mute the thread](https://github.com/notifications/unsubscribe-auth/AEAMYRSTG62TJIXRD3D57NLPWWR4DANCNFSM4HOQGVZA).
