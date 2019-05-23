@@ -1,37 +1,33 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform: 0.11.13 -> 0.11.14 & 0.12.0-rc1 -> 0.12.0
-Date: Thu, 23 May 2019 09:10:17 +0000
-Message-ID: <61939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform_0_11: 0.11.13 -> 0.11.14
+Date: Thu, 23 May 2019 09:10:18 +0000
+Message-ID: <61939.patch.2bcc8de18252@nixpkgs.nixlore.dev>
+In-Reply-To: <61939@nixpkgs.nixlore.dev>
+References: <61939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61939/commits/2bcc8de18252e1fef41db1879d83525c9d0ddaa2
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* https://github.com/hashicorp/terraform/releases/tag/v0.12.0
-
-* https://github.com/hashicorp/terraform/releases/tag/v0.11.14
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61939
-base-commit: 3a7a7a7695faef61fadacf2d28107ae6ebafbacb
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 3c4e58098c76..8fc21b123d34 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -88,8 +88,8 @@ let
+   plugins = removeAttrs terraform-providers ["override" "overrideDerivation" "recurseForDerivations"];
+ in rec {
+   terraform_0_11 = pluggable (generic {
+-    version = "0.11.13";
+-    sha256 = "014d2ibmbp5yc1802ckdcpwqbm5v70xmjdyh5nadn02dfynaylna";
++    version = "0.11.14";
++    sha256 = "1bzz5wy13gh8j47mxxp6ij6yh20xmxd9n5lidaln3mf1bil19dmc";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
