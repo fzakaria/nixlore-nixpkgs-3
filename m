@@ -1,15 +1,29 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: 0.11.13 -> 0.11.14 & 0.12.0-rc1 -> 0.12.0
-Date: Thu, 23 May 2019 12:54:18 +0000
-Message-ID: <61939.merged.1558616058@nixpkgs.nixlore.dev>
-In-Reply-To: <61939@nixpkgs.nixlore.dev>
-References: <61939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Thu, 23 May 2019 12:55:28 +0000
+Message-ID: <61923.rc286927588@nixpkgs.nixlore.dev>
+In-Reply-To: <61923.patch.7145cf224c3e@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev> <61923.patch.7145cf224c3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61939
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r286927588
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edb1668130d26319ea15b68eff7e180bcc113dfd.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -367,15 +375,17 @@ in
+> [...]
+>          home = cfg.stateDir;
+> -        createHome = true;
+>          useDefaultShell = true;
+> +        group = "gitea";
+>        };
+>      };
+>  
+> +    users.groups.gitea = {};
+
+previously, gitea was running as group "nogroup", wasn't it?
+
+We should probably keep that default, also w.r.t. state files laying around
