@@ -1,33 +1,34 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/80] pkgs.tcl: Allow cross-compilation
-Date: Thu, 23 May 2019 20:55:04 +0000
-Message-ID: <61972.patch.4e6180c4fbe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/80] Use native unzip in buildPythonPackage
+Date: Thu, 23 May 2019 20:55:05 +0000
+Message-ID: <61972.patch.192dba3cf478@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/4e6180c4fbe946960faf328978d479f082fa22d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/192dba3cf47876218e74b10d85f40837bdfe5e96
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/tcl/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/interpreters/python/mk-python-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-index a472ccaafbf2..fa5945199fc6 100644
---- a/pkgs/development/interpreters/tcl/generic.nix
-+++ b/pkgs/development/interpreters/tcl/generic.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index c6bb491c472b..29267fb7132d 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -71,10 +71,10 @@ toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attrs [
+   name = namePrefix + name;
  
-   setOutputFlags = false;
+   nativeBuildInputs = [ ensureNewerSourcesForZipFilesHook ]
++    ++ lib.optional (lib.hasSuffix "zip" (attrs.src.name or "")) unzip
+     ++ nativeBuildInputs;
  
-+  # These defines are needed for cross-compiling. See https://groups.google.com/forum/#!topic/comp.lang.tcl/P56Gge5_3Z8
-+  ac_cv_func_strtod = if stdenv.hostPlatform.config != stdenv.buildPlatform.config then "yes" else null;
-+  tcl_cv_strtod_buggy = if stdenv.hostPlatform.config != stdenv.buildPlatform.config then "1" else null;
-+
-   preConfigure = ''
-     # Note: using $out instead of $man to prevent a runtime dependency on $man.
-     configureFlagsArray+=(--mandir=$out/share/man --enable-man-symlinks)
+   buildInputs = [ wrapPython ]
+-    ++ lib.optional (lib.hasSuffix "zip" (attrs.src.name or "")) unzip
+     ++ lib.optional catchConflicts setuptools # If we no longer propagate setuptools
+     ++ buildInputs
+     ++ pythonPath;
