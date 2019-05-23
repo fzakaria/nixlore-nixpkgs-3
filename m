@@ -1,24 +1,30 @@
-From: "freddie-freeloader" <freddie-freeloader@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `signal-desktop` on 19.03 expired
-Date: Thu, 23 May 2019 14:02:35 +0000
-Message-ID: <61962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.persistent: 4.4.3 -> 4.5.0
+Date: Thu, 23 May 2019 14:05:47 +0000
+Message-ID: <61911.r241225436@nixpkgs.nixlore.dev>
+In-Reply-To: <61911@nixpkgs.nixlore.dev>
+References: <61911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61962
-X-GitHub-Login: freddie-freeloader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61911#pullrequestreview-241225436
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-The current version of `signal-desktop` distributed by 19.03 is showing an expired warning. The user cannot send messages with this version anymore.
+Now with `cffi` being propagated I can build all reverse-deps:
 
-### Steps to reproduce
+Result of `nix-review pr 61911` [1](https://github.com/Mic92/nix-review)
 
+  7 package were build:
+- python27Packages.BTrees
+  - python27Packages.persistent
+  - python27Packages.zodb
+  - python37Packages.BTrees
+  - python37Packages.persistent
+  - python37Packages.zodb
+  - vulnix
 
-
-## Technical details
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61962
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
