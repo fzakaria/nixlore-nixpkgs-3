@@ -1,15 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20190401_a -> 20190501_a
-Date: Thu, 23 May 2019 10:34:34 +0000
-Message-ID: <61895.c495164627@nixpkgs.nixlore.dev>
-In-Reply-To: <61895@nixpkgs.nixlore.dev>
-References: <61895@nixpkgs.nixlore.dev>
+Subject: Re: kodi blanks display after a few minutes idle
+Date: Thu, 23 May 2019 10:53:01 +0000
+Message-ID: <61719.c495169928@nixpkgs.nixlore.dev>
+In-Reply-To: <61719@nixpkgs.nixlore.dev>
+References: <61719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61895#issuecomment-495164627
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-495169928
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds fine on Darwin now, ~but binaries segfault because pango does not have X11 enabled by default~. This is fixed by #61942 .
+Does your xbox controller work with kodi at all? Which desktop environment are you running? We might need your configuration.nix to better troubleshoot.
