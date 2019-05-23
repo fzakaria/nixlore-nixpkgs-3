@@ -1,74 +1,47 @@
-From: "Roman Kuznetsov" <roman@kuznero.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnote: init at 2.5
-Date: Thu, 23 May 2019 22:17:18 +0000
-Message-ID: <61979.patch.07cac4f9bec7@nixpkgs.nixlore.dev>
-In-Reply-To: <61979@nixpkgs.nixlore.dev>
-References: <61979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-wrapper: stop creating new profiles when the binary path changes
+Date: Thu, 23 May 2019 22:23:00 +0000
+Message-ID: <61980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979/commits/07cac4f9bec76aa3f947570a1d9c3077c06aaa6e
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61980
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/vnote/default.nix | 35 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/office/vnote/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
-new file mode 100644
-index 000000000000..9cb24a512cc7
---- /dev/null
-+++ b/pkgs/applications/office/vnote/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, qmake, qtbase, qtwebengine, hicolor-icon-theme, makeDesktopItem }:
-+
-+let
-+  description = "A note-taking application that knows programmers and Markdown better";
-+  desktopItem = makeDesktopItem {
-+    name = "VNote";
-+    exec = "vnote";
-+    icon = "vnote";
-+    comment = description;
-+    desktopName = "VNote";
-+    categories = "Office";
-+  };
-+in stdenv.mkDerivation rec {
-+  version = "2.5";
-+  pname = "vnote";
-+
-+  src = fetchFromGitHub {
-+    owner = "tamlok";
-+    repo = "vnote";
-+    fetchSubmodules = true;
-+    rev = "v${version}";
-+    sha256 = "17nl4z1k24wfl18f6fxs2chsmxc2526ckn5pddi2ckirbiwqwm60";
-+  };
-+
-+  nativeBuildInputs = [ qmake ];
-+  buildInputs = [ qtbase qtwebengine hicolor-icon-theme ];
-+
-+  meta = with stdenv.lib; {
-+    inherit description;
-+    homepage = "https://tamlok.github.io/vnote";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.kuznero ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a15d8ec8fd1a..a99b5c99c7b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23756,6 +23756,8 @@ in
- 
-   ib-controller = callPackage ../applications/office/ib/controller { jdk=oraclejdk8; };
- 
-+  vnote = libsForQt5.callPackage ../applications/office/vnote { };
-+
-   ssh-audit = callPackage ../tools/security/ssh-audit { };
- 
-   thermald = callPackage ../tools/system/thermald { };
+With a recent change to firefox (that landed in 67) a new profile is
+created whenever the install location changes. Since our install
+location (the binary path) always changes when we do a new build it is
+rather annoying.
+
+Setting the environment variable `SNAP_NAME` to `firefox` is supposed to
+workaround the issue.
+
+related to #58923
+
+Woarkound taken from https://github.com/rail/nixos-configs/commit/1ff8b6c3d8b98d0695045eedb97ce135025c36a1
+
+cc @rail
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61980
+base-commit: 089eeed671d0f7b1141694ed37710f81c92f804f
