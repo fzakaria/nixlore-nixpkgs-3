@@ -1,39 +1,31 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/80] Cross compile support for fribidi
-Date: Thu, 23 May 2019 20:54:47 +0000
-Message-ID: <61972.patch.d244da728dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/80] Run check only when cross-compiling in uriparser
+Date: Thu, 23 May 2019 20:54:48 +0000
+Message-ID: <61972.patch.3dd98d782bf1@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/d244da728dfc9f3a7cc3235389f7c51617c6e94a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/3dd98d782bf1eef8b3fe48566fe96871fd54c39c
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fribidi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/uriparser/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-index 08b0a87e3e20..1603f5f0bd27 100644
---- a/pkgs/development/libraries/fribidi/default.nix
-+++ b/pkgs/development/libraries/fribidi/default.nix
-@@ -2,6 +2,7 @@
- , fetchurl
+diff --git a/pkgs/development/libraries/uriparser/default.nix b/pkgs/development/libraries/uriparser/default.nix
+index 9a72389f657a..afddfa951c02 100644
+--- a/pkgs/development/libraries/uriparser/default.nix
++++ b/pkgs/development/libraries/uriparser/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optional doCheck cpptest;
+   configureFlags = lib.optional (!doCheck) "--disable-tests";
  
- , meson
-+, mesonBuilder
- , ninja
- , pkgconfig
- , fixDarwinDylibNames
-@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
-   '';
+-  doCheck = stdenv.targetPlatform.system == stdenv.hostPlatform.system;
++  doCheck = stdenv.buildPlatform.system == stdenv.hostPlatform.system;
  
-   nativeBuildInputs = [ meson ninja pkgconfig ];
--  buildInputs = stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+  buildInputs = [ mesonBuilder ] ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
-   checkInptus = [ python3 ];
- 
+   meta = with stdenv.lib; {
+     homepage = https://uriparser.github.io/;
