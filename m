@@ -1,77 +1,63 @@
 From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] pythonPackages.flask-paranoid: init at 0.2.0
-Date: Thu, 23 May 2019 22:12:27 +0000
-Message-ID: <61977.patch.955aae667720@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] pythonPackages.pytest-runner: init at 4.4
+Date: Thu, 23 May 2019 22:12:28 +0000
+Message-ID: <61977.patch.57c80265c79f@nixpkgs.nixlore.dev>
 In-Reply-To: <61977@nixpkgs.nixlore.dev>
 References: <61977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61977/commits/955aae6677204b2a927cace9483b4ce79c0721f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61977/commits/57c80265c79f108fa528355bc2b572a234ab2ab1
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-paranoid/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-paranoid/default.nix
+ .../python-modules/pytest-runner/default.nix  | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-runner/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-paranoid/default.nix b/pkgs/development/python-modules/flask-paranoid/default.nix
+diff --git a/pkgs/development/python-modules/pytest-runner/default.nix b/pkgs/development/python-modules/pytest-runner/default.nix
 new file mode 100644
-index 000000000000..ac0bf13307ac
+index 000000000000..860ca4bf662c
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-paranoid/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/pytest-runner/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, python
 +, fetchPypi
-+, flask
++, pytest
++, setuptools_scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Flask-Paranoid";
-+  version = "0.2.0";
++  pname = "pytest-runner";
++  version = "4.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0jf7f31pwiqd6dwhiyhwcix1c9d7l5aam93q2pqm80ifcibr5vm2";
++    sha256 = "1x0d9n40lsiphblbs61rdc0d5r31f6vh0vcahqdv0mffakbnrb80";
 +  };
 +
-+  propagatedBuildInputs = [
-+    flask
-+  ];
-+
-+  doCheck = false;
++  buildInputs = [ pytest setuptools_scm ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple user session protection";
-+    longDescription = ''
-+      When a client connects to an application, a "paranoid" token will be
-+      generated according to the IP address and user agent. In all subsequent
-+      requests, the token will be recalculated and checked against the one
-+      computed for the first request. If the session cookie is stolen and the
-+      attacker tries to use it from another location, the generated token will
-+      be different, and in that case the extension will clear the session and
-+      block the request.
-+    '';
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ kuznero ];
-+    homepage = https://github.com/miguelgrinberg/flask-paranoid;
++    homepage = https://github.com/pytest-dev/pytest-runner;
++    description = "Setup scripts can use pytest-runner to add setup.py test support for pytest runner";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b253d39e807e..81f29aa9c50b 100644
+index 81f29aa9c50b..94f55b72d39d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2687,6 +2687,8 @@ in {
+@@ -804,6 +804,8 @@ in {
  
-   flask-paginate = callPackage ../development/python-modules/flask-paginate { };
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
  
-+  flask-paranoid = callPackage ../development/python-modules/flask-paranoid { };
++  pytest-runner = callPackage ../development/python-modules/pytest-runner { };
 +
-   flask_principal = callPackage ../development/python-modules/flask-principal { };
+   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
  
-   flask-pymongo = callPackage ../development/python-modules/Flask-PyMongo { };
+   python-binance = callPackage ../development/python-modules/python-binance { };
