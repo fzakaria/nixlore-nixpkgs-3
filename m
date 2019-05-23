@@ -1,27 +1,16 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python37Packages.rasterio: 1.0.22 -> 1.0.23
-Date: Thu, 23 May 2019 12:19:42 +0000
-Message-ID: <61915.rc286913738@nixpkgs.nixlore.dev>
-In-Reply-To: <61915.rc286907265@nixpkgs.nixlore.dev>
-References: <61915@nixpkgs.nixlore.dev> <61915.rc286907265@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2019 12:20:28 +0000
+Message-ID: <61915.c495195132@nixpkgs.nixlore.dev>
+In-Reply-To: <61915@nixpkgs.nixlore.dev>
+References: <61915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61915#discussion_r286913738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61915#issuecomment-495195132
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
->      repo = "rasterio";
->      rev = version;
-> -    sha256 = "1gx48qjiahlwflmjlkndp3ricd03jmzfx7i9ffgq7a2i6gcm36zp";
-> +    sha256 = "1xypc86prwkv6ypy87g6r1p5y6d6c51vfxd3z6hjd1hv2ks7zjs1";
->    };
->  
-> -  checkInputs = [ boto3 pytest pytestcov packaging hypothesis ];
-> +  checkInputs = [ boto3 pytest pytestcov packaging hypothesis ] ++ lib.optional (!isPy3k) [ mock ];
-
-Indeed. Actually I meant not to use a list since there is only one element to add.
+And I forgot to scope `isPy3k` dammit!
+I'll squash all that into one commit when merging
