@@ -1,35 +1,35 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shadowfox: Don't install compiler binary
-Date: Thu, 23 May 2019 01:36:31 +0000
-Message-ID: <61924.patch.6297561e28cb@nixpkgs.nixlore.dev>
-In-Reply-To: <61924@nixpkgs.nixlore.dev>
-References: <61924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xterm: 344 -> 345
+Date: Thu, 23 May 2019 01:37:47 +0000
+Message-ID: <61925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61924/commits/6297561e28cb8b8244821e67509d05b7bcea2a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61925
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/shadowfox/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/shadowfox/default.nix b/pkgs/tools/networking/shadowfox/default.nix
-index 3b76f8b7c181..b22a3f464d3c 100644
---- a/pkgs/tools/networking/shadowfox/default.nix
-+++ b/pkgs/tools/networking/shadowfox/default.nix
-@@ -17,6 +17,12 @@ buildGoModule rec {
- 
-   buildFlags = "--tags release";
- 
-+  postInstall = ''
-+    # Contains compiler package only used by projects CI, and buildGoModule
-+    # installs all binaries by default. So we remove this again.
-+    rm $out/bin/compiler
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = ''
-       This project aims at creating a universal dark theme for Firefox while
+https://invisible-island.net/xterm/xterm.log.html#xterm_345
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61925
+base-commit: 408f62bf67b0f9fbb7f10c917f517ffb334144f3
