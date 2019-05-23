@@ -1,45 +1,35 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox 67 prefers-color-scheme does not match chosen theme
-Date: Thu, 23 May 2019 15:48:27 +0000
-Message-ID: <61965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qarte: 3.10.0+188 -> 4.6.0
+Date: Thu, 23 May 2019 15:49:30 +0000
+Message-ID: <61966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61965
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61966
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Firefox 67 introduces support for the [prefers-color-scheme media query](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme).
+The version that is currently packaged is unusable.
 
-With the dark theme selected:
+###### Things done
 
-![Screenshot_2019-05-23_11-40-39](https://user-images.githubusercontent.com/106511/58266456-a8d60f00-7d4f-11e9-84a3-58b2e07b241d.png)
-
-I see the light theme activated according to the media query:
-
-![Screenshot_2019-05-23_11-40-59](https://user-images.githubusercontent.com/106511/58266461-abd0ff80-7d4f-11e9-99b8-d6f40e07544e.png)
-
-Expected behavior would be this (screenshot taken from Firefox 67 for Windows):
-
-![dark](https://user-images.githubusercontent.com/106511/58266630-0f5b2d00-7d50-11e9-9be4-7172cfe90446.png)
-
-Perhaps this is an upstream issue; however since the behavior is different across Windows/NixOS I thought it best to start with filing a bug report for NixOS package maintainers.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.37, NixOS, 19.09pre180443.4dd5c93998d (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(andy): `""`
- - channels(root): `"nixos-19.09pre180443.4dd5c93998d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-cc @shawnl
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/61965
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61966
+base-commit: 848ae6a932b95e69c52de2cef7e290e368f5ec89
