@@ -1,123 +1,84 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/80] Use 'exec' in runit services to prevent daemonization
-Date: Thu, 23 May 2019 20:54:54 +0000
-Message-ID: <61972.patch.7a5beba875a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/80] Add softRequires feature to runit
+Date: Thu, 23 May 2019 20:54:55 +0000
+Message-ID: <61972.patch.afdbd16446ac@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/7a5beba875a6c6d2b36d5002347e4475860b2a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/afdbd16446acc8c5a247a40633b336b6d8ffc21e
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix                     | 2 ++
- nixos/modules/services/hardware/udev.nix       | 2 +-
- nixos/modules/services/misc/nix-daemon.nix     | 2 +-
- nixos/modules/services/networking/dhcpcd.nix   | 2 +-
- nixos/modules/services/networking/openntpd.nix | 2 +-
- nixos/modules/services/system/dbus.nix         | 2 +-
- nixos/modules/services/ttys/agetty.nix         | 3 +--
- 7 files changed, 8 insertions(+), 7 deletions(-)
+ nixos/modules/system/boot/runit-lib.nix | 28 +++++++++++++++++++++----
+ nixos/modules/system/boot/runit.nix     |  1 +
+ 2 files changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 4b015d4ca755..7aedd0d7e1f8 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -332,6 +332,7 @@
-       lirc = 305;
-       lidarr = 306;
-       kite = 307;
-+      kiteuser = 308;
- 
-       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
- 
-@@ -624,6 +625,7 @@
-       lirc = 305;
-       lidarr = 306;
-       kite = 307;
-+      kiteuser = 308;
- 
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 49fc81f92188..90d62be5acff 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -313,7 +313,7 @@ in
-         enable = true;
+diff --git a/nixos/modules/system/boot/runit-lib.nix b/nixos/modules/system/boot/runit-lib.nix
+index f6b3b43d1487..4df856e41b12 100644
+--- a/nixos/modules/system/boot/runit-lib.nix
++++ b/nixos/modules/system/boot/runit-lib.nix
+@@ -93,9 +93,21 @@ let bin = lib.getBin runit;
        };
-       script = ''
--        ${config.services.udev.package}/bin/udevd
-+        exec ${config.services.udev.package}/bin/udevd
-       '';
-       check = ''
-         exec ${config.services.udev.package}/bin/udevadm settle
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 137a82d9ff3b..f42fb4ba8a12 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -410,7 +410,7 @@ in
-       limits.nofiles = 4096;
- 
-       script = ''
--        nix-daemon --daemon
-+        exec nix-daemon --daemon
-       '';
- 
-       logging.enable = true;
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 3e550f891a41..02052d4d8362 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -169,7 +169,7 @@ in
-       logging.redirectStderr = true;
- 
-       script = ''
--        ${dhcpcd}/sbin/dhcpcd -B -w --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}
-+        exec ${dhcpcd}/sbin/dhcpcd -B -w --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}
-       '';
      };
  
-diff --git a/nixos/modules/services/networking/openntpd.nix b/nixos/modules/services/networking/openntpd.nix
-index d6300baef9d4..401b07044a42 100644
---- a/nixos/modules/services/networking/openntpd.nix
-+++ b/nixos/modules/services/networking/openntpd.nix
-@@ -75,7 +75,7 @@ in
+-    waitForDependencies = timeout: deps: ''
+-       ${optionalString (builtins.length deps > 0)
+-          "${bin}/bin/sv -w ${builtins.toString timeout} start ${concatStringsSep " " (map (dep: "/run/current-services/${dep}") deps)}"}
++    waitForSoftDep = dep: ''
++    if [ -d "/run/current-services/${dep}" ]; then
++      deps+=" /run/current-services/${dep}"
++    fi
++    '';
++
++    waitForDependencies = timeout: deps: softDeps: ''
++       deps="${concatStringsSep " " (map (dep: "/run/current-services/${dep}") deps)}"
++       ${concatStringsSep "\n" (map waitForSoftDep softDeps)}
++       ${optionalString (builtins.length softDeps > 0 && builtins.length deps == 0)
++         "if [ ! -z \"$deps\" ]; then"}
++       ${optionalString (builtins.length deps > 0 || builtins.length softDeps > 0)
++          "${bin}/bin/sv -w ${builtins.toString timeout} start $deps"}
++       ${optionalString (builtins.length softDeps > 0 && builtins.length deps == 0)
++         "fi"}
+      '';
+ 
+     mkScript = script: ''
+@@ -184,6 +196,14 @@ in {
+         '';
        };
  
-       script = ''
--        ${package}/sbin/ntpd -p ${pidFile} ${cfg.extraOptions} -d
-+        exec ${package}/sbin/ntpd -p ${pidFile} ${cfg.extraOptions} -d
-       '';
-     };
++      softRequires = mkOption {
++        default = [];
++        type = types.listOf types.str;
++        description = ''
++          Units that should be started before we start, if they exist
++        '';
++      };
++
+       nice = mkOption {
+         default = null;
+ 	type = types.nullOr types.int;
+@@ -321,7 +341,7 @@ in {
+       runScript = mkDefault ''
+         #!${pkgs.runtimeShell} -e
  
-diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-index f838c50c9bfd..defbb3b9bb9e 100644
---- a/nixos/modules/services/system/dbus.nix
-+++ b/nixos/modules/services/system/dbus.nix
-@@ -128,7 +128,7 @@ in
+-        ${waitForDependencies config.waitTime config.requires}
++        ${waitForDependencies config.waitTime config.requires config.softRequires}
+         >&2 echo "[ init ] starting ${config.name}"
  
-       script = ''
-         mkdir -p /run/dbus/
--        ${getBin cfg.package}/bin/dbus-daemon --system --nofork --nopidfile
-+        exec ${getBin cfg.package}/bin/dbus-daemon --system --nofork --nopidfile
-       '';
-     };
- 
-diff --git a/nixos/modules/services/ttys/agetty.nix b/nixos/modules/services/ttys/agetty.nix
-index 55d086086d36..e5d20bd83811 100644
---- a/nixos/modules/services/ttys/agetty.nix
-+++ b/nixos/modules/services/ttys/agetty.nix
-@@ -96,8 +96,7 @@ in
-               in {
-                  logging.enable = false;
-                  script = ''
--                   echo "Run getty ${name}"
--                   ${(runitGettyCmd " ${name} ${speeds} ${term.type}")}
-+                   exec ${(runitGettyCmd " ${name} ${speeds} ${term.type}")}
-                  '';
- #                 requires = [ "udev" ];
-               };
+         ${lib.optionalString config.oneshot ''
+diff --git a/nixos/modules/system/boot/runit.nix b/nixos/modules/system/boot/runit.nix
+index eb8e644268c5..b4861cafb298 100644
+--- a/nixos/modules/system/boot/runit.nix
++++ b/nixos/modules/system/boot/runit.nix
+@@ -149,6 +149,7 @@ with import ./runit-lib.nix { inherit pkgs lib; runit = config.runit.package; ma
+         '';
+         requires = map (i: "network-link-${i.name}")
+           (attrValues config.networking.interfaces);
++        softRequires = [ "firewall" ];
+       };
+       runit.services.network-online = {
+         oneshot = true;
