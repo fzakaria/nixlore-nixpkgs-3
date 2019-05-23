@@ -1,29 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] txr: limit to linux for now, dunno why Darwin build is problematic
-Date: Thu, 23 May 2019 02:19:45 +0000
-Message-ID: <61929.patch.976264d57030@nixpkgs.nixlore.dev>
-In-Reply-To: <61929@nixpkgs.nixlore.dev>
-References: <61929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.faker: 1.0.5 -> 1.0.7
+Date: Thu, 23 May 2019 02:31:00 +0000
+Message-ID: <61898.merged.1558578660@nixpkgs.nixlore.dev>
+In-Reply-To: <61898@nixpkgs.nixlore.dev>
+References: <61898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61929/commits/976264d57030c9c86501d959ccc7b37a0bc60632
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61898
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/txr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
-index cf5588209a47..4618324a75ab 100644
---- a/pkgs/tools/misc/txr/default.nix
-+++ b/pkgs/tools/misc/txr/default.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd2;
-     homepage = http://nongnu.org/txr;
-     maintainers = with stdenv.lib.maintainers; [ dtzWill ];
-+    platforms = platforms.linux; # Darwin fails although it should work AFAIK
-   };
- }
+Merged into master as aac5bd55fdae6fc60ae823110787d868671afdee.
