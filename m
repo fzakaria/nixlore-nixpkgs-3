@@ -1,37 +1,30 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: build on aarch64-linux
-Date: Thu, 23 May 2019 04:15:00 +0000
-Message-ID: <61933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: build on aarch64-linux
+Date: Thu, 23 May 2019 04:15:01 +0000
+Message-ID: <61933.patch.fabd6ac95549@nixpkgs.nixlore.dev>
+In-Reply-To: <61933@nixpkgs.nixlore.dev>
+References: <61933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61933/commits/fabd6ac95549431ea2c1880676c010c62c09b940
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-AArch64 all the things :)
-
-I want to use alacritty on an aarch64-linux platform. It works just fine.
-
-###### Things done
-
-- ☑️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ☑️ NixOS
-   - 🔲 macOS
-   - 🔲 other Linux distributions
-- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- 🔲 Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- ☑️ Tested execution of all binary files (usually in `./result/bin/`)
-- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ☑️ Assured whether relevant documentation is up to date
-- ☑️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/alacritty/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61933
-base-commit: c8f7b7c926acf3c61aa5b49f292d58f598478b4c
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index ed5bf6a85c5e..dfd1ddf8503f 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -119,6 +119,6 @@ in buildRustPackage rec {
+     homepage = https://github.com/jwilm/alacritty;
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ mic92 ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
+   };
+ }
