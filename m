@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Thu, 23 May 2019 13:47:57 +0000
-Message-ID: <61923.rc286951220@nixpkgs.nixlore.dev>
-In-Reply-To: <61923.rc286927588@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev> <61923.rc286927588@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 68: ghostscript-9.26: 1 advisory
+Date: Thu, 23 May 2019 13:47:59 +0000
+Message-ID: <61954.c495225884@nixpkgs.nixlore.dev>
+In-Reply-To: <61954@nixpkgs.nixlore.dev>
+References: <61954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r286951220
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61954#issuecomment-495225884
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -367,15 +375,17 @@ in
-> [...]
->          home = cfg.stateDir;
-> -        createHome = true;
->          useDefaultShell = true;
-> +        group = "gitea";
->        };
->      };
->  
-> +    users.groups.gitea = {};
-
-makes sense, let's do that!
+See also #59154
