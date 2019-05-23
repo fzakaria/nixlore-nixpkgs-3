@@ -1,33 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: 8.15.1 -> 8.16.0, 12.2.0 -> 12.3.1
-Date: Thu, 23 May 2019 03:15:26 +0000
-Message-ID: <61932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs-8_x: 8.15.1 -> 8.16.0
+Date: Thu, 23 May 2019 03:15:27 +0000
+Message-ID: <61932.patch.fde616182778@nixpkgs.nixlore.dev>
+In-Reply-To: <61932@nixpkgs.nixlore.dev>
+References: <61932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61932/commits/fde6161827789df1f72ab169457302a5cf6e9e31
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/v8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61932
-base-commit: c8f7b7c926acf3c61aa5b49f292d58f598478b4c
+diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
+index b29add5d0579..cf877521144a 100644
+--- a/pkgs/development/web/nodejs/v8.nix
++++ b/pkgs/development/web/nodejs/v8.nix
+@@ -5,6 +5,6 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "8.15.1";
+-    sha256 = "1ldd4p7cf7bjl4yg9d91khzd9662g3wda7g1yr0ljqjjyjiqcr3b";
++    version = "8.16.0";
++    sha256 = "0h3k5y51fyysqnqb8n5v5zxga937pipag49xzx6xr9b82phfh59m";
+   }
