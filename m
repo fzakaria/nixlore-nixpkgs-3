@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitebrowser: 3.10.1 -> 3.11.2
-Date: Thu, 23 May 2019 13:10:36 +0000
-Message-ID: <61287.merged.1558617036@nixpkgs.nixlore.dev>
-In-Reply-To: <61287@nixpkgs.nixlore.dev>
-References: <61287@nixpkgs.nixlore.dev>
+Subject: Re: Empty networking.nameservers wipes /etc/resolv.conf after a rebuild
+Date: Thu, 23 May 2019 13:27:40 +0000
+Message-ID: <61490.c495217826@nixpkgs.nixlore.dev>
+In-Reply-To: <61490@nixpkgs.nixlore.dev>
+References: <61490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61287
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61490#issuecomment-495217826
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 731fdbef7cc5982301b3009aa83fcff293337a35.
+Ah, interesting. That would probably solve this as well...
