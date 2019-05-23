@@ -1,26 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.64.0 -> 7.65.0
-Date: Thu, 23 May 2019 01:46:41 +0000
-Message-ID: <61926.c495036275@nixpkgs.nixlore.dev>
-In-Reply-To: <61926@nixpkgs.nixlore.dev>
-References: <61926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libndctl: 64.1 -> 65
+Date: Thu, 23 May 2019 01:50:16 +0000
+Message-ID: <61856.merged.1558576216@nixpkgs.nixlore.dev>
+In-Reply-To: <61856@nixpkgs.nixlore.dev>
+References: <61856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61926#issuecomment-495036275
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61856
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good. This builds:
-```
-nix build '(with import (builtins.fetchTarball { url = "https://github.com/dtzWill/nixpkgs/archive/update/curl-7.65.0.tar.gz"; }) {}; pkgs.curl)'
-```
-And runs:
-```
-$ ./result-bin/bin/curl http://neverssl.com
-<html>
-    <head>
-        <title>NeverSSL - helping you get online</title>
-[...snipped...]
-```
+Merged into master as 6858eda213973a89abcdb5bcf09eb16346889e9d.
