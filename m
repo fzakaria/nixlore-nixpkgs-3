@@ -1,35 +1,41 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl_433: enable soapysdr backend support
-Date: Thu, 23 May 2019 21:46:35 +0000
-Message-ID: <61975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl_433: enable soapysdr backend support
+Date: Thu, 23 May 2019 21:46:36 +0000
+Message-ID: <61975.patch.6180fcb54f73@nixpkgs.nixlore.dev>
+In-Reply-To: <61975@nixpkgs.nixlore.dev>
+References: <61975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61975/commits/6180fcb54f7395fd17d52e27a2083701cddb48d6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-soapy support was added in 18.12. This allows to use more SDR devices.
-
-###### Things done
-Tested with a rtl-sdr via the soapy backend and a LimeSDR-mini
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+soapy support was added in 18.12
 ---
+ pkgs/applications/radio/rtl_433/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61975
-base-commit: 3055ae4f793f1f4ae6ac855c2daca49ed323b73a
+diff --git a/pkgs/applications/radio/rtl_433/default.nix b/pkgs/applications/radio/rtl_433/default.nix
+index 5d012437e6ee..88dc64471ec7 100644
+--- a/pkgs/applications/radio/rtl_433/default.nix
++++ b/pkgs/applications/radio/rtl_433/default.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libusb1, rtl-sdr }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
++, libusb1, rtl-sdr, soapysdr-with-plugins
++}:
++
+ stdenv.mkDerivation rec {
+ 
+   version = "18.12";
+@@ -13,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+-  buildInputs = [ libusb1 rtl-sdr ];
++  buildInputs = [ libusb1 rtl-sdr soapysdr-with-plugins ];
+ 
+   meta = with stdenv.lib; {
+     description = "Decode traffic from devices that broadcast on 433.9 MHz";
