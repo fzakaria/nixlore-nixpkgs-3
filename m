@@ -1,36 +1,46 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shadowfox: 1.7.20 -> 2.0.1
-Date: Thu, 23 May 2019 01:36:29 +0000
-Message-ID: <61924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadowfox: 1.7.20 -> 2.0.1
+Date: Thu, 23 May 2019 01:36:30 +0000
+Message-ID: <61924.patch.983908ad9ff4@nixpkgs.nixlore.dev>
+In-Reply-To: <61924@nixpkgs.nixlore.dev>
+References: <61924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61924/commits/983908ad9ff4b2ea8b4d7a3f593e77d109db8576
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/SrKomodo/shadowfox-updater/releases/tag/v2.0.0
 https://github.com/SrKomodo/shadowfox-updater/releases/tag/v2.0.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/shadowfox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61924
-base-commit: 408f62bf67b0f9fbb7f10c917f517ffb334144f3
+diff --git a/pkgs/tools/networking/shadowfox/default.nix b/pkgs/tools/networking/shadowfox/default.nix
+index 4f9dba1d62f2..3b76f8b7c181 100644
+--- a/pkgs/tools/networking/shadowfox/default.nix
++++ b/pkgs/tools/networking/shadowfox/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "shadowfox";
+-  version = "1.7.20";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "SrKomodo";
+     repo = "shadowfox-updater";
+     rev = "v${version}";
+-    sha256 = "14crips12l4n050b8hrqkfqbxl0l8s3y4y9lm8n0bjpxdpjbpr7q";
++    sha256 = "0j8ljnx281a5nwd3zpw7b25ndsxc26b52glk2hqhm5fh08f9w0d8";
+   };
+ 
+   goPackagePath = "github.com/SrKomodo/shadowfox-updater";
+ 
+-  modSha256 = "143ky1fj7xglhjyzh78qzgh1m4j53kqps25c9vnq9q4vdyzm93sr";
++  modSha256 = "0anxrff09r5aw3a11iph0gigmcbmpfczm8him6ly57ywfzc5c850";
+ 
+   buildFlags = "--tags release";
+ 
