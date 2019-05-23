@@ -1,15 +1,33 @@
-From: "freddie-freeloader" <freddie-freeloader@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `signal-desktop` on 19.03 expired
-Date: Thu, 23 May 2019 21:53:55 +0000
-Message-ID: <61962.c495398852@nixpkgs.nixlore.dev>
-In-Reply-To: <61962@nixpkgs.nixlore.dev>
-References: <61962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kvirc: init at 5.0.0
+Date: Thu, 23 May 2019 22:03:02 +0000
+Message-ID: <61976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61962#issuecomment-495398852
-X-GitHub-Login: freddie-freeloader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61976
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, Michael! I just searched through the issues, next time I'll have a look at the PRs as well. Just getting slowly back into the workings of Nix*. :relaxed:
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61976
+base-commit: 25837378a22f227a674671b31f56ce2987d1c928
