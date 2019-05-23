@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk{2,3}-x11: build against pango with X11 support enabled
-Date: Thu, 23 May 2019 19:15:00 +0000
-Message-ID: <61942.merged.1558638900@nixpkgs.nixlore.dev>
-In-Reply-To: <61942@nixpkgs.nixlore.dev>
-References: <61942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 344 -> 345
+Date: Thu, 23 May 2019 19:28:00 +0000
+Message-ID: <61925.c495353135@nixpkgs.nixlore.dev>
+In-Reply-To: <61925@nixpkgs.nixlore.dev>
+References: <61925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61942
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61925#issuecomment-495353135
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fc20134de859cdd5684ebecd9d92e6542b282a3.
+Any way to ask the borg queen to run this again?
+
+```
+./configure: fork: Resource temporarily unavailable
+```
