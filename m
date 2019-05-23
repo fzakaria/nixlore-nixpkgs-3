@@ -1,35 +1,74 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vnote: init at 2.5
-Date: Thu, 23 May 2019 22:17:17 +0000
-Message-ID: <61979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vnote: init at 2.5
+Date: Thu, 23 May 2019 22:17:18 +0000
+Message-ID: <61979.patch.07cac4f9bec7@nixpkgs.nixlore.dev>
+In-Reply-To: <61979@nixpkgs.nixlore.dev>
+References: <61979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979/commits/07cac4f9bec76aa3f947570a1d9c3077c06aaa6e
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Introduce a note-taking application that knows programmers and Markdown better, [VNote](https://tamlok.github.io/vnote).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/vnote/default.nix | 35 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/office/vnote/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61979
-base-commit: e9955a10e74f61913784584d4a4f8f89b7daa811
+diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
+new file mode 100644
+index 000000000000..9cb24a512cc7
+--- /dev/null
++++ b/pkgs/applications/office/vnote/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, qmake, qtbase, qtwebengine, hicolor-icon-theme, makeDesktopItem }:
++
++let
++  description = "A note-taking application that knows programmers and Markdown better";
++  desktopItem = makeDesktopItem {
++    name = "VNote";
++    exec = "vnote";
++    icon = "vnote";
++    comment = description;
++    desktopName = "VNote";
++    categories = "Office";
++  };
++in stdenv.mkDerivation rec {
++  version = "2.5";
++  pname = "vnote";
++
++  src = fetchFromGitHub {
++    owner = "tamlok";
++    repo = "vnote";
++    fetchSubmodules = true;
++    rev = "v${version}";
++    sha256 = "17nl4z1k24wfl18f6fxs2chsmxc2526ckn5pddi2ckirbiwqwm60";
++  };
++
++  nativeBuildInputs = [ qmake ];
++  buildInputs = [ qtbase qtwebengine hicolor-icon-theme ];
++
++  meta = with stdenv.lib; {
++    inherit description;
++    homepage = "https://tamlok.github.io/vnote";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.kuznero ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a15d8ec8fd1a..a99b5c99c7b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23756,6 +23756,8 @@ in
+ 
+   ib-controller = callPackage ../applications/office/ib/controller { jdk=oraclejdk8; };
+ 
++  vnote = libsForQt5.callPackage ../applications/office/vnote { };
++
+   ssh-audit = callPackage ../tools/security/ssh-audit { };
+ 
+   thermald = callPackage ../tools/system/thermald { };
