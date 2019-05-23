@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.pex: 1.6.6 -> 1.6.7
-Date: Thu, 23 May 2019 16:36:22 +0000
-Message-ID: <61910.merged.1558629382@nixpkgs.nixlore.dev>
-In-Reply-To: <61910@nixpkgs.nixlore.dev>
-References: <61910@nixpkgs.nixlore.dev>
+Subject: Re: kodi blanks display after a few minutes idle
+Date: Thu, 23 May 2019 16:38:31 +0000
+Message-ID: <61719.c495293963@nixpkgs.nixlore.dev>
+In-Reply-To: <61719@nixpkgs.nixlore.dev>
+References: <61719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61910
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-495293963
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91ef57bbefbb42280be3ae6c756f4bc37fe6da1e.
+With regards to your cursor issue I have added the `unclutter-xfixes` package to my dedicated htpc setups and then execute it on login. This hides the cursor when the mouse isn't being moved.
+
+As far as blank display you might consider trying something like [this](https://unix.stackexchange.com/a/38179).
