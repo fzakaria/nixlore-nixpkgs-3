@@ -1,35 +1,60 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ibus-engines.table: fix after update of settings infrastructure
-Date: Thu, 23 May 2019 22:13:48 +0000
-Message-ID: <61978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ibus-engines.table: fix after update of settings infrastructure
+Date: Thu, 23 May 2019 22:13:49 +0000
+Message-ID: <61978.patch.ba21259d655c@nixpkgs.nixlore.dev>
+In-Reply-To: <61978@nixpkgs.nixlore.dev>
+References: <61978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61978/commits/ba21259d655cddcae23df4d5eb137ad5b6354896
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #56621. Adds a wrapper to deal with gsettings, and includes a hack to make things actually work (postFixup).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #56621. Adds a wrapper to deal with gsettings, and includes a hack to make
+things actually work (postFixup).
 ---
+ .../ibus-engines/ibus-table/default.nix          | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61978
-base-commit: 72b155318700af3e0a882d318c361202e307915d
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
+index 3f2ab1fc96a9..a0afb9d3355d 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub
+ , autoreconfHook, docbook2x, pkgconfig
+ , gtk3, dconf, gobject-introspection
+-, ibus, python3 }:
++, ibus, python3, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "ibus-table-${version}";
+@@ -33,14 +33,24 @@ stdenv.mkDerivation rec {
+     dconf gtk3 gobject-introspection ibus (python3.withPackages (pypkgs: with pypkgs; [ pygobject3 ]))
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook docbook2x pkgconfig python3.pkgs.wrapPython ];
++  nativeBuildInputs = [
++    autoreconfHook
++    docbook2x
++    pkgconfig
++    python3.pkgs.wrapPython
++    wrapGAppsHook
++  ];
+ 
+   postUnpack = ''
+     substituteInPlace $sourceRoot/engine/Makefile.am \
+       --replace "docbook2man" "docbook2man --sgml"
+   '';
+ 
+-  postFixup = "wrapPythonPrograms";
++  postFixup = ''
++    wrapPythonPrograms
++    sed -e 's/LookupTable/LookupTable.new/' \
++        -i "$out/share/ibus-table/engine/table.py"
++  '';
+ 
+   meta = with stdenv.lib; {
+     isIbusEngine = true;
