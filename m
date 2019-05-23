@@ -1,44 +1,36 @@
-From: "Travis Athougies" <travis@athougies.net>
+From: "Travis Athougies" <iammisc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/80] Rename to intrustd
-Date: Thu, 23 May 2019 20:55:20 +0000
-Message-ID: <61972.patch.fe634d27d698@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/80] Use cross-compiled ar in go1.4 bootstrap
+Date: Thu, 23 May 2019 20:55:21 +0000
+Message-ID: <61972.patch.05f23dbab98e@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/fe634d27d6988d78ade613786fa6082a2fde0254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/05f23dbab98edd0004587c945e762c3fa5dbd706
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/go/1.4.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 7aedd0d7e1f8..30a42df23383 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -331,8 +331,8 @@
-       zeronet = 304;
-       lirc = 305;
-       lidarr = 306;
--      kite = 307;
--      kiteuser = 308;
-+      intrustd = 307;
-+      intrustd-user = 308;
+diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
+index 40fd3f15786b..85c73c6553ac 100644
+--- a/pkgs/development/compilers/go/1.4.nix
++++ b/pkgs/development/compilers/go/1.4.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch, tzdata, iana-etc, libcCross
++C{ stdenv, lib, fetchurl, fetchpatch, tzdata, iana-etc, libcCross
+ , pkgconfig
+ , pcre
+ , Security }:
+@@ -139,6 +139,7 @@ stdenv.mkDerivation rec {
+   # The go build actually checks for CC=*/clang and does something different, so we don't
+   # just want the generic `cc` here.
+   CC = if stdenv.isDarwin then "clang" else "cc";
++  AR = "${stdenv.cc.targetPrefix}ar";
  
-       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
- 
-@@ -624,8 +624,8 @@
-       zeronet = 304;
-       lirc = 305;
-       lidarr = 306;
--      kite = 307;
--      kiteuser = 308;
-+      intrustd = 307;
-+      intrustd-user = 308;
- 
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
+   installPhase = ''
+     mkdir -p "$out/bin"
