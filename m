@@ -1,36 +1,43 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsd: 0.14.0 -> 0.15.0
-Date: Thu, 23 May 2019 12:17:34 +0000
-Message-ID: <61943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsd: 0.14.0 -> 0.15.0
+Date: Thu, 23 May 2019 12:17:35 +0000
+Message-ID: <61943.patch.bc3413b0e686@nixpkgs.nixlore.dev>
+In-Reply-To: <61943@nixpkgs.nixlore.dev>
+References: <61943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61943/commits/bc3413b0e6863c3ede28b6f0417cace621a50ea4
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[changelog](https://github.com/Peltoche/lsd/blob/master/CHANGELOG.md#0150---2019-05-23)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lsd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-cc @marsam
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61943
-base-commit: 5959e98fc2c5888c06af2d751467fb1bded8e286
+diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
+index 78dba7e3a6f0..fa20c1fad1d5 100644
+--- a/pkgs/tools/misc/lsd/default.nix
++++ b/pkgs/tools/misc/lsd/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lsd";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Peltoche";
+-    repo = "lsd";
++    repo = pname;
+     rev = version;
+-    sha256 = "1k054c4mz0z9knfn7kvvs3305z2g2w44l0cjg4k3cax06ic1grlr";
++    sha256 = "0wh68dxdzkmyrz9dsd3rdr5yrvny3y11xgm2pxb3z83ajngp1hcv";
+   };
+ 
+-  cargoSha256 = "0pg4wsk2qaljrqklnl5p3iv83314wmybyxsn1prvsjsl4b64mil9";
++  cargoSha256 = "095jf63jyd485fk8pl7grvycn7pkwnxdm5lwkmfl9p46m8q1qqr2";
+ 
+   preFixup = ''
+     install -Dm644 -t $out/share/zsh/site-functions/ target/release/build/lsd-*/out/_lsd
