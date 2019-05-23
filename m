@@ -1,24 +1,15 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi blanks display after a few minutes idle
-Date: Thu, 23 May 2019 23:13:48 +0000
-Message-ID: <61719.c495417008@nixpkgs.nixlore.dev>
-In-Reply-To: <61719@nixpkgs.nixlore.dev>
-References: <61719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: introduce a patches file in <pkg>/nix-support/
+Date: Thu, 23 May 2019 23:16:40 +0000
+Message-ID: <61974.c495417701@nixpkgs.nixlore.dev>
+In-Reply-To: <61974@nixpkgs.nixlore.dev>
+References: <61974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-495417008
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61974#issuecomment-495417701
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That works as workaround:
-```
-    services.xserver.displayManager.setupCommands = ''
-      /run/current-system/sw/bin/xset -dpms
-      /run/current-system/sw/bin/xset s off
-    '';
-```
-But I don't see that as a fix, while I could see a 10 min blank as a default that some people want, that the controller can't wake up the blankscreen is surely not a good default.
-
-But I even wonder if that is a good default for kodi, it might make sense for xfce and gnome but for kodi?
+Not sure why this is needed, because those file names are already accessible through the derivation value itself, `pkgs.mxisd.patches` -> `[ /home/infinisil/src/nixpkgs/pkgs/servers/mxisd/0001-gradle.patch ]`
