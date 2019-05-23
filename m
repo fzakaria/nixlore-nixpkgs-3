@@ -1,46 +1,44 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/80] pkgs/build-support: enable musl
-Date: Thu, 23 May 2019 20:54:59 +0000
-Message-ID: <61972.patch.df91bb06681c@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/80] pythonPackages.coverage: enable cross-compilation
+Date: Thu, 23 May 2019 20:55:00 +0000
+Message-ID: <61972.patch.c4b9ba4beab5@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/df91bb06681c949405b10e8a17b19b1cf01db9fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/c4b9ba4beab52f455752ee3b9d6f96c48274ec88
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/libredirect/default.nix   | 2 +-
- pkgs/build-support/libredirect/libredirect.c | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/coverage/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
-index d13cdd681a21..f3c4730df34a 100644
---- a/pkgs/build-support/libredirect/default.nix
-+++ b/pkgs/build-support/libredirect/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/python-modules/coverage/default.nix b/pkgs/development/python-modules/coverage/default.nix
+index 0aa38aed296d..40fe8e7a046d 100644
+--- a/pkgs/development/python-modules/coverage/default.nix
++++ b/pkgs/development/python-modules/coverage/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , mock
++, buildPackages
+ }:
  
-   buildPhase =
-     ''
--      gcc -Wall -std=c99 -O3 -shared libredirect.c -o libredirect.so -fPIC -ldl
-+      ${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc -Wall -std=c99 -O3 -shared libredirect.c -o libredirect.so -fPIC -ldl
-     '';
+ buildPythonPackage rec {
+@@ -17,9 +18,11 @@ buildPythonPackage rec {
+   doCheck = false;
+   checkInputs = [ mock ];
  
-   installPhase = "mkdir -p $out/lib; cp libredirect.so $out/lib";
-diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
-index d1e8f77fb1f6..221da2382e40 100644
---- a/pkgs/build-support/libredirect/libredirect.c
-+++ b/pkgs/build-support/libredirect/libredirect.c
-@@ -16,6 +16,9 @@ static int nrRedirects = 0;
- static char * from[MAX_REDIRECTS];
- static char * to[MAX_REDIRECTS];
- 
-+#undef open64 // Needed for musl
-+#undef fopen64 // Needed for musl
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +
- // FIXME: might run too late.
- static void init() __attribute__((constructor));
- 
+   meta = {
+     description = "Code coverage measurement for python";
+     homepage = http://nedbatchelder.com/code/coverage/;
+     license = lib.licenses.bsd3;
+   };
+-}
+\ No newline at end of file
++}
