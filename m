@@ -1,29 +1,38 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes meson for systemd-boot AArch64 cross-build
-Date: Thu, 23 May 2019 00:00:58 +0000
-Message-ID: <61847.rc286732461@nixpkgs.nixlore.dev>
-In-Reply-To: <61847.rc286394729@nixpkgs.nixlore.dev>
-References: <61847@nixpkgs.nixlore.dev> <61847.rc286394729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libheif: add patch for CVE-2019-11471
+Date: Thu, 23 May 2019 00:16:13 +0000
+Message-ID: <61919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847#discussion_r286732461
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61919
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -62,13 +62,16 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      [properties]
->      needs_exe_wrapper = true
->  
->      [host_machine]
->      system = '${targetPackages.stdenv.targetPlatform.parsed.kernel.name}'
-> -    cpu_family = '${targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
-> +    # http://mesonbuild.com/Reference-tables.html#cpu-families
-> +    cpu_family = '${if targetPackages.stdenv.isAarch64 then "aarch64" else targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
+###### Motivation for this change
+Should resolve https://github.com/NixOS/nixpkgs/issues/60839
 
-You replied just as I was pushing a new revision :). Yeah I think the attrset approach might end up being better considering the different discrepancies.
+Needed a bit of modification from upstream changeset.
 
-Should the attrset only implement overrides from `cpu.name`, a missing attribute assumed to be the value of `cpu.name` or should the attrset list all known values, and a missing attribute be a throw?
+Unfortunately this project doesn't have any fixed tests as such.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61919
+base-commit: aae4c114a4f8e722ed221d47ecbb6a391682bca9
