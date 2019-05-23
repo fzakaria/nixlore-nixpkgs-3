@@ -1,54 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: add patch for CVE-2019-11471
-Date: Thu, 23 May 2019 00:16:14 +0000
-Message-ID: <61919.patch.355ce18c1dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <61919@nixpkgs.nixlore.dev>
-References: <61919@nixpkgs.nixlore.dev>
+Subject: Re: gtk{2,3}-x11 fails to build on Darwin
+Date: Thu, 23 May 2019 00:28:51 +0000
+Message-ID: <61891.closed.1558571331@nixpkgs.nixlore.dev>
+In-Reply-To: <61891@nixpkgs.nixlore.dev>
+References: <61891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61919/commits/355ce18c1dc5e1bd27b569671f3b7dbb6cce46d3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61891
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libheif/1.4.0-CVE-2019-11471.patch  | 15 +++++++++++++++
- pkgs/development/libraries/libheif/default.nix    |  2 ++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
-
-diff --git a/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch b/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
-new file mode 100644
-index 000000000000..2ea1b124ce7b
---- /dev/null
-+++ b/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
-@@ -0,0 +1,15 @@
-+Adapted from upstream commit 995a4283d8ed2d0d2c1ceb1a577b993df2f0e014
-+--- a/libheif/heif_context.cc
-++++ b/libheif/heif_context.cc
-+@@ -571,6 +571,11 @@
-+             image->set_is_alpha_channel_of(refs[0]);
-+ 
-+             auto master_iter = m_all_images.find(refs[0]);
-++            if (master_iter == m_all_images.end()) {
-++              return Error(heif_error_Invalid_input,
-++                           heif_suberror_Nonexisting_item_referenced,
-++                           "Non-existing alpha image referenced");
-++            }
-+             master_iter->second->set_alpha_channel(image);
-+           }
-+
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index 581a579cbe2c..3182345bfd48 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0vbjknkb2ccmw3xh2j8ljz5sj9i8wv92iw7zghcc5wn64sk1xkk2";
-   };
- 
-+  patches = [ ./1.4.0-CVE-2019-11471.patch ];
-+
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [ libde265 x265 libpng libjpeg ];
- 
+Closed.
