@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zsdcc: init at unstable-2018-02-24
-Date: Tue, 21 May 2019 00:52:09 +0000
-Message-ID: <35463.c494199383@nixpkgs.nixlore.dev>
-In-Reply-To: <35463@nixpkgs.nixlore.dev>
-References: <35463@nixpkgs.nixlore.dev>
+Subject: Re: Intermittent issue building Krita (4.0.x)
+Date: Thu, 23 May 2019 08:45:43 +0000
+Message-ID: <35359.c495125297@nixpkgs.nixlore.dev>
+In-Reply-To: <35359@nixpkgs.nixlore.dev>
+References: <35359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35463#issuecomment-494199383
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35359#issuecomment-495125297
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bignaux are you able to address the comments above?
+Hehe... I didn't notice we have a ticket for this parallel-make problem.  Upstream: https://bugs.kde.org/show_bug.cgi?id=407591
