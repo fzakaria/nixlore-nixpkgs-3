@@ -1,43 +1,27 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsd: 0.14.0 -> 0.15.0
-Date: Thu, 23 May 2019 12:17:35 +0000
-Message-ID: <61943.patch.bc3413b0e686@nixpkgs.nixlore.dev>
-In-Reply-To: <61943@nixpkgs.nixlore.dev>
-References: <61943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.rasterio: 1.0.22 -> 1.0.23
+Date: Thu, 23 May 2019 12:19:42 +0000
+Message-ID: <61915.rc286913738@nixpkgs.nixlore.dev>
+In-Reply-To: <61915.rc286907265@nixpkgs.nixlore.dev>
+References: <61915@nixpkgs.nixlore.dev> <61915.rc286907265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61943/commits/bc3413b0e6863c3ede28b6f0417cace621a50ea4
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61915#discussion_r286913738
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lsd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
+> @@ -1,22 +1,22 @@
+> [...]
+>      repo = "rasterio";
+>      rev = version;
+> -    sha256 = "1gx48qjiahlwflmjlkndp3ricd03jmzfx7i9ffgq7a2i6gcm36zp";
+> +    sha256 = "1xypc86prwkv6ypy87g6r1p5y6d6c51vfxd3z6hjd1hv2ks7zjs1";
+>    };
+>  
+> -  checkInputs = [ boto3 pytest pytestcov packaging hypothesis ];
+> +  checkInputs = [ boto3 pytest pytestcov packaging hypothesis ] ++ lib.optional (!isPy3k) [ mock ];
 
-diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
-index 78dba7e3a6f0..fa20c1fad1d5 100644
---- a/pkgs/tools/misc/lsd/default.nix
-+++ b/pkgs/tools/misc/lsd/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lsd";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "Peltoche";
--    repo = "lsd";
-+    repo = pname;
-     rev = version;
--    sha256 = "1k054c4mz0z9knfn7kvvs3305z2g2w44l0cjg4k3cax06ic1grlr";
-+    sha256 = "0wh68dxdzkmyrz9dsd3rdr5yrvny3y11xgm2pxb3z83ajngp1hcv";
-   };
- 
--  cargoSha256 = "0pg4wsk2qaljrqklnl5p3iv83314wmybyxsn1prvsjsl4b64mil9";
-+  cargoSha256 = "095jf63jyd485fk8pl7grvycn7pkwnxdm5lwkmfl9p46m8q1qqr2";
- 
-   preFixup = ''
-     install -Dm644 -t $out/share/zsh/site-functions/ target/release/build/lsd-*/out/_lsd
+Indeed. Actually I meant not to use a list since there is only one element to add.
