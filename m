@@ -1,44 +1,42 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadowfox: 1.7.20 -> 2.0.1
-Date: Thu, 23 May 2019 01:40:10 +0000
-Message-ID: <61924.c495035083@nixpkgs.nixlore.dev>
-In-Reply-To: <61924@nixpkgs.nixlore.dev>
-References: <61924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 7.64.0 -> 7.65.0
+Date: Thu, 23 May 2019 01:41:02 +0000
+Message-ID: <61926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61924#issuecomment-495035083
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61926
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on my machine:
-```
-nix build '(with import (builtins.fetchTarball { url = "https://github.com/dtzWill/nixpkgs/archive/update/shadowfox-2.0.1.tar.gz"; }) {}; pkgs.shadowfox)'
-```
-`shadowfox-updater` seems to run:
-```
-$ ./result/bin/shadowfox-updater --help
-Usage of ./result/bin/shadowfox-updater:
-  -generate-uuids
-    	Wheter to automatically generate UUIDs or not
-  -profile-index int
-    	Index of profile to use
-  -profile-name string
-    	Name of profile to use, if not defined or not found will fallback to profile-index
-  -set-dark-theme
-    	Wheter to automatically set Firefox's dark theme
-  -uninstall
-    	Wheter to install or uninstall ShadowFox
-```
-`compiler` doesn't work, should it?
-```
-$ ./result/bin/compiler --help
-panic: exec: "go": executable file not found in $PATH
+###### Motivation for this change
 
-goroutine 1 [running]:
-main.checkErr(...)
-	/build/source/compiler/main.go:10
-main.main()
-	/build/source/compiler/main.go:36 +0x4cf
-```
+https://curl.haxx.se/changes.html#7_65_0
+
+Fixes some security issues, see release notes for relevant CVE's and
+other information.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This may cause a problem with pycurl's tests,
+but they fail for me sometimes regardlesss (non-deterministically)
+so might not be related.  Just something to check :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61926
+base-commit: aae4c114a4f8e722ed221d47ecbb6a391682bca9
