@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: add patch for CVE-2019-11471
-Date: Thu, 23 May 2019 08:12:58 +0000
-Message-ID: <61919.closed.1558599178@nixpkgs.nixlore.dev>
-In-Reply-To: <61919@nixpkgs.nixlore.dev>
-References: <61919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua*Packages TLS updates
+Date: Thu, 23 May 2019 08:40:06 +0000
+Message-ID: <61818.merged.1558600806@nixpkgs.nixlore.dev>
+In-Reply-To: <61818@nixpkgs.nixlore.dev>
+References: <61818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61919
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61818
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3a7a7a7695faef61fadacf2d28107ae6ebafbacb.
