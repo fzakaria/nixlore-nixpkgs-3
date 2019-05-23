@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utf8proc: 2.3.0 -> 2.4.0
-Date: Thu, 23 May 2019 01:45:31 +0000
-Message-ID: <61928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utf8proc: 2.3.0 -> 2.4.0
+Date: Thu, 23 May 2019 01:45:32 +0000
+Message-ID: <61928.patch.f7cea7a400b1@nixpkgs.nixlore.dev>
+In-Reply-To: <61928@nixpkgs.nixlore.dev>
+References: <61928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61928/commits/f7cea7a400b1176c6aba963d8ae1176843384701
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/utf8proc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61928
-base-commit: 408f62bf67b0f9fbb7f10c917f517ffb334144f3
+diff --git a/pkgs/development/libraries/utf8proc/default.nix b/pkgs/development/libraries/utf8proc/default.nix
+index 72f6f57553fb..91bf7e393784 100644
+--- a/pkgs/development/libraries/utf8proc/default.nix
++++ b/pkgs/development/libraries/utf8proc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "utf8proc";
+-  version = "2.3.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "JuliaStrings";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1jhjl7nw6262ks5zrk447qmh6z2r5rrnnrm742dk33d7031g3s55";
++    sha256 = "1i42hqwc8znqii9brangwkxk5cyc2lk95ip405fg88zr7z2ncr34";
+   };
+ 
+   makeFlags = [ "prefix=$(out)" ];
