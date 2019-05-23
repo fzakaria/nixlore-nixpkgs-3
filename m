@@ -1,16 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Thu, 23 May 2019 08:04:31 +0000
-Message-ID: <60035.c495112008@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2019 08:46:25 +0000
+Message-ID: <60035.c495125584@nixpkgs.nixlore.dev>
 In-Reply-To: <60035@nixpkgs.nixlore.dev>
 References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-495112008
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-495125584
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Krita, it may be this issue: #35359
-https://bugs.kde.org/show_bug.cgi?id=407591
+Yes, I'm fairly certain, i.e. it's unrelated to this PR.
