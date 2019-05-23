@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plata-theme: 0.7.6 -> 0.8.1
-Date: Thu, 23 May 2019 16:15:43 +0000
-Message-ID: <61884.c495286132@nixpkgs.nixlore.dev>
-In-Reply-To: <61884@nixpkgs.nixlore.dev>
-References: <61884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.pex: 1.6.6 -> 1.6.7
+Date: Thu, 23 May 2019 16:36:22 +0000
+Message-ID: <61910.merged.1558629382@nixpkgs.nixlore.dev>
+In-Reply-To: <61910@nixpkgs.nixlore.dev>
+References: <61910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61884#issuecomment-495286132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61910
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#61844 already bumped it to 0.8.0
+Merged into master as 91ef57bbefbb42280be3ae6c756f4bc37fe6da1e.
