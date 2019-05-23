@@ -1,40 +1,41 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/ids: remove avahi uid/gid
-Date: Thu, 23 May 2019 13:03:43 +0000
-Message-ID: <61945.patch.d85bef0e888f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/doc: add section about avahi changes
+Date: Thu, 23 May 2019 13:03:44 +0000
+Message-ID: <61945.patch.711fdf3645ff@nixpkgs.nixlore.dev>
 In-Reply-To: <61945@nixpkgs.nixlore.dev>
 References: <61945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61945/commits/d85bef0e888f6d2e9fd0fdcb80ddf011bb938ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61945/commits/711fdf3645ff0e4e2c2052cf0f4b37e073ee6e5d
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 5b7fa5d2b98f..8e5bb69a4062 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -44,7 +44,7 @@
-       vsftpd = 7;
-       ftp = 8;
-       bitlbee = 9;
--      avahi = 10;
-+      #avahi = 10; # removed 2019-05-22
-       nagios = 11;
-       atd = 12;
-       postfix = 13;
-@@ -358,7 +358,7 @@
-       vsftpd = 7;
-       ftp = 8;
-       bitlbee = 9;
--      avahi = 10;
-+      #avahi = 10; # removed 2019-05-22
-       #nagios = 11; # unused
-       atd = 12;
-       postfix = 13;
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index ead8f3abd8b2..dffe5a531b2e 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -154,6 +154,18 @@
+      </listitem>
+     </itemizedlist>
+    </listitem>
++   <listitem>
++    <para>
++     The package <literal>avahi</literal> is now built using the well-known
++     location <literal>/etc/avahi/services</literal> for looking up service
++     definitions. Additionally the module <option>avahi</option> now supports
++     custom service definitions via
++     <option>services.avahi.extraServiceFiles</option>, wich are then placed
++     in the aforementioned directory. See <citerefentry>
++     <refentrytitle>avahi.service</refentrytitle><manvolnum>5</manvolnum>
++     </citerefentry> for more information on custom service definitions.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
