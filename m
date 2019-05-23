@@ -1,55 +1,21 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.imgaug doesn't build due to missing dependencies
-Date: Thu, 23 May 2019 06:10:17 +0000
-Message-ID: <61936@nixpkgs.nixlore.dev>
+Subject: Re: libglvnd broken on darwin
+Date: Thu, 23 May 2019 07:12:21 +0000
+Message-ID: <61921.c495096305@nixpkgs.nixlore.dev>
+In-Reply-To: <61921@nixpkgs.nixlore.dev>
+References: <61921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61936
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61921#issuecomment-495096305
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Sorry, I wasn't aware darwin was using libglvnd at all!
 
-With the latest update on imgaug. The 0.2.8 version doesn't build.
+Making `addOpenGLRunpath` a no-op on darwin as suggested in https://github.com/NixOS/nixpkgs/pull/60985#discussion_r286762496 won't work, as we explicitly call `addOpenGLRunpath` on certain binaries and `.so` files, which likely don't even exist on darwin, so the calls to `addOpenGLRunpath` itself would need to be made conditional.
 
-It reports an error from 19.03:
+Is darwin using more mesa drivers than the swrast? Do we have the same problems as in https://github.com/NixOS/nixpkgs/pull/60985 there, too? If we do, is there something analogous we can do on darwin (call `install_name_tool` in `addOpenGLRunpath` if it's a dylib)?
 
-```
-Collecting opencv-python (from imgaug==0.2.8)
-  Could not find a version that satisfies the requirement opencv-python (from imgaug==0.2.8) (from versions: )
-No matching distribution found for opencv-python (from imgaug==0.2.8)
-```
-
-From master it reports:
-
-```
-Collecting imageio (from imgaug==0.2.8)
-  Could not find a version that satisfies the requirement imageio (from imgaug==0.2.8) (from versions: )
-No matching distribution found for imageio (from imgaug==0.2.8)
-builder for '/nix/store/1v8vnhvc2z475czbywmnn231nz7chh09-python3.7-imgaug-0.2.8.drv' failed with exit code 1
-error: build of '/nix/store/1v8vnhvc2z475czbywmnn231nz7chh09-python3.7-imgaug-0.2.8.drv' failed
-```
-
-### Steps to reproduce
-
-Try building `pkgs.python3Packages.imgaug` from the latest master/19.03.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.31, Formbay ML 2 A, noversion`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/61936
+Unfortunately, due to lack of hardware, I can't test this myself. I could make a PR calling `addOpenGLRunpath` only on darwin, though.
