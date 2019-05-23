@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-telegram: patch away alembic dependency
-Date: Thu, 23 May 2019 20:12:13 +0000
-Message-ID: <59519.c495367483@nixpkgs.nixlore.dev>
-In-Reply-To: <59519@nixpkgs.nixlore.dev>
-References: <59519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rstudio upgrade
+Date: Thu, 23 May 2019 21:08:10 +0000
+Message-ID: <59512.c495385529@nixpkgs.nixlore.dev>
+In-Reply-To: <59512@nixpkgs.nixlore.dev>
+References: <59512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59519#issuecomment-495367483
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59512#issuecomment-495385529
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's indeed a good question. I guess not (atm), but this should be fixable by recurseIntoAttrs, right?
-
-I believe that should be correct.
+Late to the draw, but FWIW everything LGTM as well. My use cases still work. Thanks for the update!
