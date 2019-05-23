@@ -1,38 +1,54 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libheif: add patch for CVE-2019-11471
-Date: Thu, 23 May 2019 00:16:13 +0000
-Message-ID: <61919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libheif: add patch for CVE-2019-11471
+Date: Thu, 23 May 2019 00:16:14 +0000
+Message-ID: <61919.patch.355ce18c1dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <61919@nixpkgs.nixlore.dev>
+References: <61919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61919/commits/355ce18c1dc5e1bd27b569671f3b7dbb6cce46d3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Should resolve https://github.com/NixOS/nixpkgs/issues/60839
-
-Needed a bit of modification from upstream changeset.
-
-Unfortunately this project doesn't have any fixed tests as such.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libheif/1.4.0-CVE-2019-11471.patch  | 15 +++++++++++++++
+ pkgs/development/libraries/libheif/default.nix    |  2 ++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61919
-base-commit: aae4c114a4f8e722ed221d47ecbb6a391682bca9
+diff --git a/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch b/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
+new file mode 100644
+index 000000000000..2ea1b124ce7b
+--- /dev/null
++++ b/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
+@@ -0,0 +1,15 @@
++Adapted from upstream commit 995a4283d8ed2d0d2c1ceb1a577b993df2f0e014
++--- a/libheif/heif_context.cc
+++++ b/libheif/heif_context.cc
++@@ -571,6 +571,11 @@
++             image->set_is_alpha_channel_of(refs[0]);
++ 
++             auto master_iter = m_all_images.find(refs[0]);
+++            if (master_iter == m_all_images.end()) {
+++              return Error(heif_error_Invalid_input,
+++                           heif_suberror_Nonexisting_item_referenced,
+++                           "Non-existing alpha image referenced");
+++            }
++             master_iter->second->set_alpha_channel(image);
++           }
++
+diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
+index 581a579cbe2c..3182345bfd48 100644
+--- a/pkgs/development/libraries/libheif/default.nix
++++ b/pkgs/development/libraries/libheif/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0vbjknkb2ccmw3xh2j8ljz5sj9i8wv92iw7zghcc5wn64sk1xkk2";
+   };
+ 
++  patches = [ ./1.4.0-CVE-2019-11471.patch ];
++
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ libde265 x265 libpng libjpeg ];
+ 
