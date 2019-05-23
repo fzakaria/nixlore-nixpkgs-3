@@ -1,97 +1,36 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/gitea: replace deprecated usage of PermissionsStartOnly see #53852
-Date: Thu, 23 May 2019 01:25:29 +0000
-Message-ID: <61923.patch.7145cf224c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <61923@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shadowfox: 1.7.20 -> 2.0.1
+Date: Thu, 23 May 2019 01:36:29 +0000
+Message-ID: <61924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923/commits/7145cf224c3eb45985d9bfc483c9e13c16fdaa91
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61924
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 25 +++++++++----------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index b3b7ec10e6ea..7daa2dd0d4cc 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -305,7 +305,15 @@ in
-     };
- 
-     systemd.tmpfiles.rules = [
-+      "d '${cfg.stateDir}' - ${cfg.user} gitea - -"
-+      "d '${cfg.stateDir}/conf' - ${cfg.user} gitea - -"
-+      "d '${cfg.stateDir}/custom/conf' - ${cfg.user} gitea - -"
-+      "d '${cfg.repositoryRoot}' - ${cfg.user} gitea - -"
-       "Z '${cfg.stateDir}' - ${cfg.user} gitea - -"
-+
-+      # If we have a folder or symlink with gitea locales, remove it
-+      # And symlink the current gitea locales in place
-+      "L+ '${cfg.stateDir}/conf/locale' - - - - ${gitea.out}/locale"
-     ];
- 
-     systemd.services.gitea = {
-@@ -318,12 +326,8 @@ in
-         runConfig = "${cfg.stateDir}/custom/conf/app.ini";
-         secretKey = "${cfg.stateDir}/custom/conf/secret_key";
-       in ''
--        # Make sure that the stateDir exists, as well as the conf dir in there
--        mkdir -p ${cfg.stateDir}/conf
--
-         # copy custom configuration and generate a random secret key if needed
-         ${optionalString (cfg.useWizard == false) ''
--          mkdir -p ${cfg.stateDir}/custom/conf
-           cp -f ${configFile} ${runConfig}
- 
-           if [ ! -e ${secretKey} ]; then
-@@ -338,7 +342,6 @@ in
-           chmod 640 ${runConfig} ${secretKey}
-         ''}
- 
--        mkdir -p ${cfg.repositoryRoot}
-         # update all hooks' binary paths
-         HOOKS=$(find ${cfg.repositoryRoot} -mindepth 4 -maxdepth 6 -type f -wholename "*git/hooks/*")
-         if [ "$HOOKS" ]
-@@ -348,20 +351,12 @@ in
-           sed -ri 's,/nix/store/[a-z0-9.-]+/bin/bash,${pkgs.bash}/bin/bash,g' $HOOKS
-           sed -ri 's,/nix/store/[a-z0-9.-]+/bin/perl,${pkgs.perl}/bin/perl,g' $HOOKS
-         fi
--        # If we have a folder or symlink with gitea locales, remove it
--        if [ -e ${cfg.stateDir}/conf/locale ]
--        then
--          rm -r ${cfg.stateDir}/conf/locale
--        fi
--        # And symlink the current gitea locales in place
--        ln -s ${gitea.out}/locale ${cfg.stateDir}/conf/locale
-+
-         # update command option in authorized_keys
-         if [ -r ${cfg.stateDir}/.ssh/authorized_keys ]
-         then
-           sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${gitea.bin}/bin/gitea,g' ${cfg.stateDir}/.ssh/authorized_keys
-         fi
--      '' + ''
--        chown ${cfg.user} -R ${cfg.stateDir}
-       '';
- 
-       serviceConfig = {
-@@ -369,7 +364,6 @@ in
-         User = cfg.user;
-         Group = "gitea";
-         WorkingDirectory = cfg.stateDir;
--        PermissionsStartOnly = true;
-         ExecStart = "${gitea.bin}/bin/gitea web";
-         Restart = "always";
-       };
-@@ -385,7 +379,6 @@ in
-       gitea = {
-         description = "Gitea Service";
-         home = cfg.stateDir;
--        createHome = true;
-         useDefaultShell = true;
-         group = "gitea";
-       };
+https://github.com/SrKomodo/shadowfox-updater/releases/tag/v2.0.0
+https://github.com/SrKomodo/shadowfox-updater/releases/tag/v2.0.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61924
+base-commit: 408f62bf67b0f9fbb7f10c917f517ffb334144f3
