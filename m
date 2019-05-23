@@ -1,44 +1,58 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/80] redis: enable cross-compilation
-Date: Thu, 23 May 2019 20:55:01 +0000
-Message-ID: <61972.patch.4516bc266b0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/80] Enable sysctl on boot and activate configuration when switching
+Date: Thu, 23 May 2019 20:55:02 +0000
+Message-ID: <61972.patch.6b1dc8cb378e@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/4516bc266b0c68e3e4fdc83642e12b152cec1eda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/6b1dc8cb378ef25c00e7a7f542403d3feb0ce66c
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/redis/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/modules/config/sysctl.nix                     | 13 ++++++++++++-
+ .../activation/switch-to-configuration-runit.pl     |  3 +++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index ab2ff85939f6..d89c627f5d86 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index 74bff602a477..21ac655525b5 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, lua }:
-+{ stdenv, lib, fetchurl, lua, buildPackages }:
+-{ config, lib, ... }:
++{ pkgs, config, lib, ... }:
  
- stdenv.mkDerivation rec {
-   version = "4.0.11";
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1fqvxlpaxr80iykyvpf1fia8rxh4zz8paf5nnjncsssqwwxfflzw";
-   };
+ with lib;
  
-+  patchPhase = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-+    substituteInPlace deps/hiredis/Makefile --replace "STLIB_MAKE_CMD=ar" "STLIB_MAKE_CMD=${buildPackages.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}ar"
-+    substituteInPlace deps/lua/Makefile --replace ranlib "${buildPackages.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}ranlib"
-+    substituteInPlace deps/lua/src/Makefile \
-+         --replace ranlib "${buildPackages.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}ranlib"
-+    substituteInPlace deps/Makefile --replace "AR=ar" "AR=${buildPackages.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}ar" \
-+         --replace "cd jemalloc && ./configure" "cd jemalloc && ./configure --host=${stdenv.cc.targetPrefix}"
-+  '';
+@@ -52,6 +52,17 @@ in
+         restartTriggers = [ config.environment.etc."sysctl.d/nixos.conf".source ];
+       };
+ 
++    runit.services.sysctl = {
++      script = ''
++        while true; do
++          sysctl --system
 +
-   buildInputs = [ lua ];
-   makeFlags = "PREFIX=$(out)";
- 
++          inotifywait /etc/sysctl.d/
++        done
++      '';
++      path = [ pkgs.procps pkgs.inotify-tools ];
++    };
++
+     # Enable hardlink and symlink restrictions.  See
+     # https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=800179c9b8a1e796e441674776d11cd4c05d61d7
+     # for details.
+diff --git a/nixos/modules/system/activation/switch-to-configuration-runit.pl b/nixos/modules/system/activation/switch-to-configuration-runit.pl
+index 1b342951bbf4..6ff47a975084 100644
+--- a/nixos/modules/system/activation/switch-to-configuration-runit.pl
++++ b/nixos/modules/system/activation/switch-to-configuration-runit.pl
+@@ -190,3 +190,6 @@ if ( $totalActions == 0 ) {
+         }
+     }
+ }
++
++print STDERR "activating the configuration...\n";
++system("$out/activate", "$out") == 0 or die "Failed to activate configuration";
