@@ -1,525 +1,681 @@
 From: "Travis Athougies" <iammisc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/80] More runit dev work
-Date: Thu, 23 May 2019 20:54:28 +0000
-Message-ID: <61972.patch.2381d25612ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/80] More runit changes
+Date: Thu, 23 May 2019 20:54:29 +0000
+Message-ID: <61972.patch.191ff39cacb8@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/2381d25612ab6a150c7237a1a1a5ae89914821bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/191ff39cacb8f9735651bdde0ce58c18355af48c
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/power-management.nix     |  8 +++-
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/hardware/udev.nix      | 21 ++++++++-
- nixos/modules/services/networking/dhcpcd.nix  |  5 +-
- nixos/modules/system/activation/top-level.nix |  8 ++--
- nixos/modules/system/boot/init.nix            | 27 +++++++++++
- nixos/modules/system/boot/runit.nix           | 47 +++++++++++++++++--
- nixos/modules/system/boot/shutdown.nix        |  2 -
- nixos/modules/system/boot/stage-1-init.sh     |  2 +-
- nixos/modules/system/boot/stage-1.nix         | 22 +++++----
- nixos/modules/system/boot/stage-2-init.sh     |  7 +--
- nixos/modules/system/boot/stage-2.nix         | 12 +++++
- nixos/modules/system/boot/systemd.nix         | 24 ++++++++++
- pkgs/development/libraries/dbus/default.nix   |  8 ++--
- .../development/libraries/libusb1/default.nix |  8 ++--
- pkgs/os-specific/linux/lvm2/default.nix       | 20 ++++----
- 16 files changed, 176 insertions(+), 46 deletions(-)
- create mode 100644 nixos/modules/system/boot/init.nix
+ nixos/modules/config/system-path.nix          |   6 +-
+ nixos/modules/services/hardware/udev.nix      |  13 ++
+ .../modules/services/networking/ssh/sshd.nix  |  46 +++--
+ nixos/modules/services/networking/unbound.nix |  35 +++-
+ nixos/modules/services/ttys/agetty.nix        |  37 ++++
+ .../system/activation/activation-script.nix   |   4 +-
+ nixos/modules/system/boot/runit-lib.nix       | 173 ++++++++++++++++++
+ nixos/modules/system/boot/runit.nix           |  71 ++++++-
+ nixos/modules/system/boot/stage-2-init.sh     |   2 +-
+ nixos/modules/system/boot/timesyncd.nix       |   2 +-
+ .../libraries/freetype/default.nix            |   4 -
+ pkgs/os-specific/bsd/netbsd/default.nix       |   3 +-
+ pkgs/tools/system/runit/default.nix           |  24 ++-
+ 13 files changed, 378 insertions(+), 42 deletions(-)
+ create mode 100644 nixos/modules/system/boot/runit-lib.nix
 
-diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-index 0277f1ad11e9..cf77ba5f4acd 100644
---- a/nixos/modules/config/power-management.nix
-+++ b/nixos/modules/config/power-management.nix
-@@ -26,6 +26,12 @@ in
-           '';
-       };
- 
-+      initResumeCommands = mkOption {
-+        type = types.lines;
-+        description = "Commands executed by the init system after the system resumes from suspend-to-RAM";
-+        internal = true;
-+      };
-+
-       resumeCommands = mkOption {
-         type = types.lines;
-         default = "";
-@@ -94,7 +100,7 @@ in
-         after = [ "suspend.target" "hibernate.target" "hybrid-sleep.target" ];
-         script =
-           ''
--            ${config.systemd.package}/bin/systemctl try-restart post-resume.target
-+            ${cfg.initResumeCommands}
-             ${cfg.resumeCommands}
-             ${cfg.powerUpCommands}
-           '';
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index cb4d23dca0cd..1f0643ab8bdd 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -767,6 +767,7 @@
-   ./system/boot/coredump.nix
-   ./system/boot/emergency-mode.nix
-   ./system/boot/grow-partition.nix
-+  ./system/boot/init.nix
-   ./system/boot/initrd-network.nix
-   ./system/boot/initrd-ssh.nix
-   ./system/boot/kernel.nix
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index 196820ff6d19..3d9a3b0f2ec7 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -19,9 +19,9 @@ let
+       pkgs.diffutils
+       pkgs.findutils
+       pkgs.gawk
+-      (if pkgs.stdenv.hostPlatform.isMusl
+-       then pkgs.musl-utils
+-       else pkgs.glibc) # for ldd, getent
++      pkgs.getent
++      pkgs.getconf
++      pkgs.stdenv.cc.libc # For ld
+       pkgs.gnugrep
+       pkgs.gnupatch
+       pkgs.gnused
 diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index f768c3d828df..8d26a109a45a 100644
+index 8d26a109a45a..49fc81f92188 100644
 --- a/nixos/modules/services/hardware/udev.nix
 +++ b/nixos/modules/services/hardware/udev.nix
-@@ -7,6 +7,7 @@ let
-   cfg = config.services.udev;
+@@ -307,6 +307,19 @@ in
  
-   udev = cfg.package;
-+  nativeUdev = cfg.package.nativeDrv;
+   config = mkIf (config.services.udev.enable && !config.boot.isContainer) {
  
-   extraUdevRules = pkgs.writeTextFile {
-     name = "extra-udev-rules";
-@@ -181,16 +182,34 @@ in
-     services.udev = {
++    runit.services.udev = {
++      name = "udev";
++      logging = {
++        enable = true;
++      };
++      script = ''
++        ${config.services.udev.package}/bin/udevd
++      '';
++      check = ''
++        exec ${config.services.udev.package}/bin/udevadm settle
++      '';
++    };
++
+     services.udev.package = mkIf config.systemd.enable config.systemd.package;
  
-       package = mkOption {
--        type = types.nullOr types.package;
-+        type = types.package;
-         description = "Default udev package to use";
+     services.udev.extraRules = nixosRules;
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index c16fbe8a52fa..3caa0ce32e56 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -54,6 +54,22 @@ let
+     ));
+   in listToAttrs (map mkAuthKeyFile usersWithKeys);
+ 
++  prepareKeysScript = ''
++    mkdir -m 0755 -p /etc/ssh
++
++    ${flip concatMapStrings cfg.hostKeys (k: ''
++      if ! [ -f "${k.path}" ]; then
++          ssh-keygen \
++            -t "${k.type}" \
++            ${if k ? bits then "-b ${toString k.bits}" else ""} \
++            ${if k ? rounds then "-a ${toString k.rounds}" else ""} \
++            ${if k ? comment then "-C '${k.comment}'" else ""} \
++            ${if k ? openSSHFormat && k.openSSHFormat then "-o" else ""} \
++            -f "${k.path}" \
++            -N ""
++      fi
++    '')}
++  '';
+ in
+ 
+ {
+@@ -342,6 +358,21 @@ in
+         "ssh/sshd_config".text = cfg.extraConfig;
        };
  
-+      udevd = mkOption {
-+        type = types.string;
-+        internal = true;
-+        description = "Name of udevd executable provided by system";
++    runit.services.sshd = {
++      environment.LD_LIBRARY_PATH = nssModulesPath;
++
++      logging = {
++        enable = true;
++        redirectStderr = true;
 +      };
 +
-+      udevdPath = mkOption {
-+        type = types.string;
-+        internal = true;
-+        description = "Path to udev binary in the nix store";
-+      };
++      script = ''
++        ${prepareKeysScript}
 +
-       enable = mkOption {
-         type = types.bool;
-         default = true;
-         description = "Whether or not to enable udev";
++        exec ${cfgc.package}/bin/sshd -f /etc/ssh/sshd_config
++      '';
++    };
++
+     systemd =
+       let
+         service =
+@@ -358,20 +389,7 @@ in
+                 # socket activation, it goes to the remote side (#19589).
+                 exec >&2
+ 
+-                mkdir -m 0755 -p /etc/ssh
+-
+-                ${flip concatMapStrings cfg.hostKeys (k: ''
+-                  if ! [ -f "${k.path}" ]; then
+-                      ssh-keygen \
+-                        -t "${k.type}" \
+-                        ${if k ? bits then "-b ${toString k.bits}" else ""} \
+-                        ${if k ? rounds then "-a ${toString k.rounds}" else ""} \
+-                        ${if k ? comment then "-C '${k.comment}'" else ""} \
+-                        ${if k ? openSSHFormat && k.openSSHFormat then "-o" else ""} \
+-                        -f "${k.path}" \
+-                        -N ""
+-                  fi
+-                '')}
++                ${prepareKeysScript}
+               '';
+ 
+             serviceConfig =
+diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+index 1a35979ad44c..6c675e7770f0 100644
+--- a/nixos/modules/services/networking/unbound.nix
++++ b/nixos/modules/services/networking/unbound.nix
+@@ -42,6 +42,17 @@ let
+     ${forward}
+   '';
+ 
++  preStartScript =  ''
++    mkdir -m 0755 -p ${stateDir}/dev/
++    cp ${confFile} ${stateDir}/unbound.conf
++    ${optionalString cfg.enableRootTrustAnchor ''
++      ${pkgs.unbound}/bin/unbound-anchor -a ${rootTrustAnchorFile} || echo "Root anchor updated!"
++      chown unbound ${stateDir} ${rootTrustAnchorFile}
++    ''}
++    touch ${stateDir}/dev/random
++    ${pkgs.utillinux}/bin/mount --bind -n /dev/urandom ${stateDir}/dev/random
++  '';
++
+ in
+ 
+ {
+@@ -108,16 +119,7 @@ in
+       wants = [ "nss-lookup.target" ];
+       wantedBy = [ "multi-user.target" ];
+ 
+-      preStart = ''
+-        mkdir -m 0755 -p ${stateDir}/dev/
+-        cp ${confFile} ${stateDir}/unbound.conf
+-        ${optionalString cfg.enableRootTrustAnchor ''
+-          ${pkgs.unbound}/bin/unbound-anchor -a ${rootTrustAnchorFile} || echo "Root anchor updated!"
+-          chown unbound ${stateDir} ${rootTrustAnchorFile}
+-        ''}
+-        touch ${stateDir}/dev/random
+-        ${pkgs.utillinux}/bin/mount --bind -n /dev/urandom ${stateDir}/dev/random
+-      '';
++      preStart = preStartScript;
+ 
+       serviceConfig = {
+         ExecStart = "${pkgs.unbound}/bin/unbound -d -c ${stateDir}/unbound.conf";
+@@ -131,6 +133,19 @@ in
        };
+     };
  
-+      builtinUdevRulesCommands = mkOption {
-+        type = types.lines;
-+        description = "Commands to copy the builtin udev rules from the derivation to the initial ramdisk";
-+        internal = true;
-+      };
++    runit.services.unbound = {
++      logging.enable = true;
++      script = ''
++        ${preStartScript}
 +
-       packages = mkOption {
-         type = types.listOf types.path;
-         default = [];
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index efdbca5d52e8..9909e4de62db 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -71,7 +71,10 @@ let
-           # anything ever again ("couldn't resolve ..., giving up on
-           # it"), so we silently lose time synchronisation. This also
-           # applies to openntpd.
--          ${config.systemd.package}/bin/systemctl try-reload-or-restart ntpd.service openntpd.service || true
-+          # TODO: polymorphic init systems
-+          ${lib.optionalString config.systemd.enable ''
-+            ${config.systemd.package}/bin/systemctl try-reload-or-restart ntpd.service openntpd.service || true
-+            ''}
-       fi
- 
-       ${cfg.runHook}
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index c431e6e09507..0c84de36fabd 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -69,10 +69,8 @@ let
- 
-       ln -s ${config.system.build.etc}/etc $out/etc
-       ln -s ${config.system.path} $out/sw
--      ln -s "$systemd" $out/systemd
- 
-       echo -n "$configurationName" > $out/configuration-name
--      echo -n "systemd ${toString config.systemd.package.interfaceVersion}" > $out/init-interface-version
-       echo -n "$nixosLabel" > $out/nixos-version
-       echo -n "${pkgs.stdenv.hostPlatform.system}" > $out/system
- 
-@@ -90,6 +88,7 @@ let
- 
-       echo -n "${toString config.system.extraDependencies}" > $out/extra-dependencies
- 
-+      ${config.system.init.extraSystemBuilderCmds}
-       ${config.system.extraSystemBuilderCmds}
-     '';
- 
-@@ -98,7 +97,7 @@ let
-   # kernel, systemd units, init scripts, etc.) as well as a script
-   # `switch-to-configuration' that activates the configuration and
-   # makes it bootable.
--  baseSystem = pkgs.stdenvNoCC.mkDerivation {
-+  baseSystem = pkgs.stdenvNoCC.mkDerivation ({
-     name = let hn = config.networking.hostName;
-                nn = if (hn != "") then hn else "unnamed";
-         in "nixos-system-${nn}-${config.system.nixos.label}";
-@@ -107,7 +106,6 @@ let
-     buildCommand = systemBuilder;
- 
-     inherit (pkgs) utillinux coreutils;
--    systemd = config.systemd.package;
-     shell = "${pkgs.bash}/bin/sh";
-     su = "${pkgs.shadow.su}/bin/su";
- 
-@@ -124,7 +122,7 @@ let
-     # Needed by switch-to-configuration.
- 
-     perl = "${pkgs.perl}/bin/perl " + (concatMapStringsSep " " (lib: "-I${lib}/${pkgs.perl.libPrefix}") (with pkgs.perlPackages; [ FileSlurp NetDBus XMLParser XMLTwig ]));
--  };
-+  } // config.system.init.extraBaseSystemAttrs);
- 
-   # Handle assertions and warnings
- 
-diff --git a/nixos/modules/system/boot/init.nix b/nixos/modules/system/boot/init.nix
-new file mode 100644
-index 000000000000..3e06e07c6174
---- /dev/null
-+++ b/nixos/modules/system/boot/init.nix
-@@ -0,0 +1,27 @@
-+{ config, lib, ... }:
++        exec ${pkgs.unbound}/bin/unbound -d -c ${stateDir}/unbound.conf
++      '';
 +
-+{
-+  options = with lib; {
-+    system.init = {
-+      extraBaseSystemAttrs = mkOption {
-+        type = types.attrsOf types.path;
-+        default = {};
-+        internal = true;
-+        description = ''
-+          Extra environment variables to pass to baseSystem builder
-+        '';
-+      };
++      stop = ''
++        ${pkgs.utillinux}/bin/umount ${stateDir}/dev/random
++      '';
++    };
 +
-+      extraSystemBuilderCmds = mkOption {
-+        type = types.lines;
-+        internal = true;
-+        description = ''
-+          A set of commands to be run before the other
-+          extraSystemBuilderCmds, meant to initialize the init system
-+        '';
+     # If networkmanager is enabled, ask it to interface with unbound.
+     networking.networkmanager.dns = "unbound";
+ 
+diff --git a/nixos/modules/services/ttys/agetty.nix b/nixos/modules/services/ttys/agetty.nix
+index b50de496e975..7b1ddde3a751 100644
+--- a/nixos/modules/services/ttys/agetty.nix
++++ b/nixos/modules/services/ttys/agetty.nix
+@@ -7,6 +7,18 @@ let
+   autologinArg = optionalString (config.services.mingetty.autologinUser != null) "--autologin ${config.services.mingetty.autologinUser}";
+   gettyCmd = extraArgs: "@${pkgs.utillinux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login ${autologinArg} ${extraArgs}";
+ 
++  runitGettyCmd = extraArgs: "${pkgs.utillinux}/sbin/agetty --login-program ${pkgs.shadow}/bin/login ${autologinArg} ${extraArgs}";
++
++  terminalConfig = {
++    options = {
++      type = mkOption {
++        type = types.string;
++        description = "terminfo terminal type";
++        default = "linux";
 +      };
 +    };
 +  };
 +
-+  config = { };
-+}
-diff --git a/nixos/modules/system/boot/runit.nix b/nixos/modules/system/boot/runit.nix
-index e86fc7c60fad..dd4f910885d0 100644
---- a/nixos/modules/system/boot/runit.nix
-+++ b/nixos/modules/system/boot/runit.nix
-@@ -17,8 +17,49 @@ with lib;
-     };
-   };
+ in
  
--  config = mkIf config.runit.enable {
--    environment.systemPackages = [ config.runit.package ];
--  };
-+  config =
-+    let runit = config.runit.package;
-+        poweroff = pkgs.writeScript "runit-poweroff" ''
-+          ${lib.getBin runit}/bin/runit-init 0
+ {
+@@ -55,6 +67,14 @@ in
+         '';
+       };
+ 
++      manualConsole = mkOption {
++        type = types.attrsOf (types.submodule terminalConfig);
++        default = { };
++        description = ''
++          Consoles to configure manually. Needed by some inits, like runit
 +        '';
-+    in mkIf config.runit.enable {
-+      environment.systemPackages = [ config.runit.package ];
++      };
 +
-+      boot.kernel.sysctl."kernel.poweroff_cmd" = "${poweroff}";
+     };
+ 
+   };
+@@ -67,6 +87,23 @@ in
+     # nixos.label would not rebuild manual pages
+     services.mingetty.greetingLine = mkDefault ''<<< Welcome to NixOS ${config.system.nixos.label} (\m) - \l >>>'';
+ 
++    runit.services =
++      listToAttrs (mapAttrsToList
++        (name: term:
++           { name = "getty-${name}";
++             value =
++              let speeds = concatStringsSep "," (map toString config.services.mingetty.serialSpeed);
++              in {
++                 logging.enable = false;
++                 script = ''
++                   echo "Run getty ${name}"
++                   ls -l /dev/${name}
++                   ${(runitGettyCmd " ${name} ${speeds} ${term.type}")}
++                 '';
++#                 requires = [ "udev" ];
++              };
++           }) config.services.mingetty.manualConsole);
 +
-+      services.udev.package = pkgs.eudev;
-+      services.udev.udevd = "udevd";
-+      services.udev.udevdPath = "${config.services.udev.package}/bin/udevd";
-+      services.udev.builtinUdevRulesCommands = ''
-+        cp -v ${config.services.udev.package}/var/lib/udev/rules.d/60-cdrom_id.rules $out/
-+        cp -v ${config.services.udev.package}/var/lib/udev/rules.d/60-persistent-storage.rules $out/
-+        cp -v ${config.services.udev.package}/var/lib/udev/rules.d/80-drivers.rules $out/
+     systemd.services."getty@" =
+       { serviceConfig.ExecStart = [
+           "" # override upstream default with an empty ExecStart
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 9eaa70ff9fc2..0ed7c0f53eb9 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -21,9 +21,7 @@ let
+     [ coreutils
+       gnugrep
+       findutils
+-      (if pkgs.stdenv.hostPlatform.isMusl
+-       then pkgs.musl-utils
+-       else glibc) # needed for getent
++      getent
+       shadow
+       nettools # needed for hostname
+       utillinux # needed for mount and mountpoint
+diff --git a/nixos/modules/system/boot/runit-lib.nix b/nixos/modules/system/boot/runit-lib.nix
+new file mode 100644
+index 000000000000..bd8eff971797
+--- /dev/null
++++ b/nixos/modules/system/boot/runit-lib.nix
+@@ -0,0 +1,173 @@
++{ pkgs, lib, runit }:
++
++with lib;
++let bin = lib.getBin runit;
++
++    waitForDependencies = timeout: deps: ''
++       ${optionalString (builtins.length deps > 0)
++          "${bin}/bin/sv start -w ${builtins.toString timeout} ${concatStringsSep " " (map (dep: "/etc/sv/${dep}") deps)}"}
++     '';
++
++    makeServiceDir = name: config:
++      pkgs.runCommand name
++        { inherit (config) runScript finishScript;
++
++          checkScript =
++            if builtins.isNull config.check then null
++            else ''
++              #!${pkgs.runtimeShell} -e
++              ${config.check}
++            '';
++
++          passAsFile = [ "runScript" "checkScript" "finishScript" ];
++          preferLocalBuild = true;
++          allowSubstitutes = false;
++        }
++        ''
++          mkdir -p "$out"
++          mv "$runScriptPath" "$out/run"
++          chmod +x "$out/run"
++
++          if [ -n "$checkScriptPath" ]; then
++            mv "$checkScriptPath" "$out/check"
++            chmod +x "$out/check"
++          fi
++
++          if [ -n "$finishScriptPath" ]; then
++            mv "$finishScriptPath" "$out/check"
++            chmod +x "$out/check"
++          fi
++
++          ln -s /var/run/runit/sv.${name} $out/supervise
++        '';
++in {
++
++  checkService = services: name: { requires, ... }:
++    concatMap (reqName: [
++      { assertion = builtins.hasAttr reqName services;
++        message = "The runit service ${name} depends on an unknown service: ${reqName}"; }
++
++      { assertion = !(builtins.hasAttr reqName services) || services."${reqName}".enable;
++        message = "The runit service ${name} depends on ${reqName}, but it is marked as disabled"; }
++    ]) requires;
++
++  makeService = name: config:
++    { name = "sv/${name}";
++      value = { source = makeServiceDir name config; }; };
++
++  serviceConfig = {name, config, ...}: {
++    options = {
++      name = mkOption {
++        type = types.string;
++        description = "Service name";
++        internal = true;
++      };
++
++      enable = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Whether to enable this service";
++      };
++
++      requires = mkOption {
++        default = [];
++        type = types.listOf types.str;
++        description = ''
++          Units that we require to be up before we start
++        '';
++      };
++
++      waitTime = mkOption {
++        default = 1;
++        type = types.int;
++        description = ''
++          How long to wait for the required units to be up before starting
++        '';
++      };
++
++      script = mkOption {
++        type = types.str;
++        default = "";
++        description = "Shell commands executed as the service's main process";
++      };
++
++      stop = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Shell commands to run when the service process exits";
++      };
++
++      oneshot = mkOption {
++        type = types.bool;
++        default = false;
++        description = "If true, bring the service down if it completes successfully";
++      };
++
++      check = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Runit check command";
++      };
++
++      logging = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Whether to enable logging for this service";
++      };
++
++      environment = mkOption {
++        type = with types; attrsOf (nullOr (either str (either path package)));
++        default = { };
++        description = ''
++          Environment variables for this runit service
++        '';
++      };
++
++      runScript = mkOption {
++        type = types.string;
++        description = ''
++          The contents of runit /etc/sv/<unit-name>/run script
++        '';
++      };
++
++      finishScript = mkOption {
++        type = types.nullOr types.string;
++        default = null;
++        description = ''
++          The contents of runit /etc/sv/<unit-name>/finish script, or null if not needed
++        '';
++      };
++    };
++
++    config = {
++      name = mkDefault name;
++      runScript = mkDefault ''
++        #!${pkgs.runtimeShell} -e
++        ${waitForDependencies config.waitTime config.requires}
++        echo "[ init ] starting ${config.name}"
++        ${pkgs.coreutils}/bin/env -c "/etc/sv/${config.name}" \
++           ${lib.concatStringsSep "\n"
++              (lib.mapAttrsToList (name: val: "${name}=\"${val}\"") config.environment)}
++           ${pkgs.writeScript "runit-service" config.script}
 +      '';
 +
-+      nixpkgs.overlays = [
-+        (self: super: {
-+           udev = super.eudev;
++      finishScript = mkIf (config.stop != null || config.oneshot) ''
++        #!${pkgs.runtimeShell} -e
 +
-+           procps = super.procps.override { withSystemd = false; };
++        ${lib.optionalString (config.stop != null) "${pkgs.writeScript "runit-stop" config.stop} $1 $2"}
 +
-+           utillinux = super.utillinux.override { systemd = null; };
-+
-+           lvm2 = super.lvm2.override { enable_systemd = false; systemd = null;
-+                                        udev = config.services.udev.package; };
-+
-+           dbus = super.dbus.override { systemdSupport = false; };
-+
-+           libusb1 = super.libusb1.override { systemdSupport = false; systemd = null; };
-+
-+         })
-+      ];
-+
-+      system.init.extraSystemBuilderCmds = "";
-+
-+      boot.startInitCommands = ''
-+        echo "starting runit..."
-+        PATH="$PATH:/run/current-system/sw/bin/" runit-init
++        ${lib.optionalString config.oneshot ''
++             if [ $1 -eq 0 ]; then
++               sv exit ${name}
++               ${pkgs.coreutils}/bin/sleep 30
++               echo "${name} still running..."
++             else
++               echo "${name} failed. Waiting 3 seconds to restart"
++               ${pkgs.coreutils}/bin/sleep 3
++               exit 0
++             fi
++          ''}
 +      '';
 +    };
++  };
++}
+diff --git a/nixos/modules/system/boot/runit.nix b/nixos/modules/system/boot/runit.nix
+index dd4f910885d0..afcb696880ab 100644
+--- a/nixos/modules/system/boot/runit.nix
++++ b/nixos/modules/system/boot/runit.nix
+@@ -1,8 +1,15 @@
+ { config, pkgs, stdenv, lib, ... }:
  
- }
-diff --git a/nixos/modules/system/boot/shutdown.nix b/nixos/modules/system/boot/shutdown.nix
-index 11041066e07c..e31a61c1294e 100644
---- a/nixos/modules/system/boot/shutdown.nix
-+++ b/nixos/modules/system/boot/shutdown.nix
-@@ -22,6 +22,4 @@ with lib;
-       };
+ with lib;
++with import ./runit-lib.nix { inherit pkgs lib; runit = config.runit.package; };
++
+ {
+ 
++  # TODO
++  #   - Logging
++  #   - Networknig
++  #   - SSH
++
+   options = {
+     runit.enable = mkOption {
+       type = types.bool;
+@@ -15,6 +22,12 @@ with lib;
+       default = pkgs.runit;
+       description = "Runit package.";
+     };
++
++    runit.services = mkOption {
++      default = {};
++      type = types.attrsOf ( types.submodule serviceConfig );
++      description = "Definition of runit services";
++    };
+   };
+ 
+   config =
+@@ -22,7 +35,48 @@ with lib;
+         poweroff = pkgs.writeScript "runit-poweroff" ''
+           ${lib.getBin runit}/bin/runit-init 0
+         '';
++
++        runit1 = pkgs.writeScript "runit1" ''
++          #!${pkgs.runtimeShell} -e
++          echo "Runit1"
++        '';
++
++        runit2 = pkgs.writeScript "runit2" ''
++          #!${pkgs.runtimeShell} -e
++          echo "Running runsvdir"
++          ${pkgs.coreutils}/bin/ls -l /etc/sv
++          exec runsvdir -P /etc/sv/
++        '';
++
++        runit3 = pkgs.writeScript "runit3" ''
++          #!${pkgs.runtimeShell} -e
++          echo 'Shutting down'
++
++          sv force-stop /etc/sv/*
++          sv exit /etc/sv/*
++
++          echo 'Sending SIGTERM to all processes...'
++          ${pkgs.procps}/bin/pkill --inverse -s0,1 -TERM
++          sleep 1 # TODO allow configure
++          echo 'Sending SIGKILL to all processes...'
++          ${pkgs.procps}/bin/pkill --inverse -s0,1 -KILL
++
++          ${pkgs.utillinux}/bin/swapoff -a
++          ${pkgs.utillinux}/bin/umount -r -a -t nosysfs,noproc,nodevtmpfs,notmpfs
++
++          echo 'Remount root read only...'
++          ${pkgs.utillinux}/bin/mount -o remount,ro /
++
++          echo 'Syncing file systems'
++          sync
++        '';
+     in mkIf config.runit.enable {
++      assertions = concatLists (mapAttrsToList (checkService config.runit.services) config.runit.services);
++
++      warnings =
++        lib.optional config.networking.useDHCP
++          "runit does not support automatic network interface detection. Please list your network interfaces manually";
++
+       environment.systemPackages = [ config.runit.package ];
+ 
+       boot.kernel.sysctl."kernel.poweroff_cmd" = "${poweroff}";
+@@ -54,12 +108,25 @@ with lib;
+          })
+       ];
+ 
+-      system.init.extraSystemBuilderCmds = "";
++      system.init.extraSystemBuilderCmds = ''
++         mkdir -p $out/var/run/runit
++      '';
+ 
+       boot.startInitCommands = ''
+         echo "starting runit..."
+-        PATH="$PATH:/run/current-system/sw/bin/" runit-init
++        ${pkgs.coreutils}/bin/mkdir -p $out/var/run/runit
++        ${pkgs.utillinux}/bin/mount -t tmpfs -o size=16m tmpfs /var/run/runit
++
++        PATH="$PATH:/run/current-system/sw/bin/" exec runit-init
+       '';
++
++      environment.etc =
++        listToAttrs (mapAttrsToList makeService config.runit.services) //
++        { "runit/.keep" = { text = ""; };
++          "runit/1" = { source = runit1; };
++          "runit/2" = { source = runit2; };
++          "runit/3" = { source = runit3; };
++        };
      };
  
--  boot.kernel.sysctl."kernel.poweroff_cmd" = "${config.systemd.package}/sbin/poweroff";
--
  }
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 06c35ec646f1..361a3b9371cc 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -207,7 +207,7 @@ echo "running udev..."
- mkdir -p /etc/udev
- ln -sfn @udevRules@ /etc/udev/rules.d
- mkdir -p /dev/.mdadm
--systemd-udevd --daemon
-+@udevd@ --daemon
- udevadm trigger --action=add
- udevadm settle
- 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index e7167999a6f8..19df51e8ef2f 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -9,7 +9,8 @@ with lib;
- 
- let
- 
--  udev = config.systemd.package;
-+  udev = config.services.udev.package;
-+  udevEnabled = config.services.udev.enable;
- 
-   modulesTree = config.system.modulesTree;
-   firmware = config.hardware.firmware;
-@@ -116,12 +117,14 @@ let
-       copy_bin_and_libs ${pkgs.mdadm}/sbin/mdadm
-       copy_bin_and_libs ${pkgs.mdadm}/sbin/mdmon
- 
--      # Copy udev.
--      copy_bin_and_libs ${udev}/lib/systemd/systemd-udevd
--      copy_bin_and_libs ${udev}/bin/udevadm
--      for BIN in ${udev}/lib/udev/*_id; do
--        copy_bin_and_libs $BIN
--      done
-+      ${lib.optionalString udevEnabled ''
-+        # Copy udev.
-+        copy_bin_and_libs ${config.services.udev.udevdPath}
-+        copy_bin_and_libs ${udev}/bin/udevadm
-+        for BIN in ${udev}/lib/udev/*_id; do
-+          copy_bin_and_libs $BIN
-+        done
-+       ''}
- 
-       # Copy modprobe.
-       copy_bin_and_libs ${pkgs.kmod}/bin/kmod
-@@ -203,9 +206,7 @@ let
- 
-       echo 'ENV{LD_LIBRARY_PATH}="${extraUtils}/lib"' > $out/00-env.rules
- 
--      cp -v ${udev}/lib/udev/rules.d/60-cdrom_id.rules $out/
--      cp -v ${udev}/lib/udev/rules.d/60-persistent-storage.rules $out/
--      cp -v ${udev}/lib/udev/rules.d/80-drivers.rules $out/
-+      ${config.services.udev.builtinUdevRulesCommands}
-       cp -v ${pkgs.lvm2}/lib/udev/rules.d/*.rules $out/
-       ${config.boot.initrd.extraUdevRulesCommands}
- 
-@@ -261,6 +262,7 @@ let
-     inherit (config.boot) resumeDevice;
- 
-     inherit (config.system.build) earlyMountScript;
-+    inherit (config.services.udev) udevd;
- 
-     inherit (config.boot.initrd) checkJournalingFS
-       preLVMCommands preDeviceCommands postDeviceCommands postMountCommands preFailCommands kernelModules;
 diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 03daafa1ce4f..f61630d1d66c 100644
+index f61630d1d66c..bd3dd8c54e41 100644
 --- a/nixos/modules/system/boot/stage-2-init.sh
 +++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -164,9 +164,4 @@ ln -sfn /run/booted-system /nix/var/nix/gcroots/booted-system
+@@ -164,4 +164,4 @@ ln -sfn /run/booted-system /nix/var/nix/gcroots/booted-system
  exec 1>&$logOutFd 2>&$logErrFd
  exec {logOutFd}>&- {logErrFd}>&-
  
+-PATH=@fsPackagesPath@ @shell@ @startInitCommands@
++PATH=@fsPackagesPath@ exec @shell@ @startInitCommands@
+diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+index 8d8bfe5900a9..f332c6d8fd12 100644
+--- a/nixos/modules/system/boot/timesyncd.nix
++++ b/nixos/modules/system/boot/timesyncd.nix
+@@ -8,7 +8,7 @@ with lib;
+ 
+     services.timesyncd = {
+       enable = mkOption {
+-        default = !config.boot.isContainer;
++        default = !config.boot.isContainer && config.systemd.enable;
+         type = types.bool;
+         description = ''
+           Enables the systemd NTP client daemon.
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index c0ad0ac0a236..b84beaecfcbe 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -2,7 +2,6 @@
+ , buildPackages
+ , pkgconfig, which, makeWrapper
+ , zlib, bzip2, libpng, gnumake, glib
+-, buildPackages
+ 
+ , # FreeType supports LCD filtering (colloquially referred to as sub-pixel rendering).
+   # LCD filtering is also known as ClearType and covered by several Microsoft patents.
+@@ -53,9 +52,6 @@ in stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--disable-static" "--bindir=$(dev)/bin" ];
+ 
+-  # native compiler to generate building tool
+-  CC_BUILD = "${buildPackages.stdenv.cc}/bin/cc";
 -
--# Start systemd.
--echo "starting systemd..."
--PATH=/run/current-system/systemd/lib/systemd:@fsPackagesPath@ \
--    LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive \
--    exec systemd
-+PATH=@fsPackagesPath@ @shell@ @startInitCommands@
-diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
-index acd9992753e4..b13d8983a43d 100644
---- a/nixos/modules/system/boot/stage-2.nix
-+++ b/nixos/modules/system/boot/stage-2.nix
-@@ -23,6 +23,11 @@ let
-         ${config.boot.postBootCommands}
-         ${config.powerManagement.powerUpCommands}
-       '';
+   # The asm for armel is written with the 'asm' keyword.
+   CFLAGS = optionalString stdenv.isAarch32 "-std=gnu99";
+   CC_BUILD = "${buildPackages.stdenv.cc}/bin/cc";
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index c53b7e50b9f3..ab7b51d28544 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -309,12 +309,13 @@ let
+     ];
+ 
+     # override defaults to prevent infinite recursion
+-    nativeBuildInputs = [ nbBuildPackages.makeMinimal ];
++    nativeBuildInputs = [ nbBuildPackages.makeMinimal zlib ];
+     buildInputs = [ zlib ];
+ 
+     # temporarily use gnuinstall for bootstrapping
+     # bsdinstall will be built later
+     makeFlags = [ "INSTALL=${buildPackages.coreutils}/bin/install" ];
++    configureFlags = [ "--cache-file=config.cache" ];
+     installFlags = [];
+     RENAME = "-D";
+ 
+diff --git a/pkgs/tools/system/runit/default.nix b/pkgs/tools/system/runit/default.nix
+index 4d5de56fbf0d..1f4d34858cc0 100644
+--- a/pkgs/tools/system/runit/default.nix
++++ b/pkgs/tools/system/runit/default.nix
+@@ -1,10 +1,26 @@
+-{ stdenv, fetchurl
++{ stdenv, fetchurl, lib
+ 
+ # Build runit-init as a static binary
+ , static ? false
+ }:
+ 
+-stdenv.mkDerivation rec {
++let commands = [
++      "chpst"
++      "runit"
++      "runit-init"
++      "runsv"
++      "runsvstat"
++      "runsvctrl"
++      "runsvchdir"
++      "runsvdir"
++      "sv"
++      "svlogd"
++      "utmpset"
 +
-+    startInitCommands = pkgs.writeText "start-init"
-+      ''
-+        ${config.boot.startInitCommands}
-+      '';
-   };
++      "svwaitup"
++      "svwaitdown"
++    ];
++in stdenv.mkDerivation rec {
+   name = "runit-${version}";
+   version = "2.1.2";
  
- in
-@@ -31,6 +36,13 @@ in
-   options = {
- 
-     boot = {
-+      startInitCommands = mkOption {
-+        type = types.lines;
-+        description = ''
-+          Shell commands to launch the init program (usually systemd)
-+        '';
-+        internal = true;
-+      };
- 
-       postBootCommands = mkOption {
-         default = "";
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 0a60f33b2cb4..3878f3140843 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -907,6 +907,30 @@ in
-     systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
-     systemd.services.systemd-random-seed.unitConfig.ConditionVirtualization = "!container";
- 
-+    boot.kernel.sysctl."kernel.poweroff_cmd" = "${config.systemd.package}/sbin/poweroff";
+@@ -40,11 +56,13 @@ stdenv.mkDerivation rec {
+     # Both of these are originally hard-coded to gcc
+     echo ${stdenv.cc.targetPrefix}cc > conf-cc
+     echo ${stdenv.cc.targetPrefix}cc > conf-ld
 +
-+    powerManagement.initResumeCommands = "${config.systemd.package}/bin/systemctl try-restart post-resume.target";
-+
-+    system.init.extraBaseSystemAttrs = { systemd = "${cfg.package}"; };
-+    system.init.extraSystemBuilderCmds = ''
-+      ln -s "$systemd" $out/systemd
-+      echo -n "systemd ${toString cfg.package.interfaceVersion}" > $out/init-interface-version
-+    '';
-+    services.udev.udevd = "systemd-udevd";
-+    services.udev.udevdPath = "${config.services.udev.package}/lib/systemd/systemd-udevd";
-+    services.udev.builtinUdevRulesCommands = ''
-+      cp -v ${config.services.udev.package}/lib/udev/rules.d/60-cdrom_id.rules $out/
-+      cp -v ${config.services.udev.package}/lib/udev/rules.d/60-persistent-storage.rules $out/
-+      cp -v ${config.services.udev.package}/lib/udev/rules.d/80-drivers.rules $out/
-+    '';
-+
-+    boot.startInitCommands = ''
-+      # Start systemd.
-+      echo "starting systemd..."
-+      PATH="/run/current-system/systemd/lib/systemd:$PATH" \
-+          LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive \
-+          exec systemd
-+    '';
-   };
- 
-   # FIXME: Remove these eventually.
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index d771fed6feaa..78fb237b496a 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -48,14 +48,12 @@ self = stdenv.mkDerivation {
-       "--with-session-socket-dir=/tmp"
-       "--with-system-pid-file=/run/dbus/pid"
-       "--with-system-socket=/run/dbus/system_bus_socket"
-+      "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-+      "--with-systemduserunitdir=$(out)/etc/systemd/user"
-       "--enable-user-session"
-       "--datadir=/etc"
-       "--libexecdir=$(out)/libexec"
--    ] ++ lib.optional (!x11Support) "--without-x"
--      ++ lib.optionals systemdSupport [
--           "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--           "--with-systemduserunitdir=$(out)/etc/systemd/user"
--         ];
-+    ] ++ lib.optional (!x11Support) "--without-x";
- 
-     # Enable X11 autolaunch support in libdbus. This doesn't actually depend on X11
-     # (it just execs dbus-launch in dbus.tools), contrary to what the configure script demands.
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index ac5c38a34f11..eedd4b138bb3 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit }:
-+{ stdenv, lib, fetchurl, pkgconfig, systemd ? null, udev ? null, libobjc, IOKit
-+, systemdSupport ? stdenv.isLinux }:
- 
- stdenv.mkDerivation rec {
-   name = "libusb-1.0.22";
-@@ -12,13 +13,14 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   propagatedBuildInputs =
--    stdenv.lib.optional stdenv.isLinux systemd ++
-+    stdenv.lib.optional systemdSupport systemd ++
-+    lib.optional (!(isNull udev)) udev ++
-     stdenv.lib.optionals stdenv.isDarwin [ libobjc IOKit ];
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
- 
-   preFixup = stdenv.lib.optionalString stdenv.isLinux ''
--    sed 's,-ludev,-L${systemd.lib}/lib -ludev,' -i $out/lib/libusb-1.0.la
-+    sed 's,-ludev,-L${lib.getLib udev}/lib -ludev,' -i $out/lib/libusb-1.0.la
++    makeFlagsArray+=("IT=${lib.concatStringsSep " " commands}")
    '';
  
-   meta = with stdenv.lib; {
-diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index 096eefe8a68f..4b428acdd8e5 100644
---- a/pkgs/os-specific/linux/lvm2/default.nix
-+++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, fetchpatch, pkgconfig, systemd, udev, utillinux, libuuid
--, thin-provisioning-tools, enable_dmeventd ? false }:
-+{ lib, stdenv, fetchurl, fetchpatch, pkgconfig, systemd, udev, utillinux, libuuid
-+, thin-provisioning-tools, enable_dmeventd ? false, enable_systemd ? true }:
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp -t $out/bin $(< ../package/commands)
++    cp -t $out/bin ${lib.concatStringsSep " " commands}
  
- let
-   version = "2.02.177";
-@@ -31,8 +31,10 @@ stdenv.mkDerivation {
- 
-   preConfigure =
-     ''
--      substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
--        --replace /usr/bin/udevadm ${systemd}/bin/udevadm
-+      ${lib.optionalString enable_systemd ''
-+         substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
-+            --replace /usr/bin/udevadm ${systemd}/bin/udevadm
-+        ''}
- 
-       sed -i /DEFAULT_SYS_DIR/d Makefile.in
-       sed -i /DEFAULT_PROFILE_DIR/d conf/Makefile.in
-@@ -72,10 +74,12 @@ stdenv.mkDerivation {
-       substituteInPlace $out/lib/udev/rules.d/13-dm-disk.rules \
-         --replace $out/sbin/blkid ${utillinux}/sbin/blkid
- 
--      # Systemd stuff
--      mkdir -p $out/etc/systemd/system $out/lib/systemd/system-generators
--      cp scripts/blk_availability_systemd_red_hat.service $out/etc/systemd/system
--      cp scripts/lvm2_activation_generator_systemd_red_hat $out/lib/systemd/system-generators
-+      ${lib.optionalString enable_systemd ''
-+        # Systemd stuff
-+        mkdir -p $out/etc/systemd/system $out/lib/systemd/system-generators
-+        cp scripts/blk_availability_systemd_red_hat.service $out/etc/systemd/system
-+        cp scripts/lvm2_activation_generator_systemd_red_hat $out/lib/systemd/system-generators
-+       ''}
-     '';
- 
-   meta = with stdenv.lib; {
+     mkdir -p $man/share/man
+     cp -r ../man $man/share/man/man8
