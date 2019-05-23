@@ -1,46 +1,36 @@
-From: "Travis Athougies" <travis@athougies.net>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/80] Do not mount everything in runit yet
+Subject: [PATCH 0/1] addOpenGLRunpath: only apply to ELF files
 Date: Thu, 23 May 2019 20:55:15 +0000
-Message-ID: <61972.patch.a60fbff37cc0@nixpkgs.nixlore.dev>
-In-Reply-To: <61972@nixpkgs.nixlore.dev>
-References: <61972@nixpkgs.nixlore.dev>
+Message-ID: <61973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/a60fbff37cc0c17137f009b34439609f567470c8
-X-GitHub-Login: tathougies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61973
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/runit.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/runit.nix b/nixos/modules/system/boot/runit.nix
-index 1cbf150e9a5d..f2eb2c024643 100644
---- a/nixos/modules/system/boot/runit.nix
-+++ b/nixos/modules/system/boot/runit.nix
-@@ -58,9 +58,6 @@ with import ./runit-lib.nix { inherit pkgs lib; runit = config.runit.package; ma
-             ln -s $(readlink -f "$i") /run/current-services/$(basename "$i")
-           done
- 
--          # Swap script
--          ${lib.concatStringsSep "\n\n" (map mkSwapScript config.swapDevices)}
--
-           exec runsvdir -P /run/current-services/
-         '';
- 
-@@ -175,13 +172,6 @@ with import ./runit-lib.nix { inherit pkgs lib; runit = config.runit.package; ma
-          '';
-          deps = [ "modprobe" ];
-       };
--
--      system.activationScripts.mounts = {
--        text = ''
--          ${pkgs.utillinux}/bin/mount -aF
--        '';
--        deps = [ "specialfs" ];
--      };
-     };
- 
- }
+Fix/workaround for #61921
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @ambrop72
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61973
+base-commit: 4eca30148fa4fa9784df59f163e4367f663c729d
