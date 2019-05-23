@@ -1,35 +1,81 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] vnote: init at 2.5
-Date: Thu, 23 May 2019 22:12:25 +0000
-Message-ID: <61977@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] pythonPackages.flask-babelex: init at 0.9.3
+Date: Thu, 23 May 2019 22:12:26 +0000
+Message-ID: <61977.patch.c49c74d8ce80@nixpkgs.nixlore.dev>
+In-Reply-To: <61977@nixpkgs.nixlore.dev>
+References: <61977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61977/commits/c49c74d8ce80537bc83de4685d03fc9081ab7237
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Introduce a note-taking application that knows programmers and Markdown better, [VNote](https://tamlok.github.io/vnote).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-babelex/default.nix  | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-babelex/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61977
-base-commit: 089eeed671d0f7b1141694ed37710f81c92f804f
+diff --git a/pkgs/development/python-modules/flask-babelex/default.nix b/pkgs/development/python-modules/flask-babelex/default.nix
+new file mode 100644
+index 000000000000..97e94c88636e
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-babelex/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv
++, buildPythonPackage
++, python
++, fetchPypi
++, flask
++, Babel
++, jinja2
++, pytz
++, speaklater
++}:
++
++buildPythonPackage rec {
++  pname = "Flask-BabelEx";
++  version = "0.9.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1d2lnw2dwhv23x0w4fvsy26ppng9b7hb0dh129k031nfnpnwsyfg";
++  };
++
++  propagatedBuildInputs = [
++    flask
++    Babel
++    jinja2
++    pytz
++    speaklater
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Adds i18n/l10n support to Flask applications";
++    longDescription = ''
++      This is fork of official Flask-Babel extension with following features:
++
++      1. It is possible to use multiple language catalogs in one Flask application;
++      2. Localization domains: your extension can package localization file(s) and use them if necessary;
++      3. Does not reload localizations for each request.
++    '';
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ kuznero ];
++    homepage = https://github.com/mrjoes/flask-babelex;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 024136dc4bbc..b253d39e807e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2655,6 +2655,8 @@ in {
+ 
+   flask-babel = callPackage ../development/python-modules/flask-babel { };
+ 
++  flask-babelex = callPackage ../development/python-modules/flask-babelex { };
++
+   flask-bootstrap = callPackage ../development/python-modules/flask-bootstrap { };
+ 
+   flask-caching = callPackage ../development/python-modules/flask-caching { };
