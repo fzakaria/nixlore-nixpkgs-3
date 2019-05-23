@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
-Date: Thu, 23 May 2019 18:36:56 +0000
-Message-ID: <60035.c495335433@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2019 21:45:21 +0000
+Message-ID: <60035.c495396401@nixpkgs.nixlore.dev>
 In-Reply-To: <60035@nixpkgs.nixlore.dev>
 References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-495335433
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-495396401
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to those involved :fireworks:
+Awesome!
