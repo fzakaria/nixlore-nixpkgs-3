@@ -1,44 +1,60 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/80] Fix up ebtables derivation
-Date: Thu, 23 May 2019 20:54:38 +0000
-Message-ID: <61972.patch.c135efc96db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/80] Replace systemd with udev for pyudev
+Date: Thu, 23 May 2019 20:54:39 +0000
+Message-ID: <61972.patch.705cbdb113bb@nixpkgs.nixlore.dev>
 In-Reply-To: <61972@nixpkgs.nixlore.dev>
 References: <61972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/c135efc96db47408dfa1f250fbc9a88de2840e20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61972/commits/705cbdb113bbf5d520aa1052c1bbe91c459c625f
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ebtables/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix    | 1 +
+ pkgs/top-level/python-packages.nix | 2 +-
+ pkgs/top-level/unix-tools.nix      | 4 +++-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ebtables/default.nix b/pkgs/os-specific/linux/ebtables/default.nix
-index 520ef218c3b7..71f6f9017501 100644
---- a/pkgs/os-specific/linux/ebtables/default.nix
-+++ b/pkgs/os-specific/linux/ebtables/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, enableStatic ? false }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 748358691caf..9df6ce39b73a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14579,6 +14579,7 @@ with pkgs;
  
--stdenv.mkDerivation (rec {
-+stdenv.mkDerivation rec {
-   name = "ebtables-${version}";
-   version = "2.0.10-4";
+   musl = callPackage ../os-specific/linux/musl { };
+   musl-utils = callPackage ../os-specific/linux/musl-utils { };
++  musl-locales = callPackage ../os-specific/linux/musl-locales { };
  
-@@ -41,7 +41,6 @@ stdenv.mkDerivation (rec {
-       "-Du_int32_t=uint32_t"
-     ];
+   nettools = if stdenv.isLinux then callPackage ../os-specific/linux/net-tools { }
+              else unixtools.nettools;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c5870b529c1..345954df95a8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4809,7 +4809,7 @@ in {
+   pyls-mypy = callPackage ../development/python-modules/pyls-mypy {};
  
--  dontStrip = enableDebug;
-   preInstall = "mkdir -p $out/etc/sysconfig";
- 
-   meta = with stdenv.lib; {
-@@ -50,4 +49,4 @@ stdenv.mkDerivation (rec {
-     license = licenses.gpl2;
-     platforms = platforms.linux;
+   pyudev = callPackage ../development/python-modules/pyudev {
+-    inherit (pkgs) systemd;
++    inherit (pkgs) udev;
    };
--};
-+}
+ 
+   pynmea2 = callPackage ../development/python-modules/pynmea2 {};
+diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+index cf1e578aa376..ef06238d8bc7 100644
+--- a/pkgs/top-level/unix-tools.nix
++++ b/pkgs/top-level/unix-tools.nix
+@@ -99,7 +99,9 @@ let
+       darwin = pkgs.darwin.shell_cmds;
+     };
+     locale = {
+-      linux = pkgs.glibc;
++      linux = if stdenv.hostPlatform.libc == "glibc" then pkgs.glibc
++              else if stdenv.hostPlatform.libc == "musl" then pkgs.musl-locales
++	      else pkgs.netbsd.locale;
+       darwin = pkgs.netbsd.locale;
+     };
+     logger = {
