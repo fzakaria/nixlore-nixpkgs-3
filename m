@@ -1,15 +1,16 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nginxModules: update and add nginx modules
-Date: Wed, 22 May 2019 18:28:49 +0000
-Message-ID: <59949.c494913349@nixpkgs.nixlore.dev>
-In-Reply-To: <59949@nixpkgs.nixlore.dev>
-References: <59949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] kde_applications: 18.12.03 -> 19.04.1; kdeFrameworks: 5.56 -> 5.58; plasma-5: 5.15.3 -> 5.15.5
+Date: Thu, 23 May 2019 08:04:31 +0000
+Message-ID: <60035.c495112008@nixpkgs.nixlore.dev>
+In-Reply-To: <60035@nixpkgs.nixlore.dev>
+References: <60035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59949#issuecomment-494913349
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60035#issuecomment-495112008
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b thanks. Update - https://github.com/NixOS/nixpkgs/pull/61907
+For Krita, it may be this issue: #35359
+https://bugs.kde.org/show_bug.cgi?id=407591
