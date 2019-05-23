@@ -1,17 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi blanks display after a few minutes idle
-Date: Thu, 23 May 2019 16:38:31 +0000
-Message-ID: <61719.c495293963@nixpkgs.nixlore.dev>
-In-Reply-To: <61719@nixpkgs.nixlore.dev>
-References: <61719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.html5-parser: 0.4.5 -> 0.4.6
+Date: Thu, 23 May 2019 16:40:56 +0000
+Message-ID: <61902.r241321971@nixpkgs.nixlore.dev>
+In-Reply-To: <61902@nixpkgs.nixlore.dev>
+References: <61902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-495293963
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61902#pullrequestreview-241321971
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With regards to your cursor issue I have added the `unclutter-xfixes` package to my dedicated htpc setups and then execute it on login. This hides the cursor when the mouse isn't being moved.
+Approved.
 
-As far as blank display you might consider trying something like [this](https://unix.stackexchange.com/a/38179).
+Result of `nix-review pr 61902` [1](https://github.com/Mic92/nix-review)
+
+  5 package were build:
+- calibre
+  - grab-site
+  - python27Packages.html5-parser
+  - python37Packages.html5-parser
+  - python37Packages.ludios_wpull
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
