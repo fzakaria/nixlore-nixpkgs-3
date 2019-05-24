@@ -1,35 +1,74 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost: run build and install hooks
-Date: Fri, 24 May 2019 21:43:26 +0000
-Message-ID: <62027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost: run build and install hooks
+Date: Fri, 24 May 2019 21:43:27 +0000
+Message-ID: <62027.patch.3232cadf962a@nixpkgs.nixlore.dev>
+In-Reply-To: <62027@nixpkgs.nixlore.dev>
+References: <62027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62027/commits/3232cadf962a0757c4b6313c8b01781f6ed9f2b0
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Users who want to patch boost may put a postInstall hook in an overlay, which
 requires that that expression runs them on the buildPhase and installPhase.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boost/generic.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62027
-base-commit: 084d75adb8eef4c40bb07248f6f5477940ed0171
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index c0c69b0fe70a..90dd8ff1744f 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -97,9 +97,9 @@ let
+ in
+ 
+ stdenv.mkDerivation {
+-  name = "boost-${version}";
++  pname = "boost";
+ 
+-  inherit src;
++  inherit src version;
+ 
+   patchFlags = "";
+ 
+@@ -112,11 +112,10 @@ stdenv.mkDerivation {
+   meta = {
+     homepage = http://boost.org/;
+     description = "Collection of C++ libraries";
+-    license = stdenv.lib.licenses.boost;
+-
++    license = licenses.boost;
+     platforms = platforms.unix ++ platforms.windows;
+-    badPlatforms = stdenv.lib.optional (versionOlder version "1.59") "aarch64-linux"
+-                 ++ stdenv.lib.optional ((versionOlder version "1.57") || version == "1.58") "x86_64-darwin";
++    badPlatforms = optional (versionOlder version "1.59") "aarch64-linux"
++                 ++ optional ((versionOlder version "1.57") || version == "1.58") "x86_64-darwin";
+     maintainers = with maintainers; [ peti ];
+   };
+ 
+@@ -158,16 +157,22 @@ stdenv.mkDerivation {
+     ++ optional (toolset != null) "--with-toolset=${toolset}";
+ 
+   buildPhase = ''
++    runHook preBuild
+     ./b2 ${b2Args}
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     # boostbook is needed by some applications
+     mkdir -p $dev/share/boostbook
+     cp -a tools/boostbook/{xsl,dtd} $dev/share/boostbook/
+ 
+     # Let boost install everything else
+     ./b2 ${b2Args} install
++
++    runHook postInstall
+   '';
+ 
+   postFixup = ''
