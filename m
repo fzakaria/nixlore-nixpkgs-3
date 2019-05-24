@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "rtreffer" <rtreffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-cli: init at 0.6.2
-Date: Mon, 20 May 2019 13:33:26 +0000
-Message-ID: <43138.c493989320@nixpkgs.nixlore.dev>
-In-Reply-To: <43138@nixpkgs.nixlore.dev>
-References: <43138@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry pi 3: change governor and dynamic cpu frequence scaling
+Date: Fri, 24 May 2019 17:24:07 +0000
+Message-ID: <43450.c495719166@nixpkgs.nixlore.dev>
+In-Reply-To: <43450@nixpkgs.nixlore.dev>
+References: <43450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43138#issuecomment-493989320
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43450#issuecomment-495719166
+X-GitHub-Login: rtreffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker any update on this?
+I derived a kernel with the patches from https://github.com/vianpl/linux/tree/rpi-cpufreq and it worked.
+
+It is totally doable. Compiling a kernel took ~3 days though.
