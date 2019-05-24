@@ -1,34 +1,52 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackertyper: update to 2.1
-Date: Fri, 24 May 2019 10:38:24 +0000
-Message-ID: <61996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackertyper: 20190226 -> 2.1
+Date: Fri, 24 May 2019 10:38:25 +0000
+Message-ID: <61996.patch.6b0d806fcc24@nixpkgs.nixlore.dev>
+In-Reply-To: <61996@nixpkgs.nixlore.dev>
+References: <61996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61996/commits/6b0d806fcc243747458201ec57533a7e2aa59cbf
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update were avalaible upstream
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hackertyper/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61996
-base-commit: ad9f1beab2902f79c4785c8362e9c841fb44f6f2
+diff --git a/pkgs/tools/misc/hackertyper/default.nix b/pkgs/tools/misc/hackertyper/default.nix
+index dc3cd68fac69..8657e34e1608 100644
+--- a/pkgs/tools/misc/hackertyper/default.nix
++++ b/pkgs/tools/misc/hackertyper/default.nix
+@@ -2,26 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hackertyper";
+-  version = "20190226";
++  version = "2.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "Hurricane996";
+     repo   = "Hackertyper";
+-    rev    = "dc017270777f12086271bb5a1162d0f3613903c4";
+-    sha256 = "0szkkkxspmfq1z2n4nldj2c9jn6jgiqik085rx1wkks0zgcdcgy1";
++    rev    = "8d08e3200c65817bd8c5bd0baa5032919315853b";
++    sha256 = "0shri0srihw9fk027k61qkxr9ikwkn28aaamrhps6lg0vpbqpx2w";
+   };
+ 
+-
+   makeFlags = [ "PREFIX=$(out)" ];
+   buildInputs = [ ncurses ];
+ 
+-  preInstall = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/man/man1
+-  '';
+-
+-
+-
+   doInstallCheck = true;
+   installCheckPhase = ''
+     $out/bin/hackertyper -v
