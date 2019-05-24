@@ -1,19 +1,30 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tahoe service
-Date: Fri, 24 May 2019 21:59:42 +0000
-Message-ID: <56175.r241959139@nixpkgs.nixlore.dev>
-In-Reply-To: <56175@nixpkgs.nixlore.dev>
-References: <56175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/guix: init at 1.0.0
+Date: Fri, 24 May 2019 22:11:18 +0000
+Message-ID: <56430.c495801452@nixpkgs.nixlore.dev>
+In-Reply-To: <56430@nixpkgs.nixlore.dev>
+References: <56430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56175#pullrequestreview-241959139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56430#issuecomment-495801452
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Data point: Testing Minecraft with the new launcher (the very bottom option of the installer list):
 
-Looks good to me. Since some time has passed, I'll wait for your OK before merging.
+```
+...
+2019-05-25 00:08:45,393: Connected to lutris.net as infinisil
+2019-05-25 00:08:48,843: Runtime disabled by system configuration
+2019-05-25 00:08:48,899: Runtime disabled by system configuration
+Running ./minecraft-launcher
+./minecraft-launcher: error while loading shared libraries: libnss3.so: cannot open shared object file: No such file or directory
+Waiting on children
+Exit with returncode 127
+2019-05-25 00:08:50,904: Game still running (state: running)
+2019-05-25 00:08:50,905: Stopping Minecraft (linux)
+```
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Even after adding `nssTools` to `deps` I get the same error.
