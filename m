@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broadcom_sta: fix build on linux-5.1
-Date: Fri, 24 May 2019 21:37:36 +0000
-Message-ID: <61686.merged.1558733856@nixpkgs.nixlore.dev>
-In-Reply-To: <61686@nixpkgs.nixlore.dev>
-References: <61686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] addOpenGLRunpath: only apply to ELF files
+Date: Fri, 24 May 2019 21:40:59 +0000
+Message-ID: <61973.c495795586@nixpkgs.nixlore.dev>
+In-Reply-To: <61973@nixpkgs.nixlore.dev>
+References: <61973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61686
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61973#issuecomment-495795586
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3556df6247d94a433bf977a3785b6274029b9028.
+How come this alone fixes it?
+
+I was assuming the `.so` files don't exist on darwin:
+
+https://github.com/NixOS/nixpkgs/pull/60985/files#diff-9179be247d2ec19fbbf4b85e1ac99692R49
