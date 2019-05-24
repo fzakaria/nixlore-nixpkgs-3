@@ -1,56 +1,27 @@
-From: "Bignaux Ronan" <ronan@aimao.org>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcpc: move libsdk and lesstiff as optional
-Date: Fri, 24 May 2019 00:19:15 +0000
-Message-ID: <61982.patch.6e175d137165@nixpkgs.nixlore.dev>
-In-Reply-To: <61982@nixpkgs.nixlore.dev>
-References: <61982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Fri, 24 May 2019 00:36:41 +0000
+Message-ID: <61923.rc287180580@nixpkgs.nixlore.dev>
+In-Reply-To: <61923.rc287160555@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev> <61923.rc287160555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61982/commits/6e175d13716587707116f194553b9816836791bc
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r287180580
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/xcpc/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -277,7 +278,35 @@ in
+> [...]
+> +          ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
+> +        }
+> +      ];
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.stateDir}' - ${cfg.user} gitea - -"
+> +      "d '${cfg.stateDir}/conf' - ${cfg.user} gitea - -"
 
-diff --git a/pkgs/misc/emulators/xcpc/default.nix b/pkgs/misc/emulators/xcpc/default.nix
-index 5eb6e3b160ef..3806d25e5d00 100644
---- a/pkgs/misc/emulators/xcpc/default.nix
-+++ b/pkgs/misc/emulators/xcpc/default.nix
-@@ -1,20 +1,27 @@
--{ stdenv, fetchurl, libdsk, pkgconfig, glib, libXaw, libX11, libXext, lesstif }:
-+{ stdenv, fetchurl, pkgconfig, glib, libXaw, libX11, libXext
-+  , libDSKSupport ? true, libdsk
-+  , motifSupport ? false, lesstif
-+}:
- 
-+with stdenv.lib;
- stdenv.mkDerivation rec {
-   version = "20070122";
--  name = "xcpc-${version}";
-+  pname = "xcpc";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/xcpc/${name}.tar.gz";
-+    url = "mirror://sourceforge/xcpc/${pname}-${version}.tar.gz";
-     sha256 = "0hxsbhmyzyyrlidgg0q8izw55q0z40xrynw5a1c3frdnihj9jf7n";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib libdsk libXaw libX11 libXext lesstif ];
- 
--  meta = with stdenv.lib; {
-+  buildInputs = [ glib libdsk libXaw libX11 libXext ]
-+    ++ optional libDSKSupport libdsk
-+    ++ optional motifSupport lesstif;
-+
-+  meta = {
-     description = "A portable Amstrad CPC 464/664/6128 emulator written in C";
--    homepage = https://www.xcpc-emulator.net;
-+    homepage = "https://www.xcpc-emulator.net";
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.genesis ];
-     platforms = platforms.linux;
+@kolaente setting `environment.GITEA_WORK_DIR` in the systemd unit seems to make `gitea` automatically look for the `app.ini` file under `custom/conf/`.
