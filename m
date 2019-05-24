@@ -1,17 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
-Date: Fri, 24 May 2019 14:03:07 +0000
-Message-ID: <61703.c495643097@nixpkgs.nixlore.dev>
-In-Reply-To: <61703@nixpkgs.nixlore.dev>
-References: <61703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensc: add patch for CVE-2019-6502
+Date: Fri, 24 May 2019 14:05:42 +0000
+Message-ID: <62008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#issuecomment-495643097
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62008
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil friendly ping in case this got lost :)
+###### Motivation for this change
 
-If you saw it and don't have time for a review right now thats also perfectly fine, just say so.
+Closes #61957
+
+See also upstream issue https://github.com/OpenSC/OpenSC/issues/1586.
+
+###### Things done
+
+This needs to be backported to `release-19.03`.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62008
+base-commit: 822634681ee1c8ed85ed4e06fee45ecc33779e10
