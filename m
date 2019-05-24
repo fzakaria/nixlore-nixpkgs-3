@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: set sysconfdir to /etc/
-Date: Fri, 24 May 2019 18:33:30 +0000
-Message-ID: <61133.merged.1558722810@nixpkgs.nixlore.dev>
-In-Reply-To: <61133@nixpkgs.nixlore.dev>
-References: <61133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] x265: 2.9 -> 3.0
+Date: Fri, 24 May 2019 18:47:42 +0000
+Message-ID: <61103.c495751422@nixpkgs.nixlore.dev>
+In-Reply-To: <61103@nixpkgs.nixlore.dev>
+References: <61103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61133
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103#issuecomment-495751422
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32c25b4f1d09fcb08b9ef0a409243c3da5db1101.
+Ups, I mess up with a git rebase.
+I'm closing this PR and opening a new one #62019 
+Sorry for the noise
