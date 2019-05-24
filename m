@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: build against gtk{2,3}-x11 instead of gtk{2,3} to fix builds on darwin
-Date: Fri, 24 May 2019 18:41:32 +0000
-Message-ID: <62018.merged.1558723292@nixpkgs.nixlore.dev>
-In-Reply-To: <62018@nixpkgs.nixlore.dev>
-References: <62018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briss: Use makeWrapper so it can take command-line args
+Date: Fri, 24 May 2019 18:43:22 +0000
+Message-ID: <61829.merged.1558723402@nixpkgs.nixlore.dev>
+In-Reply-To: <61829@nixpkgs.nixlore.dev>
+References: <61829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62018
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61829
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b0265a9328a9d684b5d35adbdddb440cbe5bac4.
+Merged into master as 53b7e136e5d12729d7258f18f88a10f4c5d0369d.
