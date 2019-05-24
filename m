@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] addOpenGLRunpath: only apply to ELF files
-Date: Fri, 24 May 2019 21:57:10 +0000
-Message-ID: <61973.c495798692@nixpkgs.nixlore.dev>
-In-Reply-To: <61973@nixpkgs.nixlore.dev>
-References: <61973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Fri, 24 May 2019 21:59:30 +0000
+Message-ID: <61923.c495799122@nixpkgs.nixlore.dev>
+In-Reply-To: <61923@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61973#issuecomment-495798692
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-495799122
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A nonexisting path gets passed to `addOpenGLRunpath` (possibly an unexpanded glob) and `isELF` returns false?
+@GrahamcOfBorg test gitea.mysql gitea.postgres gitea.sqlite
