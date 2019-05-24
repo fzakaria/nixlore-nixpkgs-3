@@ -1,34 +1,40 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zlib: enable check and parallel building
-Date: Fri, 24 May 2019 21:20:17 +0000
-Message-ID: <62025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zlib: enable check and parallel building
+Date: Fri, 24 May 2019 21:20:18 +0000
+Message-ID: <62025.patch.54399c9b83e6@nixpkgs.nixlore.dev>
+In-Reply-To: <62025@nixpkgs.nixlore.dev>
+References: <62025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62025/commits/54399c9b83e64369a24111d8c090dd5ef475249b
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-They have unit tests we can run, so we might as well run them; and they support `-j`, so we might as well pass it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/zlib/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62025
-base-commit: 084d75adb8eef4c40bb07248f6f5477940ed0171
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 3a5638b22814..532d231b0dac 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -63,6 +63,9 @@ stdenv.mkDerivation (rec {
+     "LIBRARY_PATH=$(out)/lib"
+   ];
+ 
++  enableParallelBuilding = true;
++  doCheck = true;
++
+   makeFlags = [
+     "PREFIX=${stdenv.cc.targetPrefix}"
+   ] ++ stdenv.lib.optionals (stdenv.hostPlatform.libc == "msvcrt") [
+@@ -80,6 +83,7 @@ stdenv.mkDerivation (rec {
+     description = "Lossless data-compression library";
+     license = licenses.zlib;
+     platforms = platforms.all;
++    maintainers = [ ];
+   };
+ } // stdenv.lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+   preConfigure = ''
