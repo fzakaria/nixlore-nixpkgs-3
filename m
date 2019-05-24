@@ -1,34 +1,94 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdbm: enable parallel building and use pname
-Date: Fri, 24 May 2019 21:10:56 +0000
-Message-ID: <62023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdbm: enable parallel building and use pname
+Date: Fri, 24 May 2019 21:10:57 +0000
+Message-ID: <62023.patch.2efcd23e1280@nixpkgs.nixlore.dev>
+In-Reply-To: <62023@nixpkgs.nixlore.dev>
+References: <62023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62023/commits/2efcd23e1280e98164ecf85a97385c5bf83deded
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Documents that this is fine to use with `-j` and makes the version more overlay friendly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gdbm/default.nix | 40 +++++++++++----------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62023
-base-commit: 084d75adb8eef4c40bb07248f6f5477940ed0171
+diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
+index 9b1fc2b4ac56..972e9022235a 100644
+--- a/pkgs/development/libraries/gdbm/default.nix
++++ b/pkgs/development/libraries/gdbm/default.nix
+@@ -1,12 +1,14 @@
+ { stdenv, lib, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gdbm-1.18.1";
++  pname = "gdbm";
++  version = "1.18.1";
++
+   # FIXME: remove on update to > 1.18.1
+   NIX_CFLAGS_COMPILE = if stdenv.cc.isClang then "-Wno-error=return-type" else null;
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/gdbm/${name}.tar.gz";
++    url = "mirror://gnu/gdbm/${pname}-${version}.tar.gz";
+     sha256 = "1p4ibds6z3ccy65lkmd6lm7js0kwifvl53r0fd759fjxgr917rl6";
+   };
+ 
+@@ -25,10 +27,12 @@ stdenv.mkDerivation rec {
+       substituteInPlace tests/testsuite.at --replace \
+         'm4_include([dbmfetch03.at])' ""
+   '';
++
++  enableParallelBuilding = true;
+   configureFlags = [ "--enable-libgdbm-compat" ];
+ 
++  # create symlinks for compatibility
+   postInstall = ''
+-    # create symlinks for compatibility
+     install -dm755 $out/include/gdbm
+     (
+       cd $out/include/gdbm
+@@ -40,26 +44,24 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "GNU dbm key/value database library";
++    longDescription = ''
++       GNU dbm (or GDBM, for short) is a library of database functions that
++       use extensible hashing and work similar to the standard UNIX dbm.
++       These routines are provided to a programmer needing to create and
++       manipulate a hashed database.
+ 
+-    longDescription =
+-      '' GNU dbm (or GDBM, for short) is a library of database functions that
+-         use extensible hashing and work similar to the standard UNIX dbm.
+-         These routines are provided to a programmer needing to create and
+-         manipulate a hashed database.
++       The basic use of GDBM is to store key/data pairs in a data file.
++       Each key must be unique and each key is paired with only one data
++       item.
+ 
+-         The basic use of GDBM is to store key/data pairs in a data file.
+-         Each key must be unique and each key is paired with only one data
+-         item.
++       The library provides primitives for storing key/data pairs,
++       searching and retrieving the data by its key and deleting a key
++       along with its data.  It also support sequential iteration over all
++       key/data pairs in a database.
+ 
+-         The library provides primitives for storing key/data pairs,
+-         searching and retrieving the data by its key and deleting a key
+-         along with its data.  It also support sequential iteration over all
+-         key/data pairs in a database.
+-
+-         For compatibility with programs using old UNIX dbm function, the
+-         package also provides traditional dbm and ndbm interfaces.
++       For compatibility with programs using old UNIX dbm function, the
++       package also provides traditional dbm and ndbm interfaces.
+       '';
+-
+     homepage = https://www.gnu.org/software/gdbm/;
+     license = licenses.gpl3Plus;
+     platforms = platforms.all;
