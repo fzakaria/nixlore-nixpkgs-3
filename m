@@ -1,39 +1,54 @@
 From: "David Leung" <david@davidslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.aws-lambda-builders: 0.2.1 -> 0.3.0
-Date: Fri, 24 May 2019 15:40:30 +0000
-Message-ID: <62011.patch.10b83ac7ad8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.serverlessrepo: fix build by pinning pyyaml at 3.12
+Date: Fri, 24 May 2019 15:40:31 +0000
+Message-ID: <62011.patch.2da548f85699@nixpkgs.nixlore.dev>
 In-Reply-To: <62011@nixpkgs.nixlore.dev>
 References: <62011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62011/commits/10b83ac7ad8aaad18a53bb8e19fc74d0a8bce9a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62011/commits/2da548f856996a5c9bc56d28758d0f3ab49307c7
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/serverlessrepo/default.nix | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 16f5e19b7866..4554fe98c1b7 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/serverlessrepo/default.nix b/pkgs/development/python-modules/serverlessrepo/default.nix
+index d70abe1f95fd..7c89d9d1f8d9 100644
+--- a/pkgs/development/python-modules/serverlessrepo/default.nix
++++ b/pkgs/development/python-modules/serverlessrepo/default.nix
+@@ -1,13 +1,24 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, pytest
+-, boto3
+-, six
+-, pyyaml
+-, mock
++, python
+ }:
  
++let
++  py = python.override {
++    packageOverrides = self: super: {
++      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
++        version = "3.12";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "592766c6303207a20efc445587778322d7f73b161bd994f227adaa341ba212ab";
++        };
++      });
++    };
++  };
++
++in
++
++with py.pkgs;
++
  buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   # No tests available in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "v${version}";
--    sha256 = "1pbi6572q1nqs2wd7jx9d5vgf3rqdsqlaz4v8fqvl23wfb2c4vpd";
-+    sha256 = "1c3r3iz29s68mlmdsxbl65x5zqx25b89d40rir6729ck4gll4dyd";
-   };
- 
-   # Package is not compatible with Python 3.5
+   pname = "serverlessrepo";
+   version = "0.1.8";
