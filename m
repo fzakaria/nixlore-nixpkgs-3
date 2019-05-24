@@ -1,15 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacks: 2.3e -> 2.4
-Date: Fri, 24 May 2019 11:54:53 +0000
-Message-ID: <61997.c495592141@nixpkgs.nixlore.dev>
-In-Reply-To: <61997@nixpkgs.nixlore.dev>
-References: <61997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.signal-desktop: add test
+Date: Fri, 24 May 2019 12:02:51 +0000
+Message-ID: <61916.c495594866@nixpkgs.nixlore.dev>
+In-Reply-To: <61916@nixpkgs.nixlore.dev>
+References: <61916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61997#issuecomment-495592141
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61916#issuecomment-495594866
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok for me! I already tested locally such an update, this morning!
+backported to 19.03 in 569569666490524a99a1f64ee6f7f5ac18a9e609.
