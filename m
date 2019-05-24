@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] x265: 2.9 -> 3.0
-Date: Fri, 24 May 2019 18:08:09 +0000
-Message-ID: <61103.r241860386@nixpkgs.nixlore.dev>
-In-Reply-To: <61103@nixpkgs.nixlore.dev>
-References: <61103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: set sysconfdir to /etc/
+Date: Fri, 24 May 2019 18:33:30 +0000
+Message-ID: <61133.merged.1558722810@nixpkgs.nixlore.dev>
+In-Reply-To: <61133@nixpkgs.nixlore.dev>
+References: <61133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61103#pullrequestreview-241860386
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61133
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try and build _some_ reverse deps to check for potential regressions.
-Although it's a major release, the changelog doesn't seem to announce breaking changes:
-https://x265.readthedocs.io/en/latest/releasenotes.html#version-3-0
+Merged into master as 32c25b4f1d09fcb08b9ef0a409243c3da5db1101.
