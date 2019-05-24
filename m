@@ -1,21 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jack module: init
-Date: Sat, 18 May 2019 05:01:11 +0000
-Message-ID: <57712.c493648732@nixpkgs.nixlore.dev>
-In-Reply-To: <57712@nixpkgs.nixlore.dev>
-References: <57712@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2019 16:44:46 +0000
+Message-ID: <57712.rc287437629@nixpkgs.nixlore.dev>
+In-Reply-To: <57712.patch.ea82b7f98d2e@nixpkgs.nixlore.dev>
+References: <57712@nixpkgs.nixlore.dev> <57712.patch.ea82b7f98d2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57712#issuecomment-493648732
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57712#discussion_r287437629
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij  Hi! Did you get a chance to look into jack1 promiscuous mode?
-Meanwhile I've reworked this module to make it more robust and simpler to maintain.
-1. Removed user service. Because of #21460 and also for simplicity and maintainability
-2. Added loopback device option in addition to ALSA PCM plugin. Makes setup work in sandboxed environments like Steam
-3. Added session option so user could do initialization here. Default session just starts a2jmidid if JACK2 is used
-4. Used jack_wait and jack_lsp to check for server/port availability instead of unreliable delays in services
-5. JACK service is now brought not by sound.target but by udev rule when real sound card appears in order not to trigger on loopback device availability
+> diff --git a/nixos/modules/services/audio/jack.nix b/nixos/modules/services/audio/jack.nix
+> @@ -0,0 +1,275 @@
+> [...]
+> +  umaskNeeded = versionOlder cfg.jackd.package.version "1.9.12";
+> +  bridgeNeeded = versionAtLeast cfg.jackd.package.version "1.9.12";
+> +in {
+> +  options = {
+> +    services.jack = {
+> +      jackd = {
+> +        enable = mkEnableOption ''
+> +          JACK Audio Connection Kit. You need to add yourself to "jackaudio" group
+
+to *the* "jackaudio" group
