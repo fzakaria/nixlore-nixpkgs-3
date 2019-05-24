@@ -1,45 +1,27 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: add patch for CVE-2019-6502
-Date: Fri, 24 May 2019 14:05:43 +0000
-Message-ID: <62008.patch.6ae118baeeec@nixpkgs.nixlore.dev>
-In-Reply-To: <62008@nixpkgs.nixlore.dev>
-References: <62008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] avahi: set service directory and refactor module
+Date: Fri, 24 May 2019 14:06:06 +0000
+Message-ID: <61945.rc287374777@nixpkgs.nixlore.dev>
+In-Reply-To: <61945.rc287350475@nixpkgs.nixlore.dev>
+References: <61945@nixpkgs.nixlore.dev> <61945.rc287350475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62008/commits/6ae118baeeec4584e8b88a34ad9d7a5cbddaec83
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61945#discussion_r287374777
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #61957
----
- pkgs/tools/security/opensc/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -39,215 +37,241 @@ let
+> [...]
+> -        description= ''
+> -          Whether to use POINTTOPOINT interfaces. Might make mDNS unreliable due to usually large
+> -          latencies with such links and opens a potential security hole by allowing mDNS access from Internet
+> -          connections. Use with care and YMMV!
+> -        '';
+> -      };
+> +    extraServiceFiles = mkOption {
+> +      type = types.attrsOf types.str;
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index f14a08c8174a..769b87fa8d31 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, zlib, readline, openssl
--, libiconv, pcsclite, libassuan, libXt
-+, libiconv, pcsclite, libassuan, libXt, fetchpatch
- , docbook_xsl, libxslt, docbook_xml_dtd_412
- , Carbon, PCSC, buildPackages
- , withApplePCSC ? stdenv.isDarwin
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
-     sha256 = "10575gb9l38cskq7swyjp0907wlziyxg4ppq33ndz319dsx69d87";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-6502.patch";
-+      url = "https://github.com/OpenSC/OpenSC/commit/0d7967549751b7032f22b437106b41444aff0ba9.patch";
-+      sha256 = "1y42lmz8i9w99hgpakdncnv8f94cqjfabz0v4xg6wfz9akl3ff7d";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   buildInputs = [
-     zlib readline openssl libassuan
+I used this prior to now but removed it, because I thought I wouldn't get any advantage from it, because there is no real difference between the types. But having it in the manual sounds like a good reason :+1:
