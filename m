@@ -1,39 +1,45 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensc: add patch for CVE-2019-6502
-Date: Fri, 24 May 2019 14:05:42 +0000
-Message-ID: <62008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensc: add patch for CVE-2019-6502
+Date: Fri, 24 May 2019 14:05:43 +0000
+Message-ID: <62008.patch.6ae118baeeec@nixpkgs.nixlore.dev>
+In-Reply-To: <62008@nixpkgs.nixlore.dev>
+References: <62008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62008/commits/6ae118baeeec4584e8b88a34ad9d7a5cbddaec83
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Closes #61957
-
-See also upstream issue https://github.com/OpenSC/OpenSC/issues/1586.
-
-###### Things done
-
-This needs to be backported to `release-19.03`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/opensc/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62008
-base-commit: 822634681ee1c8ed85ed4e06fee45ecc33779e10
+diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
+index f14a08c8174a..769b87fa8d31 100644
+--- a/pkgs/tools/security/opensc/default.nix
++++ b/pkgs/tools/security/opensc/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, zlib, readline, openssl
+-, libiconv, pcsclite, libassuan, libXt
++, libiconv, pcsclite, libassuan, libXt, fetchpatch
+ , docbook_xsl, libxslt, docbook_xml_dtd_412
+ , Carbon, PCSC, buildPackages
+ , withApplePCSC ? stdenv.isDarwin
+@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
+     sha256 = "10575gb9l38cskq7swyjp0907wlziyxg4ppq33ndz319dsx69d87";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-6502.patch";
++      url = "https://github.com/OpenSC/OpenSC/commit/0d7967549751b7032f22b437106b41444aff0ba9.patch";
++      sha256 = "1y42lmz8i9w99hgpakdncnv8f94cqjfabz0v4xg6wfz9akl3ff7d";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [
+     zlib readline openssl libassuan
