@@ -1,35 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-manager: 2019-04-23 -> 2019-05-24
-Date: Fri, 24 May 2019 13:22:44 +0000
-Message-ID: <62007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-manager: 2019-04-23 -> 2019-05-24
+Date: Fri, 24 May 2019 13:22:45 +0000
+Message-ID: <62007.patch.482006870d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <62007@nixpkgs.nixlore.dev>
+References: <62007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62007/commits/482006870d8ae235cf637e7a1404084598e98878
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to the latest upstream commit: https://github.com/rycee/home-manager/commits/master
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/home-manager/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62007
-base-commit: e93dfb26ee952a98554ee3ade4388b91a98b6e29
+diff --git a/pkgs/tools/package-management/home-manager/default.nix b/pkgs/tools/package-management/home-manager/default.nix
+index 43a8c4644639..ca3fa8eca962 100644
+--- a/pkgs/tools/package-management/home-manager/default.nix
++++ b/pkgs/tools/package-management/home-manager/default.nix
+@@ -6,13 +6,13 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "home-manager-${version}";
+-  version = "2019-04-23";
++  version = "2019-05-24";
+ 
+   src = fetchFromGitHub {
+     owner = "rycee";
+     repo = "home-manager";
+-    rev = "ba0375bf06e0e0c3b2377edf913b7fddfd5a0b40";
+-    sha256 = "1ksr8fw5p5ai2a02whppc0kz9b3m5363hvfjghkzkd623kfh9073";
++    rev = "d726afd9e45246fe68cfff0af80600ea26bd79fe";
++    sha256 = "1pwq475s6bbzhqbdx5v68gnlh02654r7apskl1s9lpxb9s5rg0hf";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
