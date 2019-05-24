@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prosody: add authentication option (fixes #53134)
-Date: Fri, 24 May 2019 21:50:30 +0000
-Message-ID: <61051.rc287524096@nixpkgs.nixlore.dev>
-In-Reply-To: <61051.rc287487507@nixpkgs.nixlore.dev>
-References: <61051@nixpkgs.nixlore.dev> <61051.rc287487507@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2019 21:57:41 +0000
+Message-ID: <61051.rc287525492@nixpkgs.nixlore.dev>
+In-Reply-To: <61051.rc287487452@nixpkgs.nixlore.dev>
+References: <61051@nixpkgs.nixlore.dev> <61051.rc287487452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61051#discussion_r287524096
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61051#discussion_r287525492
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.str;
 > +        default = "internal_hashed";
 > +        example = "internal_plain";
-> +        description = "Authentication mechanism used for logins";
 
-Fixed :)
+Not necessarily, but I'm worried about backwards compatibility
