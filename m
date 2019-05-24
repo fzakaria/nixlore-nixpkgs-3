@@ -1,35 +1,46 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] the-powder-toy: 93.3 -> 94.1
-Date: Fri, 24 May 2019 12:14:51 +0000
-Message-ID: <62001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] the-powder-toy: 93.3 -> 94.1
+Date: Fri, 24 May 2019 12:14:52 +0000
+Message-ID: <62001.patch.ddae98919ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <62001@nixpkgs.nixlore.dev>
+References: <62001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62001/commits/ddae98919ca10ac2fb684fcd45073ce377e4daaa
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Found an update on repology, not auto-updated, as the new version use SDL2 instead of SDL
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Tested basic game function. network not tested as i am behind a proxy.
+ pkgs/games/the-powder-toy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62001
-base-commit: f7640e352a5fd29e562f0020205b4637d4b86fa3
+diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
+index c9637436bcfe..929641cfab54 100644
+--- a/pkgs/games/the-powder-toy/default.nix
++++ b/pkgs/games/the-powder-toy/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchFromGitHub, scons, pkgconfig, SDL, lua, fftwFloat, zlib, bzip2 }:
++{ stdenv, fetchFromGitHub, scons, pkgconfig, SDL2, lua, fftwFloat, zlib, bzip2 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "the-powder-toy-${version}";
+-  version = "93.3";
++  version = "94.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ThePowderToy";
+     repo = "The-Powder-Toy";
+     rev = "v${version}";
+-    sha256 = "1bg1y13kpqxx4mpncxvmg8w02dyqyd9hl43rwnys3sqrjdm9k02j";
++    sha256 = "0w3i4zjkw52qbv3s9cgcwxrdbb1npy0ka7wygyb76xcb17bj0l0b";
+   };
+ 
+   nativeBuildInputs = [ scons pkgconfig ];
+ 
+-  buildInputs = [ SDL lua fftwFloat zlib bzip2 ];
++  buildInputs = [ SDL2 lua fftwFloat zlib bzip2 ];
+ 
+   sconsFlags = "--tool=";
+ 
