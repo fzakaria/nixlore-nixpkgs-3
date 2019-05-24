@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dconf fails tests on armv7l-linux
-Date: Thu, 23 May 2019 22:35:44 +0000
-Message-ID: <59590.closed.1558650944@nixpkgs.nixlore.dev>
-In-Reply-To: <59590@nixpkgs.nixlore.dev>
-References: <59590@nixpkgs.nixlore.dev>
+Subject: Re: Mumble with pulseaudio fails to build
+Date: Fri, 24 May 2019 23:40:21 +0000
+Message-ID: <59644.c495814648@nixpkgs.nixlore.dev>
+In-Reply-To: <59644@nixpkgs.nixlore.dev>
+References: <59644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59590
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59644#issuecomment-495814648
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is fixed for me.
