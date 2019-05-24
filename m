@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: don't install VBoxOGL for now
-Date: Fri, 24 May 2019 21:44:47 +0000
-Message-ID: <61944.c495796324@nixpkgs.nixlore.dev>
-In-Reply-To: <61944@nixpkgs.nixlore.dev>
-References: <61944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick7: 7.0.8-34 -> 7.0.8-46
+Date: Fri, 24 May 2019 21:46:29 +0000
+Message-ID: <61836.c495796675@nixpkgs.nixlore.dev>
+In-Reply-To: <61836@nixpkgs.nixlore.dev>
+References: <61836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61944#issuecomment-495796324
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61836#issuecomment-495796675
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.virtualbox
+@GrahamcOfBorg build imagemagick
+@GrahamcOfBorg build imagemagick7
