@@ -1,36 +1,115 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpp-gsl: remove in favor of microsoft_gsl
-Date: Fri, 24 May 2019 09:33:21 +0000
-Message-ID: <61994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpp-gsl: remove in favor of microsoft_gsl
+Date: Fri, 24 May 2019 09:33:22 +0000
+Message-ID: <61994.patch.8980e3ca624b@nixpkgs.nixlore.dev>
+In-Reply-To: <61994@nixpkgs.nixlore.dev>
+References: <61994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61994/commits/8980e3ca624ba4b8f32cdf59150edb758adf10be
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It's the same package twice but cpp-gsl is older.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-I actually like the name `cpp-gsl` better because that's what matters here.
-When people are looking for the C++ GSL (GuidelinesSupportLibrary) they'd first try `gsl` (which is a GNU project) and then look for something that says cpp. With a header only free-software library people probably don't care whether it comes from Microsoft or not, considering there is no alternative implementation (I'm aware of).
+ .../development/libraries/cpp-gsl/default.nix | 30 -------------------
+ .../libraries/microsoft_gsl/default.nix       | 12 +++++---
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 9 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/libraries/cpp-gsl/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61994
-base-commit: ad9f1beab2902f79c4785c8362e9c841fb44f6f2
+diff --git a/pkgs/development/libraries/cpp-gsl/default.nix b/pkgs/development/libraries/cpp-gsl/default.nix
+deleted file mode 100644
+index 833275c72bd0..000000000000
+--- a/pkgs/development/libraries/cpp-gsl/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ stdenv, fetchFromGitHub, cmake, catch }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "GSL-unstable";
+-  version = "2017-02-15";
+-  name = "${pname}-${version}";
+-
+-  src = fetchFromGitHub {
+-    owner = "Microsoft";
+-    repo = "GSL";
+-    rev = "c87c123d1b3e64ae2cf725584f0c004da4d90f1c";
+-    sha256 = "0h8py468bvxnydkjs352d7a9s8hk0ihc7msjkcnzj2d7nzp5nsc1";
+-  };
+-
+-  NIX_CFLAGS_COMPILE = "-Wno-error=sign-conversion";
+-  nativeBuildInputs = [ cmake catch ];
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/Microsoft/GSL;
+-    description = "C++ Core Guideline support library";
+-    longDescription = ''
+-     The Guideline Support Library (GSL) contains functions and types that are suggested for
+-     use by the C++ Core Guidelines maintained by the Standard C++ Foundation.
+-     This package contains Microsoft's implementation of GSL.
+-    '';
+-    platforms = stdenv.lib.platforms.unix;
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ yuriaisaka ];
+-  };
+-}
+diff --git a/pkgs/development/libraries/microsoft_gsl/default.nix b/pkgs/development/libraries/microsoft_gsl/default.nix
+index b63de43fd9b1..788d2c5d6188 100644
+--- a/pkgs/development/libraries/microsoft_gsl/default.nix
++++ b/pkgs/development/libraries/microsoft_gsl/default.nix
+@@ -15,7 +15,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1kxfca9ik934nkzyn34ingkyvwpc09li81cg1yc6vqcrdw51l4ri";
+   };
+ 
+-
+   # build phase just runs the unit tests, so skip it if
+   # we're doing a cross build
+   nativeBuildInputs = [ catch cmake ];
+@@ -27,10 +26,15 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Functions and types that are suggested for use by the C++ Core Guidelines";
+-    homepage    = https://github.com/Microsoft/GSL;
++    description = "C++ Core Guideline support library";
++    longDescription = ''
++     The Guideline Support Library (GSL) contains functions and types that are suggested for
++     use by the C++ Core Guidelines maintained by the Standard C++ Foundation.
++     This package contains Microsoft's implementation of GSL.
++    '';
++    homepage    = "https://github.com/Microsoft/GSL";
+     license     = licenses.mit;
+     platforms   = platforms.all;
+-    maintainers = with maintainers; [ thoughtpolice xwvvvvwx ];
++    maintainers = with maintainers; [ thoughtpolice xwvvvvwx yuriaisaka ];
+   };
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 628e19ce82b5..377322c5bccb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -61,6 +61,7 @@ mapAliases ({
+   conkerorWrapper = conkeror; # added 2015-01
+   conntrack_tools = conntrack-tools; # added 2018-05
+   cool-old-term = cool-retro-term; # added 2015-01-31
++  cpp-gsl = microsoft_gsl; # added 2019-05-24
+   cupsBjnp = cups-bjnp; # added 2016-01-02
+   cups_filters = cups-filters; # added 2016-08
+   cv = progress; # added 2015-09-06
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b76d509ea1a..042b7517660f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7115,8 +7115,6 @@ in
+ 
+   compcert = callPackage ../development/compilers/compcert { };
+ 
+-  cpp-gsl = callPackage ../development/libraries/cpp-gsl { };
+-
+   cryptol = haskell.lib.justStaticExecutables haskellPackages.cryptol;
+ 
+   inherit (callPackages ../development/compilers/crystal {
