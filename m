@@ -1,35 +1,41 @@
-From: "Jomik" <Jomik@users.noreply.github.com>
+From: "Jonas Holst Damtoft" <jonasdamtoft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: Allow passing packages to add to PATH
-Date: Fri, 24 May 2019 11:10:01 +0000
-Message-ID: <61999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: Allow passing extra makeWrapperArgs
+Date: Fri, 24 May 2019 11:10:02 +0000
+Message-ID: <61999.patch.f51b433aa952@nixpkgs.nixlore.dev>
+In-Reply-To: <61999@nixpkgs.nixlore.dev>
+References: <61999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61999/commits/f51b433aa95227254b84b0d13d0c22f64b16ad08
 X-GitHub-Login: Jomik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I need to add packages to my path that some of my vim plugins use.
-The only way to do this is overriding the unwrapped neovim, and then adding them to the path there, but then I have to rebuild neovim, which is not optimal, especially since we have a wrapper.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/wrapper.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/61999
-base-commit: 97aba37876c4513102b0acef05f3438c0b896840
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 7d76bc1fd1a0..aa1e2a6b5bd7 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -12,7 +12,8 @@ neovim:
+ 
+ let
+   wrapper = {
+-      withPython ? true,  extraPythonPackages ? (_: []) /* the function you would have passed to python.withPackages */
++      extraMakeWrapperArgs ? ""
++    , withPython ? true,  extraPythonPackages ? (_: []) /* the function you would have passed to python.withPackages */
+     , withPython3 ? true,  extraPython3Packages ? (_: []) /* the function you would have passed to python.withPackages */
+     , withNodeJs? false
+     , withRuby ? true
+@@ -113,7 +114,7 @@ let
+         # https://github.com/neovim/neovim/issues/9413
+         wrapProgram $out/bin/nvim \
+           --set NVIM_SYSTEM_RPLUGIN_MANIFEST $out/rplugin.vim \
+-          --add-flags "-u ${vimUtils.vimrcFile configure}"
++          --add-flags "-u ${vimUtils.vimrcFile configure}" ${extraMakeWrapperArgs}
+       '';
+ 
+     preferLocalBuild = true;
