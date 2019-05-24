@@ -1,16 +1,37 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "nikuda" <nikuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: introduce a patches file in <pkg>/nix-support/
-Date: Fri, 24 May 2019 01:13:03 +0000
-Message-ID: <61974.c495437496@nixpkgs.nixlore.dev>
-In-Reply-To: <61974@nixpkgs.nixlore.dev>
-References: <61974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] confluent-platform: Rename confluent package and update to 5.2.1
+Date: Fri, 24 May 2019 02:08:29 +0000
+Message-ID: <61983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61974#issuecomment-495437496
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61983
+X-GitHub-Login: nikuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil yeah. For me the idea is to use Vulnix to automate vulnerability scans of live systems.
-I want to be able to do `vulnix -S --json` on a machine that is deployed from nixops and substituting most of the packages.
+* Renamed confluent -> confluent-plaform
+* Added longer description to search index by Apache Kafka term
+* Upgraded to 5.2.1 version of the platform
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/61983
+base-commit: 1bc73d1a9a46e264bafd386ead366093b066cba8
