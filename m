@@ -1,45 +1,17 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdmanpages: Use correct fdl12Plus license
-Date: Fri, 24 May 2019 17:55:09 +0000
-Message-ID: <62017.patch.e5f2bea31bb1@nixpkgs.nixlore.dev>
-In-Reply-To: <62017@nixpkgs.nixlore.dev>
-References: <62017@nixpkgs.nixlore.dev>
+Subject: Re: buildBazelPackage does not work with sandbox for projects with external dependencies
+Date: Fri, 24 May 2019 17:57:44 +0000
+Message-ID: <61760.c495732483@nixpkgs.nixlore.dev>
+In-Reply-To: <61760@nixpkgs.nixlore.dev>
+References: <61760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62017/commits/e5f2bea31bb1b1b75debadcf9bf5577e90c4fc82
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61760#issuecomment-495732483
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://gcc.gnu.org/onlinedocs/libstdc++/
----
- pkgs/data/documentation/std-man-pages/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Even if `rules_closure` is patched out to be retrieved from the nix-store, there are more `http_archive`s triggered later on by `bazel fetch` which still trigger wrath of the sandbox.
 
-diff --git a/pkgs/data/documentation/std-man-pages/default.nix b/pkgs/data/documentation/std-man-pages/default.nix
-index 345971355001..d90fa99dd702 100644
---- a/pkgs/data/documentation/std-man-pages/default.nix
-+++ b/pkgs/data/documentation/std-man-pages/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl}:
-+{ stdenv, lib, fetchurl }:
- 
- stdenv.mkDerivation rec {
-   name = "std-man-pages-4.4.0";
-@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
-     cp -R * $out/share/man
-   '';
- 
--  meta = {
--    description = "C++ STD manual pages";
--    homepage = https://gcc.gnu.org/;
--    license = "GPL/LGPL";
--    platforms = stdenv.lib.platforms.unix;
-+  meta = with lib; {
-+    description = "GCC C++ STD manual pages";
-+    homepage = "https://gcc.gnu.org/";
-+    license = with licenses; [ fdl12Plus ];
-+    platforms = platforms.unix;
-   };
- }
+For bazel packages to work correctly it is necessary to somehow run `bazel` fetch from outside of the sandbox, similar to how e.g. `fetchGit` is run outside of the sandbox. Is it possible at all to change the `buildBazelPackage` to support such mechanism?
