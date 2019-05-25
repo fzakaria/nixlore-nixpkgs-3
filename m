@@ -1,36 +1,65 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pythonPackages.pytest-xdist: 1.26.1 -> 1.28.0
-Date: Sat, 25 May 2019 04:31:24 +0000
-Message-ID: <62037.patch.3e840d3c981e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pythonPackages.execnet: 1.5.0 -> 1.6.0
+Date: Sat, 25 May 2019 04:31:25 +0000
+Message-ID: <62037.patch.253815880dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <62037@nixpkgs.nixlore.dev>
 References: <62037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/3e840d3c981e40ae49fb72fe9818daf4ef9ee357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/253815880dc7ad0b5251488d263278539a291fba
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/execnet/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 614a5348bceb..b61bc8d5fa50 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
+index 7ad1f4267d04..e056d7f21190 100644
+--- a/pkgs/development/python-modules/execnet/default.nix
++++ b/pkgs/development/python-modules/execnet/default.nix
+@@ -3,21 +3,21 @@
+ , buildPythonPackage
+ , isPyPy
+ , fetchPypi
+-, pytest_3
++, pytest
+ , setuptools_scm
+ , apipkg
+ }:
  
  buildPythonPackage rec {
-   pname = "pytest-xdist";
--  version = "1.26.1";
-+  version = "1.28.0";
+   pname = "execnet";
+-  version = "1.5.0";
++  version = "1.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d03d1ff1b008458ed04fa73e642d840ac69b4107c168e06b71037c62d7813dd4";
-+    sha256 = "f83a485293e81fd57c8a5a85a3f12473a532c5ca7dec518857cbb72766bb526c";
+-    sha256 = "a7a84d5fa07a089186a329528f127c9d73b9de57f1a1131b82bb5320ee651f6a";
++    sha256 = "752a3786f17416d491f833a29217dda3ea4a471fc5269c492eebcee8cc4772d3";
    };
  
-   nativeBuildInputs = [ setuptools_scm pytest ];
+-  checkInputs = [ pytest_3 ];
++  checkInputs = [ pytest ];
+   nativeBuildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [ apipkg ];
+ 
+@@ -34,15 +34,12 @@ buildPythonPackage rec {
+     py.test testing
+   '';
+ 
+-  # not yet compatible with pytest 4
+-  doCheck = false;
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with stdenv.lib; {
+     description = "Rapid multi-Python deployment";
+     license = licenses.gpl2;
+-    homepage = "http://codespeak.net/execnet";
++    homepage = "https://execnet.readthedocs.io/";
+     maintainers = with maintainers; [ nand0p ];
+   };
+ 
