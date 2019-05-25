@@ -1,43 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lutris: init at 0.5.2.1
-Date: Sat, 25 May 2019 13:01:05 +0000
-Message-ID: <61742.c495916723@nixpkgs.nixlore.dev>
-In-Reply-To: <61742@nixpkgs.nixlore.dev>
-References: <61742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python.pkgs.rl-coach: init at 0.12.0
+Date: Sat, 25 May 2019 13:07:22 +0000
+Message-ID: <62052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742#issuecomment-495916723
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62052
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, sadly that's the case. We can of course add an argument like `extraLibraries` to allow users adding libraries on their own. But also adding them by ourselves is a good idea at least for common libraries like those you listed. We would cover most cases after some time because games tend to depend on stuff from Steam Runtime and not much more, at least no random obscure libraries.
+###### Motivation for this change
 
-On May 25, 2019 3:54:28 PM GMT+03:00, Silvan Mosberger <notifications@github.com> wrote:
->Thanks, that at least worked for that specific error, then I needed to
->add a whole bunch more stuff:
->
->- nspr
->- gnome2.GConf
->- libXdamage
->- libXfixes
->- libXtst
->- libXScrnSaver
->
->This made the launcher succeed, but to actually launch the game I also
->needed to add `jdk` for Java.
->
->I'm wondering, will every game require having to tweak the
->dependencies? Because that seems far from optimal. On other distro's
->you can just install the libraries needed and be done, and lutris
->probably expects that, but with NixOS's `buildFHSUserEnv` I don't think
->that's possible.
->
->--
->You are receiving this because you were mentioned.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/61742#issuecomment-495916319
+I'm tinkering with reinforcement learning, `coach` is a popular RL library, `annoy` one of its dependencies.
 
---
-Nikolay.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62052
+base-commit: 25837378a22f227a674671b31f56ce2987d1c928
