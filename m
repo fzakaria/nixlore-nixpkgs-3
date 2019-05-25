@@ -1,36 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Free Potion" <42352817+freepotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainer-list.nix: email update
-Date: Sat, 25 May 2019 15:17:47 +0000
-Message-ID: <62058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainer-list.nix: email update
+Date: Sat, 25 May 2019 15:17:48 +0000
+Message-ID: <62058.patch.3015c6672782@nixpkgs.nixlore.dev>
+In-Reply-To: <62058@nixpkgs.nixlore.dev>
+References: <62058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62058/commits/3015c66727828304ecc74981f67f39151aea84a7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To update my email
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-:alien:
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62058
-base-commit: e73f42be1c3b69c3d36df30f67fb4d98e250204d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dc57313c8780..93b0b79fe104 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1769,7 +1769,7 @@
+     name = "Frede Emil";
+   };
+   freepotion = {
+-    email = "freepotion@protonmail.com";
++    email = "free.potion@yandex.ru";
+     github = "freepotion";
+     name = "Free Potion";
+   };
