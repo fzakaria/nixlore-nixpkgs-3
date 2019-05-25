@@ -1,24 +1,15 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: extend PATH and LD_LIBRARY_PATH
-Date: Sat, 25 May 2019 20:02:11 +0000
-Message-ID: <62040.rc287573676@nixpkgs.nixlore.dev>
-In-Reply-To: <62040.patch.668f8a12f7dc@nixpkgs.nixlore.dev>
-References: <62040@nixpkgs.nixlore.dev> <62040.patch.668f8a12f7dc@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 68: asciidoctor-1.5.7.1: 1 advisory
+Date: Sat, 25 May 2019 20:07:05 +0000
+Message-ID: <61950.c495945139@nixpkgs.nixlore.dev>
+In-Reply-To: <61950@nixpkgs.nixlore.dev>
+References: <61950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62040#discussion_r287573676
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61950#issuecomment-495945139
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
-> @@ -52,8 +52,8 @@ let
->    etcProfile = writeText "profile" ''
->      export PS1='${name}-chrootenv:\u@\h:\w\$ '
->      export LOCALE_ARCHIVE='/usr/lib/locale/locale-archive'
-> -    export LD_LIBRARY_PATH='/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32'
-> -    export PATH='/run/wrappers/bin:/usr/bin:/usr/sbin'
-> +    export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32:$LD_LIBRARY_PATH"
-
-Lose the `"`s.
+Seems our asciidoctor package could really do with a bump.
