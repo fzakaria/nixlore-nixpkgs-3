@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy390: use patches from archlinux
-Date: Sat, 25 May 2019 17:40:58 +0000
-Message-ID: <62064.c495935833@nixpkgs.nixlore.dev>
-In-Reply-To: <62064@nixpkgs.nixlore.dev>
-References: <62064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: CVE-2019-11459
+Date: Sat, 25 May 2019 18:03:39 +0000
+Message-ID: <62063.r242011102@nixpkgs.nixlore.dev>
+In-Reply-To: <62063@nixpkgs.nixlore.dev>
+References: <62063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62064#issuecomment-495935833
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62063#pullrequestreview-242011102
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be awesome if @vaibhavsagar or somebody else with the hardware could see if this works on both master, and if backported to 19.03.
+Approved.
+
+Seems good.  There are basically no changes between the release we have and this commit upstream.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
