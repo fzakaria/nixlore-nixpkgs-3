@@ -1,35 +1,42 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Testing `nixos-rebuild switch`
-Date: Sat, 25 May 2019 11:51:30 +0000
-Message-ID: <20886.c495911991@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 22:06:52 +0000
+Message-ID: <20886.c495952149@nixpkgs.nixlore.dev>
 In-Reply-To: <20886@nixpkgs.nixlore.dev>
 References: <20886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-495911991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-495952149
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the suggested methods to write a test that tests switch-to-configuration to aid fixing #60180 but with no success.
+@danbst thanks for pointing me to `nesting.clone` that very much seems to be what we're looking for here. 
 
-The problem is that both `webserver` and `webserver2`   add a DNS entry for `a.example.com` so 
-when trying to request a letsencrypt cert,  sometimes letsencrypt tries to contact `webserver2` which
-is only there for building up the `switchToNewServer` command, and isn't actually running,
-in which the test fails.
+However, it doesn't seem to work in this case.  `build-vms.nix` injects the evaluated `nodes` argument 
+into the nixos modules it is evaluating (https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/build-vms.nix#L27)
 
-I want a way to build a config which I can switch to, but not create a bogus node for that config, as that
-is actually undesired behaviour in this case, as it screws with the tests
+whilst `nesting.clone` doesn't preserve this argument  (it calls `eval-config.nix` manually, whilst `build-vms-nix` does too, but passes different arguments) 
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/top-level.nix#L13-L23
 
+So when you try to use it in a NixOS test, you'll get the following error:
 
+```
+while evaluating the module argument `nodes' in "/home/arian/Projects/nixpkgs/nixos/tests/common/letsencrypt/common.nix":
+while evaluating the attribute '_module.args.nodes' at undefined position:
+attribute 'nodes' missing, at /home/arian/Projects/nixpkgs/lib/modules.nix:163:28
+
+```
+
+Example test here:
 ```nix
 let
   commonConfig = ./common/letsencrypt/common.nix;
 in import ./make-test.nix {
   name = "acme";
 
-  nodes = rec {
+  nodes = {
     letsencrypt = ./common/letsencrypt;
 
     webserver = { config, pkgs, ... }: {
@@ -49,31 +56,28 @@ in import ./make-test.nix {
           echo hello world > "$out/index.html"
         '';
       };
-    };
 
-    webserver2 = { config, pkgs, ... }: {
-      imports = [ webserver ];
-      networking.extraHosts = ''
-        ${config.networking.primaryIPAddress} b.example.com
-      '';
-      services.nginx.virtualHosts."b.example.com" = {
-        enableACME = true;
-        forceSSL = true;
-        locations."/".root = pkgs.runCommand "docroot" {} ''
-          mkdir -p "$out"
-          echo hello world > "$out/index.html"
-        '';
-      };
+      nesting.clone = [ 
+        ({config, pkgs, ... }: {
+          networking.extraHosts = ''
+            ${config.networking.primaryIPAddress} b.example.com
+          '';
+          services.nginx.virtualHosts."b.example.com" = {
+            enableACME = true;
+            forceSSL = true;
+            locations."/".root = pkgs.runCommand "docroot" {} ''
+              mkdir -p "$out"
+              echo hello world > "$out/index.html"
+            '';
+          };
+        })
+      ];
     };
 
     client = commonConfig;
   };
 
-  testScript = {nodes, ...}: 
-    let
-      newServerSystem = nodes.webserver2.config.system.build.toplevel;
-      switchToNewServer = "${newServerSystem}/bin/switch-to-configuration test";
-    in
+  testScript =
     ''
       $client->waitForUnit("default.target");
 
@@ -82,20 +86,15 @@ in import ./make-test.nix {
 
 
       $webserver->waitForUnit("nginx.service");
-      # This step fails already, as "a.example.com" points to two servers
       $webserver->waitForUnit("acme-a.example.com.service");
       $client->succeed('curl https://a.example.com/ | grep -qF "hello world"');
 
-      $webserver->succeed("${switchToNewServer}");
+
+      # Incrementally enabling virtual hosts should just work
+      $webserver->succeed("/run/current-system/fine-tune/child-1/bin/switch-to-configuration test");
       $webserver->waitForUnit("acme-b.example.com.service");
       $client->succeed('curl https://b.example.com/ | grep -qF "hello world"');
 
-    '';
+    ''; 
 }
-
-
 ```
-
-methods doesn't work in this particular case, because both nodes register their domain names and now I have two nodes with the same domain name running, which obviously breaks requesting certificates. So now the tests already fail before doing `switch-to-configuration`
-
-Any way to have a "new config" and "old config" without creating two nodes?
