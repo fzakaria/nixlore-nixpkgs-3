@@ -1,36 +1,48 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-xbuild: 0.5.8 -> 0.5.9
-Date: Sat, 25 May 2019 01:51:32 +0000
-Message-ID: <62036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-xbuild: 0.5.8 -> 0.5.9
+Date: Sat, 25 May 2019 01:51:33 +0000
+Message-ID: <62036.patch.7415e6a9fc00@nixpkgs.nixlore.dev>
+In-Reply-To: <62036@nixpkgs.nixlore.dev>
+References: <62036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62036/commits/7415e6a9fc002f3bcffe7365943f937bd56b3ab6
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `cargo-xbuild` to the latest release.
-[https://github.com/rust-osdev/cargo-xbuild/releases/tag/v0.5.9](https://github.com/rust-osdev/cargo-xbuild/releases/tag/v0.5.9)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-xbuild/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62036
-base-commit: bed7e5aaf2debf9525c40732f6f516ee50dafdcc
+diff --git a/pkgs/development/tools/rust/cargo-xbuild/default.nix b/pkgs/development/tools/rust/cargo-xbuild/default.nix
+index 346323c955cf..e3cdc117ded6 100644
+--- a/pkgs/development/tools/rust/cargo-xbuild/default.nix
++++ b/pkgs/development/tools/rust/cargo-xbuild/default.nix
+@@ -2,21 +2,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-xbuild";
+-  version = "0.5.8";
++  version = "0.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-osdev";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ckrvgdjwkxvy3rc6kix9maynn87al0n7lsjshc9mdmkyvvx8h55";
++    sha256 = "0c4gls25vvkh4hw8apic03zb54m1v69n9ycwcp49c73ky8lrn0vj";
+   };
+ 
+-  cargoSha256 = "077qiqm470iqcgxqjzbmzxikxd5862vyg788hacli4yzpvyaq9r9";
++  cargoSha256 = "1r9i79lymfwpbcx2lp509v435qpkl9bqly1ya369p41n5yprrcjv";
+ 
+   meta = with stdenv.lib; {
+     description = "Automatically cross-compiles the sysroot crates core, compiler_builtins, and alloc";
+     homepage = https://github.com/rust-osdev/cargo-xbuild;
+     license = with licenses; [ mit asl20 ];
++    maintainers = with maintainers; [ xrelkd ];
+     platforms = platforms.all;
+   };
+ }
