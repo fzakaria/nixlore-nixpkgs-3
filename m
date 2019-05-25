@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mumble with pulseaudio fails to build
-Date: Fri, 24 May 2019 23:40:21 +0000
-Message-ID: <59644.closed.1558741221@nixpkgs.nixlore.dev>
-In-Reply-To: <59644@nixpkgs.nixlore.dev>
-References: <59644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lua: merge lua5.X interpreters
+Date: Sat, 25 May 2019 08:35:21 +0000
+Message-ID: <59919.c495887221@nixpkgs.nixlore.dev>
+In-Reply-To: <59919@nixpkgs.nixlore.dev>
+References: <59919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59644
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59919#issuecomment-495887221
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Shouldn't they use `pkg-config --libs lua` to get the flags instead ?
