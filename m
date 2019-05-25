@@ -1,15 +1,15 @@
-From: "smithtim" <smithtim@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MATE keyboard shortcuts settings incomplete
-Date: Sat, 25 May 2019 20:55:20 +0000
-Message-ID: <61677.closed.1558817720@nixpkgs.nixlore.dev>
-In-Reply-To: <61677@nixpkgs.nixlore.dev>
-References: <61677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: add patches for CVE-2019-3839
+Date: Sat, 25 May 2019 21:00:15 +0000
+Message-ID: <62029.c495948163@nixpkgs.nixlore.dev>
+In-Reply-To: <62029@nixpkgs.nixlore.dev>
+References: <62029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61677
-X-GitHub-Login: smithtim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62029#issuecomment-495948163
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+FWIW not needed with ghostscript 27, part of https://github.com/NixOS/nixpkgs/pull/61469 FWIW.
