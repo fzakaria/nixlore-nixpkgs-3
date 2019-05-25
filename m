@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 81/93] tox-node: update cargoSha256
-Date: Sat, 25 May 2019 11:40:14 +0000
-Message-ID: <62047.patch.d072907c45c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 82/93] nixdoc: update cargoSha256
+Date: Sat, 25 May 2019 11:40:15 +0000
+Message-ID: <62047.patch.039557ff6adc@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/d072907c45c7a829a0b003d86683684af8625f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/039557ff6adc1590b55154c38fea3834a9116c12
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/tox-node/default.nix | 2 +-
+ pkgs/tools/nix/nixdoc/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/tox-node/default.nix b/pkgs/tools/networking/tox-node/default.nix
-index 28be00099b8b..dda4873070a4 100644
---- a/pkgs/tools/networking/tox-node/default.nix
-+++ b/pkgs/tools/networking/tox-node/default.nix
-@@ -31,7 +31,7 @@ buildRustPackage rec {
+diff --git a/pkgs/tools/nix/nixdoc/default.nix b/pkgs/tools/nix/nixdoc/default.nix
+index d84a85071df7..ddcd98a596d5 100644
+--- a/pkgs/tools/nix/nixdoc/default.nix
++++ b/pkgs/tools/nix/nixdoc/default.nix
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
  
-   doCheck = false;
+   buildInputs =  stdenv.lib.optional stdenv.isDarwin [ darwin.Security ];
  
--  cargoSha256 = "18w1ycvj2q4q8lj81wn5lfljh5wa7b230ahqdz30w20pv1cazsv2";
-+  cargoSha256 = "0z47wmqx417y9r0l5lfm310d4vyfjzinrwpax1zni8pm444q1y42";
+-  cargoSha256 = "1bfn1x1jhpyidai4cjwip5r1ibkqp26ivmqq3vjm71l00m6avb94";
++  cargoSha256 = "1hy8w73fir4wnqx7zfvfqh7s24w95x9nkw55kmizvrwf0glw9m4n";
  
    meta = with stdenv.lib; {
-     description = "A server application to run tox node written in pure Rust";
+     description = "Generate documentation for Nix functions";
