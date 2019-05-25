@@ -1,54 +1,36 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] waybar: 0.6.5 -> 0.6.6
-Date: Sat, 25 May 2019 14:48:57 +0000
-Message-ID: <62057.patch.370a81d88f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <62057@nixpkgs.nixlore.dev>
-References: <62057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainer-list.nix: email update
+Date: Sat, 25 May 2019 15:17:47 +0000
+Message-ID: <62058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057/commits/370a81d88f4c547ee1136420506e0dcdbc753d3a
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62058
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index cdd78866cdcb..4857a7458e21 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, meson, pkgconfig, ninja
--, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt
-+, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt, spdlog
- , traySupport  ? true,  libdbusmenu-gtk3
- , pulseSupport ? false, libpulseaudio
- , nlSupport    ? true,  libnl
-@@ -9,13 +9,13 @@
- }:
-   stdenv.mkDerivation rec {
-     name = "waybar-${version}";
--    version = "0.6.5";
-+    version = "0.6.6";
- 
-     src = fetchFromGitHub {
-       owner = "Alexays";
-       repo = "Waybar";
-       rev = version;
--      sha256 = "1k3ynx5ssq7ji0nlx0n7zrgrshxv5abj8fa8c5lcyxr2wxffna9z";
-+      sha256 = "0wxd03lkgssz0vsib9qc040vfg1i6nrg7ac2c6qwficx62j2zlm1";
-     };
- 
-     nativeBuildInputs = [
-@@ -23,7 +23,7 @@
-     ];
- 
-     buildInputs = with stdenv.lib;
--      [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt ]
-+      [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt spdlog ]
-       ++ optional  traySupport  libdbusmenu-gtk3
-       ++ optional  pulseSupport libpulseaudio
-       ++ optional  nlSupport    libnl
+To update my email
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+:alien:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62058
+base-commit: e73f42be1c3b69c3d36df30f67fb4d98e250204d
