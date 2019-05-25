@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildBazelPackage does not work with sandbox for projects with external dependencies
-Date: Sat, 25 May 2019 21:15:30 +0000
-Message-ID: <61760.c495949067@nixpkgs.nixlore.dev>
-In-Reply-To: <61760@nixpkgs.nixlore.dev>
-References: <61760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multipath-tools: fix download URL and adjust download URL
+Date: Sat, 25 May 2019 22:03:53 +0000
+Message-ID: <61824.merged.1558821833@nixpkgs.nixlore.dev>
+In-Reply-To: <61824@nixpkgs.nixlore.dev>
+References: <61824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61760#issuecomment-495949067
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61824
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One possible way to do this is to print `sha256` sums of all files in `$out`. Also watch out for symlinks to local dependencies, like `@local_foo`. These should be removed too.
+Merged into master as fcd012eed69bb05c387011b91ee6631354d0b59e.
