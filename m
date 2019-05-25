@@ -1,13 +1,13 @@
-From: "dhl" <dhl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] aws-sam-cli: 0.14.2 -> 0.16.1
-Date: Sat, 25 May 2019 12:18:48 +0000
-Message-ID: <62011.rc287561171@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 12:30:48 +0000
+Message-ID: <62011.rc287561470@nixpkgs.nixlore.dev>
 In-Reply-To: <62011.rc287559723@nixpkgs.nixlore.dev>
 References: <62011@nixpkgs.nixlore.dev> <62011.rc287559723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62011#discussion_r287561171
-X-GitHub-Login: dhl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62011#discussion_r287561470
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    packageOverrides = self: super: {
 > +      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
 
-Thanks @Fridh. The tests are passing for python 2.7 after patching. Will make another PR after the tests also pass for 3.5, 3.6 and 3.7.
+Ouch, I actually knew about this, but totally missed that the change is done to a library, sorry! :/
 
-Apologies for the trouble.
+@dhl do you need assistance to fix that?
