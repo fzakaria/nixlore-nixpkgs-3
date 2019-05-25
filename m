@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/93] powerline-rs: update cargoSha256
-Date: Sat, 25 May 2019 11:40:01 +0000
-Message-ID: <62047.patch.97ccb97110b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/93] skim: update cargoSha256
+Date: Sat, 25 May 2019 11:40:02 +0000
+Message-ID: <62047.patch.592e48f58c33@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/97ccb97110b371b34dbb8016f8a8902404ae487b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/592e48f58c33feb17dac11cb272d34e04c2b58c2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/powerline-rs/default.nix | 2 +-
+ pkgs/tools/misc/skim/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
-index 3de81d3bd052..7acbbc210614 100644
---- a/pkgs/tools/misc/powerline-rs/default.nix
-+++ b/pkgs/tools/misc/powerline-rs/default.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1mxkw6ydnqjyplbki2j9pbnlhxmkw9qqw54443a3cjmn2g08jyzp";
-   };
+diff --git a/pkgs/tools/misc/skim/default.nix b/pkgs/tools/misc/skim/default.nix
+index 696074e2e889..fe1061b446c5 100644
+--- a/pkgs/tools/misc/skim/default.nix
++++ b/pkgs/tools/misc/skim/default.nix
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
  
--  cargoSha256 = "1sr9vbfk5bb3n0lv93y19in1clyvbj0w3p1gmp4sbw8lx84zwxhc";
-+  cargoSha256 = "1d0f1c1vp1r9r3ic921xkcr59f4a45y2xbxm4gl6grhb9z6p5k7l";
+   outputs = [ "out" "vim" ];
  
-   nativeBuildInputs = [ pkgconfig file perl cmake curl ];
-   buildInputs = [ openssl libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
+-  cargoSha256 = "0vxyi7f5p9blv1isngvad8jrgpwmmv3dkr39qsb2i217jx3mzj2i";
++  cargoSha256 = "1rwb0yvqpxp1pikdw6345n035krx0qcx4f5di89841fhr123zv0w";
+ 
+   patchPhase = ''
+     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
