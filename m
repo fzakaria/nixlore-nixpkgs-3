@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scriptcommunicator: init at 05.10
-Date: Sat, 25 May 2019 17:16:45 +0000
-Message-ID: <36747.rc287569586@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 17:43:04 +0000
+Message-ID: <36747.rc287570277@nixpkgs.nixlore.dev>
 In-Reply-To: <36747.rc279207176@nixpkgs.nixlore.dev>
 References: <36747@nixpkgs.nixlore.dev> <36747.rc279207176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#discussion_r287569586
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#discussion_r287570277
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = ''
 > +    cd DeleteFolder/DeleteFolder
 
-@bignaux ping
+i don't have time to make a perfect recipe for this bugging tool. I improve derivation on new release, time to time. Better is the enemy of good.
