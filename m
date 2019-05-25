@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "JonnyHaystack" <JonnyHaystack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
-Date: Sat, 25 May 2019 14:37:20 +0000
-Message-ID: <61971.c495923173@nixpkgs.nixlore.dev>
-In-Reply-To: <61971@nixpkgs.nixlore.dev>
-References: <61971@nixpkgs.nixlore.dev>
+Subject: Re: Can't install polybar with i3 support using `--arg i3Support`
+Date: Sat, 25 May 2019 15:13:09 +0000
+Message-ID: <61724.c495925651@nixpkgs.nixlore.dev>
+In-Reply-To: <61724@nixpkgs.nixlore.dev>
+References: <61724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#issuecomment-495923173
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61724#issuecomment-495925651
+X-GitHub-Login: JonnyHaystack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should probably be backported, what do you think @ma27?
+> @JonnyHaystack you could try `nix-store --verify --check-contents` but other than that I'm not really sure, you may be able to get more help on IRC
+
+Showed no errors, and didn't fix the problem
