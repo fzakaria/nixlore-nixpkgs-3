@@ -1,45 +1,33 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.pluggy: 0.8.1 -> 0.11.0
-Date: Sat, 25 May 2019 04:31:19 +0000
-Message-ID: <62037.patch.92bc4f1f93bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.wcwidth: disable test
+Date: Sat, 25 May 2019 04:31:20 +0000
+Message-ID: <62037.patch.658230481495@nixpkgs.nixlore.dev>
 In-Reply-To: <62037@nixpkgs.nixlore.dev>
 References: <62037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/92bc4f1f93bf92bb31a0801823c1434152f540a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/65823048149586d8cdd1702f04d25e633b9945e0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To prevent infinite recursion with pytest
 ---
- pkgs/development/python-modules/pluggy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/wcwidth/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
-index 282db0fafc14..5a7fbfddbc4e 100644
---- a/pkgs/development/python-modules/pluggy/default.nix
-+++ b/pkgs/development/python-modules/pluggy/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
+index 861d5bcae21e..39ce62ca47c7 100644
+--- a/pkgs/development/python-modules/wcwidth/default.nix
++++ b/pkgs/development/python-modules/wcwidth/default.nix
+@@ -11,6 +11,9 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pluggy";
--  version = "0.8.1";
-+  version = "0.11.0";
+   checkInputs = [ pytest ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8ddc32f03971bfdf900a81961a48ccf2fb677cf7715108f85295c67405798616";
-+    sha256 = "25a1bc1d148c9a640211872b4ff859878d422bccb59c9965e04eed468a0aa180";
-   };
- 
++  # To prevent infinite recursion with pytest
++  doCheck = false;
++
    checkPhase = ''
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Plugin and hook calling mechanisms for Python";
--    homepage = "https://pypi.python.org/pypi/pluggy";
-+    homepage = "https://github.com/pytest-dev/pluggy";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ];
-   };
+     pytest
+   '';
