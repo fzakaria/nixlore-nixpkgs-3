@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] l-smash: init at 2.4.15
-Date: Sat, 25 May 2019 19:54:58 +0000
-Message-ID: <61656.merged.1558814098@nixpkgs.nixlore.dev>
-In-Reply-To: <61656@nixpkgs.nixlore.dev>
-References: <61656@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 68: php-7.2.18: 1 advisory
+Date: Sat, 25 May 2019 19:58:26 +0000
+Message-ID: <61958.c495944610@nixpkgs.nixlore.dev>
+In-Reply-To: <61958@nixpkgs.nixlore.dev>
+References: <61958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61656
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61958#issuecomment-495944610
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dfa25e17c5ad74e6bffd14947dfc9d84aff5d29.
+This is already fixed in 7.2.18 (see https://bugs.php.net/bug.php?id=77020) - both release-19.03 and release-18.09 should be safe.
