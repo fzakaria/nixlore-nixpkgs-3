@@ -1,35 +1,73 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Po4a: 0.47 -> 0.55
-Date: Sat, 25 May 2019 15:28:53 +0000
-Message-ID: <62060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Po4a: 0.47 -> 0.55
+Date: Sat, 25 May 2019 15:28:54 +0000
+Message-ID: <62060.patch.2e900c9c4dba@nixpkgs.nixlore.dev>
+In-Reply-To: <62060@nixpkgs.nixlore.dev>
+References: <62060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62060/commits/2e900c9c4dba0a9126b0c4fb6b1789a7cd8e4ee8
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This Perl module was outdated and its sources moved to GitHub.
-\+ it was broken because the shebang of perl scripts under `bin` was wrong ; `apt` builds are failing on Hydra because of that
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
++ refresh meta.homepage
 ---
+ pkgs/top-level/perl-packages.nix | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62060
-base-commit: e73f42be1c3b69c3d36df30f67fb4d98e250204d
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 1439ab716190..68b528c1d6e2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12638,32 +12638,36 @@ let
+   };
+ 
+   Po4a = buildPerlPackage rec {
+-    name = "po4a-0.47";
++    name = "po4a-${version}";
++    version = "0.55";
+     src = fetchurl {
+-      url = "https://alioth.debian.org/frs/download.php/file/4142/po4a-0.47.tar.gz";
+-      sha256 = "5010e1b7df1115cbd475f46587fc05fefc97301f9bba0c2f15106005ca017507";
++      url = "https://github.com/mquinson/po4a/releases/download/v${version}/po4a-${version}.tar.gz";
++      sha256 = "1qss4q5df3nsydsbggb7gg50bn0kdxq5wn8riqm9zwkiq6a4bifg";
+     };
+-    nativeBuildInputs = [ pkgs.docbook_xsl pkgs.docbook_xsl pkgs.docbook_xsl_ns ];
+-    propagatedBuildInputs = [ TextWrapI18N LocaleGettext TermReadKey SGMLSpm ModuleBuild UnicodeLineBreak ModuleBuild ];
+-    buildInputs = [ pkgs.gettext pkgs.libxslt pkgs.glibcLocales pkgs.docbook_xml_dtd_412 pkgs.docbook_sgml_dtd_41 pkgs.texlive.combined.scheme-basic pkgs.jade ];
+-    LC_ALL="en_US.UTF-8";
++    nativeBuildInputs = [ pkgs.docbook_xsl pkgs.docbook_xsl_ns ModuleBuild ];
++    propagatedBuildInputs = [ TextWrapI18N LocaleGettext TermReadKey SGMLSpm UnicodeLineBreak PodParser YAMLTiny ];
++    buildInputs = [ pkgs.gettext pkgs.libxslt pkgs.glibcLocales pkgs.docbook_xml_dtd_412 pkgs.docbook_sgml_dtd_41 pkgs.texlive.combined.scheme-basic pkgs.opensp ];
++    LC_ALL = "en_US.UTF-8";
+     SGML_CATALOG_FILES = "${pkgs.docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml";
+     preConfigure = ''
+       touch Makefile.PL
+       export PERL_MB_OPT="--install_base=$out --prefix=$out"
+-      substituteInPlace Po4aBuilder.pm --replace "\$self->install_sets(\$self->installdirs)->{'bindoc'}" "'$out/share/man/man1'"
+     '';
+-
+     buildPhase = "perl Build.PL --install_base=$out --install_path=\"lib=$out/${perl.libPrefix}\"; ./Build build";
+-    installPhase = "./Build install";
+     checkPhase = ''
+       export SGML_CATALOG_FILES=${pkgs.docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat
+       ./Build test
+     '';
++    installPhase = ''
++      ./Build install
++      for f in $out/bin/*; do
++        substituteInPlace $f --replace "#! /usr/bin/env perl" "#!${perl}/bin/perl"
++      done
++    '';
+     meta = {
+-      homepage = https://po4a.alioth.debian.org/;
+-      description = "tools for helping translation of documentation";
+-      license = with stdenv.lib.licenses; [ gpl2 ];
++      homepage = "https://po4a.org/";
++      description = "Tools for helping translation of documentation";
++      license = stdenv.lib.licenses.gpl2;
+     };
+   };
+ 
