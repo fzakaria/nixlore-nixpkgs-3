@@ -1,42 +1,42 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spdlog: 1.2.1 -> 1.3.1 ; waybar: 0.6.5 -> 0.6.6
-Date: Sat, 25 May 2019 14:48:55 +0000
-Message-ID: <62057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spdlog: 1.2.1 -> 1.3.1
+Date: Sat, 25 May 2019 14:48:56 +0000
+Message-ID: <62057.patch.a52835176e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <62057@nixpkgs.nixlore.dev>
+References: <62057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057/commits/a52835176e8c148ce5ed03da96551fb94508dc81
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Spdlog 1.3.1 was needed for Waybar 0.6.6. Tested with `nix-review wip`
-
-Spdlog changelogs:
-
-- https://github.com/gabime/spdlog/releases/tag/v1.3.0
-- https://github.com/gabime/spdlog/releases/tag/v1.3.1
-
-Waybar changelog:
-
-- https://github.com/Alexays/Waybar/releases/tag/0.6.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/62057
-base-commit: 5fa93517f50f53a120b457ad4f06158ef180752c
+ pkgs/development/libraries/spdlog/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
+index 198c61d37b5a..c746925150bb 100644
+--- a/pkgs/development/libraries/spdlog/default.nix
++++ b/pkgs/development/libraries/spdlog/default.nix
+@@ -15,7 +15,7 @@ let
+ 
+       nativeBuildInputs = [ cmake ];
+ 
+-      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLES=OFF" ];
++      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLES=OFF" "-DSPDLOG_BUILD_BENCH=OFF" ];
+ 
+       outputs = [ "out" "doc" ];
+ 
+@@ -35,8 +35,8 @@ let
+ in
+ {
+   spdlog_1 = generic {
+-    version = "1.2.1";
+-    sha256 = "0gdj8arfz4r9419zbcxk9y9nv47qr7kyjjzw9m3ijgmn2pmxk88n";
++    version = "1.3.1";
++    sha256 = "1rd4zmrlkcdjx0m0wpmjm1g9srj7jak6ai08qkhbn2lsn0niifzd";
+   };
+ 
+   spdlog_0 = generic {
