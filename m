@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/93] altcoins.zcash: update cargoSha256
-Date: Sat, 25 May 2019 11:38:55 +0000
-Message-ID: <62047.patch.9d3acb678f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/93] git-series: update cargoSha256
+Date: Sat, 25 May 2019 11:38:56 +0000
+Message-ID: <62047.patch.904d81932b51@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/9d3acb678f6681199147a9d01c2855d13646e2a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/904d81932b516a70e3fc4900ff57a9cae1ad7cac
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/zcash/librustzcash/default.nix | 2 +-
+ pkgs/development/tools/git-series/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/altcoins/zcash/librustzcash/default.nix b/pkgs/applications/altcoins/zcash/librustzcash/default.nix
-index b89582c09e60..3aeee7e6972f 100644
---- a/pkgs/applications/altcoins/zcash/librustzcash/default.nix
-+++ b/pkgs/applications/altcoins/zcash/librustzcash/default.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "02l1f46frpvw1r6k1wfh77mrsnmsdvifqx0vnscxz4xgb9ia9d1c";
+diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
+index fdb6616e5fd0..442ae4d15ec9 100644
+--- a/pkgs/development/tools/git-series/default.nix
++++ b/pkgs/development/tools/git-series/default.nix
+@@ -13,7 +13,7 @@ buildRustPackage rec {
+     sha256 = "07mgq5h6r1gf3jflbv2khcz32bdazw7z1s8xcsafdarnm13ps014";
    };
  
--  cargoSha256 = "1b0kal53ggcr59hbrsdj8fifjycahrmzwq677n9h3fywv4r237m6";
-+  cargoSha256 = "1xlq8vkzfyr5q8gxvzkwi8r1kxg4rg8l1ckdwfdxlkhnw0yscbra";
+-  cargoSha256 = "06w864f73kijq24xzljfaf47d97aqyg4md3crzbq8hns157m3sv2";
++  cargoSha256 = "07b25pcndhwvpwa5khdh8y1fl44hdv6ff2pfj1mjc0wchbspqm6q";
  
-   installPhase = ''
-     mkdir -p $out/lib
+   cargoDepsHook = ''
+     (
