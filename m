@@ -1,29 +1,25 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Networkd cannot set hostname from DHCP
-Date: Sat, 25 May 2019 01:31:58 +0000
-Message-ID: <62034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvirc: init at 5.0.0
+Date: Sat, 25 May 2019 01:41:49 +0000
+Message-ID: <61976.rc287546724@nixpkgs.nixlore.dev>
+In-Reply-To: <61976.patch.8adf033984fb@nixpkgs.nixlore.dev>
+References: <61976@nixpkgs.nixlore.dev> <61976.patch.8adf033984fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62034
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61976#discussion_r287546724
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm trying to migrate a machine from using NetworkManager and dhcpcd to networkd and iwd. However, this seems to break my hostname being assigned by DHCP on boot.
+> diff --git a/pkgs/applications/networking/irc/kvirc/default.nix b/pkgs/applications/networking/irc/kvirc/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchFromGitHub
+> +, qt5
+> +, pkgconfig, cmake, gettext
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "kvirc-${version}";
 
-### Steps to reproduce
-Set `network.hostName = ""`, `networking.useNetworkd = true`, and `systemd.network.enable = true`. Upon rebuild and reboot, hostname will be "localhost" and the output of `systemctl status systemd-networkd` ends with `Could not set hostname: Changing system settings via systemd is not supported on NixOS.`
-
-## Technical details
-- system: `"x86_64-linux"`
-- host os: `Linux 4.19.45, NixOS, 19.03.172731.3efdf45dbd1 (Koi)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.2.2`
-- channels(root): `"nixos-19.03.172731.3efdf45dbd1" `
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62034
+Using `pname = "kvirc";` will automatically set `name = "${pname}-${version}";` for you, so please replace `name` with `pname`.
