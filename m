@@ -1,15 +1,23 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
-Date: Sat, 25 May 2019 14:31:24 +0000
-Message-ID: <60559.c495922763@nixpkgs.nixlore.dev>
-In-Reply-To: <60559@nixpkgs.nixlore.dev>
-References: <60559@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 14:33:34 +0000
+Message-ID: <60559.rc287564868@nixpkgs.nixlore.dev>
+In-Reply-To: <60559.rc284872588@nixpkgs.nixlore.dev>
+References: <60559@nixpkgs.nixlore.dev> <60559.rc284872588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#issuecomment-495922763
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r287564868
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lgtm, yep
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -95,7 +94,7 @@ patchShebangs() {
+>                  rm "$timestamp"
+>              fi
+>          fi
+> -    done < <(find "$dir" -type f -perm -0100 -print0)
+> +    done < <(find "$@" -type f -perm -0100 -print0)
+
+I made it exit with 0 like it was before so that existing scripts don't break.
