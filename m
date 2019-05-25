@@ -1,76 +1,82 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lumina.lumina-calculator: init at 2019-04-27
-Date: Sat, 25 May 2019 01:48:22 +0000
-Message-ID: <62035.patch.c345f347d146@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lumina.lumina-pdf: init at 2019-04-27
+Date: Sat, 25 May 2019 01:48:23 +0000
+Message-ID: <62035.patch.e2c77cd9cb38@nixpkgs.nixlore.dev>
 In-Reply-To: <62035@nixpkgs.nixlore.dev>
 References: <62035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62035/commits/c345f347d146f698698bac2501f64c5ca541c60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62035/commits/e2c77cd9cb383afa281694974b0c34aa3858a742
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lumina/default.nix              |  2 ++
- .../lumina/lumina-calculator/default.nix      | 32 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/desktops/lumina/lumina-calculator/default.nix
+ pkgs/desktops/lumina/default.nix            |  2 ++
+ pkgs/desktops/lumina/lumina-pdf/default.nix | 38 +++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/desktops/lumina/lumina-pdf/default.nix
 
 diff --git a/pkgs/desktops/lumina/default.nix b/pkgs/desktops/lumina/default.nix
-index d1737930b4cd..9bdf221c96de 100644
+index 9bdf221c96de..10e75eea38f0 100644
 --- a/pkgs/desktops/lumina/default.nix
 +++ b/pkgs/desktops/lumina/default.nix
-@@ -4,6 +4,7 @@ let
-   packages = self: with self; {
+@@ -5,6 +5,7 @@ let
  
      lumina = callPackage ./lumina { };
-+    lumina-calculator = callPackage ./lumina-calculator { };
+     lumina-calculator = callPackage ./lumina-calculator { };
++    lumina-pdf = callPackage ./lumina-pdf { };
  
      preRequisitePackages = [
        pkgs.fluxbox
-@@ -15,6 +16,7 @@ let
- 
+@@ -17,6 +18,7 @@ let
      corePackages = [
        lumina
-+      lumina-calculator
+       lumina-calculator
++      lumina-pdf
      ];
  
    };
-diff --git a/pkgs/desktops/lumina/lumina-calculator/default.nix b/pkgs/desktops/lumina/lumina-calculator/default.nix
+diff --git a/pkgs/desktops/lumina/lumina-pdf/default.nix b/pkgs/desktops/lumina/lumina-pdf/default.nix
 new file mode 100644
-index 000000000000..70e0f2e3511c
+index 000000000000..62d59d18cc55
 --- /dev/null
-+++ b/pkgs/desktops/lumina/lumina-calculator/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, qmake, qtbase, qttools }:
++++ b/pkgs/desktops/lumina/lumina-pdf/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, qmake, qtbase, qttools, poppler }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "lumina-calculator";
++  pname = "lumina-pdf";
 +  version = "2019-04-27";
 +
 +  src = fetchFromGitHub {
 +    owner = "lumina-desktop";
 +    repo = pname;
-+    rev = "ccb792fc713aa7163fffd37fc20c83ffe9ca7523";
-+    sha256 = "0cdyz94znycsc3qxg5bmg51bwms7586d4ja1bsmj8cb9pd3lv980";
++    rev = "645ed591ef91c3607d3ab87dd86f7acfd08b05c9";
++    sha256 = "0gl943jb9c9rcgb5wksx3946hwlifghfd27r97skm9is8ih6k0vn";
 +  };
 +  
 +  sourceRoot = "source/src-qt5";
 +
 +  nativeBuildInputs = [ qmake qttools ];
 +
-+  buildInputs = [ qtbase ];
++  buildInputs = [ qtbase poppler ];
++
++  postPatch = ''
++    sed -i '1i\#include <memory>\' Renderer-poppler.cpp
++  '';
 +
 +  qmakeFlags = [
 +    "CONFIG+=WITH_I18N"
 +    "LRELEASE=${stdenv.lib.getDev qttools}/bin/lrelease"
 +  ];
 +
++  enableParallelBuilding = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Scientific calculator for the Lumina Desktop";
-+    homepage = https://github.com/lumina-desktop/lumina-calculator;
++    description = "PDF viewer for the Lumina Desktop";
++    homepage = https://github.com/lumina-desktop/lumina-pdf;
 +    license = licenses.bsd3;
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
