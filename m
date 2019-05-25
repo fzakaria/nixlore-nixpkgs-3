@@ -1,37 +1,75 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cadvisor: expose interval options
-Date: Sat, 25 May 2019 22:26:07 +0000
-Message-ID: <62071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cadvisor: expose interval options
+Date: Sat, 25 May 2019 22:26:08 +0000
+Message-ID: <62071.patch.a0aa010068b9@nixpkgs.nixlore.dev>
+In-Reply-To: <62071@nixpkgs.nixlore.dev>
+References: <62071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62071/commits/a0aa010068b9ed6e3c021391007f50838417a450
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Options are described here: https://github.com/google/cadvisor/blob/master/docs/runtime_options.md
-
-If Prometheus only queries every 10s, there's no point for cadvisor to query the system every second. These options allow to disable that unnecessary work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/monitoring/cadvisor.nix  | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62071
-base-commit: 915085c6deb7d16f5e8d9ab5d96b3242e5583972
+diff --git a/nixos/modules/services/monitoring/cadvisor.nix b/nixos/modules/services/monitoring/cadvisor.nix
+index 6ca420a05b23..859f103fe7b9 100644
+--- a/nixos/modules/services/monitoring/cadvisor.nix
++++ b/nixos/modules/services/monitoring/cadvisor.nix
+@@ -84,6 +84,39 @@ in {
+         type = types.bool;
+         description = "Cadvisor storage driver, enable secure communication.";
+       };
++
++      globalHousekeepingInterval = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Interval between global housekeepings.
++
++          The value is parsed with <link xlink:href='https://golang.org/pkg/time/#ParseDuration'>time.ParseDuration</link>.
++        '';
++        example = "1m0s";
++      };
++
++      housekeepingInterval = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Interval between container housekeepings.
++
++          The value is parsed with <link xlink:href='https://golang.org/pkg/time/#ParseDuration'>time.ParseDuration</link>.
++        '';
++        example = "1s";
++      };
++
++      maxHousekeepingInterval = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Largest interval to allow between container housekeepings.
++
++          The value is parsed with <link xlink:href='https://golang.org/pkg/time/#ParseDuration'>time.ParseDuration</link>.
++        '';
++        example = "1m0s";
++      };
+     };
+   };
+ 
+@@ -112,6 +145,12 @@ in {
+             -logtostderr=true \
+             -listen_ip="${cfg.listenAddress}" \
+             -port="${toString cfg.port}" \
++            ${optionalString (cfg.globalHousekeepingInterval != null)
++              "--global_housekeeping_interval=${cfg.globalHousekeepingInterval}"} \
++            ${optionalString (cfg.housekeepingInterval != null)
++              "--housekeeping_interval=${cfg.housekeepingInterval}"} \
++            ${optionalString (cfg.maxHousekeepingInterval != null)
++              "--max_housekeeping_interval=${cfg.maxHousekeepingInterval}"} \
+             ${optionalString (cfg.storageDriver != null) ''
+               -storage_driver "${cfg.storageDriver}" \
+               -storage_driver_user "${cfg.storageDriverHost}" \
