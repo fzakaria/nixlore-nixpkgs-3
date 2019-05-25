@@ -1,44 +1,29 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/nagios: update apacheHttpd configuration from 2.2 to 2.4 syntax
-Date: Sat, 25 May 2019 15:37:52 +0000
-Message-ID: <62061.patch.2726c45b0107@nixpkgs.nixlore.dev>
-In-Reply-To: <62061@nixpkgs.nixlore.dev>
-References: <62061@nixpkgs.nixlore.dev>
+Subject: move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ ?
+Date: Sat, 25 May 2019 16:20:48 +0000
+Message-ID: <62062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62061/commits/2726c45b0107e29f366660ef8521db79fa9cd0ab
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62062
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/nagios.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+## Issue description
+move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ for consistency ? 
 
-diff --git a/nixos/modules/services/monitoring/nagios.nix b/nixos/modules/services/monitoring/nagios.nix
-index e18a81def70d..6a3b97769462 100644
---- a/nixos/modules/services/monitoring/nagios.nix
-+++ b/nixos/modules/services/monitoring/nagios.nix
-@@ -58,9 +58,7 @@ let
- 
-       <Directory "${pkgs.nagios}/sbin">
-         Options ExecCGI
--        AllowOverride None
--        Order allow,deny
--        Allow from all
-+        Require all granted
-         SetEnv NAGIOS_CGI_CONFIG ${cfg.cgiConfigFile}
-       </Directory>
- 
-@@ -68,9 +66,7 @@ let
- 
-       <Directory "${pkgs.nagios}/share">
-         Options None
--        AllowOverride None
--        Order allow,deny
--        Allow from all
-+        Require all granted
-       </Directory>
-     '';
- 
+also it would be nice to be able to remove the generated file pkgs/misc/vim-plugins/generated.nix while still having the script functional ? I often have some changes in it and when rebasing I just want to skip this file but I end up doing repeated `git checkout channels/nixos-unstable -- pkgs/misc/vim-plugins/generated.nix; git rebase --continue`
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/62062
