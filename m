@@ -1,72 +1,39 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.nixos: Expose configuration directly
-Date: Sat, 25 May 2019 11:32:28 +0000
-Message-ID: <62046.patch.b52d80b89873@nixpkgs.nixlore.dev>
-In-Reply-To: <62046@nixpkgs.nixlore.dev>
-References: <62046@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/93] treewide: update cargoSha256 hashes for cargo-vendor upgrade
+Date: Sat, 25 May 2019 11:38:53 +0000
+Message-ID: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62046/commits/b52d80b89873c79f06fce15c30640ed39839221c
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pkgs.nixos used to only expose system.build, which kind of made
-sense in theory, but asking everyone to write modules when to want
-to pull something out of a NixOS configuration is just not realistic.
-In fact it's very inconvenient when you're trying to debug something.
+###### Motivation for this change
 
-This adds the config, options and anything that eval-config.nix
-produces. Although this introduces the potential for attributes
-of eval-config.nix output to shadow system.build, I don't expect
-naming collisions to be commonplace, or to remain undetected during
-evaluation. Also such an error should be easy to resolve, by explicitly
-querying (pkgs.nixos {}).config.system.build.X, or by renaming X
-to something other than config, options, extraArgs.
+A recent upgrade of cargo-vendor changed its output slightly, which broke all `cargoSha256` hashes in nixpkgs. See #60668 for more information.
+
+Since then, a few hashes have been fixed in master by hand, but there were a lot still to do, so I did all of the ones left over with some scripts I wrote. Once this is merged, I can run the same scripts on the release branch that the cargo-vendor upgrade has made it into.
+
+I’ve tested that this doesn’t break any builds on *master*. The actual target of the PR is staging, though, because of the number of rebuilds. The one hash I wasn’t able to update was `habitat`’s, because it’s currently broken and the build doesn’t get far enough to produce a hash anyway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b76d509ea1a..b2439b387716 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23286,6 +23286,8 @@ in
-                 initialRamdisk.
-                 The result can be extended in the modules by defining
-                 extra attributes in system.build.
-+                Alternatively, you may use the result's config and
-+                options attributes to query any option.
- 
-      Example:
- 
-@@ -23323,10 +23325,13 @@ in
-      Note that you will need to have called Nixpkgs with the system
-      parameter set to the right value for your deployment target.
-   */
--  nixos = configuration:
--    (import (pkgs.path + "/nixos/lib/eval-config.nix") {
--      inherit (pkgs.stdenv.hostPlatform) system;
--      modules = [(
-+  nixos =
-+    configuration:
-+      let
-+        c = import (pkgs.path + "/nixos/lib/eval-config.nix") {
-+              inherit (pkgs.stdenv.hostPlatform) system;
-+              modules =
-+                [(
-                   { lib, ... }: {
-                     config.nixpkgs.pkgs = lib.mkDefault pkgs;
-                   }
-@@ -23335,7 +23340,9 @@ in
-                   then configuration
-                   else [configuration]
-                 );
--    }).config.system.build;
-+            };
-+      in
-+        c.config.system.build // c;
- 
- 
-   /*
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62047
+base-commit: 62f9685a609a158007e76c0fb26cebf22aaed23c
