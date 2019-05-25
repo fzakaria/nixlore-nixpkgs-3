@@ -1,65 +1,59 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] pythonPackages.execnet: 1.5.0 -> 1.6.0
-Date: Sat, 25 May 2019 04:31:25 +0000
-Message-ID: <62037.patch.253815880dc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pythonPackages.werkzeug: 0.15.2 -> 0.15.4
+Date: Sat, 25 May 2019 04:31:26 +0000
+Message-ID: <62037.patch.f149ae38ca89@nixpkgs.nixlore.dev>
 In-Reply-To: <62037@nixpkgs.nixlore.dev>
 References: <62037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/253815880dc7ad0b5251488d263278539a291fba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/f149ae38ca8926d8ddc58fdf9c86cfb5ea170a89
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/execnet/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../python-modules/werkzeug/default.nix           | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
-index 7ad1f4267d04..e056d7f21190 100644
---- a/pkgs/development/python-modules/execnet/default.nix
-+++ b/pkgs/development/python-modules/execnet/default.nix
-@@ -3,21 +3,21 @@
- , buildPythonPackage
- , isPyPy
- , fetchPypi
--, pytest_3
-+, pytest
- , setuptools_scm
- , apipkg
- }:
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index 9b5e3f9ca5f9..cbf82ca7ca3d 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -1,32 +1,25 @@
+ { stdenv, buildPythonPackage, fetchPypi
+ , itsdangerous, hypothesis
+-, pytest, requests, glibcLocales }:
++, pytest, requests }:
  
  buildPythonPackage rec {
-   pname = "execnet";
--  version = "1.5.0";
-+  version = "1.6.0";
+   pname = "Werkzeug";
+-  version = "0.15.2";
++  version = "0.15.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a7a84d5fa07a089186a329528f127c9d73b9de57f1a1131b82bb5320ee651f6a";
-+    sha256 = "752a3786f17416d491f833a29217dda3ea4a471fc5269c492eebcee8cc4772d3";
+-    sha256 = "0a73e8bb2ff2feecfc5d56e6f458f5b99290ef34f565ffb2665801ff7de6af7a";
++    sha256 = "a0b915f0815982fb2a09161cb8f31708052d0951c3ba433ccc5e1aa276507ca6";
    };
  
--  checkInputs = [ pytest_3 ];
-+  checkInputs = [ pytest ];
-   nativeBuildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ apipkg ];
+   propagatedBuildInputs = [ itsdangerous ];
+   checkInputs = [ pytest requests hypothesis ];
  
-@@ -34,15 +34,12 @@ buildPythonPackage rec {
-     py.test testing
+-  # Hi! New version of Werkzeug? Please double-check that this commit is
+-  # inclucded, and then remove the following patch.
+-  # https://github.com/pallets/werkzeug/commit/1cfdcf9824cb20e362979e8f7734012926492165
+-  patchPhase = ''
+-    substituteInPlace "tests/test_serving.py" --replace "'python'" "sys.executable"
+-  '';
+-
+   checkPhase = ''
+     pytest ${stdenv.lib.optionalString stdenv.isDarwin "-k 'not test_get_machine_id'"}
    '';
  
--  # not yet compatible with pytest 4
--  doCheck = false;
--
-   __darwinAllowLocalNetworking = true;
- 
    meta = with stdenv.lib; {
-     description = "Rapid multi-Python deployment";
-     license = licenses.gpl2;
--    homepage = "http://codespeak.net/execnet";
-+    homepage = "https://execnet.readthedocs.io/";
-     maintainers = with maintainers; [ nand0p ];
+-    homepage = http://werkzeug.pocoo.org/;
++    homepage = "https://palletsprojects.com/p/werkzeug/";
+     description = "A WSGI utility library for Python";
+     license = licenses.bsd3;
    };
- 
