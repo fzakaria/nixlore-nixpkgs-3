@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/93] ion: update cargoSha256
-Date: Sat, 25 May 2019 11:39:39 +0000
-Message-ID: <62047.patch.1b83cf8ba07e@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/93] xidlehook: update cargoSha256
+Date: Sat, 25 May 2019 11:39:40 +0000
+Message-ID: <62047.patch.b91e0ef89865@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/1b83cf8ba07e191bb5e9c825acce74612efd8cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/b91e0ef898654726641c848247b17f94e8eb0d87
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/ion/default.nix | 2 +-
+ pkgs/tools/X11/xidlehook/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/shells/ion/default.nix b/pkgs/shells/ion/default.nix
-index 239eeb89c8ba..383387b4056c 100644
---- a/pkgs/shells/ion/default.nix
-+++ b/pkgs/shells/ion/default.nix
-@@ -13,7 +13,7 @@ buildRustPackage rec {
-     sha256 = "0i0acl5nw254mw8dbfmb4792rr71is98a5wg32yylfnlrk7zlf8z";
+diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
+index e9cd04ecd1c3..edafbf5525bf 100644
+--- a/pkgs/tools/X11/xidlehook/default.nix
++++ b/pkgs/tools/X11/xidlehook/default.nix
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
    };
  
--  cargoSha256 = "0ffp6r5jqyf9j8jd77vbvc6l3xm09ipbraj6av6iciw1sxskib33";
-+  cargoSha256 = "1hs01b1rhbpafxlhw661k907rznqhcgyng85njkb99bg4lxwxaap";
+   cargoBuildFlags = lib.optionals (!stdenv.isLinux) ["--no-default-features" "--features" "pulse"];
+-  cargoSha256 = "148p7r9xmc0nc0d4qyxhh29xqcb5axwqwcxcrkgd41f32c3g44dc";
++  cargoSha256 = "0xnz2s8vh5njqs4a1qm98ydh8pywxvnnpym0z94fsifyfdjlsfm4";
  
-   meta = with stdenv.lib; {
-     description = "Modern system shell with simple (and powerful) syntax";
+   buildInputs = [ xlibsWrapper xorg.libXScrnSaver libpulseaudio ] ++ lib.optional stdenv.isDarwin Security;
+   nativeBuildInputs = [ pkgconfig patchelf ];
