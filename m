@@ -1,49 +1,66 @@
 From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos: Make 'nesting.clone' work in NixOS tests
-Date: Sat, 25 May 2019 22:20:57 +0000
-Message-ID: <62069.patch.d50b43423455@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos: Add test that demonstrates how to use nesting.clone
+Date: Sat, 25 May 2019 22:20:58 +0000
+Message-ID: <62069.patch.a48047a75504@nixpkgs.nixlore.dev>
 In-Reply-To: <62069@nixpkgs.nixlore.dev>
 References: <62069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069/commits/d50b43423455ac06f3e237dbc0a0c98bcb4b5dcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069/commits/a48047a755047b34471a740dffa07744221d63c2
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because nesting.clone calls 'eval-config.nix' manually,
-without the 'extraArgs' argument that provides the 'nodes'
-argument to nixos modules in nixos tests, evaluating
-of 'nesting.clone' definitions would fail with the following error
+This is actually very useful. Allows you to test switch-to-configuration
 
-while evaluating the module argument `nodes' in "<redacted>"
-while evaluating the attribute '_module.args.nodes' at undefined position:
-attribute 'nodes' missing, at <redacted./nixpkgs/lib/modules.nix:163:28
-
-by not using 'extraArgs' but a nixos module instead, the nodes parameter
-gets propagated to the 'eval-config.nix' call that  'nesting.clone'
-makes too -  getting rid of the error.
-
-See  https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/top-level.nix#L13-L23
-See  https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/build-vms.nix#L27
-See  https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-495952149
+nesting.children is still currently still broken as it will throw
+away 'too much' of the config, including the modules that make
+nixos tests work in the first place. But that's something for
+another time.
 ---
- nixos/lib/build-vms.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/nesting.nix   | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/nesting.nix
 
-diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-index a5580f4712eb..ba8e13b431a0 100644
---- a/nixos/lib/build-vms.nix
-+++ b/nixos/lib/build-vms.nix
-@@ -37,9 +37,9 @@ rec {
-           ../modules/testing/test-instrumentation.nix # !!! should only get added for automated test runs
-           { key = "no-manual"; documentation.nixos.enable = false; }
-           { key = "qemu"; system.build.qemu = qemu; }
-+          { key = "nodes"; _module.args.nodes = nodes; }
-         ] ++ optional minimal ../modules/testing/minimal-kernel.nix
-           ++ extraConfigurations;
--      extraArgs = { inherit nodes; };
-     };
- 
- 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9bce49c9e302..10a381c2c8f4 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -161,6 +161,7 @@ in
+   nat.standalone = handleTest ./nat.nix { withFirewall = false; };
+   ndppd = handleTest ./ndppd.nix {};
+   neo4j = handleTest ./neo4j.nix {};
++  nesting = handleTest ./nesting.nix {};
+   netdata = handleTest ./netdata.nix {};
+   networking.networkd = handleTest ./networking.nix { networkd = true; };
+   networking.scripted = handleTest ./networking.nix { networkd = false; };
+diff --git a/nixos/tests/nesting.nix b/nixos/tests/nesting.nix
+new file mode 100644
+index 000000000000..3be64d7a9b54
+--- /dev/null
++++ b/nixos/tests/nesting.nix
+@@ -0,0 +1,22 @@
++import ./make-test.nix {
++  name = "nesting";
++  machine = { pkgs, ... }: {
++    environment.systemPackages = [ pkgs.cowsay ];
++    nesting.clone = [
++      ({ pkgs, ... }: {
++        environment.systemPackages = [ pkgs.hello ];
++      })
++    ];
++  };
++  testScript = ''
++    $machine->waitForUnit("default.target");
++    $machine->succeed("cowsay hey");
++    $machine->fail("hello");
++
++    # Nested clones do inherit from parent
++    $machine->succeed("/run/current-system/fine-tune/child-1/bin/switch-to-configuration test");
++    $machine->succeed("cowsay hey");
++    $machine->succeed("hello");
++
++  '';
++}
