@@ -1,49 +1,47 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pythonPackages.pytest: 4.2.1 -> 4.5.0
-Date: Sat, 25 May 2019 04:31:21 +0000
-Message-ID: <62037.patch.d7f88cbd0a21@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.chardet: fix pytest 4 support
+Date: Sat, 25 May 2019 04:31:22 +0000
+Message-ID: <62037.patch.595911c2f158@nixpkgs.nixlore.dev>
 In-Reply-To: <62037@nixpkgs.nixlore.dev>
 References: <62037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/d7f88cbd0a21e443d24335463a7ff25b4a6c25d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037/commits/595911c2f158dc412f296450a83b04d184861cbf
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/python-modules/chardet/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 45572938496c..5c12ad7e775c 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
- , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
--, atomicwrites, mock, writeText, pathlib2
-+, atomicwrites, mock, writeText, pathlib2, wcwidth
- }:
+diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
+index 3509a6469936..829ae0b0f14a 100644
+--- a/pkgs/development/python-modules/chardet/default.nix
++++ b/pkgs/development/python-modules/chardet/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, buildPythonPackage, fetchPypi
+-, pytest_3, pytestrunner, hypothesis }:
++{ stdenv, buildPythonPackage, fetchPypi, fetchpatch
++, pytest, pytestrunner, hypothesis }:
+ 
  buildPythonPackage rec {
--  version = "4.2.1";
-+  version = "4.5.0";
-   pname = "pytest";
- 
-   preCheck = ''
-@@ -13,12 +13,12 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c2396a15726218a2dfef480861c4ba37bd3952ebaaa5b0fede3fc23fddcd7f8c";
-+    sha256 = "1a8aa4fa958f8f451ac5441f3ac130d9fc86ea38780dd2715e6d5c5882700b24";
+   pname = "chardet";
+@@ -10,7 +10,15 @@ buildPythonPackage rec {
+     sha256 = "1bpalpia6r5x1kknbk11p1fzph56fmmnp405ds8icksd3knr5aw4";
    };
  
-   checkInputs = [ hypothesis mock ];
-   buildInputs = [ setuptools_scm ];
--  propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites]
-+  propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites wcwidth ]
-     ++ stdenv.lib.optionals (!isPy3k) [ funcsigs ]
-     ++ stdenv.lib.optionals (pythonOlder "3.6") [ pathlib2 ];
+-  checkInputs = [ pytest_3 pytestrunner hypothesis ];
++  patches = [
++    # Add pytest 4 support. See: https://github.com/chardet/chardet/pull/174
++    (fetchpatch {
++      url = "https://github.com/chardet/chardet/commit/0561ddcedcd12ea1f98b7ddedb93686ed8a5ffa4.patch";
++      sha256 = "1y1xhjf32rdhq9sfz58pghwv794f3w2f2qcn8p6hp4pc8jsdrn2q";
++    })
++  ];
++
++  checkInputs = [ pytest pytestrunner hypothesis ];
  
+   meta = with stdenv.lib; {
+     homepage = https://github.com/chardet/chardet;
