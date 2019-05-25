@@ -1,17 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to `unbreak` haskellPackages.ip ?
-Date: Sat, 25 May 2019 15:27:55 +0000
-Message-ID: <62043.c495926678@nixpkgs.nixlore.dev>
-In-Reply-To: <62043@nixpkgs.nixlore.dev>
-References: <62043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Sat, 25 May 2019 15:41:53 +0000
+Message-ID: <61923.c495927701@nixpkgs.nixlore.dev>
+In-Reply-To: <61923@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62043#issuecomment-495926678
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-495927701
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> First of all there are 2 versions in `hackage-packages.nix`: `ip` and `ip_1_5_0`. How come two packages are generated ?
+> It's on my todo list to move several self-hosted services (including gitea) from sqlite to postgresql.
+> I'll probably have sufficient time this weekend, then I'd test the setup with this patch :)
 
-The `default-package-overrides` section of `configuration-hackage2nix.yaml` constrains `ip` to version 1.4.x as per Stackage LTS 13.x. Therefore, that is our default version and the newer version is added with a version suffix attached to make it available for people who need the latest. The same applies to `hspec` et al.
+@Ma27 That would be great. I haven't completely convinced myself this won't break existing `postgresql` installs, so if you migrate from `sqlite` to `postgresql` and *then* upgrade to this module that would be awesome. Please note that depending on if you're running master or not you may have to modify the `database.socket` value as it could either be in `/tmp` or `/run/postgresql`.
