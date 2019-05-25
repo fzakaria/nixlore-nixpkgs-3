@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
-Date: Sat, 25 May 2019 13:43:01 +0000
-Message-ID: <61703.rc287563267@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 13:52:57 +0000
+Message-ID: <61703.rc287563534@nixpkgs.nixlore.dev>
 In-Reply-To: <61703.rc287421275@nixpkgs.nixlore.dev>
 References: <61703@nixpkgs.nixlore.dev> <61703.rc287421275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r287563267
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r287563534
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp tridactyl.json "$out/lib/mozilla/native-messaging-hosts/"
 > +    cp native_main.py "$out/"
 
-Where do you get that convention from? A quick `grep` through nixpkgs doesn't show any instances of something being installed in `/share` and the FHS doesn't even mention it as a possibility.
+Unfortunately I don't think it's written down anywhere, but it makes sense to drop the /usr thing because we don't have a user/system separation anyways. I have no idea what kind of grep you're using though, but my ripgrep shows this just for $out/share: https://paste.infinisil.com/AzM8Qd7GaI.txt, it's very much a thing used throughout in nixpkgs, and NixOS also uses `/share/*` in `pathsToLink`.
