@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/93] loc: update cargoSha256
-Date: Sat, 25 May 2019 11:39:22 +0000
-Message-ID: <62047.patch.ff5be232704e@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/93] panopticon: update cargoSha256
+Date: Sat, 25 May 2019 11:39:23 +0000
+Message-ID: <62047.patch.20077c730f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/ff5be232704e76d8e3154db852daa6877a3b680a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/20077c730f4c89c977f66768cb793225ac5b39b3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/loc/default.nix | 2 +-
+ pkgs/development/tools/analysis/panopticon/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/misc/loc/default.nix b/pkgs/development/misc/loc/default.nix
-index 4cb612523dc5..ad1d0e396a91 100644
---- a/pkgs/development/misc/loc/default.nix
-+++ b/pkgs/development/misc/loc/default.nix
-@@ -13,7 +13,7 @@ buildRustPackage rec {
-     sha256 = "0086asrx48qlmc484pjz5r5znli85q6qgpfbd81gjlzylj7f57gg";
-   };
+diff --git a/pkgs/development/tools/analysis/panopticon/default.nix b/pkgs/development/tools/analysis/panopticon/default.nix
+index a50f6993c331..300feb9a41b5 100644
+--- a/pkgs/development/tools/analysis/panopticon/default.nix
++++ b/pkgs/development/tools/analysis/panopticon/default.nix
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+      git
+   ];
  
--  cargoSha256 = "0y2ww48vh667kkyg9pyjwcbh7fxi41bjnkhwp749crjqn2abimrk";
-+  cargoSha256 = "06iqzpg5jz1xd2amajvlf7yaz9kr3q2ipbhx71whvv9mwplmxmbi";
+-  cargoSha256 = "02k21mh0jyc6vz52jx1qijsfk07pkdv1g2hqx7gyvmm4v10vbfna";
++  cargoSha256 = "1fsxd7yzb38h1d52yyz7kj1v0riycjydb1b1bn1zkhgwm5sm2kbs";
+   doCheck = false;
  
-   meta = with stdenv.lib; {
-     homepage = https://github.com/cgag/loc;
+   postInstall = ''
