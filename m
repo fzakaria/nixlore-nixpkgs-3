@@ -1,27 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonist: init at 0.1
-Date: Sat, 25 May 2019 06:14:42 +0000
-Message-ID: <62030.rc287552804@nixpkgs.nixlore.dev>
-In-Reply-To: <62030.rc287548602@nixpkgs.nixlore.dev>
-References: <62030@nixpkgs.nixlore.dev> <62030.rc287548602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages: update various python packages
+Date: Sat, 25 May 2019 06:14:59 +0000
+Message-ID: <62037.c495864756@nixpkgs.nixlore.dev>
+In-Reply-To: <62037@nixpkgs.nixlore.dev>
+References: <62037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62030#discussion_r287552804
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62037#issuecomment-495864756
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/harmonist/default.nix b/pkgs/games/harmonist/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +      Harmonist is a stealth coffee-break roguelike game. The game has a heavy
-> +      focus on tactical positioning, light and noise mechanisms, making use of
-> +      various terrain types and cones of view for monsters. Aiming for a
-> +      replayable streamlined experience, the game avoids complex inventory
-> +      management and character building, relying on items and player
-> +      adaptability for character progression.
-> +    '';
-> +    homepage = https://harmonist.tuxfamily.org/;
-
-If you do the change from name to pname, you can update this as well.
+Do not merge this, because this has a significant impact and will break packages.
