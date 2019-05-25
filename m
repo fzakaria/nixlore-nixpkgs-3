@@ -1,15 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.4 -> 0.99.5
-Date: Sat, 25 May 2019 18:30:53 +0000
-Message-ID: <61899.c495939099@nixpkgs.nixlore.dev>
-In-Reply-To: <61899@nixpkgs.nixlore.dev>
-References: <61899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 18.16.1 -> 19.6.2.11
+Date: Sat, 25 May 2019 18:48:54 +0000
+Message-ID: <61988.rc287571923@nixpkgs.nixlore.dev>
+In-Reply-To: <61988.rc287559778@nixpkgs.nixlore.dev>
+References: <61988@nixpkgs.nixlore.dev> <61988.rc287559778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61899#issuecomment-495939099
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61988#discussion_r287571923
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be backported to stable? It contains the implementation of rooms v4, which [according to upstream](https://matrix.org/blog/2019/05/24/final-countdown-to-1-0) will be needed for compatibility with rooms created post-1.0.
+> diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+> @@ -1,25 +1,25 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ cmake libtool ninja ];
+>    buildInputs = [
+>      boost capnproto cctz clang-unwrapped double-conversion gperftools icu
+>      libcpuid libxml2 lld llvm lz4 mysql.connector-c openssl poco re2 rdkafka
+> -    readline sparsehash unixODBC zstd jemalloc
+> +    readline sparsehash unixODBC zstd jemalloc brotli
+
+done
