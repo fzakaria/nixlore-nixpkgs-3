@@ -1,31 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "dhl" <dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot respond to prompt in stage1
-Date: Sat, 25 May 2019 12:14:41 +0000
-Message-ID: <62049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-sam-cli: 0.14.2 -> 0.16.1
+Date: Sat, 25 May 2019 12:18:48 +0000
+Message-ID: <62011.rc287561171@nixpkgs.nixlore.dev>
+In-Reply-To: <62011.rc287559723@nixpkgs.nixlore.dev>
+References: <62011@nixpkgs.nixlore.dev> <62011.rc287559723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62049
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62011#discussion_r287561171
+X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/serverlessrepo/default.nix b/pkgs/development/python-modules/serverlessrepo/default.nix
+> @@ -1,13 +1,24 @@
+> [...]
+> -, mock
+> +, python
+>  }:
+>  
+> +let
+> +  py = python.override {
+> +    packageOverrides = self: super: {
+> +      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
 
-I have a VM on Vultr, and when I get to [the `fail` function](https://github.com/NixOS/nixpkgs/blob/cc97412a2663fd8ee606098f20a37c1b7a817454/nixos/modules/system/boot/stage-1-init.sh#L47) of stage1, I cannot use the keyboard on the remove console to select an item.
+Thanks @Fridh. The tests are passing for python 2.7 after patching. Will make another PR after the tests also pass for 3.5, 3.6 and 3.7.
 
-Oddly though, Grub works.
-
-### Steps to reproduce
-
-* Run Nixos on Vultr
-* edit the boot command from grub with 'e'
-* add `boot.debug1` to the linux command line, boot with ctrl-x
-* You'll see the menu for `fail`, but no response to keyboard input
-
-It seems as if the keyboard input is intercepted somewhere.
-
-It would be great if `boot.debug1` would directly start a shell instead of prompting. Perhaps that won't make a difference though if input doesn't work…
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62049
+Apologies for the trouble.
