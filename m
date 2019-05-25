@@ -1,19 +1,26 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 18.16.1 -> 19.6.2.11
-Date: Sat, 25 May 2019 11:22:17 +0000
-Message-ID: <61988.rc287559823@nixpkgs.nixlore.dev>
-In-Reply-To: <61988.patch.efcaed45ce4e@nixpkgs.nixlore.dev>
-References: <61988@nixpkgs.nixlore.dev> <61988.patch.efcaed45ce4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard service: allow empty interfaces
+Date: Sat, 25 May 2019 11:24:34 +0000
+Message-ID: <61743.c495910076@nixpkgs.nixlore.dev>
+In-Reply-To: <61743@nixpkgs.nixlore.dev>
+References: <61743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61988#discussion_r287559823
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61743#issuecomment-495910076
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-> @@ -29,13 +29,6 @@ stdenv.mkDerivation rec {
->      "-DUSE_INTERNAL_SSL_LIBRARY=False"
+Uff, yet another NixOS module to setup wireguard - we now have `networking.wireguard`, `networking.wg-quick`, and `systemd.network.netdevs.<name>` (with `netdevConfig.Kind = "wireguard"`) :smile:
 
-Please remove `-DUSE_INTERNAL_SSL_LIBRARY=False`, it is implied by `-DUNBUNDLED=ON`.
+With the plans to switch more of the `networking.*` module to `systemd-networkd`, I still think this PR makes sense - I consider `wg-quick` a specific way of setting up wireguard.
+
+Can we unify the kernel and userland part from `nixos/modules/services/networking/wg-quick.nix`
+```
+    boot.extraModulePackages = [ kernel.wireguard ];
+    environment.systemPackages = [ pkgs.wireguard-tools ];
+```
+with the one already present in `nixos/modules/services/networking/wireguard.nix`?
+
+`nixos/modules/services/networking/wg-quick.nix` should simply set `networking.wireguard.enable = true;` inside the `config = mkIf (cfg.interfaces != {})`, together with setting up the wg-quick specific units.
