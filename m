@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "feijoas" <feijoas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.rl-coach: init at 0.12.0
-Date: Sat, 25 May 2019 13:15:01 +0000
-Message-ID: <62052.c495917679@nixpkgs.nixlore.dev>
-In-Reply-To: <62052@nixpkgs.nixlore.dev>
-References: <62052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Leftwm
+Date: Sat, 25 May 2019 13:17:33 +0000
+Message-ID: <61809.c495917858@nixpkgs.nixlore.dev>
+In-Reply-To: <61809@nixpkgs.nixlore.dev>
+References: <61809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62052#issuecomment-495917679
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61809#issuecomment-495917858
+X-GitHub-Login: feijoas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.annoy python3.pkgs.rl-coach
+made an extra commit for the service and the package
