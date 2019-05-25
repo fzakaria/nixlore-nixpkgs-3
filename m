@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/deluge: add autFile, config and port options
-Date: Fri, 24 May 2019 21:00:52 +0000
-Message-ID: <58552.rc287513877@nixpkgs.nixlore.dev>
-In-Reply-To: <58552.patch.2fa256bd553e@nixpkgs.nixlore.dev>
-References: <58552@nixpkgs.nixlore.dev> <58552.patch.2fa256bd553e@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 08:30:55 +0000
+Message-ID: <58552.rc287555815@nixpkgs.nixlore.dev>
+In-Reply-To: <58552.rc287513877@nixpkgs.nixlore.dev>
+References: <58552@nixpkgs.nixlore.dev> <58552.rc287513877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58552#discussion_r287513877
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58552#discussion_r287555815
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      allowedTCPPorts = optional (hasAttr "daemon_port" cfg.config) cfg.config.daemon_port
 > +        ++ optional cfg_web.enable cfg.web.port;
 
-Oh and another thing I just noticed: Deluge has a fixed initial password for the web interface. So if you enable it and the port gets opened, anybody could just access the web client from outside, change the password, and screw stuff up. We can't leave it like this.
+Good catch, that's one stupid security hole I didn't thought trough...
 
-So you should either somehow make the password declarative so users have to specify it in their config, or add an `openFirewall` option specifically for the deluge-web, disabled by default, so people can set their password first locally, and then open the ports.
+Even if the web interface port isn't open when the default password is in use the password can be MiTM since I didn't added the possibility to configure the SSL files. With that in mind and the fact
+that web UI can be used to connect to a remote server it doesn't make sense to open it's port ever.
+I think `deluge-web` should only be seen as any other deluge client interface like `deluge-console` and `deluge-gtk`.
