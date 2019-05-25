@@ -1,22 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Amazon Images for Aarch64
-Date: Sat, 25 May 2019 10:08:38 +0000
-Message-ID: <62042.rc287558047@nixpkgs.nixlore.dev>
-In-Reply-To: <62042.patch.5501274b5f2f@nixpkgs.nixlore.dev>
-References: <62042@nixpkgs.nixlore.dev> <62042.patch.5501274b5f2f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
+Date: Sat, 25 May 2019 10:09:53 +0000
+Message-ID: <61971.c495901962@nixpkgs.nixlore.dev>
+In-Reply-To: <61971@nixpkgs.nixlore.dev>
+References: <61971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#discussion_r287558047
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#issuecomment-495901962
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-> @@ -25,6 +25,9 @@ in
->        { assertion = cfg.hvm;
->          message = "Paravirtualized EC2 instances are no longer supported.";
->        }
-> +      { assertion = cfg.efi -> cfg.hvm;
-
-I don't know if this is a strict requirement, but it reduces the possible configurations to support.
+@GrahamcOfBorg test wireguard
