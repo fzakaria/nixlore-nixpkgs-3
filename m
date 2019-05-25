@@ -1,41 +1,107 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Amazon Images for Aarch64
-Date: Sat, 25 May 2019 10:00:24 +0000
-Message-ID: <62042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] amazon-image.nix: add EFI support, enable by default for aarch64
+Date: Sat, 25 May 2019 10:00:25 +0000
+Message-ID: <62042.patch.5501274b5f2f@nixpkgs.nixlore.dev>
+In-Reply-To: <62042@nixpkgs.nixlore.dev>
+References: <62042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042/commits/5501274b5f2f53ca27775cb4ff958b131afb80de
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-AMIs for Amazon's A1 instance type. Following advice from `#nixos-dev`, this adds a hydra job to build the images, and a script that will upload and register the prebuilt images given the store path. The uploader does not require a configured aarch64 builder.
-
-While rewriting the `create-amis.sh` script I only used the `awscli` package. I haven't seen it written anywhere, but it seems like the ec2-* tools do not support current AWS features like session tokens and assume-role based access to s3. I find this version more compatible with my authentication scheme (short lived tokens), but recognize this is a large change from the existing behavior.
-
-Configuration details adapted from https://github.com/NixOS/nixpkgs/issues/52779
-
-Tested booting both "arm64" and "x86_64" images produced from `nix-build nixos/release.nix -A amazon_image`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/maintainers/scripts/ec2/amazon-image.nix  |  7 ++++++-
+ nixos/modules/virtualisation/amazon-image.nix   | 12 +++++++++++-
+ nixos/modules/virtualisation/amazon-options.nix |  9 ++++++++-
+ 3 files changed, 25 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62042
-base-commit: e3fbbb1d108988069383a78f424463e6be087707
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 88d95e675447..f17a56d8c8d4 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -51,7 +51,9 @@ in {
+     inherit lib config;
+     inherit (cfg) contents format name;
+     pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
+-    partitionTableType = if config.ec2.hvm then "legacy" else "none";
++    partitionTableType = if config.ec2.efi then "efi"
++                         else if config.ec2.hvm then "legacy"
++                         else "none";
+     diskSize = cfg.sizeMB;
+     fsType = "ext4";
+     configFile = pkgs.writeText "configuration.nix"
+@@ -61,6 +63,9 @@ in {
+           ${optionalString config.ec2.hvm ''
+             ec2.hvm = true;
+           ''}
++          ${optionalString config.ec2.efi ''
++            ec2.efi = true;
++          ''}
+         }
+       '';
+   };
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index 0c4ad90b4eb6..6b1bc9cb8bd8 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -25,6 +25,9 @@ in
+       { assertion = cfg.hvm;
+         message = "Paravirtualized EC2 instances are no longer supported.";
+       }
++      { assertion = cfg.efi -> cfg.hvm;
++        message = "EC2 instances using EFI must be HVM instances.";
++      }
+     ];
+ 
+     boot.growPartition = cfg.hvm;
+@@ -35,6 +38,11 @@ in
+       autoResize = true;
+     };
+ 
++    fileSystems."/boot" = mkIf cfg.efi {
++      device = "/dev/disk/by-label/ESP";
++      fsType = "vfat";
++    };
++
+     boot.extraModulePackages = [
+       config.boot.kernelPackages.ena
+     ];
+@@ -50,8 +58,10 @@ in
+ 
+     # Generate a GRUB menu.  Amazon's pv-grub uses this to boot our kernel/initrd.
+     boot.loader.grub.version = if cfg.hvm then 2 else 1;
+-    boot.loader.grub.device = if cfg.hvm then "/dev/xvda" else "nodev";
++    boot.loader.grub.device = if (cfg.hvm && !cfg.efi) then "/dev/xvda" else "nodev";
+     boot.loader.grub.extraPerEntryConfig = mkIf (!cfg.hvm) "root (hd0)";
++    boot.loader.grub.efiSupport = cfg.efi;
++    boot.loader.grub.efiInstallAsRemovable = cfg.efi;
+     boot.loader.timeout = 0;
+ 
+     boot.initrd.network.enable = true;
+diff --git a/nixos/modules/virtualisation/amazon-options.nix b/nixos/modules/virtualisation/amazon-options.nix
+index 15de8638bbab..2e807131e938 100644
+--- a/nixos/modules/virtualisation/amazon-options.nix
++++ b/nixos/modules/virtualisation/amazon-options.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, ... }:
++{ config, lib, pkgs, ... }:
+ {
+   options = {
+     ec2 = {
+@@ -9,6 +9,13 @@
+           Whether the EC2 instance is a HVM instance.
+         '';
+       };
++      efi = lib.mkOption {
++        default = pkgs.stdenv.hostPlatform.isAarch64;
++        internal = true;
++        description = ''
++          Whether the EC2 instance is using EFI.
++        '';
++      };
+     };
+   };
+ }
