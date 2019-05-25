@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] addOpenGLRunpath: only apply to ELF files
-Date: Sat, 25 May 2019 08:09:25 +0000
-Message-ID: <61973.c495883239@nixpkgs.nixlore.dev>
-In-Reply-To: <61973@nixpkgs.nixlore.dev>
-References: <61973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] libheif: add patch for CVE-2019-11471
+Date: Sat, 25 May 2019 08:13:04 +0000
+Message-ID: <62024.merged.1558771984@nixpkgs.nixlore.dev>
+In-Reply-To: <62024@nixpkgs.nixlore.dev>
+References: <62024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61973#issuecomment-495883239
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62024
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yes, that happens because these files don't exist - thanks for the fix!. Also, TIL `libglvnd` builds on Darwin - what purpose does it serve there?
+Merged into release-19.03 as c82689085c76c6b0b85fba96c96b7176fac097ff.
