@@ -1,40 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSUserEnv: extend PATH and LD_LIBRARY_PATH
-Date: Sat, 25 May 2019 08:40:44 +0000
-Message-ID: <62040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSUserEnv: extend PATH and LD_LIBRARY_PATH
+Date: Sat, 25 May 2019 08:40:45 +0000
+Message-ID: <62040.patch.668f8a12f7dc@nixpkgs.nixlore.dev>
+In-Reply-To: <62040@nixpkgs.nixlore.dev>
+References: <62040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62040/commits/668f8a12f7dc59109ae9425bed67619c67582131
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows one to run applications from PATH and override libraries for
-applications inside chrootenv.
-
-###### Motivation for this change
-
-Useful for development environments.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+applications inside chrootenv. Useful for development environments.
 ---
+ pkgs/build-support/build-fhs-userenv/env.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested by running Steam and my local development environments.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62040
-base-commit: 9da82ca01f80c47758194f07ba7cb58bb283860b
+diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+index be83c9da2108..295b17eec67c 100644
+--- a/pkgs/build-support/build-fhs-userenv/env.nix
++++ b/pkgs/build-support/build-fhs-userenv/env.nix
+@@ -52,8 +52,8 @@ let
+   etcProfile = writeText "profile" ''
+     export PS1='${name}-chrootenv:\u@\h:\w\$ '
+     export LOCALE_ARCHIVE='/usr/lib/locale/locale-archive'
+-    export LD_LIBRARY_PATH='/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32'
+-    export PATH='/run/wrappers/bin:/usr/bin:/usr/sbin'
++    export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32:$LD_LIBRARY_PATH"
++    export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
+     export TZDIR='/etc/zoneinfo'
+ 
+     # Force compilers and other tools to look in default search paths
