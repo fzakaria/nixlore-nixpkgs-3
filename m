@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
-Date: Sat, 25 May 2019 15:48:55 +0000
-Message-ID: <61971.c495928245@nixpkgs.nixlore.dev>
-In-Reply-To: <61971@nixpkgs.nixlore.dev>
-References: <61971@nixpkgs.nixlore.dev>
+Subject: Re: Cannot respond to prompt in stage1
+Date: Sat, 25 May 2019 15:51:55 +0000
+Message-ID: <62049.c495928486@nixpkgs.nixlore.dev>
+In-Reply-To: <62049@nixpkgs.nixlore.dev>
+References: <62049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#issuecomment-495928245
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62049#issuecomment-495928486
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're absolutely right. Tested on top of `release-19.03` and backported as ced7cfc0252.
+I was advised boot.debug1 on irc once but try with boot.debug1devices (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1-init.sh#L158), it will load more modules including the keyboard driver I think. At least it worked in my case.
