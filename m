@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/93] wtftw: update cargoSha256
-Date: Sat, 25 May 2019 11:39:20 +0000
-Message-ID: <62047.patch.08a4a1a67e86@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/93] wasm-gc: update cargoSha256
+Date: Sat, 25 May 2019 11:39:21 +0000
+Message-ID: <62047.patch.4649e8f52f66@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/08a4a1a67e86ceb41216501df74108aa292fae42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/4649e8f52f66dc6dd4a134db3cc8485b1bcfd8da
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/wtftw/default.nix | 2 +-
+ pkgs/development/interpreters/wasm-gc/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/wtftw/default.nix b/pkgs/applications/window-managers/wtftw/default.nix
-index 8a680e1f7633..60d3e61fdf96 100644
---- a/pkgs/applications/window-managers/wtftw/default.nix
-+++ b/pkgs/applications/window-managers/wtftw/default.nix
-@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1r74nhcwiy2rmifzjhdal3jcqz4jz48nfvhdyw4gasa6nxp3msdl";
-   };
+diff --git a/pkgs/development/interpreters/wasm-gc/default.nix b/pkgs/development/interpreters/wasm-gc/default.nix
+index cf0fad18d1ca..ac291668e2d9 100644
+--- a/pkgs/development/interpreters/wasm-gc/default.nix
++++ b/pkgs/development/interpreters/wasm-gc/default.nix
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
  
--  cargoSha256 = "0z92ml84b5652zgwzn08a8vvxksaa54jql66sfpdz1mvjwhgdmvn";
-+  cargoSha256 = "18lb24k71sndklbwwhbv8jglj2d4y9mdk07l60wsvn5m2jbnpckk";
+   cargoPatches = [ ./fix-build.patch ]; # Cargo.lock is not up-to-date
  
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libXinerama libX11 ];
+-  cargoSha256 = "1jvk9n324p3x3j6q6x0p5diig3b5c683k74cfflff25i7gsmmvc7";
++  cargoSha256 = "073dnn80sl4adh7vi6q9sx2vkmy27gxy7ysxz17iz12p7pfcagm2";
+ 
+   meta = with stdenv.lib; {
+     description = "gc-sections for wasm";
