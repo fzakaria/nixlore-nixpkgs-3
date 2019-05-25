@@ -1,37 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-boot service: don't remove directories from EFI dir
-Date: Sat, 25 May 2019 18:10:37 +0000
-Message-ID: <62065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-boot: don't remove directories from EFI dir
+Date: Sat, 25 May 2019 18:10:38 +0000
+Message-ID: <62065.patch.517603dffb6e@nixpkgs.nixlore.dev>
+In-Reply-To: <62065@nixpkgs.nixlore.dev>
+References: <62065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62065/commits/517603dffb6e60ffd3c43b9eeadad30ce25d4d24
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This will only result in an error. These directories might be created by, for example, fwupdmgr.
-
-###### Motivation for this change
-
-Fix crashes after using fwupdmgr to update BIOS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62065
-base-commit: db3398a5fe328d1a8e964195f767044cc236c844
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 940d4c0eb973..ebe37ca10a2d 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -154,7 +154,7 @@ def remove_old_entries(gens):
+         except ValueError:
+             pass
+     for path in glob.iglob("@efiSysMountPoint@/efi/nixos/*"):
+-        if not path in known_paths:
++        if not path in known_paths and not os.path.isdir(path):
+             os.unlink(path)
+ 
+ def get_profiles():
