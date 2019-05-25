@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.boto3: 1.9.96 -> 1.9.152 | botocore: 1.12.96 -> 1.12.152 | awscli:1.16.106 -> 1.16.162
-Date: Sat, 25 May 2019 10:53:40 +0000
-Message-ID: <61811.c495908118@nixpkgs.nixlore.dev>
-In-Reply-To: <61811@nixpkgs.nixlore.dev>
-References: <61811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colm: 0.13.0.6 -> 0.13.0.7
+Date: Sat, 25 May 2019 11:01:04 +0000
+Message-ID: <61799.c495908531@nixpkgs.nixlore.dev>
+In-Reply-To: <61799@nixpkgs.nixlore.dev>
+References: <61799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61811#issuecomment-495908118
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61799#issuecomment-495908531
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build awscli
+@GrahamcOfBorg build ragelStable ragelDev
