@@ -1,39 +1,42 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ddclient broken - /usr/bin/perl not found
-Date: Sat, 25 May 2019 14:13:52 +0000
-Message-ID: <62056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spdlog: 1.2.1 -> 1.3.1 ; waybar: 0.6.5 -> 0.6.6
+Date: Sat, 25 May 2019 14:48:55 +0000
+Message-ID: <62057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62056
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Right now if you update the unstable tree and install ddclient the shebang patch is not applied properly and the first line of the script starts with:
+Spdlog 1.3.1 was needed for Waybar 0.6.6. Tested with `nix-review wip`
 
-`#!/usr/bin/perl`
+Spdlog changelogs:
 
-This reference doesn't exist so the actual binary cannot be started.
+- https://github.com/gabime/spdlog/releases/tag/v1.3.0
+- https://github.com/gabime/spdlog/releases/tag/v1.3.1
 
-### Steps to reproduce
+Waybar changelog:
 
-1.) Install ddclient
-2.) Attempt to start ddclient
+- https://github.com/Alexays/Waybar/releases/tag/0.6.6
 
-## Technical details
+###### Things done
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.13, NixOS, 19.09pre180443.4dd5c93998d (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre180443.4dd5c93998d, nixos-small-19.09pre178568.d2cf6fde61d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62056
+GitHub: https://github.com/NixOS/nixpkgs/pull/62057
+base-commit: 5fa93517f50f53a120b457ad4f06158ef180752c
