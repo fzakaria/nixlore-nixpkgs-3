@@ -1,12 +1,12 @@
 From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/deluge: add autFile, config and port options
-Date: Sat, 25 May 2019 08:30:55 +0000
-Message-ID: <58552.rc287555815@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2019 08:43:35 +0000
+Message-ID: <58552.rc287556104@nixpkgs.nixlore.dev>
 In-Reply-To: <58552.rc287513877@nixpkgs.nixlore.dev>
 References: <58552@nixpkgs.nixlore.dev> <58552.rc287513877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58552#discussion_r287555815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58552#discussion_r287556104
 X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      allowedTCPPorts = optional (hasAttr "daemon_port" cfg.config) cfg.config.daemon_port
 > +        ++ optional cfg_web.enable cfg.web.port;
 
-Good catch, that's one stupid security hole I didn't thought trough...
-
-Even if the web interface port isn't open when the default password is in use the password can be MiTM since I didn't added the possibility to configure the SSL files. With that in mind and the fact
-that web UI can be used to connect to a remote server it doesn't make sense to open it's port ever.
-I think `deluge-web` should only be seen as any other deluge client interface like `deluge-console` and `deluge-gtk`.
+Thinking about it some more the `daemon_port` too shouldn't be open unless some SSL certificates are in place. The [doc](https://dev.deluge-torrent.org/wiki/UserGuide/ThinClient#CreateSSHTunnel) explain how to connect to the daemon securely.
+WDYT?
