@@ -1,18 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Sat, 25 May 2019 15:41:53 +0000
-Message-ID: <61923.c495927701@nixpkgs.nixlore.dev>
-In-Reply-To: <61923@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev>
+Subject: Re: how to `unbreak` haskellPackages.ip ?
+Date: Sat, 25 May 2019 15:48:15 +0000
+Message-ID: <62043.c495928178@nixpkgs.nixlore.dev>
+In-Reply-To: <62043@nixpkgs.nixlore.dev>
+References: <62043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-495927701
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62043#issuecomment-495928178
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's on my todo list to move several self-hosted services (including gitea) from sqlite to postgresql.
-> I'll probably have sufficient time this weekend, then I'd test the setup with this patch :)
+~~~
+        overrides = haskellPackagesNew: hold: rec {
+          hspec = hold.hspec_2_7_1;
+          hspec-core = hold.hspec-core_2_7_1;
+          hspec-discover = hold.hspec-discover_2_7_1;
+          QuickCheck = hold.QuickCheck_2_13_1;
+          # QuickCheck = haskellPackagesOld.QuickCheck_2_13_1;
+          # ip_1_5_0 = haskellPackagesOld.ip_1_5_0.override { };
+        };
+~~~
 
-@Ma27 That would be great. I haven't completely convinced myself this won't break existing `postgresql` installs, so if you migrate from `sqlite` to `postgresql` and *then* upgrade to this module that would be awesome. Please note that depending on if you're running master or not you may have to modify the `database.socket` value as it could either be in `/tmp` or `/run/postgresql`.
+If you override `ip = hold.ip_1_5_0`, then the build should succeed. `hspec` is a difficult package to replace because it consists of a whole zoo of sub-packages which have mutually recursive dependencies on each other. `configuration-common.nix` fixes those issues for the default versions but not for the latest ones.
