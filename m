@@ -1,66 +1,107 @@
 From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos: Add test that demonstrates how to use nesting.clone
-Date: Sat, 25 May 2019 22:20:58 +0000
-Message-ID: <62069.patch.a48047a75504@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos: Make nesting.children work in NixOS tests
+Date: Sat, 25 May 2019 22:20:59 +0000
+Message-ID: <62069.patch.cbc45b5981f2@nixpkgs.nixlore.dev>
 In-Reply-To: <62069@nixpkgs.nixlore.dev>
 References: <62069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069/commits/a48047a755047b34471a740dffa07744221d63c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069/commits/cbc45b5981f26c80e7d78e9525373b1388b7e516
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is actually very useful. Allows you to test switch-to-configuration
-
-nesting.children is still currently still broken as it will throw
-away 'too much' of the config, including the modules that make
-nixos tests work in the first place. But that's something for
-another time.
+We differentiate between modules and baseModules in  the
+VM builder for NixOS tests. This way, nesting.children, eventhough
+it doesn't inherit from parent, still has enough config to
+actually complete the test. Otherwise, the qemu modules
+would not be loaded, for example, and a nesting.children
+statement would not evaluate.
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/nesting.nix   | 22 ++++++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 nixos/tests/nesting.nix
+ nixos/lib/build-vms.nix |  6 +++---
+ nixos/tests/nesting.nix | 46 +++++++++++++++++++++++++++++------------
+ 2 files changed, 36 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9bce49c9e302..10a381c2c8f4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -161,6 +161,7 @@ in
-   nat.standalone = handleTest ./nat.nix { withFirewall = false; };
-   ndppd = handleTest ./ndppd.nix {};
-   neo4j = handleTest ./neo4j.nix {};
-+  nesting = handleTest ./nesting.nix {};
-   netdata = handleTest ./netdata.nix {};
-   networking.networkd = handleTest ./networking.nix { networkd = true; };
-   networking.scripted = handleTest ./networking.nix { networkd = false; };
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index ba8e13b431a0..6c92aa1ffa2f 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -32,14 +32,14 @@ rec {
+ 
+     import ./eval-config.nix {
+       inherit system;
+-      modules = configurations ++
++      modules = configurations ++ extraConfigurations;
++      baseModules =  (import ../modules/module-list.nix) ++
+         [ ../modules/virtualisation/qemu-vm.nix
+           ../modules/testing/test-instrumentation.nix # !!! should only get added for automated test runs
+           { key = "no-manual"; documentation.nixos.enable = false; }
+           { key = "qemu"; system.build.qemu = qemu; }
+           { key = "nodes"; _module.args.nodes = nodes; }
+-        ] ++ optional minimal ../modules/testing/minimal-kernel.nix
+-          ++ extraConfigurations;
++        ] ++ optional minimal ../modules/testing/minimal-kernel.nix;
+     };
+ 
+ 
 diff --git a/nixos/tests/nesting.nix b/nixos/tests/nesting.nix
-new file mode 100644
-index 000000000000..3be64d7a9b54
---- /dev/null
+index 3be64d7a9b54..1306d6f8e0c5 100644
+--- a/nixos/tests/nesting.nix
 +++ b/nixos/tests/nesting.nix
-@@ -0,0 +1,22 @@
-+import ./make-test.nix {
-+  name = "nesting";
-+  machine = { pkgs, ... }: {
-+    environment.systemPackages = [ pkgs.cowsay ];
-+    nesting.clone = [
-+      ({ pkgs, ... }: {
-+        environment.systemPackages = [ pkgs.hello ];
-+      })
-+    ];
-+  };
-+  testScript = ''
-+    $machine->waitForUnit("default.target");
-+    $machine->succeed("cowsay hey");
-+    $machine->fail("hello");
+@@ -1,22 +1,42 @@
+ import ./make-test.nix {
+   name = "nesting";
+-  machine = { pkgs, ... }: {
+-    environment.systemPackages = [ pkgs.cowsay ];
+-    nesting.clone = [
+-      ({ pkgs, ... }: {
+-        environment.systemPackages = [ pkgs.hello ];
+-      })
+-    ];
++  nodes =  {
++    clone = { pkgs, ... }: {
++      environment.systemPackages = [ pkgs.cowsay ];
++      nesting.clone = [
++        ({ pkgs, ... }: {
++          environment.systemPackages = [ pkgs.hello ];
++        })
++      ];
++    };
++    children = { pkgs, ... }: {
++      environment.systemPackages = [ pkgs.cowsay ];
++      nesting.children = [
++        ({ pkgs, ... }: {
++          environment.systemPackages = [ pkgs.hello ];
++        })
++      ];
++    };
+   };
+   testScript = ''
+-    $machine->waitForUnit("default.target");
+-    $machine->succeed("cowsay hey");
+-    $machine->fail("hello");
++    $clone->waitForUnit("default.target");
++    $clone->succeed("cowsay hey");
++    $clone->fail("hello");
+ 
+     # Nested clones do inherit from parent
+-    $machine->succeed("/run/current-system/fine-tune/child-1/bin/switch-to-configuration test");
+-    $machine->succeed("cowsay hey");
+-    $machine->succeed("hello");
++    $clone->succeed("/run/current-system/fine-tune/child-1/bin/switch-to-configuration test");
++    $clone->succeed("cowsay hey");
++    $clone->succeed("hello");
++    
 +
-+    # Nested clones do inherit from parent
-+    $machine->succeed("/run/current-system/fine-tune/child-1/bin/switch-to-configuration test");
-+    $machine->succeed("cowsay hey");
-+    $machine->succeed("hello");
++    $children->waitForUnit("default.target");
++    $children->succeed("cowsay hey");
++    $children->fail("hello");
 +
-+  '';
-+}
++    # Nested children do not inherit from parent
++    $children->succeed("/run/current-system/fine-tune/child-1/bin/switch-to-configuration test");
++    $children->fail("cowsay hey");
++    $children->succeed("hello");
+ 
+   '';
+ }
