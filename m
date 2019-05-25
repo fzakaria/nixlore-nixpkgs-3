@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: add patches for CVE-2019-3839
-Date: Sat, 25 May 2019 18:59:19 +0000
-Message-ID: <62029.c495941063@nixpkgs.nixlore.dev>
-In-Reply-To: <62029@nixpkgs.nixlore.dev>
-References: <62029@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 68: sqlite-3.26.0: 1 advisory
+Date: Sat, 25 May 2019 19:02:43 +0000
+Message-ID: <61960.c495941283@nixpkgs.nixlore.dev>
+In-Reply-To: <61960@nixpkgs.nixlore.dev>
+References: <61960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62029#issuecomment-495941063
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61960#issuecomment-495941283
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing the backport right now. Will link here once done.
-
-Thanks for your PR @risicle! :+1:
+Debian are attempting to identify the fix: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=928770
