@@ -1,27 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Sat, 25 May 2019 05:55:28 +0000
-Message-ID: <61923.rc287552354@nixpkgs.nixlore.dev>
-In-Reply-To: <61923.rc287160555@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev> <61923.rc287160555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackertyper: update to 2.1
+Date: Sat, 25 May 2019 06:06:52 +0000
+Message-ID: <61996.merged.1558764412@nixpkgs.nixlore.dev>
+In-Reply-To: <61996@nixpkgs.nixlore.dev>
+References: <61996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r287552354
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61996
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -277,7 +278,35 @@ in
-> [...]
-> +          ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
-> +        }
-> +      ];
-> +    };
-> +
-> +    systemd.tmpfiles.rules = [
-> +      "d '${cfg.stateDir}' - ${cfg.user} gitea - -"
-> +      "d '${cfg.stateDir}/conf' - ${cfg.user} gitea - -"
-
-But then we don't need `${cfg.stateDir}/conf`? Or am I missing something here?
+Merged into master as 52fde0733ddf6d3e696202d5958a6dbe12b64b3a.
