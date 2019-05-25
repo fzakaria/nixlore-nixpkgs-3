@@ -1,64 +1,105 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] publicsuffix-list: init at 2019-05-24
-Date: Sat, 25 May 2019 22:26:03 +0000
-Message-ID: <62070.patch.edaebfd91d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libpsl: 0.20.2 -> 0.21.0
+Date: Sat, 25 May 2019 22:26:04 +0000
+Message-ID: <62070.patch.78c25c2ea190@nixpkgs.nixlore.dev>
 In-Reply-To: <62070@nixpkgs.nixlore.dev>
 References: <62070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62070/commits/edaebfd91d33a9807e3d8c39e8be3b65d340cb6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62070/commits/78c25c2ea19080ac0cfb1abc7aa3e23a1fc1addb
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/publicsuffix-list/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/data/misc/publicsuffix-list/default.nix
+ pkgs/development/libraries/libpsl/default.nix | 57 ++++++++-----------
+ 1 file changed, 23 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/data/misc/publicsuffix-list/default.nix b/pkgs/data/misc/publicsuffix-list/default.nix
-new file mode 100644
-index 000000000000..b5414ab18b4d
---- /dev/null
-+++ b/pkgs/data/misc/publicsuffix-list/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchFromGitHub }:
+diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+index 65da1f8e9d1d..ac00920d054c 100644
+--- a/pkgs/development/libraries/libpsl/default.nix
++++ b/pkgs/development/libraries/libpsl/default.nix
+@@ -1,34 +1,22 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, docbook_xsl, docbook_xml_dtd_43, gtk-doc, icu
+-, libxslt, pkgconfig, python3 }:
+-
+-let
+-
+-  listVersion = "2017-02-03";
+-  listSources = fetchFromGitHub {
+-    sha256 = "0fhc86pjv50hxj3xf9r4mh0zzvdzqp5lac20caaxq1hlvdzavaa3";
+-    rev = "37e30d13801eaad3383b122c11d8091c7ac21040";
+-    repo = "list";
+-    owner = "publicsuffix";
++{ stdenv, fetchurl, autoreconfHook, docbook_xsl, docbook_xml_dtd_43, gtk-doc, lzip
++, libidn2, libunistring, libxslt, pkgconfig, python3, valgrind
++, publicsuffix-list
++}:
 +
-+let
-+  pname = "publicsuffix-list";
-+  version = "2019-05-24";
-+in fetchFromGitHub rec {
-+  name = "${pname}-${version}";
-+  owner = "publicsuffix";
-+  repo = "list";
-+  rev = "a1db0e898956e126de65be1a5e977fbbbbeebe33";
-+  sha256 = "092153w2jr7nx28p9wc9k6b5azi9c39ghnqfnfiwfzv1j8jm3znq";
++stdenv.mkDerivation rec {
++  pname = "libpsl";
++  version = "0.21.0";
 +
-+  postFetch = ''
-+    tar xf $downloadedFile --strip=1
-+    install -Dm0444 public_suffix_list.dat tests/test_psl.txt -t $out/share/publicsuffix
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://publicsuffix.org/";
-+    description = "Cross-vendor public domain suffix database";
-+    platforms = platforms.all;
-+    license = licenses.mpl20;
++  src = fetchurl {
++    url = "https://github.com/rockdaboot/${pname}/releases/download/${pname}-${version}/${pname}-${version}.tar.lz";
++    sha256 = "183hadbira0d2zvv8272lspy31dgm9x26z35c61s5axcd5wd9g9i";
+   };
+ 
+-  libVersion = "0.20.2";
+-
+-in stdenv.mkDerivation rec {
+-  name = "libpsl-${version}";
+-  version = "${libVersion}-list-${listVersion}";
+-
+-  src = fetchFromGitHub {
+-    sha256 = "0ijingxpnvl5xnna32j93ijagvjsvw2lhj71q39hz9xhzjzrda9b";
+-    rev = "libpsl-${libVersion}";
+-    repo = "libpsl";
+-    owner = "rockdaboot";
+-  };
+-
+-  buildInputs = [ icu libxslt ];
+-  nativeBuildInputs = [ autoreconfHook docbook_xsl docbook_xml_dtd_43 gtk-doc pkgconfig python3 ];
++  nativeBuildInputs = [ autoreconfHook docbook_xsl docbook_xml_dtd_43 gtk-doc lzip pkgconfig python3 valgrind ];
++  buildInputs = [ libidn2 libunistring libxslt ];
++  propagatedBuildInputs = [ publicsuffix-list ];
+ 
+   postPatch = ''
+-    substituteInPlace src/psl.c --replace bits/stat.h sys/stat.h
+     patchShebangs src/psl-make-dafsa
+   '';
+ 
+@@ -36,15 +24,14 @@ in stdenv.mkDerivation rec {
+     gtkdocize
+   '';
+ 
+-  preConfigure = ''
+-    # The libpsl check phase requires the list's test scripts (tests/) as well
+-    cp -Rv "${listSources}"/* list
+-  '';
+   configureFlags = [
+-    "--disable-builtin"
+     "--disable-static"
+     "--enable-gtk-doc"
+     "--enable-man"
++    "--enable-valgrind-tests"
++    "--with-psl-distfile=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
++    "--with-psl-file=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
++    "--with-psl-testfile=${publicsuffix-list}/share/publicsuffix/test_psl.txt"
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -60,8 +47,10 @@ in stdenv.mkDerivation rec {
+       "supercookies" and "super domain" certificates, for highlighting parts of
+       the domain in a user interface or sorting domain lists by site.
+     '';
+-    homepage = http://rockdaboot.github.io/libpsl/;
++    homepage = "https://rockdaboot.github.io/libpsl/";
++    changelog = "https://raw.githubusercontent.com/rockdaboot/${pname}/${pname}-${version}/NEWS";
+     license = licenses.mit;
+-    platforms = with platforms; linux ++ darwin;
++    platforms = platforms.unix;
 +    maintainers = [ maintainers.c0bw3b ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d080a2524c9..97fe97670393 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16461,6 +16461,8 @@ in
- 
-   public-sans  = callPackage ../data/fonts/public-sans { };
- 
-+  publicsuffix-list = callPackage ../data/misc/publicsuffix-list { };
-+
-   qogir-theme = callPackage ../data/themes/qogir { };
- 
-   redhat-official-fonts = callPackage ../data/fonts/redhat-official { };
+   };
+ }
