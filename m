@@ -1,23 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvirc: init at 5.0.0
-Date: Sat, 25 May 2019 11:11:14 +0000
-Message-ID: <61976.rc287559540@nixpkgs.nixlore.dev>
-In-Reply-To: <61976.patch.8adf033984fb@nixpkgs.nixlore.dev>
-References: <61976@nixpkgs.nixlore.dev> <61976.patch.8adf033984fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boohu: switching to termbox-go build
+Date: Sat, 25 May 2019 11:11:25 +0000
+Message-ID: <62044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61976#discussion_r287559540
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62044
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18660,6 +18660,8 @@ in
->      python3Packages = python36Packages;
->    };
->  
-> +  kvirc = callPackage ../applications/networking/irc/kvirc { };
+This is necessary for a better user experience.
+File with go dependencies (deps.nix) was added.
+Minor changes: name replaced by pname, quotes for url.
 
-From section 9.15.2 of the nixpkgs manual:
-> Call your application expression using libsForQt5.callPackage instead of callPackage. Import dependencies unqualified, i.e., qtbase not qt5.qtbase. Do not import a package set such as qt5 or libsForQt5.
+###### Motivation for this change
+
+Improve the user experience of the game, make some small fixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62044
+base-commit: f9ff05dbc955555cbe78503c7df00f48336e290f
