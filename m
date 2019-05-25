@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytcc: init at 1.8.1
-Date: Sat, 25 May 2019 01:58:49 +0000
-Message-ID: <61998.r241985166@nixpkgs.nixlore.dev>
-In-Reply-To: <61998@nixpkgs.nixlore.dev>
-References: <61998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-powder-toy: 93.3 -> 94.1
+Date: Sat, 25 May 2019 02:28:16 +0000
+Message-ID: <62001.r241986328@nixpkgs.nixlore.dev>
+In-Reply-To: <62001@nixpkgs.nixlore.dev>
+References: <62001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61998#pullrequestreview-241985166
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62001#pullrequestreview-241986328
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Builds, runs, functions as expected on Ubuntu
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
