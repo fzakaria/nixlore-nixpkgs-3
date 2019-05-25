@@ -1,22 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydron: replace deprecated usage of PermissionsStartOnly
-Date: Sat, 25 May 2019 12:46:20 +0000
-Message-ID: <62050.c495915813@nixpkgs.nixlore.dev>
-In-Reply-To: <62050@nixpkgs.nixlore.dev>
-References: <62050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.bjoern: 2.2.3 -> 3.0.0
+Date: Sat, 25 May 2019 12:51:04 +0000
+Message-ID: <61887.c495916106@nixpkgs.nixlore.dev>
+In-Reply-To: <61887@nixpkgs.nixlore.dev>
+References: <61887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62050#issuecomment-495915813
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61887#issuecomment-495916106
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chiiruno I ran minimal tests against this to check if the service would boot on an existing install. I have concerns about this:
-```
--        "connection": "user=hydron password=${cfg.password} dbname=hydron sslmode=disable"
-+        "connection": "user=hydron password=${cfg.password} host=/run/postgresql dbname=hydron sslmode=disable"
-```
-Is the underlying `go` library smart enough to fallback to password if socket authentication doesn't work all the time? Initial tests say yes, but I'll need someone familiar with the application to do thorough testing.
-
-Also make special note that unless you're running unstable you will likely have to change the `host=/run/postgresql` to `host=/tmp` as the location of the socket file has changed since 19.03.
+As for the darwin failure, I'm finding it a bit of a heisenbug. It failed for me in the same way as for @GrahamcOfBorg  the first time I tried, but when trying to investigate, I can't get it to fail again. It's a bit painful because the stderr is swallowed, leaving us with no explanation for the original failure.
