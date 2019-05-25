@@ -1,53 +1,37 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: 3.4.0 -> 3.4.2
-Date: Sat, 25 May 2019 18:27:31 +0000
-Message-ID: <62066.patch.1078041946c4@nixpkgs.nixlore.dev>
-In-Reply-To: <62066@nixpkgs.nixlore.dev>
-References: <62066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 6.0.6 -> 6.0.8
+Date: Sat, 25 May 2019 19:45:44 +0000
+Message-ID: <62067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62066/commits/1078041946c432363a89bc268648cd7f61833628
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62067
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/slack/default.nix        | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Some of the patches were removed because of upstream fixes.
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index de8794135fe8..76b9a8b24407 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -1,11 +1,11 @@
- { darkMode ? false, stdenv, fetchurl, dpkg, makeWrapper , alsaLib, atk, cairo,
- cups, curl, dbus, expat, fontconfig, freetype, glib , gnome2, gtk3, gdk_pixbuf,
- libappindicator-gtk3, libnotify, libxcb, nspr, nss, pango , systemd, xorg,
--at-spi2-atk }:
-+at-spi2-atk, libuuid }:
- 
- let
- 
--  version = "3.4.0";
-+  version = "3.4.2";
- 
-   rpath = stdenv.lib.makeLibraryPath [
-     alsaLib
-@@ -30,6 +30,7 @@ let
-     nss
-     stdenv.cc.cc
-     systemd
-+    libuuid
- 
-     xorg.libxkbfile
-     xorg.libX11
-@@ -49,7 +50,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://downloads.slack-edge.com/linux_releases/slack-desktop-${version}-amd64.deb";
--        sha256 = "0ld53gg0dbfpi79lz2sx5br29mlhwkfcypzf3iya4cm75a33hyw5";
-+        sha256 = "0qbj41ymckz8w1p2pazyxg7pimgn9gmpvxz4ygcm0nyivfmw2crq";
-       }
-     else
-       throw "Slack is not supported on ${stdenv.hostPlatform.system}";
+Due to makefile refactoring the kernel modules package didn't build right (only `vboxdrv` got built, not the other two modules). I don't know how the current code was supposed to work, but I simplified the package to build the modules how they are supposed to be (`make` and `make install`).
+
+Works fine and the tests`nixosTests.virtualbox` pass.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62067
+base-commit: ef35ad1dbc4804ac1e04c50aaa4b52647fd05553
