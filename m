@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvirc: init at 5.0.0
-Date: Sat, 25 May 2019 17:32:53 +0000
-Message-ID: <61976.c495935362@nixpkgs.nixlore.dev>
-In-Reply-To: <61976@nixpkgs.nixlore.dev>
-References: <61976@nixpkgs.nixlore.dev>
+Subject: Re: `nvidiaLegacy390` doesn't build on latest 19.03
+Date: Sat, 25 May 2019 17:39:20 +0000
+Message-ID: <62012.c495935722@nixpkgs.nixlore.dev>
+In-Reply-To: <62012@nixpkgs.nixlore.dev>
+References: <62012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61976#issuecomment-495935362
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62012#issuecomment-495935722
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@suhr Thanks for your contribution! :tada:
+In the case of nvidia, we need to add patches for more recent kernels.
+
+That's what other Distros do too: https://git.archlinux.org/svntogit/packages.git/tree/trunk?h=packages/nvidia-390xx
+
+In the case of debian, they seem to reside in https://salsa.debian.org/nvidia-team/nvidia-graphics-drivers, but behind a loginwall.
+
+Can you have a look at https://github.com/NixOS/nixpkgs/pull/62064?
