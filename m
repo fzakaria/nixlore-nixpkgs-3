@@ -1,10 +1,12 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos: Make 'nesting.clone' work in NixOS tests
-Date: Sat, 25 May 2019 22:20:56 +0000
-Message-ID: <62069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos: Make 'nesting.clone' work in NixOS tests
+Date: Sat, 25 May 2019 22:20:57 +0000
+Message-ID: <62069.patch.d50b43423455@nixpkgs.nixlore.dev>
+In-Reply-To: <62069@nixpkgs.nixlore.dev>
+References: <62069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069/commits/d50b43423455ac06f3e237dbc0a0c98bcb4b5dcf
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,22 @@ makes too -  getting rid of the error.
 See  https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/top-level.nix#L13-L23
 See  https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/build-vms.nix#L27
 See  https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-495952149
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/lib/build-vms.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62069
-base-commit: 2669633053796ac5cb19cec79e96b0933fcf0ec3
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index a5580f4712eb..ba8e13b431a0 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -37,9 +37,9 @@ rec {
+           ../modules/testing/test-instrumentation.nix # !!! should only get added for automated test runs
+           { key = "no-manual"; documentation.nixos.enable = false; }
+           { key = "qemu"; system.build.qemu = qemu; }
++          { key = "nodes"; _module.args.nodes = nodes; }
+         ] ++ optional minimal ../modules/testing/minimal-kernel.nix
+           ++ extraConfigurations;
+-      extraArgs = { inherit nodes; };
+     };
+ 
+ 
