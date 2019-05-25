@@ -1,17 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildBazelPackage does not work with sandbox for projects with external dependencies
-Date: Sat, 25 May 2019 12:37:50 +0000
-Message-ID: <61760.c495915321@nixpkgs.nixlore.dev>
-In-Reply-To: <61760@nixpkgs.nixlore.dev>
-References: <61760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hydron: replace deprecated usage of PermissionsStartOnly
+Date: Sat, 25 May 2019 12:41:37 +0000
+Message-ID: <62050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61760#issuecomment-495915321
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62050
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now tensorflow doesn't build at all. The latest 1.13.1 version needs older Bazel than we have in nixpkgs. That'll take more time to fix, most likely by adding older Bazel as solving compatibility problems between them is a gigantic pain for Tensorflow.
+###### Motivation for this change
+see #53852
 
-Because it doesn't even start fetching I cannot check what's with the Internet access for `deps`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62050
+base-commit: 25837378a22f227a674671b31f56ce2987d1c928
