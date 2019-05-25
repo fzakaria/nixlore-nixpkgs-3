@@ -1,19 +1,15 @@
-From: "dhl" <dhl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aws-sam-cli: 0.14.2 -> 0.16.1
-Date: Sat, 25 May 2019 01:44:09 +0000
-Message-ID: <62011.c495825211@nixpkgs.nixlore.dev>
-In-Reply-To: <62011@nixpkgs.nixlore.dev>
-References: <62011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvirc: init at 5.0.0
+Date: Sat, 25 May 2019 01:46:25 +0000
+Message-ID: <61976.r241984755@nixpkgs.nixlore.dev>
+In-Reply-To: <61976@nixpkgs.nixlore.dev>
+References: <61976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62011#issuecomment-495825211
-X-GitHub-Login: dhl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61976#pullrequestreview-241984755
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing this, @Ma27!
-
-I forgot to rebuild the `aws-sam-cli` after rebase, and `aws-sam-translator` was also updated.
-
-I've updated `aws-sam-cli` to pin `aws-sam-translator` at 0.10.0
+Changes requested.
