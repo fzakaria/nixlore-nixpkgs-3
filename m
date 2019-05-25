@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weasyprint: 45 -> 47
-Date: Sat, 25 May 2019 20:20:44 +0000
-Message-ID: <62054.c495945929@nixpkgs.nixlore.dev>
-In-Reply-To: <62054@nixpkgs.nixlore.dev>
-References: <62054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.rl-coach: init at 0.12.0
+Date: Sat, 25 May 2019 20:45:05 +0000
+Message-ID: <62052.merged.1558817105@nixpkgs.nixlore.dev>
+In-Reply-To: <62052@nixpkgs.nixlore.dev>
+References: <62052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62054#issuecomment-495945929
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62052
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for me on both non-nixos linux x86_64 and macos 10.13
+Merged into master as 28b4f7b6ace4d7854294f96c190a4b6379136271.
