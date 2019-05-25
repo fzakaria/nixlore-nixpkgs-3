@@ -1,19 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann: 0.3.1 -> 0.3.2
-Date: Sat, 25 May 2019 19:52:18 +0000
-Message-ID: <62002.r242013952@nixpkgs.nixlore.dev>
-In-Reply-To: <62002@nixpkgs.nixlore.dev>
-References: <62002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] l-smash: init at 2.4.15
+Date: Sat, 25 May 2019 19:54:52 +0000
+Message-ID: <61656.c495944377@nixpkgs.nixlore.dev>
+In-Reply-To: <61656@nixpkgs.nixlore.dev>
+References: <61656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62002#pullrequestreview-242013952
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61656#issuecomment-495944377
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reading the upstream changelog, I can't see anything that would require additional updates.
-
-Reviewed-by: charles-dyfis-net <charles-dyfis-net@users.noreply.github.com>
+tested with nix-review, binaries show help if I run them, which is expected.
