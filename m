@@ -1,31 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/93] loop: update cargoSha256
-Date: Sat, 25 May 2019 11:39:56 +0000
-Message-ID: <62047.patch.cac85b166837@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/93] mcfly: update cargoSha256
+Date: Sat, 25 May 2019 11:39:57 +0000
+Message-ID: <62047.patch.35e61c2883df@nixpkgs.nixlore.dev>
 In-Reply-To: <62047@nixpkgs.nixlore.dev>
 References: <62047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/cac85b1668371c78b05e60a03e89e81b6974d34b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62047/commits/35e61c2883df87096df083d53e664370a03192bf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/loop/default.nix | 2 +-
+ pkgs/tools/misc/mcfly/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/loop/default.nix b/pkgs/tools/misc/loop/default.nix
-index 501ab664f83f..ef7a3e3ada40 100644
---- a/pkgs/tools/misc/loop/default.nix
-+++ b/pkgs/tools/misc/loop/default.nix
-@@ -10,7 +10,7 @@ rustPlatform.buildRustPackage {
-     sha256 = "0f33sc1slg97q1aisdrb465c3p7fgdh2swv8k3yphpnja37f5nl4";
-   };
+diff --git a/pkgs/tools/misc/mcfly/default.nix b/pkgs/tools/misc/mcfly/default.nix
+index 638beb2c75d1..334daef44817 100644
+--- a/pkgs/tools/misc/mcfly/default.nix
++++ b/pkgs/tools/misc/mcfly/default.nix
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+     chmod +x $out/share/mcfly/mcfly.bash
+   '';
  
--  cargoSha256 = "1ccf8dkswwdbwf9diy0l4vc4i2g05ynhi3w1jg3b2ldrvj0j9m9s";
-+  cargoSha256 = "19x8n39yaa924naldw6fv7mq9qb500arkhwj9jz2fsbhz5nz607r";
+-  cargoSha256 = "0asldrf6s23f9aylk9f8zimmaskgqv3vkdhfnrd26zl9axm0a0ap";
++  cargoSha256 = "1bf65kagvhsi6lg8187ihi5j45hkq9d8v6j7rzmmfhngdzvcfr69";
  
    meta = with stdenv.lib; {
-     description = "UNIX's missing `loop` command";
+     homepage = https://github.com/cantino/mcfly;
