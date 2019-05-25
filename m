@@ -1,19 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to `unbreak` haskellPackages.ip ?
-Date: Sat, 25 May 2019 13:41:43 +0000
-Message-ID: <62043.c495919396@nixpkgs.nixlore.dev>
-In-Reply-To: <62043@nixpkgs.nixlore.dev>
-References: <62043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weasyprint: 45 -> 47
+Date: Sat, 25 May 2019 13:42:38 +0000
+Message-ID: <62054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62043#issuecomment-495919396
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62054
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand, those alternate version packages come from the `extra-packages` field here: https://github.com/NixOS/nixpkgs/blob/4dd5c93998da55002fdec1c715c680531420381c/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L2355. Because `ip_1_5_0` isn't there though, it might be a dependency of one of those, unsure about that.
+###### Motivation for this change
 
-Ping @peti, I am sometimes also quite lost regarding the Haskell package stuff.
+###### Things done
 
-In any case if you want to unbreak/fix Haskell packages, this should go to the `haskell-updates` branch.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62054
+base-commit: dbed8e977c54ea7ad9ffd7f492c4e357ecb77346
