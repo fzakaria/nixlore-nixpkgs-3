@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
-Date: Sat, 25 May 2019 18:29:45 +0000
-Message-ID: <61703.c495939010@nixpkgs.nixlore.dev>
-In-Reply-To: <61703@nixpkgs.nixlore.dev>
-References: <61703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.4 -> 0.99.5
+Date: Sat, 25 May 2019 18:30:53 +0000
+Message-ID: <61899.c495939099@nixpkgs.nixlore.dev>
+In-Reply-To: <61899@nixpkgs.nixlore.dev>
+References: <61899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#issuecomment-495939010
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61899#issuecomment-495939099
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you have tridactyl with the native messenger installed before?
-
-I initially ran into a problem because the user manifest in `~/.mozilla/native-messaging-hosts` overrides the system one (https://github.com/tridactyl/tridactyl/issues/1555).
+Should this be backported to stable? It contains the implementation of rooms v4, which [according to upstream](https://matrix.org/blog/2019/05/24/final-countdown-to-1-0) will be needed for compatibility with rooms created post-1.0.
