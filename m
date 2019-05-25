@@ -1,42 +1,54 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spdlog: 1.2.1 -> 1.3.1
-Date: Sat, 25 May 2019 14:48:56 +0000
-Message-ID: <62057.patch.a52835176e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waybar: 0.6.5 -> 0.6.6
+Date: Sat, 25 May 2019 14:48:57 +0000
+Message-ID: <62057.patch.370a81d88f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <62057@nixpkgs.nixlore.dev>
 References: <62057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057/commits/a52835176e8c148ce5ed03da96551fb94508dc81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057/commits/370a81d88f4c547ee1136420506e0dcdbc753d3a
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spdlog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/waybar/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index 198c61d37b5a..c746925150bb 100644
---- a/pkgs/development/libraries/spdlog/default.nix
-+++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -15,7 +15,7 @@ let
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index cdd78866cdcb..4857a7458e21 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, meson, pkgconfig, ninja
+-, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt
++, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt, spdlog
+ , traySupport  ? true,  libdbusmenu-gtk3
+ , pulseSupport ? false, libpulseaudio
+ , nlSupport    ? true,  libnl
+@@ -9,13 +9,13 @@
+ }:
+   stdenv.mkDerivation rec {
+     name = "waybar-${version}";
+-    version = "0.6.5";
++    version = "0.6.6";
  
-       nativeBuildInputs = [ cmake ];
+     src = fetchFromGitHub {
+       owner = "Alexays";
+       repo = "Waybar";
+       rev = version;
+-      sha256 = "1k3ynx5ssq7ji0nlx0n7zrgrshxv5abj8fa8c5lcyxr2wxffna9z";
++      sha256 = "0wxd03lkgssz0vsib9qc040vfg1i6nrg7ac2c6qwficx62j2zlm1";
+     };
  
--      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLES=OFF" ];
-+      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLES=OFF" "-DSPDLOG_BUILD_BENCH=OFF" ];
+     nativeBuildInputs = [
+@@ -23,7 +23,7 @@
+     ];
  
-       outputs = [ "out" "doc" ];
- 
-@@ -35,8 +35,8 @@ let
- in
- {
-   spdlog_1 = generic {
--    version = "1.2.1";
--    sha256 = "0gdj8arfz4r9419zbcxk9y9nv47qr7kyjjzw9m3ijgmn2pmxk88n";
-+    version = "1.3.1";
-+    sha256 = "1rd4zmrlkcdjx0m0wpmjm1g9srj7jak6ai08qkhbn2lsn0niifzd";
-   };
- 
-   spdlog_0 = generic {
+     buildInputs = with stdenv.lib;
+-      [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt ]
++      [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt spdlog ]
+       ++ optional  traySupport  libdbusmenu-gtk3
+       ++ optional  pulseSupport libpulseaudio
+       ++ optional  nlSupport    libnl
