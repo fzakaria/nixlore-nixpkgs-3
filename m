@@ -1,15 +1,17 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
-Date: Sat, 25 May 2019 10:09:53 +0000
-Message-ID: <61971.c495901962@nixpkgs.nixlore.dev>
-In-Reply-To: <61971@nixpkgs.nixlore.dev>
-References: <61971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard service: allow empty interfaces
+Date: Sat, 25 May 2019 10:14:12 +0000
+Message-ID: <61743.c495902561@nixpkgs.nixlore.dev>
+In-Reply-To: <61743@nixpkgs.nixlore.dev>
+References: <61743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#issuecomment-495901962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61743#issuecomment-495902561
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test wireguard
+> This is needed in case one wants to use wg-quick on NixOS.
+
+I'm probably missing something, but can't we use `netwokring.wg-quick` (`nixos/modules/services/networking/wg-quick.nix`) for that?
