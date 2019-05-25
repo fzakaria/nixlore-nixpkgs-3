@@ -1,34 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.bjoern: fix test result checking
-Date: Sat, 25 May 2019 14:01:13 +0000
-Message-ID: <62055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.bjoern: fix test result checking
+Date: Sat, 25 May 2019 14:01:14 +0000
+Message-ID: <62055.patch.096ba17da7ca@nixpkgs.nixlore.dev>
+In-Reply-To: <62055@nixpkgs.nixlore.dev>
+References: <62055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62055/commits/096ba17da7ca7ff35d1fba84a548ff1c76866a9b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When testing https://github.com/NixOS/nixpkgs/pull/61887 noticed `test_wsgi_compliance.py` returns a zero exit status unconditionally - to check for a failure we need to grep the stdout. It also appears this test is broken upstream for py27 - I should open an issue with them...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+test_wsgi_compliance.py returns a zero exit status unconditionally - to
+check for a failure we need to grep the stdout. it also appears this test
+is broken upstream for py27.
 ---
+ pkgs/development/python-modules/bjoern/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62055
-base-commit: dbed8e977c54ea7ad9ffd7f492c4e357ecb77346
+diff --git a/pkgs/development/python-modules/bjoern/default.nix b/pkgs/development/python-modules/bjoern/default.nix
+index 4a4a4a86d5ec..3b9d1e546314 100644
+--- a/pkgs/development/python-modules/bjoern/default.nix
++++ b/pkgs/development/python-modules/bjoern/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, libev, python }:
++{ stdenv, buildPythonPackage, fetchPypi, libev, python, isPy3k }:
+ 
+ buildPythonPackage rec {
+   pname = "bjoern";
+@@ -13,7 +13,8 @@ buildPythonPackage rec {
+ 
+   checkPhase = ''
+     ${python.interpreter} tests/keep-alive-behaviour.py 2>/dev/null
+-    ${python.interpreter} tests/test_wsgi_compliance.py
++  '' + stdenv.lib.optionalString isPy3k ''
++    ${python.interpreter} tests/test_wsgi_compliance.py | (! grep -i "fail")
+   '';
+ 
+   meta = with stdenv.lib; {
