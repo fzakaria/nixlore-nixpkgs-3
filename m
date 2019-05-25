@@ -1,31 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
-Date: Sat, 25 May 2019 09:23:02 +0000
-Message-ID: <61703.rc287556935@nixpkgs.nixlore.dev>
-In-Reply-To: <61703.rc287421275@nixpkgs.nixlore.dev>
-References: <61703@nixpkgs.nixlore.dev> <61703.rc287421275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbe: init at unstable-2019-05-15
+Date: Sat, 25 May 2019 09:31:56 +0000
+Message-ID: <61941.rc287557097@nixpkgs.nixlore.dev>
+In-Reply-To: <61941.rc287355136@nixpkgs.nixlore.dev>
+References: <61941@nixpkgs.nixlore.dev> <61941.rc287355136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r287556935
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61941#discussion_r287557097
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tridactyl-native/default.nix b/pkgs/tools/networking/tridactyl-native/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +  buildPhase = ''
-> +    sed -i -e "s|REPLACE_ME_WITH_SED|$out/native_main.py|" "tridactyl.json"
-> +  '';
+> +  };
 > +
-> +  installPhase = ''
-> +    mkdir -p "$out/lib/mozilla/native-messaging-hosts"
-> +    cp tridactyl.json "$out/lib/mozilla/native-messaging-hosts/"
-> +    cp native_main.py "$out/"
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://c9x.me/compile/";
+> +    description = "A small compiler backend written in C";
+> +    maintainers = with maintainers; [ fgaz ];
+> +    license = licenses.mit;
 
-Right, totally missed that. There are no dependencies, so `patchShebang` should work just fine. I went with `patchPythonPrograms` anyways, just in case.
+From the website:
+>  QBE is known to compile and pass its test suite on the following x64 operating systems.
+>
+>    Linux
+>    FreeBSD
+>    Mac OS X 
 
-I don't think it belongs in `/bin`, since it is not a program a user should ever execute themselves (so it shouldn't be in `PATH`). The upstream installer script puts it in `~/.local/share`, so I've moved it to `/usr/share` instead.
+...but the aarch64 builder managed to build it, so I guess "all" is appropriate. Can you trigger a darwin build?
 
-Thanks for reviewing!
+edit: not so sure about that anymore... there are lots of exotic platforms in platforms.nix. Does keeping "all" do any harm?
