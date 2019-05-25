@@ -1,35 +1,65 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.rl-coach: init at 0.12.0
-Date: Sat, 25 May 2019 13:07:22 +0000
-Message-ID: <62052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.annoy: init at 1.15.2
+Date: Sat, 25 May 2019 13:07:23 +0000
+Message-ID: <62052.patch.3342953dff1c@nixpkgs.nixlore.dev>
+In-Reply-To: <62052@nixpkgs.nixlore.dev>
+References: <62052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62052/commits/3342953dff1c713b88dc1697f0c01bff776ba3d6
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm tinkering with reinforcement learning, `coach` is a popular RL library, `annoy` one of its dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/annoy/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/annoy/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62052
-base-commit: 25837378a22f227a674671b31f56ce2987d1c928
+diff --git a/pkgs/development/python-modules/annoy/default.nix b/pkgs/development/python-modules/annoy/default.nix
+new file mode 100644
+index 000000000000..ce7d9940bf2f
+--- /dev/null
++++ b/pkgs/development/python-modules/annoy/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, nose
++}:
++
++buildPythonPackage rec {
++  version = "1.15.2";
++  pname = "annoy";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1i5bkf8mwd1pyrbhfwncir2r8yq8s9qz5j13vv2qz92n9g57sr3m";
++  };
++
++  checkInputs = [
++    nose
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Approximate Nearest Neighbors in C++/Python optimized for memory usage and loading/saving to disk";
++    homepage = https://github.com/spotify/annoy;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ timokau ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce5f76ecce49..c42accf82414 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5274,6 +5274,8 @@ in {
+ 
+   sigtools = callPackage ../development/python-modules/sigtools { };
+ 
++  annoy = callPackage ../development/python-modules/annoy { };
++
+   clize = callPackage ../development/python-modules/clize { };
+ 
+   zerobin = callPackage ../development/python-modules/zerobin { };
