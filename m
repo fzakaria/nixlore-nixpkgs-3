@@ -1,34 +1,69 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hashcat-utils: init at 1.9
-Date: Sun, 26 May 2019 20:32:50 +0000
-Message-ID: <62098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hashcat-utils: init at 1.9
+Date: Sun, 26 May 2019 20:32:51 +0000
+Message-ID: <62098.patch.c5be0e5f050d@nixpkgs.nixlore.dev>
+In-Reply-To: <62098@nixpkgs.nixlore.dev>
+References: <62098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62098/commits/c5be0e5f050dccf6db58ad9c9652c5d85edd1da7
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I was lacking a tool in NixOS to convert bettercap output to something hashcat will work with ;)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/hashcat-utils/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/security/hashcat-utils/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62098
-base-commit: 4d5ab3a5ca3229b9eed38e50e7997fecf61fbe0e
+diff --git a/pkgs/tools/security/hashcat-utils/default.nix b/pkgs/tools/security/hashcat-utils/default.nix
+new file mode 100644
+index 000000000000..50508cfc4941
+--- /dev/null
++++ b/pkgs/tools/security/hashcat-utils/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "hashcat-utils";
++  version = "1.9";
++
++  src = fetchFromGitHub {
++    owner = "hashcat";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0wgc6wv7i6cs95rgzzx3zqm14xxbjyajvcqylz8w97d8kk4x4wjr";
++  };
++
++  sourceRoot = "source/src";
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm0555 *.bin -t $out/bin
++    install -Dm0555 *.pl -t $out/bin
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Small utilities that are useful in advanced password cracking";
++    homepage = https://github.com/hashcat/hashcat-utils;
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ fadenb ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31be955ce51d..2a4e5ac85579 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3503,6 +3503,8 @@ in
+ 
+   hashcat = callPackage ../tools/security/hashcat { };
+ 
++  hashcat-utils = callPackage ../tools/security/hashcat-utils { };
++
+   hash_extender = callPackage ../tools/security/hash_extender { };
+ 
+   hash-slinger = callPackage ../tools/security/hash-slinger { };
