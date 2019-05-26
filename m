@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_turbo: Fix tests with musl.
-Date: Sun, 26 May 2019 07:54:54 +0000
-Message-ID: <61579.c495978109@nixpkgs.nixlore.dev>
-In-Reply-To: <61579@nixpkgs.nixlore.dev>
-References: <61579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weasyprint: 45 -> 47
+Date: Sun, 26 May 2019 08:15:52 +0000
+Message-ID: <62054.merged.1558858552@nixpkgs.nixlore.dev>
+In-Reply-To: <62054@nixpkgs.nixlore.dev>
+References: <62054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61579#issuecomment-495978109
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62054
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #58374.  I'll close after verifying that `pkgsMusl.libjpeg` builds fine, but it seems very likely.
+Merged into master as 1b3a08fa0e063e192d732461b8ecf220a2720d06.
