@@ -1,32 +1,20 @@
-From: "Tim Humphries" <thumphries@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorandr: use official package description
-Date: Sun, 26 May 2019 01:34:03 +0000
-Message-ID: <62072.patch.b7032b5281fa@nixpkgs.nixlore.dev>
-In-Reply-To: <62072@nixpkgs.nixlore.dev>
-References: <62072@nixpkgs.nixlore.dev>
+Subject: Abstract services.foo.database?
+Date: Sun, 26 May 2019 01:37:32 +0000
+Message-ID: <62073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62072/commits/b7032b5281fa5c28079a52340790828c0b32c762
-X-GitHub-Login: thumphries
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62073
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the description from the manpage / upstream repository.
----
- pkgs/tools/misc/autorandr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+More than a few services have a `services.foo.database` option which generally includes a few options like `type`, `host`, `port`, `user`, `password`/`passwordFile`, `socket`, and maybe `createDatabase`/`createLocally`.
 
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index 550b0ad90674..423fc9d85350 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -53,7 +53,7 @@ in
- 
-     meta = {
-       homepage = https://github.com/phillipberndt/autorandr/;
--      description = "Auto-detect the connect display hardware and load the appropiate X11 setup using xrandr";
-+      description = "Automatically select a display configuration based on connected devices";
-       license = stdenv.lib.licenses.gpl3Plus;
-       maintainers = [ stdenv.lib.maintainers.coroa ];
-       platforms = stdenv.lib.platforms.unix;
+Should we abstract this so module writers can take advantage of this and users have a more consistent experience?
+
+cc @flokli @globin @Infinisil @aszlig @florianjacob @Ma27 @etu @danbst @peterhoeg as potentially interested parties
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/62073
