@@ -1,45 +1,24 @@
-From: "Las" <las@protonmail.ch>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix chrootenv segfaulting on exit
-Date: Sun, 26 May 2019 15:27:11 +0000
-Message-ID: <62091.patch.50c215df4af7@nixpkgs.nixlore.dev>
-In-Reply-To: <62091@nixpkgs.nixlore.dev>
-References: <62091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: patch unpure /usr/bin/perl
+Date: Sun, 26 May 2019 15:38:03 +0000
+Message-ID: <62068.rc287603235@nixpkgs.nixlore.dev>
+In-Reply-To: <62068.rc287591624@nixpkgs.nixlore.dev>
+References: <62068@nixpkgs.nixlore.dev> <62068.rc287591624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62091/commits/50c215df4af77575ffde2d31980ff5bbe39c3d65
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62068#discussion_r287603235
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glibc 2.27 (and possibly other versions) can't handle an `nopenfd` value larger than 2^19 in `ntfw`, which is problematic if you've set the maximum number of fds per process to a value higher than that.
----
- .../build-support/build-fhs-userenv/chrootenv/chrootenv.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
+> @@ -20,7 +20,8 @@ perlPackages.buildPerlPackage rec {
+>      substituteInPlace ddclient \
+>        --replace 'in the output of ifconfig' 'in the output of ip addr show' \
+>        --replace 'ifconfig -a'               '${iproute}/sbin/ip addr show' \
+> -      --replace 'ifconfig $arg'             '${iproute}/sbin/ip addr show $arg'
+> +      --replace 'ifconfig $arg'             '${iproute}/sbin/ip addr show $arg' \
+> +      --replace '/usr/bin/perl'		    '${perl}/bin/perl'
 
-diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-index 0e9e36bc3014..34e050dde4fb 100644
---- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-+++ b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-@@ -19,6 +19,10 @@
- #include <sys/types.h>
- #include <sys/wait.h>
- 
-+int min(int a, int b) {
-+  return a > b ? b : a;
-+}
-+
- const gchar *bind_blacklist[] = {"bin", "etc", "host", "usr", "lib", "lib64", "lib32", "sbin", NULL};
- 
- void bind_mount(const gchar *source, const gchar *target) {
-@@ -126,7 +130,9 @@ int main(gint argc, gchar **argv) {
-     int status;
- 
-     fail_if(waitpid(cpid, &status, 0) != cpid);
--    fail_if(nftw(prefix, nftw_remove, getdtablesize(),
-+    // glibc 2.27 (and possibly other versions) can't handle
-+    // an nopenfd value larger than 2^19
-+    fail_if(nftw(prefix, nftw_remove, min(getdtablesize(), 1<<19),
-                  FTW_DEPTH | FTW_MOUNT | FTW_PHYS));
- 
-     if (WIFEXITED(status))
+@aanderse this is related to the issue #55786 (the shebang is too long to get picked up in the hydra build https://hydra.nixos.org/build/93701252), until we get that shebang script fixed, we need to replace it manually.
