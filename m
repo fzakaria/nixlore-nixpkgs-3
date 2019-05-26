@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coc: init at 19.02.2019
-Date: Sun, 26 May 2019 08:30:45 +0000
-Message-ID: <56091.c495980244@nixpkgs.nixlore.dev>
-In-Reply-To: <56091@nixpkgs.nixlore.dev>
-References: <56091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
+Date: Sun, 26 May 2019 09:37:15 +0000
+Message-ID: <56265.rc287589990@nixpkgs.nixlore.dev>
+In-Reply-To: <56265.patch.74b34535fc57@nixpkgs.nixlore.dev>
+References: <56265@nixpkgs.nixlore.dev> <56265.patch.74b34535fc57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56091#issuecomment-495980244
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r287589990
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+> @@ -86,7 +90,6 @@ in
+>            groupName = config.users.groups.gollum.name;
+>          in ''
+>          # All of this is safe to be run on an existing repo
+> -        mkdir -p ${cfg.stateDir}
+>          git init ${cfg.stateDir}
+>          chmod 755 ${cfg.stateDir}
+>          chown -R ${userName}:${groupName} ${cfg.stateDir}
 
-https://discourse.nixos.org/t/coc-nvim-nvim-stuff/2974/7
+We can drop the `chmod` and `chown` lines here (especially the `chown` wouldn't work anyway without elevated privileges) as they are already covered with the `tmpfiles` rule.
