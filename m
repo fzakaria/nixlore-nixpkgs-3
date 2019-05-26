@@ -1,25 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Sun, 26 May 2019 11:21:35 +0000
-Message-ID: <56265.rc287593407@nixpkgs.nixlore.dev>
-In-Reply-To: <56265.rc287589990@nixpkgs.nixlore.dev>
-References: <56265@nixpkgs.nixlore.dev> <56265.rc287589990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Sun, 26 May 2019 15:50:00 +0000
+Message-ID: <56199.c496010784@nixpkgs.nixlore.dev>
+In-Reply-To: <56199@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r287593407
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-496010784
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-> @@ -86,7 +90,6 @@ in
->            groupName = config.users.groups.gollum.name;
->          in ''
->          # All of this is safe to be run on an existing repo
-> -        mkdir -p ${cfg.stateDir}
->          git init ${cfg.stateDir}
->          chmod 755 ${cfg.stateDir}
->          chown -R ${userName}:${groupName} ${cfg.stateDir}
-
-Thank you @primeos! I'll mark `gollum` as reviewed :tada:
+Mesa 18 is very buggy with some vega cards and leads to GPU crashes while vulkan is enabled. I've got a temporary fix for myself (disable vulkan at build time), but I'd very much like this to be merged for everybody since upgrading mesa is the way better solution.
