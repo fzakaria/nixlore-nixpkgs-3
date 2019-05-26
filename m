@@ -1,69 +1,36 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uefi-firmware-parser: init at 1.8
-Date: Sun, 26 May 2019 22:03:03 +0000
-Message-ID: <62100.patch.8c70461b5549@nixpkgs.nixlore.dev>
-In-Reply-To: <62100@nixpkgs.nixlore.dev>
-References: <62100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] throttled: fix for Intel CPU throttling issues
+Date: Sun, 26 May 2019 22:53:40 +0000
+Message-ID: <62101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62100/commits/8c70461b55494ba69c2357750a5d6fd6c9d443a5
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62101
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../analysis/uefi-firmware-parser/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/tools/analysis/uefi-firmware-parser/default.nix
+###### Motivation for this change
+`throttled` is a project that fixes some of the Intel CPU throttling issues primarily (but not exclusively) affecting Lenovo machines.
 
-diff --git a/pkgs/development/tools/analysis/uefi-firmware-parser/default.nix b/pkgs/development/tools/analysis/uefi-firmware-parser/default.nix
-new file mode 100644
-index 000000000000..0ad042d74def
---- /dev/null
-+++ b/pkgs/development/tools/analysis/uefi-firmware-parser/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, python3, fetchFromGitHub }:
-+
-+with python3.pkgs;
-+
-+buildPythonApplication rec {
-+  pname = "uefi-firmware-parser";
-+  version = "1.8";
-+
-+  # Version 1.8 is not published on pypi
-+  src = fetchFromGitHub {
-+    owner = "theopolis";
-+    repo = "uefi-firmware-parser";
-+    rev = "v${version}";
-+    sha256 = "1yn9vi91j1yxkn0icdnjhgl0qrqqkzyhccj39af4f19q1gdw995l";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/theopolis/uefi-firmware-parser/";
-+    description = "Parse BIOS/Intel ME/UEFI firmware related structures: Volumes, FileSystems, Files, etc";
-+    # MIT + license headers in some files
-+    license = with licenses; [
-+      mit
-+      zlib         # uefi_firmware/me.py
-+      bsd2         # uefi_firmware/compression/Tiano/**/*
-+      publicDomain # uefi_firmware/compression/LZMA/SDK/C/*
-+    ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    maintainers = [ maintainers.samueldr ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dcede063b8a..d1b828d28b46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9692,6 +9692,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-   };
- 
-+  uefi-firmware-parser = callPackage ../development/tools/analysis/uefi-firmware-parser { };
-+
-   uhd = callPackage ../applications/radio/uhd { };
- 
-   uisp = callPackage ../development/tools/misc/uisp { };
+It is a slightly less ad-hoc version of the fix that we have in [`nixos-hardware`](https://github.com/NixOS/nixos-hardware/blob/master/common/pc/laptop/cpu-throttling-bug.nix), and hopefully could replace it. Crucially, it seems to be maintained.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62101
+base-commit: 6500ab9e612e57ffc45c4a1ea2ea4aa9d82fe5db
