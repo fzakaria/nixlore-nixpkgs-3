@@ -1,17 +1,20 @@
-From: "rtreffer" <rtreffer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry pi 3: change governor and dynamic cpu frequence scaling
-Date: Fri, 24 May 2019 17:24:07 +0000
-Message-ID: <43450.c495719166@nixpkgs.nixlore.dev>
-In-Reply-To: <43450@nixpkgs.nixlore.dev>
-References: <43450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP]: lightdm-web-greeter (3.0.0rc2)
+Date: Sun, 26 May 2019 22:09:42 +0000
+Message-ID: <43536.c496035485@nixpkgs.nixlore.dev>
+In-Reply-To: <43536@nixpkgs.nixlore.dev>
+References: <43536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43450#issuecomment-495719166
-X-GitHub-Login: rtreffer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43536#issuecomment-496035485
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I derived a kernel with the patches from https://github.com/vianpl/linux/tree/rpi-cpufreq and it worked.
+Closing
 
-It is totally doable. Compiling a kernel took ~3 days though.
+ * The project has been archived (antergos is being discontinued)
+ * This was never really intended to be "the" PR to include it, but more of a starting point for whenever they fixed their upstream issues.
+
+Anyone is free to revitalize this PR from whichever fork of a web greeter replaces it.
