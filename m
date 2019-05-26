@@ -1,18 +1,16 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xdg/mime: disable fdatasync when building the XDG MIME database
-Date: Sun, 26 May 2019 05:24:40 +0000
-Message-ID: <62076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg/mime: disable fdatasync when building the XDG MIME database
+Date: Sun, 26 May 2019 05:24:41 +0000
+Message-ID: <62076.patch.2400191caf15@nixpkgs.nixlore.dev>
+In-Reply-To: <62076@nixpkgs.nixlore.dev>
+References: <62076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62076/commits/2400191caf15fec9b6376ca99c555f09df31d294
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Make system-path builds much faster!
 
 Back in 2013, update-mime-database started using fdatasync() to write out
 its changes after processing each file in /share/mime, with the reasoning
@@ -34,28 +32,23 @@ builder provides.  Furthermore, there is no risk of a failed MIME
 database update messing up existing packages, because this is Nix.
 
 (This issue was also reported at and discussed by Debian, Red Hat, and
-Gentoo at least.  I tried to find discussion here on Github but didn't see
-anything.)
+Gentoo at least.)
 
 [1] https://bugs.freedesktop.org/show_bug.cgi?id=70366
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - _I ran the `installer` and `xdg-desktop-portal` tests._
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/xdg/mime.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62076
-base-commit: e380ef398761206954e51426d16a328eaba27fce
+diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
+index cd1064630fbc..a5374c2b468d 100644
+--- a/nixos/modules/config/xdg/mime.nix
++++ b/nixos/modules/config/xdg/mime.nix
+@@ -24,7 +24,7 @@ with lib;
+ 
+     environment.extraSetup = ''
+       if [ -w $out/share/mime ] && [ -d $out/share/mime/packages ]; then
+-          XDG_DATA_DIRS=$out/share ${pkgs.buildPackages.shared-mime-info}/bin/update-mime-database -V $out/share/mime > /dev/null
++          XDG_DATA_DIRS=$out/share PKGSYSTEM_ENABLE_FSYNC=0 ${pkgs.buildPackages.shared-mime-info}/bin/update-mime-database -V $out/share/mime > /dev/null
+       fi
+ 
+       if [ -w $out/share/applications ]; then
