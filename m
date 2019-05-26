@@ -1,35 +1,33 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopass: Use latest buildGoPackage
-Date: Sun, 26 May 2019 17:45:50 +0000
-Message-ID: <62094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopass: Use latest buildGoPackage
+Date: Sun, 26 May 2019 17:45:51 +0000
+Message-ID: <62094.patch.52c83b3c68f0@nixpkgs.nixlore.dev>
+In-Reply-To: <62094@nixpkgs.nixlore.dev>
+References: <62094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62094/commits/52c83b3c68f0e2336b4f1e83980b434da90e6595
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Go `1.10` is marked as broken on Darwin(see https://github.com/NixOS/nixpkgs/pull/56744/files#diff-0ed9de1390061094a04a4f8c69e29a87R185 in #56744)
-There's no reason not to use the latest available Go version to build `gopass` though, since it builds just fine.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62094
-base-commit: 841fb9486eb4be97166ebdec66bb165e1a4d7106
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d080a2524c9..12f3fc6286ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -808,9 +808,7 @@ in
+ 
+   asc-key-to-qr-code-gif = callPackage ../tools/security/asc-key-to-qr-code-gif { };
+ 
+-  gopass = callPackage ../tools/security/gopass {
+-    buildGoPackage = buildGo110Package;
+-  };
++  gopass = callPackage ../tools/security/gopass { };
+ 
+   browserpass = callPackage ../tools/security/browserpass { };
+ 
