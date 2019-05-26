@@ -1,44 +1,23 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Control+letter doesn't work in terminal
-Date: Sun, 26 May 2019 17:02:10 +0000
-Message-ID: <62092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add `StateDirectory` for fprintd
+Date: Sun, 26 May 2019 17:05:57 +0000
+Message-ID: <62088.rc287606716@nixpkgs.nixlore.dev>
+In-Reply-To: <62088.rc287605908@nixpkgs.nixlore.dev>
+References: <62088@nixpkgs.nixlore.dev> <62088.rc287605908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62092
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62088#discussion_r287606716
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
+> @@ -50,6 +50,14 @@ in
+>  
+>      systemd.packages = [ cfg.package ];
+>  
+> +    # The upstream unit does not use StateDirectory, so will
+> +    # fail if the directory it needs is not present. Should be
 
-Control+letter doesn't work in terminal. For example if I press `Ctrl+L` `^L` is printed and no cleaning of screen takes place. It may be related to behavior of the `readline` library but I lack expertise to say for sure.
-
-In addition, my prompt is displayed in the following fashion:
-
-```
-\[\][\[\]mark@nixos:~]$\[\]
-```
-
-The two issues may be related.
-
-### Steps to reproduce
-
-I'm on `f52505fac8c82716872a616c501ad9eff188f97f` 19.03. It should be enough to switch to that version of NixOS and open any terminal emulator. I tried with `cool-retro-term` and `konsole`.
-
-## Technical details
-
-> Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the results.
-
-Here we go:
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.git.f52505f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3pre6631_e58a7144`
- - channels(mark): `"nixos-18.09.2337.5d972dd2c94"`
- - nixpkgs: `/home/mark/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62092
+Great, seems to work. I'll use that instead.
