@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/printers: declarative configuration
-Date: Sun, 26 May 2019 17:18:03 +0000
-Message-ID: <55510.r242047294@nixpkgs.nixlore.dev>
-In-Reply-To: <55510@nixpkgs.nixlore.dev>
-References: <55510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: renamed from slic3r-prusa3d and updated 1.41.3 -> 2.0.0
+Date: Sun, 26 May 2019 21:45:18 +0000
+Message-ID: <55475.c496033891@nixpkgs.nixlore.dev>
+In-Reply-To: <55475@nixpkgs.nixlore.dev>
+References: <55475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55510#pullrequestreview-242047294
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55475#issuecomment-496033891
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I've changed the PR to compile against wxGTK 3.0, as I only see the bug in https://github.com/prusa3d/PrusaSlicer/issues/2360 with 3.1.
+
+@mweinelt @ArdaXi does that work for you?
