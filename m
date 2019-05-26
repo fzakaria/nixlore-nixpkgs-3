@@ -1,27 +1,23 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Use upstream desktop entry
-Date: Sat, 25 May 2019 20:40:05 +0000
-Message-ID: <60499.rc287574423@nixpkgs.nixlore.dev>
-In-Reply-To: <60499.rc287565631@nixpkgs.nixlore.dev>
-References: <60499@nixpkgs.nixlore.dev> <60499.rc287565631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt 5.12.0 -> 5.12.3 WIP
+Date: Sun, 26 May 2019 20:34:30 +0000
+Message-ID: <60119.rc287613512@nixpkgs.nixlore.dev>
+In-Reply-To: <60119.patch.a45a32bf8c02@nixpkgs.nixlore.dev>
+References: <60119@nixpkgs.nixlore.dev> <60119.patch.a45a32bf8c02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60499#discussion_r287574423
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60119#discussion_r287613512
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-> @@ -38,6 +38,25 @@ mkChromiumDerivation (base: rec {
-> [...]
-> +
-> +    substituteInPlace $out/share/applications/chromium-browser.desktop \
-> +      --replace "@@MENUNAME@@" "Chromium" \
-> +      --replace "@@PACKAGE@@" "chromium" \
-> +      --replace "Exec=/usr/bin/@@USR_BIN_SYMLINK_NAME@@" "Exec=chromium"
-> +
-> +    # Append more mime types to the end
-> +    sed -i '/^MimeType=/ s/$/x-scheme-handler\/webcal;x-scheme-handler\/mailto;x-scheme-handler\/about;x-scheme-handler\/unknown/' \
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12717,7 +12717,7 @@ in
+>        inherit stdenv fetchurl fetchFromGitHub makeSetupHook;
+>        bison = bison2; # error: too few arguments to function 'int yylex(...
+>        inherit cups;
+> -      harfbuzz = harfbuzzFull;
+> +      inherit harfbuzz;
 
-Oh yeah right, `sed` can use any arbitrary delimiter.
+This should be under `qt512` in order for `qtbase` to pass `configurePhase`.
