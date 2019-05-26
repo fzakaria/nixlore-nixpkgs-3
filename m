@@ -1,31 +1,35 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbox: 63.4.107 -> 73.4.118
-Date: Sun, 26 May 2019 17:35:51 +0000
-Message-ID: <62093.patch.21344bc17261@nixpkgs.nixlore.dev>
-In-Reply-To: <62093@nixpkgs.nixlore.dev>
-References: <62093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: Use latest buildGoPackage
+Date: Sun, 26 May 2019 17:45:50 +0000
+Message-ID: <62094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62093/commits/21344bc172610a6d0de2290deba1d501c983b6e9
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62094
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dropbox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Go `1.10` is marked as broken on Darwin(see https://github.com/NixOS/nixpkgs/pull/56744/files#diff-0ed9de1390061094a04a4f8c69e29a87R185 in #56744)
+There's no reason not to use the latest available Go version to build `gopass` though, since it builds just fine.
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index ce3141f0ef3a..47ae6307ce7e 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -7,7 +7,7 @@ assert lib.elem stdenv.hostPlatform.system platforms;
- # Dropbox client to bootstrap installation.
- # The client is self-updating, so the actual version may be newer.
- let
--  version = "63.4.107";
-+  version = "73.4.118";
- 
-   arch = {
-     "x86_64-linux" = "x86_64";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62094
+base-commit: 841fb9486eb4be97166ebdec66bb165e1a4d7106
