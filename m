@@ -1,154 +1,47 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kitty: Remove integrated patches
-Date: Sun, 26 May 2019 18:08:54 +0000
-Message-ID: <62095.patch.567defecde2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kitty: Adapt patches to upstream changes
+Date: Sun, 26 May 2019 18:08:55 +0000
+Message-ID: <62095.patch.98a6607e34ad@nixpkgs.nixlore.dev>
 In-Reply-To: <62095@nixpkgs.nixlore.dev>
 References: <62095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62095/commits/567defecde2b4498c02d7f311aa08f76e8efb483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62095/commits/98a6607e34ad132575d4ccf3bbb58ddd7ad7fa6b
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kitty/default.nix      |   1 -
- .../applications/misc/kitty/macos-10.11.patch | 116 ------------------
- 2 files changed, 117 deletions(-)
- delete mode 100644 pkgs/applications/misc/kitty/macos-10.11.patch
+ pkgs/applications/misc/kitty/no-lto.patch    | 2 +-
+ pkgs/applications/misc/kitty/no-werror.patch | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index 13e4268d3534..1eee203373af 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -67,7 +67,6 @@ buildPythonApplication rec {
-       libstartup_notification = "${libstartup_notification}/lib/libstartup-notification-1.so";
-     })
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
--    ./macos-10.11.patch
-     ./no-lto.patch
-     ./no-werror.patch
-     ./png2icns.patch
-diff --git a/pkgs/applications/misc/kitty/macos-10.11.patch b/pkgs/applications/misc/kitty/macos-10.11.patch
-deleted file mode 100644
-index c8bf46839e8a..000000000000
---- a/pkgs/applications/misc/kitty/macos-10.11.patch
-+++ /dev/null
-@@ -1,116 +0,0 @@
--commit 749772b8b8179eb3b71e542fd9ed5621feb578f5
--Author: Matthew Glazar <strager.nds@gmail.com>
--Date:   Thu Feb 28 22:01:32 2019 -0800
--
--    Support macOS 10.11
--
--    Allow Kitty to run on macOS 10.11 El Capitan.
--
--diff --git a/glfw/cocoa_init.m b/glfw/cocoa_init.m
--index 1e719d2e..05a680e4 100644
----- a/glfw/cocoa_init.m
--+++ b/glfw/cocoa_init.m
--@@ -30,6 +30,10 @@
--   #define NSEventMaskKeyUp NSKeyUpMask
--   #define NSEventMaskKeyDown NSKeyDownMask
--   #define NSEventModifierFlagCommand NSCommandKeyMask
--+  #define NSEventModifierFlagControl NSControlKeyMask
--+  #define NSEventModifierFlagDeviceIndependentFlagsMask NSDeviceIndependentModifierFlagsMask
--+  #define NSEventModifierFlagShift NSShiftKeyMask
--+  #define NSEventTypeApplicationDefined NSApplicationDefined
-- #endif
--
-- // Change to our application bundle's resources directory, if present
--diff --git a/glfw/cocoa_window.m b/glfw/cocoa_window.m
--index 1ce79b56..fd2255fc 100644
----- a/glfw/cocoa_window.m
--+++ b/glfw/cocoa_window.m
--@@ -41,6 +41,7 @@
--  #define NSWindowStyleMaskTitled NSTitledWindowMask
--  #define NSEventModifierFlagCommand NSCommandKeyMask
--  #define NSEventModifierFlagControl NSControlKeyMask
--+ #define NSEventModifierFlagNumericPad NSNumericPadKeyMask
--  #define NSEventModifierFlagOption NSAlternateKeyMask
--  #define NSEventModifierFlagShift NSShiftKeyMask
--  #define NSEventModifierFlagCapsLock NSAlphaShiftKeyMask
--diff --git a/kitty/cocoa_window.m b/kitty/cocoa_window.m
--index 5e9252ba..99eb3352 100644
----- a/kitty/cocoa_window.m
--+++ b/kitty/cocoa_window.m
--@@ -15,6 +15,9 @@
-- #include <objc/runtime.h>
--
-- #if (MAC_OS_X_VERSION_MAX_ALLOWED < 101200)
--+typedef NSUInteger NSWindowStyleMask;
--+#define NSWindowStyleMaskBorderless NSBorderlessWindowMask
--+#define NSWindowStyleMaskFullScreen NSFullScreenWindowMask
-- #define NSWindowStyleMaskResizable NSResizableWindowMask
-- #define NSEventModifierFlagOption NSAlternateKeyMask
-- #define NSEventModifierFlagCommand NSCommandKeyMask
--diff --git a/kitty/logging.c b/kitty/logging.c
--index 45c88174..1ec9f1b0 100644
----- a/kitty/logging.c
--+++ b/kitty/logging.c
--@@ -5,12 +5,21 @@
--  * Distributed under terms of the GPL3 license.
--  */
--
--+#ifdef __APPLE__
--+#include <AvailabilityMacros.h>
--+#endif
--+#if defined(__APPLE__) && defined(MAC_OS_X_VERSION_10_12) && MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_12
--+#define USE_APPLE_OS_LOG 1
--+#else
--+#define USE_APPLE_OS_LOG 0
--+#endif
--+
-- #include "data-types.h"
-- #include <stdlib.h>
-- #include <stdarg.h>
-- #include <time.h>
-- #include <sys/time.h>
---#ifdef __APPLE__
--+#if USE_APPLE_OS_LOG
-- #include <os/log.h>
-- #endif
--
--@@ -21,7 +30,7 @@ void
-- log_error(const char *fmt, ...) {
--     va_list ar;
--     struct timeval tv;
---#ifdef __APPLE__
--+#if USE_APPLE_OS_LOG
--     // Apple does not provide a varargs style os_logv
--     char logbuf[16 * 1024] = {0};
-- #else
--@@ -44,7 +53,7 @@ log_error(const char *fmt, ...) {
--     if (use_os_log) { bufprint(vsnprintf, fmt, ar); }
--     else vfprintf(stderr, fmt, ar);
--     va_end(ar);
---#ifdef __APPLE__
--+#if USE_APPLE_OS_LOG
--     if (use_os_log) os_log(OS_LOG_DEFAULT, "%{public}s", logbuf);
-- #endif
--     if (!use_os_log) fprintf(stderr, "\n");
--@@ -66,7 +75,7 @@ static PyMethodDef module_methods[] = {
-- bool
-- init_logging(PyObject *module) {
--     if (PyModule_AddFunctions(module, module_methods) != 0) return false;
---#ifdef __APPLE__
--+#if USE_APPLE_OS_LOG
--     if (getenv("KITTY_LAUNCHED_BY_LAUNCH_SERVICES") != NULL) use_os_log = true;
-- #endif
--     return true;
--diff --git a/setup.py b/setup.py
--index f8643fce..55a96e73 100755
----- a/setup.py
--+++ b/setup.py
--@@ -711,7 +711,7 @@ Categories=System;TerminalEmulator;
--             CFBundlePackageType='APPL',
--             CFBundleSignature='????',
--             CFBundleExecutable=appname,
---            LSMinimumSystemVersion='10.12.0',
--+            LSMinimumSystemVersion='10.11.0',
--             LSRequiresNativeExecution=True,
--             NSAppleScriptEnabled=False,
--             # Needed for dark mode in Mojave when linking against older SDKs
+diff --git a/pkgs/applications/misc/kitty/no-lto.patch b/pkgs/applications/misc/kitty/no-lto.patch
+index c5fdeb7ddc03..44d231cb07f9 100644
+--- a/pkgs/applications/misc/kitty/no-lto.patch
++++ b/pkgs/applications/misc/kitty/no-lto.patch
+@@ -1,6 +1,6 @@
+ --- a/setup.py
+ +++ b/setup.py
+-@@ -223,9 +223,6 @@ def init_env(
++@@ -233,9 +233,6 @@ def init_env(
+      cppflags += shlex.split(os.environ.get('CPPFLAGS', ''))
+      cflags += shlex.split(os.environ.get('CFLAGS', ''))
+      ldflags += shlex.split(os.environ.get('LDFLAGS', ''))
+diff --git a/pkgs/applications/misc/kitty/no-werror.patch b/pkgs/applications/misc/kitty/no-werror.patch
+index c9b6dcd6b694..8217b5ef51a6 100644
+--- a/pkgs/applications/misc/kitty/no-werror.patch
++++ b/pkgs/applications/misc/kitty/no-werror.patch
+@@ -1,9 +1,9 @@
+ --- a/setup.py
+ +++ b/setup.py
+-@@ -202,7 +202,7 @@ def init_env(
++@@ -212,7 +212,7 @@
+      cflags = os.environ.get(
+          'OVERRIDE_CFLAGS', (
+-             '-Wextra -Wno-missing-field-initializers -Wall -std=c11'
++             '-Wextra -Wno-missing-field-initializers -Wall -Wstrict-prototypes -std=c11'
+ -            ' -pedantic-errors -Werror {} {} -fwrapv {} {} -pipe {} -fvisibility=hidden'
+ +            ' {} {} -fwrapv {} {} -pipe {} -fvisibility=hidden'
+          ).format(
