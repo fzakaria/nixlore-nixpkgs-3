@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spdlog: 1.2.1 -> 1.3.1 ; waybar: 0.6.5 -> 0.6.6
-Date: Sun, 26 May 2019 10:23:53 +0000
-Message-ID: <62057.c495986903@nixpkgs.nixlore.dev>
-In-Reply-To: <62057@nixpkgs.nixlore.dev>
-References: <62057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 6.0.6 -> 6.0.8
+Date: Sun, 26 May 2019 10:29:42 +0000
+Message-ID: <62067.merged.1558866582@nixpkgs.nixlore.dev>
+In-Reply-To: <62067@nixpkgs.nixlore.dev>
+References: <62067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62057#issuecomment-495986903
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62067
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build waybar
+Merged into master as c689671345f81ebe38a87fc388265622e0554704.
