@@ -1,37 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kvmgt: fix starting condition
-Date: Sun, 26 May 2019 19:00:14 +0000
-Message-ID: <62096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kvmgt: fix starting condition
+Date: Sun, 26 May 2019 19:00:15 +0000
+Message-ID: <62096.patch.eac62f61d171@nixpkgs.nixlore.dev>
+In-Reply-To: <62096@nixpkgs.nixlore.dev>
+References: <62096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62096/commits/eac62f61d17181a82292a18fa1bfb46bafe33487
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Instead of #48640. I've asked on related mailing lists and systemd.path helper was the solution that worked https://www.freedesktop.org/software/systemd/man/systemd.path.html
-
-cc @Mic92
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/kvmgt.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62096
-base-commit: 6e46d0b72a5b6761b1d73563ef5986695c914db7
+diff --git a/nixos/modules/virtualisation/kvmgt.nix b/nixos/modules/virtualisation/kvmgt.nix
+index 132815a0ad63..bfcf51d09c45 100644
+--- a/nixos/modules/virtualisation/kvmgt.nix
++++ b/nixos/modules/virtualisation/kvmgt.nix
+@@ -46,22 +46,24 @@ in {
+       message = "KVMGT is not properly supported for kernels older than 4.16";
+     };
+     boot.kernelParams = [ "i915.enable_gvt=1" ];
++    systemd.paths = mapAttrs' (name: value:
++      nameValuePair "kvmgt-${name}" {
++        description = "KVMGT VGPU ${name} path";
++        wantedBy = [ "multi-user.target" ];
++        pathConfig = {
++          PathExists = "/sys/bus/pci/devices/${cfg.device}/mdev_supported_types/${name}/create";
++        };
++      }
++    ) cfg.vgpus;
+     systemd.services = mapAttrs' (name: value:
+       nameValuePair "kvmgt-${name}" {
+         description = "KVMGT VGPU ${name}";
+         serviceConfig = {
+-          Type = "forking";
++          Type = "oneshot";
+           RemainAfterExit = true;
+-          Restart = "on-failure";
+-          RestartSec = 5;
+           ExecStart = "${pkgs.runtimeShell} -c 'echo ${value.uuid} > /sys/bus/pci/devices/${cfg.device}/mdev_supported_types/${name}/create'";
+           ExecStop = "${pkgs.runtimeShell} -c 'echo 1 > /sys/bus/pci/devices/${cfg.device}/${value.uuid}/remove'";
+         };
+-        unitConfig = {
+-          StartLimitBurst = 5;
+-          StartLimitIntervalSec = 30;
+-        };
+-        wantedBy = [ "multi-user.target" ];
+       }
+     ) cfg.vgpus;
+   };
