@@ -1,34 +1,82 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kitty: 0.13.3 -> 0.14.0
-Date: Sun, 26 May 2019 18:08:52 +0000
-Message-ID: <62095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kitty: 0.13.3 -> 0.14.0
+Date: Sun, 26 May 2019 18:08:53 +0000
+Message-ID: <62095.patch.b73cd684cb41@nixpkgs.nixlore.dev>
+In-Reply-To: <62095@nixpkgs.nixlore.dev>
+References: <62095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62095/commits/b73cd684cb41e092a8e75a462a232390f2759a32
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kitty/default.nix     | 15 ++-------------
+ pkgs/applications/misc/kitty/fix-paths.patch |  8 ++++----
+ 2 files changed, 6 insertions(+), 17 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62095
-base-commit: 841fb9486eb4be97166ebdec66bb165e1a4d7106
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index be70efba5ad7..13e4268d3534 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -21,14 +21,14 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.13.3";
++  version = "0.14.0";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "v${version}";
+-    sha256 = "1y0vd75j8g61jdj8miml79w5ri3pqli5rv9iq6zdrxvzfa4b2rmb";
++    sha256 = "122573l7xirs9dsi5p8gra47qpgxb3vahqp2r0c043pgz4i22v5z";
+   };
+ 
+   buildInputs = [
+@@ -67,17 +67,6 @@ buildPythonApplication rec {
+       libstartup_notification = "${libstartup_notification}/lib/libstartup-notification-1.so";
+     })
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [
+-    (fetchpatch {
+-      name = "macos-symlink-1";
+-      url = https://github.com/kovidgoyal/kitty/commit/bdeec612667f6976109247fe1750b10dda9c24c0.patch;
+-      sha256 = "1d18x260w059qag80kgb2cgi2h4rricvqhwpbrw79s8yxzs7jhxk";
+-    })
+-    (fetchpatch {
+-      # fixup of previous patch
+-      name = "macos-symlink-2";
+-      url = https://github.com/kovidgoyal/kitty/commit/af2c9a49b1ad31e94242295d88598591623fbf11.patch;
+-      sha256 = "0k3dmgbvmh66j8k3h8dw6la6ma6f20fng6jjypy982kxvracsnl5";
+-    })
+     ./macos-10.11.patch
+     ./no-lto.patch
+     ./no-werror.patch
+diff --git a/pkgs/applications/misc/kitty/fix-paths.patch b/pkgs/applications/misc/kitty/fix-paths.patch
+index d6e52adc4452..704605813071 100644
+--- a/pkgs/applications/misc/kitty/fix-paths.patch
++++ b/pkgs/applications/misc/kitty/fix-paths.patch
+@@ -12,15 +12,15 @@
+ --- a/docs/Makefile
+ +++ b/docs/Makefile
+ @@ -3,7 +3,7 @@
+-# Patching is needed here for the following reasons:
+-# * `sphinx-build` in nixpkgs is not a Python file but a wrapper shell script
++# Patching is needed here for the following reason:
+ # * importing the `constants` package from Kitty has a side effect that it
+ #   creates the user configuration directory. This package gets imported
+ #   while sphinx scans the code for documentation strings.
+ #
++ 
+  # You can set these variables from the command line.
+- SPHINXOPTS    = -T $(FAIL_WARN)
+--SPHINXBUILD   = python3 .. +launch :sphinx-build
++ SPHINXOPTS    = -j auto -T $(FAIL_WARN)
++-SPHINXBUILD   = sphinx-build
+ +SPHINXBUILD   = PYTHONPATH=${PYTHONPATH}:.. HOME=${TMPDIR}/kitty-build-home sphinx-build
+  SPHINXPROJ    = kitty
+  SOURCEDIR     = .
