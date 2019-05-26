@@ -1,33 +1,22 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass: Use latest buildGoPackage
-Date: Sun, 26 May 2019 17:45:51 +0000
-Message-ID: <62094.patch.52c83b3c68f0@nixpkgs.nixlore.dev>
-In-Reply-To: <62094@nixpkgs.nixlore.dev>
-References: <62094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.4.0 -> 1.4.1
+Date: Sun, 26 May 2019 17:53:08 +0000
+Message-ID: <62080.r242049305@nixpkgs.nixlore.dev>
+In-Reply-To: <62080@nixpkgs.nixlore.dev>
+References: <62080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62094/commits/52c83b3c68f0e2336b4f1e83980b434da90e6595
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62080#pullrequestreview-242049305
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d080a2524c9..12f3fc6286ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -808,9 +808,7 @@ in
- 
-   asc-key-to-qr-code-gif = callPackage ../tools/security/asc-key-to-qr-code-gif { };
- 
--  gopass = callPackage ../tools/security/gopass {
--    buildGoPackage = buildGo110Package;
--  };
-+  gopass = callPackage ../tools/security/gopass { };
- 
-   browserpass = callPackage ../tools/security/browserpass { };
- 
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failure
+- [X] run the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
