@@ -1,36 +1,82 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] throttled: fix for Intel CPU throttling issues
-Date: Sun, 26 May 2019 22:53:40 +0000
-Message-ID: <62101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] throttled: init at 0.6
+Date: Sun, 26 May 2019 22:53:41 +0000
+Message-ID: <62101.patch.cf8457d3cc61@nixpkgs.nixlore.dev>
+In-Reply-To: <62101@nixpkgs.nixlore.dev>
+References: <62101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62101/commits/cf8457d3cc61d2b35a75250e2f76bba0cc9ef960
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`throttled` is a project that fixes some of the Intel CPU throttling issues primarily (but not exclusively) affecting Lenovo machines.
-
-It is a slightly less ad-hoc version of the fix that we have in [`nixos-hardware`](https://github.com/NixOS/nixos-hardware/blob/master/common/pc/laptop/cpu-throttling-bug.nix), and hopefully could replace it. Crucially, it seems to be maintained.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/throttled/default.nix | 43 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/system/throttled/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62101
-base-commit: 6500ab9e612e57ffc45c4a1ea2ea4aa9d82fe5db
+diff --git a/pkgs/tools/system/throttled/default.nix b/pkgs/tools/system/throttled/default.nix
+new file mode 100644
+index 000000000000..4f52b5e09455
+--- /dev/null
++++ b/pkgs/tools/system/throttled/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromGitHub, python3Packages }:
++
++stdenv.mkDerivation rec {
++  pname = "throttled";
++  version = "0.6";
++
++  src = fetchFromGitHub {
++    owner = "erpalma";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1icb2288pj25vbdnd16zvisw9c01hp8vkk25ilkc74gy76xhpcs4";
++  };
++
++  nativeBuildInputs = [ python3Packages.wrapPython ];
++
++  pythonPath = with python3Packages; [ 
++    configparser
++    dbus-python
++    pygobject3
++  ];
++
++  # The upstream unit both assumes the install location, and tries to run in a virtualenv 
++  postPatch = ''sed -e 's|ExecStart=.*|ExecStart=${placeholder "out"}/bin/lenovo_fix.py|' -i systemd/lenovo_fix.service'';
++
++  installPhase = ''
++    runHook preInstall
++    install -D -m755 -t $out/bin lenovo_fix.py
++    install -D -t $out/bin lenovo_fix.py mmio.py
++    install -D -m644 -t $out/etc etc/*
++    install -D -m644 -t $out/lib/systemd/system systemd/*
++    runHook postInstall
++  '';
++
++  postFixup = ''wrapPythonPrograms'';
++
++  meta = with stdenv.lib; {
++    description = "Fix for Intel CPU throttling issues";
++    homepage = https://github.com/erpalma/throttled;
++    license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ michaelpj ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6246cc4a5fb5..8b6465926b3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23749,6 +23749,8 @@ in
+ 
+   thermald = callPackage ../tools/system/thermald { };
+ 
++  throttled = callPackage ../tools/system/throttled { };
++
+   thinkfan = callPackage ../tools/system/thinkfan { };
+ 
+   tup = callPackage ../development/tools/build-managers/tup { };
