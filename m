@@ -1,92 +1,38 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Revert "gtk-doc: build with meson"
-Date: Sun, 26 May 2019 08:59:37 +0000
-Message-ID: <62079.patch.25937e1b40f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Revert "gtk-doc: 1.29 -> 1.30"
+Date: Sun, 26 May 2019 08:59:38 +0000
+Message-ID: <62079.patch.81e99e094f86@nixpkgs.nixlore.dev>
 In-Reply-To: <62079@nixpkgs.nixlore.dev>
 References: <62079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079/commits/25937e1b40f95f4a71665b2459c589cb6f8fdcc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079/commits/81e99e094f867ee5a2055cc065104a0f9c6169be
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 064ca0afe9c9983d6735cf10d28be6c430409cae.
-The previous gtk-doc version won't build with our current meson.
+This reverts commit 765079fbf98904de0559756083ebdcbba2545e6f.
+Problems, usually around https://gitlab.gnome.org/GNOME/gtk-doc/issues/84
 ---
- .../tools/documentation/gtk-doc/default.nix   | 49 +++++--------------
- 1 file changed, 11 insertions(+), 38 deletions(-)
+ pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index ee2ca64ffebf..91bd12a90a23 100644
+index 91bd12a90a23..f6083a78bf89 100644
 --- a/pkgs/development/tools/documentation/gtk-doc/default.nix
 +++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -1,15 +1,5 @@
--{ stdenv
--, fetchFromGitLab
--, meson
--, ninja
--, pkgconfig
--, python3
--, libxml2Python
--, docbook_xml_dtd_43
--, docbook_xsl
--, libxslt
--, gettext
--, gnome3
-+{ stdenv, fetchurl, autoreconfHook, pkgconfig, perl, python3, libxml2Python, libxslt, which
-+, docbook_xml_dtd_43, docbook_xsl, gnome-doc-utils, gettext, itstool, gnome3
- , withDblatex ? false, dblatex
- }:
+@@ -5,11 +5,11 @@
  
-@@ -17,12 +7,9 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
    pname = "gtk-doc";
-   version = "1.30";
+-  version = "1.30";
++  version = "1.29";
  
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "GNOME";
--    repo = pname;
--    rev = "GTK_DOC_${stdenv.lib.replaceStrings ["."] ["_"] version }";
--    sha256 = "05lr6apj3pd3s59a7k6p45k9ywwrp577ra4pvkhxvb5p7v90c2fi";
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
++    sha256 = "1cc6yl8l275qn3zpjl6f0s4fwmkczngjr9hhsdv74mln4h08wmql";
    };
  
    patches = [
-@@ -31,27 +18,13 @@ stdenv.mkDerivation rec {
- 
-   outputDevdoc = "out";
- 
--  nativeBuildInputs = [
--    gettext
--    meson
--    ninja
--  ];
--
--  buildInputs = [
--    docbook_xml_dtd_43
--    docbook_xsl
--    libxslt
--    pkgconfig
--    python3
--    libxml2Python
--  ]
--  ++ stdenv.lib.optional withDblatex dblatex
--  ;
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs =
-+    [ pkgconfig perl python3 libxml2Python libxslt docbook_xml_dtd_43 docbook_xsl
-+      gnome-doc-utils gettext which itstool
-+    ] ++ stdenv.lib.optional withDblatex dblatex;
- 
--  mesonFlags = [
--    "-Dtests=false"
--    "-Dyelp_manual=false"
--  ];
-+  configureFlags = [ "--disable-scrollkeeper" ];
- 
-   # Make pygments available for binaries, python.withPackages creates a wrapper
-   # but scripts are not allowed in shebangs so we link it into sys.path.
