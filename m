@@ -1,65 +1,92 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Revert "gtk-doc: fix css file permissions"
-Date: Sun, 26 May 2019 08:59:36 +0000
-Message-ID: <62079.patch.c892356f00e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Revert "gtk-doc: build with meson"
+Date: Sun, 26 May 2019 08:59:37 +0000
+Message-ID: <62079.patch.25937e1b40f9@nixpkgs.nixlore.dev>
 In-Reply-To: <62079@nixpkgs.nixlore.dev>
 References: <62079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079/commits/c892356f00e2d944012b58a6ce65bb8dc87ada25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079/commits/25937e1b40f95f4a71665b2459c589cb6f8fdcc8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0e2768050a7fee157556679b31773b75a935d01d.
-Let's revert the gtk-doc update for now; it causes too many problems.
+This reverts commit 064ca0afe9c9983d6735cf10d28be6c430409cae.
+The previous gtk-doc version won't build with our current meson.
 ---
- ...ghlight-fix-permission-on-file-style.patch | 24 -------------------
- .../tools/documentation/gtk-doc/default.nix   |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/development/tools/documentation/gtk-doc/0001-highlight-fix-permission-on-file-style.patch
+ .../tools/documentation/gtk-doc/default.nix   | 49 +++++--------------
+ 1 file changed, 11 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/0001-highlight-fix-permission-on-file-style.patch b/pkgs/development/tools/documentation/gtk-doc/0001-highlight-fix-permission-on-file-style.patch
-deleted file mode 100644
-index f7e37a1a5e5a..000000000000
---- a/pkgs/development/tools/documentation/gtk-doc/0001-highlight-fix-permission-on-file-style.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--From 95a75c95c5c4e641ce7cda0ded968d66f07f822a Mon Sep 17 00:00:00 2001
--From: worldofpeace <worldofpeace@protonmail.ch>
--Date: Sat, 18 May 2019 14:44:08 -0400
--Subject: [PATCH] highlight: fix permission on file style
--
-----
-- gtkdoc/highlight.py | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/gtkdoc/highlight.py b/gtkdoc/highlight.py
--index 8f6e470..d11c432 100644
----- a/gtkdoc/highlight.py
--+++ b/gtkdoc/highlight.py
--@@ -47,6 +47,6 @@ def highlight_code(code, lang='c'):
-- 
-- 
-- def append_style_defs(css_file_name):
---    os.chmod(css_file_name, stat.S_IWRITE)
--+    os.chmod(css_file_name, 0o664)
--     with open(css_file_name, 'at', newline='\n', encoding='utf-8') as css:
--         css.write(HTML_FORMATTER.get_style_defs())
---- 
--2.21.0
--
 diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 44b5384106ea..ee2ca64ffebf 100644
+index ee2ca64ffebf..91bd12a90a23 100644
 --- a/pkgs/development/tools/documentation/gtk-doc/default.nix
 +++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -27,8 +27,6 @@ stdenv.mkDerivation rec {
+@@ -1,15 +1,5 @@
+-{ stdenv
+-, fetchFromGitLab
+-, meson
+-, ninja
+-, pkgconfig
+-, python3
+-, libxml2Python
+-, docbook_xml_dtd_43
+-, docbook_xsl
+-, libxslt
+-, gettext
+-, gnome3
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, perl, python3, libxml2Python, libxslt, which
++, docbook_xml_dtd_43, docbook_xsl, gnome-doc-utils, gettext, itstool, gnome3
+ , withDblatex ? false, dblatex
+ }:
+ 
+@@ -17,12 +7,9 @@ stdenv.mkDerivation rec {
+   pname = "gtk-doc";
+   version = "1.30";
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "GNOME";
+-    repo = pname;
+-    rev = "GTK_DOC_${stdenv.lib.replaceStrings ["."] ["_"] version }";
+-    sha256 = "05lr6apj3pd3s59a7k6p45k9ywwrp577ra4pvkhxvb5p7v90c2fi";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
+   };
  
    patches = [
-     passthru.respect_xml_catalog_files_var_patch
--    # https://gitlab.gnome.org/GNOME/gtk-doc/issues/84
--    ./0001-highlight-fix-permission-on-file-style.patch
-   ];
+@@ -31,27 +18,13 @@ stdenv.mkDerivation rec {
  
    outputDevdoc = "out";
+ 
+-  nativeBuildInputs = [
+-    gettext
+-    meson
+-    ninja
+-  ];
+-
+-  buildInputs = [
+-    docbook_xml_dtd_43
+-    docbook_xsl
+-    libxslt
+-    pkgconfig
+-    python3
+-    libxml2Python
+-  ]
+-  ++ stdenv.lib.optional withDblatex dblatex
+-  ;
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs =
++    [ pkgconfig perl python3 libxml2Python libxslt docbook_xml_dtd_43 docbook_xsl
++      gnome-doc-utils gettext which itstool
++    ] ++ stdenv.lib.optional withDblatex dblatex;
+ 
+-  mesonFlags = [
+-    "-Dtests=false"
+-    "-Dyelp_manual=false"
+-  ];
++  configureFlags = [ "--disable-scrollkeeper" ];
+ 
+   # Make pygments available for binaries, python.withPackages creates a wrapper
+   # but scripts are not allowed in shebangs so we link it into sys.path.
