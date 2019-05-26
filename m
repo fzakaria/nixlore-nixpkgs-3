@@ -1,37 +1,31 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-ocl: fix source URL
-Date: Sun, 26 May 2019 19:24:13 +0000
-Message-ID: <62097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-ocl: fix source URL
+Date: Sun, 26 May 2019 19:24:14 +0000
+Message-ID: <62097.patch.c508d587ccc2@nixpkgs.nixlore.dev>
+In-Reply-To: <62097@nixpkgs.nixlore.dev>
+References: <62097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62097/commits/c508d587ccc2e4713b071d46ae4890e9160d8473
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Current source download fails with 404.
-File seems to be available via http**s**.
-
-This should probably be backported to 19.03?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/intel-ocl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62097
-base-commit: 6e46d0b72a5b6761b1d73563ef5986695c914db7
+diff --git a/pkgs/os-specific/linux/intel-ocl/default.nix b/pkgs/os-specific/linux/intel-ocl/default.nix
+index d604c9ef6b79..38069981723d 100644
+--- a/pkgs/os-specific/linux/intel-ocl/default.nix
++++ b/pkgs/os-specific/linux/intel-ocl/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "5.0-63503";
+ 
+   src = fetchzip {
+-    url = "http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip";
++    url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip";
+     sha256 = "0qbp63l74s0i80ysh9ya8x7r79xkddbbz4378nms9i7a0kprg9p2";
+     stripRoot = false;
+   };
