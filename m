@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 18.16.1 -> 19.6.2.11
-Date: Sun, 26 May 2019 09:51:51 +0000
-Message-ID: <61988.c495984939@nixpkgs.nixlore.dev>
-In-Reply-To: <61988@nixpkgs.nixlore.dev>
-References: <61988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: don't install VBoxOGL for now
+Date: Sun, 26 May 2019 10:30:29 +0000
+Message-ID: <61944.merged.1558866629@nixpkgs.nixlore.dev>
+In-Reply-To: <61944@nixpkgs.nixlore.dev>
+References: <61944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61988#issuecomment-495984939
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61944
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nox-review` builds for me, non-nixos linux x86_64
+Merged into master as fa6c93abe5c6c2106791ee51267a65dc7bd066d5.
