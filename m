@@ -1,38 +1,43 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Revert "gtk-doc: 1.29 -> 1.30"
-Date: Sun, 26 May 2019 08:59:38 +0000
-Message-ID: <62079.patch.81e99e094f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Revert "libical: temporarily don't build docs to unblock staging-next"
+Date: Sun, 26 May 2019 08:59:39 +0000
+Message-ID: <62079.patch.314469dc0dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <62079@nixpkgs.nixlore.dev>
 References: <62079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079/commits/81e99e094f867ee5a2055cc065104a0f9c6169be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079/commits/314469dc0dcb10578084a9645fb7c04c4fa22e4c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 765079fbf98904de0559756083ebdcbba2545e6f.
-Problems, usually around https://gitlab.gnome.org/GNOME/gtk-doc/issues/84
+This reverts commit dae72e7e7dab5ae89d382471f4cccb888a5458e9.
+Not needed now.
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libical/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 91bd12a90a23..f6083a78bf89 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
+index 916530220526..8ca3dd727545 100644
+--- a/pkgs/development/libraries/libical/default.nix
++++ b/pkgs/development/libraries/libical/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   name = "libical-${version}";
+   version = "3.0.4";
  
- stdenv.mkDerivation rec {
-   pname = "gtk-doc";
--  version = "1.30";
-+  version = "1.29";
+-  outputs = [ "out" "dev" ]; #"devdoc" ];
++  outputs = [ "out" "dev" "devdoc" ];
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
-+    sha256 = "1cc6yl8l275qn3zpjl6f0s4fwmkczngjr9hhsdv74mln4h08wmql";
-   };
+   src = fetchFromGitHub {
+     owner = "libical";
+@@ -17,8 +17,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     perl pkgconfig cmake ninja vala gobject-introspection
+     (python3.withPackages (pkgs: with pkgs; [ pygobject3 ])) # running libical-glib tests
+-# Docs building fails: https://github.com/NixOS/nixpkgs/pull/61657#issuecomment-495579489
+-#    gtk-doc docbook_xsl docbook_xml_dtd_43 # docs
++    gtk-doc docbook_xsl docbook_xml_dtd_43 # docs
+   ];
+   buildInputs = [ glib libxml2 icu ];
  
-   patches = [
