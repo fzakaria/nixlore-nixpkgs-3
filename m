@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: update to all packages
-Date: Mon, 27 May 2019 16:50:22 +0000
-Message-ID: <61792.c496265055@nixpkgs.nixlore.dev>
-In-Reply-To: <61792@nixpkgs.nixlore.dev>
-References: <61792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lutris: init at 0.5.2.1
+Date: Mon, 27 May 2019 17:46:00 +0000
+Message-ID: <61742.c496274186@nixpkgs.nixlore.dev>
+In-Reply-To: <61742@nixpkgs.nixlore.dev>
+References: <61742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61792#issuecomment-496265055
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742#issuecomment-496274186
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cri-o
+Are there any blockers for this, disregarding the closure size?
