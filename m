@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lumina.lumina: 1.4.0-p1 -> 1.5.0
-Date: Mon, 27 May 2019 20:41:59 +0000
-Message-ID: <62035.merged.1558989719@nixpkgs.nixlore.dev>
-In-Reply-To: <62035@nixpkgs.nixlore.dev>
-References: <62035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Don't set LD_LIBRARY_PATH for graphics drivers that don't need it.
+Date: Mon, 27 May 2019 20:44:34 +0000
+Message-ID: <61981.c496302534@nixpkgs.nixlore.dev>
+In-Reply-To: <61981@nixpkgs.nixlore.dev>
+References: <61981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62035
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61981#issuecomment-496302534
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00d6232b47b1ffac1a8ccb5dccf1be133a2a6367.
+> What is the problem with setting `LD_LIBRARY_PATH` for drivers that don't need it?
+
+Unnecessary overhead looking for libraries in those folders (on 64-bit systems, this may involve actually finding the library and then figuring out it's not for the right architecture). Potential to result in overriding libraries that were not intended to be. And generally we shouldn't be setting environment variables that are not needed.
