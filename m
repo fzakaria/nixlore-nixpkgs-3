@@ -1,24 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dropbox doesn't use a hash to verify its installer download
-Date: Mon, 27 May 2019 05:24:59 +0000
-Message-ID: <62108@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox doesn't use a hash to verify its installer download
+Date: Mon, 27 May 2019 05:33:56 +0000
+Message-ID: <62108.c496083000@nixpkgs.nixlore.dev>
+In-Reply-To: <62108@nixpkgs.nixlore.dev>
+References: <62108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62108
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62108#issuecomment-496083000
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Using fetchurl to download the Dropbox installer along with a hash of the installer would be nice, because it would help verify that the installer being used is what the packagers intended on using.
-
-Is there some reason not to do this? Like, maybe Dropbox regularly replaces the binary at a certain URL.
-
-ref https://github.com/NixOS/nixpkgs/blob/d5dbfad91add6a0e51fd7619322b5382b8ad7074/pkgs/applications/networking/dropbox/default.nix#L17
-
-@siddharthist @ttuegel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62108
+Looks like this commit removed the hashes from the file: https://github.com/NixOS/nixpkgs/commit/9a9ea65de9a80772dc3c385b7cd2c29a4ae1122
