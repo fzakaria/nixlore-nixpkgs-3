@@ -1,50 +1,33 @@
-From: =?utf-8?q?Rauno_V=C3=A4li?= <rauno@oyenetwork.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/pixiecore: serviceConfig now uses cap_net_bind_service and DynamicUser
-Date: Mon, 27 May 2019 11:35:55 +0000
-Message-ID: <62113.patch.c1a9f92726b7@nixpkgs.nixlore.dev>
-In-Reply-To: <62113@nixpkgs.nixlore.dev>
-References: <62113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tox-node: 0.0.7 -> 0.0.8
+Date: Mon, 27 May 2019 12:00:12 +0000
+Message-ID: <62114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62113/commits/c1a9f92726b7dfcc1be1779620dfd2153c518ec3
-X-GitHub-Login: RaunoVV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62114
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/pixiecore.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
-index a71f80c2c442..7bbfc2f6772a 100644
---- a/nixos/modules/services/networking/pixiecore.nix
-+++ b/nixos/modules/services/networking/pixiecore.nix
-@@ -81,14 +81,6 @@ in
-   };
- 
-   config = mkIf cfg.enable {
--    users.users.pixiecore = {
--      isSystemUser = true;
--      group = "pixiecore";
--      home = "/var/cache/pixiecore";
--      createHome = true;
--    };
--
--    users.groups.pixiecore = {};
- 
-     systemd.services.pixiecore = {
-       description = "Netboot server";
-@@ -98,9 +90,10 @@ in
-       serviceConfig = {
-         Type="simple";
-         PIDFile="/run/pixiecore.pid";
-+        DynamicUser="yes";
-+        AmbientCapabilities = "cap_net_bind_service";
-         ExecStart  = "${pkgs.pixiecore}/bin/pixiecore boot ${cfg.kernel} ${cfg.initrd} ${optionalString (cfg.cmdLine != "") "--cmdline=\\\'${cfg.cmdLine}\\\'"} ${optionalString cfg.debug "--debug"} ${optionalString cfg.logTimestamps "--log-timestamps"} ${optionalString cfg.dhcpNoBind "--dhcp-no-bind"} ${optionalString (cfg.listen != "") "--listen-addr ${cfg.listen}"} ${optionalString (cfg.port != 0) "--port ${toString cfg.port}"} ${optionalString (cfg.statusPort!= 0) "--status-port ${toString cfg.statusPort}"}";
--        User = "pixiecore";
--        Group = "pixiecore";
-+
-       };
-     };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62114
+base-commit: 625f62bbb4591fb5a20c2915c99ef02c5a3e97bd
