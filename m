@@ -1,52 +1,28 @@
-From: "Vizaxo" <viazxo@mailfence.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/exwm: allow custom Emacs load script
-Date: Mon, 27 May 2019 01:40:28 +0000
-Message-ID: <62104.patch.47aa44ba3768@nixpkgs.nixlore.dev>
-In-Reply-To: <62104@nixpkgs.nixlore.dev>
-References: <62104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.19.1 -> 0.19.2
+Date: Mon, 27 May 2019 01:46:19 +0000
+Message-ID: <62077.rc287626570@nixpkgs.nixlore.dev>
+In-Reply-To: <62077.rc287614019@nixpkgs.nixlore.dev>
+References: <62077@nixpkgs.nixlore.dev> <62077.rc287614019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62104/commits/47aa44ba3768267eba94c08dcbdd9502431bb018
-X-GitHub-Login: Vizaxo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62077#discussion_r287626570
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add config option services.xserver.windowManager.exwm.loadScript,
-which is passed to Emacs (as the -l option) to load after the user's init file.
----
- .../modules/services/x11/window-managers/exwm.nix  | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
+> @@ -2,19 +2,19 @@
+> [...]
+>          rev = version;
+> -        sha256 = "1bv5gv5zd9h0yw7wb28r0c4z9wqa6n7ac4ipd855apwz1v7sm9n3";
+> +        sha256 = "175cflcm9k81fpp2pxz4hcaf8v3i7jqc9gcr4flnsqxjrh22vymp";
+>        };
+>        cargo-lock = fetchurl {
+> -        url = "https://gist.githubusercontent.com/xrelkd/e4c9c7738b21f284d97cb7b1d181317d/raw/8a12a07cafeff4ef4a01983f5243dd8c95d10c48/cargo-make-0.19.1-Cargo.lock";
+> -        sha256 = "0v2hygkpsyjcpzrgyzl5mah0y8gmprfbnz7kn4hh6zfhz2lhqqwm";
+> +				url = "https://gist.githubusercontent.com/xrelkd/e4c9c7738b21f284d97cb7b1d181317d/raw/f1e6360acfbe5ae573f8f31a82a5c881a6f0ed68/cargo-make-Cargo.lock";
 
-diff --git a/nixos/modules/services/x11/window-managers/exwm.nix b/nixos/modules/services/x11/window-managers/exwm.nix
-index dc1d957c1709..88e13f4dbfb0 100644
---- a/nixos/modules/services/x11/window-managers/exwm.nix
-+++ b/nixos/modules/services/x11/window-managers/exwm.nix
-@@ -5,7 +5,7 @@ with lib;
- let
-   cfg = config.services.xserver.windowManager.exwm;
-   loadScript = pkgs.writeText "emacs-exwm-load" ''
--    (require 'exwm)
-+    ${cfg.loadScript}
-     ${optionalString cfg.enableDefaultConfig ''
-       (require 'exwm-config)
-       (exwm-config-default)
-@@ -19,6 +19,18 @@ in
-   options = {
-     services.xserver.windowManager.exwm = {
-       enable = mkEnableOption "exwm";
-+      loadScript = mkOption {
-+        default = "(require 'exwm)";
-+        example = literalExample ''
-+          (require 'exwm)
-+          (exwm-enable)
-+        '';
-+        description = ''
-+          Emacs lisp code to be run after loading the user's init
-+          file. If enableDefaultConfig is true, this will be run
-+          before loading the default config.
-+        '';
-+      };
-       enableDefaultConfig = mkOption {
-         default = true;
-         type = lib.types.bool;
+@Infinisil Thanks for the review!
+The problem has been corrected.
