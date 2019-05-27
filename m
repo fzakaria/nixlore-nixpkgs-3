@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
-Date: Mon, 27 May 2019 06:36:26 +0000
-Message-ID: <61606.c496096341@nixpkgs.nixlore.dev>
-In-Reply-To: <61606@nixpkgs.nixlore.dev>
-References: <61606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: 4.10.2 -> 4.10.4
+Date: Mon, 27 May 2019 11:06:21 +0000
+Message-ID: <61993.c496174785@nixpkgs.nixlore.dev>
+In-Reply-To: <61993@nixpkgs.nixlore.dev>
+References: <61993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#issuecomment-496096341
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61993#issuecomment-496174785
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok not sure what to advise then, @FRidh should know better.
+@GrahamcOfBorg build nixosTests.samba
