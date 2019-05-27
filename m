@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: substitute /bin/pwd with host pwd
-Date: Fri, 24 May 2019 21:55:06 +0000
-Message-ID: <58979.r241958001@nixpkgs.nixlore.dev>
-In-Reply-To: <58979@nixpkgs.nixlore.dev>
-References: <58979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmpi: 4.0.0 -> 4.0.1
+Date: Mon, 27 May 2019 07:19:26 +0000
+Message-ID: <58757.c496106917@nixpkgs.nixlore.dev>
+In-Reply-To: <58757@nixpkgs.nixlore.dev>
+References: <58757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58979#pullrequestreview-241958001
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58757#issuecomment-496106917
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@illegalprime This change appears to break evaluation on at least darwin: https://github.com/NixOS/nixpkgs/pull/58979/checks?check_run_id=135801652
+Darwin should have `CLOCK_MONOTONIC` since d69cc779b520ea74a5b52fa5691f3f8fd7fe9cf3 which updates its Libc package from 1082.50.1 to 1158.50.2 (https://reviews.llvm.org/D27429).
