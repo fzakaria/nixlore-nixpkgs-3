@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-provider-elasticsearch: init at 0.6.0
-Date: Mon, 27 May 2019 15:51:46 +0000
-Message-ID: <62122.c496253281@nixpkgs.nixlore.dev>
-In-Reply-To: <62122@nixpkgs.nixlore.dev>
-References: <62122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix chrootenv segfaulting on exit
+Date: Mon, 27 May 2019 15:51:50 +0000
+Message-ID: <62091.merged.1558972310@nixpkgs.nixlore.dev>
+In-Reply-To: <62091@nixpkgs.nixlore.dev>
+References: <62091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62122#issuecomment-496253281
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62091
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build terraform-providers.elasticsearch
+Merged into master as 55014a0947ef70d385747e0924c102c366b0f1dc.
