@@ -1,52 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS services: When to have a package option
-Date: Thu, 16 May 2019 14:52:34 +0000
-Message-ID: <50476.c493101088@nixpkgs.nixlore.dev>
-In-Reply-To: <50476@nixpkgs.nixlore.dev>
-References: <50476@nixpkgs.nixlore.dev>
+Subject: Re: How to override glibc with a patch for a specific package?
+Date: Mon, 27 May 2019 16:46:11 +0000
+Message-ID: <50329.c496264275@nixpkgs.nixlore.dev>
+In-Reply-To: <50329@nixpkgs.nixlore.dev>
+References: <50329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-493101088
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50329#issuecomment-496264275
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the ideal way to solve this would be to add a generic `nixos.services.*` option (or `tasks.*` or `jobs.*` or whatever), defined somewhat like this:
-```nix
-{
-  options.nixos.services = mkOption {
-    type = types.attrsOf (types.submodule {
-      options = {
-        package = mkOption {
-          type = types.package;
-        };
-        
-        user = mkOption {
-          type = types.str;
-        };
-
-        systemd = mkOption {
-          type = /* ... */;
-          description = "systemd.services.* link";
-        };
-      };
-    });
-  };
-}
-```
-
-This is then like a layer on top of `systemd.services` which defines all the additional options NixOS services ought to have, like `package`, `user`, `group`, maybe even `dataDir`, `config` and/or `configFile`.
-
-In this new abstraction layer we could define all these options without having to clutter all service definitions with duplicate definitions.
-
-This would then be customizable like this:
-```nix
-{ pkgs, ... }: {
-  services.foo.service.package = pkgs.foo_1;
-  services.foo.someFooSpecificOption = 10;
-  services.foo.service.systemd.preStart = "echo hi";
-}
-```
-
-Where `services.foo.service` is a link to the corresponding `nixos.services.foo` option set.
+@nh2 Have you a working stdenv with your patched glibc?
+I also need a custom glibc version for a package, tried the example from @matthewbauer as well but don't figure out how to get an overriden stdenv. Any of my attemps to get it via an overlay lead to the inifinite recursion...
