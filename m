@@ -1,27 +1,33 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] throttled: fix for Intel CPU throttling issues
-Date: Sun, 26 May 2019 23:32:08 +0000
-Message-ID: <62101.rc287618733@nixpkgs.nixlore.dev>
-In-Reply-To: <62101.rc287617445@nixpkgs.nixlore.dev>
-References: <62101@nixpkgs.nixlore.dev> <62101.rc287617445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vscode-extensions: 2019-05-26
+Date: Mon, 27 May 2019 01:19:18 +0000
+Message-ID: <62103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62101#discussion_r287618733
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62103
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/throttled.nix b/nixos/modules/services/hardware/throttled.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +      enable = mkEnableOption "fix for Intel CPU throttling";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.packages = [ pkgs.throttled ];
-> +
-> +    environment.etc."lenovo_fix.conf".source = "${pkgs.throttled}/etc/lenovo_fix.conf";
+###### Motivation for this change
 
-Not everyone with a ThinkPad uses `nixos-hardware`!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62103
+base-commit: 8d219aa5787805886fe7115c39ec50734ca2357d
