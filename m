@@ -1,17 +1,26 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New znc modules
-Date: Mon, 27 May 2019 16:21:09 +0000
-Message-ID: <62075.c496259517@nixpkgs.nixlore.dev>
-In-Reply-To: <62075@nixpkgs.nixlore.dev>
-References: <62075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cadvisor: expose interval options
+Date: Mon, 27 May 2019 16:22:35 +0000
+Message-ID: <62071.rc287841539@nixpkgs.nixlore.dev>
+In-Reply-To: <62071.patch.a0aa010068b9@nixpkgs.nixlore.dev>
+References: <62071@nixpkgs.nixlore.dev> <62071.patch.a0aa010068b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62075#issuecomment-496259517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62071#discussion_r287841539
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zncModules.clientaway
-@GrahamcOfBorg build zncModules.ignore
-@GrahamcOfBorg build zncModules.palaver
+> diff --git a/nixos/modules/services/monitoring/cadvisor.nix b/nixos/modules/services/monitoring/cadvisor.nix
+> @@ -84,6 +84,27 @@ in {
+>          type = types.bool;
+>          description = "Cadvisor storage driver, enable secure communication.";
+>        };
+> +
+> +      globalHousekeepingInterval = mkOption {
+> +        type = types.nullOr types.str;
+> +        default = null;
+> +        description = "Interval between global housekeepings";
+
+Nitpick: Descriptions should have a `.` at the end
