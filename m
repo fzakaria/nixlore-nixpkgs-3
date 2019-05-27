@@ -1,36 +1,62 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xv: 0.1.0 -> 0.1.1
-Date: Mon, 27 May 2019 23:39:30 +0000
-Message-ID: <62138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xv: 0.1.0 -> 0.1.1
+Date: Mon, 27 May 2019 23:39:31 +0000
+Message-ID: <62138.patch.aaa1af8dfd91@nixpkgs.nixlore.dev>
+In-Reply-To: <62138@nixpkgs.nixlore.dev>
+References: <62138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62138/commits/aaa1af8dfd91fb4a51d3f365c83ecf77b61bdfc8
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/chrisvest/xv/releases/tag/0.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (with sandbox)
-   - [X] macOS (without sandbox)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/xv/default.nix | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-The release notes for xv 0.1.1 talk about exposing other Cursive backends and give an example of Windows. It seems that the Cursive library doesn't support ncurses on Windows. I chose the `pancurses` library instead for Windows, but I don't have any way of actually testing this. I did check and it looks like the `pancurses-rs` crate bundles and compiles PDCurses itself for Windows, so there should be no need for any new build inputs on Windows.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62138
-base-commit: 6c7586228c70ce119cef4209ee288d0a3316086f
+diff --git a/pkgs/tools/misc/xv/default.nix b/pkgs/tools/misc/xv/default.nix
+index 2611f5670bb4..90a9610a7ce9 100644
+--- a/pkgs/tools/misc/xv/default.nix
++++ b/pkgs/tools/misc/xv/default.nix
+@@ -1,21 +1,33 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, ncurses }:
++{ stdenv, lib, fetchFromGitHub, rustPlatform
++, ncurses ? null
++, darwin ? null }:
++
++let useNcurses = !stdenv.hostPlatform.isWindows; in
++
++assert useNcurses -> ncurses != null;
+ 
+ rustPlatform.buildRustPackage rec {
+   pname   = "xv";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "chrisvest";
+     repo   = pname;
+     rev    = "${version}";
+-    sha256 = "1cghg3ypxx6afllvwzc6j4z4h7mylapapipqghpdndrfizk7rsxi";
++    sha256 = "0x2yd21sr4wik3z22rknkx1fgb64j119ynjls919za8gd83zk81g";
+   };
+ 
+-  cargoSha256 = "0iwx9cxnxlif135s2v2hji8xil38xk5a1h147ryb54v6nabaxvjw";
++  cargoSha256 = "0m69pcmnx3c3q7lgvbhxc8dl6lavv5ch4r6wg2bhdmapcmb4p7jq";
++
++  buildInputs = lib.optionals useNcurses [ ncurses ]
++  ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Security ])
++  ;
+ 
+-  buildInputs = [ ncurses ];
++  # I'm picking pancurses for Windows simply because that's the example given in Cursive's
++  # documentation for picking an alternative backend. We could just as easily pick crossterm.
++  cargoBuildFlags = lib.optionals (!useNcurses) [ "--no-default-features" "--features pancurses-backend" ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A visual hex viewer for the terminal";
+     longDescription = ''
+       XV is a terminal hex viewer with a text user interface, written in 100% safe Rust.
