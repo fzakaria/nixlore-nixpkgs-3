@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 2019 05 15 patchwork
-Date: Sun, 26 May 2019 21:37:20 +0000
-Message-ID: <61530.c496033442@nixpkgs.nixlore.dev>
-In-Reply-To: <61530@nixpkgs.nixlore.dev>
-References: <61530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: 4.6.2 -> 4.9.0
+Date: Mon, 27 May 2019 01:15:14 +0000
+Message-ID: <61453.c496048084@nixpkgs.nixlore.dev>
+In-Reply-To: <61453@nixpkgs.nixlore.dev>
+References: <61453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61530#issuecomment-496033442
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61453#issuecomment-496048084
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome
+I missed @deadloko's comment, closing in favor of #61348. Please feel free to add me to maintainers if I can help in future.
