@@ -1,33 +1,76 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: add test for uwsgi
-Date: Mon, 27 May 2019 21:04:54 +0000
-Message-ID: <62133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: add test for uwsgi
+Date: Mon, 27 May 2019 21:04:55 +0000
+Message-ID: <62133.patch.8ce93e26b074@nixpkgs.nixlore.dev>
+In-Reply-To: <62133@nixpkgs.nixlore.dev>
+References: <62133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62133/commits/8ce93e26b074a159bcfb4f8c86dfa8b2793e1768
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/uwsgi.nix     | 38 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 nixos/tests/uwsgi.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62133
-base-commit: 8e9cb5559a424e7219fad073b95c4e025d2a1e1c
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9bce49c9e302..41ce9ebd7fd1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -246,6 +246,7 @@ in
+   transmission = handleTest ./transmission.nix {};
+   udisks2 = handleTest ./udisks2.nix {};
+   upnp = handleTest ./upnp.nix {};
++  uwsgi = handleTest ./uwsgi.nix {};
+   vault = handleTest ./vault.nix {};
+   virtualbox = handleTestOn ["x86_64-linux"] ./virtualbox.nix {};
+   wireguard = handleTest ./wireguard {};
+diff --git a/nixos/tests/uwsgi.nix b/nixos/tests/uwsgi.nix
+new file mode 100644
+index 000000000000..afc03e74ed7e
+--- /dev/null
++++ b/nixos/tests/uwsgi.nix
+@@ -0,0 +1,38 @@
++import ./make-test.nix ({ pkgs, ... }:
++{
++  name = "uwsgi";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ lnl7 ];
++  };
++  machine = { pkgs, ... }: {
++    services.uwsgi.enable = true;
++    services.uwsgi.plugins = [ "python3" ];
++    services.uwsgi.instance = {
++      type = "emperor";
++      vassals.hello = {
++        type = "normal";
++        master = true;
++        workers = 2;
++        http = ":8000";
++        module = "wsgi:application";
++        chdir = pkgs.writeTextDir "wsgi.py" ''
++          from flask import Flask
++          application = Flask(__name__)
++
++          @application.route("/")
++          def hello():
++              return "Hello World!"
++        '';
++        pythonPackages = self: with self; [ flask ];
++      };
++    };
++  };
++
++  testScript =
++    ''
++      $machine->waitForUnit('multi-user.target');
++      $machine->waitForUnit('uwsgi.service');
++      $machine->waitForOpenPort(8000);
++      $machine->succeed('curl -v 127.0.0.1:8000 | grep "Hello World!"');
++    '';
++})
