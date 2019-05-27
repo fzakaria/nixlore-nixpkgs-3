@@ -1,39 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "d3rped" <d3rped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
-Date: Mon, 27 May 2019 22:13:32 +0000
-Message-ID: <61703.rc287888444@nixpkgs.nixlore.dev>
-In-Reply-To: <61703.rc287601575@nixpkgs.nixlore.dev>
-References: <61703@nixpkgs.nixlore.dev> <61703.rc287601575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: fixed missing python path
+Date: Mon, 27 May 2019 22:50:44 +0000
+Message-ID: <61653.rc287891393@nixpkgs.nixlore.dev>
+In-Reply-To: <61653.rc285800160@nixpkgs.nixlore.dev>
+References: <61653@nixpkgs.nixlore.dev> <61653.rc285800160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r287888444
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61653#discussion_r287891393
+X-GitHub-Login: d3rped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -67,6 +68,7 @@ let
->          ([ ]
->            ++ lib.optional (cfg.enableBrowserpass or false) (lib.getBin browserpass)
->            ++ lib.optional (cfg.enableBukubrow or false) bukubrow
-> +          ++ lib.optional (cfg.enableTridactylNative or false) tridactyl-native
+> diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+> @@ -44,6 +44,12 @@ mkDerivation rec {
+>      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+>    ];
+>  
+> +  postInstall = ''
+> +    for i in $out/bin/*; do
+> +      wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
 
-Usage with separate derivations for native and extension:
+I would like some feedback on whether I should keep it as it is or change it to use `buildPythonPath`.
+Also, once everything is done I should I [squash my commits](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches)?
 
-```nix
-{ pkgs }: {
-  nativePart = pkgs.tridactyl-native;
-  extensionPart = pkgs.tridactyl-extension;
-}
-```
-
-Usage with a single derivation using multiple outputs:
-```nix
-{ pkgs }: {
-  nativePart = pkgs.tridactyl.native; # Or pkgs.tridactyl because it's the default output
-  extensionPart = pkgs.tridactyl.extension;
-}
-```
-
-I don't see how the latter could be a problem, they really only differ by `s/-/.`.
+In any case, I really appreciate the amount of feedback I've gotten so far.  Thanks a lot!
