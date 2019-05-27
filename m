@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Support nested user chrootenv environments
-Date: Mon, 27 May 2019 18:26:28 +0000
-Message-ID: <61740.c496280989@nixpkgs.nixlore.dev>
-In-Reply-To: <61740@nixpkgs.nixlore.dev>
-References: <61740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lutris: init at 0.5.2.1
+Date: Mon, 27 May 2019 18:27:23 +0000
+Message-ID: <61742.c496281131@nixpkgs.nixlore.dev>
+In-Reply-To: <61742@nixpkgs.nixlore.dev>
+References: <61742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61740#issuecomment-496280989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742#issuecomment-496281131
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah darn, unfortunately https://github.com/NixOS/nixpkgs/pull/62091 introduced a conflict. It seems that that PR isn't needed anymore after this one, but I'm not so sure on that.
+Unfortunately https://github.com/NixOS/nixpkgs/pull/61740 can't be merged right away due to a conflict, so steam integration won't be working until then.
