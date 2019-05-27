@@ -1,24 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalapack: Increase individual test timeout to prevent hydra failures
-Date: Mon, 27 May 2019 20:27:34 +0000
-Message-ID: <62128.rc287876925@nixpkgs.nixlore.dev>
-In-Reply-To: <62128.patch.16c66f66aefc@nixpkgs.nixlore.dev>
-References: <62128@nixpkgs.nixlore.dev> <62128.patch.16c66f66aefc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tetra-gtk-theme: 201905 -> 201905r1
+Date: Mon, 27 May 2019 20:34:01 +0000
+Message-ID: <62132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62128#discussion_r287876925
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62132
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
-> @@ -30,6 +30,10 @@ stdenv.mkDerivation rec {
->        )
->    '';
->  
-> +  # Increase individual test timeout from 1500s to 10000s because hydra's builds
-> +  # sometimes fail due to this
-> +  checkFlagsArray = [ "ARGS=--timeout 10000" ];
+###### Motivation for this change
 
-The Hydra build timeout is 3600 s?
+- Rename to `adementary-theme`, following upstream (https://github.com/hrdwrrsk/adementary-theme/issues/29)
+- Update to version [201905r1](https://github.com/hrdwrrsk/adementary-theme/releases)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62132
+base-commit: ef7d4d306f0645a5abc6e60081b0980e5299c7f8
