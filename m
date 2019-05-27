@@ -1,15 +1,22 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tox-node: 0.0.7 -> 0.0.8
-Date: Mon, 27 May 2019 21:26:24 +0000
-Message-ID: <62114.merged.1558992384@nixpkgs.nixlore.dev>
-In-Reply-To: <62114@nixpkgs.nixlore.dev>
-References: <62114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/mime: disable fdatasync when building the XDG MIME database
+Date: Mon, 27 May 2019 21:35:38 +0000
+Message-ID: <62076.c496309432@nixpkgs.nixlore.dev>
+In-Reply-To: <62076@nixpkgs.nixlore.dev>
+References: <62076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62114
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62076#issuecomment-496309432
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0a6cca3f51e365e7f5b1f0a08933b4de9bd9332.
+Yeah, all HDDs here. Thanks folks!
+
+On Mon, 27 May 2019, at 11:45, Vladimír Čunát wrote:
+> Well, faster drive certainly helped, and I expect it will still make a noticeable difference after this PR :-) (say some SSD vs. 5400 rpm.)
+
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/62076?email_source=notifications&email_token=AAGASTN7FGYUOWYLCTAG6PTPXQT2TA5CNFSM4HPV5V5KYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGODWKLBRY#issuecomment-496283847>, or mute the thread <https://github.com/notifications/unsubscribe-auth/AAGASTJBVROEMTF374VPK3TPXQT2TANCNFSM4HPV5V5A>.
