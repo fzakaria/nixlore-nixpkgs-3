@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: extend PATH and LD_LIBRARY_PATH
-Date: Mon, 27 May 2019 15:56:04 +0000
-Message-ID: <62040.merged.1558972564@nixpkgs.nixlore.dev>
-In-Reply-To: <62040@nixpkgs.nixlore.dev>
-References: <62040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Don't set LD_LIBRARY_PATH for graphics drivers that don't need it.
+Date: Mon, 27 May 2019 16:15:38 +0000
+Message-ID: <61981.c496258476@nixpkgs.nixlore.dev>
+In-Reply-To: <61981@nixpkgs.nixlore.dev>
+References: <61981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61981#issuecomment-496258476
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a959b59e44d60567a0514436873fc91f9678b3.
+What is the problem with setting `LD_LIBRARY_PATH` for drivers that don't need it?
