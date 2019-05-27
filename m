@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lutris: init at 0.5.2.1
-Date: Mon, 27 May 2019 18:21:13 +0000
-Message-ID: <61742.merged.1558981273@nixpkgs.nixlore.dev>
-In-Reply-To: <61742@nixpkgs.nixlore.dev>
-References: <61742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Support nested user chrootenv environments
+Date: Mon, 27 May 2019 18:26:28 +0000
+Message-ID: <61740.c496280989@nixpkgs.nixlore.dev>
+In-Reply-To: <61740@nixpkgs.nixlore.dev>
+References: <61740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61740#issuecomment-496280989
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68cae99370b22db4b4fb62b6b3828496c4a37f9d.
+Ah darn, unfortunately https://github.com/NixOS/nixpkgs/pull/62091 introduced a conflict. It seems that that PR isn't needed anymore after this one, but I'm not so sure on that.
