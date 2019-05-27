@@ -1,15 +1,48 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcef: init at 51.0.2704.47-1414
-Date: Sat, 18 May 2019 18:21:02 +0000
-Message-ID: <15648.closed.1558203662@nixpkgs.nixlore.dev>
-In-Reply-To: <15648@nixpkgs.nixlore.dev>
-References: <15648@nixpkgs.nixlore.dev>
+Subject: Re: Error description for option conflicts
+Date: Mon, 27 May 2019 18:10:03 +0000
+Message-ID: <15747.c496278399@nixpkgs.nixlore.dev>
+In-Reply-To: <15747@nixpkgs.nixlore.dev>
+References: <15747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15648
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15747#issuecomment-496278399
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sometimes it even don't describe where the issue is, like:
+```
+error: The unique option `containers.target0.networking.hostName' is defined multiple times, in `<unknown-file>' and `<unknown-file>'.
+```
+I would consider `<unknown-file>` a bug since Nix should know where the conflict is.
+
+My code:
+
+configuration.nix
+```
+{ config, pkgs, ... }:
+
+let
+  target = import ../gvm-test-target-container/configuration.nix;
+in
+{
+...
+  containers = {
+    target0 = {
+      config = target;
+    };
+  };
+```
+../gvm-test-target-container/configuration.nix
+```
+{ config, lib, pkgs, ... }:
+
+{ boot.isContainer = true;
+  networking.hostName = mkDefault "foo";
+  networking.useDHCP = false;
+  networking.firewall.enable = false;
+...
+}
+```
