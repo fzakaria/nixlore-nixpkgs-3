@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tox-node: 0.0.7 -> 0.0.8
-Date: Mon, 27 May 2019 12:22:35 +0000
-Message-ID: <62114.r242250150@nixpkgs.nixlore.dev>
-In-Reply-To: <62114@nixpkgs.nixlore.dev>
-References: <62114@nixpkgs.nixlore.dev>
+Subject: Re: Control+letter doesn't work in terminal
+Date: Mon, 27 May 2019 12:27:10 +0000
+Message-ID: <62092.c496195942@nixpkgs.nixlore.dev>
+In-Reply-To: <62092@nixpkgs.nixlore.dev>
+References: <62092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62114#pullrequestreview-242250150
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62092#issuecomment-496195942
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg eval succeeded
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+I found that this is in fact something bash-specific. `fish` works just fine. Also, the problem is there even if I drop all bash-specific configuration from my `configuration.nix` file.
