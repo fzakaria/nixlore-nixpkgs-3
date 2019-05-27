@@ -1,25 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] genymotion: refactor src from requireFile to fetchurl
-Date: Mon, 27 May 2019 07:34:41 +0000
-Message-ID: <62109.rc287677033@nixpkgs.nixlore.dev>
-In-Reply-To: <62109.patch.4b46acd49882@nixpkgs.nixlore.dev>
-References: <62109@nixpkgs.nixlore.dev> <62109.patch.4b46acd49882@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2019 07:34:54 +0000
+Message-ID: <62109.rc287677105@nixpkgs.nixlore.dev>
+In-Reply-To: <62109.rc287663430@nixpkgs.nixlore.dev>
+References: <62109@nixpkgs.nixlore.dev> <62109.rc287663430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62109#discussion_r287677033
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62109#discussion_r287677105
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
-> @@ -10,10 +10,11 @@ let
->    libPath = "${stdenv.lib.makeLibraryPath packages}";
->  in
->  stdenv.mkDerivation rec {
-> -  name = "genymotion-${version}";
-> +  pname = "genymotion";
->    version = "2.8.0";
-> +  name = "${pname}-${version}";
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+>    name = "genymotion-${version}";
 
-youi dont need to specify `name`, it will be generated from pname and version.
+Thanks for the suggestion. I have applied this change.
