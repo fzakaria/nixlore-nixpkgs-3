@@ -1,35 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.streamz: Fix build
-Date: Mon, 27 May 2019 17:17:42 +0000
-Message-ID: <62126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.streamz: Fix build
+Date: Mon, 27 May 2019 17:17:43 +0000
+Message-ID: <62126.patch.9253e2883f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <62126@nixpkgs.nixlore.dev>
+References: <62126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62126/commits/9253e2883f8b95224f3b2ebd7424361f7bb6fb16
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Can't test tcp in the sandbox
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/streamz/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62126
-base-commit: 69796ba25de00a6699145a82c7ab42365d721a14
+diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
+index 87de719025dc..5360b951de26 100644
+--- a/pkgs/development/python-modules/streamz/default.nix
++++ b/pkgs/development/python-modules/streamz/default.nix
+@@ -31,7 +31,8 @@ buildPythonPackage rec {
+ 
+   # Disable test_tcp_async because fails on sandbox build
+   checkPhase = ''
+-    pytest --deselect=streamz/tests/test_sources.py::test_tcp_async
++    pytest --deselect=streamz/tests/test_sources.py::test_tcp_async \
++      --deselect=streamz/tests/test_sources.py::test_tcp
+   '';
+ 
+   meta = with lib; {
