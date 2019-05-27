@@ -1,34 +1,74 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abbaye-des-morts: init at 2.0.1
-Date: Mon, 27 May 2019 16:25:39 +0000
-Message-ID: <62124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abbaye-des-morts: init at 2.0.1
+Date: Mon, 27 May 2019 16:25:40 +0000
+Message-ID: <62124.patch.741f2d729a32@nixpkgs.nixlore.dev>
+In-Reply-To: <62124@nixpkgs.nixlore.dev>
+References: <62124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62124/commits/741f2d729a3263b191358b41eb89dd1c720990c8
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A fun game I discovered and wanted to play. Packaged it BTW.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/abbaye-des-morts/default.nix | 35 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/games/abbaye-des-morts/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62124
-base-commit: 57c3da07eb8524dd8ba9a000c2003f762af50bfa
+diff --git a/pkgs/games/abbaye-des-morts/default.nix b/pkgs/games/abbaye-des-morts/default.nix
+new file mode 100644
+index 000000000000..103b67e99edf
+--- /dev/null
++++ b/pkgs/games/abbaye-des-morts/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, SDL2, SDL2_image, SDL2_mixer }:
++
++stdenv.mkDerivation rec {
++  pname = "abbaye-des-morts";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "nevat";
++    repo = "abbayedesmorts-gpl";
++    rev = "v${version}";
++    sha256 = "1pwqf7r9bqb2p3xrw9i7y8pgr1401fy3mnnqpb1qkhmdl3gqi9hb";
++  };
++
++  buildInputs = [ SDL2 SDL2_image SDL2_mixer ];
++
++  makeFlags = [ "PREFIX=$(out)" "DESTDIR=" ];
++
++  preBuild = stdenv.lib.optionalString stdenv.cc.isClang
++    ''
++      substituteInPlace Makefile \
++        --replace -fpredictive-commoning ""
++    '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++    mkdir -p $out/share/applications
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://locomalito.com/abbaye_des_morts.php";
++    description = "A retro arcade video game";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.marius851000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b76d509ea1a..2cb8890f7501 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21167,6 +21167,8 @@ in
+ 
+   _90secondportraits = callPackage ../games/90secondportraits { love = love_0_10; };
+ 
++  abbaye-des-morts = callPackage ../games/abbaye-des-morts { };
++
+   adom = callPackage ../games/adom { };
+ 
+   airstrike = callPackage ../games/airstrike { };
