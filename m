@@ -1,13 +1,13 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docear: init at 1.2.0
-Date: Mon, 27 May 2019 01:40:58 +0000
-Message-ID: <61817.rc287626086@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2019 01:42:53 +0000
+Message-ID: <61817.rc287626262@nixpkgs.nixlore.dev>
 In-Reply-To: <61817.rc287621758@nixpkgs.nixlore.dev>
 References: <61817@nixpkgs.nixlore.dev> <61817.rc287621758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61817#discussion_r287626086
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61817#discussion_r287626262
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A unique solution to academic literature management";
 > +    homepage = http://www.docear.org/;
 
-Is this a new practice? Most URLs in nixpkgs are actually unquoted.
+Yes. Very new. Unquoted urls are going to eventually be deprecated. You don't *have* to quote it right now, but minimal effort now saves some time later when it has become deprecated.
