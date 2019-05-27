@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icu: 59 -> 64
-Date: Mon, 27 May 2019 16:31:58 +0000
-Message-ID: <60250.merged.1558974718@nixpkgs.nixlore.dev>
-In-Reply-To: <60250@nixpkgs.nixlore.dev>
-References: <60250@nixpkgs.nixlore.dev>
+Subject: Re: Android-Studio cannot GPG sign
+Date: Mon, 27 May 2019 20:26:06 +0000
+Message-ID: <60433.c496299623@nixpkgs.nixlore.dev>
+In-Reply-To: <60433@nixpkgs.nixlore.dev>
+References: <60433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60250
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60433#issuecomment-496299623
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dd12269b78a017a5075c89d1927fbf5f4b8bb4a9.
+As soon as #61839 hits `nixos-unstable` this should be fixed (I quickly verified it - just in case).
+
+Thanks for your report and feel free to reopen, if I missed something.
