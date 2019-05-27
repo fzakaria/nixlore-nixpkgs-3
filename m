@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: cleanup old apache2.2 syntax
-Date: Sun, 26 May 2019 20:36:04 +0000
-Message-ID: <60021.c496029615@nixpkgs.nixlore.dev>
-In-Reply-To: <60021@nixpkgs.nixlore.dev>
-References: <60021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.cupy: 5.2.0 -> 5.4.0
+Date: Mon, 27 May 2019 12:05:25 +0000
+Message-ID: <59651.c496189973@nixpkgs.nixlore.dev>
+In-Reply-To: <59651@nixpkgs.nixlore.dev>
+References: <59651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60021#issuecomment-496029615
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59651#issuecomment-496189973
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb Thanks. Nice to have a second set of eyes. I haven't gotten around to running my apache configs through this just to be sure... will soon hopefully.
+@c0bw3b it seems to build fine with the standard gcc (I only test compilation of the package).
