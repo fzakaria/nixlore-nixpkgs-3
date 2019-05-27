@@ -1,27 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] throttled: fix for Intel CPU throttling issues
-Date: Mon, 27 May 2019 12:53:34 +0000
-Message-ID: <62101.rc287779648@nixpkgs.nixlore.dev>
-In-Reply-To: <62101.patch.cf8457d3cc61@nixpkgs.nixlore.dev>
-References: <62101@nixpkgs.nixlore.dev> <62101.patch.cf8457d3cc61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srandrd: init at v0.6.0
+Date: Mon, 27 May 2019 13:04:48 +0000
+Message-ID: <62106.rc287783255@nixpkgs.nixlore.dev>
+In-Reply-To: <62106.patch.ea8de8bbcfec@nixpkgs.nixlore.dev>
+References: <62106@nixpkgs.nixlore.dev> <62106.patch.ea8de8bbcfec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62101#discussion_r287779648
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62106#discussion_r287783255
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/throttled/default.nix b/pkgs/tools/system/throttled/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/tools/X11/srandrd/default.nix b/pkgs/tools/X11/srandrd/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    dbus-python
-> +    pygobject3
-> +  ];
+> +    sha256 = "07r1ck2ijj30n19ylndgw75ly9k3815kj9inpxblfnjpwbbw6ic0";
+> +  };
+> +  buildInputs = [ libX11 libXrandr libXinerama ];
 > +
-> +  # The upstream unit both assumes the install location, and tries to run in a virtualenv 
-> +  patchPhase = ''sed -e 's|ExecStart=.*|ExecStart=${placeholder "out"}/bin/lenovo_fix.py|' -i systemd/lenovo_fix.service'';
+> +  makeFlags = "PREFIX=$(out)";
 > +
-> +  installPhase = ''
+> +  meta = {
+> +    homepage = https://github.com/jceb/srandrd;
 
-Add `runHook preInstall` at the beginning of the phase, and `runHook postInstall` at the end
+```suggestion
+    homepage = "https://github.com/jceb/srandrd";
+```
