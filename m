@@ -1,15 +1,15 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pin filesystem type on Google Compute Engine image to ext4
-Date: Mon, 27 May 2019 06:21:06 +0000
-Message-ID: <61860.c496092639@nixpkgs.nixlore.dev>
-In-Reply-To: <61860@nixpkgs.nixlore.dev>
-References: <61860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
+Date: Mon, 27 May 2019 06:36:26 +0000
+Message-ID: <61606.c496096341@nixpkgs.nixlore.dev>
+In-Reply-To: <61606@nixpkgs.nixlore.dev>
+References: <61606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61860#issuecomment-496092639
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#issuecomment-496096341
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil Sorry. The commit message is updated now.
+Ok not sure what to advise then, @FRidh should know better.
