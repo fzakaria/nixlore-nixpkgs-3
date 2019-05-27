@@ -1,27 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "M4444" <M4444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srandrd: init at v0.6.0
-Date: Mon, 27 May 2019 13:56:36 +0000
-Message-ID: <62106.rc287800470@nixpkgs.nixlore.dev>
-In-Reply-To: <62106.rc287783404@nixpkgs.nixlore.dev>
-References: <62106@nixpkgs.nixlore.dev> <62106.rc287783404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmatrix: init at 1.0
+Date: Mon, 27 May 2019 14:06:51 +0000
+Message-ID: <62107.c496224575@nixpkgs.nixlore.dev>
+In-Reply-To: <62107@nixpkgs.nixlore.dev>
+References: <62107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62106#discussion_r287800470
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62107#issuecomment-496224575
+X-GitHub-Login: M4444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/srandrd/default.nix b/pkgs/tools/X11/srandrd/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +  buildInputs = [ libX11 libXrandr libXinerama ];
-> +
-> +  makeFlags = "PREFIX=$(out)";
-> +
-> +  meta = {
-> +    homepage = https://github.com/jceb/srandrd;
-> +    description = "srandrd - simple randr daemon";
-
-Please make it capitalized.
+Ok. Is there a way to follow this somewhere and know when it's out so I know when to add the command to the project description?
