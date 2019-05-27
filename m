@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdal: 7.5.0 -> 7.6.0
-Date: Mon, 27 May 2019 11:14:56 +0000
-Message-ID: <61813.c496177009@nixpkgs.nixlore.dev>
-In-Reply-To: <61813@nixpkgs.nixlore.dev>
-References: <61813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: enable parallel builds
+Date: Mon, 27 May 2019 11:24:03 +0000
+Message-ID: <62022.merged.1558956243@nixpkgs.nixlore.dev>
+In-Reply-To: <62022@nixpkgs.nixlore.dev>
+References: <62022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61813#issuecomment-496177009
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62022
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.kerberos.heimdal
+Merged into staging as 71bc5e2d64b2e79f09dd65542aafd0596938b019.
