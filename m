@@ -1,52 +1,38 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "garry-cairns" <garry-cairns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaverwps-t6x: 1.6.3 -> 1.6.5
-Date: Mon, 27 May 2019 22:05:36 +0000
-Message-ID: <62134.patch.45e517b1009a@nixpkgs.nixlore.dev>
-In-Reply-To: <62134@nixpkgs.nixlore.dev>
-References: <62134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds Citrix workspace app package
+Date: Mon, 27 May 2019 22:21:36 +0000
+Message-ID: <62135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62134/commits/45e517b1009a3b52561856d754bb5685899ccec4
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62135
+X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/reaver-wps-t6x/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+Citrix workspace is replacing Citrix receiver as per
+https://docs.citrix.com/en-us/citrix-workspace-app.html
+Creates Citrix workspace package using the citrix-receiver package as a template.
+Built and used locally.
 
-diff --git a/pkgs/tools/networking/reaver-wps-t6x/default.nix b/pkgs/tools/networking/reaver-wps-t6x/default.nix
-index dd8347717319..2d239180a93d 100644
---- a/pkgs/tools/networking/reaver-wps-t6x/default.nix
-+++ b/pkgs/tools/networking/reaver-wps-t6x/default.nix
-@@ -1,25 +1,20 @@
- { stdenv, fetchFromGitHub, libpcap, pixiewps, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  version = "1.6.3";
--  name = "reaver-wps-t6x-${version}";
-+  pname = "reaver-wps-t6x";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "t6x";
-     repo = "reaver-wps-fork-t6x";
-     rev = "v${version}";
--    sha256 = "1bccwp67q1q0h5m38gqxn9imq5rb75jbmv7fjr2n38v10jcga2pb";
-+    sha256 = "03v5jyb4if74rpg0mcd8700snb120b6w2gnsa3aqdgj5676ic5dn";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ libpcap pixiewps ];
- 
--  preConfigure = "cd src";
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp reaver wash $out/bin/
--  '';
-+  sourceRoot = "source/src";
- 
-   meta = with stdenv.lib; {
-     description = "Online and offline brute force attack against WPS";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62135
+base-commit: b0a6cca3f51e365e7f5b1f0a08933b4de9bd9332
