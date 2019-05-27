@@ -1,15 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docear: init at 1.2.0
-Date: Mon, 27 May 2019 02:00:38 +0000
-Message-ID: <61817.c496053515@nixpkgs.nixlore.dev>
-In-Reply-To: <61817@nixpkgs.nixlore.dev>
-References: <61817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
+Date: Mon, 27 May 2019 04:41:17 +0000
+Message-ID: <61606.c496075020@nixpkgs.nixlore.dev>
+In-Reply-To: <61606@nixpkgs.nixlore.dev>
+References: <61606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61817#issuecomment-496053515
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#issuecomment-496075020
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse thanks for the review. I implemented most of your suggestions with exception of the point about stable urls. Unfortunately given the link above, the lack of a stable url for the most recent version seems deliberate.
+Unfortunately, a number of python packages hardcode `jsonshema~=2.6`. This can be fixed by adding `sed -i "s/jsonschema~=2.6/jsonschema/" requirements/base.txt` to `postPatch`. Should I do all of this in this pull request or make a new one for jsonschema?
