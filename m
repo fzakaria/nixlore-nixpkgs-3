@@ -1,32 +1,35 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tk: add missing headers for Darwin
-Date: Mon, 27 May 2019 17:16:13 +0000
-Message-ID: <62125.patch.8dc67829976b@nixpkgs.nixlore.dev>
-In-Reply-To: <62125@nixpkgs.nixlore.dev>
-References: <62125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.streamz: Fix build
+Date: Mon, 27 May 2019 17:17:42 +0000
+Message-ID: <62126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62125/commits/8dc67829976b94001454be4ac782f6b9130466c8
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62126
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tk/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Can't test tcp in the sandbox
 
-diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
-index 10b8bc7cd717..6e4640fabb7b 100644
---- a/pkgs/development/libraries/tk/generic.nix
-+++ b/pkgs/development/libraries/tk/generic.nix
-@@ -20,6 +20,9 @@ stdenv.mkDerivation {
-     ln -s $out/bin/wish* $out/bin/wish
-     cp ../{unix,generic}/*.h $out/include
-     ln -s $out/lib/libtk${tcl.release}.so $out/lib/libtk.so
-+  ''
-+  + stdenv.lib.optionalString (stdenv.isDarwin) ''
-+    cp ../macosx/*.h $out/include
-   '';
- 
-   configureFlags = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62126
+base-commit: 69796ba25de00a6699145a82c7ab42365d721a14
