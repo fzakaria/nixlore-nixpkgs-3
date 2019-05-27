@@ -1,61 +1,112 @@
 From: =?utf-8?q?Rauno_V=C3=A4li?= <rauno@oyenetwork.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pixiecore: added correct maintainer and fixed name attribute
-Date: Mon, 27 May 2019 11:35:53 +0000
-Message-ID: <62113.patch.6ec21ea3d4ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/pixiecore: fixed formatting and set seprate user for running service
+Date: Mon, 27 May 2019 11:35:54 +0000
+Message-ID: <62113.patch.e9b837d040fa@nixpkgs.nixlore.dev>
 In-Reply-To: <62113@nixpkgs.nixlore.dev>
 References: <62113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62113/commits/6ec21ea3d4ed2985fc686f99d43153793107c8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62113/commits/e9b837d040fab1c806c054b539d547b588a722a4
 X-GitHub-Login: RaunoVV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix             | 5 +++++
- pkgs/tools/networking/pixiecore/default.nix | 6 +++---
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ .../modules/services/networking/pixiecore.nix | 37 ++++++++-----------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c9dc8319301c..8f562e953294 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5707,4 +5707,9 @@
-     github = "zzamboni";
-     name = "Diego Zamboni";
+diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
+index 302de8af6fa1..a71f80c2c442 100644
+--- a/nixos/modules/services/networking/pixiecore.nix
++++ b/nixos/modules/services/networking/pixiecore.nix
+@@ -14,25 +14,21 @@ in
+ 
+     services.pixiecore = {
+ 
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = "Whether to run pixiecore netboot server.";
+-      };
++      enable = mkEnableOption "Pixiecore";
+ 
+-     debug = mkOption {
++      debug = mkOption {
+         type = types.bool;
+         default = false;
+         description = "Log more things that aren't directly related to booting a recognized client";
+       };
+ 
+-     logTimestamps = mkOption {
++      logTimestamps = mkOption {
+         type = types.bool;
+         default = true;
+         description = "Add a timestamp to each log line";
+       };
+ 
+-     dhcpNoBind = mkOption {
++      dhcpNoBind = mkOption {
+         type = types.bool;
+         default = false;
+         description = "Handle DHCP traffic without binding to the DHCP server port";
+@@ -62,19 +58,19 @@ in
+         description = "Kernel commandline arguments";
+       };
+ 
+-     listen = mkOption {
++      listen = mkOption {
+         type = types.string;
+         default = "0.0.0.0";
+         description = "IPv4 address to listen on";
+       };
+ 
+-     port = mkOption {
++      port = mkOption {
+         type = types.int;
+         default = 80;
+         description = "Port to listen on for HTTP";
+       };
+ 
+-     statusPort = mkOption {
++      statusPort = mkOption {
+         type = types.int;
+         default = 80;
+         description = "HTTP port for status information (can be the same as --port)";
+@@ -85,27 +81,26 @@ in
    };
-+  raunovv = {
-+    email = "rauno@oyenetwork.com";
-+    github = "raunovv";
-+    name = "Rauno Väli";
-+  };
- }
-diff --git a/pkgs/tools/networking/pixiecore/default.nix b/pkgs/tools/networking/pixiecore/default.nix
-index 195fc45b2e46..57f0cd7d515c 100644
---- a/pkgs/tools/networking/pixiecore/default.nix
-+++ b/pkgs/tools/networking/pixiecore/default.nix
-@@ -1,7 +1,8 @@
- { stdenv, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
  
- buildGoPackage rec {
--  name = "netboot-unstable-${version}";
-+  name = "${pname}-${version}";
-+  pname = "netboot";
-   version = "2019-02-14";
-   rev = "01f30467ac8e8f4e3a3c6b6a8642d62a04e97631";
+   config = mkIf cfg.enable {
+-#    users.users.pixiecore = {
+-#      isSystemUser = true;
+-#      group = "pixiecore";
+-#      home = "/var/cache/pixiecore";
+-#      createHome = true;
+-#    };
++    users.users.pixiecore = {
++      isSystemUser = true;
++      group = "pixiecore";
++      home = "/var/cache/pixiecore";
++      createHome = true;
++    };
  
-@@ -15,12 +16,11 @@ buildGoPackage rec {
+-#    users.groups.pixiecore = {};
++    users.groups.pixiecore = {};
  
-   goDeps = ./deps.nix;
+     systemd.services.pixiecore = {
+       description = "Netboot server";
+       after = [ "network.target"];
+       wants = [ "network.target"];
+       wantedBy = [ "multi-user.target"];
+-      preStart = ''
+-      '';
+       serviceConfig = {
+         Type="simple";
+         PIDFile="/run/pixiecore.pid";
+-        PermissionsStartOnly = true;
+         ExecStart  = "${pkgs.pixiecore}/bin/pixiecore boot ${cfg.kernel} ${cfg.initrd} ${optionalString (cfg.cmdLine != "") "--cmdline=\\\'${cfg.cmdLine}\\\'"} ${optionalString cfg.debug "--debug"} ${optionalString cfg.logTimestamps "--log-timestamps"} ${optionalString cfg.dhcpNoBind "--dhcp-no-bind"} ${optionalString (cfg.listen != "") "--listen-addr ${cfg.listen}"} ${optionalString (cfg.port != 0) "--port ${toString cfg.port}"} ${optionalString (cfg.statusPort!= 0) "--status-port ${toString cfg.statusPort}"}";
++        User = "pixiecore";
++        Group = "pixiecore";
+       };
+     };
  
--  # TODO: add metadata https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
-   meta = {
-     description = "A tool to manage network booting of machines";
-     homepage = "https://github.com/danderson/netboot/tree/master/pixiecore";
-     license =  stdenv.lib.licenses.asl20;
--    maintainers = [ "Rauno Väli rauno@oyenetwork.com" ];
-+    maintainers = with stdenv.lib.maintainers; [ raunovv ];
-     platforms = stdenv.lib.platforms.linux;
-   };
- }
