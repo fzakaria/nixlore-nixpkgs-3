@@ -1,10 +1,12 @@
-From: "Vizaxo" <Vizaxo@users.noreply.github.com>
+From: "Vizaxo" <viazxo@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/exwm: allow custom Emacs load script
-Date: Mon, 27 May 2019 01:40:27 +0000
-Message-ID: <62104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/exwm: allow custom Emacs load script
+Date: Mon, 27 May 2019 01:40:28 +0000
+Message-ID: <62104.patch.47aa44ba3768@nixpkgs.nixlore.dev>
+In-Reply-To: <62104@nixpkgs.nixlore.dev>
+References: <62104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62104/commits/47aa44ba3768267eba94c08dcbdd9502431bb018
 X-GitHub-Login: Vizaxo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Add config option services.xserver.windowManager.exwm.loadScript,
 which is passed to Emacs (as the -l option) to load after the user's init file.
-
-###### Motivation for this change
-This allows me to specify that `(exwm-enable)` should be run on the exwm Emacs instance, without putting it in my general Emacs config.
-
-###### Things done
-
-Tested on my NixOS box, both with default configuration (leaves everything as it currently is), and with example configuration (adding `(exwm-enable)`).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x]  NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/x11/window-managers/exwm.nix  | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62104
-base-commit: 8d219aa5787805886fe7115c39ec50734ca2357d
+diff --git a/nixos/modules/services/x11/window-managers/exwm.nix b/nixos/modules/services/x11/window-managers/exwm.nix
+index dc1d957c1709..88e13f4dbfb0 100644
+--- a/nixos/modules/services/x11/window-managers/exwm.nix
++++ b/nixos/modules/services/x11/window-managers/exwm.nix
+@@ -5,7 +5,7 @@ with lib;
+ let
+   cfg = config.services.xserver.windowManager.exwm;
+   loadScript = pkgs.writeText "emacs-exwm-load" ''
+-    (require 'exwm)
++    ${cfg.loadScript}
+     ${optionalString cfg.enableDefaultConfig ''
+       (require 'exwm-config)
+       (exwm-config-default)
+@@ -19,6 +19,18 @@ in
+   options = {
+     services.xserver.windowManager.exwm = {
+       enable = mkEnableOption "exwm";
++      loadScript = mkOption {
++        default = "(require 'exwm)";
++        example = literalExample ''
++          (require 'exwm)
++          (exwm-enable)
++        '';
++        description = ''
++          Emacs lisp code to be run after loading the user's init
++          file. If enableDefaultConfig is true, this will be run
++          before loading the default config.
++        '';
++      };
+       enableDefaultConfig = mkOption {
+         default = true;
+         type = lib.types.bool;
