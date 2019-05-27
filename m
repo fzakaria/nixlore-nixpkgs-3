@@ -1,18 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iso: error nixos-install with nur packages
-Date: Sun, 26 May 2019 19:55:54 +0000
-Message-ID: <53582.c496026834@nixpkgs.nixlore.dev>
-In-Reply-To: <53582@nixpkgs.nixlore.dev>
-References: <53582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Added some reasonable defaults to LIRC's module
+Date: Mon, 27 May 2019 08:01:36 +0000
+Message-ID: <53795.c496119055@nixpkgs.nixlore.dev>
+In-Reply-To: <53795@nixpkgs.nixlore.dev>
+References: <53795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53582#issuecomment-496026834
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53795#issuecomment-496119055
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK this is not a problem limited to NUR, but more the fetch functions during install in general (I think?)
-#42557
-https://github.com/NixOS/nix/issues/2497
-Not sure if there's a more official issue, though.
+Sorry I did not mean to revive this. This has been sitting without interest for a while. I'm closing it.
