@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: ytcc
-Date: Sun, 26 May 2019 23:55:42 +0000
-Message-ID: <60974.closed.1558914942@nixpkgs.nixlore.dev>
-In-Reply-To: <60974@nixpkgs.nixlore.dev>
-References: <60974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] foundationdb: add fdb 6.1 with cmake build
+Date: Mon, 27 May 2019 12:52:47 +0000
+Message-ID: <61009.c496202969@nixpkgs.nixlore.dev>
+In-Reply-To: <61009@nixpkgs.nixlore.dev>
+References: <61009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60974
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61009#issuecomment-496202969
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@thoughtpolice Hi! Is there any chance that 6.1.8 (official release) will be released here soon? Thanks!
