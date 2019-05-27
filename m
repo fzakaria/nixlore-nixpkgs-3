@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 3.4.0 -> 3.4.2
-Date: Mon, 27 May 2019 09:34:42 +0000
-Message-ID: <62066.merged.1558949682@nixpkgs.nixlore.dev>
-In-Reply-To: <62066@nixpkgs.nixlore.dev>
-References: <62066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: init at 19.5.24
+Date: Mon, 27 May 2019 09:35:59 +0000
+Message-ID: <62111.c496149328@nixpkgs.nixlore.dev>
+In-Reply-To: <62111@nixpkgs.nixlore.dev>
+References: <62111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62066
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62111#issuecomment-496149328
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b978c1daa276ba71ff3ae8b77f7b321ff3e88e85.
+@mmahut I think ofBorg skipped things due to the unfree licence, not the `dontBuild`
