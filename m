@@ -1,13 +1,13 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docear: init at 1.2.0
-Date: Mon, 27 May 2019 01:23:12 +0000
-Message-ID: <61817.rc287624500@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2019 01:26:19 +0000
+Message-ID: <61817.rc287624767@nixpkgs.nixlore.dev>
 In-Reply-To: <61817.rc287622118@nixpkgs.nixlore.dev>
 References: <61817@nixpkgs.nixlore.dev> <61817.rc287622118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61817#discussion_r287624500
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61817#discussion_r287624767
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "http://docear.org/downloads/docear_linux.tar.gz";
 
-Yes, but unfortunately, as mentioned in the commit message and the website, stable urls are only available for older versions.
+@unode I would suggest filing an issue upstream. Hopefully they will be receptive so we can avoid breakage.
