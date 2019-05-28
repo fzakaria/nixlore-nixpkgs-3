@@ -1,42 +1,58 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Enables systemd-boot for ARM + fixes meson cpu families
-Date: Tue, 28 May 2019 22:47:59 +0000
-Message-ID: <62178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] meson: fix cpu_family for aarch64
+Date: Tue, 28 May 2019 22:48:00 +0000
+Message-ID: <62178.patch.858076ef564b@nixpkgs.nixlore.dev>
+In-Reply-To: <62178@nixpkgs.nixlore.dev>
+References: <62178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62178/commits/858076ef564bf00ce3fd36543c094895273ecb30
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #61847 for the original PR.
-
-Targeting `staging` because the change to `meson` anyway causes a big rebuild to happen. (I had misled myself in believing that crossFile wouldn't be changed for non-cross, but its value change, thus the environment variable changes too.)
-
-* * *
-
-Note about `cpu_family`:
-
-This adds a lookup table to map between meson cpu families and our cpu names.
+As documented, it should be `aarch64` for AArch64.
 
  * https://mesonbuild.com/Reference-tables.html#cpu-families
 
-###### Things done
+```
+ $ nix eval '((import <nixpkgs> {}).pkgsCross.aarch64-multiplatform.stdenv.targetPlatform.parsed.cpu.family)'
+"arm"
+```
 
-- ☑️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ☑️ NixOS
-   - 🔲 other Linux distributions
-- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- 🔲 Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- 🔲 Tested execution of all binary files (usually in `./result/bin/`)
-- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ☑️ Assured whether relevant documentation is up to date
-- ☑️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The lookup table will ensure that, at any point, meson does not pick the
+wrong family.
 ---
+ .../tools/build-managers/meson/default.nix           | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62178
-base-commit: c441858b48351da0e7c798c66842c1cc37e795f0
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 92a0ae3eb85b..3ae7df0ed82a 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,5 +1,15 @@
+ { lib, python3Packages, stdenv, writeTextDir, substituteAll, targetPackages }:
+ 
++let
++  # See https://mesonbuild.com/Reference-tables.html#cpu-families
++  cpuFamilies = {
++    "aarch64" = "aarch64";
++    "armv6l"  = "arm";
++    "armv7l"  = "arm";
++    "i686"    = "x86";
++    "x86_64"  = "x86_64";
++  };
++in
+ python3Packages.buildPythonApplication rec {
+   version = "0.49.2";
+   pname = "meson";
+@@ -68,7 +78,7 @@ python3Packages.buildPythonApplication rec {
+ 
+     [host_machine]
+     system = '${targetPackages.stdenv.targetPlatform.parsed.kernel.name}'
+-    cpu_family = '${targetPackages.stdenv.targetPlatform.parsed.cpu.family}'
++    cpu_family = '${cpuFamilies.${targetPackages.stdenv.targetPlatform.parsed.cpu.name}}'
+     cpu = '${targetPackages.stdenv.targetPlatform.parsed.cpu.name}'
+     endian = ${if targetPackages.stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
+   '';
