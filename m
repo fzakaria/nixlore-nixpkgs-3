@@ -1,15 +1,23 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant: Problems connecting to WPA enterprise networks with v2.7
-Date: Mon, 20 May 2019 19:47:50 +0000
-Message-ID: <56955.c494125568@nixpkgs.nixlore.dev>
-In-Reply-To: <56955@nixpkgs.nixlore.dev>
-References: <56955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
+Date: Tue, 28 May 2019 12:55:20 +0000
+Message-ID: <56933.rc288088057@nixpkgs.nixlore.dev>
+In-Reply-To: <56933.patch.e7ed305016c3@nixpkgs.nixlore.dev>
+References: <56933@nixpkgs.nixlore.dev> <56933.patch.e7ed305016c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56955#issuecomment-494125568
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#discussion_r288088057
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on wpa_supplicant 2.8 now and I don't see the original issue anymore, I've removed the patch and the enterprise wifi is working
+> diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchurl, perlPackages }:
+> +perlPackages.buildPerlPackage rec {
+> +  name = "shelldap-${version}";
+> +  version = "1.4.0";
+> +  src = fetchurl {
+
+We have ```fetchFromBitBucket```
