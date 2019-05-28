@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/96] Staging next
-Date: Tue, 28 May 2019 16:50:22 +0000
-Message-ID: <61657.c496598447@nixpkgs.nixlore.dev>
-In-Reply-To: <61657@nixpkgs.nixlore.dev>
-References: <61657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: fixed missing python path
+Date: Tue, 28 May 2019 16:53:57 +0000
+Message-ID: <61653.c496599788@nixpkgs.nixlore.dev>
+In-Reply-To: <61653@nixpkgs.nixlore.dev>
+References: <61653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657#issuecomment-496598447
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61653#issuecomment-496599788
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I intend to merge this later tonight. Darwin on Hydra is quite unreliable.
+@d3rped I feel doing it like this is fine, I just wanted to know why someone couldn't do that.
+
+If you squash your commits we should be able to merge this.
+Also is this broken like this on 19.03?
