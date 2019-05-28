@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cadvisor: expose interval options
-Date: Tue, 28 May 2019 13:22:44 +0000
-Message-ID: <62071.c496514153@nixpkgs.nixlore.dev>
-In-Reply-To: <62071@nixpkgs.nixlore.dev>
-References: <62071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/syncthing: run init only if a devices or folders are set
+Date: Tue, 28 May 2019 13:48:12 +0000
+Message-ID: <62157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62071#issuecomment-496514153
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62157
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be rather easy to implement, but I don't mind this PR either
+###### Motivation for this change
+All Folders/Devices which got added through the webinterface got removed. This fixes that issue
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62157
+base-commit: 999b31a6dd01417a1715c69cc55ee6223cf03d1b
