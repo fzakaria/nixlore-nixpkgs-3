@@ -1,36 +1,40 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mlmmj: add more list headers
-Date: Tue, 28 May 2019 14:49:04 +0000
-Message-ID: <62160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mlmmj: add more list headers
+Date: Tue, 28 May 2019 14:49:05 +0000
+Message-ID: <62160.patch.fb70476caf35@nixpkgs.nixlore.dev>
+In-Reply-To: <62160@nixpkgs.nixlore.dev>
+References: <62160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62160/commits/fb70476caf35eb849a2295a2b24088f73379c345
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 since we already add a couple of default headers, it makes sense to have
 a sensible default and add the unsubscribe header and friends
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/mlmmj.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62160
-base-commit: 444f22ca892a873f76acd88d5d55bdc24ed08757
+diff --git a/nixos/modules/services/mail/mlmmj.nix b/nixos/modules/services/mail/mlmmj.nix
+index 11565bc02f89..67db8613d281 100644
+--- a/nixos/modules/services/mail/mlmmj.nix
++++ b/nixos/modules/services/mail/mlmmj.nix
+@@ -16,7 +16,14 @@ let
+   alias = domain: list: "${list}: \"|${pkgs.mlmmj}/bin/mlmmj-receive -L ${listDir domain list}/\"";
+   subjectPrefix = list: "[${list}]";
+   listAddress = domain: list: "${list}@${domain}";
+-  customHeaders = domain: list: [ "List-Id: ${list}" "Reply-To: ${list}@${domain}" ];
++  customHeaders = domain: list: [
++    "List-Id: ${list}"
++    "Reply-To: ${list}@${domain}"
++    "List-Post: <mailto:${list}@${domain}>"
++    "List-Help: <mailto:${list}+help@${domain}>"
++    "List-Subscribe: <mailto:${list}+subscribe@${domain}>"
++    "List-Unsubscribe: <mailto:${list}+unsubscribe@${domain}>"
++  ];
+   footer = domain: list: "To unsubscribe send a mail to ${list}+unsubscribe@${domain}";
+   createList = d: l:
+     let ctlDir = listCtl d l; in
