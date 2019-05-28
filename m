@@ -1,32 +1,19 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halide: fix to llvm6
-Date: Tue, 28 May 2019 12:35:24 +0000
-Message-ID: <62154.patch.ea60fc9a7730@nixpkgs.nixlore.dev>
-In-Reply-To: <62154@nixpkgs.nixlore.dev>
-References: <62154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.16.0 -> 1.18.0
+Date: Tue, 28 May 2019 12:37:53 +0000
+Message-ID: <62127.r242638316@nixpkgs.nixlore.dev>
+In-Reply-To: <62127@nixpkgs.nixlore.dev>
+References: <62127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62154/commits/ea60fc9a7730e88cb1c8b42741db46533e7b7203
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62127#pullrequestreview-242638316
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build with llvm7
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 858b634681ce..195193f4bd2a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3527,7 +3527,7 @@ in
- 
-   halibut = callPackage ../tools/typesetting/halibut { };
- 
--  halide = callPackage ../development/compilers/halide { };
-+  halide = callPackage ../development/compilers/halide { llvmPackages=llvmPackages_6; };
- 
-   ham = pkgs.perlPackages.ham;
- 
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
