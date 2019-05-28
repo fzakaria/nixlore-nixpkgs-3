@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xv: 0.1.0 -> 0.1.1
-Date: Tue, 28 May 2019 06:40:16 +0000
-Message-ID: <62138.r242471243@nixpkgs.nixlore.dev>
-In-Reply-To: <62138@nixpkgs.nixlore.dev>
-References: <62138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaverwps-t6x: 1.6.3 -> 1.6.5
+Date: Tue, 28 May 2019 06:46:51 +0000
+Message-ID: <62134.r242473340@nixpkgs.nixlore.dev>
+In-Reply-To: <62134@nixpkgs.nixlore.dev>
+References: <62134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62138#pullrequestreview-242471243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62134#pullrequestreview-242473340
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
