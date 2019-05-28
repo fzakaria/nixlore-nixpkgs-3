@@ -1,33 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dynd: Fix build
-Date: Tue, 28 May 2019 18:47:03 +0000
-Message-ID: <62166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dynd: Fix build
+Date: Tue, 28 May 2019 18:47:04 +0000
+Message-ID: <62166.patch.91d18c0f4b45@nixpkgs.nixlore.dev>
+In-Reply-To: <62166@nixpkgs.nixlore.dev>
+References: <62166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62166/commits/91d18c0f4b4510e041193f2b09246ae5cd76861a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @teh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/dynd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62166
-base-commit: 3edeb5ccd237b769277fe7cce31fb38aea5940fc
+diff --git a/pkgs/development/python-modules/dynd/default.nix b/pkgs/development/python-modules/dynd/default.nix
+index 8d8fbf7a7cef..337763afbd46 100644
+--- a/pkgs/development/python-modules/dynd/default.nix
++++ b/pkgs/development/python-modules/dynd/default.nix
+@@ -30,7 +30,8 @@ buildPythonPackage rec {
+   # Python 3 works but has a broken import test that I couldn't
+   # figure out.
+   doCheck = !isPy3k;
+-  buildInputs = [ pkgs.cmake pkgs.libdynd.dev cython ];
++  nativeBuildInputs = [ pkgs.cmake ];
++  buildInputs = [ pkgs.libdynd.dev cython ];
+   propagatedBuildInputs = [ numpy pkgs.libdynd ];
+ 
+   meta = with stdenv.lib; {
