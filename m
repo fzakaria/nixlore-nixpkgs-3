@@ -1,76 +1,63 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.portalocker: init at 1.4.0
-Date: Tue, 28 May 2019 18:31:47 +0000
-Message-ID: <62163.patch.866026db1e37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python.pkgs.applicationinsights: init at 0.11.9
+Date: Tue, 28 May 2019 18:31:48 +0000
+Message-ID: <62163.patch.81693c5675d5@nixpkgs.nixlore.dev>
 In-Reply-To: <62163@nixpkgs.nixlore.dev>
 References: <62163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62163/commits/866026db1e3752857506f2bc829403a5ed2e791c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62163/commits/81693c5675d530dfdc53275ce6c3a52ccac6de0e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/portalocker/default.nix    | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/portalocker/default.nix
+ .../applicationinsights/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/applicationinsights/default.nix
 
-diff --git a/pkgs/development/python-modules/portalocker/default.nix b/pkgs/development/python-modules/portalocker/default.nix
+diff --git a/pkgs/development/python-modules/applicationinsights/default.nix b/pkgs/development/python-modules/applicationinsights/default.nix
 new file mode 100644
-index 000000000000..c9f44dbccebc
+index 000000000000..10f66b24d14f
 --- /dev/null
-+++ b/pkgs/development/python-modules/portalocker/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/applicationinsights/default.nix
+@@ -0,0 +1,24 @@
 +{ buildPythonPackage
-+, fetchPypi
 +, lib
-+, sphinx
-+, flake8
-+, pytest
-+, pytestcov
-+, pytest-flakes
-+, pytestpep8
++, fetchPypi
++, portalocker
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.4.0";
-+  pname = "portalocker";
++  version = "0.11.9";
++  pname = "applicationinsights";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0gwjnalfwl1mb9a04m9h3hrds75xmc9na666aiz2cgz0m545dcrz";
++    sha256 = "1hyjdv6xnswgqvip8y164piwfach9hjkbp7vc2qzhd7amjpim89h";
 +  };
 +
-+  checkInputs = [
-+    sphinx
-+    flake8
-+    pytest
-+    pytestcov
-+    pytest-flakes
-+    pytestpep8
-+  ];
++  propagatedBuildInputs = [ portalocker ];
 +
 +  meta = with lib; {
-+    description = "A library to provide an easy API to file locking";
-+    homepage = https://github.com/WoLpH/portalocker;
-+    license = licenses.psfl;
++    description = "This project extends the Application Insights API surface to support Python";
++    homepage = https://github.com/Microsoft/ApplicationInsights-Python;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
-+    platforms = platforms.unix; # Windows has a dependency on pypiwin32
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e7c1a54799b..d6ad466fb5a7 100644
+index d6ad466fb5a7..154995263522 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1611,6 +1611,8 @@ in {
+@@ -1068,6 +1068,8 @@ in {
  
-   parsy = callPackage ../development/python-modules/parsy { };
+   application = callPackage ../development/python-modules/application { };
  
-+  portalocker = callPackage ../development/python-modules/portalocker { };
++  applicationinsights = callPackage ../development/python-modules/applicationinsights { };
 +
-   portpicker = callPackage ../development/python-modules/portpicker { };
+   appnope = callPackage ../development/python-modules/appnope { };
  
-   pkginfo = callPackage ../development/python-modules/pkginfo { };
+   approvaltests = callPackage ../development/python-modules/approvaltests { };
