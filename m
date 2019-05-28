@@ -1,17 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: Use upstream desktop entry
-Date: Mon, 27 May 2019 23:14:42 +0000
-Message-ID: <60499.c496319013@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2019 00:50:03 +0000
+Message-ID: <60499.c496327991@nixpkgs.nixlore.dev>
 In-Reply-To: <60499@nixpkgs.nixlore.dev>
 References: <60499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60499#issuecomment-496319013
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60499#issuecomment-496327991
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil: Note that this [breaks the build](https://hydra.nixos.org/build/94108652) because the [$out/share/applications](https://github.com/NixOS/nixpkgs/blob/b0a6cca3f51e365e7f5b1f0a08933b4de9bd9332/pkgs/applications/networking/browsers/chromium/default.nix#L109) already exists in the wrapper.
+Thanks for the notice, fixed in https://github.com/NixOS/nixpkgs/commit/99b68ffbb0b473b87c8b658df761f7c8bf97ea4e
 
-Besides, did anyone test whether this properly works with the default applications semantic, especially for new installs (eg. see https://github.com/NixOS/nixpkgs/issues/4370)? IIRC the desktop entry wasn't properly recognized (eg. without the wrapper) if it is behind a symlink.
+#4370 is no problem because the upstream desktop file doesn't use an absolute path for the executable. Testing it myself it worked just fine, no symlink problems.
