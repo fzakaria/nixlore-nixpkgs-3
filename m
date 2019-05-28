@@ -1,56 +1,33 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Tue, 28 May 2019 12:20:15 +0000
-Message-ID: <62153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] avahi: set AVAHI_SERVICE_DIR to well-known location
+Date: Tue, 28 May 2019 12:20:16 +0000
+Message-ID: <62153.patch.c260e9e39935@nixpkgs.nixlore.dev>
+In-Reply-To: <62153@nixpkgs.nixlore.dev>
+References: <62153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153/commits/c260e9e399351d266121fbf818387b1c5f53ccc5
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-opened PR against staging, includes changes proposed in #61945.
-
-###### Motivation for this change
-Before this PR avahi used to look for service definitions in `etc/avahi/services` in its store path.
-First this leads to the situation mentioned in #60939 and it also makes adding custom services quite user-unfriendly, because they would have to be added to the build output of avahi.
-
-###### Things done
-
-##### Package:
-For the build `AVAHI_SERVICE_DIR` is now set to `/etc/avahi/services`.
-
-##### Module:
-Types are now specified for all options.
-The fixed uid and gid for the avahi user have been removed
-and the avahi user is now in the avahi group.
-The the generic opening of the firewall for UDP port 5353 is
-now optional, but still defaults to true.
-
-The option `extraServiceFiles` was added to specify avahi
-service definitions, which are then placed in `/etc/avahi/services`.
-
-##### Manual:
-Added a section mentioning the changes for avahi.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Avahi now uses `/etc/avahi/services` instead of its
+store path to look for files with service definitions.
 ---
-#### fixes #60939
+ pkgs/development/libraries/avahi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-/cc @Infinisil
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62153
-base-commit: ee86a325dd067df0da827c2044e8f6e39ffbfed6
+diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+index f276d0bf12ee..b7f682990afb 100644
+--- a/pkgs/development/libraries/avahi/default.nix
++++ b/pkgs/development/libraries/avahi/default.nix
+@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+     # autoipd won't build on darwin
+     ++ stdenv.lib.optional stdenv.isDarwin "--disable-autoipd";
+ 
++  NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
++
+   preBuild = stdenv.lib.optionalString stdenv.isDarwin ''
+     sed -i '20 i\
+     #define __APPLE_USE_RFC_2292' \
