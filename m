@@ -1,21 +1,41 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
-Date: Tue, 28 May 2019 23:40:58 +0000
-Message-ID: <62177.c496729491@nixpkgs.nixlore.dev>
-In-Reply-To: <62177@nixpkgs.nixlore.dev>
-References: <62177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kvantum: init at 0.11.1
+Date: Tue, 28 May 2019 23:47:48 +0000
+Message-ID: <62179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-496729491
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62179
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why did you remove addOpenGLRunpath from libglvnd? Looks like an accident to me.
+###### Motivation for this change
 
-Sorry i should have commented on that. But leaving it here leads to an infinite recursion because libglvnd -> addOpenGLRunpath -> mesa -> libglvnd. I am pretty sure it is unnecessary because it does not link against libGL or libEGL at all. It is the library used to detect which driver vendor you will need.
+Add [`kvantum`](https://github.com/tsujan/Kvantum/tree/master/Kvantum) to nixpkgs.
 
-> Sorry, quick high-level question. I just realized, will this only work for non-NixOS Linux users without extra setup, due to the X11 nature of libGLX_mesa.so? Maybe I'm missing something, but I didn't see any documentation telling macOS users to install XQuartz when they install nix.
+> Kvantum (by Pedram Pourang, a.k.a. Tsu Jan tsujan2000@gmail.com) is an SVG-based theme engine for Qt, tuned to KDE and LXQt, with an emphasis on elegance, usability and practicality. Its homepage is https://github.com/tsujan/Kvantum.
+>
+> Kvantum has a default dark theme, which is inspired by the default theme of Enlightenment. Creation of realistic themes like that for KDE was my first reason to make Kvantum but it goes far beyond its default theme: you could make themes with very different looks and feels for it, whether they be photorealistic or cartoonish, 3D or flat, embellished or minimalistic, or something in between, and Kvantum will let you control almost every aspect of Qt widgets.
+>
+> Kvantum also comes with extra themes that are installed as root with Qt5 installation and can be selected and activated by using Kvantum Manager.
 
-Yeah swrast utilizes the xlib API to do rendering (see [1.4 What's the difference between "Stand-Alone" Mesa and the DRI drivers](https://www.mesa3d.org/faq.html#part1) for a better explanation). This will only work on X11 systems. AFAICT you can't use swrast with XQuartz at all. This really isn't a problem on macOS because we can provide OpenGL.framework which contains Apple's proprietary libGL driver.  Luckily, it supports all Apple hardware, and we don't have to mess with libglvnd at all. This will all become a huge problem though if apple ever decides to remove opengl support from macOS! I don't think even Apple would do that though.
+![Default](https://user-images.githubusercontent.com/1217934/58519384-afb6b480-8189-11e9-8337-64a4fc52eef7.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62179
+base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
