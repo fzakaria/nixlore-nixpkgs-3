@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Tue, 28 May 2019 02:59:23 +0000
-Message-ID: <62137.r242427494@nixpkgs.nixlore.dev>
-In-Reply-To: <62137@nixpkgs.nixlore.dev>
-References: <62137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genymotion: refactor src from requireFile to fetchurl
+Date: Tue, 28 May 2019 03:15:30 +0000
+Message-ID: <62109.rc287917055@nixpkgs.nixlore.dev>
+In-Reply-To: <62109.rc287902607@nixpkgs.nixlore.dev>
+References: <62109@nixpkgs.nixlore.dev> <62109.rc287902607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#pullrequestreview-242427494
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62109#discussion_r287917055
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
+> @@ -10,10 +10,10 @@ let
+> [...]
+>  in
+>  stdenv.mkDerivation rec {
+> -  name = "genymotion-${version}";
+> +  pname = "genymotion";
+>    version = "2.8.0";
+>    src = requireFile {
+> -    url = https://www.genymotion.com/download/;
+> +    url = "https://dl.genymotion.com/release/genymotion-${version}/genymotion-${version}-linux_x64.bin";
 
-A few small things I noticed on a quick first pass.
+Good looking out. That's embarrassing.
