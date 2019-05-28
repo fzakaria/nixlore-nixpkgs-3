@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaverwps-t6x: 1.6.3 -> 1.6.5
-Date: Tue, 28 May 2019 16:24:56 +0000
-Message-ID: <62134.merged.1559060696@nixpkgs.nixlore.dev>
-In-Reply-To: <62134@nixpkgs.nixlore.dev>
-References: <62134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gtk-doc: 1.30 -> 1.29
+Date: Tue, 28 May 2019 16:38:51 +0000
+Message-ID: <62079.c496594329@nixpkgs.nixlore.dev>
+In-Reply-To: <62079@nixpkgs.nixlore.dev>
+References: <62079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62134
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62079#issuecomment-496594329
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3edeb5ccd237b769277fe7cce31fb38aea5940fc.
+After looking at how `libical` uses `gtkdoc-fixxref` I don't think it's the correct paths it expects.
+Locally I was able to make a patch to fix it, too late now though :smile:
+So I don't think it was completely related to the `gtk-doc` bump, probably was bound to break.
+
+Additionally `libpsl` docs were already broken because they weren't even installed.
