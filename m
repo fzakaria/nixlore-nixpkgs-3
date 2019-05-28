@@ -1,29 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Support nested user chrootenv environments
-Date: Tue, 28 May 2019 07:57:18 +0000
-Message-ID: <61740.c496407259@nixpkgs.nixlore.dev>
-In-Reply-To: <61740@nixpkgs.nixlore.dev>
-References: <61740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
+Date: Tue, 28 May 2019 08:01:15 +0000
+Message-ID: <61703.rc287974549@nixpkgs.nixlore.dev>
+In-Reply-To: <61703.rc287601575@nixpkgs.nixlore.dev>
+References: <61703@nixpkgs.nixlore.dev> <61703.rc287601575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61740#issuecomment-496407259
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r287974549
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, wanted to review this one later as maybe we should just switch.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -67,6 +68,7 @@ let
+>          ([ ]
+>            ++ lib.optional (cfg.enableBrowserpass or false) (lib.getBin browserpass)
+>            ++ lib.optional (cfg.enableBukubrow or false) bukubrow
+> +          ++ lib.optional (cfg.enableTridactylNative or false) tridactyl-native
 
-re allocations: learnt about `g_autofree` and related GCC attributes while working in this, was pleasantly surprised.
-
-On May 28, 2019 10:54:20 AM GMT+03:00, Yegor Timoshenko <notifications@github.com> wrote:
->Also see https://github.com/NixOS/nixpkgs/pull/55973, which replaces
->chrootenv entirely with bubblewrap.
->
->--
->You are receiving this because you authored the thread.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/61740#issuecomment-496406308
-
---
-Nikolay.
+Yes, but shouldn't `extensionPart` be the default? When I install `tridactyl`, I expect to be installing the plugin. I'd be surprised if it (only) installed the native messenger by default.
