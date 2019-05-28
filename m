@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Example for services.syncthing.declarative.devices is incorrect
-Date: Tue, 28 May 2019 22:12:16 +0000
-Message-ID: <62074.closed.1559081536@nixpkgs.nixlore.dev>
-In-Reply-To: <62074@nixpkgs.nixlore.dev>
-References: <62074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
+Date: Tue, 28 May 2019 22:16:17 +0000
+Message-ID: <62177.c496710537@nixpkgs.nixlore.dev>
+In-Reply-To: <62177@nixpkgs.nixlore.dev>
+References: <62177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62074
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-496710537
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why did you remove addOpenGLRunpath from libglvnd? Looks like an accident to me.
