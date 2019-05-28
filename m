@@ -1,34 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Tue, 28 May 2019 22:11:19 +0000
-Message-ID: <61923.rc288322993@nixpkgs.nixlore.dev>
-In-Reply-To: <61923.patch.7145cf224c3e@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev> <61923.patch.7145cf224c3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticmq-server-bin: init at 0.14.6
+Date: Tue, 28 May 2019 22:11:32 +0000
+Message-ID: <61734.merged.1559081492@nixpkgs.nixlore.dev>
+In-Reply-To: <61734@nixpkgs.nixlore.dev>
+References: <61734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r288322993
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61734
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -277,7 +278,40 @@ in
-> [...]
->    config = mkIf cfg.enable {
-> -    services.postgresql.enable = mkIf usePostgresql (mkDefault true);
-> +    services.postgresql = optionalAttrs (usePostgresql && cfg.database.createDatabase) {
-> +      enable = mkDefault true;
-> +
-> +      ensureDatabases = [ cfg.database.name ];
-> +      ensureUsers = [
-> +        { name = cfg.database.user;
-
-Please add:
-```
-assertions = [
-  { assertion = cfg.database.createLocally -> cfg.database.user = cfg.user;
-    message = "services.gitea.database.user must match services.gitea.user if the database is to be automatically provisioned";
-  }
-];
-```
+Merged into master as d8aee48e778a7d63d3782d389d4c67ba4a9187fb.
