@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.cupy: 5.2.0 -> 5.4.0
-Date: Mon, 27 May 2019 13:20:35 +0000
-Message-ID: <59651.merged.1558963235@nixpkgs.nixlore.dev>
-In-Reply-To: <59651@nixpkgs.nixlore.dev>
-References: <59651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add options for declarative device/folder config
+Date: Tue, 28 May 2019 13:26:53 +0000
+Message-ID: <59985.c496515776@nixpkgs.nixlore.dev>
+In-Reply-To: <59985@nixpkgs.nixlore.dev>
+References: <59985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59651
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59985#issuecomment-496515776
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 131b8b9b8b5272fa3c5efafdff38f281d56d22d1.
+A recent syncthing change (I'm assuming this one) made it so that config changes made in the web interface (e.g. adding a device) don't persist across reboots. Is that intended behavior now that declarative config is possible, or should I open an issue?
