@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: Allow passing packages to add to PATH
-Date: Tue, 28 May 2019 06:34:01 +0000
-Message-ID: <61999.c496383552@nixpkgs.nixlore.dev>
-In-Reply-To: <61999@nixpkgs.nixlore.dev>
-References: <61999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e2fsprogs: 1.45.0 -> 1.45.1
+Date: Tue, 28 May 2019 06:55:26 +0000
+Message-ID: <61643.merged.1559026526@nixpkgs.nixlore.dev>
+In-Reply-To: <61643@nixpkgs.nixlore.dev>
+References: <61643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61999#issuecomment-496383552
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61643
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doing so you wouldn't need `extraPackages` anymore as you could just `--prefix PATH`. Could you update the PR ?
+Merged into staging as deadc1473378e2db0f709ab37e14733fe4c705ec.
