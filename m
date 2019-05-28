@@ -1,23 +1,27 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gitstatus: init at 20190506
-Date: Tue, 28 May 2019 15:57:33 +0000
-Message-ID: <61116.rc288179647@nixpkgs.nixlore.dev>
-In-Reply-To: <61116.rc288167789@nixpkgs.nixlore.dev>
-References: <61116@nixpkgs.nixlore.dev> <61116.rc288167789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: support for adding plugins
+Date: Tue, 28 May 2019 18:28:18 +0000
+Message-ID: <61385.rc288242784@nixpkgs.nixlore.dev>
+In-Reply-To: <61385.rc283604478@nixpkgs.nixlore.dev>
+References: <61385@nixpkgs.nixlore.dev> <61385.rc283604478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61116#discussion_r288179647
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61385#discussion_r288242784
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-> @@ -0,0 +1,30 @@
-> +{callPackage, stdenv, fetchFromGitHub, ...}:
+> diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+> @@ -2,34 +2,61 @@
+> [...]
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "gitstatus";
-> +  version = "20190506";
+> +    passthru = super.passthru // {
+> +      withPlugins = morePlugins: withPlugins (morePlugins ++ plugins);
+> +    };
+> +  });
+> +
+> +  package = stdenv.mkDerivation rec {
+> +    name = "kakoune-${version}";
 
-@nlewo done
+done
