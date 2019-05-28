@@ -1,35 +1,41 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nnn: 2.4 -> 2.5
-Date: Tue, 28 May 2019 09:04:53 +0000
-Message-ID: <62143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nnn: 2.4 -> 2.5
+Date: Tue, 28 May 2019 09:04:54 +0000
+Message-ID: <62143.patch.6dbd013c0e04@nixpkgs.nixlore.dev>
+In-Reply-To: <62143@nixpkgs.nixlore.dev>
+References: <62143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62143/commits/6dbd013c0e04261021f310b7fd078192b91dba9d
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/jarun/nnn/releases/tag/v2.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/nnn/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62143
-base-commit: cf178af4f84090d22dd6c422ac5024c510b9a301
+diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+index 5367ef533021..c38a27d55e63 100644
+--- a/pkgs/applications/misc/nnn/default.nix
++++ b/pkgs/applications/misc/nnn/default.nix
+@@ -3,14 +3,14 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "nnn-${version}";
+-  version = "2.4";
++  pname = "nnn";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+-    repo = "nnn";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "0y55h5pxd20qw2ajhz8fsk45aynx0xzgr9kfr545hyhmfkg2nc49";
++    sha256 = "0hvb0q6jg2nmvb40q43jj7v45afkjgcq6q9ldmmrh5558d0n65cw";
+   };
+ 
+   configFile = optionalString (conf!=null) (builtins.toFile "nnn.h" conf);
