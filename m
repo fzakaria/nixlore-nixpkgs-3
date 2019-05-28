@@ -1,30 +1,17 @@
-From: "dsx" <dsx@droidnest.org>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Enable IPv6 support for IPVS (CONFIG_IP_VS_IPV6 y)
-Date: Tue, 28 May 2019 20:27:05 +0000
-Message-ID: <62172.patch.75ce82b627d6@nixpkgs.nixlore.dev>
-In-Reply-To: <62172@nixpkgs.nixlore.dev>
-References: <62172@nixpkgs.nixlore.dev>
+Subject: Re: Support libGL in non-NixOS Nixpkgs
+Date: Tue, 28 May 2019 20:28:35 +0000
+Message-ID: <62169.c496676660@nixpkgs.nixlore.dev>
+In-Reply-To: <62169@nixpkgs.nixlore.dev>
+References: <62169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62172/commits/75ce82b627d6a6e370a63fb2648bbcbd4ad5a6b8
-X-GitHub-Login: dsx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62169#issuecomment-496676660
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+The problem is not really libGL but all the other libraries that the libGL needs. It may expect a specific version of libstdc++, libdrm, etc.. For such libraries (assuming they are even found), either a library from the host system or from nix is going to be loaded first, and when some code from the other "world" needs it it will get the wrong library.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index c5136768c152..61d349b7f0cb 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -100,6 +100,7 @@ let
-       IP_VS_PROTO_UDP    = yes;
-       IP_VS_PROTO_ESP    = yes;
-       IP_VS_PROTO_AH     = yes;
-+      IP_VS_IPV6         = yes;
-       IP_DCCP_CCID3      = no; # experimental
-       CLS_U32_PERF       = yes;
-       CLS_U32_MARK       = yes;
+I think there is no solution to make this just magically work, without this risk with library versions. One thing that may look like it could work is `dlmopen` but is actually not useful for this use case with the current implementation (see https://sourceware.org/glibc/wiki/LinkerNamespaces).
