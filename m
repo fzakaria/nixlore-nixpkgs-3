@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Veske" <Veske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/deluge: add autFile, config and port options
-Date: Sun, 26 May 2019 14:34:01 +0000
-Message-ID: <58552.r242041686@nixpkgs.nixlore.dev>
-In-Reply-To: <58552@nixpkgs.nixlore.dev>
-References: <58552@nixpkgs.nixlore.dev>
+Subject: Re: terraform and terragrunt fail to build on darwin
+Date: Tue, 28 May 2019 07:58:43 +0000
+Message-ID: <58297.c496407687@nixpkgs.nixlore.dev>
+In-Reply-To: <58297@nixpkgs.nixlore.dev>
+References: <58297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58552#pullrequestreview-242041686
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58297#issuecomment-496407687
+X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I would concur - annoying issue
