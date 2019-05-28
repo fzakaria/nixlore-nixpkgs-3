@@ -1,35 +1,37 @@
-From: "sonercirit" <sonercirit@users.noreply.github.com>
+From: "sonercirit" <sonercirit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.webstorm: 2019.1.2 -> 2019.1.3
-Date: Tue, 28 May 2019 11:01:40 +0000
-Message-ID: <62146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.webstorm: 2019.1.2 -> 2019.1.3
+Date: Tue, 28 May 2019 11:01:41 +0000
+Message-ID: <62146.patch.5d8a159ea36f@nixpkgs.nixlore.dev>
+In-Reply-To: <62146@nixpkgs.nixlore.dev>
+References: <62146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62146/commits/5d8a159ea36f722bd1072070a4b667734c2658c3
 X-GitHub-Login: sonercirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-updated with update.pl, have not tested the package
-@c0bw3b can you take a look?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62146
-base-commit: 991d1aa4256799cceb2ad0ee7c70702ce68016b7
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 7bc25ceed7fc..d4a65e083a6f 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -380,12 +380,12 @@ in
+ 
+   webstorm = buildWebStorm rec {
+     name = "webstorm-${version}";
+-    version = "2019.1.2"; /* updated by script */
++    version = "2019.1.3"; /* updated by script */
+     description = "Professional IDE for Web and JavaScript development";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+-      sha256 = "198rbvhqjaix6qw36rlfafbv5aj0i6zr93adzgkilrn2l9v1jf07"; /* updated by script */
++      sha256 = "1bhx2p40r15zvfr6q10bj5y8jaa3i9x9adchczp0irkd3w2jgvy3"; /* updated by script */
+     };
+     wmClass = "jetbrains-webstorm";
+     update-channel = "WebStorm RELEASE";
