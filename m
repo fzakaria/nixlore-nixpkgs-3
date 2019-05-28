@@ -1,35 +1,39 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord-go: 2.0.26 -> 2.0.27
-Date: Tue, 28 May 2019 18:58:32 +0000
-Message-ID: <62162.r242862122@nixpkgs.nixlore.dev>
-In-Reply-To: <62162@nixpkgs.nixlore.dev>
-References: <62162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add libGL* aliases
+Date: Tue, 28 May 2019 19:19:19 +0000
+Message-ID: <62167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62162#pullrequestreview-242862122
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62167
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should make things cleaner. Removes a few things from all-packages.nix that were unnecessary. Adds some aliases:
 
-`$ git shortlog v2.0.26..v2.0.27`
+- libGL_driver
+- mesa_noglu
+- mesa_driver
 
-```
-Karel Bilek (1):
-      core: Use idiomatic context, not struct channels
+###### Motivation for this change
 
-Pavol Rusnak (5):
-      Merge pull request #150 from tsusanka/tsusanka/version
-      Merge pull request #149 from karel-3d/use_context_not_chans
-      windows: rename code signing files
-      windows: fix last commit
-      bump version to 2.0.27
+###### Things done
 
-Tomas Susanka (2):
-      Print version after start
-      Add CLI flag to print version
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jb55 <jb55@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62167
+base-commit: 9de9a15b8603ab4bcef83b90ffe4b8841e3440dc
