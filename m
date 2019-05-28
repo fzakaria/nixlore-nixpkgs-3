@@ -1,40 +1,35 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.roboschool: disable for python2
-Date: Tue, 28 May 2019 11:48:24 +0000
-Message-ID: <62150.patch.97ec74edc609@nixpkgs.nixlore.dev>
-In-Reply-To: <62150@nixpkgs.nixlore.dev>
-References: <62150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-gnutella: 1.1.9 -> 1.1.14
+Date: Tue, 28 May 2019 11:48:27 +0000
+Message-ID: <62151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62150/commits/97ec74edc6095937aa09d77a3852838581284240
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62151
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has never worked.
----
- pkgs/development/python-modules/roboschool/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Package refresh
+and fix its build since it is currently failing on Hydra
 
-diff --git a/pkgs/development/python-modules/roboschool/default.nix b/pkgs/development/python-modules/roboschool/default.nix
-index 8aa45966bd20..a86e17e921b6 100644
---- a/pkgs/development/python-modules/roboschool/default.nix
-+++ b/pkgs/development/python-modules/roboschool/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, isPy3k
- , python
- , fetchFromGitHub
- , fetchpatch
-@@ -23,6 +24,9 @@ buildPythonPackage rec {
-     sha256 = "1s7rp5bbiglnrfm33wf7x7kqj0ks3b21bqyz18c5g6vx39rxbrmh";
-   };
- 
-+  # fails to find boost_python for some reason
-+  disabled = !isPy3k;
-+
-   propagatedBuildInputs = [
-     gym
-   ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62151
+base-commit: eccb90a2d997d65dc514253b441e515d8e0241c3
