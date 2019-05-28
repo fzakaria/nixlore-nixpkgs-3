@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: fixed missing python path
-Date: Tue, 28 May 2019 19:13:19 +0000
-Message-ID: <61653.c496650197@nixpkgs.nixlore.dev>
-In-Reply-To: <61653@nixpkgs.nixlore.dev>
-References: <61653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Tue, 28 May 2019 19:33:25 +0000
+Message-ID: <61923.rc288267529@nixpkgs.nixlore.dev>
+In-Reply-To: <61923.rc287160555@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev> <61923.rc287160555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61653#issuecomment-496650197
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r288267529
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @d3rped :sparkles:
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -277,7 +278,35 @@ in
+> [...]
+> +          ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
+> +        }
+> +      ];
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.stateDir}' - ${cfg.user} gitea - -"
+> +      "d '${cfg.stateDir}/conf' - ${cfg.user} gitea - -"
+
+Sounds good. Thanks!
