@@ -1,23 +1,23 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vnote: init at 2.5
-Date: Tue, 28 May 2019 17:51:28 +0000
-Message-ID: <61979.rc288227518@nixpkgs.nixlore.dev>
-In-Reply-To: <61979.patch.07cac4f9bec7@nixpkgs.nixlore.dev>
-References: <61979@nixpkgs.nixlore.dev> <61979.patch.07cac4f9bec7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: get perl in HOST_PATH for patch-shebangs
+Date: Tue, 28 May 2019 18:20:17 +0000
+Message-ID: <61631.c496631508@nixpkgs.nixlore.dev>
+In-Reply-To: <61631@nixpkgs.nixlore.dev>
+References: <61631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288227518
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61631#issuecomment-496631508
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23750,6 +23750,8 @@ in
->  
->    ib-controller = callPackage ../applications/office/ib/controller { jdk=oraclejdk8; };
->  
-> +  vnote = libsForQt5.callPackage ../applications/office/vnote { };
+> > Can this go in?
+> 
+> Perhaps just
+> [75420af](https://github.com/NixOS/nixpkgs/commit/75420af583ca611bbe012cb78ec233489156e6f4)
+> 
+> to avoid mass-rebuild and possible affecting 1000+ of perlPackages
+> The rest of derivations (`ddclient`, `po4a`) are already fixed, so `biber` seems to be the only one which need `hostPlatform`'s `perl`
 
-
-i think @aanderse is wrong, it's qt5.callPackage as i told you on irc , vnote is not a lib.
+Anything that installs a perl script that needs to be executed will need the host platform's perl. That should be a lot of scripts that it isn't worth patching these manually. We should revert those fixes.
