@@ -1,28 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support libGL in non-NixOS Nixpkgs
-Date: Tue, 28 May 2019 19:49:48 +0000
-Message-ID: <62169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectacle: fix qdbus path in desktop shortcut
+Date: Tue, 28 May 2019 19:51:59 +0000
+Message-ID: <62170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62169
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62170
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Trying to figure out some solutions for https://github.com/NixOS/nixpkgs/issues/9415, but wanted to see whether these ideas are workable. Feedback on this is appreciated!
+Since KDE 19.04 the desktop shortcut of Spectacle is calling qdbus which is not in the PATH
 
-The main goal here is to make libGL work out of the box on Nixpkgs without NixOS installed. This has been an issue for a long time, and could be fixed with adding `LD_LIBRARY_PATH`. I want this to work out of the box, though. I think there are two things we can do to improve this experience:
+###### Things done
 
-- Patch libglvnd to fallback to `__GLX_VENDOR_LIBRARY_NAME=mesa` when no system GL driver is found. This is software-based and slower, but at least it will work in a "pure" way. This could increase closure size, but I think those drivers might already be there.
-
-- Add `/usr/lib/libGL.so` to the OpenGL RUNPATH. This is the location in almost every Linux distro, so it should be fairly predictable for us to use. This could be a libglvnd wrapped libGL though? This was already done for `/run/opengl-driver` in #60985. Ideally we could add `/usr/lib/libGL.so` without adding `/usr/lib/` to avoid adding tons of impurities.
-
-Discussed in https://discourse.nixos.org/t/software-rendering-using-mesa-not-possible/3023/8
-
-/cc @ambrop72 @vcunat @edahlgren @abbradar
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62169
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62170
+base-commit: 958eef35331e37a9ad4d4f84e7177b8e9cbd35b6
