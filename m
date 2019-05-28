@@ -1,25 +1,19 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: 0.19.2 -> 0.19.3
-Date: Tue, 28 May 2019 07:19:24 +0000
-Message-ID: <62139.c496395599@nixpkgs.nixlore.dev>
-In-Reply-To: <62139@nixpkgs.nixlore.dev>
-References: <62139@nixpkgs.nixlore.dev>
+Subject: Re: move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ ?
+Date: Tue, 28 May 2019 08:05:36 +0000
+Message-ID: <62062.c496409885@nixpkgs.nixlore.dev>
+In-Reply-To: <62062@nixpkgs.nixlore.dev>
+References: <62062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62139#issuecomment-496395599
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62062#issuecomment-496409885
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut  Thanks for the review!
+I think its a little more discoverable to have it in `vim-plugins`, but I don't care very strongly either way.
 
-`./cargo-make` tells us:
-> 'cargo-make not invoked via cargo command.'
+> also it would be nice to be able to remove the generated file pkgs/misc/vim-plugins/generated.nix
 
-`cargo-make` is a subcommand for `cargo`.
-Try to invoke `cargo-make` via `cargo` command.
-Consider the following command:
-```
-[nix-shell:~/.cache/nix-review/pr-62139-4/results/cargo-make/bin]$ PATH=$HOME/.cache/nix-review/pr-62139-4/results/cargo-make/bin:$PATH cargo make --version
-```
+I wasn't aware it doesn't work like that currently. Would be a welcome change.
