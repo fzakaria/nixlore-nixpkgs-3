@@ -1,21 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support libGL in non-NixOS Nixpkgs
-Date: Tue, 28 May 2019 20:22:36 +0000
-Message-ID: <62169.c496674565@nixpkgs.nixlore.dev>
-In-Reply-To: <62169@nixpkgs.nixlore.dev>
-References: <62169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genymotion: refactor src from requireFile to fetchurl
+Date: Tue, 28 May 2019 20:23:37 +0000
+Message-ID: <62109.rc288286300@nixpkgs.nixlore.dev>
+In-Reply-To: <62109.rc288280949@nixpkgs.nixlore.dev>
+References: <62109@nixpkgs.nixlore.dev> <62109.rc288280949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62169#issuecomment-496674565
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62109#discussion_r288286300
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't trying to load host libraries recipe for library version conflicts? I rather think we should have an easy way to install the correct driver libraries with nix.
+> diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
+> @@ -10,10 +10,10 @@ let
+> [...]
+>  in
+>  stdenv.mkDerivation rec {
+> -  name = "genymotion-${version}";
+> +  pname = "genymotion";
+>    version = "2.8.0";
+>    src = requireFile {
+> -    url = https://www.genymotion.com/download/;
+> +    url = "https://dl.genymotion.com/releases/genymotion-${version}/genymotion-${version}-linux_x64.bin";
 
-libGL should be backwards compatible, so binaries compiled with older version of libGL should still work with newer libGL versions. If the system libGL is older, this could be a problem, which is why we would also need a mesa fallback. This is how everyone outside of Nix world distributes binaries (with `/usr/lib` in the RUNPATH), so it's not exactly crazy. We'd definitely want it to be the lowest priority of all the RUNPATHs though.
-
-> I think a better solution is to make it so that if the user puts the correct driver in the user profile (e.g. nvidia-x11), the libraries should be found automatically. The implementation would involve some fiddling with dispatch libraries and driver config files (some config files for these things currently specify a library name only).
-
-I don't think users should be messing with their libGL installation. It should be provided by the system in the same way the kernel or graphics server are. Also consider cases where we aren't installing anything. For instance, nix-bundle apps will not have a modifiable nix profile that a user can add to. We need a way for Nix closures to just work out of the box without installation.
+Yeah unfree doesn't mean we can't download it like that, lots of packages in nixpkgs do that. If the file is available just like that this seems to indicate they don't want users to have to sign up to download it, so this should be fine. Unless they somewhere mention something special regarding that on their website (I haven't checked).
