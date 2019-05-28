@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] texlive: 2019 (wip)
-Date: Tue, 28 May 2019 07:00:40 +0000
-Message-ID: <61469.c496390221@nixpkgs.nixlore.dev>
-In-Reply-To: <61469@nixpkgs.nixlore.dev>
-References: <61469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaLib: 1.1.8 -> 1.1.9
+Date: Tue, 28 May 2019 07:01:25 +0000
+Message-ID: <61269.merged.1559026885@nixpkgs.nixlore.dev>
+In-Reply-To: <61269@nixpkgs.nixlore.dev>
+References: <61269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61469#issuecomment-496390221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61269
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status?
+Merged into staging as 2a5923aa2e37d3e3cc4979879ce466942498f139.
