@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tridactyl-native: init at 1.14.9
-Date: Tue, 28 May 2019 10:03:00 +0000
-Message-ID: <61703.rc288024202@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2019 11:13:51 +0000
+Message-ID: <61703.rc288049796@nixpkgs.nixlore.dev>
 In-Reply-To: <61703.rc287601575@nixpkgs.nixlore.dev>
 References: <61703@nixpkgs.nixlore.dev> <61703.rc287601575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r288024202
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61703#discussion_r288049796
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >            ++ lib.optional (cfg.enableBukubrow or false) bukubrow
 > +          ++ lib.optional (cfg.enableTridactylNative or false) tridactyl-native
 
-If we ever do get support for packaging extensions, I'd guess we'd put it in `browserExtensions.tridactyl` or so anyways, and you could install the native one via `pkgs.tridactyl`. Anyways, if you really think we should leave the -native part in the name then so be it.
+I still do think that the `-native` postfix reduces confusion and I don't see any drawbacks to using it, so I'd rather keep it.
+
+Thanks a lot for the review :)
