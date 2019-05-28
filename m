@@ -1,145 +1,51 @@
-From: "Arda Xi" <arda@ardaxi.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxGTK31: 3.1.0 -> 3.1.2
-Date: Tue, 28 May 2019 11:27:32 +0000
-Message-ID: <62147.patch.c3570df02e29@nixpkgs.nixlore.dev>
-In-Reply-To: <62147@nixpkgs.nixlore.dev>
-References: <62147@nixpkgs.nixlore.dev>
+Subject: Fixed derivation build error for jre on aarch64
+Date: Tue, 28 May 2019 11:28:09 +0000
+Message-ID: <62148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62147/commits/c3570df02e29196c77d64d05baee743f14aeff4e
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62148
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/wxwidgets/3.1/default.nix       | 99 ++++++++++++++++---
- pkgs/top-level/all-packages.nix               |  6 +-
- 2 files changed, 92 insertions(+), 13 deletions(-)
+## Issue description
+Error while building/downloading jre on aarch64:
+```
+trying https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.3%2B7/OpenJDK11U-jre_aarch64_linux_hotspot_11.0.3_7.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+copying path '/nix/store/z39750n18nyhw7048ds8zpsgjs0ccdsn-gpgme-1.12.0' from 'https://cache.nixos.org'...
+100   643    0   643    0     0   1432      0 --:--:-- --:--:-- --:--:--  1432
+building '/nix/store/sf46lc0xzj3mkbc83wpnlzchj9l2m3ga-container-init.drv'...
+building '/nix/store/9biqlgm8db790xr5x33349dxs4rqkr4x-dbus-catalog.xml.drv'...
+copying path '/nix/store/n8b5350v0xswvl08mlra5asyy8nfsrdl-volume_key-0.3.11' from 'https://cache.nixos.org'...
+building '/nix/store/wgyac8d2yi0phyfbaq13rj2w7chg5mlp-etc-10-nixos.rules.drv'...
+building '/nix/store/lks66gm13aj64zw9qclj8vy213ra47lh-etc-bashrc.drv'...
+100 38.8M  100 38.8M    0     0  7149k      0  0:00:05  0:00:05 --:--:-- 9334k
+hash mismatch in fixed-output derivation '/nix/store/pc2krcggyflqbgpz6zlpzxr7hjyfdlif-OpenJDK11U-jre_aarch64_linux_hotspot_11.0.3_7.tar.gz':
+  wanted: sha256:0hisjzgv29x2af0wvpy1c9j027qvv08cd9r9f0hg40wdczbbgxaa
+  got:    sha256:0r45f358ih5xmygqm91g6nkq9d6nnjl8zz75kl4xbij00svzlcfy
+cannot build derivation '/nix/store/qcnj8vqvf5p11s4421j3rjbby7qn2hn5-adoptopenjdk-jre-hotspot-bin-11.0.3.drv': 1 dependencies couldn't be built
+```
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.1/default.nix b/pkgs/development/libraries/wxwidgets/3.1/default.nix
-index 4b410a307bb4..fa092de0d45e 100644
---- a/pkgs/development/libraries/wxwidgets/3.1/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.1/default.nix
-@@ -1,16 +1,91 @@
--{ stdenv, fetchFromGitHub
--, wxGTK30
-+{ stdenv, fetchFromGitHub, fetchurl, fetchpatch, pkgconfig
-+, gtk2, gtk3, libXinerama, libSM, libXxf86vm
-+, xorgproto, gstreamer, gst-plugins-base, GConf, setfile
-+, libGLSupported
-+, withMesa ? libGLSupported, libGLU ? null, libGL ? null
-+, compat24 ? false, compat26 ? true, unicode ? true
-+, withGtk2 ? true
-+, withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk ? null
-+, AGL ? null, Carbon ? null, Cocoa ? null, Kernel ? null, QTKit ? null
- }:
- 
-+assert withMesa -> libGLU != null && libGL != null;
-+assert withWebKit -> (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk) != null;
-+
- with stdenv.lib;
- 
--wxGTK30.overrideAttrs (oldAttrs : rec {
--    name = "wxwidgets-${version}";
--    version = "3.1.0";
--    src = fetchFromGitHub {
--        owner = "wxWidgets";
--        repo = "wxWidgets";
--        rev = "v${version}";
--        sha256 = "14kl1rsngm70v3mbyv1mal15iz2b18k97avjx8jn7s81znha1c7f";
--    };
--})
-\ No newline at end of file
-+stdenv.mkDerivation rec {
-+  version = "3.1.2";
-+  name = "wxwidgets-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "wxWidgets";
-+    repo = "wxWidgets";
-+    rev = "v${version}";
-+    sha256 = "0gfdhb7xq5vzasm7s1di39nchv42zsp0dmn4v6knzb7mgsb107wb";
-+  };
-+
-+  buildInputs =
-+    [ (if withGtk2 then gtk2 else gtk3) libXinerama libSM libXxf86vm xorgproto gstreamer
-+      gst-plugins-base GConf ]
-+    ++ optional withMesa libGLU
-+    ++ optional withWebKit (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk)
-+    ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  propagatedBuildInputs = optional stdenv.isDarwin AGL;
-+
-+  patches = [
-+    (fetchurl { # https://trac.wxwidgets.org/ticket/17942
-+      url = "https://trac.wxwidgets.org/raw-attachment/ticket/17942/"
-+          + "fix_assertion_using_hide_in_destroy.diff";
-+      sha256 = "009y3dav79wiig789vkkc07g1qdqprg1544lih79199kb1h64lvy";
-+    })
-+  ];
-+
-+  configureFlags =
-+    [ "--disable-precomp-headers" "--enable-mediactrl" ]
-+    ++ optional unicode "--enable-unicode"
-+    ++ optional withMesa "--with-opengl"
-+    ++ optionals stdenv.isDarwin
-+      # allow building on 64-bit
-+      [ "--with-cocoa" "--enable-universal-binaries" "--with-macosx-version-min=10.7" ]
-+    ++ optionals withWebKit
-+      ["--enable-webview" "--enable-webview-webkit"];
-+
-+  SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib ";
-+
-+  preConfigure = "
-+    substituteInPlace configure --replace 'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
-+    substituteInPlace configure --replace 'SEARCH_LIB=' 'DUMMY_SEARCH_LIB='
-+    substituteInPlace configure --replace /usr /no-such-path
-+  " + optionalString stdenv.isDarwin ''
-+    substituteInPlace configure --replace \
-+      'ac_cv_prog_SETFILE="/Developer/Tools/SetFile"' \
-+      'ac_cv_prog_SETFILE="${setfile}/bin/SetFile"'
-+    substituteInPlace configure --replace \
-+      "-framework System" \
-+      -lSystem
-+  '';
-+
-+  postInstall = "
-+    (cd $out/include && ln -s wx-*/* .)
-+  ";
-+
-+  passthru = {
-+    inherit compat24 compat26 unicode;
-+    gtk = if withGtk2 then gtk2 else gtk3;
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    platforms = with platforms; darwin ++ linux;
-+    license = licenses.wxWindows;
-+    homepage = https://www.wxwidgets.org/;
-+    description = "a C++ library that lets developers create applications for Windows, macOS, Linux and other platforms with a single code base";
-+    longDescription = "wxWidgets gives you a single, easy-to-use API for writing GUI applications on multiple platforms that still utilize the native platform's controls and utilities. Link with the appropriate library for your platform and compiler, and your application will adopt the look and feel appropriate to that platform. On top of great GUI functionality, wxWidgets gives you: online help, network programming, streams, clipboard and drag and drop, multithreading, image loading and saving in a variety of popular formats, database support, HTML viewing and printing, and much more.";
-+    badPlatforms = [ "x86_64-darwin" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8000aea835b8..6e665fbffa80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13642,7 +13642,11 @@ in
-     inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
-   };
- 
--  wxGTK31 = callPackage ../development/libraries/wxwidgets/3.1 {};
-+  wxGTK31 = callPackage ../development/libraries/wxwidgets/3.1 {
-+    inherit (gnome2) GConf;
-+    inherit (darwin.stubs) setfile;
-+    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
-+  };
- 
-   wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix {
-     inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel;
+
+### Steps to reproduce
+The error occured when I added `services.xserver.desktopManager.kodi.enable = true;`. But any use of the jre under aarch64 should give the same result as long as free packages are used (i.e. not using the oracle jre build).
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.0.12, NixOS, 19.03.172463.6e29f22551d (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.172753.f197f57bd33"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/62148
