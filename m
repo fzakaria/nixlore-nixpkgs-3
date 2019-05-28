@@ -1,34 +1,30 @@
-From: "dsx" <dsx@users.noreply.github.com>
+From: "dsx" <dsx@droidnest.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel: Enable IPv6 support for IPVS (CONFIG_IP_VS_IPV6 y)
-Date: Tue, 28 May 2019 20:27:04 +0000
-Message-ID: <62172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Enable IPv6 support for IPVS (CONFIG_IP_VS_IPV6 y)
+Date: Tue, 28 May 2019 20:27:05 +0000
+Message-ID: <62172.patch.75ce82b627d6@nixpkgs.nixlore.dev>
+In-Reply-To: <62172@nixpkgs.nixlore.dev>
+References: <62172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62172/commits/75ce82b627d6a6e370a63fb2648bbcbd4ad5a6b8
 X-GitHub-Login: dsx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-IPv6 support for IPVS exists since 2.6.10 (released on December 24, 2004). With massive IPv6 adoption world-wide it is quite reasonable to have this enabled by default.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62172
-base-commit: 875a015e12a1e6633406b5e9a2419f4b84e44145
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index c5136768c152..61d349b7f0cb 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -100,6 +100,7 @@ let
+       IP_VS_PROTO_UDP    = yes;
+       IP_VS_PROTO_ESP    = yes;
+       IP_VS_PROTO_AH     = yes;
++      IP_VS_IPV6         = yes;
+       IP_DCCP_CCID3      = no; # experimental
+       CLS_U32_PERF       = yes;
+       CLS_U32_MARK       = yes;
