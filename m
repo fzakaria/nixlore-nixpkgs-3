@@ -1,15 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pixiecore: initial commit
-Date: Tue, 28 May 2019 09:56:15 +0000
-Message-ID: <62113.c496448970@nixpkgs.nixlore.dev>
-In-Reply-To: <62113@nixpkgs.nixlore.dev>
-References: <62113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vokoscreen: 2.5.0 -> 2.5.8-beta
+Date: Tue, 28 May 2019 09:57:59 +0000
+Message-ID: <62144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62113#issuecomment-496448970
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62144
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do a rebase and then you can avoid the merge in your git history as well. Let us know if you need any help.
+###### Motivation for this change
+Update ancient version of vokoscreen to current beta. See discussion in #61053. The beta seems to very stable (tested it multiple times).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62144
+base-commit: 40cc9cfdb686cee937fdd92bb83dac1d095e86f4
