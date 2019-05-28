@@ -1,35 +1,41 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spectacle: fix qdbus path in desktop shortcut
-Date: Tue, 28 May 2019 19:51:59 +0000
-Message-ID: <62170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spectacle: fix qdbus path in desktop shortcut
+Date: Tue, 28 May 2019 19:52:00 +0000
+Message-ID: <62170.patch.bb57a1056e65@nixpkgs.nixlore.dev>
+In-Reply-To: <62170@nixpkgs.nixlore.dev>
+References: <62170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62170/commits/bb57a1056e6594b194612f05f76c885963f3617f
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since KDE 19.04 the desktop shortcut of Spectacle is calling qdbus which is not in the PATH
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/spectacle.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62170
-base-commit: 958eef35331e37a9ad4d4f84e7177b8e9cbd35b6
+diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
+index f036e8cf632c..58eb288f6cc2 100644
+--- a/pkgs/applications/kde/spectacle.nix
++++ b/pkgs/applications/kde/spectacle.nix
+@@ -4,7 +4,7 @@
+   ki18n, xcb-util-cursor,
+   kconfig, kcoreaddons, kdbusaddons, kdeclarative, kio, kipi-plugins,
+   knotifications, kscreen, kwidgetsaddons, kwindowsystem, kxmlgui, libkipi,
+-  qtx11extras, knewstuff
++  qtx11extras, knewstuff, qttools
+ }:
+ 
+ mkDerivation {
+@@ -16,5 +16,9 @@ mkDerivation {
+     kscreen kwidgetsaddons kwindowsystem kxmlgui libkipi qtx11extras xcb-util-cursor
+     knewstuff
+   ];
++  postPatch = ''
++    substituteInPlace desktop/org.kde.spectacle.desktop \
++      --replace "Exec=qdbus" "Exec=${lib.getBin qttools}/bin/qdbus"
++  '';
+   propagatedUserEnvPkgs = [ kipi-plugins libkipi ];
+ }
