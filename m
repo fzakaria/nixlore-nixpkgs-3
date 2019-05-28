@@ -1,37 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] halide: fix to llvm6
-Date: Tue, 28 May 2019 12:35:23 +0000
-Message-ID: <62154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halide: fix to llvm6
+Date: Tue, 28 May 2019 12:35:24 +0000
+Message-ID: <62154.patch.ea60fc9a7730@nixpkgs.nixlore.dev>
+In-Reply-To: <62154@nixpkgs.nixlore.dev>
+References: <62154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62154/commits/ea60fc9a7730e88cb1c8b42741db46533e7b7203
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Halide fails to build with llvm7. The next halide release should be compatible with llvm7.
-
-cc @ck3d
-
-###### Things done
-* set `llvmPackages` to `llvmPackages_6`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fails to build with llvm7
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62154
-base-commit: 4c267a9fde6e8aa66c518dbe4054ddd7b9edaf24
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 858b634681ce..195193f4bd2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3527,7 +3527,7 @@ in
+ 
+   halibut = callPackage ../tools/typesetting/halibut { };
+ 
+-  halide = callPackage ../development/compilers/halide { };
++  halide = callPackage ../development/compilers/halide { llvmPackages=llvmPackages_6; };
+ 
+   ham = pkgs.perlPackages.ham;
+ 
