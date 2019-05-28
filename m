@@ -1,42 +1,42 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/doc: add section about avahi changes
-Date: Tue, 28 May 2019 12:20:19 +0000
-Message-ID: <62153.patch.229e7834eb25@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/avahi: add test for extra service definitions
+Date: Tue, 28 May 2019 12:20:20 +0000
+Message-ID: <62153.patch.dbf4be46424c@nixpkgs.nixlore.dev>
 In-Reply-To: <62153@nixpkgs.nixlore.dev>
 References: <62153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153/commits/229e7834eb259a8938462ff738e897226e820c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153/commits/dbf4be46424c30ff5f8428a336e568b35b1b8524
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1909.xml | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ nixos/tests/avahi.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 665345d6f358..df57b9806459 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -236,6 +236,18 @@
-       (<literal>/var/lib/systemd/timesync</literal>), if required.
-     </para>
-   </listitem>
-- </itemizedlist>
-+  <listitem>
-+    <para>
-+     The package <literal>avahi</literal> is now built to look up service
-+     definitions from <literal>/etc/avahi/services</literal> instead of its
-+     output directory in the nix store. Accordingly the module
-+     <option>avahi</option> now supports custom service definitions via
-+     <option>services.avahi.extraServiceFiles</option>, which are then placed
-+     in the aforementioned directory. See <citerefentry>
-+     <refentrytitle>avahi.service</refentrytitle><manvolnum>5</manvolnum>
-+     </citerefentry> for more information on custom service definitions.
-+    </para>
-+   </listitem>
-+  </itemizedlist>
-  </section>
- </section>
+diff --git a/nixos/tests/avahi.nix b/nixos/tests/avahi.nix
+index 56b21a401551..ae4f54d5266a 100644
+--- a/nixos/tests/avahi.nix
++++ b/nixos/tests/avahi.nix
+@@ -15,6 +15,7 @@ import ./make-test.nix ({ pkgs, ... } : {
+         publish.enable = true;
+         publish.userServices = true;
+         publish.workstation = true;
++        extraServiceFiles.ssh = "${pkgs.avahi}/etc/avahi/services/ssh.service";
+       };
+     };
+   in {
+@@ -56,5 +57,11 @@ import ./make-test.nix ({ pkgs, ... } : {
+        $one->succeed("getent hosts two.local >&2");
+        $two->succeed("getent hosts one.local >&2");
+        $two->succeed("getent hosts two.local >&2");
++
++       # extra service definitions
++       $one->succeed("avahi-browse -r -t _ssh._tcp | tee out >&2");
++       $one->succeed("test `wc -l < out` -gt 0");
++       $two->succeed("avahi-browse -r -t _ssh._tcp | tee out >&2");
++       $two->succeed("test `wc -l < out` -gt 0");
+     '';
+ })
