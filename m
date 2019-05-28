@@ -1,15 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dsx" <dsx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dynd: Fix build
-Date: Tue, 28 May 2019 20:25:46 +0000
-Message-ID: <62166.merged.1559075146@nixpkgs.nixlore.dev>
-In-Reply-To: <62166@nixpkgs.nixlore.dev>
-References: <62166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: Enable IPv6 support for IPVS (CONFIG_IP_VS_IPV6 y)
+Date: Tue, 28 May 2019 20:27:04 +0000
+Message-ID: <62172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62166
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62172
+X-GitHub-Login: dsx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 875a015e12a1e6633406b5e9a2419f4b84e44145.
+###### Motivation for this change
+IPv6 support for IPVS exists since 2.6.10 (released on December 24, 2004). With massive IPv6 adoption world-wide it is quite reasonable to have this enabled by default.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62172
+base-commit: 875a015e12a1e6633406b5e9a2419f4b84e44145
