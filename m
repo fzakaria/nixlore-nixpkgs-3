@@ -1,43 +1,46 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 0.95.5 -> 0.95.5.1
-Date: Wed, 29 May 2019 02:23:48 +0000
-Message-ID: <62203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 0.95.5 -> 0.95.5.1
+Date: Wed, 29 May 2019 02:23:49 +0000
+Message-ID: <62203.patch.adddf5492b67@nixpkgs.nixlore.dev>
+In-Reply-To: <62203@nixpkgs.nixlore.dev>
+References: <62203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62203/commits/adddf5492b67df60218229caa0eca4cb91614d30
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This version is needed for compatibility with 1.0.0 and the new v4 rooms.
 
 Also, enable systemd support based on host OS.
-
-https://matrix.org/blog/2019/05/21/synapse-0-99-5-1-released
-
-I will deploy this tonight to test it out.
-
-Cc:  @ralith @roblabla @ekleog @pacien
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62203
-base-commit: 21e2601d2a7253fe3c9e3c20d8cfa47b2e428555
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index cde8ae16a332..72699d6ab13c 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, python3
+-, enableSystemd ? true
++, enableSystemd ? stdenv.isLinux
+ }:
+ 
+ with python3.pkgs;
+@@ -23,11 +23,11 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "0.99.5";
++  version = "0.99.5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0f50nfddrd4zxyv27wn9k5fxhqqa9kgvk2ijby0pgf61b054dhfn";
++    sha256 = "17iyy6hq6m0mcb5r8zwzw90qqfn6w4b9l87snlfrry8gzwjjwncz";
+   };
+ 
+   patches = [
