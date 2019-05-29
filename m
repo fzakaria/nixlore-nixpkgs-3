@@ -1,38 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moosefs: 3.0.104 -> 3.0.105
-Date: Wed, 29 May 2019 00:11:32 +0000
-Message-ID: <62182.patch.5e9efe4e478e@nixpkgs.nixlore.dev>
-In-Reply-To: <62182@nixpkgs.nixlore.dev>
-References: <62182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] earlyoom: 1.2 -> 1.3
+Date: Wed, 29 May 2019 00:13:41 +0000
+Message-ID: <62183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62182/commits/5e9efe4e478eda844ce7ac903313eb964a4d94f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62183
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/moosefs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
-index 0d58e8007efa..96535c574da8 100644
---- a/pkgs/tools/filesystems/moosefs/default.nix
-+++ b/pkgs/tools/filesystems/moosefs/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "moosefs";
--  version = "3.0.104";
-+  version = "3.0.105";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "057xg7zy872w4hczk9b9ckmqyah3qhgysvxddqizr204cyadicxh";
-+    sha256 = "0wphpdll0j4i6d4yxykaz2bamv83y0sj7j3cfv4br1zamdyprfwx";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
+https://github.com/rfjakob/earlyoom/blob/v1.3/README.md#changelog
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62183
+base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
