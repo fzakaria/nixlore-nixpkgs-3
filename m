@@ -1,35 +1,65 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "Georges Dubus" <georges.dubus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase,keybase-gui: 3.2.2 -> 4.0.0
-Date: Wed, 29 May 2019 14:20:54 +0000
-Message-ID: <62220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase,keybase-gui: 3.2.2 -> 4.0.0
+Date: Wed, 29 May 2019 14:20:55 +0000
+Message-ID: <62220.patch.67406e28692b@nixpkgs.nixlore.dev>
+In-Reply-To: <62220@nixpkgs.nixlore.dev>
+References: <62220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62220/commits/67406e28692b9c121ce3c31506920dcf4beff7fb
 X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade keybase to 4.0.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ pkgs/tools/security/keybase/gui.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62220
-base-commit: d9d5c8d7dc75d1a337fb65e92d7f3fc9932b1511
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index e07acd4566de..02a322a18021 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -5,7 +5,7 @@
+ 
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "3.2.2";
++  version = "4.0.0";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -14,7 +14,7 @@ buildGoPackage rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/keybase/client/archive/v${version}.tar.gz";
+-    sha256 = "ed977c45f3a888d291aaf46afc1e1e32e4851d44b26a39854f00a0003b7556b5";
++    sha256 = "14c0876mxz3xa2k4d665kf8j6k3hc6qybkj0gr4pr9c9gs70cgjh";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 0ca41fb7708d..bd9c1328d31c 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,16 +4,16 @@
+ , runtimeShell, gsettings-desktop-schemas }:
+ 
+ let
+-  versionSuffix = "20190412141809.5262f90fd9";
++  versionSuffix = "20190508150240.6614a49937";
+ in
+ 
+ stdenv.mkDerivation rec {
+   name = "keybase-gui-${version}";
+-  version = "3.2.2"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "4.0.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "20f0cbfae52a8afbc88c1130279b2c2ced21fd498eee7e43c88f5b88abd8f21b";
++    sha256 = "1fj92gxwfd6909r79prsq760b9s50js1iip5c01621hz9y39jd6m";
+   };
+ 
+   nativeBuildInputs = [
