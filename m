@@ -1,35 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "openssl: fix CVE-2019-1543"
-Date: Wed, 29 May 2019 00:08:44 +0000
-Message-ID: <62180.patch.642c9a7e743a@nixpkgs.nixlore.dev>
-In-Reply-To: <62180@nixpkgs.nixlore.dev>
-References: <62180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newt: 0.52.20 -> 0.52.21
+Date: Wed, 29 May 2019 00:10:31 +0000
+Message-ID: <62181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62180/commits/642c9a7e743a080a6eac168fed755c7af251c6ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62181
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit aae4c114a4f8e722ed221d47ecbb6a391682bca9.
----
- pkgs/development/libraries/openssl/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index d055f595220c..ef617a92eaa7 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -136,11 +136,6 @@ in {
-     sha256 = "142c7zdlz06hjrrvinb9f276czc78bnkyhd9xma621qmmmwk1yzn";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
--      (fetchurl {
--        name = "long-chacha-nonce.patch";
--        url = "https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff_plain;h=f426625b6ae9a7831010750490a5f0ad689c5ba3";
--        sha256= "02ghqg3vzmzx3s1dwwwbm1p1l4asaiampyg4k9vfrjwficvgpdgp";
--      })
- 
-       (if stdenv.hostPlatform.isDarwin
-        then ./1.1/use-etc-ssl-certs-darwin.patch
+https://pagure.io/newt/blob/134326743ac8063f79b6b34eb9d80ffdd55e6540/f/CHANGES#_1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62181
+base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
