@@ -1,49 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feedreader: 2.8.2 -> 2.9.2
-Date: Wed, 29 May 2019 02:03:04 +0000
-Message-ID: <62201.patch.b186b03253dd@nixpkgs.nixlore.dev>
-In-Reply-To: <62201@nixpkgs.nixlore.dev>
-References: <62201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 1.1.4 -> 1.1.5
+Date: Wed, 29 May 2019 02:03:11 +0000
+Message-ID: <62145.c496754958@nixpkgs.nixlore.dev>
+In-Reply-To: <62145@nixpkgs.nixlore.dev>
+References: <62145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62201/commits/b186b03253dddf4724c212b347868c939d9d93a2
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62145#issuecomment-496754958
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jangernert/FeedReader/releases/tag/v2.9.1
-https://github.com/jangernert/FeedReader/releases/tag/v2.9.2
----
- .../networking/feedreaders/feedreader/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/feedreaders/feedreader/default.nix b/pkgs/applications/networking/feedreaders/feedreader/default.nix
-index 22b2e2f43c45..ed42f7607b46 100644
---- a/pkgs/applications/networking/feedreaders/feedreader/default.nix
-+++ b/pkgs/applications/networking/feedreaders/feedreader/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "feedreader";
--  version = "2.8.2";
-+  version = "2.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "jangernert";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1qm7scrz8xm68zizcfn13ll4ksdd004fahki7gbwqagsr1fg62y8";
-+    sha256 = "1468kl1gip7h2k5l9x3shp3vxdnx08mr1n4845zinaqz4dpa70jv";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   ]);
- 
-   postPatch = ''
--    patchShebangs meson_post_install.py
-+    patchShebangs build-aux/meson_post_install.py
-   '';
- 
-   meta = with stdenv.lib; {
+Thanks @GRBurst!
