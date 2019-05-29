@@ -1,17 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: Allow passing packages to add to PATH
-Date: Wed, 29 May 2019 08:52:10 +0000
-Message-ID: <61999.r243120798@nixpkgs.nixlore.dev>
-In-Reply-To: <61999@nixpkgs.nixlore.dev>
-References: <61999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vnote: init at 2.5
+Date: Wed, 29 May 2019 09:11:34 +0000
+Message-ID: <61979.rc288467582@nixpkgs.nixlore.dev>
+In-Reply-To: <61979.rc288227518@nixpkgs.nixlore.dev>
+References: <61979@nixpkgs.nixlore.dev> <61979.rc288227518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61999#pullrequestreview-243120798
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288467582
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23750,6 +23750,8 @@ in
+>  
+>    ib-controller = callPackage ../applications/office/ib/controller { jdk=oraclejdk8; };
+>  
+> +  vnote = libsForQt5.callPackage ../applications/office/vnote { };
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Fixed and pushed
