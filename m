@@ -1,15 +1,23 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Bump patchelf and patchelfUnstable to 0.10
-Date: Wed, 29 May 2019 20:24:32 +0000
-Message-ID: <58715.c497095518@nixpkgs.nixlore.dev>
-In-Reply-To: <58715@nixpkgs.nixlore.dev>
-References: <58715@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2019 20:54:27 +0000
+Message-ID: <58715.rc288764023@nixpkgs.nixlore.dev>
+In-Reply-To: <58715.rc280557873@nixpkgs.nixlore.dev>
+References: <58715@nixpkgs.nixlore.dev> <58715.rc280557873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58715#issuecomment-497095518
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58715#discussion_r288764023
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil thanks for the heads up. It would be nice to, before I resolve conflicts, know how we proceed with CI (and whether we do it; I see that the other patch was merged no questions asked).
+> diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ autoreconfHook ];
+>    buildInputs = [ ];
+>  
+> -  doCheck = !stdenv.isDarwin;
+> +  doCheck = stdenv.hostPlatform.isMusl;
+
+The tests should succeed, see for example https://hydra.nixos.org/build/94118663.
