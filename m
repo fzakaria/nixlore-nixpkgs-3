@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quaternion: 0.0.9.4 -> 0.0.9.4c
+Subject: [PATCH 58/78] Merge staging-next into staging
 Date: Wed, 29 May 2019 08:42:01 +0000
-Message-ID: <62204.r243115271@nixpkgs.nixlore.dev>
-In-Reply-To: <62204@nixpkgs.nixlore.dev>
-References: <62204@nixpkgs.nixlore.dev>
+Message-ID: <62209.patch.3685108787b2@nixpkgs.nixlore.dev>
+In-Reply-To: <62209@nixpkgs.nixlore.dev>
+References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62204#pullrequestreview-243115271
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/3685108787b28ba4592b994bbb6f9cded8f60b9c
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+[nixlore: commit 3685108787b28ba4592b994bbb6f9cded8f60b9c is a merge and has no patch of its own.]
