@@ -1,17 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune: support for adding plugins
-Date: Wed, 29 May 2019 02:38:51 +0000
-Message-ID: <61385.c496760998@nixpkgs.nixlore.dev>
-In-Reply-To: <61385@nixpkgs.nixlore.dev>
-References: <61385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] blast: init at 2.10.0
+Date: Wed, 29 May 2019 08:44:50 +0000
+Message-ID: <61430.rc288456033@nixpkgs.nixlore.dev>
+In-Reply-To: <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
+References: <61430@nixpkgs.nixlore.dev> <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61385#issuecomment-496760998
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#discussion_r288456033
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this rebuild kakoune when adding plugins (seems to change buildInputs) ? if that's the case maybe use a wrapper like neovim/neovim-unwrapped, if not ignore my comment.
+> diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    rm -f $out/bin/*_unit_test
+> +
+> +    patchShebangs $out/bin/get_species_taxids.sh
+> +    patchShebangs $out/bin/legacy_blast.pl
+> +    patchShebangs $out/bin/update_blastdb.pl
+> +  '';
+> +
+> +
 
-when that's addressed ping kakune's maintainer.
+One empty line should be enough for readability
