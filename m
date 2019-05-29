@@ -1,46 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.curio: patch tests
-Date: Wed, 29 May 2019 21:33:00 +0000
-Message-ID: <62232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.curio: patch tests
+Date: Wed, 29 May 2019 21:33:01 +0000
+Message-ID: <62232.patch.82d1330c1c05@nixpkgs.nixlore.dev>
+In-Reply-To: <62232@nixpkgs.nixlore.dev>
+References: <62232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62232/commits/82d1330c1c051fe4a92b1df2e546791f40cdc29c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The tests currently will fail with
-```
-$ nix-shell -p python36Packages.curio
-...
-running install tests
-ImportError while loading conftest '/build/curio-0.9/tests/conftest.py'.
-py._path.local.LocalPath.ImportMismatchError: ('conftest', '/Users/beazley/Desktop/Projects/junk/curio/tests/conftest.py', local('/build/curio-0.9/tests/conftest.py'))
-```
-The package was distributed with a `tests/__pycache__/`  that is causing it to read invalid information.
-
-[I opened an issue on his repo to fix the pypi distribution](https://github.com/dabeaz/curio/issues/301), this is an temporary fix
-
-@marsam
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/curio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62232
-base-commit: f306e09bb8f1393b34f19c96ac8ed21e126d8859
+diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
+index 65d225dc377d..b60025a91b03 100644
+--- a/pkgs/development/python-modules/curio/default.nix
++++ b/pkgs/development/python-modules/curio/default.nix
+@@ -22,6 +22,8 @@ buildPythonPackage rec {
+   # test_aside_basic times out,
+   # test_aside_cancel fails because modifies PYTHONPATH and cant find pytest
+   checkPhase = ''
++    # __pycache__ was packaged accidentally, https://github.com/dabeaz/curio/issues/301
++    rm -r tests/__pycache__
+     pytest --deselect tests/test_task.py::test_aside_basic --deselect tests/test_task.py::test_aside_cancel
+   '';
+ 
