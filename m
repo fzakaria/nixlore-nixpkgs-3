@@ -1,35 +1,60 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mno16: init at 1.0
-Date: Wed, 29 May 2019 01:07:25 +0000
-Message-ID: <62195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mno16: init at 1.0
+Date: Wed, 29 May 2019 01:07:26 +0000
+Message-ID: <62195.patch.f0f6972dfd3a@nixpkgs.nixlore.dev>
+In-Reply-To: <62195@nixpkgs.nixlore.dev>
+References: <62195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62195/commits/f0f6972dfd3a1fcbb4a167cb75373afe06f169df
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-tiny monospaced font :D
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/mno16/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/data/fonts/mno16/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62195
-base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
+diff --git a/pkgs/data/fonts/mno16/default.nix b/pkgs/data/fonts/mno16/default.nix
+new file mode 100644
+index 000000000000..2a700be113a4
+--- /dev/null
++++ b/pkgs/data/fonts/mno16/default.nix
+@@ -0,0 +1,21 @@
++{ lib, fetchzip }:
++
++let
++  pname = "mno16";
++  version = "1.0";
++in fetchzip rec {
++  name = "${pname}-${version}";
++  url = "https://github.com/sevmeyer/${pname}/releases/download/${version}/${name}.zip";
++  sha256 = "1x06nl281fcjk6g1p4cgrgxakmwcci6vvasskaygsqlzxd8ig87w";
++
++  postFetch = ''
++    mkdir -p $out/share/fonts/truetype
++    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype/
++  '';
++
++  meta = with lib; {
++    description = "minimalist monospaced font";
++    homepage = https://sev.dev/fonts/mno16; 
++    license = licenses.cc0;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86a023fb8c6f..18949e0ecdb5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16376,6 +16376,8 @@ in
+ 
+   medio = callPackage ../data/fonts/medio { };
+ 
++  mno16 = callPackage ../data/fonts/mno16 { };
++
+   mnist = callPackage ../data/machine-learning/mnist { };
+ 
+   mobile-broadband-provider-info = callPackage ../data/misc/mobile-broadband-provider-info { };
