@@ -1,45 +1,15 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/78] jackaudio: restrict aften dependency to Darwin
-Date: Wed, 29 May 2019 08:41:26 +0000
-Message-ID: <62209.patch.19dd11558866@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/78] Merge #61179: stdenv, cacert: $NIX_SSL_CERT_FILE changes
+Date: Wed, 29 May 2019 08:41:27 +0000
+Message-ID: <62209.patch.96a604320a04@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/19dd115588667b1f4cff178ded84642b6a14f45a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/96a604320a044a49c8f74114cbf3f66b86399529
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/jackaudio/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index a7b3e5f0fdef..fb7c26a6d7ae 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, fetchFromGitHub, pkgconfig, python2Packages, makeWrapper
- , fetchpatch
- , bash, libsamplerate, libsndfile, readline, eigen, celt
--, wafHook, aften
-+, wafHook
- # Darwin Dependencies
--, AudioUnit, CoreAudio, cf-private, libobjc, Accelerate
-+, aften, AudioUnit, CoreAudio, cf-private, libobjc, Accelerate
- 
- # Optional Dependencies
- , dbus ? null, libffado ? null, alsaLib ? null
-@@ -40,9 +40,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig python makeWrapper wafHook ];
-   buildInputs = [ libsamplerate libsndfile readline eigen celt
-     optDbus optPythonDBus optLibffado optAlsaLib optLibopus
--    aften
-   ] ++ optionals stdenv.isDarwin [
--    AudioUnit CoreAudio Accelerate cf-private libobjc
-+    aften AudioUnit CoreAudio Accelerate cf-private libobjc
-   ];
- 
-   prePatch = ''
+[nixlore: commit 96a604320a044a49c8f74114cbf3f66b86399529 is a merge and has no patch of its own.]
