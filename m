@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "remche" <remche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Yade: init at 2017.01a
-Date: Sat, 18 May 2019 11:24:36 +0000
-Message-ID: <26873.c493669606@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2019 09:04:07 +0000
+Message-ID: <26873.c496851021@nixpkgs.nixlore.dev>
 In-Reply-To: <26873@nixpkgs.nixlore.dev>
 References: <26873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873#issuecomment-493669606
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873#issuecomment-496851021
+X-GitHub-Login: remche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@remche any motivation to continue with this PR?
+nop, let's close.
