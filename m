@@ -1,52 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ddclient fails to build due to a comment in a multi-line command
-Date: Wed, 29 May 2019 13:11:06 +0000
-Message-ID: <62216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recurseIntoAttrs of coqPackages
+Date: Wed, 29 May 2019 13:28:41 +0000
+Message-ID: <62217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62216
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62217
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Building `ddclient` on nixpkgs master fails with the error:
+The purpose of this PR is to trigger the build of coqPackages in hydra to make available directly all the binary `.vo` final
 
-```
-[...]
-configuring
-/nix/store/f0rda5z44drinxg2b2iyx0qdrw32b02q-builder.sh: line 19: --replace: command not found
-note: keeping build directory '/tmp/nix-build-perl5.28.2-ddclient-3.9.0.drv-3'
-builder for '/nix/store/9fzb76zh997rr8m9w7rr8zh6py63ihh8-perl5.28.2-ddclient-3.9.0.drv' failed with exit code 127
-error: build of '/nix/store/9fzb76zh997rr8m9w7rr8zh6py63ihh8-perl5.28.2-ddclient-3.9.0.drv' failed
-```
+@vbgl was this the right thing to do?
 
-The problem seems to be comment in a multi-line command in `preConfigure` phase introduced in PR https://github.com/NixOS/nixpkgs/pull/62068:
-``` nix
-  preConfigure = ''
-    touch Makefile.PL
-    substituteInPlace ddclient \
-      --replace 'in the output of ifconfig' 'in the output of ip addr show' \
-      --replace 'ifconfig -a'               '${iproute}/sbin/ip addr show' \
-      --replace 'ifconfig $arg'             '${iproute}/sbin/ip addr show $arg' \
-   # Until we get the patchShebangs fixed (issue #55786) we need to patch this manually
-      --replace '/usr/bin/perl'		    '${perl}/bin/perl'
-  '';
-```
+###### Things done
 
-cc @mmahut @aanderse 
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.4, NixOS, 19.09pre180832.c7bcd4277cc (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre181008.eccb90a2d99"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62216
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62217
+base-commit: 60b59c34a868f5e835e8af187b961ed328dd23e9
