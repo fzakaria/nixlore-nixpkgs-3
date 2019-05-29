@@ -1,40 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agave: 009 -> v10
-Date: Wed, 29 May 2019 01:24:12 +0000
-Message-ID: <62197.patch.94b155aa8be0@nixpkgs.nixlore.dev>
-In-Reply-To: <62197@nixpkgs.nixlore.dev>
-References: <62197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: 3.0.1 -> 3.0.2
+Date: Wed, 29 May 2019 01:31:50 +0000
+Message-ID: <62198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62197/commits/94b155aa8be0b039c5cf5bc3b95771609f2af401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62198
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/agave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
-index b9417256867e..e9f4fbd48678 100644
---- a/pkgs/data/fonts/agave/default.nix
-+++ b/pkgs/data/fonts/agave/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "agave";
--  version = "009";
-+  version = "10";
- in fetchurl {
-   name = "${pname}-${version}";
-   url = "https://github.com/agarick/agave/releases/download/v${version}/agave-r.ttf";
-@@ -13,7 +13,7 @@ in fetchurl {
-     install -D $downloadedFile $out/share/fonts/truetype/agave-r.ttf
-   '';
- 
--  sha256 = "16qvz3zpwiq2nw0gxygva5pssswcia5xp0q6ir5jfkackvqf3fql";
-+  sha256 = "1mfj6a9sp00mjz7420yyrbbs5bqks3fz2slwgcppklxnz0890r9f";
- 
-   meta = with lib; {
-     description = "truetype monospaced typeface designed for X environments";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62198
+base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
