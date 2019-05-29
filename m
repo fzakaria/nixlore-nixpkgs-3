@@ -1,47 +1,21 @@
-From: "Brice Waegeneire" <brice.wge@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xbanish: 1.5 -> 1.6
-Date: Wed, 29 May 2019 16:13:21 +0000
-Message-ID: <62225.patch.69895da2afc4@nixpkgs.nixlore.dev>
-In-Reply-To: <62225@nixpkgs.nixlore.dev>
-References: <62225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
+Date: Wed, 29 May 2019 16:25:44 +0000
+Message-ID: <62177.c497009745@nixpkgs.nixlore.dev>
+In-Reply-To: <62177@nixpkgs.nixlore.dev>
+References: <62177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62225/commits/69895da2afc4700681645961b4824fe6e55341ff
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-497009745
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xbanish/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+> > Why did you remove addOpenGLRunpath from libglvnd? Looks like an accident to me.
+>
+> Sorry i should have commented on that. But leaving it here leads to an infinite recursion because libglvnd -> addOpenGLRunpath -> mesa -> libglvnd. I am pretty sure it is unnecessary because it does not link against libGL or libEGL at all. It is the library used to detect which driver vendor you will need.
 
-diff --git a/pkgs/tools/X11/xbanish/default.nix b/pkgs/tools/X11/xbanish/default.nix
-index f78d3c2b924f..142d7d17fe77 100644
---- a/pkgs/tools/X11/xbanish/default.nix
-+++ b/pkgs/tools/X11/xbanish/default.nix
-@@ -1,8 +1,9 @@
- {stdenv, fetchFromGitHub, libX11, libXi, libXt, libXfixes, libXext}:
- 
- stdenv.mkDerivation rec {
--  version = "1.5";
--  name = "xbanish-${version}";
-+  version = "1.6";
-+  pname = "xbanish";
-+  name = "${pname}-${version}";
- 
-   buildInputs = [
-     libX11 libXi libXt libXfixes libXext
-@@ -10,9 +11,9 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "jcs";
--    repo = "xbanish";
--    rev = "5cbc51a88739bc7ebe3ea3114ec423890d180146";
--    sha256 = "0n5aiqfwx9ga8qjszymfmbnmygcracrgvvpmgll7mflp2jnvzq6j";
-+    repo = "${pname}";
-+    rev = "v${version}";
-+    sha256 = "0vp8ja68hpmqkl61zyjar3czhmny1hbm74m8f393incfz1ymr3i8";
-   };
- 
-   makeFlags=[ "PREFIX=$(out)" ];
+`libglvnd` provides a generic `libGL`/`libEGL` that programs should link to and use. It is a dispatch library which figures out the `<vendor>`, `dlopen`s `libGLX_<vendor>`/`libEGL_<vendor>` and forwards calls to it. Possible vendor libraries are `mesa_drivers` (`libGLX_mesa`, ...) and `nvidia-x11` (`libGLX_nvidia`, ...).
+
+`libglvnd` needs to have `/run/opengl-driver/lib` in `RUNPATH` so that the vendor libraries are found by `dlopen` even in the absence of `LD_LIBRARY_PATH`. This was the whole point of #60985 and removing it would re-introduce #22760. The purpose of the `RUNPATH` is not to find `libGL`/`libEGL` but to find the vendor libraries.
