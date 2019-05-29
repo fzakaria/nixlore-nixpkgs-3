@@ -1,34 +1,46 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: 1.10.1 -> 1.10.2
-Date: Wed, 29 May 2019 07:44:48 +0000
-Message-ID: <62206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watchexec: 1.10.1 -> 1.10.2
+Date: Wed, 29 May 2019 07:44:49 +0000
+Message-ID: <62206.patch.b9e8a605900a@nixpkgs.nixlore.dev>
+In-Reply-To: <62206@nixpkgs.nixlore.dev>
+References: <62206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62206/commits/b9e8a605900a26bf56c80e011057bc655b05d161
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/watchexec/watchexec/releases/tag/1.10.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/watchexec/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62206
-base-commit: 1540c0e120cad9a434af9f362378063c41e8987e
+diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+index b3f5e90c3f4e..b0471e56c078 100644
+--- a/pkgs/tools/misc/watchexec/default.nix
++++ b/pkgs/tools/misc/watchexec/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, rustPlatform, fetchFromGitHub, CoreServices, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  name = "watchexec-${version}";
+-  version = "1.10.1";
++  pname = "watchexec";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "watchexec";
+-    repo = "watchexec";
++    owner = pname;
++    repo = pname;
+     rev = version;
+-    sha256 = "0azfnqx5v1shsd7jdxzn41awh9dbjykv8h1isrambc86ygr1c1cy";
++    sha256 = "10h9g6r5zkm71zpr33imh49187xx1wcv9sw7bf5dllgnxabd0lql";
+   };
+ 
+-  cargoSha256 = "1xlcfr2q2pw47sav9iryjva7w9chv90g18hszq8s0q0w71sccv6j";
++  cargoSha256 = "1sqwplvpg0n9j0h9j94m7a6ylgqi4y4wyx489y09z9gm7aqgrsjc";
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [
+     CoreServices
