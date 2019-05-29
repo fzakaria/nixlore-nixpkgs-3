@@ -1,16 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xarchiver: 0.5.4.12 -> 0.5.4.14
-Date: Wed, 29 May 2019 07:50:58 +0000
-Message-ID: <62207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xarchiver: 0.5.4.12 -> 0.5.4.14
+Date: Wed, 29 May 2019 07:50:59 +0000
+Message-ID: <62207.patch.acb3ace5c942@nixpkgs.nixlore.dev>
+In-Reply-To: <62207@nixpkgs.nixlore.dev>
+References: <62207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62207/commits/acb3ace5c9422371a8b85da476506fd9d9f882af
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changelog seems only at the level of 5.4.x:
 
@@ -19,23 +19,39 @@ https://github.com/ib/xarchiver/blob/0.5.4.14/ChangeLog
 Commits from 0.5.4.12 to 0.5.4.14:
 
 https://github.com/ib/xarchiver/compare/0.5.4.12...0.5.4.14
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/xarchiver/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62207
-base-commit: 4d0ec78406ca57986234d22fffbba5dc077f2701
+diff --git a/pkgs/tools/archivers/xarchiver/default.nix b/pkgs/tools/archivers/xarchiver/default.nix
+index d8c4175e7760..9860c2b34bd4 100644
+--- a/pkgs/tools/archivers/xarchiver/default.nix
++++ b/pkgs/tools/archivers/xarchiver/default.nix
+@@ -1,24 +1,16 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, gtk3, pkgconfig, intltool, libxslt, hicolor-icon-theme }:
++{ stdenv, fetchFromGitHub, gtk3, pkgconfig, intltool, libxslt, hicolor-icon-theme }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.5.4.12";
++  version = "0.5.4.14";
+   name = "xarchiver-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "ib";
+     repo = "xarchiver";
+     rev = "${version}";
+-    sha256 = "13d8slcx3frz0dhl1w4llj7001n57cjjb8r7dlaw5qacaas3xfwi";
++    sha256 = "1iklwgykgymrwcc5p1cdbh91v0ih1m58s3w9ndl5kyd44bwlb7px";
+   };
+ 
+-  patches = [
+-    # Fixes darwin build, remove with next update.
+-    (fetchpatch {
+-      url = https://github.com/ib/xarchiver/commit/8c69d066a827419feafd0bd047d19207ceadc7df.patch;
+-      sha256 = "1ch1409hx1ynkm0mz93zy8h7wvcrsn56sz7lczsf6hznc8yzl0qg";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ gtk3 intltool libxslt hicolor-icon-theme ];
+ 
