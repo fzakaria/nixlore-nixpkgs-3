@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] limesurvey: 2.05_plus_141210 -> 3.17.1+190408, init module
-Date: Wed, 29 May 2019 03:16:09 +0000
-Message-ID: <57752.c496767545@nixpkgs.nixlore.dev>
-In-Reply-To: <57752@nixpkgs.nixlore.dev>
-References: <57752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: fix install_name on Darwin
+Date: Wed, 29 May 2019 09:55:25 +0000
+Message-ID: <57947.c496869268@nixpkgs.nixlore.dev>
+In-Reply-To: <57947@nixpkgs.nixlore.dev>
+References: <57947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57752#issuecomment-496767545
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57947#issuecomment-496869268
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> Fetching the source fails, seems like that's not a stable url.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/3
+It's working now. Sounds like a hiccup with Intel's website.
