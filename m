@@ -1,19 +1,33 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "hyphon81" <hyphon81@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 0.0.1pre52_6905a4d -> 0.2.0
-Date: Wed, 29 May 2019 20:24:20 +0000
-Message-ID: <62213.rc288752154@nixpkgs.nixlore.dev>
-In-Reply-To: <62213.patch.5c743b86a51f@nixpkgs.nixlore.dev>
-References: <62213@nixpkgs.nixlore.dev> <62213.patch.5c743b86a51f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyworld: init at 0.2.8
+Date: Wed, 29 May 2019 20:28:11 +0000
+Message-ID: <62231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62213#discussion_r288752154
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62231
+X-GitHub-Login: hyphon81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
-> @@ -0,0 +1,39 @@
-> +{ flavor ? ""
+###### Motivation for this change
 
-Why are `flavor` and `ldflags` necessary? In particular, `flavor` is used to suffix the binary name, but unless you want to do something like "build 2 copies of `conmon` and put them both in `PATH` through `nix-env` without a conflict" -- which seems like a weird use case, IMO -- I don't see why you would want this. Generally if you want to change stuff like this you'd just do an `override`. I may not be understanding the use case here.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62231
+base-commit: 2c074fc6c8d278a8e8e7c3bfec42b7e762199fb4
