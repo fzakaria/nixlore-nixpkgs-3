@@ -1,42 +1,34 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libqmatrixclient: 0.5.1.2 -> 0.5.2
-Date: Wed, 29 May 2019 03:00:50 +0000
-Message-ID: <62204.patch.56eac1c2ef53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] quaternion: 0.0.9.4 -> 0.0.9.4c
+Date: Wed, 29 May 2019 03:00:51 +0000
+Message-ID: <62204.patch.907e3c83743c@nixpkgs.nixlore.dev>
 In-Reply-To: <62204@nixpkgs.nixlore.dev>
 References: <62204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62204/commits/56eac1c2ef53d120d8759ab21389508d352c7956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62204/commits/907e3c83743cc2de64f0b3e207497b430cc651d7
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is technically not needed as the changes only relate to appstream packaging
+but as we are rebuilding it anyway due to libqmatrixclient changing, we might as
+well.
 ---
- pkgs/development/libraries/libqmatrixclient/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/quaternion/default.nix       | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libqmatrixclient/default.nix b/pkgs/development/libraries/libqmatrixclient/default.nix
-index a81e4ff07803..f175bb6ea6d9 100644
---- a/pkgs/development/libraries/libqmatrixclient/default.nix
-+++ b/pkgs/development/libraries/libqmatrixclient/default.nix
-@@ -12,6 +12,10 @@ let
-       inherit sha256;
-     };
- 
-+    postPatch = ''
-+      sed -i -e '/example/Id' CMakeLists.txt
-+    '';
-+
-     buildInputs = [ qtbase qtmultimedia ];
- 
-     nativeBuildInputs = [ cmake ];
-@@ -27,6 +31,7 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+index 9271dc6ba4db..8f18d25089cc 100644
+--- a/pkgs/applications/networking/instant-messengers/quaternion/default.nix
++++ b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+@@ -37,6 +37,7 @@ let
+   };
  
  in rec {
-   libqmatrixclient_0_4 = generic "0.4.2.1" "056hvp2m74wx72yd8vai18siddj9l8bhrvrkc4ia4cwjsqw02kid" "v";
--  libqmatrixclient_0_5 = generic "0.5.1.2" "0vvpm1vlqfvhgfvavifrj4998g8v33hp5xjf0n8zfsmg4lxlnfg1" "";
-+  libqmatrixclient_0_5 = generic "0.5.2"   "1bhlqfs7251fss4icx794ka614npr6zyrpp4qwc4q5408ykfm7lr" "";
+-  quaternion     = generic "0.0.9.4"     "12mkwiqqbi4774kwl7gha72jyf0jf547acy6rw8ry249zl4lja54" "" libqmatrixclient_0_5;
++  quaternion     = generic "0.0.9.4c"     "12mkwiqqbi4774kwl7gha72jyf0jf547acy6rw8ry249zl4lja54" "" libqmatrixclient_0_5;
 +
-   libqmatrixclient = libqmatrixclient_0_4;
+   quaternion-git = quaternion;
  }
