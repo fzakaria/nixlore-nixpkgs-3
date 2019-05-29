@@ -1,46 +1,31 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/78] icu64: init at 64.2
-Date: Wed, 29 May 2019 08:41:08 +0000
-Message-ID: <62209.patch.01d805a43204@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/78] icu: 59 -> 64
+Date: Wed, 29 May 2019 08:41:09 +0000
+Message-ID: <62209.patch.2fe63c8faf9f@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/01d805a432048c8f7da870e971c7993781761c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/2fe63c8faf9f4db4cee1fed0ea1aa82da4a7bfd2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/icu/64.nix | 4 ++++
- pkgs/top-level/all-packages.nix       | 5 +++++
- 2 files changed, 9 insertions(+)
- create mode 100644 pkgs/development/libraries/icu/64.nix
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/icu/64.nix b/pkgs/development/libraries/icu/64.nix
-new file mode 100644
-index 000000000000..c7bdd22c1793
---- /dev/null
-+++ b/pkgs/development/libraries/icu/64.nix
-@@ -0,0 +1,4 @@
-+import ./base.nix {
-+  version = "64.2";
-+  sha256 = "0v0xsf14xwlj125y9fd8lrhsaych4d8liv8gr746zng6g225szb2";
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29733e3887c3..206ba8d8857a 100644
+index 206ba8d8857a..406edbb64496 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10764,6 +10764,11 @@ in
-   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+@@ -10770,7 +10770,7 @@ in
        stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
      }));
-+  icu64 = callPackage ../development/libraries/icu/64.nix ({
-+    nativeBuildRoot = buildPackages.icu64.override { buildRootOnly = true; };
-+  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-+    }));
  
-   icu = icu59;
+-  icu = icu59;
++  icu = icu64;
+ 
+   id3lib = callPackage ../development/libraries/id3lib { };
  
