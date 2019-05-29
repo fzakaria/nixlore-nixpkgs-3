@@ -1,37 +1,42 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quaternion: 0.0.9.4 -> 0.0.9.4c
-Date: Wed, 29 May 2019 03:00:49 +0000
-Message-ID: <62204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libqmatrixclient: 0.5.1.2 -> 0.5.2
+Date: Wed, 29 May 2019 03:00:50 +0000
+Message-ID: <62204.patch.56eac1c2ef53@nixpkgs.nixlore.dev>
+In-Reply-To: <62204@nixpkgs.nixlore.dev>
+References: <62204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62204/commits/56eac1c2ef53d120d8759ab21389508d352c7956
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The libqmatrixclient change is needed to fix a bug with direct chats being marked unread incorrectly and the quaternion change is technically not needed as the changes only relate to appstream packaging but as we are rebuilding it anyway due to libqmatrixclient changing, we might as well.
-
-Will test it out tonight.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libqmatrixclient/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62204
-base-commit: 63ff37f27805675cd35dc6fed8d0649d84b85be8
+diff --git a/pkgs/development/libraries/libqmatrixclient/default.nix b/pkgs/development/libraries/libqmatrixclient/default.nix
+index a81e4ff07803..f175bb6ea6d9 100644
+--- a/pkgs/development/libraries/libqmatrixclient/default.nix
++++ b/pkgs/development/libraries/libqmatrixclient/default.nix
+@@ -12,6 +12,10 @@ let
+       inherit sha256;
+     };
+ 
++    postPatch = ''
++      sed -i -e '/example/Id' CMakeLists.txt
++    '';
++
+     buildInputs = [ qtbase qtmultimedia ];
+ 
+     nativeBuildInputs = [ cmake ];
+@@ -27,6 +31,7 @@ let
+ 
+ in rec {
+   libqmatrixclient_0_4 = generic "0.4.2.1" "056hvp2m74wx72yd8vai18siddj9l8bhrvrkc4ia4cwjsqw02kid" "v";
+-  libqmatrixclient_0_5 = generic "0.5.1.2" "0vvpm1vlqfvhgfvavifrj4998g8v33hp5xjf0n8zfsmg4lxlnfg1" "";
++  libqmatrixclient_0_5 = generic "0.5.2"   "1bhlqfs7251fss4icx794ka614npr6zyrpp4qwc4q5408ykfm7lr" "";
++
+   libqmatrixclient = libqmatrixclient_0_4;
+ }
