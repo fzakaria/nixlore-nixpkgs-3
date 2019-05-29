@@ -1,40 +1,39 @@
-From: "jhaasdijk" <j.haasdijk@student.ru.nl>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/78] gdb: 8.2.1 -> 8.3
-Date: Wed, 29 May 2019 08:41:14 +0000
-Message-ID: <62209.patch.78bd2e82cc7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/78] librsvg: 2.44.13 -> 2.44.14
+Date: Wed, 29 May 2019 08:41:15 +0000
+Message-ID: <62209.patch.fa7c6b83cb57@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/78bd2e82cc7b1a06cd965ee0b5f2ce8c59d45eb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/fa7c6b83cb5735d0c08356ee4c240211457b71cf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/gdb/default.nix | 4 ++--
+ pkgs/development/libraries/librsvg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 722490a56a93..100283656782 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index d46c7f7367a8..0cbd60409b43 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -5,14 +5,14 @@
  
  let
-   basename = "gdb-${version}";
--  version = "8.2.1";
-+  version = "8.3";
+   pname = "librsvg";
+-  version = "2.44.13";
++  version = "2.44.14";
  in
- 
- assert pythonSupport -> python3 != null;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnu/gdb/${basename}.tar.xz";
--    sha256 = "00i27xqawjv282a07i73lp1l02n0a3ywzhykma75qg500wll6sha";
-+    sha256 = "0bnpzz0rl672xg5547q5qck2sxi6cnyixmk8bbb4gifw17ipwbw0";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "13ybdfx1agp0is81hy699nqvzb4zg1msjyvsmqcx0hb41jzn1mnj";
++    sha256 = "00z3qimpk909pcqq0jlsis5sskc6kn7cqia20smd9k9rhs3ag1ba";
    };
  
-   patches = [
+   outputs = [ "out" "dev" "installedTests" ];
