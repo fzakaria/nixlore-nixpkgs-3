@@ -1,33 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "jhaasdijk" <j.haasdijk@student.ru.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/78] pypi2nix: fix $IN_NIX_SHELL test
-Date: Wed, 29 May 2019 08:41:13 +0000
-Message-ID: <62209.patch.99760ed95bc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/78] gdb: 8.2.1 -> 8.3
+Date: Wed, 29 May 2019 08:41:14 +0000
+Message-ID: <62209.patch.78bd2e82cc7b@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/99760ed95bc2e31cadeda9d0911a8d38d6077df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/78bd2e82cc7b1a06cd965ee0b5f2ce8c59d45eb3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In nix 2.0 this changed: https://github.com/NixOS/nix/commit/1bffd83
-I only kept the original intention and did no kind of verification.
 ---
- pkgs/development/tools/pypi2nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/misc/gdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/pypi2nix/default.nix b/pkgs/development/tools/pypi2nix/default.nix
-index 70c292365abc..e3d458fc6483 100644
---- a/pkgs/development/tools/pypi2nix/default.nix
-+++ b/pkgs/development/tools/pypi2nix/default.nix
-@@ -43,7 +43,7 @@ in stdenv.mkDerivation rec {
-     mv click-*/click                    $out/pkgs/click
-     mv requests-*/requests              $out/pkgs/
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 722490a56a93..100283656782 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -13,7 +13,7 @@
  
--    if [ "$IN_NIX_SHELL" != "1" ]; then
-+    if [ -z "$IN_NIX_SHELL" ]; then
-       if [ -e git-export ]; then
-         mv git-export/src/pypi2nix      $out/pkgs/pypi2nix
-       else
+ let
+   basename = "gdb-${version}";
+-  version = "8.2.1";
++  version = "8.3";
+ in
+ 
+ assert pythonSupport -> python3 != null;
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdb/${basename}.tar.xz";
+-    sha256 = "00i27xqawjv282a07i73lp1l02n0a3ywzhykma75qg500wll6sha";
++    sha256 = "0bnpzz0rl672xg5547q5qck2sxi6cnyixmk8bbb4gifw17ipwbw0";
+   };
+ 
+   patches = [
