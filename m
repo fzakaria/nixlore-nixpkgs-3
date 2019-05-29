@@ -1,33 +1,39 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/78] python*Packages.PyICU: switch patch URL
-Date: Wed, 29 May 2019 08:42:20 +0000
-Message-ID: <62209.patch.a94f0c68c7c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/78] python*Packages.PyICU: 2.0.3 -> 2.3.1
+Date: Wed, 29 May 2019 08:42:21 +0000
+Message-ID: <62209.patch.326148ec9bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/a94f0c68c7c4f2d1e4480cc9057d5d858b278096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/326148ec9bb5e5d93c23e720287f000f76ab2cae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... to one that works and should keep working over long term.
+This fixes build with our new default icu version.
+The changelog seems safe:
+https://github.com/ovalhub/pyicu/blob/master/CHANGES
 ---
- pkgs/development/python-modules/pyicu/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyicu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyicu/default.nix b/pkgs/development/python-modules/pyicu/default.nix
-index 6eba02e59ce2..f41edfc960dd 100644
+index f41edfc960dd..a9523826b110 100644
 --- a/pkgs/development/python-modules/pyicu/default.nix
 +++ b/pkgs/development/python-modules/pyicu/default.nix
-@@ -18,7 +18,8 @@ buildPythonPackage rec {
+@@ -9,11 +9,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyICU";
+-  version = "2.0.3";
++  version = "2.3.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0pzss3l0b0vcsyr7wlqdd6pkcqldspajfgd9k2iijf6r152d2ln4";
++    sha256 = "ddb2b453853b4c25db382bc5e8c4cde09b3f4696ef1e1494f8294e174f459cf4";
+   };
  
    patches = [
-     (fetchpatch {
--      url = https://sources.debian.org/data/main/p/pyicu/2.0.3-1/debian/patches/icu_test.patch;
-+      url = "https://salsa.debian.org/python-team/modules/pyicu/raw/debian/2.2-2/"
-+            + "debian/patches/icu_test.patch";
-       sha256 = "1iavdkyqixm9i753svl17barla93b7jzgkw09dn3hnggamx7zwx9";
-     })
-   ];
