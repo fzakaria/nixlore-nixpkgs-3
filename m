@@ -1,35 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feedreader: 2.8.2 -> 2.9.2
-Date: Wed, 29 May 2019 02:03:03 +0000
-Message-ID: <62201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feedreader: 2.8.2 -> 2.9.2
+Date: Wed, 29 May 2019 02:03:04 +0000
+Message-ID: <62201.patch.b186b03253dd@nixpkgs.nixlore.dev>
+In-Reply-To: <62201@nixpkgs.nixlore.dev>
+References: <62201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62201/commits/b186b03253dddf4724c212b347868c939d9d93a2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update goodness
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/jangernert/FeedReader/releases/tag/v2.9.1
+https://github.com/jangernert/FeedReader/releases/tag/v2.9.2
 ---
+ .../networking/feedreaders/feedreader/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62201
-base-commit: 21e2601d2a7253fe3c9e3c20d8cfa47b2e428555
+diff --git a/pkgs/applications/networking/feedreaders/feedreader/default.nix b/pkgs/applications/networking/feedreaders/feedreader/default.nix
+index 22b2e2f43c45..ed42f7607b46 100644
+--- a/pkgs/applications/networking/feedreaders/feedreader/default.nix
++++ b/pkgs/applications/networking/feedreaders/feedreader/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "feedreader";
+-  version = "2.8.2";
++  version = "2.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jangernert";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1qm7scrz8xm68zizcfn13ll4ksdd004fahki7gbwqagsr1fg62y8";
++    sha256 = "1468kl1gip7h2k5l9x3shp3vxdnx08mr1n4845zinaqz4dpa70jv";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   ]);
+ 
+   postPatch = ''
+-    patchShebangs meson_post_install.py
++    patchShebangs build-aux/meson_post_install.py
+   '';
+ 
+   meta = with stdenv.lib; {
