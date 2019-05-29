@@ -1,38 +1,22 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cython: 0.29.7 -> 0.29.9
-Date: Wed, 29 May 2019 22:28:51 +0000
-Message-ID: <62233.patch.84f6cccc265a@nixpkgs.nixlore.dev>
-In-Reply-To: <62233@nixpkgs.nixlore.dev>
-References: <62233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.curio: patch tests
+Date: Wed, 29 May 2019 22:45:50 +0000
+Message-ID: <62232.rc288797733@nixpkgs.nixlore.dev>
+In-Reply-To: <62232.patch.82d1330c1c05@nixpkgs.nixlore.dev>
+References: <62232@nixpkgs.nixlore.dev> <62232.patch.82d1330c1c05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62233/commits/84f6cccc265a2a5d6f2f6b1f048c560ef9d4bd95
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62232#discussion_r288797733
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cython/cython/releases/tag/0.29.9
-https://github.com/cython/cython/releases/tag/0.29.8
----
- pkgs/development/python-modules/Cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
+> @@ -22,6 +22,7 @@ buildPythonPackage rec {
+>    # test_aside_basic times out,
+>    # test_aside_cancel fails because modifies PYTHONPATH and cant find pytest
+>    checkPhase = ''
+> +    rm -r tests/__pycache__ # was packaged with this accidentally
 
-diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index 277a3b047d1c..b44f2a67f51b 100644
---- a/pkgs/development/python-modules/Cython/default.nix
-+++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -26,11 +26,11 @@ let
- 
- in buildPythonPackage rec {
-   pname = "Cython";
--  version = "0.29.7";
-+  version = "0.29.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "55d081162191b7c11c7bfcb7c68e913827dfd5de6ecdbab1b99dab190586c1e8";
-+    sha256 = "05gjdnhrsgprrp8n5mbvc96i4vnfgn1vjgqafqy3z7yj0qy073mq";
-   };
- 
-   nativeBuildInputs = [
+would you mind adding a link to the curio issue here? besides that LGTM
