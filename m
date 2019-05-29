@@ -1,35 +1,48 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysdig: 0.25 -> 0.26.1
-Date: Wed, 29 May 2019 08:01:00 +0000
-Message-ID: <62208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysdig: 0.25 -> 0.26.1
+Date: Wed, 29 May 2019 08:01:01 +0000
+Message-ID: <62208.patch.101b2ff117ce@nixpkgs.nixlore.dev>
+In-Reply-To: <62208@nixpkgs.nixlore.dev>
+References: <62208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62208/commits/101b2ff117ceca82ca400e675404f1b28cf5e3ac
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes build with 5.1 kernel.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 16ea5a8ca3b90d48a246a926b624ff0b92724249)
 ---
+ pkgs/os-specific/linux/sysdig/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62208
-base-commit: 4d0ec78406ca57986234d22fffbba5dc077f2701
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index 87cc4db640e3..3001c8f07c56 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "sysdig-${version}";
+-  version = "0.25";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "draios";
+     repo = "sysdig";
+     rev = version;
+-    sha256 = "1591jz4fmgk5r3q410h771nzhv6wfqpnr7pn34kpc5rl0vhky37m";
++    sha256 = "0mvm14s5lyxddf6fcfwrv7vd8r8vfw9z4447jl5mcvji2rnyywqz";
+   };
+ 
+   nativeBuildInputs = [ cmake perl ];
+@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preConfigure = ''
++    cmakeFlagsArray+=(-DCMAKE_EXE_LINKER_FLAGS="-ltbb -lcurl")
++
+     export INSTALL_MOD_PATH="$out"
+   '' + optionalString (kernel != null) ''
+     export KERNELDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
