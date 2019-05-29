@@ -1,36 +1,48 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcanberra: add patch to stop crashing on wayland
-Date: Wed, 29 May 2019 00:21:35 +0000
-Message-ID: <62184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcanberra: add patch to stop crashing on wayland
+Date: Wed, 29 May 2019 00:21:36 +0000
+Message-ID: <62184.patch.0202d6db56d9@nixpkgs.nixlore.dev>
+In-Reply-To: <62184@nixpkgs.nixlore.dev>
+References: <62184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62184/commits/0202d6db56d9cb2bedc1541f826e52589f642bf9
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Without the applied patch libcanberra assumes the display is an X11
 display and subsequently crashes on wayland.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libcanberra/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62184
-base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
+diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
+index 460a58a19a70..6d76c9411147 100644
+--- a/pkgs/development/libraries/libcanberra/default.nix
++++ b/pkgs/development/libraries/libcanberra/default.nix
+@@ -22,12 +22,20 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--disable-oss" ];
+ 
+-  patchFlags = "-p0";
+-  patches = stdenv.lib.optional stdenv.isDarwin
++  patches = [
+     (fetchpatch {
++      name = "0001-gtk-Don-t-assume-all-GdkDisplays-are-GdkX11Displays-.patch";
++      url = http://git.0pointer.net/libcanberra.git/patch/?id=c0620e432650e81062c1967cc669829dbd29b310;
++      sha256 = "0rc7zwn39yxzxp37qh329g7375r5ywcqcaak8ryd0dgvg8m5hcx9";
++    })
++  ];
++
++  postPatch = (stdenv.lib.optional stdenv.isDarwin) ''
++    patch -p0 < ${fetchpatch {
+       url = "https://raw.githubusercontent.com/macports/macports-ports/master/audio/libcanberra/files/patch-configure.diff";
+       sha256 = "1f7h7ifpqvbfhqygn1b7klvwi80zmpv3538vbmq7ql7bkf1q8h31";
+-    });
++    }}
++  '';
+ 
+   postInstall = ''
+     for f in $out/lib/*.la; do
