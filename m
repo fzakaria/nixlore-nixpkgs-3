@@ -1,36 +1,52 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/78] pythonPackages.elasticsearch-dsl: 6.3.1 -> 7.0.0
-Date: Wed, 29 May 2019 08:41:43 +0000
-Message-ID: <62209.patch.3df8bed953cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/78] libbytesize: 1.4 -> 2.0
+Date: Wed, 29 May 2019 08:41:44 +0000
+Message-ID: <62209.patch.72fc6f7e5ce3@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/3df8bed953cbd815c9fca9fc932368f13e4fbf30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/72fc6f7e5ce3d281e9803cd5df37591c63755e50
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch-dsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libbytesize/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch-dsl/default.nix b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-index 805bacbd716a..1ca8c9b55ff2 100644
---- a/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/libraries/libbytesize/default.nix b/pkgs/development/libraries/libbytesize/default.nix
+index 724e9f1b74a3..97f8e17a5f62 100644
+--- a/pkgs/development/libraries/libbytesize/default.nix
++++ b/pkgs/development/libraries/libbytesize/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gettext
+ , gtk-doc, libxslt, docbook_xml_dtd_43, docbook_xsl
+-, python3, pcre, gmp, mpfr
++, python3, pcre2, gmp, mpfr
+ }:
  
- buildPythonPackage rec {
-   pname = "elasticsearch-dsl";
--  version = "6.3.1";
-+  version = "7.0.0";
+ let
+-  version = "1.4";
++  version = "2.0";
+ in stdenv.mkDerivation rec {
+   name = "libbytesize-${version}";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1gh8a0shqi105k325hgwb9avrpdjh0mc6mxwfg9ba7g6lssb702z";
-+    sha256 = "08kgpcf6lp8gjan6dvdx35340i4yqa77klapk8j7165svfjc5v9a";
+@@ -12,14 +12,14 @@ in stdenv.mkDerivation rec {
+     owner = "storaged-project";
+     repo = "libbytesize";
+     rev = version;
+-    sha256 = "1yxlc0f960rhqmh3fs3p0hvw0y2cikplgc27zsz6rn4h5dlrfmi2";
++    sha256 = "0m950idlyv6mbkhr8ngnda5l5wwb5lzs4wn4kxl73cvdlcvklmwj";
    };
  
-   propagatedBuildInputs = [ elasticsearch python-dateutil six ]
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig gettext gtk-doc libxslt docbook_xml_dtd_43 docbook_xsl python3 ];
+ 
+-  buildInputs = [ pcre gmp mpfr ];
++  buildInputs = [ pcre2 gmp mpfr ];
+ 
+   meta = with stdenv.lib; {
+     description = "A tiny library providing a C “class” for working with arbitrary big sizes in bytes";
