@@ -1,35 +1,47 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "Brice Waegeneire" <brice.wge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xbanish: 1.5 -> 1.6
-Date: Wed, 29 May 2019 16:13:20 +0000
-Message-ID: <62225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xbanish: 1.5 -> 1.6
+Date: Wed, 29 May 2019 16:13:21 +0000
+Message-ID: <62225.patch.69895da2afc4@nixpkgs.nixlore.dev>
+In-Reply-To: <62225@nixpkgs.nixlore.dev>
+References: <62225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62225/commits/69895da2afc4700681645961b4824fe6e55341ff
 X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating xbanish to `1.6`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-@choochootrain
+ pkgs/tools/X11/xbanish/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62225
-base-commit: d9d5c8d7dc75d1a337fb65e92d7f3fc9932b1511
+diff --git a/pkgs/tools/X11/xbanish/default.nix b/pkgs/tools/X11/xbanish/default.nix
+index f78d3c2b924f..142d7d17fe77 100644
+--- a/pkgs/tools/X11/xbanish/default.nix
++++ b/pkgs/tools/X11/xbanish/default.nix
+@@ -1,8 +1,9 @@
+ {stdenv, fetchFromGitHub, libX11, libXi, libXt, libXfixes, libXext}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5";
+-  name = "xbanish-${version}";
++  version = "1.6";
++  pname = "xbanish";
++  name = "${pname}-${version}";
+ 
+   buildInputs = [
+     libX11 libXi libXt libXfixes libXext
+@@ -10,9 +11,9 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchFromGitHub {
+     owner = "jcs";
+-    repo = "xbanish";
+-    rev = "5cbc51a88739bc7ebe3ea3114ec423890d180146";
+-    sha256 = "0n5aiqfwx9ga8qjszymfmbnmygcracrgvvpmgll7mflp2jnvzq6j";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "0vp8ja68hpmqkl61zyjar3czhmny1hbm74m8f393incfz1ymr3i8";
+   };
+ 
+   makeFlags=[ "PREFIX=$(out)" ];
