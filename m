@@ -1,38 +1,43 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harfbuzz: 2.3.1 -> 2.5.0
-Date: Wed, 29 May 2019 01:18:00 +0000
-Message-ID: <62196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harfbuzz: 2.3.1 -> 2.5.0
+Date: Wed, 29 May 2019 01:18:01 +0000
+Message-ID: <62196.patch.98bdeb049df2@nixpkgs.nixlore.dev>
+In-Reply-To: <62196@nixpkgs.nixlore.dev>
+References: <62196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62196/commits/98bdeb049df2adc49c2b8b9650da1349103c0916
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We skipped 2.4.0 due to upstream repeatedly (!) changing the tarball,
-hopefully that's over now :3.
-
 https://github.com/harfbuzz/harfbuzz/releases/tag/2.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/harfbuzz/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62196
-base-commit: c441858b48351da0e7c798c66842c1cc37e795f0
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 7c364c0fcdf5..7ec74d8974e4 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "2.3.1";
++  version = "2.5.0";
+   inherit (stdenv.lib) optional optionals optionalString;
+ in
+ 
+@@ -16,8 +16,8 @@ stdenv.mkDerivation {
+   name = "harfbuzz${optionalString withIcu "-icu"}-${version}";
+ 
+   src = fetchurl {
+-    url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
+-    sha256 = "0s74ramsbfa183rxkidqgfd2vbhrwicnrqzqsq440dwibffnj1gj";
++    url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.xz";
++    sha256 = "1vqnqkzz7ws29g5djf31jj6a9dbid8a27a8y4balmy5lipwp774m";
+   };
+ 
+   postPatch = ''
