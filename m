@@ -1,31 +1,31 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/78] icu: 59 -> 64
-Date: Wed, 29 May 2019 08:41:09 +0000
-Message-ID: <62209.patch.2fe63c8faf9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/78] static: set default_library flag for meson in makeStaticLibrary
+Date: Wed, 29 May 2019 08:41:10 +0000
+Message-ID: <62209.patch.fea2422398c9@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/2fe63c8faf9f4db4cee1fed0ea1aa82da4a7bfd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/fea2422398c9b1c6a9bddf0d0544bd9aad783f84
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds support for building static libraries with meson.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/adapters.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 206ba8d8857a..406edbb64496 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10770,7 +10770,7 @@ in
-       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-     }));
- 
--  icu = icu59;
-+  icu = icu64;
- 
-   id3lib = callPackage ../development/libraries/id3lib { };
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 7823d6413442..2b1f166f8c32 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -60,6 +60,7 @@ rec {
+           "--enable-static"
+           "--disable-shared"
+         ];
++        mesonFlags = (args.mesonFlags or []) ++ [ "-Ddefault_library=static" ];
+       });
+     };
  
