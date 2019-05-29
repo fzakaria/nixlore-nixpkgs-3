@@ -1,76 +1,32 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dedup: 1.0 -> 2.0
-Date: Wed, 29 May 2019 01:48:54 +0000
-Message-ID: <62199.patch.7d4bfcae9aa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dedup: capitalize description as described in the contribution guidelines
+Date: Wed, 29 May 2019 01:48:55 +0000
+Message-ID: <62199.patch.63fd414b6e94@nixpkgs.nixlore.dev>
 In-Reply-To: <62199@nixpkgs.nixlore.dev>
 References: <62199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62199/commits/7d4bfcae9aa898c7672652e42c9605942e5ef778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62199/commits/63fd414b6e94bca7a12a170edae22352fe3f6250
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update deps, enable tests.
+https://github.com/NixOS/nixpkgs/pull/62199#discussion_r288411450
 ---
- pkgs/tools/backup/dedup/default.nix | 19 ++++++++++++-------
- pkgs/top-level/all-packages.nix     |  4 +---
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ pkgs/tools/backup/dedup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/backup/dedup/default.nix b/pkgs/tools/backup/dedup/default.nix
-index fdeacf91dd04..c6615f95f056 100644
+index c6615f95f056..de2a7370c3f8 100644
 --- a/pkgs/tools/backup/dedup/default.nix
 +++ b/pkgs/tools/backup/dedup/default.nix
-@@ -1,24 +1,29 @@
--{ stdenv, fetchurl, lz4, snappy, openmp }:
-+{ stdenv, fetchurl, fetchgit, lz4, snappy, libsodium
-+# For testing
-+, coreutils, gawk
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "dedup";
--  version = "1.0";
-+  version = "2.0";
- 
-   src = fetchurl {
-     url = "https://dl.2f30.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "0wd4cnzhqk8l7byp1y16slma6r3i1qglwicwmxirhwdy1m7j5ijy";
-+    sha256 = "0n5kkni4d6blz3s94y0ddyhijb74lxv7msr2mvdmj8l19k0lrfh1";
-   };
- 
-   makeFlags = [
-     "CC:=$(CC)"
-     "PREFIX=${placeholder "out"}"
-     "MANPREFIX=${placeholder "out"}/share/man"
--    # These are likely wrong on some platforms, please report!
--    "OPENMPCFLAGS=-fopenmp"
--    "OPENMPLDLIBS=-lgomp"
-   ];
- 
--  buildInputs = [ lz4 snappy openmp ];
-+  buildInputs = [ lz4 snappy libsodium ];
-+
-+  doCheck = true;
-+
-+  checkInputs = [ coreutils gawk ];
-+  checkTarget = "test";
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   checkTarget = "test";
  
    meta = with stdenv.lib; {
-     description = "data deduplication program";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86a023fb8c6f..f05126ef594a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1362,9 +1362,7 @@ in
- 
-   ddate = callPackage ../tools/misc/ddate { };
- 
--  dedup = callPackage ../tools/backup/dedup {
--    inherit (llvmPackages) openmp;
--  };
-+  dedup = callPackage ../tools/backup/dedup { };
- 
-   dehydrated = callPackage ../tools/admin/dehydrated { };
- 
+-    description = "data deduplication program";
++    description = "Data deduplication program";
+     homepage = https://git.2f30.org/dedup/file/README.html;
+     license = with licenses; [ bsd0 isc ];
+     maintainers = with maintainers; [ dtzWill ];
