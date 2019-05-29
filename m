@@ -1,15 +1,17 @@
-From: "jbboehr" <jbboehr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: tslint: init at 5.16.0
-Date: Tue, 28 May 2019 21:02:37 +0000
-Message-ID: <61487.c496688732@nixpkgs.nixlore.dev>
-In-Reply-To: <61487@nixpkgs.nixlore.dev>
-References: <61487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: support for adding plugins
+Date: Wed, 29 May 2019 02:38:51 +0000
+Message-ID: <61385.c496760998@nixpkgs.nixlore.dev>
+In-Reply-To: <61385@nixpkgs.nixlore.dev>
+References: <61385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61487#issuecomment-496688732
-X-GitHub-Login: jbboehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61385#issuecomment-496760998
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`typescript` is also only in node-packages-v10
+Does this rebuild kakoune when adding plugins (seems to change buildInputs) ? if that's the case maybe use a wrapper like neovim/neovim-unwrapped, if not ignore my comment.
+
+when that's addressed ping kakune's maintainer.
