@@ -1,42 +1,79 @@
-From: "d3rped" <d3rped@users.noreply.github.com>
+From: "derped" <derped@mail.ophanim.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: 4.1.8 -> 4.2.0
-Date: Wed, 29 May 2019 11:10:41 +0000
-Message-ID: <62212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: 4.1.8 -> 4.2.0
+Date: Wed, 29 May 2019 11:10:42 +0000
+Message-ID: <62212.patch.1058b748a4c5@nixpkgs.nixlore.dev>
+In-Reply-To: <62212@nixpkgs.nixlore.dev>
+References: <62212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62212/commits/1058b748a4c5fcc78e8b7c9a39c7f0818f18c982
 X-GitHub-Login: d3rped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Krita 4.2.0 has been [released](https://krita.org/en/krita-4-2-release-notes/).
-
-###### Things done
-- Updated version number and checksum
-- Added new dependency [quazip](https://krita.org/en/item/new-test-builds-changes-to-flow-and-saving-loading/)
-
-###### Things to do
-- [ ] we may need to update qt5, are [these changes](https://phabricator.kde.org/T10838) already in nixpkgs?
-- [ ] update [gmic_krita_qt](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/graphics/gmic_krita_qt/default.nix), I should probably make a [separate PR](https://github.com/NixOS/nixpkgs/pull/62270) for that. (haven't used this so far, ?the current version seems to work with Krita 4.2.0 though?)
-- [x] **DONE:** I'm not really familiar with CMake magic, I've set `QUAZIP_INCLUDE_DIR` and `QUAZIP_LIBRARIES` as environment variables but they are still not found during build...  the relevant CMake files can be found [here](https://github.com/KDE/krita/blob/v4.2.0/CMakeLists.txt#L778) and [here](https://github.com/KDE/krita/blob/v4.2.0/libs/store/CMakeLists.txt).
-- [x] **DONE:** It now fails bceause ~~there are ?missing functions? in quazip~~ I'm an idiot - `QUAZIP_LIBRARIES` does not expect a directory.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/krita/default.nix | 12 +++++++-----
+ pkgs/top-level/all-packages.nix              |  1 +
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62212
-base-commit: 7eb4b833aab5ae203b76f497678174637df18487
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index c08bd52c989a..dc60275d8d95 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -4,14 +4,14 @@
+ , kio, kcrash
+ , boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib
+ , openjpeg, opencolorio, vc, poppler, curl, ilmbase
+-, qtmultimedia, qtx11extras
++, qtmultimedia, qtx11extras, quazip
+ , python3Packages
+ }:
+ 
+ let
+ 
+-major = "4.1";
+-minor = "8";
++major = "4.2";
++minor = "0";
+ patch = null;
+ 
+ in
+@@ -22,7 +22,7 @@ mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/krita/${major}.${minor}/${name}.tar.gz";
+-    sha256 = "0h2rplc76r82b8smk61zci1ijj9xkjmf20pdqa8fc2lz4zicjxh4";
++    sha256 = "1l5bhk4b2f3qdzg9jk2sxz2bq8cqs10nm3wgkrkbqs6vig75rsym";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules python3Packages.sip makeWrapper ];
+@@ -32,13 +32,15 @@ mkDerivation rec {
+     ki18n kitemmodels kitemviews kwindowsystem kio kcrash
+     boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib
+     openjpeg opencolorio poppler curl ilmbase
+-    qtmultimedia qtx11extras
++    qtmultimedia qtx11extras quazip
+     python3Packages.pyqt5
+   ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
+ 
+   NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
+ 
+   cmakeFlags = [
++    "-DQUAZIP_INCLUDE_DIR=${quazip}/include/quazip"
++    "-DQUAZIP_LIBRARIES=${quazip}/lib/libquazip.so"
+     "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
+     "-DPYQT_SIP_DIR_OVERRIDE=${python3Packages.pyqt5}/share/sip/PyQt5"
+     "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 858b634681ce..c79a7850b6e0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18661,6 +18661,7 @@ in
+ 
+   krita = libsForQt5.callPackage ../applications/graphics/krita {
+     openjpeg = openjpeg_1;
++    inherit (libsForQt5) quazip;
+   };
+ 
+   krusader = libsForQt5.callPackage ../applications/misc/krusader { };
