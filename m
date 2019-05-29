@@ -1,36 +1,55 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/78] pythonPackages.elasticsearch: 6.3.1 -> 7.0.1
-Date: Wed, 29 May 2019 08:41:41 +0000
-Message-ID: <62209.patch.481254761819@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/78] elasticsearch-curator: 5.6.0 -> 5.7.6
+Date: Wed, 29 May 2019 08:41:42 +0000
+Message-ID: <62209.patch.e5f4e17ad417@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/481254761819c268e32a9669be2dcbe426c9490d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/e5f4e17ad4171e61d3ef639f3c13c90d6fcc5f66
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/elasticsearch-curator/default.nix       | 4 ++--
+ pkgs/top-level/all-packages.nix                            | 7 +++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index 6c5ab07db191..a909d2589427 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/elasticsearch-curator/default.nix b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+index b65e524346f0..d517af949d47 100644
+--- a/pkgs/development/python-modules/elasticsearch-curator/default.nix
++++ b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+@@ -17,11 +17,11 @@
  
- buildPythonPackage (rec {
-   pname = "elasticsearch";
--  version = "6.3.1";
-+  version = "7.0.1";
+ buildPythonPackage rec {
+   pname   = "elasticsearch-curator";
+-  version = "5.6.0";
++  version = "5.7.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "aada5cfdc4a543c47098eb3aca6663848ef5d04b4324935ced441debc11ec98b";
-+    sha256 = "0ax00k6xi7g419azjdn8g19zad304xmxw62pcfp3njawqnlnwp24";
+-    sha256 = "0r4p229233ivprxnvp33hilkgczijmyvi33wivxhhj6q3kkywpyq";
++    sha256 = "0a6q7jcqwcqf8cv76lzldf90hnj2x8gha754x515dq10zsi9sjms";
    };
  
-   # Check is disabled because running them destroy the content of the local cluster!
+   # The test hangs so we disable it.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23021c99d1dc..bae2f747cc9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2706,6 +2706,13 @@ in
+           sha256 = "f15516df478d5a56180fbf80e68f206010e6d160fc39fa508b65e035fd75130b";
+         };
+       });
++      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
++        version = "3.12";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "1aqjl8dk9amd4zr99n8v2qxzgmr2hdvqfma4zh7a41rj6336c9sr";
++        };
++      });
+     };
+   }).pkgs; toPythonApplication elasticsearch-curator;
+ 
