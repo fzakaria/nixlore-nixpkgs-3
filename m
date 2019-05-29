@@ -1,12 +1,12 @@
 From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vnote: init at 2.5
-Date: Wed, 29 May 2019 10:38:12 +0000
-Message-ID: <61979.rc288501961@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2019 10:39:26 +0000
+Message-ID: <61979.rc288502361@nixpkgs.nixlore.dev>
 In-Reply-To: <61979.rc288227518@nixpkgs.nixlore.dev>
 References: <61979@nixpkgs.nixlore.dev> <61979.rc288227518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288501961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288502361
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  vnote = libsForQt5.callPackage ../applications/office/vnote { };
 
-ok, I will revert to `libsForQt5`
+Fixed and pushed now
