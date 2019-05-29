@@ -1,36 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tahoe-lafs: Fix build
-Date: Wed, 29 May 2019 19:50:38 +0000
-Message-ID: <62229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tahoe-lafs: Fix build
+Date: Wed, 29 May 2019 19:50:39 +0000
+Message-ID: <62229.patch.16a2f5a3465e@nixpkgs.nixlore.dev>
+In-Reply-To: <62229@nixpkgs.nixlore.dev>
+References: <62229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62229/commits/16a2f5a3465e139f00d93eb065ded0f6f24bc993
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/94279549
-
-Ping @MostAwesomeDude
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/p2p/tahoe-lafs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62229
-base-commit: 7adcf79ccb31e63318e9b11143fa7b3585e9523c
+diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+index 97bf456dbbd9..1458ca65f924 100644
+--- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
++++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+@@ -54,7 +54,7 @@ pythonPackages.buildPythonApplication rec {
+   propagatedBuildInputs = with pythonPackages; [
+     twisted foolscap nevow simplejson zfec pycryptopp darcsver
+     setuptoolsTrial setuptoolsDarcs pycrypto pyasn1 zope_interface
+-    service-identity pyyaml magic-wormhole treq
++    service-identity pyyaml magic-wormhole treq characteristic
+   ];
+ 
+   checkInputs = with pythonPackages; [ mock hypothesis twisted ];
