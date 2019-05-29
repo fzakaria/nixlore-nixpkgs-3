@@ -1,39 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/78] librsvg: 2.44.13 -> 2.44.14
-Date: Wed, 29 May 2019 08:41:15 +0000
-Message-ID: <62209.patch.fa7c6b83cb57@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/78] libsoup: 2.66.1 -> 2.66.2
+Date: Wed, 29 May 2019 08:41:16 +0000
+Message-ID: <62209.patch.b97f53ec90c0@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/fa7c6b83cb5735d0c08356ee4c240211457b71cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/b97f53ec90c025ff147ebcd24670f5ffd17e9830
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/libsoup/blob/2.66.2/NEWS
 ---
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
+ pkgs/development/libraries/libsoup/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index d46c7f7367a8..0cbd60409b43 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -5,14 +5,14 @@
- 
- let
-   pname = "librsvg";
--  version = "2.44.13";
-+  version = "2.44.14";
- in
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 61cad10c190c..52a52e7e7324 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -5,11 +5,11 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
+   pname = "libsoup";
+-  version = "2.66.1";
++  version = "2.66.2";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "13ybdfx1agp0is81hy699nqvzb4zg1msjyvsmqcx0hb41jzn1mnj";
-+    sha256 = "00z3qimpk909pcqq0jlsis5sskc6kn7cqia20smd9k9rhs3ag1ba";
+-    sha256 = "1zs3bhspwg7fggxd7x1rrggpkcf2j9ch6dhncq9syh252z0vcb2a";
++    sha256 = "0amfw1yvy1kjrg41rfh2vvrw5gkwnyckqbw1fab50hm6xc1acbmx";
    };
  
-   outputs = [ "out" "dev" "installedTests" ];
+   postPatch = ''
