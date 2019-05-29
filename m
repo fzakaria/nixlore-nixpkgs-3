@@ -1,33 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] setroot: 2.0.1 -> 2.0.2
-Date: Wed, 29 May 2019 01:01:57 +0000
-Message-ID: <62193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setroot: 2.0.1 -> 2.0.2
+Date: Wed, 29 May 2019 01:01:58 +0000
+Message-ID: <62193.patch.897a3ada82a2@nixpkgs.nixlore.dev>
+In-Reply-To: <62193@nixpkgs.nixlore.dev>
+References: <62193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62193/commits/897a3ada82a2c49ea202c7db8630b72b63fd01f2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/setroot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62193
-base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
+diff --git a/pkgs/tools/X11/setroot/default.nix b/pkgs/tools/X11/setroot/default.nix
+index 45cb1966a4ff..b8714fc9ecaf 100644
+--- a/pkgs/tools/X11/setroot/default.nix
++++ b/pkgs/tools/X11/setroot/default.nix
+@@ -5,14 +5,14 @@
+ assert enableXinerama -> libXinerama != null;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.0.1";
++  version = "2.0.2";
+   name = "setroot-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "ttzhou";
+     repo = "setroot";
+     rev = "v${version}";
+-    sha256 = "01krjfc3xpp0wbqz9nvf1n34gkpd41gysn289sj1wcjxia4n4gsi";
++    sha256 = "0w95828v0splk7bj5kfacp4pq6wxpyamvyjmahyvn5hc3ycq21mq";
+   };
+ 
+   buildInputs = [ libX11 imlib2 ]
