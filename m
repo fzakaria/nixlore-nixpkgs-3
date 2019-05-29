@@ -1,37 +1,41 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recurseIntoAttrs of coqPackages
-Date: Wed, 29 May 2019 13:28:41 +0000
-Message-ID: <62217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recurseIntoAttrs of coqPackages
+Date: Wed, 29 May 2019 13:28:42 +0000
+Message-ID: <62217.patch.bc739e1d11eb@nixpkgs.nixlore.dev>
+In-Reply-To: <62217@nixpkgs.nixlore.dev>
+References: <62217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62217/commits/bc739e1d11eb3ab7fa1d1f056f317de5ddcc5a7c
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The purpose of this PR is to trigger the build of coqPackages in hydra to make available directly all the binary `.vo` final
-
-@vbgl was this the right thing to do?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/coq-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62217
-base-commit: 60b59c34a868f5e835e8af187b961ed328dd23e9
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 9a1bdb07d5b9..a0d21a1a0180 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -112,12 +112,12 @@ in rec {
+     version = "8.10+beta1";
+   };
+ 
+-  coqPackages_8_5 = mkCoqPackages coq_8_5;
+-  coqPackages_8_6 = mkCoqPackages coq_8_6;
+-  coqPackages_8_7 = mkCoqPackages coq_8_7;
+-  coqPackages_8_8 = mkCoqPackages coq_8_8;
+-  coqPackages_8_9 = mkCoqPackages coq_8_9;
+-  coqPackages_8_10 = mkCoqPackages coq_8_10;
++  coqPackages_8_5 = recurseIntoAttrs (mkCoqPackages coq_8_5);
++  coqPackages_8_6 = recurseIntoAttrs (mkCoqPackages coq_8_6);
++  coqPackages_8_7 = recurseIntoAttrs (mkCoqPackages coq_8_7);
++  coqPackages_8_8 = recurseIntoAttrs (mkCoqPackages coq_8_8);
++  coqPackages_8_9 = recurseIntoAttrs (mkCoqPackages coq_8_9);
++  coqPackages_8_10 = recurseIntoAttrs (mkCoqPackages coq_8_10);
+   coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
+     coqPackages_8_8
+   );
