@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] compton: 0.1_beta2.5 -> 6.2
-Date: Wed, 29 May 2019 09:24:16 +0000
-Message-ID: <61681.c496858102@nixpkgs.nixlore.dev>
-In-Reply-To: <61681@nixpkgs.nixlore.dev>
-References: <61681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq_8_9: 8.9.0 -> 8.9.1
+Date: Wed, 29 May 2019 09:24:47 +0000
+Message-ID: <61869.merged.1559121887@nixpkgs.nixlore.dev>
+In-Reply-To: <61869@nixpkgs.nixlore.dev>
+References: <61869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61681#issuecomment-496858102
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61869
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh you mean if you have `wintypes` in your `extraConfig`?
-What do you have there?
-It would be fixed if we add `extraWintypesConfig`?
+Merged into master as 57c3da07eb8524dd8ba9a000c2003f762af50bfa.
