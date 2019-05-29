@@ -1,48 +1,46 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/78] nukeReferences: fix for store paths with special characters (like '+' or '.')
-Date: Wed, 29 May 2019 08:41:07 +0000
-Message-ID: <62209.patch.fdada4a45fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/78] icu64: init at 64.2
+Date: Wed, 29 May 2019 08:41:08 +0000
+Message-ID: <62209.patch.01d805a43204@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/fdada4a45fcf8905b61448094f4de388a89fb444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/01d805a432048c8f7da870e971c7993781761c9d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This introduces extra escaping for $NIX_STORE that gets interpolated
-into a PCRE. The escaping is performed using a standard Perl function
-"quotemeta" (see "perldoc -f quotemeta" for reference). The same value
-is also used in sed regex which uses POSIX basic regular expressions
-instead of PCRE, so it needs fewer characters to be escaped. It should
-not cause much problem to not change sed invocation, but I replace it
-with equivalent Perl expression (actually the behavior is changed to not
-output a newline character after the matched output).
 ---
- pkgs/build-support/nuke-references/builder.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/icu/64.nix | 4 ++++
+ pkgs/top-level/all-packages.nix       | 5 +++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/development/libraries/icu/64.nix
 
-diff --git a/pkgs/build-support/nuke-references/builder.sh b/pkgs/build-support/nuke-references/builder.sh
-index 02eac664d437..7da322032185 100644
---- a/pkgs/build-support/nuke-references/builder.sh
-+++ b/pkgs/build-support/nuke-references/builder.sh
-@@ -7,7 +7,7 @@ cat > $out/bin/nuke-refs <<EOF
- excludes=""
- while getopts e: o; do
-     case "\$o" in
--        e) storeId=\$(echo "\$OPTARG" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")
-+        e) storeId=\$(echo "\$OPTARG" | $perl/bin/perl -ne "print \"\\\$1\" if m|^\Q$NIX_STORE\E/([a-z0-9]{32})-.*|")
-            if [ -z "\$storeId" ]; then
-                echo "-e argument must be a Nix store path"
-                exit 1
-@@ -20,7 +20,7 @@ shift \$((\$OPTIND-1))
+diff --git a/pkgs/development/libraries/icu/64.nix b/pkgs/development/libraries/icu/64.nix
+new file mode 100644
+index 000000000000..c7bdd22c1793
+--- /dev/null
++++ b/pkgs/development/libraries/icu/64.nix
+@@ -0,0 +1,4 @@
++import ./base.nix {
++  version = "64.2";
++  sha256 = "0v0xsf14xwlj125y9fd8lrhsaych4d8liv8gr746zng6g225szb2";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29733e3887c3..206ba8d8857a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10764,6 +10764,11 @@ in
+   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
++  icu64 = callPackage ../development/libraries/icu/64.nix ({
++    nativeBuildRoot = buildPackages.icu64.override { buildRootOnly = true; };
++  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
++    }));
  
- for i in "\$@"; do
-     if test ! -L "\$i" -a -f "\$i"; then
--        cat "\$i" | $perl/bin/perl -pe "s|$NIX_STORE/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
-+        cat "\$i" | $perl/bin/perl -pe "s|\Q$NIX_STORE\E/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
-         if test -x "\$i"; then chmod +x "\$i.tmp"; fi
-         mv "\$i.tmp" "\$i"
-     fi
+   icu = icu59;
+ 
