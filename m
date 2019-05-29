@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyditz: init at 0.10.3
-Date: Fri, 17 May 2019 09:39:49 +0000
-Message-ID: <49637.r238829423@nixpkgs.nixlore.dev>
-In-Reply-To: <49637@nixpkgs.nixlore.dev>
-References: <49637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: extraConfig, allowing extra git configuration.
+Date: Wed, 29 May 2019 10:43:27 +0000
+Message-ID: <49569.c496884407@nixpkgs.nixlore.dev>
+In-Reply-To: <49569@nixpkgs.nixlore.dev>
+References: <49569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49637#pullrequestreview-238829423
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49569#issuecomment-496884407
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@puffnfresh Any thoughts on what it'll take to get this merged?
