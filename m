@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes meson for systemd-boot AArch64 cross-build
-Date: Tue, 28 May 2019 22:40:52 +0000
-Message-ID: <61847.closed.1559083252@nixpkgs.nixlore.dev>
-In-Reply-To: <61847@nixpkgs.nixlore.dev>
-References: <61847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 0.19.4 -> 0.19.6
+Date: Wed, 29 May 2019 02:01:44 +0000
+Message-ID: <61786.c496754718@nixpkgs.nixlore.dev>
+In-Reply-To: <61786@nixpkgs.nixlore.dev>
+References: <61786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61847
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61786#issuecomment-496754718
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build nim
