@@ -1,22 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vnote: init at 2.5
-Date: Wed, 29 May 2019 08:16:48 +0000
-Message-ID: <61979.rc288444377@nixpkgs.nixlore.dev>
-In-Reply-To: <61979.rc288227518@nixpkgs.nixlore.dev>
-References: <61979@nixpkgs.nixlore.dev> <61979.rc288227518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] Staging next
+Date: Wed, 29 May 2019 08:38:22 +0000
+Message-ID: <61657.merged.1559119102@nixpkgs.nixlore.dev>
+In-Reply-To: <61657@nixpkgs.nixlore.dev>
+References: <61657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288444377
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61657
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23750,6 +23750,8 @@ in
->  
->    ib-controller = callPackage ../applications/office/ib/controller { jdk=oraclejdk8; };
->  
-> +  vnote = libsForQt5.callPackage ../applications/office/vnote { };
-
-Will do that, thanks
+Merged into master as 97aba37876c4513102b0acef05f3438c0b896840.
