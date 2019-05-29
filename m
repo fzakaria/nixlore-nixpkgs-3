@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: Make 'nesting.clone' work in NixOS tests
-Date: Wed, 29 May 2019 12:45:54 +0000
-Message-ID: <62069.merged.1559133954@nixpkgs.nixlore.dev>
-In-Reply-To: <62069@nixpkgs.nixlore.dev>
-References: <62069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 0.0.1pre52_6905a4d -> 0.2.0
+Date: Wed, 29 May 2019 12:49:44 +0000
+Message-ID: <62213.r243234650@nixpkgs.nixlore.dev>
+In-Reply-To: <62213@nixpkgs.nixlore.dev>
+References: <62213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62069
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62213#pullrequestreview-243234650
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b09c6ac05b870cc30a749cc294ef8e31b0ca4bd5.
+Approved.
+
+Thank you :heart_eyes: 
+LGTM :dancer:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
