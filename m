@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl: 1.1.1c, 1.0.2s
-Date: Wed, 29 May 2019 12:51:33 +0000
-Message-ID: <62180.c496922977@nixpkgs.nixlore.dev>
-In-Reply-To: <62180@nixpkgs.nixlore.dev>
-References: <62180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: init openstf
+Date: Wed, 29 May 2019 12:52:43 +0000
+Message-ID: <62176.merged.1559134363@nixpkgs.nixlore.dev>
+In-Reply-To: <62176@nixpkgs.nixlore.dev>
+References: <62176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62180#issuecomment-496922977
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62176
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yikes, sorry! It does for me? Will fix shortly, sorry about that.
+Merged into master as 60b59c34a868f5e835e8af187b961ed328dd23e9.
