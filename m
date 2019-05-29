@@ -1,37 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 1.0.143 -> 1.0.158
-Date: Wed, 29 May 2019 00:39:50 +0000
-Message-ID: <62191.patch.6a9bb3728d39@nixpkgs.nixlore.dev>
-In-Reply-To: <62191@nixpkgs.nixlore.dev>
-References: <62191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mplus-outline-fonts: 063 -> 063a
+Date: Wed, 29 May 2019 00:57:30 +0000
+Message-ID: <62192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62191/commits/6a9bb3728d397dba5d0c55a2d83e626f6be5ecc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62192
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index 57f564fdc667..410b04d5dcbd 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "1.0.143";
-+  version = "1.0.158";
- in appimageTools.wrapType2 rec {
-   name = "${pname}-${version}";
-   src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}-x86_64.AppImage";
--    sha256 = "1waglwxpr18a07m7ix9al6ac4hrdqzzqmy1qgp45b922nbkw9g10";
-+    sha256 = "1xaamwcasihja3agwb0nnfnzc1wmmr0d2ng73qmfil9nhf9v3j6q";
-   };
- 
- 
+https://osdn.net/projects/mplus-fonts/news/26002
+(google translate helps for those who can't read this, including me :))
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62192
+base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
