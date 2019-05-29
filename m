@@ -1,27 +1,44 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "BenSchZA" <BenSchZA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] blast: init at 2.10.0
-Date: Wed, 29 May 2019 08:46:08 +0000
-Message-ID: <61430.rc288456600@nixpkgs.nixlore.dev>
-In-Reply-To: <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
-References: <61430@nixpkgs.nixlore.dev> <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: can't click on main screen
+Date: Wed, 29 May 2019 09:13:56 +0000
+Message-ID: <61493.c496854578@nixpkgs.nixlore.dev>
+In-Reply-To: <61493@nixpkgs.nixlore.dev>
+References: <61493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#discussion_r288456600
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61493#issuecomment-496854578
+X-GitHub-Login: BenSchZA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  buildInputs = [ coreutils gawk zlib boost bzip2 cpio ];
-> +  hardeningDisable = [ "format" ];
-> +
-> +  patches = [ ./no_slash_bin.patch ];
+I had a similar issue. 
 
-Isn't this going to be a pain to maintain? The whole patch may need to be reworked for each new version
+# Sequence of events
+* Connect external USB-C monitor
+* Dock seems to crash, no response to button clicks, not able to open application menu
+* Window decorators disappear, all windows unmovable - so seems like window manager crashes
+
+# Technical details
+```
+            :::::     '::::.:::::             OS: NixOS 19.03.172745.3769819871 
+      .......:::::..... ::::::::              Host: XPS 13 9360 
+     ::::::::::::::::::. ::::::    ::::.      Kernel: 5.1.5 
+    ::::::::::::::::::::: :::::.  .::::'      Uptime: 2 hours, 31 mins 
+           .....           ::::' :::::'       Packages: 5681 (nix) 
+          :::::            '::' :::::'        Shell: zsh 5.7.1 
+ ........:::::               ' :::::::::::.   Resolution: 1920x1080 
+:::::::::::::                 :::::::::::::   DE: Pantheon 
+ ::::::::::: ..              :::::            WM: Mutter(Gala) 
+     .::::: .:::            :::::             Theme: Breeze-Dark [GTK2/3] 
+    .:::::  :::::          '''''    .....     Icons: elementary [GTK2/3] 
+    :::::   ':::::.  ......:::::::::::::'     Terminal: urxvt 
+     :::     ::::::. ':::::::::::::::::'      Terminal Font: Source Code Pro 
+            .:::::::: '::::::::::             CPU: Intel i5-8250U (8) @ 3.400GH 
+           .::::''::::.     '::::.            GPU: Intel UHD Graphics 620 
+          .::::'   ::::.     '::::.           Memory: 5864MiB / 7864MiB
+```
+
+Only solution was to restart my laptop.
+
+Will try get logs for this event to include.
