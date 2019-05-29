@@ -1,34 +1,35 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openssl: 1.1.1b -> 1.1.1c
-Date: Wed, 29 May 2019 00:08:43 +0000
-Message-ID: <62180.patch.f6297de3bc93@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "openssl: fix CVE-2019-1543"
+Date: Wed, 29 May 2019 00:08:44 +0000
+Message-ID: <62180.patch.642c9a7e743a@nixpkgs.nixlore.dev>
 In-Reply-To: <62180@nixpkgs.nixlore.dev>
 References: <62180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62180/commits/f6297de3bc930c8e7573e8ad90975f636f796c75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62180/commits/642c9a7e743a080a6eac168fed755c7af251c6ad
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mta.openssl.org/pipermail/openssl-announce/2019-May/000153.html
+This reverts commit aae4c114a4f8e722ed221d47ecbb6a391682bca9.
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openssl/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 6bb3d8113da8..d055f595220c 100644
+index d055f595220c..ef617a92eaa7 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -132,8 +132,8 @@ in {
-   };
- 
-   openssl_1_1 = common {
--    version = "1.1.1b";
--    sha256 = "0jza8cmznnyiia43056dij1jdmz62dx17wsn0zxksh9h6817nmaw";
-+    version = "1.1.1c";
-+    sha256 = "142c7zdlz06hjrrvinb9f276czc78bnkyhd9xma621qmmmwk1yzn";
+@@ -136,11 +136,6 @@ in {
+     sha256 = "142c7zdlz06hjrrvinb9f276czc78bnkyhd9xma621qmmmwk1yzn";
      patches = [
        ./1.1/nix-ssl-cert-file.patch
-       (fetchurl {
+-      (fetchurl {
+-        name = "long-chacha-nonce.patch";
+-        url = "https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff_plain;h=f426625b6ae9a7831010750490a5f0ad689c5ba3";
+-        sha256= "02ghqg3vzmzx3s1dwwwbm1p1l4asaiampyg4k9vfrjwficvgpdgp";
+-      })
+ 
+       (if stdenv.hostPlatform.isDarwin
+        then ./1.1/use-etc-ssl-certs-darwin.patch
