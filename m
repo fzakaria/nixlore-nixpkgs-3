@@ -1,32 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dedup: capitalize description as described in the contribution guidelines
-Date: Wed, 29 May 2019 01:48:55 +0000
-Message-ID: <62199.patch.63fd414b6e94@nixpkgs.nixlore.dev>
-In-Reply-To: <62199@nixpkgs.nixlore.dev>
-References: <62199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-10_x: 10.15.3 -> 10.16.0
+Date: Wed, 29 May 2019 01:52:31 +0000
+Message-ID: <62200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62199/commits/63fd414b6e94bca7a12a170edae22352fe3f6250
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62200
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/62199#discussion_r288411450
----
- pkgs/tools/backup/dedup/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Changelog: https://nodejs.org/en/blog/release/v10.16.0/
 
-diff --git a/pkgs/tools/backup/dedup/default.nix b/pkgs/tools/backup/dedup/default.nix
-index c6615f95f056..de2a7370c3f8 100644
---- a/pkgs/tools/backup/dedup/default.nix
-+++ b/pkgs/tools/backup/dedup/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   checkTarget = "test";
- 
-   meta = with stdenv.lib; {
--    description = "data deduplication program";
-+    description = "Data deduplication program";
-     homepage = https://git.2f30.org/dedup/file/README.html;
-     license = with licenses; [ bsd0 isc ];
-     maintainers = with maintainers; [ dtzWill ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62200
+base-commit: eb9a9bb22aa309e857ce7cffb158e80b35869980
