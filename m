@@ -1,12 +1,12 @@
 From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vnote: init at 2.5
-Date: Wed, 29 May 2019 06:44:39 +0000
-Message-ID: <61979.rc288414258@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2019 07:06:23 +0000
+Message-ID: <61979.rc288420430@nixpkgs.nixlore.dev>
 In-Reply-To: <61979.rc287580104@nixpkgs.nixlore.dev>
 References: <61979@nixpkgs.nixlore.dev> <61979.rc287580104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288414258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61979#discussion_r288420430
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-Ha! Unexpected! Will test it without `installPhase`. Thanks!
+Fixed now. Please review
