@@ -1,73 +1,48 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/78] qemu: drop fix-hda-recording.patch, appears applied upstream
-Date: Wed, 29 May 2019 08:41:06 +0000
-Message-ID: <62209.patch.bf35e8f0ba16@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/78] nukeReferences: fix for store paths with special characters (like '+' or '.')
+Date: Wed, 29 May 2019 08:41:07 +0000
+Message-ID: <62209.patch.fdada4a45fcf@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/bf35e8f0ba169b1df5ac0f4201c253fe53aabc49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/fdada4a45fcf8905b61448094f4de388a89fb444
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(across multiple commits, maybe?)
+This introduces extra escaping for $NIX_STORE that gets interpolated
+into a PCRE. The escaping is performed using a standard Perl function
+"quotemeta" (see "perldoc -f quotemeta" for reference). The same value
+is also used in sed regex which uses POSIX basic regular expressions
+instead of PCRE, so it needs fewer characters to be escaped. It should
+not cause much problem to not change sed invocation, but I replace it
+with equivalent Perl expression (actually the behavior is changed to not
+output a newline character after the matched output).
 ---
- .../virtualization/qemu/default.nix           |  1 -
- .../qemu/fix-hda-recording.patch              | 34 -------------------
- 2 files changed, 35 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/qemu/fix-hda-recording.patch
+ pkgs/build-support/nuke-references/builder.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 3034953f4b49..818f99b806e7 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -78,7 +78,6 @@ stdenv.mkDerivation rec {
-     ./fix-qemu-ga.patch
-     ./9p-ignore-noatime.patch
-   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
--    ++ optional pulseSupport ./fix-hda-recording.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
-       url = https://raw.githubusercontent.com/alpinelinux/aports/2bb133986e8fa90e2e76d53369f03861a87a74ef/main/qemu/xattr_size_max.patch;
-diff --git a/pkgs/applications/virtualization/qemu/fix-hda-recording.patch b/pkgs/applications/virtualization/qemu/fix-hda-recording.patch
-deleted file mode 100644
-index b4e21f4f3477..000000000000
---- a/pkgs/applications/virtualization/qemu/fix-hda-recording.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/audio/paaudio.c b/audio/paaudio.c
--index fea6071..c1169d4 100644
----- a/audio/paaudio.c
--+++ b/audio/paaudio.c
--@@ -608,6 +608,7 @@ static int qpa_init_in(HWVoiceIn *hw, struct audsettings *as, void *drv_opaque)
-- {
--     int error;
--     pa_sample_spec ss;
--+    pa_buffer_attr ba;
--     struct audsettings obt_as = *as;
--     PAVoiceIn *pa = (PAVoiceIn *) hw;
--     paaudio *g = pa->g = drv_opaque;
--@@ -616,6 +617,12 @@ static int qpa_init_in(HWVoiceIn *hw, struct audsettings *as, void *drv_opaque)
--     ss.channels = as->nchannels;
--     ss.rate = as->freq;
--
--+    ba.fragsize = pa_frame_size (&ss) * g->conf.samples;
--+    ba.maxlength = 5 * ba.fragsize;
--+    ba.tlength = -1;
--+    ba.prebuf = -1;
--+    ba.minreq = -1;
--+
--     obt_as.fmt = pa_to_audfmt (ss.format, &obt_as.endianness);
--
--     pa->stream = qpa_simple_new (
--@@ -625,7 +632,7 @@ static int qpa_init_in(HWVoiceIn *hw, struct audsettings *as, void *drv_opaque)
--         g->conf.source,
--         &ss,
--         NULL,                   /* channel map */
---        NULL,                   /* buffering attributes */
--+        &ba,                    /* buffering attributes */
--         &error
--         );
--     if (!pa->stream) {
+diff --git a/pkgs/build-support/nuke-references/builder.sh b/pkgs/build-support/nuke-references/builder.sh
+index 02eac664d437..7da322032185 100644
+--- a/pkgs/build-support/nuke-references/builder.sh
++++ b/pkgs/build-support/nuke-references/builder.sh
+@@ -7,7 +7,7 @@ cat > $out/bin/nuke-refs <<EOF
+ excludes=""
+ while getopts e: o; do
+     case "\$o" in
+-        e) storeId=\$(echo "\$OPTARG" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")
++        e) storeId=\$(echo "\$OPTARG" | $perl/bin/perl -ne "print \"\\\$1\" if m|^\Q$NIX_STORE\E/([a-z0-9]{32})-.*|")
+            if [ -z "\$storeId" ]; then
+                echo "-e argument must be a Nix store path"
+                exit 1
+@@ -20,7 +20,7 @@ shift \$((\$OPTIND-1))
+ 
+ for i in "\$@"; do
+     if test ! -L "\$i" -a -f "\$i"; then
+-        cat "\$i" | $perl/bin/perl -pe "s|$NIX_STORE/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
++        cat "\$i" | $perl/bin/perl -pe "s|\Q$NIX_STORE\E/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
+         if test -x "\$i"; then chmod +x "\$i.tmp"; fi
+         mv "\$i.tmp" "\$i"
+     fi
