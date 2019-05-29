@@ -1,37 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/78] ethtool: 5.0 -> 5.1
-Date: Wed, 29 May 2019 08:41:18 +0000
-Message-ID: <62209.patch.75bca7c163c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/78] perl: get perl in HOST_PATH for patch-shebangs
+Date: Wed, 29 May 2019 08:41:19 +0000
+Message-ID: <62209.patch.764c298111a1@nixpkgs.nixlore.dev>
 In-Reply-To: <62209@nixpkgs.nixlore.dev>
 References: <62209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/75bca7c163c1590e82bbc40165366066321bfb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209/commits/764c298111a1e683a8cf79e865f6342d0685fe9a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/NEWS?id=cabc523cd2c398f63cd6198deb35039b2f08484f
 ---
- pkgs/tools/misc/ethtool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/perl-modules/generic/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
-index 43682d9c8473..963086b717a8 100644
---- a/pkgs/tools/misc/ethtool/default.nix
-+++ b/pkgs/tools/misc/ethtool/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
+index d32755db9907..3a28c50be39a 100644
+--- a/pkgs/development/perl-modules/generic/default.nix
++++ b/pkgs/development/perl-modules/generic/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, perl, buildPerl, toPerlModule }:
  
- stdenv.mkDerivation rec {
-   name = "ethtool-${version}";
--  version = "5.0";
-+  version = "5.1";
+-{ nativeBuildInputs ? [], name, ... } @ attrs:
++{ buildInputs ? [], nativeBuildInputs ? [], name, ... } @ attrs:
  
-   src = fetchurl {
-     url = "mirror://kernel/software/network/ethtool/${name}.tar.xz";
--    sha256 = "16gfkf001mdid1vjrxwri7fs4iwiy6d4lkrssljr2n13y0xj7m7c";
-+    sha256 = "11rkvb1nga9hdiycw0hjn6lh1sfy4p4yzcl4fw5jjrb5xhgsrzk5";
-   };
- 
-   meta = with stdenv.lib; {
+ toPerlModule(stdenv.mkDerivation (
+   (
+@@ -36,6 +36,7 @@ toPerlModule(stdenv.mkDerivation (
+   {
+     name = "perl${perl.version}-${name}";
+     builder = ./builder.sh;
++    buildInputs = buildInputs ++ [ perl ];
+     nativeBuildInputs = nativeBuildInputs ++ [ (perl.dev or perl) ];
+     fullperl = buildPerl;
+   }
