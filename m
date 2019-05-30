@@ -1,31 +1,50 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.lwt_camlp4: fix build
-Date: Thu, 30 May 2019 12:34:35 +0000
-Message-ID: <62256.patch.7fd35853756f@nixpkgs.nixlore.dev>
-In-Reply-To: <62256@nixpkgs.nixlore.dev>
-References: <62256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefoxPackages.tor-browser: 8.0.9 -> 8.5.0
+Date: Thu, 30 May 2019 12:39:25 +0000
+Message-ID: <62257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256/commits/7fd35853756fe0eaaa925ba89b00a88c275154d7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62257
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lwt/camlp4.nix | 2 ++
- 1 file changed, 2 insertions(+)
+# `git log`
 
-diff --git a/pkgs/development/ocaml-modules/lwt/camlp4.nix b/pkgs/development/ocaml-modules/lwt/camlp4.nix
-index 53f0435f462f..fbf920d9621d 100644
---- a/pkgs/development/ocaml-modules/lwt/camlp4.nix
-+++ b/pkgs/development/ocaml-modules/lwt/camlp4.nix
-@@ -15,6 +15,8 @@ buildDunePackage rec {
- 
-   propagatedBuildInputs = [ camlp4 ];
- 
-+  preBuild = "rm META.lwt_camlp4";
-+
-   meta = {
-     description = "Camlp4 syntax extension for Lwt (deprecated)";
-     license = lib.licenses.lgpl21;
+- firefoxPackages.tor-browser: 8.0.9 -> 8.5.0
+
+  Actually, more like -> 8.5.0.1 as this version is made against the
+  branch with the pending fixup patch applied.
+
+# `nix-instantiate` environment
+
+- Host OS: Linux 4.9, SLNOS 19.09
+- Nix: nix-env (Nix) 2.2
+- Multi-user: yes
+- Sandbox: yes
+- NIXPKGS_CONFIG:
+
+```nix
+{
+  checkMeta = true;
+  doCheckByDefault = true;
+}
+```
+
+# `nix-env -qaP` diffs
+
+- On x86_64-linux:
+  - Updated (2):
+    - firefoxPackages.tor-browser
+    - tor-browser-bundle
+- On aarch64-linux: ditto
+- On x86_64-darwin:
+  - Updated (1):
+    - firefoxPackages.tor-browser
+
+/cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62257
+base-commit: ecb99304ff365a23ea82f832679becde06d1e5f6
