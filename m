@@ -1,65 +1,99 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] robin-map: init at 0.6.1
-Date: Thu, 30 May 2019 02:55:24 +0000
-Message-ID: <62237.patch.4a40504be4ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openimageio2: init at 2.0.8
+Date: Thu, 30 May 2019 02:55:25 +0000
+Message-ID: <62237.patch.488d23fa9cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <62237@nixpkgs.nixlore.dev>
 References: <62237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62237/commits/4a40504be4cabec3d2cfba32870a50af2f7b6e21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62237/commits/488d23fa9cbd267a9e5d89f3118a65579c1c8bc1
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/robin-map/default.nix           | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/robin-map/default.nix
+ .../applications/graphics/openimageio/2.x.nix | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/graphics/openimageio/2.x.nix
 
-diff --git a/pkgs/development/libraries/robin-map/default.nix b/pkgs/development/libraries/robin-map/default.nix
+diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
 new file mode 100644
-index 000000000000..87c855251e0f
+index 000000000000..f2e8eee9940b
 --- /dev/null
-+++ b/pkgs/development/libraries/robin-map/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/applications/graphics/openimageio/2.x.nix
+@@ -0,0 +1,60 @@
 +{ stdenv
 +, fetchFromGitHub
++, boost
 +, cmake
++, ilmbase
++, libjpeg
++, libpng
++, libtiff
++, opencolorio
++, openexr
++, robin-map
++, unzip
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "robin-map";
-+  version = "0.6.1";
++  pname = "openimageio";
++  version = "2.0.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "Tessil";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0blvvbr14f0drbd6dp0cs8x4ng3ppb5i72dmhk43ylg6yjgh4fhq";
++    owner = "OpenImageIO";
++    repo = "oiio";
++    rev = "Release-${version}";
++    sha256 = "0nk72h7q1n664b268zkhibb7a3i7fb3nl2z7fg31ys5r9zlq6mnp";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  outputs = [ "bin" "out" "dev" "doc" ];
++
++  nativeBuildInputs = [
++    cmake
++    unzip
++  ];
++
++  buildInputs = [
++    boost
++    ilmbase
++    libjpeg
++    libpng
++    libtiff
++    opencolorio
++    openexr
++    robin-map
++  ];
++
++  cmakeFlags = [
++    "-DUSE_PYTHON=OFF"
++    "-DUSE_QT=OFF"
++    # GNUInstallDirs
++    "-DCMAKE_INSTALL_BINDIR=${placeholder "bin"}/bin"
++    "-DCMAKE_INSTALL_INCLUDEDIR=${placeholder "dev"}/include"
++    "-DCMAKE_INSTALL_LIBDIR=lib" # needs relative path for pkgconfig
++  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/Tessil/robin-map;
-+    description = "C++ implementation of a fast hash map and hash set using robin hood hashing";
-+    license = licenses.mit;
++    homepage = http://www.openimageio.org;
++    description = "A library and tools for reading and writing images";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ goibhniu jtojnar ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 858b634681ce..4a8e7ea13b54 100644
+index 4a8e7ea13b54..285928caedc0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23525,6 +23525,8 @@ in
+@@ -19391,6 +19391,8 @@ in
+     stdenv = overrideCC stdenv gcc6;
+   };
  
-   redis-desktop-manager = libsForQt5.callPackage ../applications/misc/redis-desktop-manager { };
- 
-+  robin-map = callPackage ../development/libraries/robin-map { };
++  openimageio2 = callPackage ../applications/graphics/openimageio/2.x.nix { };
 +
-   robo3t = callPackage ../applications/misc/robo3t { };
+   openjump = callPackage ../applications/misc/openjump { };
  
-   rucksack = callPackage ../development/tools/rucksack { };
+   openorienteering-mapper = libsForQt5.callPackage ../applications/gis/openorienteering-mapper { };
