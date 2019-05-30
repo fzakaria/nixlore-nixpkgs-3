@@ -1,18 +1,21 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodePackages: automatic regeneration is hard to audit
-Date: Thu, 30 May 2019 05:19:00 +0000
-Message-ID: <62243@nixpkgs.nixlore.dev>
+Subject: Re: flexget: Could not find a version that satisfies the requirement zxcvbn-python (from FlexGet==2.20.22) (from versions: )
+Date: Thu, 30 May 2019 05:26:05 +0000
+Message-ID: <62110.c497207568@nixpkgs.nixlore.dev>
+In-Reply-To: <62110@nixpkgs.nixlore.dev>
+References: <62110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62110#issuecomment-497207568
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the nodePacakges is regenerated, like in https://github.com/NixOS/nixpkgs/pull/62221, it is hard to determine if the changes are okay. My main concern at this point is the file contains many fetchurl URLs linking to https://registry.npmjs.org/. What if one of them points at some malicious place instead?
+@sjau r-ryantm is my bot. Anyway, it looks like it successfully built it in https://github.com/NixOS/nixpkgs/pull/60526
 
-I think it would be better if this node-packages file just contained the sha512 hash, because the fetchurl portion can be refactored into one function that transforms the attrset, adding in the fetchurl part.
+It looks like it was merged on May 1st, and continued to build on Hydra after May 1st: https://hydra.nixos.org/job/nixpkgs/trunk/flexget.x86_64-linux
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62243
+Probably some dependency change messed it up. You could do some kind of binary bisection to figure out what commit broke it, or try to track down the error message, maybe zxcvbn-python is what broke it?
+
+cc @FRidh because it's python related.
