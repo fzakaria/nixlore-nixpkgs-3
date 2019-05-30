@@ -1,50 +1,56 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefoxPackages.tor-browser: 8.0.9 -> 8.5.0
-Date: Thu, 30 May 2019 12:39:25 +0000
-Message-ID: <62257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxPackages.tor-browser: 8.0.9 -> 8.5.0
+Date: Thu, 30 May 2019 12:39:26 +0000
+Message-ID: <62257.patch.c4962cd50668@nixpkgs.nixlore.dev>
+In-Reply-To: <62257@nixpkgs.nixlore.dev>
+References: <62257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62257/commits/c4962cd50668da24f3a7a69a7f83e53d687309e9
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# `git log`
-
-- firefoxPackages.tor-browser: 8.0.9 -> 8.5.0
-
-  Actually, more like -> 8.5.0.1 as this version is made against the
-  branch with the pending fixup patch applied.
-
-# `nix-instantiate` environment
-
-- Host OS: Linux 4.9, SLNOS 19.09
-- Nix: nix-env (Nix) 2.2
-- Multi-user: yes
-- Sandbox: yes
-- NIXPKGS_CONFIG:
-
-```nix
-{
-  checkMeta = true;
-  doCheckByDefault = true;
-}
-```
-
-# `nix-env -qaP` diffs
-
-- On x86_64-linux:
-  - Updated (2):
-    - firefoxPackages.tor-browser
-    - tor-browser-bundle
-- On aarch64-linux: ditto
-- On x86_64-darwin:
-  - Updated (1):
-    - firefoxPackages.tor-browser
-
-/cc @joachifm
-
+Actually, more like -> 8.5.0.1 as this version is made against the
+branch with the pending fixup patch applied.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/62257
-base-commit: ecb99304ff365a23ea82f832679becde06d1e5f6
+ .../networking/browsers/firefox/packages.nix       | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 60d677f96064..539a98893f3a 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -244,17 +244,17 @@ in rec {
+     gtk3Support = false;
+   };
+ 
+-  tor-browser-8-0 = tbcommon rec {
+-    ffversion = "60.6.1esr";
+-    tbversion = "8.0.9";
++  tor-browser-8-5 = tbcommon rec {
++    ffversion = "60.7.0esr";
++    tbversion = "8.5.0";
+ 
+     # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
+     src = fetchFromGitHub {
+       owner = "SLNOS";
+       repo  = "tor-browser";
+-      # branch "tor-browser-60.6.1esr-8.0-1-r2-slnos"
+-      rev   = "d311540ce07f1f4f5e5789f9107f6e6ecc23988d";
+-      sha256 = "0nz8vxv53vnqyk3ahakrr5xg6sgapvlmsb6s1pwwsb86fxk6pm5f";
++      # branch "tor-browser-60.7.0esr-8.5-1-slnos"
++      rev   = "8c69066856962116205c5c7508a0991dfb8ccd11";
++      sha256 = "1dshn7g9y6233vdqidrkg886ad6qjnl13vz2382ymbx180r2j73k";
+     };
+ 
+     patches = [
+@@ -262,6 +262,6 @@ in rec {
+     ];
+   };
+ 
+-  tor-browser = tor-browser-8-0;
++  tor-browser = tor-browser-8-5;
+ 
+ })
