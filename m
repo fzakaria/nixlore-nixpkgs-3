@@ -1,33 +1,39 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: New `environment.memoryAllocator.provider` does not apply to daemons
-Date: Thu, 30 May 2019 02:52:58 +0000
-Message-ID: <62236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openimageio2: init at 2.0.8
+Date: Thu, 30 May 2019 02:55:23 +0000
+Message-ID: <62237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62236
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62237
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+We already have an older version which some programs still depend on so I added it as a separate expression.
 
-https://github.com/NixOS/nixpkgs/pull/60187 from @joachifm introduced the ability to configure the memory allocator used on the system. However, as currently implemented, the chosen allocator is only used by user environments that source /etc/profile. Importantly, systemd units do not implicitly end up using the allocator, which greatly limits the usefulness of the setting for security hardening.
+cc @cillianderoiste
 
-### Steps to reproduce
+###### Things done
 
-1. `environment.memoryAllocator.provider = "scudo"; # or whatever you prefer`
-2. `grep scudo /proc/xxx/maps` where xxx is the PID of a system daemon exposed to the internet (e.g. sshd).
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.5-hardened, NixOS, 19.09.git.024f0fa (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(delroth): `""`
- - nixpkgs: `/nix/store/hwyj31rbiqyyn9lc38l8m8j0rjinqm83-nixpkgs`
+- [x] Diffed the directory tree of `openimage` and there do not appear to be any changes.
+- [x] Built app against `openimage2`
+- [x] Checked that the `.pc` file in `openimage2` looks correct
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62236
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62237
+base-commit: 4b428d8c09124b0672fc517ec799b31c996a5a66
