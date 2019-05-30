@@ -1,26 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/malloc: apply allocator settings to systemd units
-Date: Thu, 30 May 2019 21:10:51 +0000
-Message-ID: <62238.c497487544@nixpkgs.nixlore.dev>
-In-Reply-To: <62238@nixpkgs.nixlore.dev>
-References: <62238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update packet python
+Date: Thu, 30 May 2019 21:28:02 +0000
+Message-ID: <62265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62238#issuecomment-497487544
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62265
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This variant is no better?
-```
-  environment.etc."ld-nix.so.preload".text = ''
-    ${pkgs.jemalloc}/lib/libjemalloc.so
-  '';
-```
-Example. With ld-nix.so.preload:
-```
-sudo lsof -p `pgrep vsftpd` | grep malloc                                                                                                                                                                 
-vsftpd  17274 root  mem    REG     0,26   625688 1293183 /nix/store/dzwh7cvw7d3x3mizzyypa741saxpjp4s-malloc-provider-jemalloc/lib/libjemalloc.so
-```
-With environment.variables.LD_PRELOAD and systemd.extraConfig library not loaded.
+###### Motivation for this change
+New release of packet-python that brings in a few small features and also allows for testing from the sdist.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62265
+base-commit: 75a82b54a112c12135222d6302891e0a99685c00
