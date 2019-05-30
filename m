@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: buildbot-worker: 2.3.0 -> 2.3.1
-Date: Thu, 30 May 2019 06:52:35 +0000
-Message-ID: <62245.patch.67ffa0330a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: cachetools: 3.1.0 -> 3.1.1
+Date: Thu, 30 May 2019 06:52:36 +0000
+Message-ID: <62245.patch.3eb05dabd07b@nixpkgs.nixlore.dev>
 In-Reply-To: <62245@nixpkgs.nixlore.dev>
 References: <62245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/67ffa0330a8df5a2bbda2fc4d69eae2f4f3f8702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/3eb05dabd07b14dbd0b9fc0a59d34023d88b6294
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/buildbot/worker.nix | 4 ++--
+ pkgs/development/python-modules/cachetools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/buildbot/worker.nix b/pkgs/development/python-modules/buildbot/worker.nix
-index c8ebdf34b868..497453a4da44 100644
---- a/pkgs/development/python-modules/buildbot/worker.nix
-+++ b/pkgs/development/python-modules/buildbot/worker.nix
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index 2581ba9c95f0..51bf0e753a91 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
 @@ -2,11 +2,11 @@
  
- buildPythonPackage (rec {
-   pname = "buildbot-worker";
--  version = "2.3.0";
-+  version = "2.3.1";
+ buildPythonPackage rec {
+   pname = "cachetools";
+-  version = "3.1.0";
++  version = "3.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0nldf4ws1nrkhbapxiy2s8j9fjfbkhp17c5912p6qy3ximfcfa93";
-+    sha256 = "a26c68debb70f15abee307aff7b225e91a2eedca9c8d571212c391e615c36f53";
+-    sha256 = "9efcc9fab3b49ab833475702b55edd5ae07af1af7a4c627678980b45e459c460";
++    sha256 = "8ea2d3ce97850f31e4a08b0e2b5e6c34997d7216a9d2c98e0f3978630d4da69a";
    };
  
-   propagatedBuildInputs = [ twisted future ];
+   meta = with stdenv.lib; {
