@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: llvmlite: 0.25.0 -> 0.28.0
-Date: Thu, 30 May 2019 06:52:18 +0000
-Message-ID: <62245.patch.c080b160cd9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python: nbconvert: 5.4.1 -> 5.5.0
+Date: Thu, 30 May 2019 06:52:19 +0000
+Message-ID: <62245.patch.da5b6ec07902@nixpkgs.nixlore.dev>
 In-Reply-To: <62245@nixpkgs.nixlore.dev>
 References: <62245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/c080b160cd9e5fcff15f3644d89d844e60dbc3c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/da5b6ec079020d86a882657c08c825c7b32bbc5e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llvmlite/default.nix | 4 ++--
+ pkgs/development/python-modules/nbconvert/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llvmlite/default.nix b/pkgs/development/python-modules/llvmlite/default.nix
-index 15e53dcffb2a..0f906566e428 100644
---- a/pkgs/development/python-modules/llvmlite/default.nix
-+++ b/pkgs/development/python-modules/llvmlite/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index d782cac27d0a..11552a7c342e 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -22,11 +22,11 @@
  
  buildPythonPackage rec {
-   pname = "llvmlite";
--  version = "0.25.0";
-+  version = "0.28.0";
- 
-   disabled = isPyPy;
+   pname = "nbconvert";
+-  version = "5.4.1";
++  version = "5.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fd64def9a51dd7dc61913a7a08eeba5b9785522740bec5a7c5995b2a90525025";
-+    sha256 = "a189c0cd8a80e8bbd002a1e422b1efcc2bceab2cb63b961f2d03ab711c3ba45b";
+-    sha256 = "302554a2e219bc0fc84f3edd3e79953f3767b46ab67626fdec16e38ba3f7efe4";
++    sha256 = "138381baa41d83584459b5cfecfc38c800ccf1f37d9ddd0bd440783346a4c39c";
    };
  
-   nativeBuildInputs = [ llvm ];
+   checkInputs = [ nose pytest glibcLocales ];
