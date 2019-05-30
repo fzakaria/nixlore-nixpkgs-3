@@ -1,15 +1,34 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 0.0.1pre52_6905a4d -> 0.2.0
-Date: Thu, 30 May 2019 08:37:18 +0000
-Message-ID: <62213.c497252779@nixpkgs.nixlore.dev>
-In-Reply-To: <62213@nixpkgs.nixlore.dev>
-References: <62213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datadog-agent: fix sha256 sum
+Date: Thu, 30 May 2019 08:49:48 +0000
+Message-ID: <62246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62213#issuecomment-497252779
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62246
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the valuable feedback @thoughtpolice, I appreciate it! One discussion point seems still open for me, where I'm not sure if the implementation is correct. PTAL.
+###### Motivation for this change
+Fix sha256 sum in datadog agent v6.11.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62246
+base-commit: 65a73e0f94665d7c082b63220104dc2913379920
