@@ -1,26 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] compton: 0.1_beta2.5 -> 6.2
-Date: Wed, 29 May 2019 20:44:06 +0000
-Message-ID: <61681.c497101854@nixpkgs.nixlore.dev>
-In-Reply-To: <61681@nixpkgs.nixlore.dev>
-References: <61681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra: fix crashes with wayland
+Date: Thu, 30 May 2019 03:20:46 +0000
+Message-ID: <62031.c497187208@nixpkgs.nixlore.dev>
+In-Reply-To: <62031@nixpkgs.nixlore.dev>
+References: <62031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61681#issuecomment-497101854
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62031#issuecomment-497187208
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, for example in `compton.sample.conf` from the repository. `extraWintypesConfig` would fix it.
+Guess their was a way to apply patches with different `-p*` which was literally doing it manually.
 
-```ini
-wintypes:
-{
-  tooltip = { fade = true; shadow = true; opacity = 0.75; focus = true; full-shadow = false; };
-  dock = { shadow = false; }
-  dnd = { shadow = false; }
-  popup_menu = { opacity = 0.8; }
-  dropdown_menu = { opacity = 0.8; }
-};
-```
+Superseded by https://github.com/NixOS/nixpkgs/pull/62184
