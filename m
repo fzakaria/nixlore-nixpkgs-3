@@ -1,22 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.poetry: 0.12.10 -> 0.12.12
-Date: Tue, 28 May 2019 07:04:22 +0000
-Message-ID: <59506.rc287955221@nixpkgs.nixlore.dev>
-In-Reply-To: <59506.patch.0ad9fc7706fe@nixpkgs.nixlore.dev>
-References: <59506@nixpkgs.nixlore.dev> <59506.patch.0ad9fc7706fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: patch away alembic dependency
+Date: Thu, 30 May 2019 09:01:11 +0000
+Message-ID: <59519.c497259577@nixpkgs.nixlore.dev>
+In-Reply-To: <59519@nixpkgs.nixlore.dev>
+References: <59519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59506#discussion_r287955221
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59519#issuecomment-497259577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-> @@ -45,6 +46,8 @@ in buildPythonPackage rec {
->        "requests-toolbelt>=0.8.0,<0.10.0"
->    '';
-> 
-> +  format = "pyproject";
-
-:tada:
+As announced, I'll merge this now. It's been approved by a collaborator and got a thumbs-up from the  package maintainer. Also, `recurseIntoAttrs` is now used to get a prebuilt `mautrix-telegram.alembic` from Hydra.
