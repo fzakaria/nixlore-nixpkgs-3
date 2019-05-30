@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysptk: init at 0.1.16
-Date: Thu, 30 May 2019 03:15:00 +0000
-Message-ID: <62234.c497186284@nixpkgs.nixlore.dev>
-In-Reply-To: <62234@nixpkgs.nixlore.dev>
-References: <62234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra: add patch to stop crashing on wayland
+Date: Thu, 30 May 2019 03:18:27 +0000
+Message-ID: <62184.c497186867@nixpkgs.nixlore.dev>
+In-Reply-To: <62184@nixpkgs.nixlore.dev>
+References: <62184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62234#issuecomment-497186284
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62184#issuecomment-497186867
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.pysptk python3Packages.pysptk
+darwin failure with ofborg looks really unrelated (but not good either :rofl: ).
