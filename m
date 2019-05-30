@@ -1,34 +1,62 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] routinator: init at 0.4.0
-Date: Thu, 30 May 2019 22:00:20 +0000
-Message-ID: <62267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] routinator: init at 0.4.0
+Date: Thu, 30 May 2019 22:00:21 +0000
+Message-ID: <62267.patch.39de81af3d3d@nixpkgs.nixlore.dev>
+In-Reply-To: <62267@nixpkgs.nixlore.dev>
+References: <62267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62267/commits/39de81af3d3d3b4edd5ddeedb0e4e145a49bfd13
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding package for [routinator](https://www.nlnetlabs.nl/projects/rpki/routinator/).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/routinator/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/servers/routinator/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62267
-base-commit: 95395fbf549908e8fe59922653e9dadd4da4792e
+diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
+new file mode 100644
+index 000000000000..76e469fe6e01
+--- /dev/null
++++ b/pkgs/servers/routinator/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "routinator";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "NLnetLabs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0ldnak1jszfkwya0aci7ns3293y45jp7iirilnqypklsmmm108r4";
++  };
++
++  cargoSha256 = "0yx5sanblalh5q06cn0mrf5bc5518y1awmvyi5yhh55cz6bg6h1m";
++
++  meta = with stdenv.lib; {
++    description = "An RPKI Validator written in Rust";
++    homepage = "https://github.com/NLnetLabs/routinator";
++    license = licenses.bsd3;
++    maintainers = [ maintainers."0x4A6F" ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45b72d011d20..58e74ac2db46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1848,6 +1848,8 @@ in
+ 
+   roundcubePlugins = dontRecurseIntoAttrs (callPackage ../servers/roundcube/plugins { });
+ 
++  routinator = callPackage ../servers/routinator { };
++
+   rsbep = callPackage ../tools/backup/rsbep { };
+ 
+   rsyslog = callPackage ../tools/system/rsyslog {
