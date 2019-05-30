@@ -1,34 +1,65 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update packet python
-Date: Thu, 30 May 2019 21:28:02 +0000
-Message-ID: <62265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.packet-python: 1.37.1 -> 1.38.2
+Date: Thu, 30 May 2019 21:28:03 +0000
+Message-ID: <62265.patch.70a6962d064c@nixpkgs.nixlore.dev>
+In-Reply-To: <62265@nixpkgs.nixlore.dev>
+References: <62265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62265/commits/70a6962d064c4ad48fe44abe57735de5ab57f1e6
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release of packet-python that brings in a few small features and also allows for testing from the sdist.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/packet-python/default.nix   | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62265
-base-commit: 75a82b54a112c12135222d6302891e0a99685c00
+diff --git a/pkgs/development/python-modules/packet-python/default.nix b/pkgs/development/python-modules/packet-python/default.nix
+index 5811d510dff9..e233dfeb086a 100644
+--- a/pkgs/development/python-modules/packet-python/default.nix
++++ b/pkgs/development/python-modules/packet-python/default.nix
+@@ -3,29 +3,25 @@
+ , fetchPypi
+ , requests
+ , python
+-, fetchpatch
++
++# For tests/setup.py
++, pytestrunner
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "packet-python";
+-  version = "1.37.1";
++  version = "1.38.2";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "316941d2473c0f42ac17ac89e9aa63a023bb96f35cf8eafe9e091ea424892778";
++    sha256 = "1lh97la51fa3nxjl4ngsanrxw6qq5jwwn0dxj2f0946m043200xl";
+   };
++  nativeBuildInputs = [ pytestrunner ];
+   propagatedBuildInputs = [ requests ];
+ 
+   checkPhase = ''
+     ${python.interpreter} -m unittest discover -s test
+   '';
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = https://github.com/packethost/packet-python/commit/361ad0c60d0bfce2a992eefd17e917f9dcf36400.patch;
+-      sha256 = "1cmzyq0302y4cqmim6arnvn8n620qysq458g2w5aq4zj1vz1q9g1";
+-    })
+-  ];
+-
+   # Not all test files are included in archive
+   doCheck = false;
+ 
+@@ -35,4 +31,4 @@ buildPythonPackage rec {
+     license     = lib.licenses.lgpl3;
+     maintainers = with lib.maintainers; [ dipinhora ];
+   };
+-}
+\ No newline at end of file
++}
