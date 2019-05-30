@@ -1,34 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iperf manpage missing
-Date: Thu, 30 May 2019 13:35:22 +0000
-Message-ID: <62255.c497331227@nixpkgs.nixlore.dev>
-In-Reply-To: <62255@nixpkgs.nixlore.dev>
-References: <62255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-pass: refactor add new optional dependency pass-otp
+Date: Thu, 30 May 2019 13:42:37 +0000
+Message-ID: <62218.c497333530@nixpkgs.nixlore.dev>
+In-Reply-To: <62218@nixpkgs.nixlore.dev>
+References: <62218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62255#issuecomment-497331227
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62218#issuecomment-497333530
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the manpage is `iperf3`
-```
-🗁  dspc1mcc53n928gvcghcjk97rk98ifx1-iperf-3.6
-├── 🗁  bin
-│  ├── 🗋  iperf
-│  └── 🗋  iperf3
-├── 🗁  include
-│  └── 🗋  iperf_api.h
-├── 🗁  lib
-│  ├── 🗋  libiperf.la
-│  ├── 🗋  libiperf.so
-│  ├── 🗋  libiperf.so.0
-│  └── 🗋  libiperf.so.0.0.0
-└── 🗁  share
-   └── 🗁  man
-      ├── 🗁  man1
-      │  └── 🗋  iperf3.1.gz
-      └── 🗁  man3
-         └── 🗋  libiperf.3.gz
-```
+Thanks for sharing the command that you used to calculate the closure size. I will make sure to look at this in the future
