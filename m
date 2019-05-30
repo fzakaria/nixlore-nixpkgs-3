@@ -1,36 +1,35 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solc: 0.5.8 -> 0.5.9
-Date: Thu, 30 May 2019 09:10:22 +0000
-Message-ID: <62248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solc: 0.5.8 -> 0.5.9
+Date: Thu, 30 May 2019 09:10:23 +0000
+Message-ID: <62248.patch.75e352c6ab1a@nixpkgs.nixlore.dev>
+In-Reply-To: <62248@nixpkgs.nixlore.dev>
+References: <62248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62248/commits/75e352c6ab1a609a96d1ec9c17dc61addc443005
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the package.
-
-###### Things done
-
-I only tested it on NixOS and Linux. (it should also be fine on darwin).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/solc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62248
-base-commit: 594983897526126146b48c63f391bef1a5afb5e5
+diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+index a4fb9b6c6d81..cf59b2c17613 100644
+--- a/pkgs/development/compilers/solc/default.nix
++++ b/pkgs/development/compilers/solc/default.nix
+@@ -6,9 +6,9 @@ assert z3Support -> z3 != null;
+ assert z3Support -> stdenv.lib.versionAtLeast z3.version "4.6.0";
+ 
+ let
+-  version = "0.5.8";
+-  rev = "23d335f28e4055e67c3b22466ac7c4e41dc48344";
+-  sha256 = "10fa4qwfr3gfvxkzzjfs0w2fyij67cczklpj2x5hghcg08amkq37";
++  version = "0.5.9";
++  rev = "c68bc34e9466ef22326dd9072d557c56160e9092";
++  sha256 = "1b611piwnwiwk4dcvn2qm4wjb9msa385lpx81y3k669ga3ip9rkc";
+   jsoncppURL = https://github.com/open-source-parsers/jsoncpp/archive/1.8.4.tar.gz;
+   jsoncpp = fetchzip {
+     url = jsoncppURL;
