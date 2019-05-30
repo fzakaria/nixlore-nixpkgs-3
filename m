@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukebfox" <lukebfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: 0.20190301 -> 0.20190314.1
-Date: Thu, 30 May 2019 10:44:32 +0000
-Message-ID: <62250.c497288297@nixpkgs.nixlore.dev>
-In-Reply-To: <62250@nixpkgs.nixlore.dev>
-References: <62250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorls: init at 1.2.0
+Date: Thu, 30 May 2019 11:01:30 +0000
+Message-ID: <62226.c497292342@nixpkgs.nixlore.dev>
+In-Reply-To: <62226@nixpkgs.nixlore.dev>
+References: <62226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62250#issuecomment-497288297
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62226#issuecomment-497292342
+X-GitHub-Login: lukebfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ccls
+Please correct me if I am wrong, but the only package named "colors" is related to haskell development found in `pkgs/development/haskell-modules/hackage-packages`. I can't see a `pkgs/tools/system/colors` at all.
