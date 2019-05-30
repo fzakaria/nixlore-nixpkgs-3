@@ -1,46 +1,51 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dune: 1.9.2 -> 1.10.0
-Date: Thu, 30 May 2019 12:34:32 +0000
-Message-ID: <62256.patch.7503c03c73aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.camomile: use jbuilder executable
+Date: Thu, 30 May 2019 12:34:33 +0000
+Message-ID: <62256.patch.c6740409f4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <62256@nixpkgs.nixlore.dev>
 References: <62256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256/commits/7503c03c73aa35dd1609271350ea1394618814b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256/commits/c6740409f4d7c30445a2e1a4b9054768200f1380
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/ocaml-modules/camomile/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
-index cf82b391ff96..268890360b69 100644
---- a/pkgs/development/tools/ocaml/dune/default.nix
-+++ b/pkgs/development/tools/ocaml/dune/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, ocaml, findlib, opaline }:
+diff --git a/pkgs/development/ocaml-modules/camomile/default.nix b/pkgs/development/ocaml-modules/camomile/default.nix
+index f21e7643afe9..48bd37677421 100644
+--- a/pkgs/development/ocaml-modules/camomile/default.nix
++++ b/pkgs/development/ocaml-modules/camomile/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, buildDunePackage, cppo }:
++{ stdenv, fetchFromGitHub, ocaml, dune, cppo, findlib }:
  
- stdenv.mkDerivation rec {
--  name = "dune-${version}";
--  version = "1.9.2";
-+  pname = "dune";
-+  version = "1.10.0";
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "0l27d13wh3i1450kgxnhr6r977sgby1dqwsfc8cqd9mqic1mr9f2";
-+    sha256 = "15fx9rg16g7ig43rg4sdq0wp0br5h1mjxxgv8b15s317vqlfc5pd";
-   };
+-buildDunePackage rec {
++stdenv.mkDerivation rec {
+   pname = "camomile";
+ 	version = "1.0.1";
  
-   buildInputs = [ ocaml findlib ];
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   '';
+@@ -11,10 +11,18 @@ buildDunePackage rec {
+ 		sha256 = "1pfxr9kzkpd5bsdqrpxasfxkawwkg4cpx3m1h6203sxi7qv1z3fn";
+ 	};
  
-   meta = {
--    homepage = https://github.com/ocaml/dune;
-+    homepage = "https://dune.build/";
-     description = "A composable build system";
-     maintainers = [ stdenv.lib.maintainers.vbgl ];
-     license = stdenv.lib.licenses.mit;
+-	buildInputs = [ cppo ];
++	buildInputs = [ ocaml dune findlib cppo ];
+ 
+ 	configurePhase = "ocaml configure.ml --share $out/share/camomile";
+ 
++  # Use jbuilder executable because it breaks on dune>=1.10
++  # https://github.com/yoriyuki/Camomile/commit/505202b58e22628f80bbe15ee76b9470a5bd2f57#r33816944
++  buildPhase = ''
++    jbuilder build -p ${pname}
++  '';
++
++  inherit (dune) installPhase;
++
+ 	meta = {
+ 		inherit (src.meta) homepage;
+ 		maintainers = [ stdenv.lib.maintainers.vbgl ];
