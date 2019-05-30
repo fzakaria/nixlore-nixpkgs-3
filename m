@@ -1,35 +1,37 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "Brice Waegeneire" <brice.wge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-manager-gui: revert part of 2e359d9
-Date: Thu, 30 May 2019 16:01:51 +0000
-Message-ID: <62261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-manager-gui: revert part of 2e359d9
+Date: Thu, 30 May 2019 16:01:52 +0000
+Message-ID: <62261.patch.5aa33504da57@nixpkgs.nixlore.dev>
+In-Reply-To: <62261@nixpkgs.nixlore.dev>
+References: <62261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62261/commits/5aa33504da578b0e18bfbb55aa992c89b917ecc3
 X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #62210 by reverting part of 2e359d9.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #62210
 ---
-@Ma27 I would like your take on this since you cleaned up #55587 with the aforementioned commit.
+ pkgs/tools/misc/yubikey-manager-qt/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62261
-base-commit: f3eaa070aa314727948998665f2a3ce00610cb0c
+diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+index 7cc3b69165a3..6eda3e6e436a 100644
+--- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
++++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+@@ -46,12 +46,11 @@ in stdenv.mkDerivation rec {
+ 
+   pythonPath = [ yubikey-manager ];
+ 
+-  # Need LD_PRELOAD for libykpers as the Nix cpython disables ctypes.cdll.LoadLibrary
+-  # support that the yubicommon library uses to load libykpers
+   postInstall = ''
+     buildPythonPath "$pythonPath"
+ 
+     wrapProgram $out/bin/ykman-gui \
++      --prefix LD_LIBRARY_PATH : "${stdenv.lib.getLib pcsclite}/lib:${yubikey-personalization}/lib" \
+       --prefix PYTHONPATH : "$program_PYTHONPATH" \
+       --set QML2_IMPORT_PATH "${qml2ImportPath}" \
+       --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms \
