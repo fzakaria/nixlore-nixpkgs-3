@@ -1,16 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [systemd] drop "Start getty on lxc" / 8967446c29e0fa1a8a641989b59e1c8f61b392e7
-Date: Thu, 30 May 2019 11:08:19 +0000
-Message-ID: <62252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK31: 3.1.0 -> 3.1.2
+Date: Thu, 30 May 2019 11:41:39 +0000
+Message-ID: <62147.c497301750@nixpkgs.nixlore.dev>
+In-Reply-To: <62147@nixpkgs.nixlore.dev>
+References: <62147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62252
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62147#issuecomment-497301750
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably became obsolete due to https://github.com/systemd/systemd/blob/master/src/getty-generator/getty-generator.c#L109.
+If just the compat options are different, maybe filtering them out (and asserting that they aren't set) in the 3.1 derivation would be nicer.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62252
+I'm not sure though how you can override a derivation and changing the function signature though.
