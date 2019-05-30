@@ -1,41 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libertinus: 6.8 -> 6.9
-Date: Thu, 30 May 2019 04:31:46 +0000
-Message-ID: <62240.patch.366478088caa@nixpkgs.nixlore.dev>
-In-Reply-To: <62240@nixpkgs.nixlore.dev>
-References: <62240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] national-park-typeface: init at 206464
+Date: Thu, 30 May 2019 04:32:30 +0000
+Message-ID: <62241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62240/commits/366478088caa0d901a0a9c6a771e0528142ca815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62241
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alif-type/libertinus/releases/tag/v6.9
----
- pkgs/data/fonts/libertinus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/libertinus/default.nix b/pkgs/data/fonts/libertinus/default.nix
-index 578550bbe452..62aad87c902b 100644
---- a/pkgs/data/fonts/libertinus/default.nix
-+++ b/pkgs/data/fonts/libertinus/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchFromGitHub }:
- 
- let
--  version = "6.8";
-+  version = "6.9";
- in fetchFromGitHub rec {
-   name = "libertinus-${version}";
- 
-@@ -14,7 +14,7 @@ in fetchFromGitHub rec {
-     install -m444 -Dt $out/share/fonts/opentype *.otf
-     install -m444 -Dt $out/share/doc/${name}    *.txt
-   '';
--  sha256 = "0iwbw3sw8rcsifpzw72g3cz0a960scv7cib8mwrw53282waqq2gc";
-+  sha256 = "0765a7w0askkhrjmjk638gcm9h6fcm1jpaza8iw9afr3sz1s0xlq";
- 
-   meta = with lib; {
-     description = "A fork of the Linux Libertine and Linux Biolinum fonts";
+Add this unique font :).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62241
+base-commit: d07364d651cd6b9308ed13eff2dfd47c64fc6bff
