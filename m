@@ -1,53 +1,33 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.packet-python: enable tests
-Date: Thu, 30 May 2019 21:28:04 +0000
-Message-ID: <62265.patch.a02dfde07417@nixpkgs.nixlore.dev>
-In-Reply-To: <62265@nixpkgs.nixlore.dev>
-References: <62265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urweb: 20180616 -> 20190217
+Date: Thu, 30 May 2019 21:30:07 +0000
+Message-ID: <62266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62265/commits/a02dfde07417ead2ab9b24443f195dc8532b409c
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62266
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/packet-python/default.nix         | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/packet-python/default.nix b/pkgs/development/python-modules/packet-python/default.nix
-index e233dfeb086a..61d387590480 100644
---- a/pkgs/development/python-modules/packet-python/default.nix
-+++ b/pkgs/development/python-modules/packet-python/default.nix
-@@ -5,7 +5,9 @@
- , python
- 
- # For tests/setup.py
-+, pytest
- , pytestrunner
-+, requests-mock
- }:
- 
- buildPythonPackage rec {
-@@ -17,14 +19,16 @@ buildPythonPackage rec {
-   };
-   nativeBuildInputs = [ pytestrunner ];
-   propagatedBuildInputs = [ requests ];
-+  checkInputs = [
-+    pytest
-+    pytestrunner
-+    requests-mock
-+  ];
- 
-   checkPhase = ''
--    ${python.interpreter} -m unittest discover -s test
-+    ${python.interpreter} setup.py test
-   '';
- 
--  # Not all test files are included in archive
--  doCheck = false;
--
-   meta = {
-     description = "A Python client for the Packet API.";
-     homepage    = "https://github.com/packethost/packet-python";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62266
+base-commit: a472b1449d34790743dd3d4946517d9ea3382f39
