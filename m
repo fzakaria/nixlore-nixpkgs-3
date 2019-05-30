@@ -1,38 +1,26 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thefuck: 3.28 -> 3.29
-Date: Thu, 30 May 2019 20:24:49 +0000
-Message-ID: <62264.patch.5f20b10b5244@nixpkgs.nixlore.dev>
-In-Reply-To: <62264@nixpkgs.nixlore.dev>
-References: <62264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/malloc: apply allocator settings to systemd units
+Date: Thu, 30 May 2019 21:10:51 +0000
+Message-ID: <62238.c497487544@nixpkgs.nixlore.dev>
+In-Reply-To: <62238@nixpkgs.nixlore.dev>
+References: <62238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62264/commits/5f20b10b52446fb6151a55d9836c6f46d3f10bfc
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62238#issuecomment-497487544
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/thefuck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/thefuck/default.nix b/pkgs/tools/misc/thefuck/default.nix
-index e6fb90843594..748a4e0ce6a5 100644
---- a/pkgs/tools/misc/thefuck/default.nix
-+++ b/pkgs/tools/misc/thefuck/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonApplication rec {
-   pname = "thefuck";
--  version = "3.28";
-+  version = "3.29";
- 
-   src = fetchFromGitHub {
-     owner = "nvbn";
-     repo = "${pname}";
-     rev = version;
--    sha256 = "070b2sx8r0b4hry6xg97psxlikxghmz91zicg2cm6kc1yhgz4agc";
-+    sha256 = "1qhxwjjgrzpqrqjv7l2847ywpln76lyd6j8bl9gz2r6kl0fx2fqs";
-   };
- 
-   propagatedBuildInputs = [ colorama decorator psutil pyte six ];
+This variant is no better?
+```
+  environment.etc."ld-nix.so.preload".text = ''
+    ${pkgs.jemalloc}/lib/libjemalloc.so
+  '';
+```
+Example. With ld-nix.so.preload:
+```
+sudo lsof -p `pgrep vsftpd` | grep malloc                                                                                                                                                                 
+vsftpd  17274 root  mem    REG     0,26   625688 1293183 /nix/store/dzwh7cvw7d3x3mizzyypa741saxpjp4s-malloc-provider-jemalloc/lib/libjemalloc.so
+```
+With environment.variables.LD_PRELOAD and systemd.extraConfig library not loaded.
