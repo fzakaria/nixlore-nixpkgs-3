@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python: dependency-injector: 3.14.5 -> 3.14.6
-Date: Thu, 30 May 2019 06:52:42 +0000
-Message-ID: <62245.patch.9957e4da4ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python: distlib: 0.2.9 -> 0.2.9.post0
+Date: Thu, 30 May 2019 06:52:43 +0000
+Message-ID: <62245.patch.71cdc0f4775e@nixpkgs.nixlore.dev>
 In-Reply-To: <62245@nixpkgs.nixlore.dev>
 References: <62245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/9957e4da4ef98be0e0cc96d91a24354dfdc9149d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/71cdc0f4775ec8bdb3fa6568a035c8a26761040a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dependency-injector/default.nix            | 4 ++--
+ pkgs/development/python-modules/distlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
-index d6315575766f..af2607bca146 100644
---- a/pkgs/development/python-modules/dependency-injector/default.nix
-+++ b/pkgs/development/python-modules/dependency-injector/default.nix
-@@ -9,11 +9,11 @@ in
+diff --git a/pkgs/development/python-modules/distlib/default.nix b/pkgs/development/python-modules/distlib/default.nix
+index 73bc143beeb6..aea6bcd9504b 100644
+--- a/pkgs/development/python-modules/distlib/default.nix
++++ b/pkgs/development/python-modules/distlib/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "dependency-injector";
--  version = "3.14.5";
-+  version = "3.14.6";
+   pname = "distlib";
+-  version = "0.2.9";
++  version = "0.2.9.post0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5e0c73fbec99d2782479f6d8c292be87ed8672eb42b451e7f7a5d52a3458c4e5";
-+    sha256 = "2e1889a0981381f557b0d14cba900adf7476817c53c13bfb04e2a30b3db0f1d3";
+-    sha256 = "1z9c4ig19hjk18agwljv5ib3pphicg50w9z5zsnqn97q7vnv17gm";
++    sha256 = "ecb3d0e4f71d0fa7f38db6bcc276c7c9a1c6638a516d726495934a553eb3fbe0";
+     extension = "zip";
    };
  
-   propagatedBuildInputs = [ six ];
