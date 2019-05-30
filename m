@@ -1,27 +1,15 @@
-From: "onixie" <onixie@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
-Date: Thu, 30 May 2019 13:34:47 +0000
-Message-ID: <59364.c497331038@nixpkgs.nixlore.dev>
-In-Reply-To: <59364@nixpkgs.nixlore.dev>
-References: <59364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printing: fix CUPS `SetEnv` directive placement
+Date: Thu, 30 May 2019 14:52:29 +0000
+Message-ID: <59076.merged.1559227949@nixpkgs.nixlore.dev>
+In-Reply-To: <59076@nixpkgs.nixlore.dev>
+References: <59076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-497331038
-X-GitHub-Login: onixie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59076
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue and it is fatal. I find certmgr is looping at a failure of no IP SAN.
-
-![image](https://user-images.githubusercontent.com/817073/58636145-9ac55700-832a-11e9-9b50-594c81ed0ac0.png)
-
-My configuration is like
-```
-  services.kubernetes = {
-   roles = ["master"];
-   masterAddress = "10.0.5.2";
-  };
-```
-
-Any idea to solve this problem?
+Merged into master as 38fdc9f8f84dc35179db18d0295d1eb5ee3e8c59.
