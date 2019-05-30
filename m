@@ -1,15 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
-Date: Thu, 30 May 2019 16:11:31 +0000
-Message-ID: <61971.c497386792@nixpkgs.nixlore.dev>
-In-Reply-To: <61971@nixpkgs.nixlore.dev>
-References: <61971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cocoapods: 1.6.2 -> 1.7.1
+Date: Thu, 30 May 2019 19:41:11 +0000
+Message-ID: <61906.c497458807@nixpkgs.nixlore.dev>
+In-Reply-To: <61906@nixpkgs.nixlore.dev>
+References: <61906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#issuecomment-497386792
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61906#issuecomment-497458807
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, now something certainly wrong has been committed. Please take ownership of the issue you've created and move forward with a proper fix.
+Updated to 1.7.1, which was just released today.
