@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: fix sha256 sum
-Date: Thu, 30 May 2019 14:24:14 +0000
-Message-ID: <62246.c497348112@nixpkgs.nixlore.dev>
-In-Reply-To: <62246@nixpkgs.nixlore.dev>
-References: <62246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordpress: create module to replace the httpd subservice
+Date: Thu, 30 May 2019 14:30:22 +0000
+Message-ID: <62175.c497350347@nixpkgs.nixlore.dev>
+In-Reply-To: <62175@nixpkgs.nixlore.dev>
+References: <62175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62246#issuecomment-497348112
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62175#issuecomment-497350347
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+We do use wordpress. 
+
+The code looks fine to me. My main concerns are with migration. Is it easy enough to migrate an existing wordpress installation to the config requested in this PR?
