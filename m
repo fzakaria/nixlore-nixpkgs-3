@@ -1,15 +1,33 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxGTK31: 3.1.0 -> 3.1.2
-Date: Thu, 30 May 2019 12:10:22 +0000
-Message-ID: <62147.c497308344@nixpkgs.nixlore.dev>
-In-Reply-To: <62147@nixpkgs.nixlore.dev>
-References: <62147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-{web,desktop}: 1.1.0 -> 1.2.1
+Date: Thu, 30 May 2019 12:11:36 +0000
+Message-ID: <62253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62147#issuecomment-497308344
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62253
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be possible, but it would involve complex filtering on the `configureFlags` attribute, which is fragile and creates inter-dependencies between 3.0 and 3.1. Given that the scripts changed meaningfully between versions, I would argue that having entirely separate derivations is the cleanest option here. Additionally, 2.8, 2.9 and 3.0 are all entirely independent files already, it was only 3.1 that differed.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62253
+base-commit: 3a8a08dac47bfd567a9ce9db1bf749b8cb1a7f77
