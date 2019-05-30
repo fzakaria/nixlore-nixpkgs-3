@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Feature/qt clang integration
-Date: Thu, 30 May 2019 06:44:18 +0000
-Message-ID: <61348.c497223701@nixpkgs.nixlore.dev>
-In-Reply-To: <61348@nixpkgs.nixlore.dev>
-References: <61348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gitstatus: init at 20190506
+Date: Thu, 30 May 2019 08:26:24 +0000
+Message-ID: <61116.c497249607@nixpkgs.nixlore.dev>
+In-Reply-To: <61116@nixpkgs.nixlore.dev>
+References: <61116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#issuecomment-497223701
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61116#issuecomment-497249607
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/5
+Ok. I don't think we can do more on this darwin error. So, let's merge it as it is currently.
+Thx!
