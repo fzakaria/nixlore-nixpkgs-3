@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dedup: 1.0 -> 2.0
-Date: Thu, 30 May 2019 08:04:50 +0000
-Message-ID: <62199.c497243723@nixpkgs.nixlore.dev>
-In-Reply-To: <62199@nixpkgs.nixlore.dev>
-References: <62199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
+Date: Thu, 30 May 2019 08:11:21 +0000
+Message-ID: <62177.c497245499@nixpkgs.nixlore.dev>
+In-Reply-To: <62177@nixpkgs.nixlore.dev>
+References: <62177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62199#issuecomment-497243723
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-497245499
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested locally as described in the [project's README](https://git.2f30.org/dedup/file/README.html) and fixed the description as requested by @mmahut.
+I like a fallback in principle but we need to address the problem of people misunderstanding how their software works. Specifically: someone starts a graphics-heavy application from Nix on a non-NixOS system. It starts but is slow for some reason. As I feel people don't expect that to happen because wrong drivers were chosen; instead they think it's a problem with their current drivers or their video card is slow or something and will lose time debugging.
 
-Let's wait for ofborg and merge then.
+This can be solved if a debug message of some sort is displayed (e.g. "Falling back to software rendering; if you are on non-NixOS you need nixGL to run applications with hardware rendering."); maybe a patch to `libglvnd`?
