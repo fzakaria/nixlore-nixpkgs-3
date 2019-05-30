@@ -1,34 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datadog-agent: fix sha256 sum
-Date: Thu, 30 May 2019 08:49:48 +0000
-Message-ID: <62246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datadog-agent: fix sha256 sum
+Date: Thu, 30 May 2019 08:49:49 +0000
+Message-ID: <62246.patch.0ed2f0251b49@nixpkgs.nixlore.dev>
+In-Reply-To: <62246@nixpkgs.nixlore.dev>
+References: <62246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62246/commits/0ed2f0251b49be7aa2b0bf602aef232e49344cfe
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix sha256 sum in datadog agent v6.11.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62246
-base-commit: 65a73e0f94665d7c082b63220104dc2913379920
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index a65f4c63f373..fbf7efb69339 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -13,7 +13,7 @@ in buildGoPackage rec {
+   src = fetchFromGitHub {
+     inherit owner repo;
+     rev    = "${version}";
+-    sha256 = "194ml6sh4i3gszcy1rcffcaw0419imlgbnzvgihydlh7pwc3sl83";
++    sha256 = "1dwdiaf357l9c6b2cps5mdyfma3c1mp96zzxg1826fvz3x8ix68z";
+   };
+ 
+   subPackages = [
