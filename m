@@ -1,16 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/malloc: apply allocator settings to systemd units
-Date: Thu, 30 May 2019 23:04:53 +0000
-Message-ID: <62238.c497516281@nixpkgs.nixlore.dev>
-In-Reply-To: <62238@nixpkgs.nixlore.dev>
-References: <62238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
+Date: Thu, 30 May 2019 23:22:41 +0000
+Message-ID: <62137.c497520298@nixpkgs.nixlore.dev>
+In-Reply-To: <62137@nixpkgs.nixlore.dev>
+References: <62137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62238#issuecomment-497516281
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-497520298
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That variant was mentioned in https://github.com/NixOS/nixpkgs/pull/59955#issuecomment-486000039
-I think your example shows that ld-nix.so.preload in fact is more robust, perhaps it'd be better to use that approach instead.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ld-library-path-not-set-for-application-unless-in-shell/3060/1
