@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python: vmprof: 0.4.12 -> 0.4.13
-Date: Thu, 30 May 2019 06:53:43 +0000
-Message-ID: <62245.patch.d759f86fd2e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python: warlock: 1.3.0 -> 1.3.3
+Date: Thu, 30 May 2019 06:53:44 +0000
+Message-ID: <62245.patch.4ef9b0097958@nixpkgs.nixlore.dev>
 In-Reply-To: <62245@nixpkgs.nixlore.dev>
 References: <62245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/d759f86fd2e60671a2b1bf69022419353e8d86cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245/commits/4ef9b00979581a337094f8a1e40c986c46970cb3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vmprof/default.nix | 4 ++--
+ pkgs/development/python-modules/warlock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vmprof/default.nix b/pkgs/development/python-modules/vmprof/default.nix
-index a889613140da..25cd5b9a90d7 100644
---- a/pkgs/development/python-modules/vmprof/default.nix
-+++ b/pkgs/development/python-modules/vmprof/default.nix
-@@ -6,12 +6,12 @@
- }:
+diff --git a/pkgs/development/python-modules/warlock/default.nix b/pkgs/development/python-modules/warlock/default.nix
+index 46a5bd533b28..bc298b2794df 100644
+--- a/pkgs/development/python-modules/warlock/default.nix
++++ b/pkgs/development/python-modules/warlock/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
--  version = "0.4.12";
-+  version = "0.4.13";
-   pname = "vmprof";
+   pname = "warlock";
+-  version = "1.3.0";
++  version = "1.3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d6fa566512de1e17c9b585feae6e6997119e0d43c41c8461a9a2e8a8276618a4";
-+    sha256 = "b6121f3d989fe48c2fb7242acded5f1e2e86d25d05d73c41257f236fd9badb2c";
+-    sha256 = "01kajxvjp5n1p42n1kvv7rfcj2yyr44zmmzk48pywryfixr3yh6p";
++    sha256 = "a093c4d04b42b7907f69086e476a766b7639dca50d95edc83aef6aeab9db2090";
    };
  
-   propagatedBuildInputs = [ requests six];
+   propagatedBuildInputs = [ six jsonpatch jsonschema jsonpointer ];
