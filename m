@@ -1,33 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccls: 0.20190301 -> 0.20190314.1
-Date: Thu, 30 May 2019 10:43:32 +0000
-Message-ID: <62250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccls: 0.20190301 -> 0.20190314.1
+Date: Thu, 30 May 2019 10:43:33 +0000
+Message-ID: <62250.patch.144a03180578@nixpkgs.nixlore.dev>
+In-Reply-To: <62250@nixpkgs.nixlore.dev>
+References: <62250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62250/commits/144a03180578f2b39cbf2667944ee1431d7943cb
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/ccls/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62250
-base-commit: 198afad520d6ff52a1171528da96492b931e549e
+diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
+index e4aba3ab285c..f643ecab69d6 100644
+--- a/pkgs/development/tools/misc/ccls/default.nix
++++ b/pkgs/development/tools/misc/ccls/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "ccls-${version}";
+-  version = "0.20190301";
++  version = "0.20190314.1";
+ 
+   src = fetchFromGitHub {
+     owner = "MaskRay";
+     repo = "ccls";
+     rev = version;
+-    sha256 = "1n60mly993czq3mnb82k8yqjrbfnsnx5v5dmr8ylqif3awcsk04i";
++    sha256 = "1yvxliryqx2bc7r6ri4iafbrjx19jk8hnfbvq5xla72q0gqb97lf";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
+@@ -18,9 +18,12 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DSYSTEM_CLANG=ON"
+     "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.12"
+-    "-DCMAKE_CXX_FLAGS=-fvisibility=hidden"
+   ];
+ 
++  preConfigure = ''
++    cmakeFlagsArray+=(-DCMAKE_CXX_FLAGS="-fvisibility=hidden -fno-rtti")
++  '';
++
+   shell = runtimeShell;
+   postFixup = ''
+     # We need to tell ccls where to find the standard library headers.
