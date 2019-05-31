@@ -1,42 +1,61 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] simp_le: 0.9.0 -> 0.14.0
-Date: Fri, 31 May 2019 04:00:15 +0000
-Message-ID: <62283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] certbot: 0.31.0 -> 0.34.2
+Date: Fri, 31 May 2019 04:00:16 +0000
+Message-ID: <62283.patch.e5829843a350@nixpkgs.nixlore.dev>
+In-Reply-To: <62283@nixpkgs.nixlore.dev>
+References: <62283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62283/commits/e5829843a3507a21b7f58ceb3ce7fb4301b6a1f7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+(also python3Packages.acme, same source)
 
-https://github.com/zenhack/simp_le#0140
+Notes for releases I've used along the way, FWIW:
 
-(intermediate versions are listed below)
+https://github.com/certbot/certbot/blob/v0.32.0/CHANGELOG.md
+https://github.com/certbot/certbot/blob/v0.33.1/CHANGELOG.md
+https://github.com/certbot/certbot/blob/v0.34.0/CHANGELOG.md
+https://github.com/certbot/certbot/blob/v0.34.1/CHANGELOG.md
+https://github.com/certbot/certbot/blob/v0.34.2/CHANGELOG.md
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Rudimentary testing only so far, and FWIW using acme 0.34.2, FWIW ( #61203 )
-
-Should confirm NixOS test (and that the test uses this :P),
-may confirm on live deployment but no timetable on that.
-
+* add pytest dep
+* add pyyaml dep
+* disable tests, failure trying to invoke 'docker'
 ---
+ pkgs/tools/admin/certbot/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62283
-base-commit: 50022e9de864deecdee2e8f237f8b8796eaeaf24
+diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
+index 782af149ed6a..7ed79075c5fb 100644
+--- a/pkgs/tools/admin/certbot/default.nix
++++ b/pkgs/tools/admin/certbot/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "certbot";
+-  version = "0.31.0";
++  version = "0.34.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0rwjxmkpicyc9a5janvj1lfi430nq6ha94nyfgp11ds9fyydbh1s";
++    sha256 = "0658awigjxih5j0snrs8iwazhviw9ivq6pib7sy0939haigqf32f";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -40,7 +40,8 @@ python3Packages.buildPythonApplication rec {
+     done
+   '';
+ 
+-  doCheck = !stdenv.isDarwin; # On Hydra Darwin tests fail with "Too many open files".
++  checkInputs = with python3Packages; [ pytest pyyaml ];
++  doCheck = false /* integration tests want 'docker', not sure how to disable */;
+ 
+   meta = with stdenv.lib; {
+     homepage = src.meta.homepage;
