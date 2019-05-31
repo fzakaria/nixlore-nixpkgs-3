@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Fri, 31 May 2019 23:44:05 +0000
-Message-ID: <62153.rc289579596@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2019 23:44:25 +0000
+Message-ID: <62153.rc289579637@nixpkgs.nixlore.dev>
 In-Reply-To: <62153.patch.49302dc5937e@nixpkgs.nixlore.dev>
 References: <62153@nixpkgs.nixlore.dev> <62153.patch.49302dc5937e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r289579596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r289579637
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
 > @@ -39,215 +37,242 @@ let
 > [...]
-> -          Other interfaces will be ignored. If <literal>null</literal> all local interfaces
-> -          except loopback and point-to-point will be used.
-> -        '';
-> -      };
-> +    reflector = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''Reflect incoming mDNS requests to all allowed network interfaces.'';
+>        };
+> 
+> -      reflector = mkOption {
+> +      userServices = mkOption {
+> +        type = types.bool;
+>          default = false;
+> -        description = ''Reflect incoming mDNS requests to all allowed network interfaces.'';
+> +        description = ''Whether to publish user services. Will set <literal>addresses=true</literal>.'';
 
 ```suggestion
-      description = "Reflect incoming mDNS requests to all allowed network interfaces.";
+        description = "Whether to publish user services. Will set <literal>addresses=true</literal>.";
 ```
