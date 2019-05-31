@@ -1,79 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pythonPackages.pipdate: init at 0.3.2
-Date: Fri, 31 May 2019 12:48:59 +0000
-Message-ID: <62304.patch.bec3cfaec341@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pythonPackages.pyfma: init at 0.1.0
+Date: Fri, 31 May 2019 12:49:00 +0000
+Message-ID: <62304.patch.d0c125ab6a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/bec3cfaec34163dbd311f1f7d5b56015a6b340b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/d0c125ab6a4dda5a0c82eeb07448af299b157fb5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pipdate/default.nix        | 40 +++++++++++++++++++
+ .../python-modules/pyfma/default.nix          | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pipdate/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfma/default.nix
 
-diff --git a/pkgs/development/python-modules/pipdate/default.nix b/pkgs/development/python-modules/pipdate/default.nix
+diff --git a/pkgs/development/python-modules/pyfma/default.nix b/pkgs/development/python-modules/pyfma/default.nix
 new file mode 100644
-index 000000000000..8628705ed4d6
+index 000000000000..d9aab0b8faed
 --- /dev/null
-+++ b/pkgs/development/python-modules/pipdate/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/pyfma/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, appdirs
-+, requests
++, pybind11
++, numpy
 +, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pipdate";
-+  version = "0.3.2";
++  pname = "pyfma";
++  version = "0.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a27f64d13269adfd8594582f5a62c9f2151b426e701afdfc3b4f4019527b4121";
++    sha256 = "79514717f8e632a0fb165e3d61222ed61202bea7b0e082f7b41c91e738f1fbc9";
 +  };
 +
-+  propagatedBuildInputs = [
-+    appdirs
-+    requests
++  buildInputs = [
++    pybind11
 +  ];
 +
 +  checkInputs = [
++    numpy
 +    pytest
 +  ];
 +
-+  checkPhase = ''
-+    HOME=$(mktemp -d) pytest test/test_pipdate.py
++  preBuild = ''
++    export HOME=$(mktemp -d)
 +  '';
 +
-+  # tests require network access
-+  doCheck = false;
++  checkPhase = ''
++    pytest test
++  '';
 +
 +  meta = with lib; {
-+    description = "pip update helpers";
-+    homepage = https://github.com/nschloe/pipdate;
++    description = "Fused multiply-add for Python";
++    homepage = https://github.com/nschloe/pyfma;
 +    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
++    maintainers = [ maintainers.costrouc];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4deb92358f48..ee39709c94c8 100644
+index ee39709c94c8..36cb65eada33 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3706,6 +3706,8 @@ in {
-     glibcLocales = pkgs.glibcLocales;
-   };
+@@ -3876,6 +3876,8 @@ in {
  
-+  pipdate = callPackage ../development/python-modules/pipdate { };
+   pyfantom = callPackage ../development/python-modules/pyfantom { };
+ 
++  pyfma = callPackage ../development/python-modules/pyfma { };
 +
-   pika = callPackage ../development/python-modules/pika { };
+   pyfftw = callPackage ../development/python-modules/pyfftw { };
  
-   pika-pool = callPackage ../development/python-modules/pika-pool { };
+   pyfiglet = callPackage ../development/python-modules/pyfiglet { };
