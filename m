@@ -1,80 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonPackages.pyfma: init at 0.1.0
-Date: Fri, 31 May 2019 12:49:00 +0000
-Message-ID: <62304.patch.d0c125ab6a4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pythonPackages.perfplot: init at 0.5.0
+Date: Fri, 31 May 2019 12:49:01 +0000
+Message-ID: <62304.patch.119106993e2d@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/d0c125ab6a4dda5a0c82eeb07448af299b157fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/119106993e2d774661f1bfc6c4a77bd149c80cb6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfma/default.nix          | 41 +++++++++++++++++++
+ .../python-modules/perfplot/default.nix       | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfma/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/perfplot/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfma/default.nix b/pkgs/development/python-modules/pyfma/default.nix
+diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
 new file mode 100644
-index 000000000000..d9aab0b8faed
+index 000000000000..4e451e816c0a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfma/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/perfplot/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, pybind11
++, fetchFromGitHub
++, matplotlib
 +, numpy
++, pipdate
++, tqdm
 +, pytest
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyfma";
-+  version = "0.1.0";
++  pname = "perfplot";
++  version = "0.5.0";
++  disabled = isPy27;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "79514717f8e632a0fb165e3d61222ed61202bea7b0e082f7b41c91e738f1fbc9";
++  src = fetchFromGitHub {
++    owner = "nschloe";
++    repo = "perfplot";
++    rev = "v${version}";
++    sha256 = "16aj5ryjic1k3qn8xhpw6crczvxcs691vs5kv4pvb1zdx69g1xbv";
 +  };
 +
-+  buildInputs = [
-+    pybind11
++  propagatedBuildInputs = [
++    matplotlib
++    numpy
++    pipdate
++    tqdm
 +  ];
 +
 +  checkInputs = [
-+    numpy
 +    pytest
 +  ];
 +
-+  preBuild = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
 +  checkPhase = ''
-+    pytest test
++   HOME=$(mktemp -d) pytest test/perfplot_test.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "Fused multiply-add for Python";
-+    homepage = https://github.com/nschloe/pyfma;
++    description = "Performance plots for Python code snippets";
++    homepage = https://github.com/nschloe/perfplot;
 +    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc];
++    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee39709c94c8..36cb65eada33 100644
+index 36cb65eada33..19b1bbbc5374 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3876,6 +3876,8 @@ in {
+@@ -603,6 +603,8 @@ in {
  
-   pyfantom = callPackage ../development/python-modules/pyfantom { };
+   perf = callPackage ../development/python-modules/perf { };
  
-+  pyfma = callPackage ../development/python-modules/pyfma { };
++  perfplot = callPackage ../development/python-modules/perfplot { };
 +
-   pyfftw = callPackage ../development/python-modules/pyfftw { };
+   phonopy = callPackage ../development/python-modules/phonopy { };
  
-   pyfiglet = callPackage ../development/python-modules/pyfiglet { };
+   pims = callPackage ../development/python-modules/pims { };
