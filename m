@@ -1,37 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] firejail: 0.9.58.2 -> 0.9.60
-Date: Fri, 31 May 2019 12:49:23 +0000
-Message-ID: <62304.patch.aadd2a6bc7c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] fonttools: 3.41.0 -> 3.42.0
+Date: Fri, 31 May 2019 12:49:24 +0000
+Message-ID: <62304.patch.e25148abf84c@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/aadd2a6bc7c1bd2efbc9a60557159d03d4ea7b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/e25148abf84cb36020e9f2c5230c02ad4f029f66
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firejail/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/fonttools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 96cc8769a06e..28528f48efb3 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -3,11 +3,10 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="firejail";
--    version="0.9.58.2";
-+    version="0.9.60";
-     name="${baseName}-${version}";
--    hash="0ck40b5g1gr5w25qa1lnamwkqnnnbyl14na5c8bq0za0qpf2f8jx";
--    url="https://vorboss.dl.sourceforge.net/project/firejail/firejail/firejail-0.9.58.2.tar.xz";
--    sha256="0ck40b5g1gr5w25qa1lnamwkqnnnbyl14na5c8bq0za0qpf2f8jx";
-+    url="mirror://sourceforge/firejail/firejail/firejail-${version}.tar.xz";
-+    sha256="1mw2s040wbxaj4lqfm6033wxrxlnix40mqc2bsfran5sj2gxd3sh";
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index 7efe996ddf8d..4e83955db55c 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -9,11 +9,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "fonttools";
+-  version = "3.41.0";
++  version = "3.42.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1f3q9sadwy6krsjicrgjsl1w2dfd97j4l645lnl1f5y3y1jkj4fh";
++    sha256 = "0w0ncs61821bnc2smfllnhfw5b8fwz972yqcgb64lr5qiwxkj2y0";
+     extension = "zip";
    };
-   buildInputs = [
-     which
+ 
