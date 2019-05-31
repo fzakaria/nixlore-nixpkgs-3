@@ -1,12 +1,12 @@
 From: "sonercirit" <sonercirit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] jetbrains.idea-community: 2019.1.2 -> 2019.1.3
-Date: Fri, 31 May 2019 21:14:52 +0000
-Message-ID: <62331.patch.c57ee0bd11a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] jetbrains.idea-ultimate: 2019.1.2 -> 2019.1.3
+Date: Fri, 31 May 2019 21:14:53 +0000
+Message-ID: <62331.patch.8d545d824ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <62331@nixpkgs.nixlore.dev>
 References: <62331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62331/commits/c57ee0bd11a8078fc0eeef75c4243cc943f7d47e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62331/commits/8d545d824ff24bb404a34c9518101601b7398195
 X-GitHub-Login: sonercirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 92393f02a8e1..6d6aef348e20 100644
+index 6d6aef348e20..6ba1bd4f0305 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -289,12 +289,12 @@ in
+@@ -302,12 +302,12 @@ in
  
-   idea-community = buildIdea rec {
-     name = "idea-community-${version}";
+   idea-ultimate = buildIdea rec {
+     name = "idea-ultimate-${version}";
 -    version = "2019.1.2"; /* updated by script */
 +    version = "2019.1.3"; /* updated by script */
-     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
-     license = stdenv.lib.licenses.asl20;
+     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
--      sha256 = "01mlnjs7ak7xv9zk3v9r99chrcnw10qkv49gsydsm6a0wqac29xg"; /* updated by script */
-+      sha256 = "02ddxqwflqrr5xf27s1gmaz7ai400cxzlbiz2wrs9vqsdcpj9jbr"; /* updated by script */
+       url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jbr.tar.gz";
+-      sha256 = "09c8135rm45k7yyqadnf715i8k2jllqc1p5jdh6cnb29fwmyk5m5"; /* updated by script */
++      sha256 = "0qhj3wai0jb3bg8ddck27ivx2q60xsbk8pj6ryqp5dh75ja4zx1s"; /* updated by script */
      };
-     wmClass = "jetbrains-idea-ce";
+     wmClass = "jetbrains-idea";
      update-channel = "IntelliJ IDEA RELEASE";
