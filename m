@@ -1,36 +1,18 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rl-1909: add note about PulseAudio resample-method
-Date: Fri, 31 May 2019 15:06:56 +0000
-Message-ID: <62315.patch.29cc54c3837f@nixpkgs.nixlore.dev>
-In-Reply-To: <62315@nixpkgs.nixlore.dev>
-References: <62315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnat: init at 9
+Date: Fri, 31 May 2019 15:12:46 +0000
+Message-ID: <62314.c497745549@nixpkgs.nixlore.dev>
+In-Reply-To: <62314@nixpkgs.nixlore.dev>
+References: <62314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62315/commits/29cc54c3837f8b2cf0b3f5ab75ec10844636e48d
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314#issuecomment-497745549
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 60b4a3bc17b6..fe1a2254638a 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -162,6 +162,13 @@
-       which is linked to <literal>fr-toutesvariantes.{aff,dic}</literal>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The default resample-method for PulseAudio has been changed from the upstream default <literal>speex-float-1</literal>
-+      to <literal>speex-float-5</literal>. Be aware that low-powered ARM-based and MIPS-based boards will struggle with this
-+      so you'll need to set <option>hardware.pulseaudio.daemon.config.resample-method</option> back to <literal>speex-float-1</literal>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
+cc @viric @vcunat @shlevy @matthewbauer
+was disabled in https://github.com/NixOS/nixpkgs/commit/6ac7b19c978e951c124c5ea434c94f95f593888e
+Also 
+https://www.reddit.com/r/NixOS/comments/8eiw2s/id_like_to_get_ada_compiler_gnat_available_and/
