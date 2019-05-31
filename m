@@ -1,29 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Fri, 31 May 2019 23:37:15 +0000
-Message-ID: <62153.rc289578730@nixpkgs.nixlore.dev>
-In-Reply-To: <62153.patch.229e7834eb25@nixpkgs.nixlore.dev>
-References: <62153@nixpkgs.nixlore.dev> <62153.patch.229e7834eb25@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2019 23:39:11 +0000
+Message-ID: <62153.rc289579005@nixpkgs.nixlore.dev>
+In-Reply-To: <62153.patch.49302dc5937e@nixpkgs.nixlore.dev>
+References: <62153@nixpkgs.nixlore.dev> <62153.patch.49302dc5937e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r289578730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r289579005
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -162,6 +162,18 @@
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -39,215 +37,242 @@ let
 > [...]
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     The package <literal>avahi</literal> is now built using the well-known
-> +     location <literal>/etc/avahi/services</literal> for looking up service
-> +     definitions. Additionally the module <option>avahi</option> now supports
-> +     custom service definitions via
-> +     <option>services.avahi.extraServiceFiles</option>, wich are then placed
+> -          the local machine to advertise its presence and services
+> -          (through the mDNS responder implemented by `avahi-daemon').
+> -        '';
+> -      };
+> +    ipv4 = mkOption {
+> +      type = types.bool;
+> +      default = true;
+> +      description = ''Whether to use IPv4'';
 
 ```suggestion
-     <option>services.avahi.extraServiceFiles</option>, which are then placed
+      description = "Whether to use IPv4.";
 ```
