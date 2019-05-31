@@ -1,22 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pulseaudio: Set speex-float-5 as default resample-method
-Date: Fri, 31 May 2019 23:15:20 +0000
-Message-ID: <62315.r244552827@nixpkgs.nixlore.dev>
-In-Reply-To: <62315@nixpkgs.nixlore.dev>
-References: <62315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: 3.13.0.1 -> 3.14.0.0
+Date: Fri, 31 May 2019 23:16:01 +0000
+Message-ID: <62306.r244552950@nixpkgs.nixlore.dev>
+In-Reply-To: <62306@nixpkgs.nixlore.dev>
+References: <62306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62315#pullrequestreview-244552827
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62306#pullrequestreview-244552950
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I've never particularly cared for this default and had it at `speex-float-5` anyway. 
-(like many of their defaults :smile: )
-
-It's a good choice, at the cost of low powered embedded devices.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
