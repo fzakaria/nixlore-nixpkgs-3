@@ -1,96 +1,49 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] gitAndTools.gitstatus: init at unstable-2019-05-06
-Date: Fri, 31 May 2019 12:49:15 +0000
-Message-ID: <62304.patch.c9d1a0d2520c@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] trezord-go: 2.0.26 -> 2.0.27
+Date: Fri, 31 May 2019 12:49:16 +0000
+Message-ID: <62304.patch.40d0add9ddc7@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/c9d1a0d2520c73bd205a67efea7dc78529a65652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/40d0add9ddc7b8b6f411c64c051ade463019b3e7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/default.nix                 |  2 ++
- .../git-and-tools/gitstatus/default.nix       | 30 +++++++++++++++++++
- .../gitstatus/romkatv_libgit2.nix             | 19 ++++++++++++
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
- create mode 100644 pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
+ pkgs/servers/trezord/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 4f46fd556012..161bcf56b127 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -127,6 +127,8 @@ let
+diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+index e193a3601fdd..fcea0f398e4e 100644
+--- a/pkgs/servers/trezord/default.nix
++++ b/pkgs/servers/trezord/default.nix
+@@ -2,7 +2,7 @@
  
-   gitflow = callPackage ./gitflow { };
+ buildGoPackage rec {
+   name = "trezord-go-${version}";
+-  version = "2.0.26";
++  version = "2.0.27";
  
-+  gitstatus = callPackage ./gitstatus { };
-+
-   grv = callPackage ./grv { };
+   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
+   hardeningDisable = [ "fortify" ];
+@@ -13,14 +13,14 @@ buildGoPackage rec {
+     owner  = "trezor";
+     repo   = "trezord-go";
+     rev    = "v${version}";
+-    sha256 = "0z6x3rf0wm1d7ws1n3m0vq8jmjjki2r9qrq4hkdq4nv61mw4ivyc";
++    sha256 = "00d90qmmk1pays78a2jm8gb7dncvlsjjn4033q1yd1ii3fxc6nh8";
+   };
  
-   hub = callPackage ./hub {
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-new file mode 100644
-index 000000000000..1de631e8b6ad
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -0,0 +1,30 @@
-+{callPackage, stdenv, fetchFromGitHub, ...}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gitstatus";
-+  version = "unstable-2019-05-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "romkatv";
-+    repo = "gitstatus";
-+    rev = "9c791f93c23c04dadfab8b4309a863b62a6ee424";
-+    sha256 = "0jbdrgl62x6j920h72n2q6304fb6gdgnmllpv4aa76m13b9qhgq6";
-+  };
-+
-+  buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
-+  patchPhase = ''
-+    sed -i "s|local daemon.*|local daemon=$out/bin/gitstatusd|" gitstatus.plugin.zsh
-+  '';
-+  installPhase = ''
-+    install -Dm755 gitstatusd $out/bin/gitstatusd
-+    install -Dm444 gitstatus.plugin.zsh $out
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "10x faster implementation of `git status` command";
-+    homepage = https://github.com/romkatv/gitstatus;
-+    license = [ licenses.gpl3 ];
-+
-+    maintainers = [ maintainers.mmlb ];
-+  };
-+}
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-new file mode 100644
-index 000000000000..f8aae5da0473
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-@@ -0,0 +1,19 @@
-+{fetchFromGitHub, libgit2_0_27, ...}:
-+
-+libgit2_0_27.overrideAttrs (oldAttrs: rec {
-+  cmakeFlags = oldAttrs.cmakeFlags ++ [
-+    "-DUSE_BUNDLED_ZLIB=ON"
-+    "-DUSE_ICONV=OFF"
-+    "-DBUILD_CLAR=OFF"
-+    "-DUSE_SSH=OFF"
-+    "-DUSE_HTTPS=OFF"
-+    "-DBUILD_SHARED_LIBS=OFF"
-+    "-DUSE_EXT_HTTP_PARSER=OFF"
-+  ];
-+  src = fetchFromGitHub {
-+    owner = "romkatv";
-+    repo = "libgit2";
-+    rev = "aab6c56e6766fa752bef00c745067d875925fc89";
-+    sha256 = "1yqqhpi5xi6s86411sixw4yq5c6n2v8pdh447c8b7q5lfc089lvl";
-+  };
-+})
+   meta = with stdenv.lib; {
+     description = "TREZOR Communication Daemon aka TREZOR Bridge";
+-    homepage = https://trezor.io;
++    homepage = "https://trezor.io";
+     license = licenses.lgpl3;
+-    maintainers = with maintainers; [ canndrew jb55 "1000101" prusnak ];
++    maintainers = with maintainers; [ canndrew jb55 "1000101" prusnak mmahut ];
+     platforms = platforms.unix;
+   };
+ }
