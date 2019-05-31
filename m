@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add libcoap
-Date: Fri, 31 May 2019 19:40:55 +0000
-Message-ID: <62320.rc289526673@nixpkgs.nixlore.dev>
-In-Reply-To: <62320.patch.14210075f1f0@nixpkgs.nixlore.dev>
-References: <62320@nixpkgs.nixlore.dev> <62320.patch.14210075f1f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] signal-desktop: 1.24.1 -> 1.25.0 (backport)
+Date: Fri, 31 May 2019 19:41:02 +0000
+Message-ID: <62328.c497836561@nixpkgs.nixlore.dev>
+In-Reply-To: <62328@nixpkgs.nixlore.dev>
+References: <62328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62320#discussion_r289526673
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62328#issuecomment-497836561
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/libcoap/default.nix b/pkgs/applications/networking/libcoap/default.nix
-> @@ -0,0 +1,31 @@
-> +{ fetchFromGitHub, automake, autoconf, which, libtool, stdenv }:
-> +stdenv.mkDerivation {
-
-```suggestion
-stdenv.mkDerivation rec {
-```
+I also ran the test locally, the screenshot seems fine :)
