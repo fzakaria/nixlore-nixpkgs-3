@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: 0.0.20190406 -> 0.0.20190531 and Change peers without tearing down the interface, handle DNS failures better
-Date: Fri, 31 May 2019 22:37:22 +0000
-Message-ID: <62325.c497880801@nixpkgs.nixlore.dev>
-In-Reply-To: <62325@nixpkgs.nixlore.dev>
-References: <62325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: add aarch64-linux to platforms
+Date: Fri, 31 May 2019 22:41:38 +0000
+Message-ID: <62334.rc289570952@nixpkgs.nixlore.dev>
+In-Reply-To: <62334.rc289568163@nixpkgs.nixlore.dev>
+References: <62334@nixpkgs.nixlore.dev> <62334.rc289568163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62325#issuecomment-497880801
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62334#discussion_r289570952
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably either want to revert ced7cfc02523e1bbc636373d24b7d16110ee587e in 19.03, or backport this PR to 19.03. I guess doing the former makes more sense.
+> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+> @@ -219,7 +219,7 @@ pythonPackages.buildPythonApplication {
+>      license = if withPlugin
+>        then licenses.unfree
+>        else with licenses; [ mit bsd2 gpl2Plus ];
+> -    platforms = [ "i686-linux" "x86_64-linux" "armv6l-linux" "armv7l-linux" ];
+> +    platforms = [ "i686-linux" "x86_64-linux" "armv6l-linux" "armv7l-linux" "aarch64-linux" ];
+
+hmm, I think I did miss some places, yeah.
