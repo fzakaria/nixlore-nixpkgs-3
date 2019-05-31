@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pip: 19.0.3 -> 19.1.1
-Date: Fri, 31 May 2019 15:57:12 +0000
-Message-ID: <62316.c497763263@nixpkgs.nixlore.dev>
-In-Reply-To: <62316@nixpkgs.nixlore.dev>
-References: <62316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lab: 0.15.3 -> 0.16.0
+Date: Fri, 31 May 2019 16:11:24 +0000
+Message-ID: <62309.c497768438@nixpkgs.nixlore.dev>
+In-Reply-To: <62309@nixpkgs.nixlore.dev>
+References: <62309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62316#issuecomment-497763263
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62309#issuecomment-497768438
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was able to build tensorflow1.13.1 and firefox with the changes.
+@GrahamcOfBorg build lab
