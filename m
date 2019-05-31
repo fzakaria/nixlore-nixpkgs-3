@@ -1,25 +1,35 @@
-From: "ngerstle-cognite" <ngerstle-cognite@users.noreply.github.com>
+From: "sshisk" <sshisk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dapper: init at v0.4.1
-Date: Fri, 31 May 2019 09:09:10 +0000
-Message-ID: <62289.rc289312976@nixpkgs.nixlore.dev>
-In-Reply-To: <62289.rc289311788@nixpkgs.nixlore.dev>
-References: <62289@nixpkgs.nixlore.dev> <62289.rc289311788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] initrd-network service: stop networking before stage-2
+Date: Fri, 31 May 2019 09:10:37 +0000
+Message-ID: <62297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62289#discussion_r289312976
-X-GitHub-Login: ngerstle-cognite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62297
+X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3539,6 +3539,10 @@
->      github = "netixx";
->      name = "François Espinet";
->    };
-> +  ngerstle = {
-> +    email = "ngerstle@gmail.com";
-> +    name = "Nicholas Gerstle";
-> +  }
+###### Motivation for this change
 
-fixed
+Allow system networking to take over temporary initrd one. Before this network interface names could change depending on whether initrd networking was enabled.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62297
+base-commit: e29bd294487fa6c66031b059bf0539f5524b5bdd
