@@ -1,36 +1,32 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] atlassian-crowd: 3.4.3 -> 3.4.4
-Date: Fri, 31 May 2019 12:49:13 +0000
-Message-ID: <62304.patch.301c7a158a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] halide: fix to llvm6
+Date: Fri, 31 May 2019 12:49:14 +0000
+Message-ID: <62304.patch.ea60fc9a7730@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/301c7a158a707b46537d91569af8ce6c60f0f24f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/ea60fc9a7730e88cb1c8b42741db46533e7b7203
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fails to build with llvm7
 ---
- pkgs/servers/atlassian/crowd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
-index 27856bf2762b..58893f83a923 100644
---- a/pkgs/servers/atlassian/crowd.nix
-+++ b/pkgs/servers/atlassian/crowd.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 858b634681ce..195193f4bd2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3527,7 +3527,7 @@ in
  
- stdenv.mkDerivation rec {
-   name = "atlassian-crowd-${version}";
--  version = "3.4.3";
-+  version = "3.4.4";
+   halibut = callPackage ../tools/typesetting/halibut { };
  
-   src = fetchurl {
-     url = "https://www.atlassian.com/software/crowd/downloads/binary/${name}.tar.gz";
--    sha256 = "0swp41lr7n318jxl61w5c09485ygn261zc74p7xaisrwmh9ygyzs";
-+    sha256 = "0bs3l2s5f8ymyvvxn6z3wwccbvac42giahmfqiam51m9zkfhf0rk";
-   };
+-  halide = callPackage ../development/compilers/halide { };
++  halide = callPackage ../development/compilers/halide { llvmPackages=llvmPackages_6; };
  
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+   ham = pkgs.perlPackages.ham;
+ 
