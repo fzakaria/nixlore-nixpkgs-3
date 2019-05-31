@@ -1,24 +1,42 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iptables: 1.8.2 -> 1.8.3, libnftnl: 1.1.2 -> 1.1.3
-Date: Fri, 31 May 2019 03:49:01 +0000
-Message-ID: <62188.c497565159@nixpkgs.nixlore.dev>
-In-Reply-To: <62188@nixpkgs.nixlore.dev>
-References: <62188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] simp_le: 0.9.0 -> 0.14.0
+Date: Fri, 31 May 2019 04:00:15 +0000
+Message-ID: <62283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62188#issuecomment-497565159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62283
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually did check, see commit message for methodology:
+###### Motivation for this change
 
->drop patches included in 1.8.3 (all of them)
->  (checked each via `git tag --contains $rev`)
+https://github.com/zenhack/simp_le#0140
 
-Happily all patches were from upstream so checking commits this way was easy.
-I.. suppose this may not be robust to situation where they were reverted (??)
-but I'm not sure it's clear we should or shouldn't revert in such a case without further investigation anyway :3.
+(intermediate versions are listed below)
 
-If there's a better way or a more thorough investigation is called for, LMK o7.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Rudimentary testing only so far, and FWIW using acme 0.34.2, FWIW ( #61203 )
+
+Should confirm NixOS test (and that the test uses this :P),
+may confirm on live deployment but no timetable on that.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62283
+base-commit: 50022e9de864deecdee2e8f237f8b8796eaeaf24
