@@ -1,43 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gmp{4,5}: mark broken on x86_64-darwin
-Date: Fri, 31 May 2019 02:51:15 +0000
-Message-ID: <62273.patch.6d7cbba899a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pth: mark as broken on aarch64 cross
+Date: Fri, 31 May 2019 02:51:16 +0000
+Message-ID: <62273.patch.626a9f9f16b7@nixpkgs.nixlore.dev>
 In-Reply-To: <62273@nixpkgs.nixlore.dev>
 References: <62273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62273/commits/6d7cbba899a50819cfa244718959ebd321a18299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62273/commits/626a9f9f16b7c0526ad02b7f76393a0208fac379
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+reported on irc, reproduced locally
 ---
- pkgs/development/libraries/gmp/4.3.2.nix | 1 +
- pkgs/development/libraries/gmp/5.1.x.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/libraries/pth/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/gmp/4.3.2.nix b/pkgs/development/libraries/gmp/4.3.2.nix
-index 939f769b4570..a6035a2b7afd 100644
---- a/pkgs/development/libraries/gmp/4.3.2.nix
-+++ b/pkgs/development/libraries/gmp/4.3.2.nix
-@@ -69,6 +69,7 @@ let self = stdenv.mkDerivation rec {
- 
-     maintainers = [ ];
-     platforms = stdenv.lib.platforms.all;
-+    badPlatforms = [ "x86_64-darwin" ];
-   };
- };
-   in self
-diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
-index 00bfb55520dc..43b8434b4961 100644
---- a/pkgs/development/libraries/gmp/5.1.x.nix
-+++ b/pkgs/development/libraries/gmp/5.1.x.nix
-@@ -71,6 +71,7 @@ let self = stdenv.mkDerivation rec {
-       '';
- 
+diff --git a/pkgs/development/libraries/pth/default.nix b/pkgs/development/libraries/pth/default.nix
+index 7a0eba2d67a4..c315cb8f72b4 100644
+--- a/pkgs/development/libraries/pth/default.nix
++++ b/pkgs/development/libraries/pth/default.nix
+@@ -17,5 +17,6 @@ stdenv.mkDerivation rec {
+     homepage = https://www.gnu.org/software/pth;
+     license = licenses.lgpl21Plus;
      platforms = platforms.all;
-+    badPlatforms = [ "x86_64-darwin" ];
-     maintainers = [ maintainers.peti ];
++    broken = stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.isAarch64;
    };
- };
+ }
