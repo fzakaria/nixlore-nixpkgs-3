@@ -1,35 +1,37 @@
-From: "sonercirit" <sonercirit@users.noreply.github.com>
+From: "sonercirit" <sonercirit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] jetbrains batch update
-Date: Fri, 31 May 2019 21:14:49 +0000
-Message-ID: <62331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jetbrains.clion: 2019.1.3 -> 2019.1.4
+Date: Fri, 31 May 2019 21:14:50 +0000
+Message-ID: <62331.patch.60ede00cfcdc@nixpkgs.nixlore.dev>
+In-Reply-To: <62331@nixpkgs.nixlore.dev>
+References: <62331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62331/commits/60ede00cfcdc4330fbaf9f8e356fca2ec1496f70
 X-GitHub-Login: sonercirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-updated with `update.pl`
-@c0bw3b can you take a look?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62331
-base-commit: a41b38eb266a6ddb6f4ed28d77db155e400a5c59
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index d4a65e083a6f..92fdfd772c42 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -250,12 +250,12 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2019.1.3"; /* updated by script */
++    version = "2019.1.4"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "04ykwylg2h5l28h7wb7v41nslb82fvcm6p4d6f9k8aw3zhkaalv4"; /* updated by script */
++      sha256 = "1ccb7g5nzipfmvx6ycg9cn3s7bykpwws62239hg0frlb6xx9y969"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+     update-channel = "CLion RELEASE"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
