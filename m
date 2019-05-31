@@ -1,36 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libidn2: 2.1.1a -> 2.2.0
-Date: Fri, 31 May 2019 03:39:36 +0000
-Message-ID: <62282.patch.558c4ce46258@nixpkgs.nixlore.dev>
-In-Reply-To: <62282@nixpkgs.nixlore.dev>
-References: <62282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.45.1 -> 1.45.2
+Date: Fri, 31 May 2019 03:42:13 +0000
+Message-ID: <62189.c497564158@nixpkgs.nixlore.dev>
+In-Reply-To: <62189@nixpkgs.nixlore.dev>
+References: <62189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62282/commits/558c4ce462586459a0a9326dd5e4d17e70dcb1c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62189#issuecomment-497564158
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libidn2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
-index c0fadfeb6798..5ec5b8e04dd0 100644
---- a/pkgs/development/libraries/libidn2/default.nix
-+++ b/pkgs/development/libraries/libidn2/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "libidn2-${version}";
--  version = "2.1.1a";
-+  version = "2.2.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnu/libidn/${name}.tar.gz";
--    sha256 = "0wlb0jrkccsdxlx90wx6ax5raqcm6y9c75dcgc6j6m6gdv7nnrjp";
-+    sha256 = "1zl1cc2xgxw31pdhvhr5ij36x4vvpy16jq667rspin06nlr4fwzw";
-   };
- 
-   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
+(rebasing to latest staging to see if problem has been resolved....)
