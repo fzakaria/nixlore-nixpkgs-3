@@ -1,40 +1,51 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Use cross build packages in extlinux builder when hostPlafrom differs from buildPlatform
-Date: Fri, 31 May 2019 16:59:22 +0000
-Message-ID: <62318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use cross build packages in extlinux builder when hostPlafrom differs from buildPlatform
+Date: Fri, 31 May 2019 16:59:23 +0000
+Message-ID: <62318.patch.b94b76e20aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <62318@nixpkgs.nixlore.dev>
+References: <62318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62318/commits/b94b76e20aafbe4069fb9c0e63ddb9505d958ba1
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When cross building a system configuration using NixOps and `nixpkgs.crossSystem`, the builder for extlinux is run on the target host and not the build system.
-The current abstraction places the buildPkgs into the builders path, making the builder fail with unsupported execution formats for things like coreutils.
-
-This change attemts to correct this.
-As I am not very experienced with the Nix cross-build setup as a hole, I am not very confident about this change as I don't know the full implications of it.
-I apologize in advance for the extra strain this puts on the reviews, I hope we can come to a propper solution in the end.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../boot/loader/generic-extlinux-compatible/default.nix   | 3 ++-
+ .../generic-extlinux-compatible/extlinux-conf-builder.nix | 8 +++++---
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62318
-base-commit: 92c881b6db40dc97551618f35b6d3eae150eafad
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+index 5f5dbe1092d0..4c83dfdfd526 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+@@ -8,7 +8,8 @@ let
+ 
+   timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
+ 
+-  builder = import ./extlinux-conf-builder.nix { pkgs = pkgs.buildPackages; };
++  builderPkgs = if (pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform) then pkgs else pkgs.buildPackages;
++  builder = import ./extlinux-conf-builder.nix { pkgs = builderPkgs; };
+ in
+ {
+   options = {
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
+index 9ac6b6b12242..f7296343f7c0 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
+@@ -1,8 +1,10 @@
+ { pkgs }:
+ 
+-pkgs.substituteAll {
++let
++  builderPkgs = if (pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform) then pkgs else pkgs.buildPackages;
++in pkgs.substituteAll {
+   src = ./extlinux-conf-builder.sh;
+   isExecutable = true;
+-  path = [pkgs.buildPackages.coreutils pkgs.buildPackages.gnused pkgs.buildPackages.gnugrep];
+-  inherit (pkgs.buildPackages) bash;
++  path = [builderPkgs.coreutils builderPkgs.gnused builderPkgs.gnugrep];
++  inherit (builderPkgs) bash;
+ }
