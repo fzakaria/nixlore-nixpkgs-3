@@ -1,34 +1,38 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] quaternion: 0.0.9.4 -> 0.0.9.4c
-Date: Fri, 31 May 2019 12:49:34 +0000
-Message-ID: <62304.patch.907e3c83743c@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] phpPackages.phpstan: 0.11.7 -> 0.11.8
+Date: Fri, 31 May 2019 12:49:35 +0000
+Message-ID: <62304.patch.73617f1ec245@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/907e3c83743cc2de64f0b3e207497b430cc651d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/73617f1ec24570d54404456350c4a0e05d3a581c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is technically not needed as the changes only relate to appstream packaging
-but as we are rebuilding it anyway due to libqmatrixclient changing, we might as
-well.
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.8
 ---
- .../networking/instant-messengers/quaternion/default.nix       | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
-index 9271dc6ba4db..8f18d25089cc 100644
---- a/pkgs/applications/networking/instant-messengers/quaternion/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
-@@ -37,6 +37,7 @@ let
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index f680f0952753..127b326f0410 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -367,12 +367,12 @@ let
    };
  
- in rec {
--  quaternion     = generic "0.0.9.4"     "12mkwiqqbi4774kwl7gha72jyf0jf547acy6rw8ry249zl4lja54" "" libqmatrixclient_0_5;
-+  quaternion     = generic "0.0.9.4c"     "12mkwiqqbi4774kwl7gha72jyf0jf547acy6rw8ry249zl4lja54" "" libqmatrixclient_0_5;
-+
-   quaternion-git = quaternion;
- }
+   phpstan = mkDerivation rec {
+-    version = "0.11.7";
++    version = "0.11.8";
+     pname = "phpstan";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
+-      sha256 = "0148ygnmj8wwal432isfq3zhf7qw902sfd2llwl6nw4wf0a6kf73";
++      sha256 = "0xdf0kq5jpbqs6dwyv2fggd3cxjjq16xk5nxz1hgh5d58x5yh14n";
+     };
+ 
+     phases = [ "installPhase" ];
