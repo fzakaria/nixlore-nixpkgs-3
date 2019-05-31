@@ -1,17 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: 0.0.20190406 -> 0.0.20190531 and Change peers without tearing down the interface, handle DNS failures better
-Date: Fri, 31 May 2019 21:01:11 +0000
-Message-ID: <62325.r244518356@nixpkgs.nixlore.dev>
-In-Reply-To: <62325@nixpkgs.nixlore.dev>
-References: <62325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urweb: 20180616 -> 20190217
+Date: Fri, 31 May 2019 21:04:25 +0000
+Message-ID: <62266.merged.1559336665@nixpkgs.nixlore.dev>
+In-Reply-To: <62266@nixpkgs.nixlore.dev>
+References: <62266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62325#pullrequestreview-244518356
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62266
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: disassembler <disassembler@users.noreply.github.com>
+Merged into master as a41b38eb266a6ddb6f4ed28d77db155e400a5c59.
