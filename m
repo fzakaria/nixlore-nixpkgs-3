@@ -1,36 +1,38 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] ddclient: fix fallout from #62068
-Date: Fri, 31 May 2019 12:50:00 +0000
-Message-ID: <62304.patch.caa4d272fbc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] nixos/malloc: add scudo from LLVM compiler-rt
+Date: Fri, 31 May 2019 12:50:01 +0000
+Message-ID: <62304.patch.1cc8ea7cb4e4@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/caa4d272fbc6bce82bf74955bd88356f21442bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/1cc8ea7cb4e4d5a9fa94869a2998ed17ec7bb9db
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ddclient/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ nixos/modules/config/malloc.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-index 20a22723c7fa..517a70466441 100644
---- a/pkgs/tools/networking/ddclient/default.nix
-+++ b/pkgs/tools/networking/ddclient/default.nix
-@@ -19,10 +19,9 @@ perlPackages.buildPerlPackage rec {
-     touch Makefile.PL
-     substituteInPlace ddclient \
-       --replace 'in the output of ifconfig' 'in the output of ip addr show' \
--      --replace 'ifconfig -a'               '${iproute}/sbin/ip addr show' \
--      --replace 'ifconfig $arg'             '${iproute}/sbin/ip addr show $arg' \
--   # Until we get the patchShebangs fixed (issue #55786) we need to patch this manually
--      --replace '/usr/bin/perl'		    '${perl}/bin/perl'
-+      --replace 'ifconfig -a' '${iproute}/sbin/ip addr show' \
-+      --replace 'ifconfig $arg' '${iproute}/sbin/ip addr show $arg' \
-+      --replace '/usr/bin/perl' '${perl}/bin/perl' # Until we get the patchShebangs fixed (issue #55786) we need to patch this manually
-   '';
+diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
+index 5fca39aa2e2a..bc51b9fc573a 100644
+--- a/nixos/modules/config/malloc.nix
++++ b/nixos/modules/config/malloc.nix
+@@ -21,6 +21,15 @@ let
+         and scalable concurrency support.
+       '';
+     };
++
++    "scudo" = {
++      libPath = "${pkgs.llvmPackages.compiler-rt}/lib/linux/libclang_rt.scudo-x86_64.so";
++      description = ''
++        A user-mode allocator based on LLVM Sanitizer’s CombinedAllocator,
++        which aims at providing additional mitigations against heap based
++        vulnerabilities, while maintaining good performance.
++      '';
++    };
+   };
  
-   installPhase = ''
+   providerConf = providers."${cfg.provider}";
