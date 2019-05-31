@@ -1,61 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] certbot: 0.31.0 -> 0.34.2
-Date: Fri, 31 May 2019 04:00:16 +0000
-Message-ID: <62283.patch.e5829843a350@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] simp_le: 0.9.0 -> 0.14.0
+Date: Fri, 31 May 2019 04:00:17 +0000
+Message-ID: <62283.patch.2f5b682c775f@nixpkgs.nixlore.dev>
 In-Reply-To: <62283@nixpkgs.nixlore.dev>
 References: <62283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62283/commits/e5829843a3507a21b7f58ceb3ce7fb4301b6a1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62283/commits/2f5b682c775fd747f9b7d9236ea652aadcd0af93
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(also python3Packages.acme, same source)
+https://github.com/zenhack/simp_le#0140
 
-Notes for releases I've used along the way, FWIW:
-
-https://github.com/certbot/certbot/blob/v0.32.0/CHANGELOG.md
-https://github.com/certbot/certbot/blob/v0.33.1/CHANGELOG.md
-https://github.com/certbot/certbot/blob/v0.34.0/CHANGELOG.md
-https://github.com/certbot/certbot/blob/v0.34.1/CHANGELOG.md
-https://github.com/certbot/certbot/blob/v0.34.2/CHANGELOG.md
-
-* add pytest dep
-* add pyyaml dep
-* disable tests, failure trying to invoke 'docker'
+(intermediate versions are listed below)
 ---
- pkgs/tools/admin/certbot/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/simp_le/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
-index 782af149ed6a..7ed79075c5fb 100644
---- a/pkgs/tools/admin/certbot/default.nix
-+++ b/pkgs/tools/admin/certbot/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
+index f5be7719d0d2..329ce8bc05ba 100644
+--- a/pkgs/tools/admin/simp_le/default.nix
++++ b/pkgs/tools/admin/simp_le/default.nix
+@@ -2,11 +2,11 @@
  
  python3Packages.buildPythonApplication rec {
-   pname = "certbot";
--  version = "0.31.0";
-+  version = "0.34.2";
+   pname = "simp_le-client";
+-  version = "0.9.0";
++  version = "0.14.0";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rwjxmkpicyc9a5janvj1lfi430nq6ha94nyfgp11ds9fyydbh1s";
-+    sha256 = "0658awigjxih5j0snrs8iwazhviw9ivq6pib7sy0939haigqf32f";
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1yxfznd78zkg2f657v520zj5w4dvq5n594d0kpm4lra8xnpg4zcv";
++    sha256 = "0kqdgbdb835b74l8y79n2nvwgvbz07ij5k7f3q3hj7w4y49ribr3";
    };
  
-   propagatedBuildInputs = with python3Packages; [
-@@ -40,7 +40,8 @@ python3Packages.buildPythonApplication rec {
-     done
-   '';
- 
--  doCheck = !stdenv.isDarwin; # On Hydra Darwin tests fail with "Too many open files".
-+  checkInputs = with python3Packages; [ pytest pyyaml ];
-+  doCheck = false /* integration tests want 'docker', not sure how to disable */;
- 
-   meta = with stdenv.lib; {
-     homepage = src.meta.homepage;
+   postPatch = ''
