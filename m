@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ ?
-Date: Fri, 31 May 2019 08:05:59 +0000
-Message-ID: <62062.c497617513@nixpkgs.nixlore.dev>
-In-Reply-To: <62062@nixpkgs.nixlore.dev>
-References: <62062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: 0.1.35 -> 0.1.36
+Date: Fri, 31 May 2019 08:11:51 +0000
+Message-ID: <62287.c497619417@nixpkgs.nixlore.dev>
+In-Reply-To: <62287@nixpkgs.nixlore.dev>
+References: <62287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62062#issuecomment-497617513
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62287#issuecomment-497619417
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think it is more discoverable in vim-plugins. I am not sure, what the second part regarding removing `generated.nix` exactly means.
+@GrahamcOfBorg test docker-tools
