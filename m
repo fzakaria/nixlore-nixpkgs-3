@@ -1,35 +1,48 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inter: 3.5 -> 3.6
-Date: Fri, 31 May 2019 02:56:13 +0000
-Message-ID: <62274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inter: 3.5 -> 3.6
+Date: Fri, 31 May 2019 02:56:14 +0000
+Message-ID: <62274.patch.e33c1ea608a6@nixpkgs.nixlore.dev>
+In-Reply-To: <62274@nixpkgs.nixlore.dev>
+References: <62274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62274/commits/e33c1ea608a655903a28711e90b4d75df331df94
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/rsms/inter/releases/tag/v3.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/inter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62274
-base-commit: 67abc01e4c69e9eaabbf9a6702fba910ff3604cd
+diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
+index f11f13283d55..a2b1ef4e672c 100644
+--- a/pkgs/data/fonts/inter/default.nix
++++ b/pkgs/data/fonts/inter/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "3.5";
++  version = "3.6";
+ in fetchzip {
+   name = "inter-${version}";
+ 
+@@ -12,14 +12,14 @@ in fetchzip {
+     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "0zqixzzbb3n1j4jvpjm0hlxc32j53hgq4j078gihjkhgvjhsklf2";
++  sha256 = "0m0psphc4npxfn6cpvyx5xs54grwn3mjbj9yyipm0lbihq4mih7q";
+ 
+   meta = with lib; {
+     homepage = https://rsms.me/inter/;
+     description = "A typeface specially designed for user interfaces";
+     license = licenses.ofl;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ demize ];
++    maintainers = with maintainers; [ demize dtzWill ];
+   };
+ }
+ 
