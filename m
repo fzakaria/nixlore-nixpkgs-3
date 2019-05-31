@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Fri, 31 May 2019 17:41:11 +0000
-Message-ID: <9415.c497798762@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2019 19:18:06 +0000
+Message-ID: <9415.c497830127@nixpkgs.nixlore.dev>
 In-Reply-To: <9415@nixpkgs.nixlore.dev>
 References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-497798762
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-497830127
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there! I [packaged](https://github.com/NixOS/nixpkgs/pull/62300) an OpenGL application with Nix. It's working well on NixOS, but now I would like to distribute it as an AppImage with [nix-bundle](https://github.com/matthewbauer/nix-bundle). I successfully generated the image and I can run it on Ubuntu 18, but it rapidly fails with a GLX error from GLFW (same thing if I install Nix and import the closure). I tried all of the above hacks without any success. Is there any chance I can get it running outside of NixOS without root access (so I can easily distribute it)? Maybe I could bundle `nixGL`?
+@timjrd you won't be able to bundle `nixGL` because for now, nixGL must know the targeted driver at buildtime.
+
+> They might use versions of libc, libstdc++, etc taken from nix. But that doesn't prevent versioning conflicts with nix apps that depend on other versions of libc, libstdc++, etc taken from nix too, correct?
+
+That's why you MUST use nixgl with the same `nixpkgs` clone as the one used for your application. The `nixGL` derivation does have a `pkgs` attribute which *MUST* be set to the same `nixpkgs` clone as the one used by your application.
