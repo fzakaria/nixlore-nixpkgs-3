@@ -1,15 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
-Date: Fri, 31 May 2019 12:00:41 +0000
-Message-ID: <60228.c497683789@nixpkgs.nixlore.dev>
-In-Reply-To: <60228@nixpkgs.nixlore.dev>
-References: <60228@nixpkgs.nixlore.dev>
+Subject: Re: Enhance the Agda builder
+Date: Fri, 31 May 2019 16:59:13 +0000
+Message-ID: <60271.c497784807@nixpkgs.nixlore.dev>
+In-Reply-To: <60271@nixpkgs.nixlore.dev>
+References: <60271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#issuecomment-497683789
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60271#issuecomment-497784807
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed 0.1.0
+See also: https://github.com/srdqty/nix-agda-with-packages
