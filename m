@@ -1,103 +1,72 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] mautrix-telegram: patch away alembic dependency
-Date: Fri, 31 May 2019 12:49:07 +0000
-Message-ID: <62304.patch.0a94f89fca31@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] postgresqlPackages.pg_auto_failover: init at 1.0.2
+Date: Fri, 31 May 2019 12:49:08 +0000
+Message-ID: <62304.patch.e3156c859540@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/0a94f89fca3182cde82c91400db35e542215af97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/e3156c859540407391ab19ee6d3e481eb949a6be
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`alembic`[1] is a database migration tool which is invoked from the CLI
-when installing the telegram bridge, but never needed during the
-runtime.
-
-The reason why `alembic` is required here is to ensure that it
-exists in the Python environment when deploying the bridge. However
-`alembic` requires `mautrix-telegram` in its environment to create a
-database schema from the Python models.
-
-Such a dependency relation may be possible with tools like virtualenv,
-however it'll result in an infinite recursion at evaluation time in Nix.
-
-With this patch, `mautrix-telegram` doesn't depend on `alembic` anymore
-and provides a patched alembic (`pkgs.mautrix-telegram.alembic`) which
-has `mautrix-telegram` in its path.
-
-[1] https://alembic.sqlalchemy.org/en/latest/
 ---
- pkgs/servers/mautrix-telegram/default.nix | 22 +++++++++++++++++++---
- pkgs/top-level/all-packages.nix           |  2 +-
- 2 files changed, 20 insertions(+), 4 deletions(-)
+ .../sql/postgresql/ext/pg_auto_failover.nix   | 33 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
 
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index 7c50c9cb27b8..1cf011fb167a 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3 }:
-+{ lib, python3, mautrix-telegram }:
- 
- with python3.pkgs;
- 
-@@ -11,11 +11,15 @@ buildPythonPackage rec {
-     sha256 = "51951845e52c4ca5410e0f4a51d99014dd6df2fcedfca8b7241e045359cbf112";
-   };
- 
-+  postPatch = ''
-+    sed -i -e '/alembic>/d' setup.py
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+new file mode 100644
+index 000000000000..d241d2aa7db6
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, postgresql, openssl }:
++
++if stdenv.lib.versionOlder postgresql.version "10"
++then throw "pg_auto_failover not supported for PostgreSQL ${postgresql.version}"
++else
++stdenv.mkDerivation rec {
++  pname = "pg_auto_failover";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "citusdata";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1296zk143y9fvmcg2hjbrjdjfhi5rrd0clh16vblkghcvxrzfyvy";
++  };
++
++  buildInputs = [ postgresql openssl ];
++
++  installPhase = ''
++    install -D -t $out/bin src/bin/pg_autoctl/pg_autoctl
++    install -D -t $out/lib src/monitor/pgautofailover.so
++    install -D -t $out/share/extension src/monitor/*.sql
++    install -D -t $out/share/extension src/monitor/pgautofailover.control
 +  '';
 +
-   propagatedBuildInputs = [
-+    Mako
-     aiohttp
-     mautrix-appservice
-     sqlalchemy
--    alembic
-     CommonMark
-     ruamel_yaml
-     future-fstrings
-@@ -26,6 +30,18 @@ buildPythonPackage rec {
-     lxml
-   ];
++  meta = with stdenv.lib; {
++    description = "PostgreSQL extension and service for automated failover and high-availability";
++    homepage = "https://github.com/citusdata/pg_auto_failover";
++    maintainers = [ maintainers.marsam ];
++    platforms = postgresql.meta.platforms;
++    license = licenses.postgresql;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 60faa2db2407..f3d2ac68884d 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -7,6 +7,8 @@ self: super: {
+         };
+     };
  
-+  # `alembic` (a database migration tool) is only needed for the initial setup,
-+  # and not needed during the actual runtime. However `alembic` requires `mautrix-telegram`
-+  # in its environment to create a database schema from all models.
-+  #
-+  # Hence we need to patch away `alembic` from `mautrix-telegram` and create an `alembic`
-+  # which has `mautrix-telegram` in its environment.
-+  passthru.alembic = alembic.overrideAttrs (old: {
-+    propagatedBuildInputs = old.propagatedBuildInputs ++ [
-+      mautrix-telegram
-+    ];
-+  });
++    pg_auto_failover = super.callPackage ./ext/pg_auto_failover.nix { };
 +
-   checkInputs = [
-     pytest
-     pytestrunner
-@@ -37,6 +53,6 @@ buildPythonPackage rec {
-     homepage = https://github.com/tulir/mautrix-telegram;
-     description = "A Matrix-Telegram hybrid puppeting/relaybot bridge";
-     license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ nyanloutre ];
-+    maintainers = with maintainers; [ nyanloutre ma27 ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 768672181439..a5f603864e2c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3908,7 +3908,7 @@ in
+     pg_repack = super.callPackage ./ext/pg_repack.nix { };
  
-   matrix-synapse = callPackage ../servers/matrix-synapse { };
- 
--  mautrix-telegram = callPackage ../servers/mautrix-telegram { };
-+  mautrix-telegram = recurseIntoAttrs (callPackage ../servers/mautrix-telegram { });
- 
-   mautrix-whatsapp = callPackage ../servers/mautrix-whatsapp { };
- 
+     pg_similarity = super.callPackage ./ext/pg_similarity.nix { };
