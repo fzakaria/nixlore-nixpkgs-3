@@ -1,64 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] treewide: use buildPackages for config builders
-Date: Fri, 31 May 2019 21:24:41 +0000
-Message-ID: <62333.patch.f2a894807856@nixpkgs.nixlore.dev>
-In-Reply-To: <62333@nixpkgs.nixlore.dev>
-References: <62333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cross build packages in extlinux builder when hostPlafrom differs from buildPlatform
+Date: Fri, 31 May 2019 21:27:06 +0000
+Message-ID: <62318.rc289555884@nixpkgs.nixlore.dev>
+In-Reply-To: <62318.rc289480526@nixpkgs.nixlore.dev>
+References: <62318@nixpkgs.nixlore.dev> <62318.rc289480526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62333/commits/f2a894807856309a97c4559cc704eaaa24d7ee3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62318#discussion_r289555884
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partially reapplies 35af6e36057cafbb30df684326803e9e54bb377e
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+> @@ -8,7 +8,8 @@ let
+>  
+>    timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
+>  
+> -  builder = import ./extlinux-conf-builder.nix { pkgs = pkgs.buildPackages; };
+> +  builderPkgs = if (pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform) then pkgs else pkgs.buildPackages;
+> +  builder = import ./extlinux-conf-builder.nix { pkgs = builderPkgs; };
 
-buildPackages need to be used only for image builders.
-Otherwise, the bootloader builder may be setup using the wrong arch,
-rendering it unusable
----
- nixos/modules/installer/cd-dvd/sd-image-aarch64.nix             | 2 +-
- .../modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix  | 2 +-
- nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix         | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Pushed the revert to a second branch to keep it clean
+#62333
 
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-index 7d7477aaee7e..5f7194e92a36 100644
---- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-@@ -5,7 +5,7 @@
- let
-   extlinux-conf-builder =
-     import ../../system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix {
--      inherit pkgs;
-+      pkgs = pkgs.buildPackages;
-     };
- in
- {
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-index 282bc2b471cc..71448f74c361 100644
---- a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-@@ -5,7 +5,7 @@
- let
-   extlinux-conf-builder =
-     import ../../system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix {
--      inherit pkgs;
-+      pkgs = pkgs.buildPackages;
-     };
- in
- {
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
-index 9beb43977440..96e06670694e 100644
---- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
-@@ -5,7 +5,7 @@
- let
-   extlinux-conf-builder =
-     import ../../system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix {
--      inherit pkgs;
-+      pkgs = pkgs.buildPackages;
-     };
- in
- {
+Tests work out well so far, but the sd-image does not build for me (uboot won't compile), so that part is untested. Will close this PR when #62333 is accepted.
