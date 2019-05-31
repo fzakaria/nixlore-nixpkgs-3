@@ -1,33 +1,46 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gparted: 0.33.0 -> 1.0.0
-Date: Fri, 31 May 2019 08:53:06 +0000
-Message-ID: <62295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gparted: 0.33.0 -> 1.0.0
+Date: Fri, 31 May 2019 08:53:07 +0000
+Message-ID: <62295.patch.0ec017994386@nixpkgs.nixlore.dev>
+In-Reply-To: <62295@nixpkgs.nixlore.dev>
+References: <62295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62295/commits/0ec017994386fd8c9313bae40e69fb3acdb7acc7
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/gparted/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62295
-base-commit: 0c6fb79dd70d4e0f33a686ede8692af4399e24de
+diff --git a/pkgs/tools/misc/gparted/default.nix b/pkgs/tools/misc/gparted/default.nix
+index c2d1a231c0a5..6834a555e4d5 100644
+--- a/pkgs/tools/misc/gparted/default.nix
++++ b/pkgs/tools/misc/gparted/default.nix
+@@ -1,19 +1,19 @@
+ { stdenv, fetchurl, intltool, gettext, makeWrapper
+-, parted, glib, libuuid, pkgconfig, gtkmm2, libxml2, hicolor-icon-theme
++, parted, glib, libuuid, pkgconfig, gtkmm3, libxml2, hicolor-icon-theme
+ , gpart, hdparm, procps, utillinux
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gparted-0.33.0";
++  name = "gparted-1.0.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gparted/${name}.tar.gz";
+-    sha256 = "1ml1ky3s75lbxr91p608q3prsdh9x899mw7nbgk252pqhg4vh8sh";
++    sha256 = "0mdvn85jvy72ff7nds3dakx9kzknh8gx1z8i0w2sf970q03qp2z4";
+   };
+ 
+   configureFlags = [ "--disable-doc" ];
+ 
+-  buildInputs = [ parted glib libuuid gtkmm2 libxml2 hicolor-icon-theme ];
++  buildInputs = [ parted glib libuuid gtkmm3 libxml2 hicolor-icon-theme ];
+   nativeBuildInputs = [ intltool gettext makeWrapper pkgconfig ];
+ 
+   postInstall = ''
