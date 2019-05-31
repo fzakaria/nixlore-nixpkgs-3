@@ -1,15 +1,29 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.lab: 0.15.3 -> 0.16.0
-Date: Fri, 31 May 2019 17:57:18 +0000
-Message-ID: <62301.merged.1559325438@nixpkgs.nixlore.dev>
-In-Reply-To: <62301@nixpkgs.nixlore.dev>
-References: <62301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
+Date: Fri, 31 May 2019 18:04:48 +0000
+Message-ID: <62153.rc289495628@nixpkgs.nixlore.dev>
+In-Reply-To: <62153.patch.49302dc5937e@nixpkgs.nixlore.dev>
+References: <62153@nixpkgs.nixlore.dev> <62153.patch.49302dc5937e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62301
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r289495628
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e86ed9062330687fe03395e88c9ade056d16ddb.
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -39,215 +37,242 @@ let
+> [...]
+> -          List of non-local DNS domains to be browsed.
+> -        '';
+> -      };
+> +    openFirewall = mkOption {
+> +      type = types.bool;
+> +      default = true;
+> +      description = ''
+> +        Wether to open the firewall for UDP port 5353.
+
+```suggestion
+        Whether to open the firewall for UDP port 5353.
+```
