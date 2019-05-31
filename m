@@ -1,45 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.merlin: 3.2.2 -> 3.3.0
-Date: Fri, 31 May 2019 11:40:43 +0000
-Message-ID: <62302.patch.a3f34b75b99c@nixpkgs.nixlore.dev>
-In-Reply-To: <62302@nixpkgs.nixlore.dev>
-References: <62302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapper: init at v0.4.1
+Date: Fri, 31 May 2019 11:44:19 +0000
+Message-ID: <62289.c497679832@nixpkgs.nixlore.dev>
+In-Reply-To: <62289@nixpkgs.nixlore.dev>
+References: <62289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62302/commits/a3f34b75b99c1543c8af96e491480411fdac0b3f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62289#issuecomment-497679832
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/merlin/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+##### Reviewed points
+- [X] package path fits guidelines
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package build on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] `meta.description` is set and fits guidelines
+- [X] `meta.license` fits upstream license
+- [X] `meta.platforms` is set
+- [X] `meta.maintainers` is set
+- [X] build time only dependencies are declared in `nativeBuildInputs`
+- [X] source is fetched using the appropriate function
+- [X] phases are respected
 
-diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
-index e059a5d6a76c..ca98daa8c28c 100644
---- a/pkgs/development/tools/ocaml/merlin/default.nix
-+++ b/pkgs/development/tools/ocaml/merlin/default.nix
-@@ -1,14 +1,16 @@
--{ stdenv, fetchzip, buildDunePackage, yojson }:
-+{ stdenv, fetchFromGitHub, buildDunePackage, yojson }:
- 
- buildDunePackage rec {
-   pname = "merlin";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
--  minimumOCamlVersion = "4.02";
-+  minimumOCamlVersion = "4.02.1";
- 
--  src = fetchzip {
--    url = "https://github.com/ocaml/merlin/archive/v${version}.tar.gz";
--    sha256 = "15ssgmwdxylbwhld9p1cq8x6kadxyhll5bfyf11dddj6cldna3hb";
-+  src = fetchFromGitHub {
-+    owner = "ocaml";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1s4y7jz581hj4gqv4pkk3980khw4lm0qzcj416b4ckji40q7nf9d";
-   };
- 
-   buildInputs = [ yojson ];
+##### Possible improvements
+The URL path syntax will probably go away soon, so one improvement could be to change meta.homepage to be a string. But this is for me a minor note since on deprecation it will probably result in a big treewide switch so one more place is not that bad.
+
+But when I run the program with the flag `--version` it prints that the version is 0.0.0, I'm not sure where that comes from.
+
+I'm guessing here, but it didn't help for me to add VERSION as build-flag or envoronment variable: https://github.com/rancher/dapper/blob/cdee59b8fa29579b357fc11cef9a597a1308f3bf/scripts/build
+
+But I have not dug in deep to see where it's set.
