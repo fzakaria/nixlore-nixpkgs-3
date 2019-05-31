@@ -1,28 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use cross build packages in extlinux builder when hostPlafrom differs from buildPlatform
-Date: Fri, 31 May 2019 18:23:08 +0000
-Message-ID: <62318.rc289502165@nixpkgs.nixlore.dev>
-In-Reply-To: <62318.rc289480526@nixpkgs.nixlore.dev>
-References: <62318@nixpkgs.nixlore.dev> <62318.rc289480526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.psutil: 5.5.1 -> 5.6.2
+Date: Fri, 31 May 2019 18:24:31 +0000
+Message-ID: <62324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62318#discussion_r289502165
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62324
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-> @@ -8,7 +8,8 @@ let
->  
->    timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
->  
-> -  builder = import ./extlinux-conf-builder.nix { pkgs = pkgs.buildPackages; };
-> +  builderPkgs = if (pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform) then pkgs else pkgs.buildPackages;
-> +  builder = import ./extlinux-conf-builder.nix { pkgs = builderPkgs; };
+###### Motivation for this change
+Version bump. Was needed by a dependency of my current work project.
 
-Oh ok! I see, I was thinking these would be run on the building machine. But it looks like the install bootloader is run on the target machine. That makes sense now that I think about it. I think a few more of these are messed up. These were done by me in this commit:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/commit/35af6e36057cafbb30df684326803e9e54bb377e
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Could you see if reverting that fixes the issue? I would prefer to reduce the number of if statements we use here.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62324
+base-commit: 6e86ed9062330687fe03395e88c9ade056d16ddb
