@@ -1,39 +1,48 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] earlyoom: 1.2 -> 1.3
-Date: Fri, 31 May 2019 12:49:21 +0000
-Message-ID: <62304.patch.84ccf54c1ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] libcanberra: add patch to stop crashing on wayland
+Date: Fri, 31 May 2019 12:49:22 +0000
+Message-ID: <62304.patch.0202d6db56d9@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/84ccf54c1ab4795c25a84d66480b23a4a3924bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/0202d6db56d9cb2bedc1541f826e52589f642bf9
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rfjakob/earlyoom/blob/v1.3/README.md#changelog
+Without the applied patch libcanberra assumes the display is an X11
+display and subsequently crashes on wayland.
 ---
- pkgs/os-specific/linux/earlyoom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libcanberra/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
-index 5154f68cde4e..9725ea66dd43 100644
---- a/pkgs/os-specific/linux/earlyoom/default.nix
-+++ b/pkgs/os-specific/linux/earlyoom/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "earlyoom-${VERSION}";
-   # This environment variable is read by make to set the build version.
--  VERSION = "1.2";
-+  VERSION = "1.3";
+diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
+index 460a58a19a70..6d76c9411147 100644
+--- a/pkgs/development/libraries/libcanberra/default.nix
++++ b/pkgs/development/libraries/libcanberra/default.nix
+@@ -22,12 +22,20 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = "earlyoom";
-     rev = "v${VERSION}";
--    sha256 = "0bpqlbsjcmcizgw75j1zyw1sp2cgwhaar9y70sibw1km011yqbzd";
-+    sha256 = "0fwbx0y80nqgkxrc9kf9j3iwa0wbps2jmqir3pgqbc2cj0wjh0lr";
-   };
+   configureFlags = [ "--disable-oss" ];
  
-   installPhase = ''
+-  patchFlags = "-p0";
+-  patches = stdenv.lib.optional stdenv.isDarwin
++  patches = [
+     (fetchpatch {
++      name = "0001-gtk-Don-t-assume-all-GdkDisplays-are-GdkX11Displays-.patch";
++      url = http://git.0pointer.net/libcanberra.git/patch/?id=c0620e432650e81062c1967cc669829dbd29b310;
++      sha256 = "0rc7zwn39yxzxp37qh329g7375r5ywcqcaak8ryd0dgvg8m5hcx9";
++    })
++  ];
++
++  postPatch = (stdenv.lib.optional stdenv.isDarwin) ''
++    patch -p0 < ${fetchpatch {
+       url = "https://raw.githubusercontent.com/macports/macports-ports/master/audio/libcanberra/files/patch-configure.diff";
+       sha256 = "1f7h7ifpqvbfhqygn1b7klvwi80zmpv3538vbmq7ql7bkf1q8h31";
+-    });
++    }}
++  '';
+ 
+   postInstall = ''
+     for f in $out/lib/*.la; do
