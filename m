@@ -1,15 +1,15 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mongodb: Add authentication support
-Date: Tue, 28 May 2019 06:18:57 +0000
-Message-ID: <36421.c496380162@nixpkgs.nixlore.dev>
-In-Reply-To: <36421@nixpkgs.nixlore.dev>
-References: <36421@nixpkgs.nixlore.dev>
+Subject: Re: closure-info broken on nixos-rebuild
+Date: Fri, 31 May 2019 11:09:00 +0000
+Message-ID: <36268.c497671422@nixpkgs.nixlore.dev>
+In-Reply-To: <36268@nixpkgs.nixlore.dev>
+References: <36268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36421#issuecomment-496380162
-X-GitHub-Login: phile314-fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268#issuecomment-497671422
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for taking this up and merging it :+1:
+Given that we are a year further now, and people should be running `18.09` or `19.03` is the use of `closureInfo` still an issue?
