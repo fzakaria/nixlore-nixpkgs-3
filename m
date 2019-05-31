@@ -1,15 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux module: Fix escaping in TMUX_TMPDIR
-Date: Fri, 31 May 2019 19:42:48 +0000
-Message-ID: <62136.merged.1559331768@nixpkgs.nixlore.dev>
-In-Reply-To: <62136@nixpkgs.nixlore.dev>
-References: <62136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
+Date: Fri, 31 May 2019 19:46:31 +0000
+Message-ID: <62137.rc289528285@nixpkgs.nixlore.dev>
+In-Reply-To: <62137.patch.6b9a6f29b7b3@nixpkgs.nixlore.dev>
+References: <62137@nixpkgs.nixlore.dev> <62137.patch.6b9a6f29b7b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62136
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#discussion_r289528285
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9238d723bbba51ef3537b70b0804e0f8e50170a.
+> diff --git a/pkgs/applications/office/pympress/default.nix b/pkgs/applications/office/pympress/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, python3Packages, pkgs, vlc }:
+
+You should pass all the dependencies as separate arguments. With `pkgs`, they are harder to overwrite.
