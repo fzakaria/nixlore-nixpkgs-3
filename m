@@ -1,134 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qtcreator: drop obsolete aarch64 patch
-Date: Fri, 31 May 2019 12:54:17 +0000
-Message-ID: <62307.patch.b70dfbad9802@nixpkgs.nixlore.dev>
-In-Reply-To: <62307@nixpkgs.nixlore.dev>
-References: <62307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] armadillo: 9.300.2 -> 9.400.4
+Date: Fri, 31 May 2019 12:55:15 +0000
+Message-ID: <62308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62307/commits/b70dfbad980229603bed4c92602a8d8f6a4056b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62308
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems as `botan` isn't used anymore, so the patch is obsolete now.
----
- ...ator-to-build-on-arm-aarch32-and-aar.patch | 94 -------------------
- pkgs/development/tools/qtcreator/default.nix  |  2 -
- 2 files changed, 96 deletions(-)
- delete mode 100644 pkgs/development/tools/qtcreator/0001-Fix-Allow-qt-creator-to-build-on-arm-aarch32-and-aar.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/qtcreator/0001-Fix-Allow-qt-creator-to-build-on-arm-aarch32-and-aar.patch b/pkgs/development/tools/qtcreator/0001-Fix-Allow-qt-creator-to-build-on-arm-aarch32-and-aar.patch
-deleted file mode 100644
-index 84e268712912..000000000000
---- a/pkgs/development/tools/qtcreator/0001-Fix-Allow-qt-creator-to-build-on-arm-aarch32-and-aar.patch
-+++ /dev/null
-@@ -1,94 +0,0 @@
--From c6d02dba2911d93e2379cfb5e550b93558dd51bf Mon Sep 17 00:00:00 2001
--From: Greg Nietsky <gregory@distrotech.co.za>
--Date: Tue, 4 Mar 2014 11:33:40 +0200
--Subject: [PATCH] Fix: Allow qt-creator to build on arm aarch32 and aarch64
--
--Botan is imported hardwired for x86 this small patch allows it
--too operate on arm other platforms could be added.
--
--Task-number: QTCREATORBUG-8107
--Change-Id: Iddea28f21c9fa1afd2fdd5d16a44e6c96a516a7a
-----
-- src/libs/3rdparty/botan/botan.cpp | 16 +++++++++++++++-
-- src/libs/3rdparty/botan/botan.h   |  2 ++
-- 2 files changed, 17 insertions(+), 1 deletion(-)
--
--diff --git a/src/libs/3rdparty/botan/botan.cpp b/src/libs/3rdparty/botan/botan.cpp
--index 917c385..4364a2e 100644
----- a/src/libs/3rdparty/botan/botan.cpp
--+++ b/src/libs/3rdparty/botan/botan.cpp
--@@ -1101,6 +1101,8 @@ class Montgomery_Exponentiator : public Modular_Exponentiator
-- 
-- #if (BOTAN_MP_WORD_BITS != 32)
--    #error The mp_x86_32 module requires that BOTAN_MP_WORD_BITS == 32
--+#elif !defined(BOTAN_TARGET_CPU_IS_X86_FAMILY)
--+typedef Botan::u64bit dword;
-- #endif
-- 
-- #ifdef Q_OS_UNIX
--@@ -1118,6 +1120,7 @@ extern "C" {
-- */
-- inline word word_madd2(word a, word b, word* c)
--    {
--+#if defined(BOTAN_TARGET_CPU_IS_X86_FAMILY)
--    asm(
--       ASM("mull %[b]")
--       ASM("addl %[c],%[a]")
--@@ -1127,6 +1130,11 @@ inline word word_madd2(word a, word b, word* c)
--       : "0"(a), "1"(b), [c]"g"(*c) : "cc");
-- 
--    return a;
--+#else
--+   dword z = (dword)a * b + *c;
--+   *c = (word)(z >> BOTAN_MP_WORD_BITS);
--+   return (word)z;
--+#endif
--    }
-- 
-- /*
--@@ -1134,6 +1142,7 @@ inline word word_madd2(word a, word b, word* c)
-- */
-- inline word word_madd3(word a, word b, word c, word* d)
--    {
--+#if defined(BOTAN_TARGET_CPU_IS_X86_FAMILY)
--    asm(
--       ASM("mull %[b]")
-- 
--@@ -1147,6 +1156,11 @@ inline word word_madd3(word a, word b, word c, word* d)
--       : "0"(a), "1"(b), [c]"g"(c), [d]"g"(*d) : "cc");
-- 
--    return a;
--+#else
--+   dword z = (dword)a * b + c + *d;
--+   *d = (word)(z >> BOTAN_MP_WORD_BITS);
--+   return (word)z;
--+#endif
--    }
-- 
-- }
--@@ -2315,7 +2329,7 @@ namespace Botan {
-- 
-- extern "C" {
-- 
---#ifdef Q_OS_UNIX
--+#if defined(Q_OS_UNIX) && defined(BOTAN_TARGET_CPU_IS_X86_FAMILY)
-- /*
-- * Helper Macros for x86 Assembly
-- */
--diff --git a/src/libs/3rdparty/botan/botan.h b/src/libs/3rdparty/botan/botan.h
--index 6a9cbe0..3bfdbc2 100644
----- a/src/libs/3rdparty/botan/botan.h
--+++ b/src/libs/3rdparty/botan/botan.h
--@@ -81,7 +81,9 @@
-- #endif
-- 
-- #define BOTAN_TARGET_CPU_IS_LITTLE_ENDIAN
--+#if !defined(__arm__) && !defined(__aarch64__)
-- #define BOTAN_TARGET_CPU_IS_X86_FAMILY
--+#endif
-- #define BOTAN_TARGET_UNALIGNED_MEMORY_ACCESS_OK 1
-- 
-- #if defined(BOTAN_TARGET_CPU_IS_LITTLE_ENDIAN) || \
---- 
--2.3.0
--
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index 9be5af37472d..3c892592d889 100644
---- a/pkgs/development/tools/qtcreator/default.nix
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -23,8 +23,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ qmake makeWrapper ];
- 
--  patches = optional (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) ./0001-Fix-Allow-qt-creator-to-build-on-arm-aarch32-and-aar.patch;
--
-   doCheck = true;
- 
-   enableParallelBuilding = true;
+https://sourceforge.net/p/arma/news/2019/04/armadillo-c-linear-algebra-version-9400/
+https://sourceforge.net/p/arma/news/2019/05/armadillo-c-linear-algebra-version-94003-bug-fix-update/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62308
+base-commit: 5dfbc73c3bfa0e831f13fd9c7f74904cb7b77af5
