@@ -1,59 +1,49 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.sentry-sdk: init at 0.8.0
-Date: Fri, 31 May 2019 17:47:17 +0000
-Message-ID: <62321.patch.3221fc708be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.markdown: 2.6.10 -> 3.1.1
+Date: Fri, 31 May 2019 17:47:18 +0000
+Message-ID: <62321.patch.4f01e10b14b7@nixpkgs.nixlore.dev>
 In-Reply-To: <62321@nixpkgs.nixlore.dev>
 References: <62321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62321/commits/3221fc708be0bd629439455560e71393f04b637a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62321/commits/4f01e10b14b73114d007b1ea4eea1aefd4f802cb
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sentry-sdk/default.nix     | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/sentry-sdk/default.nix
+ pkgs/development/python-modules/markdown/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-new file mode 100644
-index 000000000000..503b899ec22d
---- /dev/null
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, urllib3, certifi }:
-+
-+buildPythonPackage rec {
-+  pname = "sentry-sdk";
-+  version = "0.8.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "f5819df450d7b0696be69a0c6d70a09e4890a3844ee8ccb7a461794135bd5965";
-+  };
-+
-+  propagatedBuildInputs = [ urllib3 certifi ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/getsentry/sentry-python";
-+    description = "New Python SDK for Sentry.io";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ gebner ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 479d27efb238..0efe2a517090 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -890,6 +890,8 @@ in {
+diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
+index f2397138771e..364fa4d81be2 100644
+--- a/pkgs/development/python-modules/markdown/default.nix
++++ b/pkgs/development/python-modules/markdown/default.nix
+@@ -7,22 +7,18 @@
  
-   selectors2 = callPackage ../development/python-modules/selectors2 { };
+ buildPythonPackage rec {
+   pname = "Markdown";
+-  version = "2.6.10";
++  version = "3.1.1";
  
-+  sentry-sdk = callPackage ../development/python-modules/sentry-sdk {};
-+
-   sepaxml = callPackage ../development/python-modules/sepaxml { };
+   src = fetchPypi {
+-    extension = "zip";
+     inherit pname version;
+-    sha256 = "cfa536d1ee8984007fcecc5a38a493ff05c174cb74cb2341dafd175e6bc30851";
++    sha256 = "2e50876bcdd74517e7b71f3e7a76102050edec255b3983403f1a63e7c8a41e7a";
+   };
  
-   serversyncstorage = callPackage ../development/python-modules/serversyncstorage {};
+-  # error: invalid command 'test'
+-#   doCheck = false;
+-
+   checkInputs = [ nose pyyaml ];
+ 
+   meta = {
+-    description = "A Python implementation of John Gruber’s Markdown with Extension support";
+-    homepage = https://github.com/Python-Markdown/markdown;
++    description = "A Python implementation of John Gruber's Markdown with Extension support";
++    homepage = "https://github.com/Python-Markdown/markdown";
+     license = lib.licenses.bsd3;
+   };
+ }
