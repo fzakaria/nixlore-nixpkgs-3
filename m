@@ -1,49 +1,41 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.markdown: 2.6.10 -> 3.1.1
-Date: Fri, 31 May 2019 17:47:18 +0000
-Message-ID: <62321.patch.4f01e10b14b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.pylru: 1.1.0 -> 1.2.0
+Date: Fri, 31 May 2019 17:47:19 +0000
+Message-ID: <62321.patch.91b869efe31e@nixpkgs.nixlore.dev>
 In-Reply-To: <62321@nixpkgs.nixlore.dev>
 References: <62321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62321/commits/4f01e10b14b73114d007b1ea4eea1aefd4f802cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62321/commits/91b869efe31e79b1035a0ab59e8c65603df8a256
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/markdown/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pylru/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-index f2397138771e..364fa4d81be2 100644
---- a/pkgs/development/python-modules/markdown/default.nix
-+++ b/pkgs/development/python-modules/markdown/default.nix
-@@ -7,22 +7,18 @@
+diff --git a/pkgs/development/python-modules/pylru/default.nix b/pkgs/development/python-modules/pylru/default.nix
+index b0fd4f4003a4..8ca565834d4a 100644
+--- a/pkgs/development/python-modules/pylru/default.nix
++++ b/pkgs/development/python-modules/pylru/default.nix
+@@ -2,15 +2,15 @@
  
  buildPythonPackage rec {
-   pname = "Markdown";
--  version = "2.6.10";
-+  version = "3.1.1";
+   pname = "pylru";
+-  version = "1.1.0";
++  version = "1.2.0";
  
    src = fetchPypi {
--    extension = "zip";
      inherit pname version;
--    sha256 = "cfa536d1ee8984007fcecc5a38a493ff05c174cb74cb2341dafd175e6bc30851";
-+    sha256 = "2e50876bcdd74517e7b71f3e7a76102050edec255b3983403f1a63e7c8a41e7a";
+-    sha256 = "e03a3d354eb8fdfa11638698e8a1f06cd3b3a214ebc0a120c603a79290d9ebec";
++    sha256 = "492f934bb98dc6c8b2370c02c95c65516ddc08c8f64d27f70087eb038621d297";
    };
  
--  # error: invalid command 'test'
--#   doCheck = false;
--
-   checkInputs = [ nose pyyaml ];
- 
-   meta = {
--    description = "A Python implementation of John Gruber’s Markdown with Extension support";
--    homepage = https://github.com/Python-Markdown/markdown;
-+    description = "A Python implementation of John Gruber's Markdown with Extension support";
-+    homepage = "https://github.com/Python-Markdown/markdown";
-     license = lib.licenses.bsd3;
-   };
- }
+   meta = with lib; {
+-    homepage = https://github.com/jlhutch/pylru;
++    homepage = "https://github.com/jlhutch/pylru";
+     description = "A least recently used (LRU) cache implementation";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ abbradar ];
