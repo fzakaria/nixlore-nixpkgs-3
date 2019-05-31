@@ -1,38 +1,46 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] phpPackages.phpstan: 0.11.7 -> 0.11.8
-Date: Fri, 31 May 2019 12:49:35 +0000
-Message-ID: <62304.patch.73617f1ec245@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] watchexec: 1.10.1 -> 1.10.2
+Date: Fri, 31 May 2019 12:49:36 +0000
+Message-ID: <62304.patch.b9e8a605900a@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/73617f1ec24570d54404456350c4a0e05d3a581c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/b9e8a605900a26bf56c80e011057bc655b05d161
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.8
 ---
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/watchexec/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index f680f0952753..127b326f0410 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -367,12 +367,12 @@ let
+diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+index b3f5e90c3f4e..b0471e56c078 100644
+--- a/pkgs/tools/misc/watchexec/default.nix
++++ b/pkgs/tools/misc/watchexec/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, rustPlatform, fetchFromGitHub, CoreServices, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  name = "watchexec-${version}";
+-  version = "1.10.1";
++  pname = "watchexec";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "watchexec";
+-    repo = "watchexec";
++    owner = pname;
++    repo = pname;
+     rev = version;
+-    sha256 = "0azfnqx5v1shsd7jdxzn41awh9dbjykv8h1isrambc86ygr1c1cy";
++    sha256 = "10h9g6r5zkm71zpr33imh49187xx1wcv9sw7bf5dllgnxabd0lql";
    };
  
-   phpstan = mkDerivation rec {
--    version = "0.11.7";
-+    version = "0.11.8";
-     pname = "phpstan";
+-  cargoSha256 = "1xlcfr2q2pw47sav9iryjva7w9chv90g18hszq8s0q0w71sccv6j";
++  cargoSha256 = "1sqwplvpg0n9j0h9j94m7a6ylgqi4y4wyx489y09z9gm7aqgrsjc";
  
-     src = pkgs.fetchurl {
-       url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
--      sha256 = "0148ygnmj8wwal432isfq3zhf7qw902sfd2llwl6nw4wf0a6kf73";
-+      sha256 = "0xdf0kq5jpbqs6dwyv2fggd3cxjjq16xk5nxz1hgh5d58x5yh14n";
-     };
- 
-     phases = [ "installPhase" ];
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [
+     CoreServices
