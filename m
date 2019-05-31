@@ -1,39 +1,60 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] setroot: 2.0.1 -> 2.0.2
-Date: Fri, 31 May 2019 12:49:27 +0000
-Message-ID: <62304.patch.897a3ada82a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] mno16: init at 1.0
+Date: Fri, 31 May 2019 12:49:28 +0000
+Message-ID: <62304.patch.f0f6972dfd3a@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/897a3ada82a2c49ea202c7db8630b72b63fd01f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/f0f6972dfd3a1fcbb4a167cb75373afe06f169df
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/setroot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/mno16/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/data/fonts/mno16/default.nix
 
-diff --git a/pkgs/tools/X11/setroot/default.nix b/pkgs/tools/X11/setroot/default.nix
-index 45cb1966a4ff..b8714fc9ecaf 100644
---- a/pkgs/tools/X11/setroot/default.nix
-+++ b/pkgs/tools/X11/setroot/default.nix
-@@ -5,14 +5,14 @@
- assert enableXinerama -> libXinerama != null;
+diff --git a/pkgs/data/fonts/mno16/default.nix b/pkgs/data/fonts/mno16/default.nix
+new file mode 100644
+index 000000000000..2a700be113a4
+--- /dev/null
++++ b/pkgs/data/fonts/mno16/default.nix
+@@ -0,0 +1,21 @@
++{ lib, fetchzip }:
++
++let
++  pname = "mno16";
++  version = "1.0";
++in fetchzip rec {
++  name = "${pname}-${version}";
++  url = "https://github.com/sevmeyer/${pname}/releases/download/${version}/${name}.zip";
++  sha256 = "1x06nl281fcjk6g1p4cgrgxakmwcci6vvasskaygsqlzxd8ig87w";
++
++  postFetch = ''
++    mkdir -p $out/share/fonts/truetype
++    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype/
++  '';
++
++  meta = with lib; {
++    description = "minimalist monospaced font";
++    homepage = https://sev.dev/fonts/mno16; 
++    license = licenses.cc0;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86a023fb8c6f..18949e0ecdb5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16376,6 +16376,8 @@ in
  
- stdenv.mkDerivation rec {
--  version = "2.0.1";
-+  version = "2.0.2";
-   name = "setroot-${version}";
+   medio = callPackage ../data/fonts/medio { };
  
-   src = fetchFromGitHub {
-     owner = "ttzhou";
-     repo = "setroot";
-     rev = "v${version}";
--    sha256 = "01krjfc3xpp0wbqz9nvf1n34gkpd41gysn289sj1wcjxia4n4gsi";
-+    sha256 = "0w95828v0splk7bj5kfacp4pq6wxpyamvyjmahyvn5hc3ycq21mq";
-   };
++  mno16 = callPackage ../data/fonts/mno16 { };
++
+   mnist = callPackage ../data/machine-learning/mnist { };
  
-   buildInputs = [ libX11 imlib2 ]
+   mobile-broadband-provider-info = callPackage ../data/misc/mobile-broadband-provider-info { };
