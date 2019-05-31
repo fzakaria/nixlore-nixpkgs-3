@@ -1,36 +1,31 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-fritzbox-exporter: update binary name
-Date: Fri, 31 May 2019 17:54:33 +0000
-Message-ID: <62322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-fritzbox-exporter: update binary name
+Date: Fri, 31 May 2019 17:54:34 +0000
+Message-ID: <62322.patch.ba17b32b43ea@nixpkgs.nixlore.dev>
+In-Reply-To: <62322@nixpkgs.nixlore.dev>
+References: <62322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62322/commits/ba17b32b43ea703790cbb049da08a55f8cbd3694
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates the module to use the correct binary.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/monitoring/prometheus/exporters/fritzbox.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-/cc @flokli
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62322
-base-commit: fffaaaef7ca88a75d502ffae2620401beb331da9
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fritzbox.nix b/nixos/modules/services/monitoring/prometheus/exporters/fritzbox.nix
+index a3f1d9d31323..530206681d36 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/fritzbox.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/fritzbox.nix
+@@ -28,7 +28,7 @@ in
+     serviceConfig = {
+       DynamicUser = true;
+       ExecStart = ''
+-        ${pkgs.prometheus-fritzbox-exporter}/bin/fritzbox_exporter \
++        ${pkgs.prometheus-fritzbox-exporter}/bin/exporter \
+           -listen-address ${cfg.listenAddress}:${toString cfg.port} \
+           -gateway-address ${cfg.gatewayAddress} \
+           -gateway-port ${toString cfg.gatewayPort} \
