@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoapods: 1.6.2 -> 1.7.1
-Date: Fri, 31 May 2019 20:14:03 +0000
-Message-ID: <61906.c497845762@nixpkgs.nixlore.dev>
-In-Reply-To: <61906@nixpkgs.nixlore.dev>
-References: <61906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mysql: don't run parts of mysqld.service as root
+Date: Fri, 31 May 2019 20:29:27 +0000
+Message-ID: <61589.c497849927@nixpkgs.nixlore.dev>
+In-Reply-To: <61589@nixpkgs.nixlore.dev>
+References: <61589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61906#issuecomment-497845762
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589#issuecomment-497849927
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/8
+Rebased on latest master, tests still pass.
