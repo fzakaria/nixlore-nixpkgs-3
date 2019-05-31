@@ -1,33 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.ack: 2.28 -> v3.0.0
-Date: Fri, 31 May 2019 03:04:20 +0000
-Message-ID: <62278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.ack: 2.28 -> 3.0.0
+Date: Fri, 31 May 2019 03:04:21 +0000
+Message-ID: <62278.patch.5eccc055bf52@nixpkgs.nixlore.dev>
+In-Reply-To: <62278@nixpkgs.nixlore.dev>
+References: <62278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62278/commits/5eccc055bf52bf1e4d9dca1467fb20976640442e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62278
-base-commit: f31b487021a4ed8cbad3394a6a271635159fcb26
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 338e4b61ff48..ed161ce96c5a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -86,12 +86,12 @@ let
+   makeFullPerlPath = deps: makePerlPath (stdenv.lib.misc.closePropagation deps);
+ 
+ 
+-  ack = buildPerlPackage {
++  ack = buildPerlPackage rec {
+     pname = "ack";
+-    version = "2.28";
++    version = "3.0.0";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/P/PE/PETDANCE/ack-2.28.tar.gz;
+-      sha256 = "16zgn96v1qkibpj5lic571zjl07y8x55v5xql3x7bvlsmgqcnvla";
++      url = "mirror://cpan/authors/id/P/PE/PETDANCE/${pname}-v${version}.tar.gz";
++      sha256 = "1vadghcvkghrwjjbgph0scd6a7nkpx5cxfca5x9wvcr6a8idpbcd";
+     };
+     outputs = ["out" "man"];
+     # use gnused so that the preCheck command passes
