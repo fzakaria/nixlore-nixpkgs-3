@@ -1,84 +1,101 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pythonPackages.perfplot: init at 0.5.0
-Date: Fri, 31 May 2019 12:49:01 +0000
-Message-ID: <62304.patch.119106993e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pythonPackages.accupy: init at 0.1.4
+Date: Fri, 31 May 2019 12:49:02 +0000
+Message-ID: <62304.patch.ba96e40ad170@nixpkgs.nixlore.dev>
 In-Reply-To: <62304@nixpkgs.nixlore.dev>
 References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/119106993e2d774661f1bfc6c4a77bd149c80cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/ba96e40ad1706cb072582d8851d549fa2c5f4550
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/perfplot/default.nix       | 45 +++++++++++++++++++
+ .../python-modules/accupy/default.nix         | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/perfplot/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/accupy/default.nix
 
-diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
+diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
 new file mode 100644
-index 000000000000..4e451e816c0a
+index 000000000000..9cc3403370f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/perfplot/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/accupy/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, matplotlib
++, fetchPypi
++, mpmath
 +, numpy
 +, pipdate
-+, tqdm
++, pybind11
++, pyfma
++, eigen
 +, pytest
++, matplotlib
++, perfplot
 +, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "perfplot";
-+  version = "0.5.0";
++  pname = "accupy";
++  version = "0.1.4";
 +  disabled = isPy27;
 +
-+  src = fetchFromGitHub {
-+    owner = "nschloe";
-+    repo = "perfplot";
-+    rev = "v${version}";
-+    sha256 = "16aj5ryjic1k3qn8xhpw6crczvxcs691vs5kv4pvb1zdx69g1xbv";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "2a67f2a778b824fb24eb338fed8e0b61c1af93369d57ff8132f5d602d60f0543";
 +  };
 +
++  buildInputs = [
++    pybind11 eigen
++  ];
++
 +  propagatedBuildInputs = [
-+    matplotlib
++    mpmath
 +    numpy
 +    pipdate
-+    tqdm
++    pyfma
 +  ];
 +
 +  checkInputs = [
 +    pytest
++    matplotlib
++    perfplot
 +  ];
 +
++  postConfigure = ''
++   substituteInPlace setup.py \
++     --replace "/usr/include/eigen3/" "${eigen}/include/eigen3/"
++  '';
++
++  preBuild = ''
++    export HOME=$(mktemp -d)
++  '';
++
 +  checkPhase = ''
-+   HOME=$(mktemp -d) pytest test/perfplot_test.py
++    pytest test
 +  '';
 +
 +  meta = with lib; {
-+    description = "Performance plots for Python code snippets";
-+    homepage = https://github.com/nschloe/perfplot;
++    description = "Accurate sums and dot products for Python";
++    homepage = https://github.com/nschloe/accupy;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36cb65eada33..19b1bbbc5374 100644
+index 19b1bbbc5374..78069a2cdbe4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -603,6 +603,8 @@ in {
+@@ -968,6 +968,8 @@ in {
  
-   perf = callPackage ../development/python-modules/perf { };
+   vega = callPackage ../development/python-modules/vega { };
  
-+  perfplot = callPackage ../development/python-modules/perfplot { };
++  accupy = callPackage ../development/python-modules/accupy { };
 +
-   phonopy = callPackage ../development/python-modules/phonopy { };
+   acme = callPackage ../development/python-modules/acme { };
  
-   pims = callPackage ../development/python-modules/pims { };
+   acme-tiny = callPackage ../development/python-modules/acme-tiny { };
