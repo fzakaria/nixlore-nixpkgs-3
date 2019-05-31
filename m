@@ -1,15 +1,24 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Fri, 31 May 2019 18:31:30 +0000
-Message-ID: <62153.c497815553@nixpkgs.nixlore.dev>
-In-Reply-To: <62153@nixpkgs.nixlore.dev>
-References: <62153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cross build packages in extlinux builder when hostPlafrom differs from buildPlatform
+Date: Fri, 31 May 2019 18:32:57 +0000
+Message-ID: <62318.rc289505826@nixpkgs.nixlore.dev>
+In-Reply-To: <62318.rc289480526@nixpkgs.nixlore.dev>
+References: <62318@nixpkgs.nixlore.dev> <62318.rc289480526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#issuecomment-497815553
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62318#discussion_r289505826
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the suggested changes and rebased on staging.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+> @@ -8,7 +8,8 @@ let
+>  
+>    timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
+>  
+> -  builder = import ./extlinux-conf-builder.nix { pkgs = pkgs.buildPackages; };
+> +  builderPkgs = if (pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform) then pkgs else pkgs.buildPackages;
+> +  builder = import ./extlinux-conf-builder.nix { pkgs = builderPkgs; };
+
+I think we need to revert that commit for all of them besides the sd-* ones. Those /are/ run on the build machine, but installBootLoader is not
