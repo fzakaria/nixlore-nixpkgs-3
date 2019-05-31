@@ -1,70 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] openimageio: synchronize expression with openimageio2
+Subject: [PATCH 1/1] azimuth: 1.0.2 -> 1.0.3
 Date: Fri, 31 May 2019 12:50:17 +0000
-Message-ID: <62304.patch.fefd28f06453@nixpkgs.nixlore.dev>
-In-Reply-To: <62304@nixpkgs.nixlore.dev>
-References: <62304@nixpkgs.nixlore.dev>
+Message-ID: <62305.patch.55b719963a23@nixpkgs.nixlore.dev>
+In-Reply-To: <62305@nixpkgs.nixlore.dev>
+References: <62305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304/commits/fefd28f064539098058c6d56c0be918d193aa42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62305/commits/55b719963a232bcb7b0ac07c32e0cc001cb37d01
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/openimageio/default.nix          | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/games/azimuth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/openimageio/default.nix b/pkgs/applications/graphics/openimageio/default.nix
-index f405ca01200d..a3fc0ea46f43 100644
---- a/pkgs/applications/graphics/openimageio/default.nix
-+++ b/pkgs/applications/graphics/openimageio/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/pkgs/games/azimuth/default.nix b/pkgs/games/azimuth/default.nix
+index 3370f339fa2a..085bad674c79 100644
+--- a/pkgs/games/azimuth/default.nix
++++ b/pkgs/games/azimuth/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
--  name = "openimageio-${version}";
-+  pname = "openimageio";
-   version = "1.8.16";
+   pname = "azimuth";
+-  version = "1.0.2";
++  version = "1.0.3";
  
    src = fetchFromGitHub {
-@@ -15,28 +15,25 @@ stdenv.mkDerivation rec {
+     owner  = "mdsteele";
+     repo   = "azimuth";
+     rev    = "v${version}";
+-    sha256 = "0yh52i3vfmj5zd7fs1r2xpjy2mknycr5xz6kyixj2qncb25xsm7z";
++    sha256 = "1znfvpmqiixd977jv748glk5zc4cmhw5813zp81waj07r9b0828r";
+   };
  
-   outputs = [ "bin" "out" "dev" "doc" ];
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake unzip ];
-   buildInputs = [
-     boost ilmbase libjpeg libpng
-     libtiff opencolorio openexr
--    unzip
-   ];
- 
-   cmakeFlags = [
-     "-DUSE_PYTHON=OFF"
-+    # GNUInstallDirs
-+    "-DCMAKE_INSTALL_BINDIR=${placeholder "bin"}/bin"
-   ];
- 
--  preBuild = ''
--    makeFlags="ILMBASE_HOME=${ilmbase.dev} OPENEXR_HOME=${openexr.dev} USE_PYTHON=0
--      INSTALLDIR=$out dist_dir="
--  '';
--
--  postInstall = ''
--    mkdir -p $bin
--    mv $out/bin $bin/
--  '';
--
--  enableParallelBuilding = true;
-+  makeFlags = [
-+    "ILMBASE_HOME=${ilmbase.dev}"
-+    "OPENEXR_HOME=${openexr.dev}"
-+    "USE_PYTHON=0"
-+    "INSTALLDIR=${placeholder "out"}"
-+    "dist_dir="
-+  ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.openimageio.org;
+   preConfigure = ''
