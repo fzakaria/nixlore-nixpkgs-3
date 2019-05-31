@@ -1,35 +1,39 @@
-From: "sshisk" <sshisk@users.noreply.github.com>
+From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luadbi: 0.7.1 -> 0.7.2
-Date: Fri, 31 May 2019 09:11:33 +0000
-Message-ID: <62298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luadbi: 0.7.1 -> 0.7.2
+Date: Fri, 31 May 2019 09:11:34 +0000
+Message-ID: <62298.patch.98d1ddc04f39@nixpkgs.nixlore.dev>
+In-Reply-To: <62298@nixpkgs.nixlore.dev>
+References: <62298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62298/commits/98d1ddc04f39b8e8b10e3e8abdcf0d99f0b6f619
 X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes a nasty memory leak in Prosody.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/lua-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62298
-base-commit: 40cc9cfdb686cee937fdd92bb83dac1d095e86f4
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 57cd6de1b5a4..42efa73a412b 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -258,13 +258,13 @@ with self; {
+ 
+   luadbi = buildLuaPackage rec {
+     name = "luadbi-${version}";
+-    version = "0.7.1";
++    version = "0.7.2";
+ 
+     src = fetchFromGitHub {
+       owner = "mwild1";
+       repo = "luadbi";
+       rev = "v${version}";
+-      sha256 = "01i8018zb7w2bhaqglm7cnvbiirgd95b9d07irgz3sci91p08cwp";
++      sha256 = "167ivwmczhp98bxzpz3wdxcfj6vi0a10gpi7rdfjs2rbfwkzqvjh";
+     };
+ 
+     MYSQL_INC="-I${mysql.connector-c}/include/mysql";
