@@ -1,35 +1,58 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.rfc3987: init at 1.3.8
-Date: Fri, 31 May 2019 14:17:02 +0000
-Message-ID: <62312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.rfc3987: init at 1.3.8
+Date: Fri, 31 May 2019 14:17:03 +0000
+Message-ID: <62312.patch.9ed7c047b89a@nixpkgs.nixlore.dev>
+In-Reply-To: <62312@nixpkgs.nixlore.dev>
+References: <62312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62312/commits/9ed7c047b89a20288434d3b12210b7e62a9c6c96
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a useful python-package; this package is also a dependency of the `jsonschema` pythonpackage that will be added in a separate PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nfix-review wip"` (there are no such packages)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rfc3987/default.nix        | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rfc3987/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62312
-base-commit: d0017d7b7e0d36ec7c905ab75b59494eb36fb2d0
+diff --git a/pkgs/development/python-modules/rfc3987/default.nix b/pkgs/development/python-modules/rfc3987/default.nix
+new file mode 100644
+index 000000000000..6488dfdd8ce5
+--- /dev/null
++++ b/pkgs/development/python-modules/rfc3987/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "rfc3987";
++  version = "1.3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d3c4d257a560d544e9826b38bc81db676890c79ab9d7ac92b39c7a253d5ca733";
++  };
++
++  doCheck = false;
++  meta = with stdenv.lib; {
++    homepage = "https://pypi.python.org/pypi/rfc3987";
++    license = licenses.gpl3Plus;
++    description = "Parsing and validation of URIs (RFC 3986) and IRIs (RFC 3987)";
++    maintainers = with maintainers; [ vanschelven ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c240e36b88d..c7f5cd06dd9d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2739,6 +2739,8 @@ in {
+ 
+   pyRFC3339 = callPackage ../development/python-modules/pyrfc3339 { };
+ 
++  rfc3987 = callPackage ../development/python-modules/rfc3987 { };
++
+   ConfigArgParse = callPackage ../development/python-modules/configargparse { };
+ 
+   jsonschema = callPackage ../development/python-modules/jsonschema { };
