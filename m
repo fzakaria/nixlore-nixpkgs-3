@@ -1,15 +1,23 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gruvbox-community: init at 2019-05-31
-Date: Fri, 31 May 2019 18:57:23 +0000
-Message-ID: <62259.c497824119@nixpkgs.nixlore.dev>
-In-Reply-To: <62259@nixpkgs.nixlore.dev>
-References: <62259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: 0.0.20190406 -> 0.0.20190531 and Change peers without tearing down the interface, handle DNS failures better
+Date: Fri, 31 May 2019 18:58:07 +0000
+Message-ID: <62325.rc289514276@nixpkgs.nixlore.dev>
+In-Reply-To: <62325.patch.1de35c7f5ecb@nixpkgs.nixlore.dev>
+References: <62325@nixpkgs.nixlore.dev> <62325.patch.1de35c7f5ecb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62259#issuecomment-497824119
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62325#discussion_r289514276
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great comment! Since I don't think you can rename plugins in vim-plugin-names, I've added it in overrides.nix for now, I'll see if there is a better way to do this in the meantime ^^
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -265,25 +316,8 @@ let
+>            wg set ${name} private-key ${privKey} ${
+>              optionalString (values.listenPort != null) " listen-port ${toString values.listenPort}"}
+>  
+> -          ${concatMapStringsSep "\n" (peer:
+> -            assert (peer.presharedKeyFile == null) || (peer.presharedKey == null); # at most one of the two must be set
+
+This assert has been moved down in to the assertions, which provides a reasonable error message than "assertion failed" :P
