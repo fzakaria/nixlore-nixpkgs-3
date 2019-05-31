@@ -1,15 +1,23 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plata-theme: 0.8.0 -> 0.8.3
-Date: Fri, 31 May 2019 23:08:37 +0000
-Message-ID: <62327.merged.1559344117@nixpkgs.nixlore.dev>
-In-Reply-To: <62327@nixpkgs.nixlore.dev>
-References: <62327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pulseaudio: Set speex-float-5 as default resample-method
+Date: Fri, 31 May 2019 23:13:11 +0000
+Message-ID: <62315.c497886855@nixpkgs.nixlore.dev>
+In-Reply-To: <62315@nixpkgs.nixlore.dev>
+References: <62315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62327
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62315#issuecomment-497886855
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b10a59d392bd2ebfa8a04fb9df6591c70436fe.
+Seems there is a reason why they've left this at 1
+* https://gitlab.freedesktop.org/pulseaudio/pulseaudio/issues/310#note_44616
+
+Also
+> https://lists.freedesktop.org/archives/pulseaudio-discuss/2014-August/021362.html
+> It's quite sad that the current default in PulseAudio was influenced by 
+the needs of low-power embedded devices at the measurable expense of the 
+sound quality on the typical desktop. Now, with plots, figures and 
+knowledge in hand, we can fix it.
