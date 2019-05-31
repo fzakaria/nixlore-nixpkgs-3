@@ -1,87 +1,35 @@
-From: "Lars Jellema" <lars.jellema@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghdl: init at 0.37
-Date: Fri, 31 May 2019 15:05:40 +0000
-Message-ID: <62314.patch.89bdd2b16c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <62314@nixpkgs.nixlore.dev>
-References: <62314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pulseaudio: Set speex-float-5 as default resample-method
+Date: Fri, 31 May 2019 15:06:54 +0000
+Message-ID: <62315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314/commits/89bdd2b16c1d145d2e2ab139188311a7c9e6e05f
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62315
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghdl/default.nix | 40 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             | 10 ++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/compilers/ghdl/default.nix
+The upstream default (speex-float-1) results in audible artifacts
 
-diff --git a/pkgs/development/compilers/ghdl/default.nix b/pkgs/development/compilers/ghdl/default.nix
-new file mode 100644
-index 000000000000..6d1fae337340
---- /dev/null
-+++ b/pkgs/development/compilers/ghdl/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub, gnat, zlib, llvm, lib
-+, backend ? "mcode" }:
-+
-+assert backend == "mcode" || backend == "llvm";
-+
-+stdenv.mkDerivation rec {
-+  pname = "ghdl-${backend}";
-+  version = "0.37";
-+
-+  src = fetchFromGitHub {
-+    owner = "ghdl";
-+    repo = "ghdl";
-+    rev = "v${version}";
-+    sha256 = "0b53yl4im33c1cd4mdyc4ks9cmrpixym17gzchfmplrl22w3l17y";
-+  };
-+
-+  LIBRARY_PATH = "${stdenv.cc.libc}/lib";
-+
-+  buildInputs = [ gnat zlib ];
-+
-+  preConfigure = ''
-+    # If llvm 7.0 works, 7.x releases should work too.
-+    sed -i 's/check_version 7.0/check_version 7/g' configure
-+  '';
-+
-+  configureFlags = lib.optional (backend == "llvm")
-+    "--with-llvm-config=${llvm}/bin/llvm-config";
-+
-+  hardeningDisable = [ "format" ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ghdl/ghdl";
-+    description = "VHDL 2008/93/87 simulator";
-+    maintainers = with maintainers; [ lucus16 ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a869ce066bf3..e2c0391d0a39 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8429,6 +8429,16 @@ in
-     profiledCompiler = false;
-   });
- 
-+  ghdl = ghdl-mcode;
-+
-+  ghdl-mcode = callPackage ../development/compilers/ghdl {
-+    backend = "mcode";
-+  };
-+
-+  ghdl-llvm = callPackage ../development/compilers/ghdl {
-+    backend = "llvm";
-+  };
-+
-   gcl = callPackage ../development/compilers/gcl {
-     gmp = gmp4;
-   };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62315
+base-commit: cbaa9a7ab91753f6bf9d7a496b2e7270353478af
