@@ -1,15 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: 1.31 -> 1.32
-Date: Fri, 31 May 2019 04:20:26 +0000
-Message-ID: <56251.merged.1559276426@nixpkgs.nixlore.dev>
-In-Reply-To: <56251@nixpkgs.nixlore.dev>
-References: <56251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
+Date: Fri, 31 May 2019 08:09:08 +0000
+Message-ID: <56265.rc289294779@nixpkgs.nixlore.dev>
+In-Reply-To: <56265.patch.a8defe81d1c7@nixpkgs.nixlore.dev>
+References: <56265@nixpkgs.nixlore.dev> <56265.patch.a8defe81d1c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56251
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r289294779
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1012c31526ed55afee4d0ec01b0cf543c77e1ff7.
+> diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
+> @@ -70,25 +70,25 @@ in {
+>  
+>    config = mkIf cfg.enable {
+>  
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.dataDir}' - mopidy mopidy - -"
+
+Is the ownership applied recursive by the way?
