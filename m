@@ -1,15 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sonercirit" <sonercirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2019.04.22.00 -> 2019.05.27.00
-Date: Fri, 31 May 2019 21:06:41 +0000
-Message-ID: <62330.c497860244@nixpkgs.nixlore.dev>
-In-Reply-To: <62330@nixpkgs.nixlore.dev>
-References: <62330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] jetbrains batch update
+Date: Fri, 31 May 2019 21:14:49 +0000
+Message-ID: <62331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62330#issuecomment-497860244
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62331
+X-GitHub-Login: sonercirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build folly
+###### Motivation for this change
+updated with `update.pl`
+@c0bw3b can you take a look?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62331
+base-commit: a41b38eb266a6ddb6f4ed28d77db155e400a5c59
