@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urweb: 20180616 -> 20190217
-Date: Fri, 31 May 2019 21:04:25 +0000
-Message-ID: <62266.merged.1559336665@nixpkgs.nixlore.dev>
-In-Reply-To: <62266@nixpkgs.nixlore.dev>
-References: <62266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2019.04.22.00 -> 2019.05.27.00
+Date: Fri, 31 May 2019 21:06:41 +0000
+Message-ID: <62330.c497860244@nixpkgs.nixlore.dev>
+In-Reply-To: <62330@nixpkgs.nixlore.dev>
+References: <62330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62266
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62330#issuecomment-497860244
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a41b38eb266a6ddb6f4ed28d77db155e400a5c59.
+@GrahamcOfBorg build folly
