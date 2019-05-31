@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsqlite: strip binary
-Date: Fri, 31 May 2019 02:33:37 +0000
-Message-ID: <62272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsqlite: strip binary
+Date: Fri, 31 May 2019 02:33:38 +0000
+Message-ID: <62272.patch.62e61b9e4b74@nixpkgs.nixlore.dev>
+In-Reply-To: <62272@nixpkgs.nixlore.dev>
+References: <62272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62272/commits/62e61b9e4b745e5aad2fee6529afa5b85245124e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Had gcc in closure which is not wanted. Use stripDebugList to make it
 strip in share/.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/emacs-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62272
-base-commit: 19195b212e78326f4308fd71914ce180c7553259
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 9151975bec75..f1fdf30f61c2 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -166,6 +166,7 @@ let
+       cd sqlite
+       make
+     '';
++    stripDebugList = [ "share" ];
+     packageRequires = [ emacs emacsql ];
+     meta = {
+       homepage = "https://melpa.org/#/emacsql-sqlite";
