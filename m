@@ -1,15 +1,15 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Fri, 31 May 2019 14:49:41 +0000
-Message-ID: <62153.r244350354@nixpkgs.nixlore.dev>
-In-Reply-To: <62153@nixpkgs.nixlore.dev>
-References: <62153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 6.0.4 -> 6.0.5
+Date: Fri, 31 May 2019 14:52:18 +0000
+Message-ID: <62281.merged.1559314338@nixpkgs.nixlore.dev>
+In-Reply-To: <62281@nixpkgs.nixlore.dev>
+References: <62281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#pullrequestreview-244350354
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62281
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 68e67cd46eb8d957760a2ca8ac3a6acdd3a41ce3.
