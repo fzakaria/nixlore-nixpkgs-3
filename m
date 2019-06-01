@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard-tools, wireguard-go: add update scripts, wireguard-go: 0.0.20181222 -> 0.0.20190517
-Date: Sat, 01 Jun 2019 21:06:53 +0000
-Message-ID: <62432.rc289618375@nixpkgs.nixlore.dev>
-In-Reply-To: <62432.rc289618120@nixpkgs.nixlore.dev>
-References: <62432@nixpkgs.nixlore.dev> <62432.rc289618120@nixpkgs.nixlore.dev>
+Subject: Re: openssh: Consider using Apple's source release on darwin
+Date: Sat, 01 Jun 2019 21:15:30 +0000
+Message-ID: <62353.c497978163@nixpkgs.nixlore.dev>
+In-Reply-To: <62353@nixpkgs.nixlore.dev>
+References: <62353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62432#discussion_r289618375
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62353#issuecomment-497978163
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/update.sh b/pkgs/tools/networking/wireguard-go/update.sh
-> @@ -0,0 +1,15 @@
-> [...]
-> +set -eu -o pipefail
-> +
-> +readonly BASEDIR="$(dirname $(readlink -f $0))"
-> +
-> +version="$(curl -sL https://build.wireguard.com/distros.txt | sed -n 's/^upstream\tgo\t\([^\t]\+\)\t.*/\1/p')"
-> +update-source-version wireguard-go "$version"
-> +
-> +vgo2nix -dir $(nix-build -A wireguard-go.src) -outfile $PWD/pkgs/tools/networking/wireguard-go/deps.nix
+Ugh... it doesn't apply for openssh 7.9p1:
 
-Updated it to use that, thanks!
+https://github.com/macports/macports-ports/blob/master/net/openssh/Portfile#L144
