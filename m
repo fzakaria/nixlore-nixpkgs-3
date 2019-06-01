@@ -1,45 +1,39 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/86] evince: CVE-2019-11459
-Date: Sat, 01 Jun 2019 15:51:46 +0000
-Message-ID: <62407.patch.7a756689b34c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/86] ghostscript: add patches for CVE-2019-3839
+Date: Sat, 01 Jun 2019 15:51:47 +0000
+Message-ID: <62407.patch.5792c7ff40ad@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/7a756689b34c20a42256c1a7771deeea7e423c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/5792c7ff40ade51f5a0d50013b84749e67b684ec
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/evince/default.nix | 10 ++++++++++
+ pkgs/misc/ghostscript/default.nix | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-index 4b0ae91d78f5..6e7f0716eefb 100644
---- a/pkgs/desktops/gnome-3/core/evince/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evince/default.nix
-@@ -1,5 +1,6 @@
- { fetchFromGitLab
- , stdenv
-+, fetchpatch
- , meson
- , ninja
- , pkgconfig
-@@ -50,6 +51,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1klq8j70q8r8hyqv1wi6jcx8g76yh46bh8614y82zzggn4cx6y3r";
-   };
- 
-+
-+  patches = [
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index a12d7d7d5acd..446aac629829 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -51,6 +51,16 @@ stdenv.mkDerivation rec {
+       url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=d3537a54740d78c5895ec83694a07b3e4f616f61";
+       sha256 = "1hr8bpi87bbg1kvv28kflmfh1dhzxw66p9q0ddvbrj72qd86p3kx";
+     })
 +    (fetchpatch {
-+      name = "CVE-2019-11459.patch";
-+      url = "https://gitlab.gnome.org/GNOME/evince/commit/3e38d5ad724a042eebadcba8c2d57b0f48b7a8c7.patch";
-+      sha256 = "1ds6iwr2r9i86nwrly8cx7p1kbvf1gljjplcffa67znxqmwx4n74";
++      name = "CVE-2019-3839-part-1";
++      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=4ec9ca74bed49f2a82acb4bf430eae0d8b3b75c9";
++      sha256 = "0gn1n9fq5msrxxzspidcnmykp1iv3yvx5485fddmgrslr52ngcf9";
 +    })
-+  ];
-+
-   postPatch = ''
-     chmod +x meson_post_install.py
-     patchShebangs meson_post_install.py
++    (fetchpatch {
++      name = "CVE-2019-3839-part-2";
++      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=db24f253409d5d085c2760c814c3e1d3fa2dac59";
++      sha256 = "1h6kpwc6ryr6jlxjr6bfnvmmf8x0kqmyjlx3hggqjs23n0wsr9p9";
++    })
+   ];
+ 
+   outputs = [ "out" "man" "doc" ];
