@@ -1,34 +1,47 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: add ipv6 options to resolver
-Date: Sat, 01 Jun 2019 14:10:04 +0000
-Message-ID: <62397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: add ipv6 options to resolver
+Date: Sat, 01 Jun 2019 14:10:05 +0000
+Message-ID: <62397.patch.a3174d46f48f@nixpkgs.nixlore.dev>
+In-Reply-To: <62397@nixpkgs.nixlore.dev>
+References: <62397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62397/commits/a3174d46f48f88eeb691530358862cac88f6f075
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add variant to disable resolve ipv6 address
-https://nginx.org/en/docs/http/ngx_http_core_module.html#resolver
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-servers/nginx/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62397
-base-commit: b7b96cf0c3dd5b2abde27da80aad40a9c1b07391
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index c486d6c8613b..d6653a65a95a 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -64,7 +64,7 @@ let
+       include ${cfg.package}/conf/uwsgi_params;
+ 
+       ${optionalString (cfg.resolver.addresses != []) ''
+-        resolver ${toString cfg.resolver.addresses} ${optionalString (cfg.resolver.valid != "") "valid=${cfg.resolver.valid}"};
++        resolver ${toString cfg.resolver.addresses} ${optionalString (cfg.resolver.valid != "") "valid=${cfg.resolver.valid}"} ${optionalString (!cfg.resolver.ipv6) "ipv6=off"};
+       ''}
+       ${upstreamConfig}
+ 
+@@ -521,6 +521,15 @@ in
+                 An optional valid parameter allows overriding it
+               '';
+             };
++            ipv6 = mkOption {
++              type = types.bool;
++              default = true;
++              description = ''
++                By default, nginx will look up both IPv4 and IPv6 addresses while resolving.
++                If looking up of IPv6 addresses is not desired, the ipv6=off parameter can be
++                specified.
++              '';
++            };
+           };
+         };
+         description = ''
