@@ -1,16 +1,16 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filezilla: add wrapper to set necessary FZ_DATADIR
-Date: Sat, 01 Jun 2019 03:05:31 +0000
-Message-ID: <62340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filezilla: add wrapper to set necessary FZ_DATADIR
+Date: Sat, 01 Jun 2019 03:05:32 +0000
+Message-ID: <62340.patch.61940b89a564@nixpkgs.nixlore.dev>
+In-Reply-To: <62340@nixpkgs.nixlore.dev>
+References: <62340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62340/commits/61940b89a5646987e8b7a8fe7277ec7534c957b1
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Filezilla fails to start currently, with the following message being
 shown in a lone dialog before the program exits:
@@ -22,33 +22,33 @@ shown in a lone dialog before the program exits:
 
 This commit adds a wrapper for the filezilla binary to set the
 environment variable to the package root, which fixes the issue.
-
-This commit also sets enableParallelBuilding = true.  It greatly
-reduces build time, and the build isn't deterministic anyway.
-
-(This affects master, but I would also like to request that this change be pushed to release-19.03, since Filezilla is also broken there.  How can I go about doing that?  Thanks.)
-
-CC maintainer @pSub.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `/nix/store/sw1qk0z4k7lzlmv5lcc1gkmnqyzkax2z-filezilla-3.31.0      194782168`
-    `/nix/store/a3kvy3cp6ylhlhiwq4algf03h96dgh06-filezilla-3.31.0      194782688`
-- [X] Assured whether relevant documentation is up to date
-  - _No documentation found in doc/._
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/ftp/filezilla/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62340
-base-commit: 8b2b0f74137507a77103e829be628976bfef58e8
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index 49ac1d26dda6..acddb31f19b1 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
+@@ -1,5 +1,7 @@
+ { stdenv, fetchurl, dbus, gnutls, wxGTK30, libidn, tinyxml, gettext
+-, pkgconfig, xdg_utils, gtk2, sqlite, pugixml, libfilezilla, nettle }:
++, pkgconfig, xdg_utils, gtk2, sqlite, pugixml, libfilezilla, nettle
++, makeWrapper
++}:
+ 
+ let version = "3.31.0"; in
+ stdenv.mkDerivation {
+@@ -17,7 +19,11 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     dbus gnutls wxGTK30 libidn tinyxml gettext xdg_utils gtk2 sqlite
+-    pugixml libfilezilla nettle ];
++    pugixml libfilezilla nettle makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/filezilla --set FZ_DATADIR $out
++  '';
+ 
+   meta = with stdenv.lib; {
+     homepage = https://filezilla-project.org/;
