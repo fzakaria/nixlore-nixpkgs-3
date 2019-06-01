@@ -1,41 +1,65 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/86] androidStudioPackages.{dev,canary}: 3.5.0.14 -> 3.6.0.1
-Date: Sat, 01 Jun 2019 15:51:51 +0000
-Message-ID: <62407.patch.e333748e45a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/86] python.pkgs.annoy: init at 1.15.2
+Date: Sat, 01 Jun 2019 15:51:52 +0000
+Message-ID: <62407.patch.3a59ea73e1ea@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/e333748e45a2708c71aed2bb9e5040db4d3bbb9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/3a59ea73e1eaf7c6a3269d457578d9ce2d2f2277
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/android-studio/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/annoy/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/annoy/default.nix
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index af5adca20ed8..880b5443f8bf 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -12,12 +12,16 @@ let
-     build = "183.5522156";
-     sha256Hash = "0y4l9d1yrvv1csx6vl4jnqgqy96y44rl6p8hcxrnbvrg61iqnj30";
-   };
--  betaVersion = latestVersion;
--  latestVersion = { # canary & dev
-+  betaVersion = {
-     version = "3.5.0.14"; # "Android Studio 3.5 Beta 2"
-     build = "191.5549111";
-     sha256Hash = "1zy2x0m1nsx3yy64cp1jvgb9aqkribwm64mv50g9355sdz7qjhcf";
-   };
-+  latestVersion = { # canary & dev
-+    version = "3.6.0.1"; # "Android Studio 3.6 Canary 1"
-+    build = "191.5595896";
-+    sha256Hash = "1nd0xmq1aplznxbsnmzgszbblj6vdyhir708mks5ss6achn21xxc";
+diff --git a/pkgs/development/python-modules/annoy/default.nix b/pkgs/development/python-modules/annoy/default.nix
+new file mode 100644
+index 000000000000..ce7d9940bf2f
+--- /dev/null
++++ b/pkgs/development/python-modules/annoy/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, nose
++}:
++
++buildPythonPackage rec {
++  version = "1.15.2";
++  pname = "annoy";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1i5bkf8mwd1pyrbhfwncir2r8yq8s9qz5j13vv2qz92n9g57sr3m";
 +  };
- in rec {
-   # Attributes are named by their corresponding release channels
++
++  checkInputs = [
++    nose
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Approximate Nearest Neighbors in C++/Python optimized for memory usage and loading/saving to disk";
++    homepage = https://github.com/spotify/annoy;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ timokau ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce5f76ecce49..c42accf82414 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5274,6 +5274,8 @@ in {
  
+   sigtools = callPackage ../development/python-modules/sigtools { };
+ 
++  annoy = callPackage ../development/python-modules/annoy { };
++
+   clize = callPackage ../development/python-modules/clize { };
+ 
+   zerobin = callPackage ../development/python-modules/zerobin { };
