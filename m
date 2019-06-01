@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: install in $out/share/postgresql
-Date: Sat, 01 Jun 2019 19:00:03 +0000
-Message-ID: <62271.merged.1559415603@nixpkgs.nixlore.dev>
-In-Reply-To: <62271@nixpkgs.nixlore.dev>
-References: <62271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains batch update
+Date: Sat, 01 Jun 2019 19:01:03 +0000
+Message-ID: <62331.c497969705@nixpkgs.nixlore.dev>
+In-Reply-To: <62331@nixpkgs.nixlore.dev>
+References: <62331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62271
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62331#issuecomment-497969705
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f5e7e1c24b020e786053e852bb35d8df7ae0a097.
+Currently building and testing all affected packages....
