@@ -1,21 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buku: 4.2 -> 4.2.2
-Date: Sat, 01 Jun 2019 08:10:37 +0000
-Message-ID: <62366.r244578250@nixpkgs.nixlore.dev>
-In-Reply-To: <62366@nixpkgs.nixlore.dev>
-References: <62366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] libsodium: 1.0.17 -> 1.0.18
+Date: Sat, 01 Jun 2019 08:13:18 +0000
+Message-ID: <62304.r244578344@nixpkgs.nixlore.dev>
+In-Reply-To: <62304@nixpkgs.nixlore.dev>
+References: <62304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62366#pullrequestreview-244578250
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62304#pullrequestreview-244578344
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- [X] reviewed the diff and commit messages
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
