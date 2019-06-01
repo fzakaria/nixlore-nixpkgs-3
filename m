@@ -1,33 +1,36 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-telegram: 0.5.1 -> 0.5.2
-Date: Sat, 01 Jun 2019 15:38:11 +0000
-Message-ID: <62405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.mautrix-appservice: 0.3.8 -> 0.3.10.dev1
+Date: Sat, 01 Jun 2019 15:38:12 +0000
+Message-ID: <62405.patch.dacad9860b74@nixpkgs.nixlore.dev>
+In-Reply-To: <62405@nixpkgs.nixlore.dev>
+References: <62405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62405/commits/dacad9860b745405123e10b1fcb518c928799f13
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/mautrix-appservice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62405
-base-commit: 062210bdff8cd2ea3508bc0d7f3341eee913a261
+diff --git a/pkgs/development/python-modules/mautrix-appservice/default.nix b/pkgs/development/python-modules/mautrix-appservice/default.nix
+index f181b5f4f996..8f59d7ce7b5e 100644
+--- a/pkgs/development/python-modules/mautrix-appservice/default.nix
++++ b/pkgs/development/python-modules/mautrix-appservice/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "mautrix-appservice";
+-  version = "0.3.8";
++  version = "0.3.10.dev1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b5752c6d84bf952698aec500b16542f6d2aacea37efd5be59087b5d9ea38c98f";
++    sha256 = "ed827ff2a50b43f8125268145991d51b4a32ea4fbdd95b589ea15019b72a0bc3";
+   };
+ 
+   propagatedBuildInputs = [
