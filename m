@@ -1,39 +1,39 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/86] linux: 5.1.4 -> 5.1.5
-Date: Sat, 01 Jun 2019 15:52:15 +0000
-Message-ID: <62407.patch.eece5c34d3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/86] oh-my-zsh: 2019-05-21 -> 2019-05-26
+Date: Sat, 01 Jun 2019 15:52:16 +0000
+Message-ID: <62407.patch.56aed1d9a6c6@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/eece5c34d3f3428eb0deed61fcb17d9046862975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/56aed1d9a6c694459fecce11bb59e407bf21cd10
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.1.nix b/pkgs/os-specific/linux/kernel/linux-5.1.nix
-index b8e29ed54afa..496d119a2beb 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.1.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index c6a893da5eb7..5de273098915 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -4,13 +4,13 @@
+ { stdenv, fetchgit }:
  
- buildLinux (args // rec {
--  version = "5.1.4";
-+  version = "5.1.5";
+ stdenv.mkDerivation rec {
+-  version = "2019-05-21";
++  version = "2019-05-26";
+   name = "oh-my-zsh-${version}";
+-  rev = "60736c9f37ccf886291a5995dfc6f7215b0d8b56";
++  rev = "1343ab67edd8a81b75aceca77ddb526be87a20c1";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1yg7s6mcfi4kvlf0ykfj5j54flwdx0xjzjygnhx2nralpbx6avaw";
-+    sha256 = "1nvdrzrqqx5whj8sfqrxn1xmxx64595j0iz2wkzgpglprbsr17yp";
+   src = fetchgit { inherit rev;
+     url = "https://github.com/robbyrussell/oh-my-zsh";
+-    sha256 = "1bkv6fh2x0mc0bkv8rkfvj1qpwqai5aj9nxvmmhgyig4n2g853m3";
++    sha256 = "1932vwzbxd0i76hsjxn6ww3ydpwyk0w1k51xsps5m1q86m19jn5b";
    };
- } // (args.argsOverride or {}))
+ 
+   pathsToLink = [ "/share/oh-my-zsh" ];
