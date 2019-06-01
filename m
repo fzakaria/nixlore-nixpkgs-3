@@ -1,52 +1,38 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.libarcus: 4.0.0 -> 4.1.0
-Date: Sat, 01 Jun 2019 09:22:48 +0000
-Message-ID: <62374.patch.bb9cb2311ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] curaengine: 4.0.0 -> 4.1.0
+Date: Sat, 01 Jun 2019 09:22:49 +0000
+Message-ID: <62374.patch.2d88612f97bd@nixpkgs.nixlore.dev>
 In-Reply-To: <62374@nixpkgs.nixlore.dev>
 References: <62374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62374/commits/bb9cb2311ce3ca5fdd4fcb93e4a88d7a8209a316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62374/commits/2d88612f97bd81d316bf055238491e806d662844
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libarcus/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/curaengine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
-index 671949669492..add1957dd6df 100644
---- a/pkgs/development/python-modules/libarcus/default.nix
-+++ b/pkgs/development/python-modules/libarcus/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub
-+{ stdenv, buildPythonPackage, python, fetchFromGitHub
- , cmake, sip, protobuf, pythonOlder }:
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index 9188e461e519..25cfccd3ed38 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "libarcus";
+ stdenv.mkDerivation rec {
+   name = "curaengine-${version}";
 -  version = "4.0.0";
 +  version = "4.1.0";
-   format = "other";
  
    src = fetchFromGitHub {
      owner = "Ultimaker";
-     repo = "libArcus";
+     repo = "CuraEngine";
      rev = version;
--    sha256 = "14c62bsc2cynhaajpdidcqpq2vqwshrdkqyzwvpsjjbfmlx3b1ay";
-+    sha256 = "1x06daijxbrqj0dlxmi2zn7ap74zf6hih3krmkwhvarm2nr052g4";
+-    sha256 = "0p4zcckrlrpyp5xdqgvp0phmawyh4cy8vipim9fvgsfcin4vhrv7";
++    sha256 = "14zy9ir46vndsi4l8kapm6byw02fimm7ava2rfi0kvcckf5yq9w8";
    };
  
-   disabled = pythonOlder "3.4.0";
-@@ -20,8 +20,7 @@ buildPythonPackage rec {
-   buildInputs = [ protobuf ];
- 
-   postPatch = ''
--    # To workaround buggy SIP detection which overrides PYTHONPATH
--    sed -i '/SET(ENV{PYTHONPATH}/d' cmake/FindSIP.cmake
-+    sed -i 's#''${Python3_SITELIB}#${placeholder "out"}/${python.sitePackages}#' cmake/SIPMacros.cmake
-   '';
- 
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ cmake ];
