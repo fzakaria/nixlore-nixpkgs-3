@@ -1,15 +1,16 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flrig: 1.3.43 -> 1.3.44
-Date: Sat, 01 Jun 2019 20:18:51 +0000
-Message-ID: <62414.merged.1559420331@nixpkgs.nixlore.dev>
-In-Reply-To: <62414@nixpkgs.nixlore.dev>
-References: <62414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: 1.19.1 -> 1.21.1
+Date: Sat, 01 Jun 2019 20:20:51 +0000
+Message-ID: <62428.c497974829@nixpkgs.nixlore.dev>
+In-Reply-To: <62428@nixpkgs.nixlore.dev>
+References: <62428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62414
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62428#issuecomment-497974829
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf1ee0d4f09f4c3203646a0d686913a62f4a06e8.
+Reviewers, note that `grpcio` and `grpcio-tools` need to be the same versions when this gets bumped.
+Currently they're at `1.18.0` so they should be `1.21.1` as well.
