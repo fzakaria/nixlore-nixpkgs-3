@@ -1,22 +1,35 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openssh: Consider using Apple's source release on darwin
-Date: Sat, 01 Jun 2019 06:07:51 +0000
-Message-ID: <62353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vnote: 2.5 -> 2.6
+Date: Sat, 01 Jun 2019 06:08:31 +0000
+Message-ID: <62354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62353
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62354
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Apple ships a patched version of ssh on its system to add a `UseKeychain` config directive. Apple also makes the patched source available at [opensource.apple.com](https://opensource.apple.com), and the version for [macOS 10.14.1](https://opensource.apple.com/release/macos-10141.html) is available as [OpenSSH-220.220.4](https://opensource.apple.com/tarballs/OpenSSH/OpenSSH-220.220.4.tar.gz) (I don't know what the version numbering here means).
+https://github.com/tamlok/vnote/blob/v2.6/changes.md#v26
 
-It would be great if Nix could use this patched version when compiling for Darwin, so that way my existing `~/.ssh/config` will continue to work and e.g. I can use Mosh or anything else that happens to depend on `openssh`.
+###### Things done
 
-CC @eelco @aneeshusa
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62353
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62354
+base-commit: 50022e9de864deecdee2e8f237f8b8796eaeaf24
