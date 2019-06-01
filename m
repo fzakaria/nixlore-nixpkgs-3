@@ -1,33 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add .github/FUNDING.yml
-Date: Sat, 01 Jun 2019 15:07:24 +0000
-Message-ID: <62338.c497952218@nixpkgs.nixlore.dev>
-In-Reply-To: <62338@nixpkgs.nixlore.dev>
-References: <62338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.klein: fix build/tests
+Date: Sat, 01 Jun 2019 15:09:14 +0000
+Message-ID: <62402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62338#issuecomment-497952218
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62402
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not really sure about that. From the blog post I got the feeling that "GitHub Sponsors" is for explicitly supporting the people that do the work of contributing to the project via PRs and such.
-> 
+###### Motivation for this change
+Guess it broke when `checkInputs` became more strict, the further werkzeug-related breakage sneaking in after that without anyone noticing.
 
-> Donating to the NixOS organization however totally excludes all those people. As far as I can see that money goes mainly towards the build servers, which is of course also important, but doesn't have anything directly to do with nixpkgs development. If nobody makes or merges any PRs, the build servers would be idle.
->
-> There are many people who spend many hours of their free time during their week to help with nixpkgs, and _if_ we put up such information for how to sponsor nixpkgs, I think it would only be fair to somehow see that those people are included.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-> https://help.github.com/en/articles/displaying-a-sponsor-button-in-your-repository#displaying-a-sponsor-button-in-your-repository
-> Funding links provide a way for open source projects to receive direct financial support from their community.
 
-I feel that this technically falls under that view since it would be a direct donation to the NixOS organization.
-This is only one funding option that is in use in this project. If any community member would like to add their funding model for their work, the following are currently supported if they aren't GitHub sponsors enabled
-* Patreon
-* Open Collective
-* Ko-fi
-* Tidelift
-
-Consider this a call for those people to step forward for recognition.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62402
+base-commit: ac6e484cf8a42c97dffdf01b3bc6464f9daec4e1
