@@ -1,29 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: use Fedora's PulseAudio configuration
-Date: Sat, 01 Jun 2019 07:41:07 +0000
-Message-ID: <61746.c497922256@nixpkgs.nixlore.dev>
-In-Reply-To: <61746@nixpkgs.nixlore.dev>
-References: <61746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.5.1 -> 1.5.3, tested on nixos x86_64
+Date: Sat, 01 Jun 2019 08:05:11 +0000
+Message-ID: <61660.merged.1559376311@nixpkgs.nixlore.dev>
+In-Reply-To: <61660@nixpkgs.nixlore.dev>
+References: <61660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61746#issuecomment-497922256
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61660
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Nice find! So they whitelist plugins instead of blacklisting them as I do.
-
-Pros for my solution:
-* It's a patched system configuration; the user gets what they expect (but I'm not sure it's useful in practice, are there any obscure settings that we really want to have in GDM if user set them?);
-
-Cons for my solution:
-* Plugins whack-a-mole.
-
-Pros for their solution:
-* Clean and robust;
-
-Cons:
-* Not a system configuration (but again I don't see much problem with it).
-
-I say let's use Fedora's solution.
+Merged into master as 3668f6a12fef305348a118ebca5bdc7493058e43.
