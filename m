@@ -1,17 +1,17 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Wireguard: stable backports
-Date: Sat, 01 Jun 2019 14:46:01 +0000
-Message-ID: <62400.c497950673@nixpkgs.nixlore.dev>
-In-Reply-To: <62400@nixpkgs.nixlore.dev>
-References: <62400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pulseaudio: Set speex-float-5 as default resample-method
+Date: Sat, 01 Jun 2019 14:46:52 +0000
+Message-ID: <62315.c497950726@nixpkgs.nixlore.dev>
+In-Reply-To: <62315@nixpkgs.nixlore.dev>
+References: <62315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62400#issuecomment-497950673
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62315#issuecomment-497950726
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+> Since we support running NixOS on low-end ARM hardware, I suggest we mention this change in the release notes though.
 
-If you want to backport the retries=infinity thing, you could also just add that to the existing systemd unit, but without your fancy new unit-per-peer stuff that probably shouldn't be backported.
+Sounds good.
