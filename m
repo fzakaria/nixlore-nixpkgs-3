@@ -1,35 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vnote: 2.5 -> 2.6
-Date: Sat, 01 Jun 2019 06:08:31 +0000
-Message-ID: <62354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vnote: 2.5 -> 2.6
+Date: Sat, 01 Jun 2019 06:08:32 +0000
+Message-ID: <62354.patch.f6c482cb4b03@nixpkgs.nixlore.dev>
+In-Reply-To: <62354@nixpkgs.nixlore.dev>
+References: <62354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62354/commits/f6c482cb4b0382a0fec6dde04cc00f7367dff04c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/tamlok/vnote/blob/v2.6/changes.md#v26
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/vnote/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62354
-base-commit: 50022e9de864deecdee2e8f237f8b8796eaeaf24
+diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
+index 9cb24a512cc7..0e6921accb39 100644
+--- a/pkgs/applications/office/vnote/default.nix
++++ b/pkgs/applications/office/vnote/default.nix
+@@ -11,7 +11,7 @@ let
+     categories = "Office";
+   };
+ in stdenv.mkDerivation rec {
+-  version = "2.5";
++  version = "2.6";
+   pname = "vnote";
+ 
+   src = fetchFromGitHub {
+@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
+     repo = "vnote";
+     fetchSubmodules = true;
+     rev = "v${version}";
+-    sha256 = "17nl4z1k24wfl18f6fxs2chsmxc2526ckn5pddi2ckirbiwqwm60";
++    sha256 = "10lnzzwz7fjj55kbn3j6gdl9yi6a85mdjis586p3zcc4830mlv91";
+   };
+ 
+   nativeBuildInputs = [ qmake ];
