@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inter: 3.5 -> 3.7
-Date: Sat, 01 Jun 2019 08:19:05 +0000
-Message-ID: <62352.rc289597486@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2019 08:19:29 +0000
+Message-ID: <62352.rc289597495@nixpkgs.nixlore.dev>
 In-Reply-To: <62352.patch.138fd34f2433@nixpkgs.nixlore.dev>
 References: <62352@nixpkgs.nixlore.dev> <62352.patch.138fd34f2433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62352#discussion_r289597486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62352#discussion_r289597495
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  version = "3.5";
 > +  version = "3.7";
 >  in fetchzip {
+>    name = "inter-${version}";
 
-Wouldn't be it better to use fetchFromGitHub?
+Can we move it to ``pname``?
