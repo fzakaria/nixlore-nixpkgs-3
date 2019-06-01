@@ -1,38 +1,40 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] curaengine: 4.0.0 -> 4.1.0
-Date: Sat, 01 Jun 2019 09:22:49 +0000
-Message-ID: <62374.patch.2d88612f97bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.uranium: 4.0.0 -> 4.1.0
+Date: Sat, 01 Jun 2019 09:22:50 +0000
+Message-ID: <62374.patch.6f46f1b615a9@nixpkgs.nixlore.dev>
 In-Reply-To: <62374@nixpkgs.nixlore.dev>
 References: <62374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62374/commits/2d88612f97bd81d316bf055238491e806d662844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62374/commits/6f46f1b615a9b9ee6ecc5e5668f4e253031085c2
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/curaengine/default.nix | 4 ++--
+ pkgs/development/python-modules/uranium/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
-index 9188e461e519..25cfccd3ed38 100644
---- a/pkgs/applications/misc/curaengine/default.nix
-+++ b/pkgs/applications/misc/curaengine/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
+index b4081870fbe6..6365846bd263 100644
+--- a/pkgs/development/python-modules/uranium/default.nix
++++ b/pkgs/development/python-modules/uranium/default.nix
+@@ -2,7 +2,7 @@
+ , pyqt5, numpy, scipy, shapely, libarcus, doxygen, gettext, pythonOlder }:
  
- stdenv.mkDerivation rec {
-   name = "curaengine-${version}";
+ buildPythonPackage rec {
 -  version = "4.0.0";
 +  version = "4.1.0";
+   pname = "uranium";
+   format = "other";
  
-   src = fetchFromGitHub {
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
      owner = "Ultimaker";
-     repo = "CuraEngine";
+     repo = "Uranium";
      rev = version;
--    sha256 = "0p4zcckrlrpyp5xdqgvp0phmawyh4cy8vipim9fvgsfcin4vhrv7";
-+    sha256 = "14zy9ir46vndsi4l8kapm6byw02fimm7ava2rfi0kvcckf5yq9w8";
+-    sha256 = "1dzn064np76q0xpypcwsa7k7arzihg79xw1pgcvdizk9kzc6rw3y";
++    sha256 = "0vjlir9rd3xdlb8icdcr51qjmnh8nny6ajycria9idccriaqficj";
    };
  
-   nativeBuildInputs = [ cmake ];
+   disabled = pythonOlder "3.5.0";
