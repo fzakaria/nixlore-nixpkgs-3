@@ -1,48 +1,48 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] bazel: run the tests on all supported platforms
-Date: Sat, 01 Jun 2019 01:49:59 +0000
-Message-ID: <62336.patch.5d238e45de84@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xe: platforms.linux -> platforms.all
+Date: Sat, 01 Jun 2019 01:50:00 +0000
+Message-ID: <62336.patch.7bae5c6392ba@nixpkgs.nixlore.dev>
 In-Reply-To: <62336@nixpkgs.nixlore.dev>
 References: <62336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62336/commits/5d238e45de842e8cc82467adb294e00e399cdbae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62336/commits/7bae5c6392ba3ed8eff64203db2a9db9ceb0c64c
 X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+xe is such a trivial package, it should build on every platform that
+supports a CC compiler.
 ---
- pkgs/development/tools/build-managers/bazel/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/system/xe/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 28a48dead080..aa007eb555e8 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -93,6 +93,8 @@ let
-   # Java toolchain used for the build and tests
-   javaToolchain = "@bazel_tools//tools/jdk:toolchain_host${buildJdkName}";
- 
-+  platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+
- in
+diff --git a/pkgs/tools/system/xe/default.nix b/pkgs/tools/system/xe/default.nix
+index 934aa6fc2793..519cae03c5a5 100644
+--- a/pkgs/tools/system/xe/default.nix
++++ b/pkgs/tools/system/xe/default.nix
+@@ -3,7 +3,7 @@
  stdenv.mkDerivation rec {
- 
-@@ -103,7 +105,7 @@ stdenv.mkDerivation rec {
-     description = "Build tool that builds code quickly and reliably";
-     license = licenses.asl20;
-     maintainers = [ maintainers.mboes ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    inherit platforms;
+   name = "xe-${version}";
+   version = "0.11";
+-  
++
+   src = fetchFromGitHub {
+     owner = "chneukirchen";
+     repo = "xe";
+@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
    };
  
-   # Additional tests that check bazel’s functionality. Execute
-@@ -115,6 +117,7 @@ stdenv.mkDerivation rec {
-     let
-       runLocal = name: attrs: script: runCommandCC name ({
-         preferLocalBuild = true;
-+        meta.platforms = platforms;
-       } // attrs) script;
- 
-       # bazel wants to extract itself into $install_dir/install every time it runs,
+   makeFlags = "PREFIX=$(out)";
+-  
++
+   meta = with lib; {
+     description = "Simple xargs and apply replacement";
+     homepage = https://github.com/chneukirchen/xe;
+     license = licenses.publicDomain;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ cstrahan ndowens ];
+   };
+ }
