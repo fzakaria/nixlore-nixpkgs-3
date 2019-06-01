@@ -1,85 +1,86 @@
-From: "David Meister" <thedavidmeister@gmail.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/86] patchwork: init at 3.11.4
-Date: Sat, 01 Jun 2019 15:52:33 +0000
-Message-ID: <62407.patch.dc146b11dbff@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/86] clickhouse: 18.16.1 -> 19.6.2.11
+Date: Sat, 01 Jun 2019 15:52:34 +0000
+Message-ID: <62407.patch.1f9f0f8d7a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/dc146b11dbff291381bd4685ecc01dab7ca0c2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/1f9f0f8d7a0b3b56abe7b9af207f1e9ab693e96e
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/ssb/patchwork/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/networking/ssb/patchwork/default.nix
+ pkgs/servers/clickhouse/default.nix | 18 +++++-------------
+ pkgs/top-level/all-packages.nix     |  3 ++-
+ 2 files changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-new file mode 100644
-index 000000000000..c8b8b5ef333c
---- /dev/null
-+++ b/pkgs/applications/networking/ssb/patchwork/default.nix
-@@ -0,0 +1,46 @@
-+{
-+ stdenv,
-+ appimage-run,
-+ fetchurl,
-+ runtimeShell,
-+ gsettings-desktop-schemas,
-+ gtk3,
-+ gobject-introspection,
-+ wrapGAppsHook,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  # latest version that runs without errors
-+  # https://github.com/ssbc/patchwork/issues/972
-+  version = "3.11.4";
-+  pname = "patchwork";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ssbc/patchwork/releases/download/v${version}/Patchwork-${version}-linux-x86_64.AppImage";
-+    sha256 = "1blsprpkvm0ws9b96gb36f0rbf8f5jgmw4x6dsb1kswr4ysf591s";
-+  };
-+
-+  nativeBuildInputs = [ wrapGAppsHook ];
-+  buildInputs = [ appimage-run gtk3 gsettings-desktop-schemas gobject-introspection ];
-+
-+  unpackPhase = ":";
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,share}
-+    cp $src $out/share/${pname}
-+    echo "#!${runtimeShell}" > $out/bin/${pname}
-+    echo "${appimage-run}/bin/appimage-run $out/share/${pname}" >> $out/bin/${pname}
-+    chmod +x $out/bin/${pname} $out/share/${pname}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A decentralized messaging and sharing app built on top of Secure Scuttlebutt (SSB).";
-+    longDescription = ''
-+      sea-slang for gossip - a scuttlebutt is basically a watercooler on a ship.
-+    '';
-+    homepage = https://www.scuttlebutt.nz/;
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ thedavidmeister ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 3272065efbef..61476a892d64 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -1,43 +1,35 @@
+ { stdenv, fetchFromGitHub, fetchpatch, cmake, libtool
+ , boost, capnproto, cctz, clang-unwrapped, double-conversion, gperftools, icu
+ , libcpuid, libxml2, lld, llvm, lz4 , mysql, openssl, poco, re2, rdkafka
+-, readline, sparsehash, unixODBC, zstd, ninja, jemalloc
++, readline, sparsehash, unixODBC, zstd, ninja, jemalloc, brotli, protobuf, xxHash
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "clickhouse-${version}";
+-  version = "18.16.1";
++  version = "19.6.2.11";
+ 
+   src = fetchFromGitHub {
+     owner  = "yandex";
+     repo   = "ClickHouse";
+     rev    = "v${version}-stable";
+-    sha256 = "02slllcan7w3ln4c9yvxc8w0h2vszd7n0wshbn4bra2hb6mrzyp8";
++    sha256 = "0bs38a8dm5x43klx4nc5dwkkxpab12lp2chyvc2y47c75j7rn5d7";
+   };
+ 
+   nativeBuildInputs = [ cmake libtool ninja ];
+   buildInputs = [
+     boost capnproto cctz clang-unwrapped double-conversion gperftools icu
+     libcpuid libxml2 lld llvm lz4 mysql.connector-c openssl poco re2 rdkafka
+-    readline sparsehash unixODBC zstd jemalloc
++    readline sparsehash unixODBC zstd jemalloc brotli protobuf xxHash
+   ];
+ 
+   cmakeFlags = [
+     "-DENABLE_TESTS=OFF"
+     "-DUNBUNDLED=ON"
+     "-DUSE_STATIC_LIBRARIES=OFF"
+-    "-DUSE_INTERNAL_SSL_LIBRARY=False"
+-  ];
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/yandex/ClickHouse/commit/afbcdf2f00a04e747c5279414cf4691f29bb5cc2.patch";
+-      sha256 = "17y891q0dp179w3jv32h74pbfwyzgnz4dxxwv73vzdwvys4i8c8z";
+-    })
+   ];
+ 
+   postPatch = ''
+-    patchShebangs copy_headers.sh
++    patchShebangs dbms/programs/clang/copy_headers.sh
+   '';
+ 
+   postInstall = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a08e913fcdf3..31be955ce51d 100644
+index 31be955ce51d..6ea55bf91737 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12955,6 +12955,8 @@ in
+@@ -14081,7 +14081,8 @@ in
+   clamsmtp = callPackage ../servers/mail/clamsmtp { };
  
-   lvtk = callPackage ../development/libraries/audio/lvtk { };
+   clickhouse = callPackage ../servers/clickhouse {
+-    inherit (llvmPackages_latest) clang-unwrapped lld llvm;
++    # clickhouse doesn't build on llvm8.
++    inherit (llvmPackages_7) clang-unwrapped lld llvm;
+   };
  
-+  patchwork = callPackage ../applications/networking/ssb/patchwork { };
-+
-   qradiolink = callPackage ../applications/radio/qradiolink { };
- 
-   qrupdate = callPackage ../development/libraries/qrupdate { };
+   couchdb = callPackage ../servers/http/couchdb {
