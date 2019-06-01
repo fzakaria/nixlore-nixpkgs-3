@@ -1,63 +1,31 @@
-From: "Markus Schneider" <mschneider@linkdot.org>
+From: "Free Potion" <42352817+freepotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/86] leftwm: enable service
-Date: Sat, 01 Jun 2019 15:51:40 +0000
-Message-ID: <62407.patch.a6cafdf72a38@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/86] maintainer-list.nix: email update
+Date: Sat, 01 Jun 2019 15:51:41 +0000
+Message-ID: <62407.patch.266b8c68a793@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/a6cafdf72a3898cf6f7d60f360c2c9db93a04028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/266b8c68a793ef3edd69a3f2d1167c4c961430a0
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/window-managers/default.nix  |  1 +
- .../services/x11/window-managers/leftwm.nix   | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/leftwm.nix
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index 06c59342b45a..2a1f22fa9a4c 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -19,6 +19,7 @@ in
-     ./herbstluftwm.nix
-     ./i3.nix
-     ./jwm.nix
-+    ./leftwm.nix
-     ./metacity.nix
-     ./mwm.nix
-     ./openbox.nix
-diff --git a/nixos/modules/services/x11/window-managers/leftwm.nix b/nixos/modules/services/x11/window-managers/leftwm.nix
-new file mode 100644
-index 000000000000..3ef40df95df2
---- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/leftwm.nix
-@@ -0,0 +1,25 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.xserver.windowManager.leftwm;
-+in
-+{
-+  ###### interface
-+  options = {
-+    services.xserver.windowManager.leftwm.enable = mkEnableOption "leftwm";
-+  };
-+
-+  ###### implementation
-+  config = mkIf cfg.enable {
-+    services.xserver.windowManager.session = singleton {
-+      name = "leftwm";
-+      start = ''
-+        ${pkgs.leftwm}/bin/leftwm &
-+        waitPID=$!
-+      '';
-+    };
-+    environment.systemPackages = [ pkgs.leftwm ];
-+  };
-+}
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4eca95cc5d3d..9c0cd8ad2fa6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1769,7 +1769,7 @@
+     name = "Frede Emil";
+   };
+   freepotion = {
+-    email = "freepotion@protonmail.com";
++    email = "free.potion@yandex.ru";
+     github = "freepotion";
+     name = "Free Potion";
+   };
