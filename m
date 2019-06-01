@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 2019-03-18 -> 2019-05-06
-Date: Sat, 01 Jun 2019 23:04:38 +0000
-Message-ID: <61308.merged.1559430278@nixpkgs.nixlore.dev>
-In-Reply-To: <61308@nixpkgs.nixlore.dev>
-References: <61308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infra-arcana: init at unstable-2019-04-22
+Date: Sat, 01 Jun 2019 23:29:13 +0000
+Message-ID: <61360.c497985403@nixpkgs.nixlore.dev>
+In-Reply-To: <61360@nixpkgs.nixlore.dev>
+References: <61360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61308
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61360#issuecomment-497985403
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07fdacf9f9811c78804ce782a25e448fbb0ad946.
+Not sure if that patch is going to go anywhere or not. I'll close this PR for now so it's not adding to the clutter, and re-open it if things start moving.
