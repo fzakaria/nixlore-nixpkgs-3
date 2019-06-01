@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssh: 7.9p1 -> 8.1p1
-Date: Fri, 31 May 2019 04:09:29 +0000
-Message-ID: <59806.c497568071@nixpkgs.nixlore.dev>
-In-Reply-To: <59806@nixpkgs.nixlore.dev>
-References: <59806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: allow setting custom local and host address
+Date: Sat, 01 Jun 2019 22:03:38 +0000
+Message-ID: <60029.c497980852@nixpkgs.nixlore.dev>
+In-Reply-To: <60029@nixpkgs.nixlore.dev>
+References: <60029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59806#issuecomment-497568071
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60029#issuecomment-497980852
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the good news is now I kinda maybe know enough doxygen to do this more quickly in the future ;).
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Oh, blargh, merge conflict? Gimme a few...
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/9
