@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hydra: 2019-03-18 -> 2019-05-06
-Date: Sat, 01 Jun 2019 22:03:38 +0000
-Message-ID: <61308.c497980854@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2019 23:04:38 +0000
+Message-ID: <61308.merged.1559430278@nixpkgs.nixlore.dev>
 In-Reply-To: <61308@nixpkgs.nixlore.dev>
 References: <61308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61308#issuecomment-497980854
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61308
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/9
+Merged into master as 07fdacf9f9811c78804ce782a25e448fbb0ad946.
