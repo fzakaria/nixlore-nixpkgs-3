@@ -1,39 +1,48 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/86] services.tahoe: Use `networking.hostName`.
-Date: Sat, 01 Jun 2019 15:51:48 +0000
-Message-ID: <62407.patch.8cca466a016f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/86] services.tahoe: Use 1.13-compatible invocations.
+Date: Sat, 01 Jun 2019 15:51:49 +0000
+Message-ID: <62407.patch.1f668df7dc6b@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/8cca466a016f282b4984441422cc82babb4149f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/1f668df7dc6bee58ad6847b851a06b28d0c1d270
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously we used nothing, leading to #25273.
-
-Big thanks to @t184256 for developing and testing this fix.
-
-Fixes #25273.
 ---
- nixos/modules/services/network-filesystems/tahoe.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/services/network-filesystems/tahoe.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/network-filesystems/tahoe.nix b/nixos/modules/services/network-filesystems/tahoe.nix
-index 534862a3c9e4..e7b048a6741c 100644
+index e7b048a6741c..7d75eb286106 100644
 --- a/nixos/modules/services/network-filesystems/tahoe.nix
 +++ b/nixos/modules/services/network-filesystems/tahoe.nix
-@@ -243,7 +243,10 @@ in
+@@ -234,10 +234,10 @@ in
+               Type = "simple";
+               PIDFile = pidfile;
+               # Believe it or not, Tahoe is very brittle about the order of
+-              # arguments to $(tahoe start). The node directory must come first,
++              # arguments to $(tahoe run). The node directory must come first,
+               # and arguments which alter Twisted's behavior come afterwards.
+               ExecStart = ''
+-                ${settings.package}/bin/tahoe start ${lib.escapeShellArg nodedir} -n -l- --pidfile=${lib.escapeShellArg pidfile}
++                ${settings.package}/bin/tahoe run ${lib.escapeShellArg nodedir} --pidfile=${lib.escapeShellArg pidfile}
+               '';
+             };
              preStart = ''
-               if [ ! -d ${lib.escapeShellArg nodedir} ]; then
-                 mkdir -p /var/db/tahoe-lafs
--                tahoe create-introducer ${lib.escapeShellArg nodedir}
-+                # See https://github.com/NixOS/nixpkgs/issues/25273
-+                tahoe create-introducer \
-+                  --hostname="${config.networking.hostName}" \
-+                  ${lib.escapeShellArg nodedir}
-               fi
- 
-               # Tahoe has created a predefined tahoe.cfg which we must now
+@@ -337,10 +337,10 @@ in
+               Type = "simple";
+               PIDFile = pidfile;
+               # Believe it or not, Tahoe is very brittle about the order of
+-              # arguments to $(tahoe start). The node directory must come first,
++              # arguments to $(tahoe run). The node directory must come first,
+               # and arguments which alter Twisted's behavior come afterwards.
+               ExecStart = ''
+-                ${settings.package}/bin/tahoe start ${lib.escapeShellArg nodedir} -n -l- --pidfile=${lib.escapeShellArg pidfile}
++                ${settings.package}/bin/tahoe run ${lib.escapeShellArg nodedir} --pidfile=${lib.escapeShellArg pidfile}
+               '';
+             };
+             preStart = ''
