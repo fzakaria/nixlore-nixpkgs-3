@@ -1,15 +1,21 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: 0.0.20190406 -> 0.0.20190531 and Change peers without tearing down the interface, handle DNS failures better
-Date: Sat, 01 Jun 2019 11:43:58 +0000
-Message-ID: <62325.c497937785@nixpkgs.nixlore.dev>
-In-Reply-To: <62325@nixpkgs.nixlore.dev>
-References: <62325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pulseaudio: Set speex-float-5 as default resample-method
+Date: Sat, 01 Jun 2019 12:00:06 +0000
+Message-ID: <62315.r244584159@nixpkgs.nixlore.dev>
+In-Reply-To: <62315@nixpkgs.nixlore.dev>
+References: <62315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62325#issuecomment-497937785
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62315#pullrequestreview-244584159
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry guys, you might want to bump again to 0.0.20190601. 0531 has some issues on Intel Atom.
+Approved.
+
+Agree with @worldofpeace. Thanks for the links!
+
+Since we support running NixOS on low-end ARM hardware, I suggest we mention this change in the release notes though.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
