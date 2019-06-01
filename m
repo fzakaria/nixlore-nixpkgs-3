@@ -1,54 +1,64 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/86] wtf: 0.4.0 -> 0.10.3 (#62084)
-Date: Sat, 01 Jun 2019 15:52:28 +0000
-Message-ID: <62407.patch.2a3d3269ba1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/86] ytcc: init at 1.8.1
+Date: Sat, 01 Jun 2019 15:52:29 +0000
+Message-ID: <62407.patch.cdfe74187741@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/2a3d3269ba1d862f7466a601e0449a95c6b260d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/cdfe74187741b37ab451cc1b6d3076d9057c10ed
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/wtf/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/tools/networking/ytcc/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/ytcc/default.nix
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index a01cef9227bf..78ae194f32df 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -1,21 +1,21 @@
--{ buildGoPackage
-+{ buildGoModule
- , fetchFromGitHub
- , lib
- }:
- 
--buildGoPackage rec {
--  name = "wtf-${version}";
--  version = "0.4.0";
--
--  goPackagePath = "github.com/senorprogrammer/wtf";
-+buildGoModule rec {
-+  pname = "wtf";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
--    owner = "senorprogrammer";
--    repo = "wtf";
--    rev = "${version}";
--    sha256 = "1vgjqmw27baiq9brmnafic3w3hw11p5qc6ahbdxi5n5n4bx7j6vn";
-+    owner = "wtfutil";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0ffpydxlc2c9rpr6rnlqk3ca8xc4hjl2107wzcxzx9id1hw8fb40";
-   };
- 
-+  modSha256 = "0as736nnx7ci4w9gdp27g55g6dny9bh1fryz3g89gxm2sa2nlb9l";
+diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
+new file mode 100644
+index 000000000000..137a9216df00
+--- /dev/null
++++ b/pkgs/tools/networking/ytcc/default.nix
+@@ -0,0 +1,25 @@
++{ lib, python3Packages, fetchFromGitHub, gettext }:
 +
-   buildFlagsArray = [ "-ldflags=" "-X main.version=${version}" ];
++python3Packages.buildPythonApplication rec {
++  pname = "ytcc";
++  version = "1.8.1";
++
++  src = fetchFromGitHub {
++    owner = "woefe";
++    repo = "ytcc";
++    rev = "v${version}";
++    sha256 = "080p145j5pg8db88kb0y3x1pfc3v4aj3w68pdihlmi68dhjdr7i7";
++  };
++
++  doCheck = false; # try to access /homeless-shelter
++  propagatedBuildInputs = with python3Packages; [ feedparser lxml sqlalchemy youtube-dl ];
++
++  nativeBuildInputs = [ gettext ];
++
++  meta = {
++    description = "Command Line tool to keep track of your favourite YouTube channels without signing up for a Google account";
++    homepage = "https://github.com/woefe/ytcc";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ marius851000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6dcede063b8a..a08e913fcdf3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21121,6 +21121,8 @@ in
  
-   meta = with lib; {
+   youtube-viewer = perlPackages.WWWYoutubeViewer;
+ 
++  ytcc = callPackage ../tools/networking/ytcc { };
++
+   zam-plugins = callPackage ../applications/audio/zam-plugins { };
+ 
+   zanshin = libsForQt5.callPackage ../applications/office/zanshin {
