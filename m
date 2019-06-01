@@ -1,40 +1,46 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wireguard-tools, wireguard-go: add update scripts, wireguard-go: 0.0.20181222 -> 0.0.20190517
-Date: Sat, 01 Jun 2019 20:52:49 +0000
-Message-ID: <62432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wireguard-tools: add updateScript
+Date: Sat, 01 Jun 2019 20:52:50 +0000
+Message-ID: <62432.patch.f3ce2151db0d@nixpkgs.nixlore.dev>
+In-Reply-To: <62432@nixpkgs.nixlore.dev>
+References: <62432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62432/commits/f3ce2151db0d005bea0f1c9c6673cad5443d2b75
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds updateScripts for both wireguard-tools and wireguard-go. As the kernel uses the src from wireguard-tools, this also applies to wireguard kernel modules.
-
-I verified both scripts by updating to the latest version. `wireguard-tools` was already up to date, so I manually reverted the bump. `wireguard-go` was outdated, so I added a commit that updates the package.
-
-I didn't build wireguard-go, will let @GrahamcOfBorg handle that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/wireguard-tools/default.nix | 2 ++
+ pkgs/tools/networking/wireguard-tools/update.sh   | 7 +++++++
+ 2 files changed, 9 insertions(+)
+ create mode 100755 pkgs/tools/networking/wireguard-tools/update.sh
 
-cc @zx2c4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62432
-base-commit: e2fc9ea2aa53b506155179788575f3861ce1524e
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index 4b4ecb669503..eef34c53f192 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with stdenv.lib; {
+     description = "Tools for the WireGuard secure network tunnel";
+     downloadPage = https://git.zx2c4.com/WireGuard/refs/;
+diff --git a/pkgs/tools/networking/wireguard-tools/update.sh b/pkgs/tools/networking/wireguard-tools/update.sh
+new file mode 100755
+index 000000000000..e549228e8f1f
+--- /dev/null
++++ b/pkgs/tools/networking/wireguard-tools/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused common-updater-scripts
++
++set -eu -o pipefail
++
++version="$(curl -sL https://build.wireguard.com/distros.txt | sed -n 's/^upstream\tkmodtools\t\([^\t]\+\)\t.*/\1/p')"
++update-source-version wireguard-tools "$version"
