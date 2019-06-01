@@ -1,27 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flexget: fix build
-Date: Sat, 01 Jun 2019 16:01:10 +0000
-Message-ID: <62258.rc289610242@nixpkgs.nixlore.dev>
-In-Reply-To: <62258.patch.c86f50122ff3@nixpkgs.nixlore.dev>
-References: <62258@nixpkgs.nixlore.dev> <62258.patch.c86f50122ff3@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2019 16:02:52 +0000
+Message-ID: <62258.r244592484@nixpkgs.nixlore.dev>
+In-Reply-To: <62258@nixpkgs.nixlore.dev>
+References: <62258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62258#discussion_r289610242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62258#pullrequestreview-244592484
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zxcvbn/default.nix b/pkgs/development/python-modules/zxcvbn/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "4.4.28";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "151bd816817e645e9064c354b13544f85137ea3320ca3be1fb6873ea75ef7dc1";
-> +  };
-> +
-> +  # No tests in archive
+Approved.
 
-Why not have tests from github like before?
+Fixes build :+1:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
