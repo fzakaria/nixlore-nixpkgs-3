@@ -1,21 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruteforce-luks: 1.3.1 -> 1.3.2
-Date: Sat, 01 Jun 2019 08:06:54 +0000
-Message-ID: <62364.r244578132@nixpkgs.nixlore.dev>
-In-Reply-To: <62364@nixpkgs.nixlore.dev>
-References: <62364@nixpkgs.nixlore.dev>
+Subject: Re: openssh: Consider using Apple's source release on darwin
+Date: Sat, 01 Jun 2019 08:10:04 +0000
+Message-ID: <62353.c497924041@nixpkgs.nixlore.dev>
+In-Reply-To: <62353@nixpkgs.nixlore.dev>
+References: <62353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62364#pullrequestreview-244578132
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62353#issuecomment-497924041
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think such features should be done via `--with-proprietrary-apple-extension-use-keychain` or something that will immediately crash when run on Linux. Or, more in general to make it statically decidable that code is not cross-platform.
 
-- [X] reviewed the diff and commit messages
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+Unmodified, I am against this feature request.
