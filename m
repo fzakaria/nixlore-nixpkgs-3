@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting `nix.maxJobs` to "auto" fails with "cannot compare a string with an integer"
-Date: Mon, 27 May 2019 21:28:05 +0000
-Message-ID: <50623.closed.1558992485@nixpkgs.nixlore.dev>
-In-Reply-To: <50623@nixpkgs.nixlore.dev>
-References: <50623@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ulauncher
+Date: Sat, 01 Jun 2019 18:02:10 +0000
+Message-ID: <51049.closed.1559412130@nixpkgs.nixlore.dev>
+In-Reply-To: <51049@nixpkgs.nixlore.dev>
+References: <51049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50623
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51049
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
