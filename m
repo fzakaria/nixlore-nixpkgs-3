@@ -1,62 +1,41 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/86] l-smash: init at 2.4.15
-Date: Sat, 01 Jun 2019 15:51:50 +0000
-Message-ID: <62407.patch.71d8a7c2b364@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/86] androidStudioPackages.{dev,canary}: 3.5.0.14 -> 3.6.0.1
+Date: Sat, 01 Jun 2019 15:51:51 +0000
+Message-ID: <62407.patch.e333748e45a2@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/71d8a7c2b364c0d3c85516e107a5cf58333687c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/e333748e45a2708c71aed2bb9e5040db4d3bbb9f
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/l-smash/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/l-smash/default.nix
+ pkgs/applications/editors/android-studio/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/l-smash/default.nix b/pkgs/development/libraries/l-smash/default.nix
-new file mode 100644
-index 000000000000..374d9c398eff
---- /dev/null
-+++ b/pkgs/development/libraries/l-smash/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, which }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "l-smash";
-+  version = "2.14.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "l-smash";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0rcq9727im6kd8da8b7kzzbzxdldvmh5nsljj9pvr4m3lj484b02";
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index af5adca20ed8..880b5443f8bf 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -12,12 +12,16 @@ let
+     build = "183.5522156";
+     sha256Hash = "0y4l9d1yrvv1csx6vl4jnqgqy96y44rl6p8hcxrnbvrg61iqnj30";
+   };
+-  betaVersion = latestVersion;
+-  latestVersion = { # canary & dev
++  betaVersion = {
+     version = "3.5.0.14"; # "Android Studio 3.5 Beta 2"
+     build = "191.5549111";
+     sha256Hash = "1zy2x0m1nsx3yy64cp1jvgb9aqkribwm64mv50g9355sdz7qjhcf";
+   };
++  latestVersion = { # canary & dev
++    version = "3.6.0.1"; # "Android Studio 3.6 Canary 1"
++    build = "191.5595896";
++    sha256Hash = "1nd0xmq1aplznxbsnmzgszbblj6vdyhir708mks5ss6achn21xxc";
 +  };
-+
-+  nativeBuildInputs = [ which ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://l-smash.github.io/l-smash/;
-+    description = "MP4 container utilities";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ tadeokondrak ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ce36d040733..df5b8b66cce0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11031,6 +11031,8 @@ in
-   libkrb5 = krb5.override { type = "lib"; };
-   kerberos = libkrb5; # TODO: move to aliases.nix
+ in rec {
+   # Attributes are named by their corresponding release channels
  
-+  l-smash = callPackage ../development/libraries/l-smash { };
-+
-   languageMachines = recurseIntoAttrs (import ../development/libraries/languagemachines/packages.nix { inherit callPackage; });
- 
-   lasem = callPackage ../development/libraries/lasem { };
