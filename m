@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wireguard-tools, wireguard-go: add update scripts, wireguard-go: 0.0.20181222 -> 0.0.20190517
-Date: Sat, 01 Jun 2019 20:57:56 +0000
-Message-ID: <62432.rc289618183@nixpkgs.nixlore.dev>
-In-Reply-To: <62432.rc289618118@nixpkgs.nixlore.dev>
-References: <62432@nixpkgs.nixlore.dev> <62432.rc289618118@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2019 21:00:23 +0000
+Message-ID: <62432.rc289618239@nixpkgs.nixlore.dev>
+In-Reply-To: <62432.rc289618120@nixpkgs.nixlore.dev>
+References: <62432@nixpkgs.nixlore.dev> <62432.rc289618120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62432#discussion_r289618183
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62432#discussion_r289618239
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/deps.nix b/pkgs/tools/networking/wireguard-go/deps.nix
-> @@ -1,30 +1,57 @@
->  # file generated from go.mod using vgo2nix (https://github.com/adisbladis/vgo2nix)
->  [
-> +  {
-> +    goPackagePath = "github.com/Microsoft/go-winio";
-> +    fetch = {
-> +      type = "git";
-> +      url = "https://github.com/Microsoft/go-winio";
+> diff --git a/pkgs/tools/networking/wireguard-go/update.sh b/pkgs/tools/networking/wireguard-go/update.sh
+> @@ -0,0 +1,15 @@
+> [...]
+> +set -eu -o pipefail
+> +
+> +readonly BASEDIR="$(dirname $(readlink -f $0))"
+> +
+> +version="$(curl -sL https://build.wireguard.com/distros.txt | sed -n 's/^upstream\tgo\t\([^\t]\+\)\t.*/\1/p')"
+> +update-source-version wireguard-go "$version"
+> +
+> +vgo2nix -dir $(nix-build -A wireguard-go.src) -outfile $PWD/pkgs/tools/networking/wireguard-go/deps.nix
 
-Could you open an issue at https://github.com/adisbladis/vgo2nix for that?
-
-I lack the go skills to investigate this further.
+Currently, this is undefined, see https://github.com/NixOS/nixpkgs/issues/61935, using `git rev-parse --show-toplevel` is probably more safe bet.
