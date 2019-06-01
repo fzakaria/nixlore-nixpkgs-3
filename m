@@ -1,40 +1,59 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.uranium: 4.0.0 -> 4.1.0
-Date: Sat, 01 Jun 2019 09:22:50 +0000
-Message-ID: <62374.patch.6f46f1b615a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cura: 4.0.0 -> 4.1.0
+Date: Sat, 01 Jun 2019 09:22:51 +0000
+Message-ID: <62374.patch.b3a60dc3c1e2@nixpkgs.nixlore.dev>
 In-Reply-To: <62374@nixpkgs.nixlore.dev>
 References: <62374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62374/commits/6f46f1b615a9b9ee6ecc5e5668f4e253031085c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62374/commits/b3a60dc3c1e250ac27b4443cd2c86f6da706bdc5
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uranium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/cura/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
-index b4081870fbe6..6365846bd263 100644
---- a/pkgs/development/python-modules/uranium/default.nix
-+++ b/pkgs/development/python-modules/uranium/default.nix
-@@ -2,7 +2,7 @@
- , pyqt5, numpy, scipy, shapely, libarcus, doxygen, gettext, pythonOlder }:
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+index d570a2570d1c..958b0d4844bb 100644
+--- a/pkgs/applications/misc/cura/default.nix
++++ b/pkgs/applications/misc/cura/default.nix
+@@ -2,20 +2,20 @@
  
- buildPythonPackage rec {
+ mkDerivation rec {
+   name = "cura-${version}";
 -  version = "4.0.0";
 +  version = "4.1.0";
-   pname = "uranium";
-   format = "other";
  
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Ultimaker";
-     repo = "Uranium";
+     repo = "Cura";
      rev = version;
--    sha256 = "1dzn064np76q0xpypcwsa7k7arzihg79xw1pgcvdizk9kzc6rw3y";
-+    sha256 = "0vjlir9rd3xdlb8icdcr51qjmnh8nny6ajycria9idccriaqficj";
+-    sha256 = "18pxlmrw8m2mir177f0j9bma7rk29vam91gd86c0d458nw21q2qf";
++    sha256 = "1mfpnjrh3splpkadgml3v71k939g56zb9hbmzghwfjwlrf8valmz";
    };
  
-   disabled = pythonOlder "3.5.0";
+   materials = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "fdm_materials";
+     rev = version;
+-    sha256 = "0g2dkph0ll7d9109n17vmfwb4fpc8lhyb1z1q68j8vblyvg08d12";
++    sha256 = "0yp2162msxfwpixzvassn23p7r3swjpwk4nhsjka5w6fm8pv0wpl";
+   };
+ 
+   buildInputs = [ qtbase qtquickcontrols2 qtgraphicaleffects ];
+@@ -27,12 +27,6 @@ mkDerivation rec {
+   cmakeFlags = [
+     "-DURANIUM_DIR=${python3.pkgs.uranium.src}"
+     "-DCURA_VERSION=${version}"
+-
+-    # see https://github.com/Ultimaker/Cura/issues/5142
+-    "-DCURA_SDK_VERSION=6.0.0"
+-
+-    # remove after 4.0.0, see https://github.com/void-linux/void-packages/pull/9880#issuecomment-475453025
+-    "-DCURA_CLOUD_API_VERSION=1"
+   ];
+ 
+   postPatch = ''
