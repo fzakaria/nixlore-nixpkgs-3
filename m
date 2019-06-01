@@ -1,38 +1,38 @@
 From: =?utf-8?q?Marcial_Gai=C3=9Fert?= <gaisseml@studi.informatik.uni-stuttgart.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/86] maintainers: add marzipankaiser
-Date: Sat, 01 Jun 2019 15:52:03 +0000
-Message-ID: <62407.patch.64a1f3aaad75@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/86] pythonPackages.setproctitle: 1.1.9 -> 1.1.10
+Date: Sat, 01 Jun 2019 15:52:04 +0000
+Message-ID: <62407.patch.fa91dfd84176@nixpkgs.nixlore.dev>
 In-Reply-To: <62407@nixpkgs.nixlore.dev>
 References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/64a1f3aaad7573667c0ff35d1674eefe035d55ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407/commits/fa91dfd841768c3f6cceec4a415bb78203ea7afd
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/setproctitle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9c0cd8ad2fa6..6e6e04da0fb5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3041,6 +3041,15 @@
-     github = "martingms";
-     name = "Martin Gammelsæter";
+diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
+index 3aea75e3de82..e45638edd101 100644
+--- a/pkgs/development/python-modules/setproctitle/default.nix
++++ b/pkgs/development/python-modules/setproctitle/default.nix
+@@ -4,12 +4,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "python-setproctitle";
+-  version = "1.1.9";
++  pname = "setproctitle";
++  version = "1.1.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1mqadassxcm0m9r1l02m5vr4bbandn48xz8gifvxmb4wiz8i8d0w";
++    sha256 = "6283b7a58477dd8478fbb9e76defb37968ee4ba47b05ec1c053cb39638bd7398";
    };
-+  marzipankaiser = {
-+    email = "nixos@gaisseml.de";
-+    github = "marzipankaiser";
-+    name = "Marcial Gaißert";
-+    keys = [{
-+      longkeyid = "rsa2048/0xB629036BE399EEE9";
-+      fingerprint = "B573 5118 0375 A872 FBBF  7770 B629 036B E399 EEE9";
-+    }];
-+  };
-   matejc = {
-     email = "cotman.matej@gmail.com";
-     github = "matejc";
+ 
+   meta = with stdenv.lib; {
