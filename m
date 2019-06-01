@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cimg: 2.5.7 -> 2.6.4
-Date: Sat, 01 Jun 2019 16:13:55 +0000
-Message-ID: <62376.c497957348@nixpkgs.nixlore.dev>
-In-Reply-To: <62376@nixpkgs.nixlore.dev>
-References: <62376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-telegram: 0.5.1 -> 0.5.2
+Date: Sat, 01 Jun 2019 16:20:11 +0000
+Message-ID: <62405.merged.1559406011@nixpkgs.nixlore.dev>
+In-Reply-To: <62405@nixpkgs.nixlore.dev>
+References: <62405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62376#issuecomment-497957348
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62405
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build phash wxcam
+Merged into master as 4a5d203f2923e1c681a4d61b4128366d81827db0.
