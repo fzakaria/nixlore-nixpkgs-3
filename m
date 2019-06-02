@@ -1,22 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Sun, 02 Jun 2019 21:03:21 +0000
-Message-ID: <62153.c498065298@nixpkgs.nixlore.dev>
-In-Reply-To: <62153@nixpkgs.nixlore.dev>
-References: <62153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] maintainers/scripts/update.nix: various fixes
+Date: Sun, 02 Jun 2019 21:15:18 +0000
+Message-ID: <62478.r244642710@nixpkgs.nixlore.dev>
+In-Reply-To: <62478@nixpkgs.nixlore.dev>
+References: <62478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#issuecomment-498065298
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62478#pullrequestreview-244642710
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I updated the PR to include most of the suggested changes. I'd like to wait for feedback on the renaming of the two options before adding these changes.
-> Also rebased on staging.
+Approved.
 
-The renaming of the options were essentially nitpicks and didn't really need a response.
-This looks good to me :+1: thank you for being so responsive to our requests.
+This all looks pretty good to me.
 
-Lastly, it's always a good idea to actually test the service. And specifically `extraServiceFiles`.
-I'll try to perform this today in a NixOS vm.
+Reviewed-by: lilyball <lilyball@users.noreply.github.com>
