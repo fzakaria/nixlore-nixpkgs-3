@@ -1,54 +1,31 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.gprof2dot: enable tests
-Date: Sun, 02 Jun 2019 23:13:17 +0000
-Message-ID: <62544.patch.f24efd30fad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.gprof2dot: remove linux platform restriction
+Date: Sun, 02 Jun 2019 23:13:18 +0000
+Message-ID: <62544.patch.3c79c31280d0@nixpkgs.nixlore.dev>
 In-Reply-To: <62544@nixpkgs.nixlore.dev>
 References: <62544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62544/commits/f24efd30fad6b4fbf5b80e61b9f576bc64758214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62544/commits/3c79c31280d08357cf27c5d6c245a5cf242c8c8b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+appears to work on darwin
 ---
- pkgs/development/python-modules/gprof2dot/default.nix | 5 ++++-
- pkgs/top-level/python-packages.nix                    | 4 +++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gprof2dot/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/gprof2dot/default.nix b/pkgs/development/python-modules/gprof2dot/default.nix
-index ed48842496c0..9f15ddb4f42f 100644
+index 9f15ddb4f42f..48abf5058dfe 100644
 --- a/pkgs/development/python-modules/gprof2dot/default.nix
 +++ b/pkgs/development/python-modules/gprof2dot/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildPythonApplication }:
-+{ lib, fetchFromGitHub, buildPythonApplication, python, graphviz }:
- 
- buildPythonApplication {
-   name = "gprof2dot-2017-09-19";
-@@ -10,6 +10,9 @@ buildPythonApplication {
-     sha256 = "1b5wvjv5ykbhz7aix7l3y7mg1hxi0vgak4a49gr92sdlz8blj51v";
-   };
- 
-+  checkInputs = [ graphviz ];
-+  checkPhase = "${python.interpreter} tests/test.py";
-+
-   meta = with lib; {
+@@ -17,7 +17,6 @@ buildPythonApplication {
      homepage = https://github.com/jrfonseca/gprof2dot;
      description = "Python script to convert the output from many profilers into a dot graph";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2df56150e16b..0d2490878d29 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -445,7 +445,9 @@ in {
- 
-   grandalf = callPackage ../development/python-modules/grandalf { };
- 
--  gprof2dot = callPackage ../development/python-modules/gprof2dot { };
-+  gprof2dot = callPackage ../development/python-modules/gprof2dot {
-+    inherit (pkgs) graphviz;
-+  };
- 
-   gsd = callPackage ../development/python-modules/gsd { };
- 
+     license = licenses.lgpl3Plus;
+-    platforms = platforms.linux;
+     maintainers = [ maintainers.pmiddend ];
+   };
+ }
