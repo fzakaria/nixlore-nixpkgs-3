@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fixed derivation build error for jre on aarch64
-Date: Sun, 02 Jun 2019 08:31:51 +0000
-Message-ID: <62148.c498010759@nixpkgs.nixlore.dev>
-In-Reply-To: <62148@nixpkgs.nixlore.dev>
-References: <62148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnat: init at 9
+Date: Sun, 02 Jun 2019 08:36:22 +0000
+Message-ID: <62314.c498011090@nixpkgs.nixlore.dev>
+In-Reply-To: <62314@nixpkgs.nixlore.dev>
+References: <62314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62148#issuecomment-498010759
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314#issuecomment-498011090
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@netixx the patches are merged into the stable branch. Could you try it and close the issue if it works?
+`NIX_CC` still pointed to `stdenv` though.
