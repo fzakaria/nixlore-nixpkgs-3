@@ -1,41 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] common-updater-scripts: simplify fetchgit fix
-Date: Sun, 02 Jun 2019 06:22:20 +0000
-Message-ID: <62478.patch.5751988b556e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] gnome3.updateScript: clean up PATH
+Date: Sun, 02 Jun 2019 06:22:21 +0000
+Message-ID: <62478.patch.9f6a9ce3689a@nixpkgs.nixlore.dev>
 In-Reply-To: <62478@nixpkgs.nixlore.dev>
 References: <62478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62478/commits/5751988b556ef354b3689e82406ddc9df8d39547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62478/commits/9f6a9ce3689a1bbaf271f31b93bd595fc8185187
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to try evaluate the URL twice as introduced in the original fix
-https://github.com/NixOS/nixpkgs/commit/cce486838b6c52dedfec1c93f60ebadb72c48431
+grep was not actually properly included by common-updater-scripts before
+01050586980a81e525428eb9e571a8b040f96b26 but I am not sure why would we ever
+need to add coreutils to PATH.
 ---
- pkgs/common-updater/scripts/update-source-version | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/desktops/gnome-3/update.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
-index e1eece1fbf40..591ffa6ca5ba 100755
---- a/pkgs/common-updater/scripts/update-source-version
-+++ b/pkgs/common-updater/scripts/update-source-version
-@@ -86,14 +86,10 @@ if [ $(grep -c "$oldHash" "$nixFile") != 1 ]; then
-     die "Couldn't locate old source hash '$oldHash' (or it appeared more than once) in '$nixFile'!"
- fi
+diff --git a/pkgs/desktops/gnome-3/update.nix b/pkgs/desktops/gnome-3/update.nix
+index 2ee72d46993d..f42b67239505 100644
+--- a/pkgs/desktops/gnome-3/update.nix
++++ b/pkgs/desktops/gnome-3/update.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, writeScript, python3, common-updater-scripts, coreutils, gnugrep, gnused }:
++{ stdenv, lib, writeScript, python3, common-updater-scripts }:
+ { packageName, attrPath ? packageName, versionPolicy ? "odd-unstable" }:
  
--oldUrl=$(nix-instantiate $systemArg --eval -E "with import ./. {}; builtins.elemAt $attr.src.drvAttrs.urls 0" | tr -d '"')
-+oldUrl=$(nix-instantiate $systemArg --eval -E "with import ./. {}; builtins.elemAt ($attr.src.drvAttrs.urls or [ $attr.src.url ]) 0" | tr -d '"')
- 
- if [ -z "$oldUrl" ]; then
--    oldUrl=$(nix-instantiate $systemArg --eval -E "with import ./. {}; $attr.src.url" | tr -d '"')
--
--    if [ -z "$oldUrl" ]; then
--      die "Couldn't evaluate source url from '$attr.src'!"
--    fi
-+    die "Couldn't evaluate source url from '$attr.src'!"
- fi
- 
- drvName=$(nix-instantiate $systemArg --eval -E "with import ./. {}; (builtins.parseDrvName $attr.name).name" | tr -d '"')
+ let
+@@ -9,7 +9,7 @@ let
+     package_name="$1"
+     attr_path="$2"
+     version_policy="$3"
+-    PATH=${lib.makeBinPath [ common-updater-scripts coreutils gnugrep gnused python ]}
++    PATH=${lib.makeBinPath [ common-updater-scripts python ]}
+     latest_tag=$(python "${./find-latest-version.py}" "$package_name" "$version_policy" "stable")
+     update-source-version "$attr_path" "$latest_tag"
+   '';
