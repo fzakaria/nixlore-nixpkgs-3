@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: updateScript: always pass in meta.position as first argument
-Date: Sun, 02 Jun 2019 07:27:46 +0000
-Message-ID: <50984.c498006747@nixpkgs.nixlore.dev>
-In-Reply-To: <50984@nixpkgs.nixlore.dev>
-References: <50984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] harfbuzzFull: fix CoreText support
+Date: Sun, 02 Jun 2019 19:17:49 +0000
+Message-ID: <50608.closed.1559503069@nixpkgs.nixlore.dev>
+In-Reply-To: <50608@nixpkgs.nixlore.dev>
+References: <50608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50984#issuecomment-498006747
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50608
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might implement it using `features` from https://github.com/NixOS/nixpkgs/pull/59372
+Closed without merging.
