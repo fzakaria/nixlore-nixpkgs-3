@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: cargo-vendor upgrade broke cargoSha256 hashes
-Date: Sat, 01 Jun 2019 15:43:33 +0000
-Message-ID: <60668.c497954931@nixpkgs.nixlore.dev>
-In-Reply-To: <60668@nixpkgs.nixlore.dev>
-References: <60668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Flume module
+Date: Sun, 02 Jun 2019 00:24:47 +0000
+Message-ID: <60680.rc289622293@nixpkgs.nixlore.dev>
+In-Reply-To: <60680.patch.5d8013c60764@nixpkgs.nixlore.dev>
+References: <60680@nixpkgs.nixlore.dev> <60680.patch.5d8013c60764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60668#issuecomment-497954931
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60680#discussion_r289622293
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I misunderstood and this hasn’t made its was into a release branch yet, so we’re almost done here.
+> diff --git a/nixos/modules/services/misc/apache-flume.nix b/nixos/modules/services/misc/apache-flume.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +  flumeEnvSh = pkgs.writeTextDir "flume-env.sh" cfg.flumeEnvSh;
+> +  flumeConf = pkgs.writeText "flume.conf" cfg.flumeConf;
+> +  logConfig = pkgs.writeText "log4j.properties" cfg.log4jProperties;
+> +
+> +in {
+> +
+> +  options.services.apache-flume = {
+> +    enable = mkOption {
 
-Somebody just needs to add the release note for 19.09.
+There's `mkEnableOption` for that.
