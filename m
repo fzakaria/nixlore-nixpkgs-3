@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] limesurvey: 2.05_plus_141210 -> 3.17.1+190408, init module
-Date: Sun, 02 Jun 2019 14:10:58 +0000
-Message-ID: <57752.c498034771@nixpkgs.nixlore.dev>
-In-Reply-To: <57752@nixpkgs.nixlore.dev>
-References: <57752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lynx: enable default-colors
+Date: Sun, 02 Jun 2019 19:16:55 +0000
+Message-ID: <57803.merged.1559503015@nixpkgs.nixlore.dev>
+In-Reply-To: <57803@nixpkgs.nixlore.dev>
+References: <57803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57752#issuecomment-498034771
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57803
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivan Thanks for catching. Looks like a merge conflict gone wrong. Fixing now.
+Merged into master as 45f4cc1957438e070c50cf2f5481dbbea7ce1b2c.
