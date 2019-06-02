@@ -1,15 +1,34 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnat: init at 9
-Date: Sun, 02 Jun 2019 08:53:33 +0000
-Message-ID: <62314.c498012383@nixpkgs.nixlore.dev>
-In-Reply-To: <62314@nixpkgs.nixlore.dev>
-References: <62314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pybind11: Fix build
+Date: Sun, 02 Jun 2019 08:59:58 +0000
+Message-ID: <62488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314#issuecomment-498012383
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62488
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By placing `gnatboot` in front of the `PATH` in the `preConfigure` phase, we get a lot further.
+###### Motivation for this change
+Fix the pybind11 build.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62488
+base-commit: 7254994411f77d3f37b7790a43e0d09749e2c825
