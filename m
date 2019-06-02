@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.18.0 -> 1.18.1
-Date: Sun, 02 Jun 2019 22:24:49 +0000
-Message-ID: <62484.c498070463@nixpkgs.nixlore.dev>
-In-Reply-To: <62484@nixpkgs.nixlore.dev>
-References: <62484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.applicationinsights: init at 0.11.9
+Date: Sun, 02 Jun 2019 22:30:24 +0000
+Message-ID: <62163.merged.1559514624@nixpkgs.nixlore.dev>
+In-Reply-To: <62163@nixpkgs.nixlore.dev>
+References: <62163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62484#issuecomment-498070463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62163
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this stable https://gitlab.freedesktop.org/NetworkManager/NetworkManager/tags/1.18.1-dev ?
+Merged into master as 40b40f3c6af1dbb0a9545cd94d8f6cc8eb599d99.
