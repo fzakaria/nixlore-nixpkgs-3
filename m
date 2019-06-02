@@ -1,13 +1,13 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pam: safe defaults for pam_ssh_agent_auth
-Date: Sun, 02 Jun 2019 17:54:16 +0000
-Message-ID: <62317.rc289651759@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2019 17:57:44 +0000
+Message-ID: <62317.rc289651855@nixpkgs.nixlore.dev>
 In-Reply-To: <62317.rc289650352@nixpkgs.nixlore.dev>
 References: <62317@nixpkgs.nixlore.dev> <62317.rc289650352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62317#discussion_r289651759
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62317#discussion_r289651855
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ''; }
 > +    ];
 
-I wish I could but I need `assertion` because it `throw`, `mkRemovedOptionModule` only add a warnings which doesn't:
-https://github.com/NixOS/nixpkgs/blob/f71206190fd462d6d592ad846f8de2e3047d5026/lib/modules.nix#L592-L602
-I don't want someone to be locked out of their systems because of the breaking change.
+I see, thanks!
