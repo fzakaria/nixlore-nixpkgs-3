@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luadbi: 0.7.1 -> 0.7.2
-Date: Sun, 02 Jun 2019 12:01:47 +0000
-Message-ID: <62298.c498024842@nixpkgs.nixlore.dev>
-In-Reply-To: <62298@nixpkgs.nixlore.dev>
-References: <62298@nixpkgs.nixlore.dev>
+Subject: Re: xdg-icon-resource install: cannot touch '/homeless-shelter/.local/share/icons/hicolor/.xdg-icon-resource-dummy'
+Date: Sun, 02 Jun 2019 12:02:10 +0000
+Message-ID: <62495.c498024908@nixpkgs.nixlore.dev>
+In-Reply-To: <62495@nixpkgs.nixlore.dev>
+References: <62495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62298#issuecomment-498024842
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62495#issuecomment-498024908
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the update. I've some local changes for lua I would like to upstream, including moving lua-dbi to the generated packages. Will try to do it this week, else I will merge this
+@jtojnar thanks! Does the chroot branch has any disadvantages in this case?
