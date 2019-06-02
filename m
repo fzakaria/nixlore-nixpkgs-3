@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] adoptopenjdk-bin: Update source hashes for aarch64 (backport)
-Date: Sun, 02 Jun 2019 08:28:34 +0000
-Message-ID: <62483.merged.1559464114@nixpkgs.nixlore.dev>
-In-Reply-To: <62483@nixpkgs.nixlore.dev>
-References: <62483@nixpkgs.nixlore.dev>
+Subject: Re: Fixed derivation build error for jre on aarch64
+Date: Sun, 02 Jun 2019 08:31:51 +0000
+Message-ID: <62148.c498010759@nixpkgs.nixlore.dev>
+In-Reply-To: <62148@nixpkgs.nixlore.dev>
+References: <62148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62483
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62148#issuecomment-498010759
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 606306e0eaacdaba1d3ada33485ae4cb413faeb5.
+@netixx the patches are merged into the stable branch. Could you try it and close the issue if it works?
