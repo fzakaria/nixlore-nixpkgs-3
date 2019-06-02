@@ -1,59 +1,50 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nodejs: use system icu
-Date: Sun, 02 Jun 2019 00:16:11 +0000
-Message-ID: <62447.patch.b30e1d6d9b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodejs: use icu63 for nodejs12
+Date: Sun, 02 Jun 2019 00:16:12 +0000
+Message-ID: <62447.patch.c3677ed0ef68@nixpkgs.nixlore.dev>
 In-Reply-To: <62447@nixpkgs.nixlore.dev>
 References: <62447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62447/commits/b30e1d6d9b93c393020955d95d7cb6fd562387df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62447/commits/c3677ed0ef6856b393831c863795e58bb08ac19a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the system icu for building nodejs.
-
-Fixes #62365
 ---
- pkgs/development/web/nodejs/nodejs.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/web/nodejs/v12.nix | 4 ++--
+ pkgs/top-level/all-packages.nix     | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 7364789d505a..b4213c6ed944 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -4,7 +4,7 @@
- , writeScript, coreutils, gnugrep, jq, curl, common-updater-scripts, nix, runtimeShell
- , gnupg
- , darwin, xcbuild
--, procps
-+, procps, icu
- }:
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index 06eb3e45e6fc..d56dc8666fad 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, callPackage, lib, openssl, enableNpm ? true }:
++{ stdenv, callPackage, lib, openssl, icu, enableNpm ? true }:
  
- with stdenv.lib;
-@@ -30,7 +30,9 @@ let
-      *  as that would put the paths into bin/nodejs.
-      *  Including pkgconfig in build inputs would also have the same effect!
-      */
--  ]) (builtins.attrNames sharedLibDeps);
-+  ]) (builtins.attrNames sharedLibDeps) ++ [
-+    "--with-intl=system-icu"
-+  ];
+ let
+-  buildNodejs = callPackage ./nodejs.nix { inherit openssl; };
++  buildNodejs = callPackage ./nodejs.nix { inherit openssl icu; };
+ in
+   buildNodejs {
+     inherit enableNpm;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3888fe8dda3..89f421daf6b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4201,10 +4201,12 @@ in
+   };
+   nodejs-12_x = callPackage ../development/web/nodejs/v12.nix {
+     openssl = openssl_1_1;
++    icu = icu63;
+   };
+   nodejs-slim-12_x = callPackage ../development/web/nodejs/v12.nix {
+     enableNpm = false;
+     openssl = openssl_1_1;
++    icu = icu63;
+   };
  
-   copyLibHeaders =
-     map
-@@ -51,10 +53,10 @@ in
-     };
- 
-     buildInputs = optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
--      ++ [ python2 zlib libuv openssl http-parser ];
-+      ++ [ python2 zlib libuv openssl http-parser icu ];
- 
--    nativeBuildInputs = [ which utillinux ]
--      ++ optionals stdenv.isDarwin [ pkgconfig xcbuild ];
-+    nativeBuildInputs = [ which utillinux pkgconfig ]
-+      ++ optionals stdenv.isDarwin [ xcbuild ];
- 
-     configureFlags = sharedConfigureFlags ++ [ "--without-dtrace" ] ++ extraConfigFlags;
- 
+   # Update this when adding the newest nodejs major version!
