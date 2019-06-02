@@ -1,15 +1,15 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnat: init at 9
-Date: Sun, 02 Jun 2019 11:00:27 +0000
-Message-ID: <62314.c498020644@nixpkgs.nixlore.dev>
-In-Reply-To: <62314@nixpkgs.nixlore.dev>
-References: <62314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mergerfs: 2.26.1 -> 2.27.1
+Date: Sun, 02 Jun 2019 11:07:43 +0000
+Message-ID: <62475.merged.1559473663@nixpkgs.nixlore.dev>
+In-Reply-To: <62475@nixpkgs.nixlore.dev>
+References: <62475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314#issuecomment-498020644
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62475
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this still needs to be ported https://github.com/NixOS/nixpkgs/blob/b249f7f1a81765321d65c1f7861598ee4a5020a6/pkgs/development/compilers/gcc/gnat-cflags.patch
+Merged into master as b5b1810ea2073f2d46b7d0a527b24f8c3e0e8251.
