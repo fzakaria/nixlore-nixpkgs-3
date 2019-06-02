@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 15.0.8 -> 16.0.1
-Date: Sun, 02 Jun 2019 16:17:48 +0000
-Message-ID: <62485.c498044899@nixpkgs.nixlore.dev>
-In-Reply-To: <62485@nixpkgs.nixlore.dev>
-References: <62485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kronometer: 2.2.1 -> 2.2.2
+Date: Sun, 02 Jun 2019 16:22:12 +0000
+Message-ID: <62453.r244633416@nixpkgs.nixlore.dev>
+In-Reply-To: <62453@nixpkgs.nixlore.dev>
+References: <62453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62485#issuecomment-498044899
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62453#pullrequestreview-244633416
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nextcloud.basic nextcloud.with-mysql-and-memcached nextcloud.with-postgresql-and-redis
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
