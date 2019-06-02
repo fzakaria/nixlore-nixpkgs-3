@@ -1,40 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] gnome3.updateScript: clean up PATH
-Date: Sun, 02 Jun 2019 06:22:21 +0000
-Message-ID: <62478.patch.9f6a9ce3689a@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] doc: document PWD for passthru.updateScript
+Date: Sun, 02 Jun 2019 06:22:22 +0000
+Message-ID: <62478.patch.431dc973a5b9@nixpkgs.nixlore.dev>
 In-Reply-To: <62478@nixpkgs.nixlore.dev>
 References: <62478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62478/commits/9f6a9ce3689a1bbaf271f31b93bd595fc8185187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62478/commits/431dc973a5b99de1f96365a373706440a8017385
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grep was not actually properly included by common-updater-scripts before
-01050586980a81e525428eb9e571a8b040f96b26 but I am not sure why would we ever
-need to add coreutils to PATH.
+Make it clear that PWD is not fixed
 ---
- pkgs/desktops/gnome-3/update.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/stdenv.xml | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/update.nix b/pkgs/desktops/gnome-3/update.nix
-index 2ee72d46993d..f42b67239505 100644
---- a/pkgs/desktops/gnome-3/update.nix
-+++ b/pkgs/desktops/gnome-3/update.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, writeScript, python3, common-updater-scripts, coreutils, gnugrep, gnused }:
-+{ stdenv, lib, writeScript, python3, common-updater-scripts }:
- { packageName, attrPath ? packageName, versionPolicy ? "odd-unstable" }:
- 
- let
-@@ -9,7 +9,7 @@ let
-     package_name="$1"
-     attr_path="$2"
-     version_policy="$3"
--    PATH=${lib.makeBinPath [ common-updater-scripts coreutils gnugrep gnused python ]}
-+    PATH=${lib.makeBinPath [ common-updater-scripts python ]}
-     latest_tag=$(python "${./find-latest-version.py}" "$package_name" "$version_policy" "stable")
-     update-source-version "$attr_path" "$latest_tag"
-   '';
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index da72086640fe..a14d78afe71a 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -709,9 +709,12 @@ passthru.updateScript = writeScript "update-zoom-us" ''
+ <programlisting>
+ passthru.updateScript = [ ../../update.sh pname "--requested-release=unstable" ];
+ </programlisting>
+-      Note that the update scripts will be run in parallel by default; you
+-      should avoid running <command>git commit</command> or any other commands
+-      that cannot handle that.
++     </para>
++     <para>
++      The script will be usually run from the root of the Nixpkgs repository
++      but you should not rely on that. Also note that the update scripts will
++      be run in parallel by default; you should avoid running <command>git
++      commit</command> or any other commands that cannot handle that.
+      </para>
+      <para>
+       For information about how to run the updates, execute
