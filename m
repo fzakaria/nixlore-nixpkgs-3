@@ -1,18 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jeromebaum" <jeromebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-doc: 1.29 -> 1.30
-Date: Sun, 02 Jun 2019 20:22:17 +0000
-Message-ID: <62429.c498062339@nixpkgs.nixlore.dev>
-In-Reply-To: <62429@nixpkgs.nixlore.dev>
-References: <62429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dvc: init at 0.41.3
+Date: Sun, 02 Jun 2019 20:45:14 +0000
+Message-ID: <62536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62429#issuecomment-498062339
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62536
+X-GitHub-Login: jeromebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It certainly still seems alive upstream, so I expect a bit of delay might save us some work: https://gitlab.gnome.org/GNOME/gtk-doc/commit/12d9a698fb – though perhaps we do know fixes for (almost) everything already; I didn't look too carefully before doing the reverts. If you want to try it now, I'd probably create a _separate_ single-platform jobset on Hydra just for this.
+###### Motivation for this change
 
-Sounds good, do know that I did actually investigate rather carefully even though I was rather busy with my residency in Barcalona... (trying to be prompt after the change was merged was difficult).
-I don't have any access to the hydra infrastructure currently so someone would have to configure that for me on my behalf or grant that.
+To add the "dvc" app to nixpkgs. See https://dvc.org for a description of dvc and its use-cases.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+    - Tested execution of `dvc` executable but not the other binary files.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+    - I don't know how to add the meta attribute.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62536
+base-commit: 510a167a914c24f80653c0708ed951060b72ab44
