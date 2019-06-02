@@ -1,27 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosh: upstream patch to fix w/newer clang/libcxx (c++17)
-Date: Sat, 01 Jun 2019 05:25:33 +0000
-Message-ID: <60419.c497914696@nixpkgs.nixlore.dev>
-In-Reply-To: <60419@nixpkgs.nixlore.dev>
-References: <60419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/virtualization: Options to add an extra disk in virtualbox VM
+Date: Sun, 02 Jun 2019 09:36:16 +0000
+Message-ID: <60246.c498015213@nixpkgs.nixlore.dev>
+In-Reply-To: <60246@nixpkgs.nixlore.dev>
+References: <60246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60419#issuecomment-497914696
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246#issuecomment-498015213
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 31 May 2019 17:59:58 -0700, Matthew Bauer <notifications@github.com> wrote:
-> Merged #60419 into staging.
-
-Was only blocked on confirming it resolved the build issue on Darwin,
-IIRC.
-
-Thanks to you both! :)
-
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/60419#event-2382425322Non-text part: text/html
+@ambrop72 can you take a look at this?
