@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] memtest86-efi: backport to 19.03
-Date: Sun, 02 Jun 2019 03:52:08 +0000
-Message-ID: <61806.c497996600@nixpkgs.nixlore.dev>
-In-Reply-To: <61806@nixpkgs.nixlore.dev>
-References: <61806@nixpkgs.nixlore.dev>
+Subject: Re: passthru.updateScript is a little hard to use
+Date: Sun, 02 Jun 2019 05:58:32 +0000
+Message-ID: <61935.c498001973@nixpkgs.nixlore.dev>
+In-Reply-To: <61935@nixpkgs.nixlore.dev>
+References: <61935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61806#issuecomment-497996600
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61935#issuecomment-498001973
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+It's probably safe to say that we should stringify all `updateScript` paths when converting to JSON; I can't imagine any scenario where we'd actually want the update script to be copied into the Nix store, given that we're invoking it immediately (if we're invoking it at all) and so long-term storage or consistency is unnecessary.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/11
+On another note, I realized today that `maintainers/scripts/update.nix` doesn't provide overlays when it imports the nixpkgs root, meaning this script will go ahead and try to invoke any `updateScript` attributes defined in overlays. This isn't objectively a bad thing, but I'm inclined to say that the nixpkgs maintainer update script shouldn't be touching overlays.
