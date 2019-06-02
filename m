@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlint: 0.1.7 -> 0.1.9
-Date: Sun, 02 Jun 2019 09:09:12 +0000
-Message-ID: <62461.c498013471@nixpkgs.nixlore.dev>
-In-Reply-To: <62461@nixpkgs.nixlore.dev>
-References: <62461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnat: init at 9
+Date: Sun, 02 Jun 2019 09:10:32 +0000
+Message-ID: <62314.c498013577@nixpkgs.nixlore.dev>
+In-Reply-To: <62314@nixpkgs.nixlore.dev>
+References: <62314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62461#issuecomment-498013471
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314#issuecomment-498013577
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam thanks!
+Have you looked what bootstrap sequence for gnat is used elsewhere?
