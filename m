@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: allow setting custom local and host address
-Date: Sat, 01 Jun 2019 22:03:38 +0000
-Message-ID: <60029.c497980852@nixpkgs.nixlore.dev>
-In-Reply-To: <60029@nixpkgs.nixlore.dev>
-References: <60029@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBoxOVA does not work for more than 64gb baseImageSize
+Date: Sun, 02 Jun 2019 09:35:43 +0000
+Message-ID: <59867.c498015174@nixpkgs.nixlore.dev>
+In-Reply-To: <59867@nixpkgs.nixlore.dev>
+References: <59867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60029#issuecomment-497980852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59867#issuecomment-498015174
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/9
+@dfordivam could you open a bug upstream about cptofs being broken with images > 64GB? I doubt that's a nix-specific thing…
