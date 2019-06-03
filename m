@@ -1,34 +1,41 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Networking proxy arp fix
-Date: Mon, 03 Jun 2019 23:28:19 +0000
-Message-ID: <62640@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux_{5_1,testing}: enable kernel fpu functions
+Date: Mon, 03 Jun 2019 23:28:20 +0000
+Message-ID: <62640.patch.797a946613f0@nixpkgs.nixlore.dev>
+In-Reply-To: <62640@nixpkgs.nixlore.dev>
+References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/797a946613f05acadd8c2a04abe8a609c34710ac
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #62339
+same motivation as in 7b77c27caa8617c82df5c5af6b9ce6ae010d7f9a
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8e1852ac7e7827f740555f669b1551f814f3b2cc)
 ---
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62640
-base-commit: 0822701ffde8f50383bd1be069a7ae68e6688120
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 663b30538cf4..276c12784d73 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14725,6 +14725,7 @@ in
+     kernelPatches =
+       [ kernelPatches.bridge_stp_helper
+         kernelPatches.modinst_arg_list_too_long
++        kernelPatches.export_kernel_fpu_functions
+       ];
+   };
+ 
+@@ -14732,6 +14733,7 @@ in
+     kernelPatches = [
+       kernelPatches.bridge_stp_helper
+       kernelPatches.modinst_arg_list_too_long
++      kernelPatches.export_kernel_fpu_functions
+     ];
+   };
+ 
