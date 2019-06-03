@@ -1,10 +1,12 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redshift: add geoclue config
-Date: Mon, 03 Jun 2019 17:14:31 +0000
-Message-ID: <62624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redshift: add geoclue config
+Date: Mon, 03 Jun 2019 17:14:32 +0000
+Message-ID: <62624.patch.01d06dc35f83@nixpkgs.nixlore.dev>
+In-Reply-To: <62624@nixpkgs.nixlore.dev>
+References: <62624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62624/commits/01d06dc35f836cce945f522913f2a00a61b29c2d
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,26 @@ it more robust in desktop environments that don't define a geoclue
 agent.
 
 Fixes #45994.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/redshift.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62624
-base-commit: 6eb0be091cdfbb3312f79671aaf7b0baa7a0404c
+diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+index b7dd7debcb63..4345a3348081 100644
+--- a/nixos/modules/services/x11/redshift.nix
++++ b/nixos/modules/services/x11/redshift.nix
+@@ -119,7 +119,13 @@ in {
+     # needed so that .desktop files are installed, which geoclue cares about
+     environment.systemPackages = [ cfg.package ];
+ 
+-    services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
++    services.geoclue2 = mkIf (cfg.provider == "geoclue2") {
++      enable = true;
++      appConfig."redshift" = {
++        isAllowed = true;
++        isSystem = true;
++      };
++    };
+ 
+     systemd.user.services.redshift = 
+     let
