@@ -1,17 +1,16 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.spyder-kernels: 0.4.4 -> 1.0.1
-Date: Mon, 03 Jun 2019 07:09:38 +0000
-Message-ID: <62542.r244708920@nixpkgs.nixlore.dev>
-In-Reply-To: <62542@nixpkgs.nixlore.dev>
-References: <62542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.uncertainties: 3.0.3 -> 3.1
+Date: Mon, 03 Jun 2019 07:23:09 +0000
+Message-ID: <62547.c498142764@nixpkgs.nixlore.dev>
+In-Reply-To: <62547@nixpkgs.nixlore.dev>
+References: <62547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62542#pullrequestreview-244708920
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62547#issuecomment-498142764
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs to wait until `spyder` 4.0 is released.
+This version contains a regression, an update with a fix has been already published.
+Can you update the reference to 3.1.1? @ryantm
