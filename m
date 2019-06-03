@@ -1,30 +1,22 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qbs: add meta.homepage
-Date: Mon, 03 Jun 2019 00:21:14 +0000
-Message-ID: <62549.patch.d7afbfa92f26@nixpkgs.nixlore.dev>
-In-Reply-To: <62549@nixpkgs.nixlore.dev>
-References: <62549@nixpkgs.nixlore.dev>
+Subject: Re: Agda can't find standard library modules
+Date: Mon, 03 Jun 2019 00:28:00 +0000
+Message-ID: <62546.c498078729@nixpkgs.nixlore.dev>
+In-Reply-To: <62546@nixpkgs.nixlore.dev>
+References: <62546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62549/commits/d7afbfa92f2669e079b2a443eb3dffcf1b33de1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62546#issuecomment-498078729
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/qbs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+More info:
 
-diff --git a/pkgs/development/tools/build-managers/qbs/default.nix b/pkgs/development/tools/build-managers/qbs/default.nix
-index 6d1790886e38..266dff8cf6ce 100644
---- a/pkgs/development/tools/build-managers/qbs/default.nix
-+++ b/pkgs/development/tools/build-managers/qbs/default.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A tool that helps simplify the build process for developing projects across multiple platforms";
-+    homepage = "https://wiki.qt.io/Qbs";
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ expipiplus1 ];
-     platforms = platforms.linux;
+```
+$ sudo find / -name IO.agda
+/nix/store/ljcr12pj1zspiyi4w5s421j8xx4h0wxh-agda-stdlib-1.0/share/agda/IO.agda
+/nix/store/nkiqj8c08sa7x05vabig6m6bfj5sv731-Agda-2.5.4.1-data/share/ghc-8.4.4/x86_64-linux-ghc-8.4.4/Agda-2.5.4.1/lib/prim/Agda/Builtin/IO.agda
+/nix/store/yrcgczibkkx3zgry8g44l9gamz0k87fh-Agda-2.6.0.1-data/share/ghc-8.6.5/x86_64-linux-ghc-8.6.5/Agda-2.6.0.1/lib/prim/Agda/Builtin/IO.agda
+```
