@@ -1,34 +1,127 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Alexander Kahl" <e-user@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] zfsUnstable: 0.8.0-rc4 -> 0.8.0-rc5
-Date: Mon, 03 Jun 2019 23:29:19 +0000
-Message-ID: <62640.patch.90be3405d926@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nixos/gdm: use provided PAM login configuration wherever possible
+Date: Mon, 03 Jun 2019 23:29:20 +0000
+Message-ID: <62640.patch.6ceb13436ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/90be3405d9266cf5b76fbf428532be1c23bb7342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/6ceb13436ff83f7ca5630178f68a869f3b8d6d17
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #21859
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 81143032c917..c6140bd12be0 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -182,9 +182,9 @@ in {
-     # incompatibleKernelVersion = "4.19";
+(cherry picked from commit 5b9895b1a077c5c431b08a88749a4958472cab3c)
+---
+ .../desktops/gnome3/gnome-keyring.nix         |  2 +
+ .../services/x11/display-managers/gdm.nix     | 73 +++----------------
+ 2 files changed, 13 insertions(+), 62 deletions(-)
+
+diff --git a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
+index 5ea4350be5b4..4c350d8bb1c6 100644
+--- a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
++++ b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
+@@ -35,6 +35,8 @@ with lib;
  
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "0.8.0-rc4";
-+    version = "0.8.0-rc5";
+     services.dbus.packages = [ pkgs.gnome3.gnome-keyring pkgs.gcr ];
  
--    sha256 = "02cdxf62758smbqy723yqv8lkch1043alvcwhdnvya21ygcgycnw";
-+    sha256 = "1944w36rk33mn44zfvc1qbn2sv9h90r25zxnanwvyhss0vgqw73v";
-     isUnstable = true;
++    security.pam.services.login.enableGnomeKeyring = true;
++
+   };
  
-     extraPatches = [
+ }
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 226fee7491c1..3edf7c8d9cab 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -208,76 +208,25 @@ in
+         session  optional       pam_permit.so
+       '';
+ 
+-      gdm.text = ''
+-        auth     requisite      pam_nologin.so
+-        auth     required       pam_env.so envfile=${config.system.build.pamEnvironment}
+-
+-        auth     required       pam_succeed_if.so uid >= 1000 quiet
+-        auth     optional       ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so
+-        auth     ${if config.security.pam.enableEcryptfs then "required" else "sufficient"} pam_unix.so nullok likeauth
+-        ${optionalString config.security.pam.enableEcryptfs
+-          "auth required ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so unwrap"}
+-
+-        ${optionalString (! config.security.pam.enableEcryptfs)
+-          "auth     required       pam_deny.so"}
+-
+-        account  sufficient     pam_unix.so
+-
+-        password requisite      pam_unix.so nullok sha512
+-        ${optionalString config.security.pam.enableEcryptfs
+-          "password optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so"}
+-
+-        session  required       pam_env.so envfile=${config.system.build.pamEnvironment}
+-        session  required       pam_unix.so
+-        ${optionalString config.security.pam.enableEcryptfs
+-          "session optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so"}
+-        session  required       pam_loginuid.so
+-        session  optional       ${pkgs.systemd}/lib/security/pam_systemd.so
+-        session  optional       ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start
+-      '';
+-
+       gdm-password.text = ''
+-        auth     requisite      pam_nologin.so
+-        auth     required       pam_env.so envfile=${config.system.build.pamEnvironment}
+-
+-        auth     required       pam_succeed_if.so uid >= 1000 quiet
+-        auth     optional       ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so
+-        auth     ${if config.security.pam.enableEcryptfs then "required" else "sufficient"} pam_unix.so nullok likeauth
+-        ${optionalString config.security.pam.enableEcryptfs
+-          "auth required ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so unwrap"}
+-        ${optionalString (! config.security.pam.enableEcryptfs)
+-          "auth     required       pam_deny.so"}
+-
+-        account  sufficient     pam_unix.so
+-
+-        password requisite      pam_unix.so nullok sha512
+-        ${optionalString config.security.pam.enableEcryptfs
+-          "password optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so"}
+-
+-        session  required       pam_env.so envfile=${config.system.build.pamEnvironment}
+-        session  required       pam_unix.so
+-        ${optionalString config.security.pam.enableEcryptfs
+-          "session optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so"}
+-        session  required       pam_loginuid.so
+-        session  optional       ${pkgs.systemd}/lib/security/pam_systemd.so
+-        session  optional       ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start
++        auth      substack      login
++        account   include       login
++        password  substack      login
++        session   include       login
+       '';
+ 
+       gdm-autologin.text = ''
+-        auth     requisite      pam_nologin.so
++        auth      requisite     pam_nologin.so
+ 
+-        auth     required       pam_succeed_if.so uid >= 1000 quiet
+-        auth     required       pam_permit.so
++        auth      required      pam_succeed_if.so uid >= 1000 quiet
++        auth      required      pam_permit.so
+ 
+-        account  sufficient     pam_unix.so
++        account   sufficient    pam_unix.so
+ 
+-        password requisite      pam_unix.so nullok sha512
++        password  requisite     pam_unix.so nullok sha512
+ 
+-        session  optional       pam_keyinit.so revoke
+-        session  required       pam_env.so envfile=${config.system.build.pamEnvironment}
+-        session  required       pam_unix.so
+-        session  required       pam_loginuid.so
+-        session  optional       ${pkgs.systemd}/lib/security/pam_systemd.so
++        session   optional      pam_keyinit.so revoke
++        session   include       login
+       '';
+ 
+     };
