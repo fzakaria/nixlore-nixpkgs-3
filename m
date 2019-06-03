@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.gcovr: Fix build
-Date: Sat, 01 Jun 2019 15:42:50 +0000
-Message-ID: <56851.c497954884@nixpkgs.nixlore.dev>
-In-Reply-To: <56851@nixpkgs.nixlore.dev>
-References: <56851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
+Date: Mon, 03 Jun 2019 08:47:27 +0000
+Message-ID: <57033.c498169091@nixpkgs.nixlore.dev>
+In-Reply-To: <57033@nixpkgs.nixlore.dev>
+References: <57033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56851#issuecomment-497954884
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#issuecomment-498169091
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx!
+@aanderse it hasn't been merged yet, the above PR was closed. I'm just waiting for feedback here
