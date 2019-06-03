@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "emersion" <emersion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
-Date: Mon, 03 Jun 2019 13:51:07 +0000
-Message-ID: <62608.c498265269@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2019 13:52:36 +0000
+Message-ID: <62608.c498265822@nixpkgs.nixlore.dev>
 In-Reply-To: <62608@nixpkgs.nixlore.dev>
 References: <62608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#issuecomment-498265269
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#issuecomment-498265822
+X-GitHub-Login: emersion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I asked on IRC, and it seems to be an upstream thing)
+Sorry for the mess. 1.1 is broken, we'll release 1.1.1 shortly to fix this.
