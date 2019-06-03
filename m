@@ -1,69 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "suvash" <suvash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
-Date: Mon, 03 Jun 2019 14:36:51 +0000
-Message-ID: <62608.rc289877280@nixpkgs.nixlore.dev>
-In-Reply-To: <62608.rc289873808@nixpkgs.nixlore.dev>
-References: <62608@nixpkgs.nixlore.dev> <62608.rc289873808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iamy: 2.1.1 -> 2.3.2
+Date: Mon, 03 Jun 2019 14:37:25 +0000
+Message-ID: <62613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#discussion_r289877280
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62613
+X-GitHub-Login: suvash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -34,7 +27,7 @@ stdenv.mkDerivation rec {
->    buildInputs = [
->      wayland libxkbcommon pcre json_c dbus libevdev
->      pango cairo libinput libcap pam gdk_pixbuf
-> -    wlroots wayland-protocols
-> +    wlroots wayland-protocols swaybg
+###### Motivation for this change
 
-The following works, but it feels like a rushed solution to #60434.
+###### Things done
 
-```diff
-diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-index b4f03151cdc..f92d09a7ef4 100644
---- a/nixos/modules/programs/sway.nix
-+++ b/nixos/modules/programs/sway.nix
-@@ -55,7 +55,7 @@ in {
-     extraPackages = mkOption {
-       type = with types; listOf package;
-       default = with pkgs; [
--        swaylock swayidle
-+        swaylock swayidle swaybg
-         xwayland rxvt_unicode dmenu
-       ];
-       defaultText = literalExample ''
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index e2f9786bf4e..a6dd89fd90d 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchpatch
-+{ stdenv, fetchFromGitHub, fetchpatch, makeWrapper
- , meson, ninja
- , pkgconfig, scdoc
- , wayland, libxkbcommon, pcre, json_c, dbus, libevdev
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     wayland libxkbcommon pcre json_c dbus libevdev
-     pango cairo libinput libcap pam gdk_pixbuf
--    wlroots wayland-protocols swaybg
-+    wlroots wayland-protocols swaybg makeWrapper
-   ];
- 
-   enableParallelBuilding = true;
-@@ -37,6 +37,10 @@ stdenv.mkDerivation rec {
-     "-Dtray=enabled" "-Dman-pages=enabled"
-   ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/sway --prefix PATH : "${swaybg}/bin"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "i3-compatible tiling Wayland compositor";
-     homepage    = https://swaywm.org;
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62613
+base-commit: b6e10d79e96487b412ae8a8db5d1bff1b2b58646
