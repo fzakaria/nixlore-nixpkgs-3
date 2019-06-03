@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] phpPackages.event: 2.5.0 -> 2.5.1
-Date: Mon, 03 Jun 2019 19:10:51 +0000
-Message-ID: <62631.patch.9c85185b1ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] phpPackages.imagick: 3.4.3 -> 3.4.4
+Date: Mon, 03 Jun 2019 19:10:52 +0000
+Message-ID: <62631.patch.0854eb550469@nixpkgs.nixlore.dev>
 In-Reply-To: <62631@nixpkgs.nixlore.dev>
 References: <62631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62631/commits/9c85185b1ee0ed39de179175d7943065c16597b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62631/commits/0854eb5504697978c8ed037bf3dcb1542cbc9fee
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 127b326f0410..0870eee8239e 100644
+index 0870eee8239e..f633429e387b 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -143,10 +143,10 @@ let
+@@ -174,10 +174,10 @@ let
    };
  
-   event = buildPecl rec {
--    version = "2.5.0";
-+    version = "2.5.1";
-     pname = "event";
+   imagick = buildPecl rec {
+-    version = "3.4.3";
++    version = "3.4.4";
+     pname = "imagick";
  
--    sha256 = "1igbxla4s784z7lw1jar6pjyfn596040a52kfmawwclqf9qcvx0v";
-+    sha256 = "0hnvmlbl994fjliqc3c65gv6f6syh9zmlfcbizqs3k67bbmkhiad";
+-    sha256 = "0z2nc92xfc5axa9f2dy95rmsd2c81q8cs1pm4anh0a50x9g5ng0z";
++    sha256 = "0xvhaqny1v796ywx83w7jyjyd0nrxkxf34w9zi8qc8aw8qbammcd";
  
-     configureFlags = [ "--with-event-libevent-dir=${pkgs.libevent.dev}" ];
+     configureFlags = [ "--with-imagick=${pkgs.imagemagick.dev}" ];
      nativeBuildInputs = [ pkgs.pkgconfig ];
