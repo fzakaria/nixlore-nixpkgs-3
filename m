@@ -1,36 +1,35 @@
 From: "Stanislas" <angristan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Add minecraft-server_1_14
-Date: Mon, 03 Jun 2019 23:28:44 +0000
-Message-ID: <62640.patch.356010e0a906@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Add minecraft-server_1_14 in all-packages.nix
+Date: Mon, 03 Jun 2019 23:28:45 +0000
+Message-ID: <62640.patch.111412e1db3a@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/356010e0a9060d5ed36abee56fd1c2c8c325482b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/111412e1db3a80da37883c4664749875452a536e
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6e3673e5b06f4fbb596c365ed9354dfcc64e332)
+(cherry picked from commit df792914a33de1134611410ba69baaff71f46f9a)
 ---
- pkgs/games/minecraft-server/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
-index c3f30e3c0343..cc91d867f1d8 100644
---- a/pkgs/games/minecraft-server/default.nix
-+++ b/pkgs/games/minecraft-server/default.nix
-@@ -36,6 +36,12 @@ let
-     });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cdbe4ddad2df..781d6b1d1731 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20895,9 +20895,10 @@ in
  
- in {
-+  minecraft-server_1_14 = common {
-+    version = "1.14";
-+    url    = "https://launcher.mojang.com/v1/objects/f1a0073671057f01aa843443fef34330281333ce/server.jar";
-+    sha256 = "671e3d334dd601c520bf1aeb96e49038145172bef16bc6c418e969fd8bf8ff6c";
-+  };
-+
-   minecraft-server_1_13_2 = common {
-     version = "1.13.2";
-     url    = "https://launcher.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar";
+   minecraft = callPackage ../games/minecraft { };
+ 
+-  minecraft-server = minecraft-server_1_13_2;
++  minecraft-server = minecraft-server_1_14;
+ 
+   inherit (callPackages ../games/minecraft-server { })
++    minecraft-server_1_14
+     minecraft-server_1_13_2
+     minecraft-server_1_12_2;
+ 
