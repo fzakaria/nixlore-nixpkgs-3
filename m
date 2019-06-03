@@ -1,49 +1,46 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] unnethack: 5.3.3 -> 5.2.0
-Date: Mon, 03 Jun 2019 16:50:12 +0000
-Message-ID: <62620.patch.8e90199148c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] citra: 2018-06-09 -> 2019-05-25
+Date: Mon, 03 Jun 2019 16:50:13 +0000
+Message-ID: <62620.patch.2cbcf31860e6@nixpkgs.nixlore.dev>
 In-Reply-To: <62620@nixpkgs.nixlore.dev>
 References: <62620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/8e90199148c96b90254a97bdb4563a8f58111e43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/2cbcf31860e609d830754298b79b1ecf2d1008a5
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is actually an update. I remember their version numbers used to be a mess.
 ---
- pkgs/games/unnethack/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/misc/emulators/citra/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
-index a1a8272fd0f9..be1b5bd11956 100644
---- a/pkgs/games/unnethack/default.nix
-+++ b/pkgs/games/unnethack/default.nix
-@@ -1,12 +1,13 @@
- { stdenv, fetchgit, utillinux, ncurses, flex, bison }:
+diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
+index 1845757fb308..b0d422385424 100644
+--- a/pkgs/misc/emulators/citra/default.nix
++++ b/pkgs/misc/emulators/citra/default.nix
+@@ -2,19 +2,18 @@
  
- stdenv.mkDerivation rec {
--  name = "unnethack-5.3.1";
-+  name = "unnethack-${version}";
-+  version = "5.2.0";
+ stdenv.mkDerivation rec { 
+   name = "citra-${version}";
+-  version = "2018-06-09";
++  version = "2019-05-25";
  
+   # Submodules
    src = fetchgit {
-     url = "https://github.com/UnNetHack/UnNetHack";
--    rev = "63677eb256b5a75430f190cfb0f76bdd9bd0b9dd";
--    sha256 = "0w6vyg0j2xdvr5vdlyf3dwliyxjzcr5fdbx5maygxiql44j104v3";
-+    rev = "refs/tags/${version}";
-+    sha256 = "088gd2c7v95f2pm9ky38i28sz73mnsksr2p2hhhflkchxncd21f1";
+     url = "https://github.com/citra-emu/citra";
+-    rev = "cf9bfe0690f1934847500cc5079b1aaf3299a507";
+-    sha256 = "1ryc5d3fnhzlrzh1yljbq9x5n79dsb5hgqdba8z4x56iccx0kd0p";
++    rev = "186ffc235f744dad315a603a98cce4597ef0f65f";
++    sha256 = "0w24an80yjmkfcxjzdvsbpahx46bmd90liq5m6qva5pgnpmxx7pn";
    };
  
-   buildInputs = [ ncurses ];
-@@ -22,6 +23,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ SDL2 qtbase qtmultimedia boost curl gtest ];
+-  cmakeFlags = [ "-DUSE_SYSTEM_CURL=ON" "-DUSE_SYSTEM_GTEST=ON" ];
++  buildInputs = [ SDL2 qtbase qtmultimedia boost ];
  
-   makeFlags = [ "GAMEPERM=744" ];
- 
-+  enableParallelBuilding = true;
-+
-   postInstall = ''
-     cp -r /tmp/unnethack $out/share/unnethack/profile
-     mv $out/bin/unnethack $out/bin/.wrapped_unnethack
+   preConfigure = ''
+     # Trick configure system.
