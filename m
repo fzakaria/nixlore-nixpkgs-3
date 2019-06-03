@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.15.4.994 -> 1.15.6.1079
-Date: Mon, 03 Jun 2019 21:02:17 +0000
-Message-ID: <62247.merged.1559595737@nixpkgs.nixlore.dev>
-In-Reply-To: <62247@nixpkgs.nixlore.dev>
-References: <62247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bazel: 0.24.0 -> 0.26.0
+Date: Mon, 03 Jun 2019 21:40:34 +0000
+Message-ID: <62336.c498436899@nixpkgs.nixlore.dev>
+In-Reply-To: <62336@nixpkgs.nixlore.dev>
+References: <62336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62247
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62336#issuecomment-498436899
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 167f380d39b0f57c49699030641caa392f64b8ce.
+> So we’re skipping 0.25 alltogether? #61097
+
+The Bazel release cycle is too frequent to do 1:1 Nix releases. I certainly don't have time to do it. The functionality I want is in 0.26. In a week or 2 there will 0.27....
