@@ -1,73 +1,45 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] electrum: grab tests from github, but use signed sources
-Date: Mon, 03 Jun 2019 23:29:12 +0000
-Message-ID: <62640.patch.2ee408d4168d@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] firefoxPackages.tor-browser: 8.0.6 -> 8.0.8
+Date: Mon, 03 Jun 2019 23:29:13 +0000
+Message-ID: <62640.patch.8d77a34ad4c8@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/2ee408d4168de831a3c9e403b262967c822a3fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/8d77a34ad4c8a0fe3194dafccedea93ad39b682d
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not crazy about this solution, but seems better than
-not running tests or ignoring upstream's signatures.
-
-(cherry picked from commit 66493d7bff73b8a1275b1661972c5f7210c29110)
+(cherry picked from commit 6ed479de0c0980760d487187e7017f61c0b8a91a)
 ---
- pkgs/applications/misc/electrum/default.nix | 24 +++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ .../networking/browsers/firefox/packages.nix           | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 819622086689..6185b7d228f8 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -1,6 +1,8 @@
--{ stdenv, fetchurl, python3, python3Packages, zbar, secp256k1 }:
-+{ stdenv, fetchurl, fetchFromGitHub, python3, python3Packages, zbar, secp256k1 }:
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index c5bd0239527a..45312e3ff7b0 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -237,16 +237,16 @@ in rec {
+   };
  
- let
-+  version = "3.3.5";
-+
-   qdarkstyle = python3Packages.buildPythonPackage rec {
-     pname = "QDarkStyle";
-     version = "2.5.4";
-@@ -10,17 +12,35 @@ let
+   tor-browser-8-0 = tbcommon rec {
+-    ffversion = "60.5.1esr";
+-    tbversion = "8.0.6";
++    ffversion = "60.6.1esr";
++    tbversion = "8.0.8";
+ 
+     # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
+     src = fetchFromGitHub {
+       owner = "SLNOS";
+       repo  = "tor-browser";
+-      # branch "tor-browser-60.5.1esr-8.0-1-slnos"
+-      rev   = "89be91fc7cbc420b7c4a3bfc36d2b0d500dd3ccf";
+-      sha256 = "022zjfwsdl0dkg6ck2kha4nf91xm3j9ag5n21zna98szg3x82dj1";
++      # branch "tor-browser-60.6.1esr-8.0-1-slnos"
++      rev   = "dda14213c550afc522ef0bb0bb1643289c298736";
++      sha256 = "0lj79nczcix9mx6d0isbizg0f8apf6vgkp7r0q7id92691frj7fz";
      };
-     doCheck = false; # no tests
-   };
-+
-+  # Not provided in official source releases, which are what upstream signs.
-+  tests = fetchFromGitHub {
-+    owner = "spesmilo";
-+    repo = "electrum";
-+    rev = version;
-+    sha256 = "11rzzrv5xxqazcb7q1ig93d6cisqmd1x0jrgvfgzysbzvi51gg11";
-+
-+    extraPostFetch = ''
-+      mv $out ./all
-+      mv ./all/electrum/tests $out
-+    '';
-+  };
- in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "electrum";
--  version = "3.3.5";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
-     sha256 = "1csj0n96zlajnrs39wsazfj5lmy7v7n77cdz56lr8nkmchh6k9z1";
    };
  
-+  postUnpack = ''
-+    # can't symlink, tests get confused
-+    cp -ar ${tests} $sourceRoot/electrum/tests
-+  '';
-+
-   propagatedBuildInputs = with python3Packages; [
-     aiorpcx
-     aiohttp
