@@ -1,36 +1,72 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python3.pkgs.PyChromecast: 3.2.1 -> 3.2.2
-Date: Mon, 03 Jun 2019 16:50:04 +0000
-Message-ID: <62620.patch.3477c4d666ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python3.pkgs.typesentry: init at 0.2.7
+Date: Mon, 03 Jun 2019 16:50:05 +0000
+Message-ID: <62620.patch.b9aa7feae842@nixpkgs.nixlore.dev>
 In-Reply-To: <62620@nixpkgs.nixlore.dev>
 References: <62620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/3477c4d666ae220d29c18e2cb6b3de0dce1150ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/b9aa7feae842c77757a22242646af5de2d64dd04
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/typesentry/default.nix     | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typesentry/default.nix
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index ff4059d862ee..ef5996f32c78 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/typesentry/default.nix b/pkgs/development/python-modules/typesentry/default.nix
+new file mode 100644
+index 000000000000..3aeb84113c2d
+--- /dev/null
++++ b/pkgs/development/python-modules/typesentry/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, colorama
++, pytest
++, pytestcov
++}:
++
++buildPythonPackage rec {
++  pname = "typesentry";
++  version = "0.2.7";
++
++  # Only wheel distribution is available on PyPi.
++  src = fetchFromGitHub {
++    owner = "h2oai";
++    repo = "typesentry";
++    rev = "0ca8ed0e62d15ffe430545e7648c9a9b2547b49c";
++    sha256 = "0z615f9dxaab3bay3v27j7q99qm6l6q8xv872yvsp87sxj7apfki";
++  };
++
++  propagatedBuildInputs = [ colorama ];
++  checkInputs = [ pytest pytestcov ];
++  checkPhase = ''
++    pytest
++  '';
++
++  meta = with lib; {
++    description = "Python 2.7 & 3.5+ runtime type-checker";
++    homepage = "https://github.com/h2oai/typesentry";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 46de38b0bf35..9443cdcb968f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4306,6 +4306,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "PyChromecast";
--  version = "3.2.1";
-+  version = "3.2.2";
+   typeguard = callPackage ../development/python-modules/typeguard { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e1e71e30581e1021b6bdd50a80cfcdcfa86d9082171fdd719c5ca6a77b8a9699";
-+    sha256 = "17l7nlnpqjgnrw4hzs52lbzmdxa1vm3v51mm33l4c43c1md5m2ns";
-   };
++  typesentry = callPackage ../development/python-modules/typesentry { };
++
+   s3transfer = callPackage ../development/python-modules/s3transfer { };
  
-   disabled = !isPy3k;
+   seqdiag = callPackage ../development/python-modules/seqdiag { };
