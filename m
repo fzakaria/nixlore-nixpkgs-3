@@ -1,79 +1,56 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] rpcs3: 0.0.5-6980-81e5f3b7f -> 0.0.6-8187-790962425
-Date: Mon, 03 Jun 2019 16:50:15 +0000
-Message-ID: <62620.patch.854bdb8efb31@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] nfs-utils: 2.3.3 -> 2.3.4
+Date: Mon, 03 Jun 2019 16:50:16 +0000
+Message-ID: <62620.patch.12943b9c3a1d@nixpkgs.nixlore.dev>
 In-Reply-To: <62620@nixpkgs.nixlore.dev>
 References: <62620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/854bdb8efb31ea653e406a302e5aa66ea35cab46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/12943b9c3a1d8a35682fcbbec3bc7cb3622791ea
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean whitespaces.
 ---
- pkgs/misc/emulators/rpcs3/default.nix | 52 +++++++++++++--------------
- 1 file changed, 26 insertions(+), 26 deletions(-)
+ pkgs/os-specific/linux/nfs-utils/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
-index 732a5971ed3c..4c44377c11e6 100644
---- a/pkgs/misc/emulators/rpcs3/default.nix
-+++ b/pkgs/misc/emulators/rpcs3/default.nix
-@@ -1,29 +1,29 @@
--{ stdenv, lib, fetchgit, cmake, pkgconfig, git                                                                      
--, qt5, openal, glew, vulkan-loader, libpng, ffmpeg, libevdev, python27                                              
--, pulseaudioSupport ? true, libpulseaudio                                                                           
--, waylandSupport ? true, wayland                                                                                    
--, alsaSupport ? true, alsaLib                                                                                       
--}:                                                                                                                  
--                                                                                                                    
--let                                                                                                                 
--  majorVersion = "0.0.5";                                                                                           
--  gitVersion = "6980-81e5f3b7f"; # echo $(git rev-list HEAD --count)-$(git rev-parse --short HEAD)                  
--in                                                                                                                  
--stdenv.mkDerivation rec {                                                                                           
--  name = "rpcs3-${version}";                                                                                        
--  version = "${majorVersion}-${gitVersion}";                                                                        
--                                                                                                                    
--  src = fetchgit {                                                                                                  
--    url = "https://github.com/RPCS3/rpcs3";                                                                         
--    rev = "81e5f3b7f299942f56bcfdde54edd09c722b32d8";                                                               
--    sha256 = "0czj6ga1nccqgcvi58sjnv1cc4k7qvwijp4warml463hpsmbd9r0";                                                
--  };                                                                                                                
--                                                                                                                    
--  preConfigure = ''                                                                                                 
--    cat > ./rpcs3/git-version.h <<EOF                                                                               
--    #define RPCS3_GIT_VERSION "${gitVersion}"                                                                       
--    #define RPCS3_GIT_BRANCH "HEAD"                                                                                 
--    #define RPCS3_GIT_VERSION_NO_UPDATE 1                                                                           
-+{ stdenv, lib, fetchgit, cmake, pkgconfig, git
-+, qt5, openal, glew, vulkan-loader, libpng, ffmpeg, libevdev, python27
-+, pulseaudioSupport ? true, libpulseaudio
-+, waylandSupport ? true, wayland
-+, alsaSupport ? true, alsaLib
-+}:
-+
-+let
-+  majorVersion = "0.0.6";
-+  gitVersion = "8187-790962425"; # echo $(git rev-list HEAD --count)-$(git rev-parse --short HEAD)
-+in
-+stdenv.mkDerivation rec {
-+  name = "rpcs3-${version}";
-+  version = "${majorVersion}-${gitVersion}";
-+
-+  src = fetchgit {
-+    url = "https://github.com/RPCS3/rpcs3";
-+    rev = "790962425cfb893529f72b3ef0dd1424fcc42973";
-+    sha256 = "154ys29b9xdws3bp4b7rb3kc0h9hd49g2yf3z9268cdq8aclahaa";
-+  };
-+
-+  preConfigure = ''
-+    cat > ./rpcs3/git-version.h <<EOF
-+    #define RPCS3_GIT_VERSION "${gitVersion}"
-+    #define RPCS3_GIT_BRANCH "HEAD"
-+    #define RPCS3_GIT_VERSION_NO_UPDATE 1
-     EOF
-   '';
+diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+index 19a5184f8962..29b47f29ed24 100644
+--- a/pkgs/os-specific/linux/nfs-utils/default.nix
++++ b/pkgs/os-specific/linux/nfs-utils/default.nix
+@@ -9,11 +9,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "nfs-utils-${version}";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchurl {
+     url = "https://kernel.org/pub/linux/utils/nfs-utils/${version}/${name}.tar.xz";
+-    sha256 = "08k36d7l8yqylscnln3p85lcfwi7r7g6n3bnslgmzc1i71wk92zn";
++    sha256 = "1kcn11glc3rma1gvykbk1s542mgz36ipi7yqxlk9jyh8hsiqncpq";
+   };
+ 
+   # libnfsidmap is built together with nfs-utils from the same source,
+@@ -37,8 +37,6 @@ stdenv.mkDerivation rec {
+         --replace '$dir/bin/krb5-config' ${lib.getDev kerberos}/bin/krb5-config
+     '';
+ 
+-  #configureScript = "bash -x configure";
+-
+   configureFlags =
+     [ "--enable-gss"
+       "--with-statedir=/var/lib/nfs"
+@@ -100,7 +98,9 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   # One test fails on mips.
+-  doCheck = !stdenv.isMips;
++  # doCheck = !stdenv.isMips;
++  # https://bugzilla.kernel.org/show_bug.cgi?id=203793
++  doCheck = false;
+ 
+   disallowedReferences = [ (lib.getDev kerberos) ];
  
