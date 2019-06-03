@@ -1,72 +1,41 @@
-From: "Peter Ferenczy" <ggpeti@gmail.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pg_partman: init at 4.1.0
-Date: Mon, 03 Jun 2019 23:29:51 +0000
-Message-ID: <62640.patch.d5079353a50d@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] gnome3.gnome-desktop: 3.30.2.1 -> 3.30.2.2 (#61496)
+Date: Mon, 03 Jun 2019 23:29:52 +0000
+Message-ID: <62640.patch.9afcb0b727e2@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/d5079353a50d02dcef6644bd1fdadf488f23f005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/9afcb0b727e2d0cacf802e0fdc73c8d2cd6fceca
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../servers/sql/postgresql/ext/pg_partman.nix | 33 +++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix      |  4 ++-
- 2 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_partman.nix
+- Fix thumbnailer sandbox escape, CVE-2019-11460
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-new file mode 100644
-index 000000000000..b8ca074f6627
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, postgresql }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pg_partman";
-+  version = "4.1.0";
-+
-+  buildInputs = [ postgresql ];
-+
-+  src = fetchFromGitHub {
-+    owner  = "pgpartman";
-+    repo   = pname;
-+    rev    = "refs/tags/v${version}";
-+    sha256 = "0bzv92x492jcwzhal9x4vc3vszixscdpxc6yq5rrqld26dhmsp06";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin    # For buildEnv to setup proper symlinks. See #22653
-+    mkdir -p $out/{lib,share/extension}
-+
-+    cp src/*.so      $out/lib
-+    cp updates/*     $out/share/extension
-+    cp -r sql/*      $out/share/extension
-+    cp *.control     $out/share/extension
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Partition management extension for PostgreSQL";
-+    homepage    = https://github.com/pgpartman/pg_partman;
-+    maintainers = with maintainers; [ ggpeti ];
-+    platforms   = postgresql.meta.platforms;
-+    license     = licenses.postgresql;
-+  };
-+}
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index a1ca71d2c8cf..94b71a20abff 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -34,4 +34,6 @@ self: super: {
-     timescaledb = super.callPackage ./ext/timescaledb.nix { };
+closes #60836
+---
+ pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index bac8504eeec9..30346689a0a6 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+@@ -4,13 +4,13 @@
  
-     tsearch_extras = super.callPackage ./ext/tsearch_extras.nix { };
--}
-\ No newline at end of file
-+
-+    pg_partman = super.callPackage ./ext/pg_partman.nix { };
-+}
+ stdenv.mkDerivation rec {
+   name = "gnome-desktop-${version}";
+-  version = "3.30.2.1";
++  version = "3.30.2.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-desktop/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "07s95fpfl3kjq51yxbrx6q87w812pq6bl0xdn0zzyi6qvg33m00v";
++    sha256 = "02ksmq2h4jjvjalp5x6d6v36qnp1h66qxwv2gl7kbx7dxqcp6ys3";
+   };
+ 
+   enableParallelBuilding = true;
