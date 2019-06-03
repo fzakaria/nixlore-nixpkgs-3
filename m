@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compton: try not to conflict wintypes
-Date: Mon, 03 Jun 2019 13:41:49 +0000
-Message-ID: <62528.c498261612@nixpkgs.nixlore.dev>
-In-Reply-To: <62528@nixpkgs.nixlore.dev>
-References: <62528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.stripe: 2.27.0 -> 2.29.0
+Date: Mon, 03 Jun 2019 13:42:36 +0000
+Message-ID: <62543.c498261938@nixpkgs.nixlore.dev>
+In-Reply-To: <62543@nixpkgs.nixlore.dev>
+References: <62543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62528#issuecomment-498261612
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62543#issuecomment-498261938
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu thanks!
+@GrahamcOfBorg build python37Packages.stripe
