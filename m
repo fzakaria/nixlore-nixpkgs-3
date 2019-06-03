@@ -1,27 +1,27 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Feature/qt clang integration
-Date: Mon, 03 Jun 2019 11:58:21 +0000
-Message-ID: <61348.rc289808808@nixpkgs.nixlore.dev>
-In-Reply-To: <61348.patch.3d808802f52c@nixpkgs.nixlore.dev>
-References: <61348@nixpkgs.nixlore.dev> <61348.patch.3d808802f52c@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2019 12:01:01 +0000
+Message-ID: <61348.rc289809632@nixpkgs.nixlore.dev>
+In-Reply-To: <61348.r244833116@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev> <61348.r244833116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r289808808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r289809632
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-> @@ -19,10 +19,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/compilers/llvm/8/clang/clang_qtcreator_support.patch b/pkgs/development/compilers/llvm/8/clang/clang_qtcreator_support.patch
+> @@ -0,0 +1,334 @@
 > [...]
->    };
->  
-> -  buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative ];
-> +  buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative llvmPackages_8.libclang llvmPackages_8.clang-unwrapped llvmPackages_8.clang llvmPackages_8.llvm ];
->  
->    nativeBuildInputs = [ qmake makeWrapper ];
->  
-> +  patches = [ ./0001-Fix-clang-libcpp-regexp.patch ];
+> ++add_subdirectory(clazy)
+> + add_subdirectory(clang-tidy)
+> + add_subdirectory(clang-tidy-vs)
+> + 
+> +diff --git a/tools/extra/clazy/CMakeLists.txt b/tools/extra/clazy/CMakeLists.txt
+> +index d61714d0..f563976f 100644
+> +--- a/tools/extra/clazy/CMakeLists.txt
+> ++++ b/tools/extra/clazy/CMakeLists.txt
 
-You should explain why is the patch needed.
+You almost completely replace `clazy`s original CMake file with this. Where does it come from and why is it needed?
