@@ -1,15 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gede: 2.13.1 -> 2.14.1
-Date: Mon, 03 Jun 2019 06:36:39 +0000
-Message-ID: <62416.c498131003@nixpkgs.nixlore.dev>
-In-Reply-To: <62416@nixpkgs.nixlore.dev>
-References: <62416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/btsync: remove
+Date: Mon, 03 Jun 2019 06:41:55 +0000
+Message-ID: <62529.c498132228@nixpkgs.nixlore.dev>
+In-Reply-To: <62529@nixpkgs.nixlore.dev>
+References: <62529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62416#issuecomment-498131003
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62529#issuecomment-498132228
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on NixOS. Seems ok.
+Ok, I hope all bases are covered now.
