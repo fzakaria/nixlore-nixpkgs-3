@@ -1,40 +1,35 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.scandir: 1.7 -> 1.10.0
-Date: Mon, 03 Jun 2019 18:14:14 +0000
-Message-ID: <62628.patch.55548cb38d96@nixpkgs.nixlore.dev>
-In-Reply-To: <62628@nixpkgs.nixlore.dev>
-References: <62628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasabiwallet: init at 1.1.5
+Date: Mon, 03 Jun 2019 18:24:12 +0000
+Message-ID: <62629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62628/commits/55548cb38d968ca12813fdac40305eaab9203d5c
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62629
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scandir/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/scandir/default.nix b/pkgs/development/python-modules/scandir/default.nix
-index 9aa2269c9575..2736eb2ee9a3 100644
---- a/pkgs/development/python-modules/scandir/default.nix
-+++ b/pkgs/development/python-modules/scandir/default.nix
-@@ -2,13 +2,15 @@
- 
- buildPythonPackage rec {
-   pname = "scandir";
--  version = "1.7";
-+  version = "1.10.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 ="0gbnhjzg42rj87ljv9kb648rfxph69ly3c8r9841dxy4d7l5pmdj";
-+    sha256 ="1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
-   };
- 
-+  checkPhase = "python test/run_tests.py";
-+
-   meta = with lib; {
-     description = "A better directory iterator and faster os.walk()";
-     homepage = https://github.com/benhoyt/scandir;
+Init at 1.1.5
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62629
+base-commit: 22039a182e5f70ea9770b20e0f91bb8da56dc2be
