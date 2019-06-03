@@ -1,35 +1,50 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "Tim Digel" <tim.digel@active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] riemann-tools: 0.2.13 -> 0.2.14, add more config options
-Date: Mon, 03 Jun 2019 13:08:39 +0000
-Message-ID: <62607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/riemann-tools: Add ExtraArgs Config Option
+Date: Mon, 03 Jun 2019 13:08:40 +0000
+Message-ID: <62607.patch.9c07699e5b39@nixpkgs.nixlore.dev>
+In-Reply-To: <62607@nixpkgs.nixlore.dev>
+References: <62607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62607/commits/9c07699e5b394e162ce3b6d46ca37573d2978736
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update riemann-tools (minor version).
-Add more NixOS config options (attributes and commandSwitches) to be able to customize the monitoring client.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Added option "extraArgs" to forward any switches to riemann-tools.
 ---
+ nixos/modules/services/monitoring/riemann-tools.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62607
-base-commit: d5296604c852d9cbe4149765ea94d2a3b09018ff
+diff --git a/nixos/modules/services/monitoring/riemann-tools.nix b/nixos/modules/services/monitoring/riemann-tools.nix
+index 4e8832dadc5e..a81ab594435e 100644
+--- a/nixos/modules/services/monitoring/riemann-tools.nix
++++ b/nixos/modules/services/monitoring/riemann-tools.nix
+@@ -11,7 +11,7 @@ let
+ 
+   healthLauncher = writeScriptBin "riemann-health" ''
+     #!/bin/sh
+-    exec ${pkgs.riemann-tools}/bin/riemann-health --host ${riemannHost}
++    exec ${pkgs.riemann-tools}/bin/riemann-health ${builtins.concatStringsSep " " cfg.extraArgs} --host ${riemannHost}
+   '';
+ 
+ 
+@@ -34,8 +34,16 @@ in {
+           Address of the host riemann node. Defaults to localhost.
+         '';
+       };
++      extraArgs = mkOption {
++        type = types.listOf types.string;
++        default = [];
++        description = ''
++          A list of commandline-switches forwarded to a riemann-tool.
++          See for example `riemann-health --help` for available options.
++        '';
++        example = ["-p 5555" "--timeout=30" "--attribute=myattribute=42"];
++      };
+     };
+-
+   };
+ 
+   config = mkIf cfg.enableHealth {
