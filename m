@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
-Date: Mon, 03 Jun 2019 20:29:40 +0000
-Message-ID: <62635.c498414392@nixpkgs.nixlore.dev>
-In-Reply-To: <62635@nixpkgs.nixlore.dev>
-References: <62635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vips: 8.7.4 -> 8.8.0
+Date: Mon, 03 Jun 2019 20:56:48 +0000
+Message-ID: <62591.c498423724@nixpkgs.nixlore.dev>
+In-Reply-To: <62591@nixpkgs.nixlore.dev>
+References: <62591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-498414392
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62591#issuecomment-498423724
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note for reviews, as of right now, there are a number of in-progress, development-y things in this PR that will certainly be removed before it's ready for a real review or merge consideration.
+This breaks `nip2`'s build for me, x86_64 non-nixos linux - I suspect it might need to be bumped at the same time - from what I can remember they're quite tightly bound packages.
+
+Failure log: https://gist.github.com/risicle/c5d60d3a13c726390855a0b5ca90b6ba
