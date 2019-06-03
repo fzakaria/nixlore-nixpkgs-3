@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strategies: init at 0.2.3
-Date: Mon, 03 Jun 2019 18:36:26 +0000
-Message-ID: <62627.r245052277@nixpkgs.nixlore.dev>
-In-Reply-To: <62627@nixpkgs.nixlore.dev>
-References: <62627@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2019 18:40:38 +0000
+Message-ID: <62627.rc289981617@nixpkgs.nixlore.dev>
+In-Reply-To: <62627.rc289979981@nixpkgs.nixlore.dev>
+References: <62627@nixpkgs.nixlore.dev> <62627.rc289979981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627#pullrequestreview-245052277
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627#discussion_r289981617
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/strategies/default.nix b/pkgs/development/python-modules/strategies/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "02i4ydrs9k61p8iv2vl2akks8p9gc88rw8031wlwb1zqsyjmb328";
+> +  };
+> +
+> +  propagatedBuildInputs = [ multipledispatch toolz ];
+> +  checkInputs = [ pytest ];
+> +
+> +  meta = {
+
+Think that is fine here
