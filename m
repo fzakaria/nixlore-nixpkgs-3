@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "deadloko" <deadloko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Mon, 03 Jun 2019 13:10:06 +0000
-Message-ID: <61321.c498249704@nixpkgs.nixlore.dev>
-In-Reply-To: <61321@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Feature/qt clang integration
+Date: Mon, 03 Jun 2019 13:48:55 +0000
+Message-ID: <61348.rc289853605@nixpkgs.nixlore.dev>
+In-Reply-To: <61348.rc289809632@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev> <61348.rc289809632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-498249704
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r289853605
+X-GitHub-Login: deadloko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto staging so we can proceed with merging it.
+> diff --git a/pkgs/development/compilers/llvm/8/clang/clang_qtcreator_support.patch b/pkgs/development/compilers/llvm/8/clang/clang_qtcreator_support.patch
+> @@ -0,0 +1,334 @@
+> [...]
+> ++add_subdirectory(clazy)
+> + add_subdirectory(clang-tidy)
+> + add_subdirectory(clang-tidy-vs)
+> + 
+> +diff --git a/tools/extra/clazy/CMakeLists.txt b/tools/extra/clazy/CMakeLists.txt
+> +index d61714d0..f563976f 100644
+> +--- a/tools/extra/clazy/CMakeLists.txt
+> ++++ b/tools/extra/clazy/CMakeLists.txt
+
+We need to build clazy as clang plugin, not stand alone version, to be later invoked from clang executable.
