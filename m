@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: add bash to buildInputs
-Date: Mon, 03 Jun 2019 15:36:41 +0000
-Message-ID: <62553.r244959889@nixpkgs.nixlore.dev>
-In-Reply-To: <62553@nixpkgs.nixlore.dev>
-References: <62553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: Fix wrong fluidsynth version
+Date: Mon, 03 Jun 2019 15:39:47 +0000
+Message-ID: <62538.c498310423@nixpkgs.nixlore.dev>
+In-Reply-To: <62538@nixpkgs.nixlore.dev>
+References: <62538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62553#pullrequestreview-244959889
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62538#issuecomment-498310423
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems OK.  Tested on `ghc.x86_64-linux`.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+@Hodapp87 please open a PR against the release branch if a backport makes sense (use`cherry-pick -x`).
