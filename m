@@ -1,46 +1,38 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] citra: 2018-06-09 -> 2019-05-25
-Date: Mon, 03 Jun 2019 16:50:13 +0000
-Message-ID: <62620.patch.2cbcf31860e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] android-udev-rules: 20190114 -> 20190315
+Date: Mon, 03 Jun 2019 16:50:14 +0000
+Message-ID: <62620.patch.2726c94361a9@nixpkgs.nixlore.dev>
 In-Reply-To: <62620@nixpkgs.nixlore.dev>
 References: <62620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/2cbcf31860e609d830754298b79b1ecf2d1008a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/2726c94361a91b22d33598ffc4370ec2efa7720c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/citra/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/android-udev-rules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
-index 1845757fb308..b0d422385424 100644
---- a/pkgs/misc/emulators/citra/default.nix
-+++ b/pkgs/misc/emulators/citra/default.nix
-@@ -2,19 +2,18 @@
+diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
+index bfacdd4a2f42..b03636d6f7f6 100644
+--- a/pkgs/os-specific/linux/android-udev-rules/default.nix
++++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation rec { 
-   name = "citra-${version}";
--  version = "2018-06-09";
-+  version = "2019-05-25";
+ stdenv.mkDerivation rec {
+   name = "android-udev-rules-${version}";
+-  version = "20190114";
++  version = "20190315";
  
-   # Submodules
-   src = fetchgit {
-     url = "https://github.com/citra-emu/citra";
--    rev = "cf9bfe0690f1934847500cc5079b1aaf3299a507";
--    sha256 = "1ryc5d3fnhzlrzh1yljbq9x5n79dsb5hgqdba8z4x56iccx0kd0p";
-+    rev = "186ffc235f744dad315a603a98cce4597ef0f65f";
-+    sha256 = "0w24an80yjmkfcxjzdvsbpahx46bmd90liq5m6qva5pgnpmxx7pn";
+   src = fetchFromGitHub {
+     owner = "M0Rf30";
+     repo = "android-udev-rules";
+     rev = version;
+-    sha256 = "1x3vaq8jpnfhxc2lzz5jnlz219w66sn151v5fkdgv68pya4nzhjj";
++    sha256 = "1w8zkww3cj6yzcsfzwvj1gkf4dfflhp1vd9fixnmlbm43kwkqrdr";
    };
  
-   enableParallelBuilding = true;
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ SDL2 qtbase qtmultimedia boost curl gtest ];
--  cmakeFlags = [ "-DUSE_SYSTEM_CURL=ON" "-DUSE_SYSTEM_GTEST=ON" ];
-+  buildInputs = [ SDL2 qtbase qtmultimedia boost ];
- 
-   preConfigure = ''
-     # Trick configure system.
+   installPhase = ''
