@@ -1,16 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 23.1 -> 24.0
-Date: Mon, 03 Jun 2019 07:16:33 +0000
-Message-ID: <62560.c498140998@nixpkgs.nixlore.dev>
-In-Reply-To: <62560@nixpkgs.nixlore.dev>
-References: <62560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilt: 0.8.1 -> 0.8.8
+Date: Mon, 03 Jun 2019 07:27:01 +0000
+Message-ID: <62582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62560#issuecomment-498140998
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62582
+X-GitHub-Login: anton-dessiatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openmpi
-@GrahamcOfBorg build infiniband-diags
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62582
+base-commit: ae71c13a92f7e3b7968e8b7b1db9f6238dc00a25
