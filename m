@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.stripe: 2.27.0 -> 2.29.0
-Date: Mon, 03 Jun 2019 13:46:08 +0000
-Message-ID: <62543.merged.1559569568@nixpkgs.nixlore.dev>
-In-Reply-To: <62543@nixpkgs.nixlore.dev>
-References: <62543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Enable IPv6 support for IPVS (CONFIG_IP_VS_IPV6 y)
+Date: Mon, 03 Jun 2019 13:48:28 +0000
+Message-ID: <62172.c498264177@nixpkgs.nixlore.dev>
+In-Reply-To: <62172@nixpkgs.nixlore.dev>
+References: <62172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62543
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62172#issuecomment-498264177
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e8696f7b16254961b0421381f19289d2e73ced2.
+This change just includes the support code into the kernel, it doesn't actually setup anything with IPVS (by default)
