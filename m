@@ -1,15 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs implicit global configuration file is an hidden source of non reproducibility
-Date: Mon, 03 Jun 2019 08:16:09 +0000
-Message-ID: <62513.c498158683@nixpkgs.nixlore.dev>
-In-Reply-To: <62513@nixpkgs.nixlore.dev>
-References: <62513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.12 -> 4.1.13
+Date: Mon, 03 Jun 2019 08:40:13 +0000
+Message-ID: <62497.c498166622@nixpkgs.nixlore.dev>
+In-Reply-To: <62497@nixpkgs.nixlore.dev>
+References: <62497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62513#issuecomment-498158683
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62497#issuecomment-498166622
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same is true for `overlays` setting which will be read from the global configuration file too. I updated my description accordingly.
+@GrahamcOfBorg test pdns-recursor
