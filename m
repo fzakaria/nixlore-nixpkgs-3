@@ -1,33 +1,63 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <suhr@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strategies: init at 0.2.3
-Date: Mon, 03 Jun 2019 18:08:12 +0000
-Message-ID: <62627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strategies: init at 0.2.3
+Date: Mon, 03 Jun 2019 18:08:13 +0000
+Message-ID: <62627.patch.8686d27086b3@nixpkgs.nixlore.dev>
+In-Reply-To: <62627@nixpkgs.nixlore.dev>
+References: <62627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627/commits/8686d27086b380282b877fd5161fbd7daa6006d8
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/strategies/default.nix     | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/strategies/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62627
-base-commit: 64f837491c2221aa56bed28586d7ec1f570246d9
+diff --git a/pkgs/development/python-modules/strategies/default.nix b/pkgs/development/python-modules/strategies/default.nix
+new file mode 100644
+index 000000000000..2b03ddcf9c94
+--- /dev/null
++++ b/pkgs/development/python-modules/strategies/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi
++, multipledispatch, toolz
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "strategies";
++  version = "0.2.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "02i4ydrs9k61p8iv2vl2akks8p9gc88rw8031wlwb1zqsyjmb328";
++  };
++
++  propagatedBuildInputs = [ multipledispatch toolz ];
++  checkInputs = [ pytest ];
++
++  meta = {
++    description = "A Python library for control flow programming";
++    homepage    = "https://github.com/logpy/strategies";
++    license     = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ suhr ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 46de38b0bf35..163e14b7d86d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4419,6 +4419,8 @@ in {
+ 
+   statsmodels = callPackage ../development/python-modules/statsmodels { };
+ 
++  strategies = callPackage ../development/python-modules/strategies { };
++
+   stravalib = callPackage ../development/python-modules/stravalib { };
+ 
+   streamz = callPackage ../development/python-modules/streamz { };
