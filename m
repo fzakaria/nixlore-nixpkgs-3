@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/virtualization: Options to add an extra disk in virtualbox VM
-Date: Sun, 02 Jun 2019 17:56:47 +0000
-Message-ID: <60246.rc289651824@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2019 07:09:14 +0000
+Message-ID: <60246.rc289710750@nixpkgs.nixlore.dev>
 In-Reply-To: <60246.rc289641871@nixpkgs.nixlore.dev>
 References: <60246@nixpkgs.nixlore.dev> <60246.rc289641871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246#discussion_r289651824
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246#discussion_r289710750
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          options = {
 > +            size = mkOption {
 
-That battle is already lost unfortunately - there's `(baseImage,memory)Size` (both in MiB) too, and I guess, we should stay consistent with these options.
+> That battle is already lost unfortunately - there's `(baseImage,memory)Size` (both in MiB) too, and I guess, we should stay consistent with these options.
+
+Right then.
