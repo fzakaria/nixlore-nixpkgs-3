@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: add aarch64-linux to platforms
-Date: Mon, 03 Jun 2019 18:16:53 +0000
-Message-ID: <62334.merged.1559585813@nixpkgs.nixlore.dev>
-In-Reply-To: <62334@nixpkgs.nixlore.dev>
-References: <62334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: 1.20.4 -> 1.20.5
+Date: Mon, 03 Jun 2019 18:27:11 +0000
+Message-ID: <62275.c498371969@nixpkgs.nixlore.dev>
+In-Reply-To: <62275@nixpkgs.nixlore.dev>
+References: <62275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62334
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62275#issuecomment-498371969
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfec14e1fe1331dca6b562ee5293961231edae6e.
+This isn't a large rebuild, so it could go directly to master (but it should be tested a bit at least in any case).
