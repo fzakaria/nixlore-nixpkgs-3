@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strategies: init at 0.2.3
-Date: Mon, 03 Jun 2019 18:40:38 +0000
-Message-ID: <62627.rc289981617@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2019 18:44:43 +0000
+Message-ID: <62627.rc289983232@nixpkgs.nixlore.dev>
 In-Reply-To: <62627.rc289979981@nixpkgs.nixlore.dev>
 References: <62627@nixpkgs.nixlore.dev> <62627.rc289979981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627#discussion_r289981617
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627#discussion_r289983232
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-Think that is fine here
+Sympy doesn't have it too: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/sympy/default.nix#L37
