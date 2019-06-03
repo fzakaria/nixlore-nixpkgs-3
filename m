@@ -1,35 +1,42 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] just: 0.4.3 -> 0.4.4
-Date: Mon, 03 Jun 2019 02:09:04 +0000
-Message-ID: <62561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] just: 0.4.3 -> 0.4.4
+Date: Mon, 03 Jun 2019 02:09:05 +0000
+Message-ID: <62561.patch.81eaee81432a@nixpkgs.nixlore.dev>
+In-Reply-To: <62561@nixpkgs.nixlore.dev>
+References: <62561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62561/commits/81eaee81432a1665d84cc9772e2a64aae252ea45
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `just` to the latest release.
-https://github.com/casey/just/releases/tag/v0.4.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/just/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62561
-base-commit: 63684d50be5f52764c1e866db52cb623df346f76
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+index a819c157a57f..447cc51ac39b 100644
+--- a/pkgs/development/tools/just/default.nix
++++ b/pkgs/development/tools/just/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "just";
+-  version = "0.4.3";
++  version = "0.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "casey";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0zlxnbifmw1l3j4qw4l8d1mxyj0a7qw2fq90ffghf79f9zgrl4g3";
++    sha256 = "06k1pl2qmmr9q0ffw6l0dzqqfgpckmrdzjpzn9cw23shhihv99a8";
+   };
+ 
+-  cargoSha256 = "0i7qa6qwvql9nv88vg6d7b1bh50xx53phd341fxba4a27kbmalqg";
++  cargoSha256 = "1blsdl9dsq24vhm8cg1ja9m4b3h343lndibq6wz2kcwdq4i8jhd0";
+ 
+   checkInputs = [ coreutils bash dash ];
+ 
