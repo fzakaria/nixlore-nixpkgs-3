@@ -1,15 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using dockerTools for Julia 1.1 includes gfortran in image
-Date: Mon, 03 Jun 2019 14:29:24 +0000
-Message-ID: <62588.c498280705@nixpkgs.nixlore.dev>
-In-Reply-To: <62588@nixpkgs.nixlore.dev>
-References: <62588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
+Date: Mon, 03 Jun 2019 14:30:01 +0000
+Message-ID: <62608.rc289873808@nixpkgs.nixlore.dev>
+In-Reply-To: <62608.patch.e7be5691bab4@nixpkgs.nixlore.dev>
+References: <62608@nixpkgs.nixlore.dev> <62608.patch.e7be5691bab4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62588#issuecomment-498280705
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#discussion_r289873808
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix why-depends` can help you debug this. Something like `nix why-depends nixpkgs.julia nixpkgs.gfortran`
+> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+> @@ -34,7 +27,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [
+>      wayland libxkbcommon pcre json_c dbus libevdev
+>      pango cairo libinput libcap pam gdk_pixbuf
+> -    wlroots wayland-protocols
+> +    wlroots wayland-protocols swaybg
+
+Have you managed to test this as it was my understanding that this would not be sufficient to get sway to find swaybg
