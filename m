@@ -1,31 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] bintools-wrapper: set low priority
-Date: Mon, 03 Jun 2019 23:29:43 +0000
-Message-ID: <62640.patch.238ba9ea0e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] gnutar: set low priority
+Date: Mon, 03 Jun 2019 23:29:44 +0000
+Message-ID: <62640.patch.a14185ea03d5@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/238ba9ea0e772ed9bde07edf544f9a0657da1187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/a14185ea03d53d11216660451c0edb11e18af935
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f6f223c1821681f992a461ca97492189a2a5fd7)
+(cherry picked from commit 83254ec1af301c1a1178942b106c2e89ecfde8a2)
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/archivers/gnutar/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 142f5255caad..59a7ded4bdd8 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -327,6 +327,7 @@ stdenv.mkDerivation {
-     { description =
-         stdenv.lib.attrByPath ["meta" "description"] "System binary utilities" bintools_
-         + " (wrapper script)";
-+      priority = 10;
-   } // optionalAttrs useMacosReexportHack {
-     platforms = stdenv.lib.platforms.darwin;
+diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+index a6f5052ad08a..8ec34ce6730b 100644
+--- a/pkgs/tools/archivers/gnutar/default.nix
++++ b/pkgs/tools/archivers/gnutar/default.nix
+@@ -62,5 +62,7 @@ stdenv.mkDerivation rec {
+ 
+     maintainers = [ ];
+     platforms = stdenv.lib.platforms.all;
++
++    priority = 10;
    };
+ }
