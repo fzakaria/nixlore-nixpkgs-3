@@ -1,45 +1,35 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ZFS root breaks documentation.nixos.includeAllModules
-Date: Mon, 03 Jun 2019 11:44:05 +0000
-Message-ID: <62602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-web: 0.6.23 -> 0.6.25
+Date: Mon, 03 Jun 2019 12:04:59 +0000
+Message-ID: <62603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62602
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62603
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Having a ZFS root filesystem mount set _somehow_ breaks NixOS manual builds with `documentation.nixos.includeAllModules`.
+[changelog](https://github.com/koute/cargo-web#changelog)
 
-### Steps to reproduce
-```
-nix-build '<nixpkgs/nixos>' --arg configuration ./minimal.nix -A config.system.build.manual --show-trace --no-out-link --builders ''
-error: while evaluating the attribute 'buildCommand' of the derivation 'nixos-manual-html' at /nix/store/v3dq4c5n9w6cbfmgmadpdh28s2bdrzym-nixos-19.09pre181231.aa440d87866/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'buildCommand' of the derivation 'manual-olinkdb' at /nix/store/v3dq4c5n9w6cbfmgmadpdh28s2bdrzym-nixos-19.09pre181231.aa440d87866/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'buildCommand' of the derivation 'nixos-manual-combined' at /nix/store/v3dq4c5n9w6cbfmgmadpdh28s2bdrzym-nixos-19.09pre181231.aa440d87866/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'buildCommand' of the derivation 'generated-docbook' at /nix/store/v3dq4c5n9w6cbfmgmadpdh28s2bdrzym-nixos-19.09pre181231.aa440d87866/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'buildCommand' of the derivation 'options-db.xml' at /nix/store/v3dq4c5n9w6cbfmgmadpdh28s2bdrzym-nixos-19.09pre181231.aa440d87866/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-in 'toFile': the file 'options.xml' cannot refer to derivation outputs, at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/doc/manual/default.nix:80:16
-```
-`minimal.nix` contents:
-```nix
-{ config, lib, pkgs, ... }:
-{
-  fileSystems = {
-    "/" = {
-      fsType = "zfs";
-    };
-  };
-  documentation.nixos = {
-    enable = true;
-    includeAllModules = true;
-  };
-}
-```
-This works fine if it is any mountpoint other than `/` (of the small set I tested, anyway :p), and any other `fsType` (ok, I admit, I only tried like four), or if `includeAllModules` is set to `false`. `nixpkgs` is `nixos-unstable` (`nixos-19.09pre181231.aa440d87866`).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62602
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62603
+base-commit: 70204c2ab675d975fa73bb3b3239574c14fc91f1
