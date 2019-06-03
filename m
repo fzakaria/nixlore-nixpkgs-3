@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proot/talloc fixes
-Date: Mon, 03 Jun 2019 17:56:56 +0000
-Message-ID: <62618.merged.1559584616@nixpkgs.nixlore.dev>
-In-Reply-To: <62618@nixpkgs.nixlore.dev>
-References: <62618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: 3.10.0 -> 3.11.1
+Date: Mon, 03 Jun 2019 17:57:07 +0000
+Message-ID: <62626.c498361162@nixpkgs.nixlore.dev>
+In-Reply-To: <62626@nixpkgs.nixlore.dev>
+References: <62626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62618
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62626#issuecomment-498361162
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64f837491c2221aa56bed28586d7ec1f570246d9.
+I changed the repo owner to erlang because it was pulled into the erlang organization quite a while ago.
