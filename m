@@ -1,65 +1,43 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] Merge ffmpeg-full: nvenc doesn't imply nonfree licensing
-Date: Mon, 03 Jun 2019 23:28:40 +0000
-Message-ID: <62640.patch.8ce6566d41e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ffmpeg-full: fix the build phase
+Date: Mon, 03 Jun 2019 23:28:41 +0000
+Message-ID: <62640.patch.2c3fe2d0dff8@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/8ce6566d41e09b70a07317980392c5d22e0ef18b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/2c3fe2d0dff8b9096dee81fd0cb0d0ffce4d92c8
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a port of #55442 to master.
+I was surprised the build is so slow, and I see it's single-threaded
+due to all work being done in install phase :-/
+Please, do *not* rewrite phases unless you're really confident it's
+a good approach; typically postFoo and preFoo is much better.
 
-(cherry picked from commit b1565e5af8f54f1a1235881fd0245898c5157a37)
+I considered filing this ffmpeg-related string of changes as a PR,
+but in the end it doesn't seem likely to need review and we have too
+many PRs as it is...
+
+(cherry picked from commit 5236232eea9a5cef21fe1f38c0ee22fd2a2bacfe)
 ---
- pkgs/development/libraries/ffmpeg-full/default.nix      | 5 ++---
- pkgs/development/libraries/nv-codec-headers/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 6eb12a3223cb..2bb55102aa2f 100644
+index 2bb55102aa2f..05da125dd266 100644
 --- a/pkgs/development/libraries/ffmpeg-full/default.nix
 +++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -97,7 +97,7 @@
- , libXv ? null # Xlib support
- , libXext ? null # Xlib support
- , lzma ? null # xz-utils
--, nvenc ? false, nvidia-video-sdk ? null, nv-codec-headers ? null # NVIDIA NVENC support
-+, nvenc ? false, nv-codec-headers ? null # NVIDIA NVENC support
- , callPackage # needed for NVENC to access external ffmpeg nvidia headers
- , openal ? null # OpenAL 1.1 capture support
- #, opencl ? null # OpenCL code
-@@ -227,7 +227,6 @@ assert libxcbxfixesExtlib -> libxcb != null;
- assert libxcbshapeExtlib -> libxcb != null;
- assert openglExtlib -> libGLU_combined != null;
- assert opensslExtlib -> gnutls == null && openssl != null && nonfreeLicensing;
--assert nvenc -> nvidia-video-sdk != null && nonfreeLicensing;
- 
- stdenv.mkDerivation rec {
-   name = "ffmpeg-full-${version}";
-@@ -416,7 +415,7 @@ stdenv.mkDerivation rec {
-     ++ optionals nonfreeLicensing [ fdk_aac openssl ]
-     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
-     ++ optionals isLinux [ alsaLib libraw1394 libv4l ]
--    ++ optionals nvenc [ nvidia-video-sdk nv-codec-headers ]
-+    ++ optional nvenc nv-codec-headers
-     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
+@@ -420,8 +420,8 @@ stdenv.mkDerivation rec {
                                     MediaToolbox VideoDecodeAcceleration
                                     libiconv cf-private /* For _OBJC_EHTYPE_$_NSException */ ];
-diff --git a/pkgs/development/libraries/nv-codec-headers/default.nix b/pkgs/development/libraries/nv-codec-headers/default.nix
-index 07ec502cd12a..73ed932afb63 100644
---- a/pkgs/development/libraries/nv-codec-headers/default.nix
-+++ b/pkgs/development/libraries/nv-codec-headers/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "FFmpeg version of headers for NVENC";
-     homepage = http://ffmpeg.org/;
--    license = stdenv.lib.licenses.gpl3Plus;
-+    license = stdenv.lib.licenses.mit;
-     maintainers = [ stdenv.lib.maintainers.MP2E ];
-     platforms = stdenv.lib.platforms.all;
-   };
+ 
+-  # Build qt-faststart executable
+-  buildPhase = optional qtFaststartProgram ''make tools/qt-faststart'';
++  buildFlags = [ "all" ]
++    ++ optional qtFaststartProgram "tools/qt-faststart"; # Build qt-faststart executable
+ 
+   # Hacky framework patching technique borrowed from the phantomjs2 package
+   postInstall = optionalString qtFaststartProgram ''
