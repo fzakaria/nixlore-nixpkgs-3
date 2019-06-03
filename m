@@ -1,252 +1,190 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nixos/journalbeat: support journalbeat >= 6 & add test
-Date: Mon, 03 Jun 2019 23:28:33 +0000
-Message-ID: <62640.patch.f565fa5b5b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] leptonica: patch multiple CVEs
+Date: Mon, 03 Jun 2019 23:28:34 +0000
+Message-ID: <62640.patch.0861ad591a96@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/f565fa5b5b9a3eb0d87bd00b9afbb3da67e30fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/0861ad591a96ad7246335c9cb35f51126874ea12
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 477c552c7d70135819e8b3c04860336abeb7e811)
----
- .../modules/services/logging/journalbeat.nix  | 43 +++++++++++--
- nixos/tests/elk.nix                           | 61 ++++++++++++++++---
- 2 files changed, 91 insertions(+), 13 deletions(-)
+this should fix CVE-2018-3836, CVE-2018-7186, CVE-2018-7247 & CVE-2018-7440
 
-diff --git a/nixos/modules/services/logging/journalbeat.nix b/nixos/modules/services/logging/journalbeat.nix
-index 8186a3b02c37..89f53b1b2454 100644
---- a/nixos/modules/services/logging/journalbeat.nix
-+++ b/nixos/modules/services/logging/journalbeat.nix
-@@ -5,11 +5,13 @@ with lib;
- let
-   cfg = config.services.journalbeat;
+a fix for CVE-2018-7441 & CVE-2018-7442 is *not* included as its patches
+are very wide-ranging
+
+also enable tests to give confidence that I'm not completely butchering
+the code
+---
+ .../libraries/leptonica/CVE-2018-3836.patch   | 95 +++++++++++++++++++
+ .../libraries/leptonica/default.nix           | 39 ++++++--
+ 2 files changed, 127 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/libraries/leptonica/CVE-2018-3836.patch
+
+diff --git a/pkgs/development/libraries/leptonica/CVE-2018-3836.patch b/pkgs/development/libraries/leptonica/CVE-2018-3836.patch
+new file mode 100644
+index 000000000000..f1b4170fbaae
+--- /dev/null
++++ b/pkgs/development/libraries/leptonica/CVE-2018-3836.patch
+@@ -0,0 +1,95 @@
++--- a/src/allheaders.h
+++++ b/src/allheaders.h
++@@ -2600,6 +2600,7 @@
++ LEPT_DLL extern char * stringReverse ( const char *src );
++ LEPT_DLL extern char * strtokSafe ( char *cstr, const char *seps, char **psaveptr );
++ LEPT_DLL extern l_int32 stringSplitOnToken ( char *cstr, const char *seps, char **phead, char **ptail );
+++LEPT_DLL extern l_int32 stringCheckForChars ( const char *src, const char *chars, l_int32 *pfound );
++ LEPT_DLL extern char * stringRemoveChars ( const char *src, const char *remchars );
++ LEPT_DLL extern l_int32 stringFindSubstr ( const char *src, const char *sub, l_int32 *ploc );
++ LEPT_DLL extern char * stringReplaceSubstr ( const char *src, const char *sub1, const char *sub2, l_int32 *pfound, l_int32 *ploc );
++--- a/src/gplot.c
+++++ b/src/gplot.c
++@@ -141,9 +141,10 @@
++             const char  *xlabel,
++             const char  *ylabel)
++ {
++-char   *newroot;
++-char    buf[L_BUF_SIZE];
++-GPLOT  *gplot;
+++char    *newroot;
+++char     buf[L_BUF_SIZE];
+++l_int32  badchar;
+++GPLOT   *gplot;
++ 
++     PROCNAME("gplotCreate");
++ 
++@@ -152,6 +153,9 @@
++     if (outformat != GPLOT_PNG && outformat != GPLOT_PS &&
++         outformat != GPLOT_EPS && outformat != GPLOT_LATEX)
++         return (GPLOT *)ERROR_PTR("outformat invalid", procName, NULL);
+++    stringCheckForChars(rootname, "`;&|><\"?*", &badchar);
+++    if (badchar)  /* danger of command injection */
+++        return (GPLOT *)ERROR_PTR("invalid rootname", procName, NULL);
++ 
++     if ((gplot = (GPLOT *)LEPT_CALLOC(1, sizeof(GPLOT))) == NULL)
++         return (GPLOT *)ERROR_PTR("gplot not made", procName, NULL);
++--- a/src/utils2.c
+++++ b/src/utils2.c
++@@ -42,6 +42,7 @@
++  *           l_int32    stringSplitOnToken()
++  *
++  *       Find and replace string and array procs
+++ *           l_int32    stringCheckForChars()
++  *           char      *stringRemoveChars()
++  *           l_int32    stringFindSubstr()
++  *           char      *stringReplaceSubstr()
++@@ -701,6 +702,48 @@
++ /*--------------------------------------------------------------------*
++  *                       Find and replace procs                       *
++  *--------------------------------------------------------------------*/
+++/*!
+++ * \brief   stringCheckForChars()
+++ *
+++ * \param[in]    src      input string; can be of zero length
+++ * \param[in]    chars    string of chars to be searched for in %src
+++ * \param[out]   pfound   1 if any characters are found; 0 otherwise
+++ * \return  0 if OK, 1 on error
+++ *
+++ * <pre>
+++ * Notes:
+++ *      (1) This can be used to sanitize an operation by checking for
+++ *          special characters that don't belong in a string.
+++ * </pre>
+++ */
+++l_int32
+++stringCheckForChars(const char  *src,
+++                    const char  *chars,
+++                    l_int32     *pfound)
+++{
+++char     ch;
+++l_int32  i, n;
+++
+++    PROCNAME("stringCheckForChars");
+++
+++    if (!pfound)
+++        return ERROR_INT("&found not defined", procName, 1);
+++    *pfound = FALSE;
+++    if (!src || !chars)
+++        return ERROR_INT("src and chars not both defined", procName, 1);
+++
+++    n = strlen(src);
+++    for (i = 0; i < n; i++) {
+++        ch = src[i];
+++        if (strchr(chars, ch)) {
+++            *pfound = TRUE;
+++            break;
+++        }
+++    }
+++    return 0;
+++}
+++
+++
++ /*!
++  * \brief   stringRemoveChars()
++  *
+diff --git a/pkgs/development/libraries/leptonica/default.nix b/pkgs/development/libraries/leptonica/default.nix
+index b9b6c3c7c24f..1bcde3401287 100644
+--- a/pkgs/development/libraries/leptonica/default.nix
++++ b/pkgs/development/libraries/leptonica/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, fetchpatch, autoreconfHook, pkgconfig
+-, giflib, libjpeg, libpng, libtiff, libwebp, openjpeg, zlib
++, giflib, libjpeg, libpng, libtiff, libwebp, openjpeg, zlib, which, gnuplot
+ }:
  
-+  lt6 = builtins.compareVersions cfg.package.version "6" < 0;
-+
-   journalbeatYml = pkgs.writeText "journalbeat.yml" ''
-     name: ${cfg.name}
-     tags: ${builtins.toJSON cfg.tags}
- 
--    journalbeat.cursor_state_file: ${cfg.stateDir}/cursor-state
-+    ${optionalString lt6 "journalbeat.cursor_state_file: /var/lib/${cfg.stateDir}/cursor-state"}
- 
-     ${cfg.extraConfig}
-   '';
-@@ -22,6 +24,16 @@ in
- 
-       enable = mkEnableOption "journalbeat";
- 
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.journalbeat;
-+        defaultText = "pkgs.journalbeat";
-+        example = literalExample "pkgs.journalbeat7";
-+        description = ''
-+          The journalbeat package to use
-+        '';
-+      };
-+
-       name = mkOption {
-         type = types.str;
-         default = "journalbeat";
-@@ -36,13 +48,17 @@ in
- 
-       stateDir = mkOption {
-         type = types.str;
--        default = "/var/lib/journalbeat";
--        description = "The state directory. Journalbeat's own logs and other data are stored here.";
-+        default = "journalbeat";
-+        description = ''
-+          Directory below <literal>/var/lib/</literal> to store journalbeat's
-+          own logs and other data. This directory will be created automatically
-+          using systemd's StateDirectory mechanism.
-+        '';
-       };
- 
-       extraConfig = mkOption {
-         type = types.lines;
--        default = ''
-+        default = optionalString lt6 ''
-           journalbeat:
-             seek_position: cursor
-             cursor_seek_fallback: tail
-@@ -61,7 +77,16 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    systemd.services.journalbeat = with pkgs; {
-+    assertions = [
-+      {
-+        assertion = !hasPrefix "/" cfg.stateDir;
-+        message =
-+          "The option services.journalbeat.stateDir shouldn't be an absolute directory." +
-+          " It should be a directory relative to /var/lib/.";
-+      }
-+    ];
-+
-+    systemd.services.journalbeat = {
-       description = "Journalbeat log shipper";
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
-@@ -69,7 +94,13 @@ in
-         mkdir -p ${cfg.stateDir}/logs
-       '';
-       serviceConfig = {
--        ExecStart = "${pkgs.journalbeat}/bin/journalbeat -c ${journalbeatYml} -path.data ${cfg.stateDir}/data -path.logs ${cfg.stateDir}/logs";
-+        StateDirectory = cfg.stateDir;
-+        ExecStart = ''
-+          ${cfg.package}/bin/journalbeat \
-+            -c ${journalbeatYml} \
-+            -path.data /var/lib/${cfg.stateDir}/data \
-+            -path.logs /var/lib/${cfg.stateDir}/logs'';
-+        Restart = "always";
-       };
-     };
+ stdenv.mkDerivation rec {
+@@ -11,12 +11,34 @@ stdenv.mkDerivation rec {
+     sha256 = "0qpcidvv6igybrrhj0m6j47g642c8sk1qn4dpj82mgd38xx52skl";
    };
-diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
-index 3b3fbd73dd5f..95371ef44436 100644
---- a/nixos/tests/elk.nix
-+++ b/nixos/tests/elk.nix
-@@ -12,6 +12,11 @@ with pkgs.lib;
- let
-   esUrl = "http://localhost:9200";
  
-+  totalHits = message :
-+    "curl --silent --show-error '${esUrl}/_search' -H 'Content-Type: application/json' " +
-+    ''-d '{\"query\" : { \"match\" : { \"message\" : \"${message}\"}}}' '' +
-+    "| jq .hits.total";
+-  patches = stdenv.lib.singleton (fetchpatch {
+-    # configure: Support pkg-config
+-    url = "https://github.com/DanBloomberg/leptonica/commit/"
+-        + "4476d162cc191a0fefb2ce434153e12bbf188664.patch";
+-    sha256 = "1razzp2g49shfaravfqpxm3ivcd1r92lvqysll6nnf6d1wp9865s";
+-  });
++  patches = [
++    (fetchpatch {
++      # configure: Support pkg-config
++      url = "https://github.com/DanBloomberg/leptonica/commit/"
++          + "4476d162cc191a0fefb2ce434153e12bbf188664.patch";
++      sha256 = "1razzp2g49shfaravfqpxm3ivcd1r92lvqysll6nnf6d1wp9865s";
++    })
++    # stripped down copy of upstream commit b88c821f8d347bce0aea86d606c710303919f3d2
++    ./CVE-2018-3836.patch
++    (fetchpatch {
++      # CVE-2018-7186
++      url = "https://github.com/DanBloomberg/leptonica/commit/"
++          + "ee301cb2029db8a6289c5295daa42bba7715e99a.patch";
++      sha256 = "0cgb7mvz2px1rg5i80wk1wxxjvzjga617d8q6j7qygkp7jm6495d";
++    })
++    (fetchpatch {
++      # CVE-2018-7247
++      url = "https://github.com/DanBloomberg/leptonica/commit/"
++          + "c1079bb8e77cdd426759e466729917ca37a3ed9f.patch";
++      sha256 = "1z4iac5gwqggh7aa8cvyp6nl9fwd1v7wif26caxc9y5qr3jj34qf";
++    })
++    (fetchpatch {
++      # CVE-2018-7440
++      url = "https://github.com/DanBloomberg/leptonica/commit/"
++          + "49ecb6c2dfd6ed5078c62f4a8eeff03e3beced3b.patch";
++      sha256 = "1hjmva98iaw9xj7prg7aimykyayikcwnk4hk0380007hqb35lqmy";
++    })
++  ];
+ 
+   postPatch = ''
+     # Remove the AC_SUBST() macros on *_LIBS, because the *_LIBS variables will
+@@ -34,6 +56,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ giflib libjpeg libpng libtiff libwebp openjpeg zlib ];
+ 
++  checkInputs = [ which gnuplot ];
++  doCheck = true;
 +
-   mkElkTest = name : elk :
-    let elasticsearchGe7 = builtins.compareVersions elk.elasticsearch.version "7" >= 0;
-    in makeTest {
-@@ -21,7 +26,7 @@ let
-     };
-     nodes = {
-       one =
--        { pkgs, ... }: {
-+        { pkgs, lib, ... }: {
-             # Not giving the machine at least 2060MB results in elasticsearch failing with the following error:
-             #
-             #   OpenJDK 64-Bit Server VM warning:
-@@ -40,6 +45,26 @@ let
-             environment.systemPackages = [ pkgs.jq ];
- 
-             services = {
-+
-+              journalbeat = let lt6 = builtins.compareVersions
-+                                        elk.journalbeat.version "6" < 0; in {
-+                enable = true;
-+                package = elk.journalbeat;
-+                extraConfig = mkOptionDefault (''
-+                  logging:
-+                    to_syslog: true
-+                    level: warning
-+                    metrics.enabled: false
-+                  output.elasticsearch:
-+                    hosts: [ "127.0.0.1:9200" ]
-+                    ${optionalString lt6 "template.enabled: false"}
-+                '' + optionalString (!lt6) ''
-+                  journalbeat.inputs:
-+                  - paths: []
-+                    seek: cursor
-+                '');
-+              };
-+
-               logstash = {
-                 enable = true;
-                 package = elk.logstash;
-@@ -107,14 +132,19 @@ let
-     testScript = ''
-       startAll;
- 
-+      # Wait until elasticsearch is listening for connections.
-       $one->waitForUnit("elasticsearch.service");
-+      $one->waitForOpenPort(9200);
- 
-       # Continue as long as the status is not "red". The status is probably
-       # "yellow" instead of "green" because we are using a single elasticsearch
-       # node which elasticsearch considers risky.
-       #
--      # TODO: extend this test with multiple elasticsearch nodes and see if the status turns "green".
--      $one->waitUntilSucceeds("curl --silent --show-error '${esUrl}/_cluster/health' | jq .status | grep -v red");
-+      # TODO: extend this test with multiple elasticsearch nodes
-+      #       and see if the status turns "green".
-+      $one->waitUntilSucceeds(
-+        "curl --silent --show-error '${esUrl}/_cluster/health' " .
-+        "| jq .status | grep -v red");
- 
-       # Perform some simple logstash tests.
-       $one->waitForUnit("logstash.service");
-@@ -123,16 +153,28 @@ let
- 
-       # See if kibana is healthy.
-       $one->waitForUnit("kibana.service");
--      $one->waitUntilSucceeds("curl --silent --show-error 'http://localhost:5601/api/status' | jq .status.overall.state | grep green");
-+      $one->waitUntilSucceeds(
-+        "curl --silent --show-error 'http://localhost:5601/api/status' " .
-+        "| jq .status.overall.state | grep green");
- 
-       # See if logstash messages arive in elasticsearch.
--      $one->waitUntilSucceeds("curl --silent --show-error '${esUrl}/_search' -H 'Content-Type: application/json' -d '{\"query\" : { \"match\" : { \"message\" : \"flowers\"}}}' | jq .hits.total | grep -v 0");
--      $one->waitUntilSucceeds("curl --silent --show-error '${esUrl}/_search' -H 'Content-Type: application/json' -d '{\"query\" : { \"match\" : { \"message\" : \"dragons\"}}}' | jq .hits.total | grep 0");
-+      $one->waitUntilSucceeds("${totalHits "flowers"} | grep -v 0");
-+      $one->waitUntilSucceeds("${totalHits "dragons"} | grep 0");
-+
-+      # Test if a message logged to the journal
-+      # is ingested by elasticsearch via journalbeat.
-+      $one->waitForUnit("journalbeat.service");
-+      $one->execute("echo 'Supercalifragilisticexpialidocious' | systemd-cat");
-+      $one->waitUntilSucceeds(
-+        "${totalHits "Supercalifragilisticexpialidocious"} | grep -v 0");
-+
-     '' + optionalString (!elasticsearchGe7) ''
-       # Test elasticsearch-curator.
-       $one->systemctl("stop logstash");
-       $one->systemctl("start elasticsearch-curator");
--      $one->waitUntilSucceeds("! curl --silent --show-error '${esUrl}/_cat/indices' | grep logstash | grep -q ^$1");
-+      $one->waitUntilSucceeds(
-+        "! curl --silent --show-error '${esUrl}/_cat/indices' " .
-+        "| grep logstash | grep -q ^$1");
-     '';
-   };
- in mapAttrs mkElkTest {
-@@ -140,6 +182,7 @@ in mapAttrs mkElkTest {
-     elasticsearch = pkgs.elasticsearch5;
-     logstash      = pkgs.logstash5;
-     kibana        = pkgs.kibana5;
-+    journalbeat   = pkgs.journalbeat5;
-   };
-   "ELK-6" =
-     if enableUnfree
-@@ -147,11 +190,13 @@ in mapAttrs mkElkTest {
-       elasticsearch = pkgs.elasticsearch6;
-       logstash      = pkgs.logstash6;
-       kibana        = pkgs.kibana6;
-+      journalbeat   = pkgs.journalbeat6;
-     }
-     else {
-       elasticsearch = pkgs.elasticsearch6-oss;
-       logstash      = pkgs.logstash6-oss;
-       kibana        = pkgs.kibana6-oss;
-+      journalbeat   = pkgs.journalbeat6;
-     };
-   "ELK-7" =
-     if enableUnfree
-@@ -159,10 +204,12 @@ in mapAttrs mkElkTest {
-       elasticsearch = pkgs.elasticsearch7;
-       logstash      = pkgs.logstash7;
-       kibana        = pkgs.kibana7;
-+      journalbeat   = pkgs.journalbeat7;
-     }
-     else {
-       elasticsearch = pkgs.elasticsearch7-oss;
-       logstash      = pkgs.logstash7-oss;
-       kibana        = pkgs.kibana7-oss;
-+      journalbeat   = pkgs.journalbeat7;
-     };
- }
+   meta = {
+     description = "Image processing and analysis library";
+     homepage = http://www.leptonica.org/;
