@@ -1,32 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] darwin.binutils: add myself as maintainer
-Date: Mon, 03 Jun 2019 23:29:40 +0000
-Message-ID: <62640.patch.6196b731a589@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] darwin.binutils: set low priority
+Date: Mon, 03 Jun 2019 23:29:41 +0000
+Message-ID: <62640.patch.ab28cfaac703@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/6196b731a589a1f194ddc3dfced521a1b3ad212b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/ab28cfaac70395ac2633efaa529244e10f4072b8
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5639650b83c556b3f017523475184aa6c42a2cf)
+(cherry picked from commit a4fbfe4217bfbe3b8ed1ddad606e9e559ae3d2e9)
 ---
- pkgs/os-specific/darwin/binutils/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/darwin/binutils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index db33b78a4aba..5ba4371c3bba 100644
+index 5ba4371c3bba..3b5e8f1207a2 100644
 --- a/pkgs/os-specific/darwin/binutils/default.nix
 +++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -52,4 +52,8 @@ stdenv.mkDerivation {
-   passthru = {
-     inherit targetPrefix;
+@@ -55,5 +55,6 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     maintainers = with stdenv.lib.maintainers; [ matthewbauer ];
++    priority = 10;
    };
-+
-+  meta = {
-+    maintainers = with stdenv.lib.maintainers; [ matthewbauer ];
-+  };
  }
