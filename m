@@ -1,38 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gtk-doc: 1.29 -> 1.30
-Date: Mon, 03 Jun 2019 20:12:14 +0000
-Message-ID: <62634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Revert "Revert "gtk-doc: 1.29 -> 1.30""
+Date: Mon, 03 Jun 2019 20:12:15 +0000
+Message-ID: <62634.patch.7d1ac249dfce@nixpkgs.nixlore.dev>
+In-Reply-To: <62634@nixpkgs.nixlore.dev>
+References: <62634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62634/commits/7d1ac249dfce996a8287eddbe24812d650e0dd6c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Reverted the reverts. From what I could tell there weren't any other things failing where just disabling docs
-wasn't reasonable. libical still has problems with building docs upstream on the latest release
-* https://github.com/libical/libical/issues/390
-
-I could reproduce similar issues locally.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit b41ef4c7ba3208b2b0f041cfedc7d0628c5a5181.
 ---
+ pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62634
-base-commit: c0ccf42c69845b10c1acd98e93f2d427d429250a
+diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+index f6083a78bf89..91bd12a90a23 100644
+--- a/pkgs/development/tools/documentation/gtk-doc/default.nix
++++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk-doc";
+-  version = "1.29";
++  version = "1.30";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1cc6yl8l275qn3zpjl6f0s4fwmkczngjr9hhsdv74mln4h08wmql";
++    sha256 = "17h6nwhis66z4dxjrc833wvfl6pqjp81yfx3fq6x7k1qp2749xm4";
+   };
+ 
+   patches = [
