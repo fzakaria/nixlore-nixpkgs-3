@@ -1,27 +1,27 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Feature/qt clang integration
-Date: Mon, 03 Jun 2019 14:52:53 +0000
-Message-ID: <61348.rc289885521@nixpkgs.nixlore.dev>
-In-Reply-To: <61348.rc289809632@nixpkgs.nixlore.dev>
-References: <61348@nixpkgs.nixlore.dev> <61348.rc289809632@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2019 14:54:23 +0000
+Message-ID: <61348.rc289886246@nixpkgs.nixlore.dev>
+In-Reply-To: <61348.rc289808726@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev> <61348.rc289808726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r289885521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r289886246
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/8/clang/clang_qtcreator_support.patch b/pkgs/development/compilers/llvm/8/clang/clang_qtcreator_support.patch
-> @@ -0,0 +1,334 @@
+> diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+> @@ -34,6 +36,27 @@ stdenv.mkDerivation rec {
 > [...]
-> ++add_subdirectory(clazy)
-> + add_subdirectory(clang-tidy)
-> + add_subdirectory(clang-tidy-vs)
-> + 
-> +diff --git a/tools/extra/clazy/CMakeLists.txt b/tools/extra/clazy/CMakeLists.txt
-> +index d61714d0..f563976f 100644
-> +--- a/tools/extra/clazy/CMakeLists.txt
-> ++++ b/tools/extra/clazy/CMakeLists.txt
+> +      --replace 'INCLUDEPATH += $$LLVM_INCLUDEPATH' 'INCLUDEPATH += $$LLVM_INCLUDEPATH ${llvmPackages_8.clang-unwrapped}'
+> +
+> +    # Fix paths to libclang library.
+> +    substituteInPlace src/shared/clang/clang_installation.pri \
+> +      --replace 'LIBCLANG_LIBS = -L$${LLVM_LIBDIR}' 'LIBCLANG_LIBS = -L${llvmPackages_8.libclang}/lib' \
+> +      --replace 'LIBCLANG_LIBS += $${CLANG_LIB}' 'LIBCLANG_LIBS += -lclang'
+> +
+> +    # Fix clazy plugin name.
 
-Okay, but where does the modified file come from? Qt Creator's fork? It might be a good idea to explain it as a comment in expression along with a link to the original patch (which doesn't change this `CMakeLists.txt`).
+Let's add this as a comment too. To be clear: I just fear that reason for all these little things will be lost in half a year.
