@@ -1,35 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] documize-community: 2.5.0 -> 2.5.1
-Date: Mon, 03 Jun 2019 12:32:31 +0000
-Message-ID: <62605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] documize-community: 2.5.0 -> 2.5.1
+Date: Mon, 03 Jun 2019 12:32:32 +0000
+Message-ID: <62605.patch.99dbdb0af2dc@nixpkgs.nixlore.dev>
+In-Reply-To: <62605@nixpkgs.nixlore.dev>
+References: <62605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62605/commits/99dbdb0af2dcd92542935f50aa40729fb8538e4f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See https://github.com/documize/community/releases/tag/v2.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/documize-community/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62605
-base-commit: 51d3d5b8d0c90fcfb5e3da052ece78e5d2ef6ab7
+diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
+index 06db6dec50dc..ccb7d4b7e444 100644
+--- a/pkgs/servers/documize-community/default.nix
++++ b/pkgs/servers/documize-community/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "documize-community";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "documize";
+     repo = "community";
+     rev = "v${version}";
+-    sha256 = "14v66jwxg6akllbz8lsqplxalr73jff5453nigcnb4vzwwkz2wq3";
++    sha256 = "1y6x5la0q1cbapayw5vbqk4i3bhj9i9008cmj22wx6fp0x7vshxi";
+   };
+ 
+   goPackagePath = "github.com/documize/community";
