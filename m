@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: set LD_PRELOAD=.../v4l2convert.so
-Date: Mon, 03 Jun 2019 17:11:49 +0000
-Message-ID: <62622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: set LD_PRELOAD=.../v4l2convert.so
+Date: Mon, 03 Jun 2019 17:11:50 +0000
+Message-ID: <62622.patch.9d65bb588fad@nixpkgs.nixlore.dev>
+In-Reply-To: <62622@nixpkgs.nixlore.dev>
+References: <62622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62622/commits/9d65bb588fadd355eae487c5f842f2af28b02aaa
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,28 @@ apps to support webcams that don’t use those formats, we need to use
 LD_PRELOAD to get those symbols. Taken from archlinux wiki:
 
 https://wiki.archlinux.org/index.php/Webcam_setup#V4L1_support
-
-/cc @tadfisher
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/zoom-us/default.nix          | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62622
-base-commit: 6eb0be091cdfbb3312f79671aaf7b0baa7a0404c
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index b477a194faf1..2ce42fd9f835 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -4,7 +4,7 @@
+ , qtimageformats, qtlocation, qtquickcontrols, qtquickcontrols2, qtscript, qtsvg
+ , qttools, qtwayland, qtwebchannel, qtwebengine
+ # Runtime
+-, coreutils, libjpeg_turbo, pciutils, procps, utillinux
++, coreutils, libjpeg_turbo, pciutils, procps, utillinux, libv4l
+ , pulseaudioSupport ? true, libpulseaudio ? null
+ }:
+ 
+@@ -72,6 +72,7 @@ in stdenv.mkDerivation {
+ 
+       makeWrapper $packagePath/zoom $out/bin/zoom-us \
+         --prefix PATH : "${makeBinPath [ coreutils glib.dev pciutils procps qttools.dev utillinux ]}" \
++        --prefix LD_PRELOAD : "${libv4l}/lib/libv4l/v4l2convert.so" \
+         --run "cd $packagePath"
+ 
+       runHook postInstall
