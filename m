@@ -1,50 +1,34 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support both efiInstallAsRemovable and canTouchEfiVariables
-Date: Mon, 03 Jun 2019 07:51:21 +0000
-Message-ID: <62585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] franz: 5.0.0-beta.19 -> 5.1.0
+Date: Mon, 03 Jun 2019 07:59:04 +0000
+Message-ID: <62586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62585
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62586
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+There's a more recent version of Franz available. Newest version is required to keep Slack services working.
 
-Suppose you set:
+###### Things done
 
-```
-boot.loader.grub.efiInstallAsRemovable = true;
-boot.loader.efi.canTouchEfiVariables = true;
-```
-
-You'll get the following error when you run `nixos-rebuild`:
-
-```
-Failed assertions:
-- If you wish to to use boot.loader.grub.efiInstallAsRemovable, then turn off boot.loader.efi.canTouchEfiVariables
-```
-
-However, it's often desirable to both:
-
-* Install grub to `/boot/efi/EFI/NixOS-boot-efi`, setting a EFI boot entry to point to the `grubx64.efi` therein, *and*
-* Install grub directly to `/boot/efi/EFI/Boot/bootx64.efi`.
-
-Why do both? Because, between hardware quite often being stupid (I'm looking at you, MacBook), and other distros quite often trying to clobber EFI so they're guaranteed to boot instead of e.g. NixOS, it's nice to take a shotgun approach in attempts to ensure NixOS's boot loader takes precedence over all other OSes.
-
-Currently I manually fiddle with my config, flipping the `true` to `false` where appropriate (and vice versa), and run `nixos-rebuild switch --install-bootloader` twice. That's kinda silly, though, when I *should* be able to specify in my configuration that I want both effects and have `nixos-rebuild` do the right thing.
-
-The simplest solution I can think of to support this is to allow for users to specify:
-
-```
-boot.loader.grub.efiInstallAsRemovable = true;
-boot.loader.efi.canTouchEfiVariables = true;
-```
-
-which would result in the grub installation running twice, once "as removable", and the second not so.
-
-I'll assign this to myself, as I have an interest in seeing this implemented, and I suppose it can't be that difficult to support; however, I don't know *when* I'll be able to get around to it, so if someone wants to beat me to the punch, go for it.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62585
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62586
+base-commit: fbda7ca802b371c089202bd49e8e7fb1de012027
