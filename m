@@ -1,19 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gtk-doc: 1.29 -> 1.30
-Date: Mon, 03 Jun 2019 21:52:28 +0000
-Message-ID: <62634.c498440329@nixpkgs.nixlore.dev>
-In-Reply-To: <62634@nixpkgs.nixlore.dev>
-References: <62634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hexyl: 0.5.0 -> 0.5.1
+Date: Mon, 03 Jun 2019 21:55:54 +0000
+Message-ID: <62637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62634#issuecomment-498440329
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62637
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Hydra link](https://hydra.nixos.org/eval/1523212?compare=1523031) (edited) – comparison to latest staging-next is the best I could think of.
-> 
-> _I suppose we'll just ignore this ugly commit list shown by GitHub UI. I was lazy to merge master to staging ATM._
+###### Motivation for this change
 
-Sounds good thanks. And yeah we can probably just ignore that for now since it isn't important yet.
+Update hexyl, a command-line hex viewer (kind of like `hexdump`), to the newest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions (Ubuntu 16.04.6)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62637
+base-commit: a6dd18644c6fa9b39804c6aeda1cdecbadae750b
