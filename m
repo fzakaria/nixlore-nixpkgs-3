@@ -1,39 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] linux: 5.1 -> 5.1.1
-Date: Mon, 03 Jun 2019 23:28:50 +0000
-Message-ID: <62640.patch.b322b4f0004f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] jenkins: 2.164.2 -> 2.164.3
+Date: Mon, 03 Jun 2019 23:28:51 +0000
+Message-ID: <62640.patch.312a059bef8b@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/b322b4f0004fee84c8ffab8e60e1552d5b6dcad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/312a059bef8b29b4db4e73dc02ff441cab7bb26d
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.1.nix | 4 ++--
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.1.nix b/pkgs/os-specific/linux/kernel/linux-5.1.nix
-index 648be21f4cd5..235848bb8763 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.1.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 89df5c1241bb..babc46115e80 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
  
- buildLinux (args // rec {
--  version = "5.1";
-+  version = "5.1.1";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.164.2";
++  version = "2.164.3";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0hghjkxgf1p8mfm04a9ckjvyrnp71jp3pbbp0qsx35rzwzk7nsnh";
-+    sha256 = "1pcd0npnrjbc01rzmm58gh135w9nm5mf649asqlw50772qa9jkd0";
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "1pmya8g3gs5f9ibbgacdh5f6828jcrydw7v7xmg2j86kwc1vclf8";
++    sha256 = "03m5ykl6kqih9li2fhyq9rf8x8djaj2rgjd2p897zzw5j0grkbx8";
    };
- } // (args.argsOverride or {}))
+ 
+   buildCommand = ''
