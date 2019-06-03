@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlscan: 0.9.2 -> 0.9.3
-Date: Mon, 03 Jun 2019 12:52:47 +0000
-Message-ID: <62584.merged.1559566367@nixpkgs.nixlore.dev>
-In-Reply-To: <62584@nixpkgs.nixlore.dev>
-References: <62584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.14 -> 3.7.15
+Date: Mon, 03 Jun 2019 12:53:11 +0000
+Message-ID: <62558.c498243770@nixpkgs.nixlore.dev>
+In-Reply-To: <62558@nixpkgs.nixlore.dev>
+References: <62558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62584
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62558#issuecomment-498243770
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a28cf89432d5f3c06134c20f866570a2594e149.
+@GrahamcOfBorg test rabbitmq
