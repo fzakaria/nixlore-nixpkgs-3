@@ -1,30 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: add nocaps option that turns Caps Lock into Control
-Date: Mon, 03 Jun 2019 05:10:12 +0000
-Message-ID: <61858.c498114776@nixpkgs.nixlore.dev>
-In-Reply-To: <61858@nixpkgs.nixlore.dev>
-References: <61858@nixpkgs.nixlore.dev>
+Subject: Re: Make a libpq package
+Date: Mon, 03 Jun 2019 08:07:37 +0000
+Message-ID: <61580.c498156009@nixpkgs.nixlore.dev>
+In-Reply-To: <61580@nixpkgs.nixlore.dev>
+References: <61580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61858#issuecomment-498114776
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580#issuecomment-498156009
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it'd probably be possible to add a command line flag, but that would
-be a lot harder.
+I can think of another good reason of splitting `postgresql` and `postgresql_lib`. Currently we have `postgres = postgresql96`, and we can't bump it because it will bump server version for those, who use `postgresql` as server. Well... we can bump it, but that will be breaking change for many (last time I've checked there were tens of direct pg server usages through `postgresql`)...
 
-On Mon, Jun 3, 2019, 06:31 Peter Hoeg <notifications@github.com> wrote:
-
-> @cf6b88f <https://github.com/cf6b88f>, there is no way this can be done
-> at runtime?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/61858?email_source=notifications&email_token=AMEHC5N73LWXPX2ZRL2RJ63PYSGATA5CNFSM4HORBXYKYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGODWYGYGY#issuecomment-498101275>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AMEHC5NUZQ4DHF33GYBQCIDPYSGATANCNFSM4HORBXYA>
-> .
->
+If we could have `postgresql_lib` as separate top-level attribute, we could bump it's major version every year, as `libpq` has backwards compat. Is there any need for libpq9.6 when we already have libpq11?
