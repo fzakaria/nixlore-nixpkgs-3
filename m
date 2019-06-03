@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uget: 2.2.1 -> 2.2.2
-Date: Mon, 03 Jun 2019 16:05:46 +0000
-Message-ID: <62581.merged.1559577946@nixpkgs.nixlore.dev>
-In-Reply-To: <62581@nixpkgs.nixlore.dev>
-References: <62581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
+Date: Mon, 03 Jun 2019 16:05:49 +0000
+Message-ID: <62608.rc289920627@nixpkgs.nixlore.dev>
+In-Reply-To: <62608.rc289873808@nixpkgs.nixlore.dev>
+References: <62608@nixpkgs.nixlore.dev> <62608.rc289873808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62581
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#discussion_r289920627
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5884dfe5a9724bd9a2fb361668e85ddbde975c7c.
+> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+> @@ -34,7 +27,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [
+>      wayland libxkbcommon pcre json_c dbus libevdev
+>      pango cairo libinput libcap pam gdk_pixbuf
+> -    wlroots wayland-protocols
+> +    wlroots wayland-protocols swaybg
+
+Maybe add a `programs.sway.swaybg_command`, that defaults to `"${swaybg}/bin/swaybg"`?
