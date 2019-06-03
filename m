@@ -1,43 +1,52 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] ffmpeg-full: fix the build phase
-Date: Mon, 03 Jun 2019 23:28:41 +0000
-Message-ID: <62640.patch.2c3fe2d0dff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] Merge #60740: ffmpeg*: 4.1.x -> 4.1.3
+Date: Mon, 03 Jun 2019 23:28:42 +0000
+Message-ID: <62640.patch.de0f3b9366bb@nixpkgs.nixlore.dev>
 In-Reply-To: <62640@nixpkgs.nixlore.dev>
 References: <62640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/2c3fe2d0dff8b9096dee81fd0cb0d0ffce4d92c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640/commits/de0f3b9366bbbf1f33412841bf1560250f2aced0
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was surprised the build is so slow, and I see it's single-threaded
-due to all work being done in install phase :-/
-Please, do *not* rewrite phases unless you're really confident it's
-a good approach; typically postFoo and preFoo is much better.
-
-I considered filing this ffmpeg-related string of changes as a PR,
-but in the end it doesn't seem likely to need review and we have too
-many PRs as it is...
-
-(cherry picked from commit 5236232eea9a5cef21fe1f38c0ee22fd2a2bacfe)
+(cherry picked from commit 58213cd9ca649c3b1b9f60793ee120269cdd4f0f)
 ---
  pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpeg/4.nix            | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 2bb55102aa2f..05da125dd266 100644
+index 05da125dd266..6f0533c03d77 100644
 --- a/pkgs/development/libraries/ffmpeg-full/default.nix
 +++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -420,8 +420,8 @@ stdenv.mkDerivation rec {
-                                    MediaToolbox VideoDecodeAcceleration
-                                    libiconv cf-private /* For _OBJC_EHTYPE_$_NSException */ ];
+@@ -230,11 +230,11 @@ assert opensslExtlib -> gnutls == null && openssl != null && nonfreeLicensing;
  
--  # Build qt-faststart executable
--  buildPhase = optional qtFaststartProgram ''make tools/qt-faststart'';
-+  buildFlags = [ "all" ]
-+    ++ optional qtFaststartProgram "tools/qt-faststart"; # Build qt-faststart executable
+ stdenv.mkDerivation rec {
+   name = "ffmpeg-full-${version}";
+-  version = "4.1";
++  version = "4.1.3";
  
-   # Hacky framework patching technique borrowed from the phantomjs2 package
-   postInstall = optionalString qtFaststartProgram ''
+   src = fetchurl {
+     url = "https://www.ffmpeg.org/releases/ffmpeg-${version}.tar.xz";
+-    sha256 = "150rrm549fy1x71c9whmyi5knyd9sliwvmcsm438bdgg4v8c93m3";
++    sha256 = "0gdnprc7gk4b7ckq8wbxbrj7i00r76r9a5g9mj7iln40512j0c0c";
+   };
+ 
+   prePatch = ''
+diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+index 738411d398df..eaf1e8bace5d 100644
+--- a/pkgs/development/libraries/ffmpeg/4.nix
++++ b/pkgs/development/libraries/ffmpeg/4.nix
+@@ -6,7 +6,7 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   version = "${branch}";
+-  branch = "4.1.1";
+-  sha256 = "0n5hz98gcyznj8lnqma6c9004vhcdzv67a4angnd1k6ai8xhxd0c";
++  branch = "4.1.3";
++  sha256 = "0aka5pibjhpks1wrsvqpy98v8cbvyvnngwqhh4ajkg6pbdl7k9i9";
+   darwinFrameworks = [ Cocoa CoreMedia ];
+ })
