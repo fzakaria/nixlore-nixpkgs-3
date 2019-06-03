@@ -1,23 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
-Date: Mon, 03 Jun 2019 16:05:49 +0000
-Message-ID: <62608.rc289920627@nixpkgs.nixlore.dev>
-In-Reply-To: <62608.rc289873808@nixpkgs.nixlore.dev>
-References: <62608@nixpkgs.nixlore.dev> <62608.rc289873808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caja-dropbox: fix python dependency
+Date: Mon, 03 Jun 2019 16:05:59 +0000
+Message-ID: <62617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#discussion_r289920627
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62617
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -34,7 +27,7 @@ stdenv.mkDerivation rec {
->    buildInputs = [
->      wayland libxkbcommon pcre json_c dbus libevdev
->      pango cairo libinput libcap pam gdk_pixbuf
-> -    wlroots wayland-protocols
-> +    wlroots wayland-protocols swaybg
+###### Motivation for this change
+Fixes #62612
+This seems to fix the issue though I don't know much about python packaging so I don't know if what I have done is correct.
 
-Maybe add a `programs.sway.swaybg_command`, that defaults to `"${swaybg}/bin/swaybg"`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62617
+base-commit: b35c1d4017b57b6ba8b10fec4dea15ca3291b89e
