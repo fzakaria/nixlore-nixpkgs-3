@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.python-stdnum: 1.10 -> 1.11
-Date: Mon, 03 Jun 2019 14:07:02 +0000
-Message-ID: <62539.merged.1559570822@nixpkgs.nixlore.dev>
-In-Reply-To: <62539@nixpkgs.nixlore.dev>
-References: <62539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: 0.0.20190406 -> 0.0.20190531 and Change peers without tearing down the interface, handle DNS failures better
+Date: Mon, 03 Jun 2019 14:10:34 +0000
+Message-ID: <62325.c498273010@nixpkgs.nixlore.dev>
+In-Reply-To: <62325@nixpkgs.nixlore.dev>
+References: <62325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62539
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62325#issuecomment-498273010
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 168d253a00d988c5b1929c032d3ad2dad32b0a38.
+I can't reproduce your bug report, @sjau. Please ping me on IRC when you're able to debug further.
