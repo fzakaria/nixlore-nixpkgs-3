@@ -1,42 +1,35 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] phpPackages: update php packages
-Date: Mon, 03 Jun 2019 19:10:50 +0000
-Message-ID: <62631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] phpPackages.event: 2.5.0 -> 2.5.1
+Date: Mon, 03 Jun 2019 19:10:51 +0000
+Message-ID: <62631.patch.9c85185b1ee0@nixpkgs.nixlore.dev>
+In-Reply-To: <62631@nixpkgs.nixlore.dev>
+References: <62631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62631/commits/9c85185b1ee0ed39de179175d7943065c16597b8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Update php packages:
-- couchbase 2.6.1
-- event 2.5.1
-- imagick 3.4.4
-- php-cs-fixer 2.15.1
-- protobuf 3.8.0
-
-@etu
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62631
-base-commit: 8c09536ef10e72c9421c05403c68134480ba7fde
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 127b326f0410..0870eee8239e 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -143,10 +143,10 @@ let
+   };
+ 
+   event = buildPecl rec {
+-    version = "2.5.0";
++    version = "2.5.1";
+     pname = "event";
+ 
+-    sha256 = "1igbxla4s784z7lw1jar6pjyfn596040a52kfmawwclqf9qcvx0v";
++    sha256 = "0hnvmlbl994fjliqc3c65gv6f6syh9zmlfcbizqs3k67bbmkhiad";
+ 
+     configureFlags = [ "--with-event-libevent-dir=${pkgs.libevent.dev}" ];
+     nativeBuildInputs = [ pkgs.pkgconfig ];
