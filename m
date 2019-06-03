@@ -1,33 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timetrap: restore "t" executable
-Date: Mon, 03 Jun 2019 16:57:17 +0000
-Message-ID: <62621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timetrap: restore "t" executable
+Date: Mon, 03 Jun 2019 16:57:18 +0000
+Message-ID: <62621.patch.3ac37478b9f5@nixpkgs.nixlore.dev>
+In-Reply-To: <62621@nixpkgs.nixlore.dev>
+References: <62621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62621/commits/3ac37478b9f57a1c6f16ffcdcb4a92065cb5753f
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 lost in 44a554792d58f8bf1239ab3cd8892ac9f1e693ff
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/62621
-base-commit: 6eb0be091cdfbb3312f79671aaf7b0baa7a0404c
+ pkgs/applications/office/timetrap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/timetrap/default.nix b/pkgs/applications/office/timetrap/default.nix
+index ad0d5c636f36..efeb23b3e83d 100644
+--- a/pkgs/applications/office/timetrap/default.nix
++++ b/pkgs/applications/office/timetrap/default.nix
+@@ -3,7 +3,7 @@
+ bundlerApp {
+   pname = "timetrap";
+   gemdir = ./.;
+-  exes = [ "timetrap" ];
++  exes = [ "t" "timetrap" ];
+ 
+   meta = with lib; {
+     description = "A simple command line time tracker written in ruby";
