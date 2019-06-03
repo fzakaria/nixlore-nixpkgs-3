@@ -1,35 +1,40 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperkey: use HTTPS
-Date: Mon, 03 Jun 2019 10:53:30 +0000
-Message-ID: <62600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperkey: use HTTPS
+Date: Mon, 03 Jun 2019 10:53:31 +0000
+Message-ID: <62600.patch.43a65d7b7af2@nixpkgs.nixlore.dev>
+In-Reply-To: <62600@nixpkgs.nixlore.dev>
+References: <62600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62600/commits/43a65d7b7af2e988d4c2bb07e1a9d5a8f5ed7ebb
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Especially important for a security tool!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/paperkey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62600
-base-commit: 80bf658eb822cd4e7643606f854b622cbb180b56
+diff --git a/pkgs/tools/security/paperkey/default.nix b/pkgs/tools/security/paperkey/default.nix
+index 03af1b8a101a..d7d1f1c40d47 100644
+--- a/pkgs/tools/security/paperkey/default.nix
++++ b/pkgs/tools/security/paperkey/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.6";
+ 
+   src = fetchurl {
+-    url = "http://www.jabberwocky.com/software/paperkey/${name}.tar.gz";
++    url = "https://www.jabberwocky.com/software/paperkey/${name}.tar.gz";
+     sha256 = "1xq5gni6gksjkd5avg0zpd73vsr97appksfx0gx2m38s4w9zsid2";
+   };
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+       retention qualities - far longer than the magnetic or optical means that
+       are generally used to back up computer data.
+     '';
+-    homepage = http://www.jabberwocky.com/software/paperkey/;
++    homepage = "https://www.jabberwocky.com/software/paperkey/";
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ skeidel ];
