@@ -1,27 +1,27 @@
-From: "ngerstle-cognite" <ngerstle-cognite@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kube3d
-Date: Mon, 03 Jun 2019 10:42:53 +0000
-Message-ID: <61190.rc289785566@nixpkgs.nixlore.dev>
-In-Reply-To: <61190.patch.35efc84284c9@nixpkgs.nixlore.dev>
-References: <61190@nixpkgs.nixlore.dev> <61190.patch.35efc84284c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Feature/qt clang integration
+Date: Mon, 03 Jun 2019 11:58:04 +0000
+Message-ID: <61348.rc289808726@nixpkgs.nixlore.dev>
+In-Reply-To: <61348.patch.3d808802f52c@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev> <61348.patch.3d808802f52c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61190#discussion_r289785566
-X-GitHub-Login: ngerstle-cognite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r289808726
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+> @@ -34,6 +36,27 @@ stdenv.mkDerivation rec {
 > [...]
-> +  goDeps = ./deps.nix;
+> +      --replace 'INCLUDEPATH += $$LLVM_INCLUDEPATH' 'INCLUDEPATH += $$LLVM_INCLUDEPATH ${llvmPackages_8.clang-unwrapped}'
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/rancher/k3d;
-> +    description = "A helper to run k3s (Lightweight Kubernetes. 5 less than k8s) in a docker container";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ ngerstle ];
+> +    # Fix paths to libclang library.
+> +    substituteInPlace src/shared/clang/clang_installation.pri \
+> +      --replace 'LIBCLANG_LIBS = -L$${LLVM_LIBDIR}' 'LIBCLANG_LIBS = -L${llvmPackages_8.libclang}/lib' \
+> +      --replace 'LIBCLANG_LIBS += $${CLANG_LIB}' 'LIBCLANG_LIBS += -lclang'
+> +
+> +    # Fix clazy plugin name.
 
-I'm happy to give over being maintainer to more active/invested individuals
+Why is it different from expected?
