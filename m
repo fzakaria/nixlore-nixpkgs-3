@@ -1,33 +1,44 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <justin.k.wood@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rebar3: 3.10.0 -> 3.11.1
-Date: Mon, 03 Jun 2019 17:54:02 +0000
-Message-ID: <62626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rebar3: 3.10.0 -> 3.11.1
+Date: Mon, 03 Jun 2019 17:54:03 +0000
+Message-ID: <62626.patch.ece38ce9fb25@nixpkgs.nixlore.dev>
+In-Reply-To: <62626@nixpkgs.nixlore.dev>
+References: <62626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62626/commits/ece38ce9fb256ff87043ebb66b667240771fc74a
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/rebar3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62626
-base-commit: c3f6b46db6b6438a698ea3c8bf1e17a660780e63
+diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+index 60b6fd1953ed..341585744a6e 100644
+--- a/pkgs/development/tools/build-managers/rebar3/default.nix
++++ b/pkgs/development/tools/build-managers/rebar3/default.nix
+@@ -3,7 +3,7 @@
+   tree, hexRegistrySnapshot }:
+ 
+ let
+-  version = "3.10.0";
++  version = "3.11.1";
+ 
+   bootstrapper = ./rebar3-nix-bootstrap;
+ 
+@@ -74,10 +74,10 @@ stdenv.mkDerivation rec {
+   inherit version erlang;
+ 
+   src = fetchFromGitHub {
+-    owner = "rebar";
++    owner = "erlang";
+     repo = pname;
+     rev = version;
+-    sha256 = "1p34kfkrdmsixg95ad76rifjwfh484vp688lxsjaxg0kf2xjr2d2";
++    sha256 = "124l1alf7wx4hqjpf63l0nx70q68lilmgh582c1d413fz5ip0byd";
+   };
+ 
+   inherit bootstrapper;
