@@ -1,48 +1,49 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] ioquake3: 2018-12-14 -> 2019-05-29
-Date: Mon, 03 Jun 2019 16:50:11 +0000
-Message-ID: <62620.patch.beef673c7f1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] unnethack: 5.3.3 -> 5.2.0
+Date: Mon, 03 Jun 2019 16:50:12 +0000
+Message-ID: <62620.patch.8e90199148c9@nixpkgs.nixlore.dev>
 In-Reply-To: <62620@nixpkgs.nixlore.dev>
 References: <62620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/beef673c7f1c7d8e82266706fce3e26baee263b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/8e90199148c96b90254a97bdb4563a8f58111e43
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is actually an update. I remember their version numbers used to be a mess.
 ---
- pkgs/games/quake3/ioquake/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/games/unnethack/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
-index 0a3256976755..7bc0863a33f8 100644
---- a/pkgs/games/quake3/ioquake/default.nix
-+++ b/pkgs/games/quake3/ioquake/default.nix
-@@ -1,21 +1,21 @@
--{ stdenv, fetchFromGitHub, which, pkgconfig, SDL2, libGLU_combined, openalSoft
-+{ stdenv, fetchFromGitHub, which, pkgconfig, SDL2, libGL, openalSoft
- , curl, speex, opusfile, libogg, libvorbis, libopus, libjpeg, mumble, freetype
- }:
+diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
+index a1a8272fd0f9..be1b5bd11956 100644
+--- a/pkgs/games/unnethack/default.nix
++++ b/pkgs/games/unnethack/default.nix
+@@ -1,12 +1,13 @@
+ { stdenv, fetchgit, utillinux, ncurses, flex, bison }:
  
  stdenv.mkDerivation rec {
-   name = "ioquake3-git-${version}";
--  version = "2018-12-14";
-+  version = "2019-05-29";
+-  name = "unnethack-5.3.1";
++  name = "unnethack-${version}";
++  version = "5.2.0";
  
-   src = fetchFromGitHub {
-     owner = "ioquake";
-     repo = "ioq3";
--    rev = "b0d2b141e702aafc3dcf77a026e12757f00e45ed";
-+    rev = "350b8f9c7c88c002dccea4f0350f1919b86d3b4e";
-     sha256 = "17qkqi22f2fyh6bnfcf1zz2lycgv08d6aw52sf0hqw7r3qq86d08";
+   src = fetchgit {
+     url = "https://github.com/UnNetHack/UnNetHack";
+-    rev = "63677eb256b5a75430f190cfb0f76bdd9bd0b9dd";
+-    sha256 = "0w6vyg0j2xdvr5vdlyf3dwliyxjzcr5fdbx5maygxiql44j104v3";
++    rev = "refs/tags/${version}";
++    sha256 = "088gd2c7v95f2pm9ky38i28sz73mnsksr2p2hhhflkchxncd21f1";
    };
  
-   nativeBuildInputs = [ which pkgconfig ];
-   buildInputs = [
--    SDL2 libGLU_combined openalSoft curl speex opusfile libogg libvorbis libopus libjpeg
-+    SDL2 libGL openalSoft curl speex opusfile libogg libvorbis libopus libjpeg
-     freetype mumble
-   ];
+   buildInputs = [ ncurses ];
+@@ -22,6 +23,8 @@ stdenv.mkDerivation rec {
  
+   makeFlags = [ "GAMEPERM=744" ];
+ 
++  enableParallelBuilding = true;
++
+   postInstall = ''
+     cp -r /tmp/unnethack $out/share/unnethack/profile
+     mv $out/bin/unnethack $out/bin/.wrapped_unnethack
