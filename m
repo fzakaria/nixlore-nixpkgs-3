@@ -1,47 +1,49 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] virtualglLib: 2.5.2 -> 2.6.2
-Date: Mon, 03 Jun 2019 16:50:18 +0000
-Message-ID: <62620.patch.e7157535c916@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] grub4dos: 0.4.6a-2018-02-20 -> 0.4.6a-2019-05-12
+Date: Mon, 03 Jun 2019 16:50:19 +0000
+Message-ID: <62620.patch.2471a3a33a35@nixpkgs.nixlore.dev>
 In-Reply-To: <62620@nixpkgs.nixlore.dev>
 References: <62620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/e7157535c916ddb9529c64a4056053a47414dfad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62620/commits/2471a3a33a35e737dc627f48881614b5c595c3a9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/virtualgl/lib.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/grub4dos/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/X11/virtualgl/lib.nix b/pkgs/tools/X11/virtualgl/lib.nix
-index 4c911e756330..47b54bec312c 100644
---- a/pkgs/tools/X11/virtualgl/lib.nix
-+++ b/pkgs/tools/X11/virtualgl/lib.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchurl, cmake, libGLU_combined, libX11, libXv, libjpeg_turbo, fltk }:
-+{ stdenv, fetchurl, cmake, libGL, libGLU, libX11, libXv, libXtst, libjpeg_turbo, fltk }:
+diff --git a/pkgs/tools/misc/grub4dos/default.nix b/pkgs/tools/misc/grub4dos/default.nix
+index 9719ea6fe554..ec77f3965273 100644
+--- a/pkgs/tools/misc/grub4dos/default.nix
++++ b/pkgs/tools/misc/grub4dos/default.nix
+@@ -6,13 +6,13 @@ let arch =
+   else throw "Unknown architecture";
+ in stdenv.mkDerivation rec {
+   name = "grub4dos-${version}";
+-  version = "0.4.6a-2018-02-20";
++  version = "0.4.6a-2019-05-12";
  
- stdenv.mkDerivation rec {
-   name = "virtualgl-lib-${version}";
--  version = "2.5.2";
-+  version = "2.6.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/virtualgl/VirtualGL-${version}.tar.gz";
--    sha256 = "0f1jp7r4vajiksbiq08hkxd5bjj0jxlw7dy5750s52djg1v3hhsg";
-+    sha256 = "0ngqwsm9bml6lis0igq3bn92amh04rccd6jhjibj3418hrbzipvr";
+   src = fetchFromGitHub {
+     owner = "chenall";
+     repo = "grub4dos";
+-    rev = "74f6c862c73a4d21e61832174f4ab2f1d7f8b12a";
+-    sha256 = "0p85y5adnlcs4cdi9dg6f5fzzc1y12bmfhx13qs0576izx2rma3q";
++    rev = "e8224a2d20760139ffaeafa07838e2c3c54de783";
++    sha256 = "0i7n71za43qnlsxfvjrv1z5g1w5jl9snpbnas7rw97rry7cgyswf";
    };
  
-   cmakeFlags = [ "-DVGL_SYSTEMFLTK=1" "-DTJPEG_LIBRARY=${libjpeg_turbo.out}/lib/libturbojpeg.so" ];
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ nasm ];
+@@ -30,6 +30,9 @@ in stdenv.mkDerivation rec {
+   dontStrip = true;
+   dontPatchELF = true;
  
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ libjpeg_turbo libGLU_combined fltk libX11 libXv ];
-+  buildInputs = [ libjpeg_turbo libGL libGLU fltk libX11 libXv libXtst ];
- 
-   enableParallelBuilding = true;
- 
++  # make[2]: *** No rule to make target 'pre_stage2_fullsize', needed by 'all-am'.  Stop.
++  enableParallelBuilding = false;
++
+   meta = with stdenv.lib; {
+     homepage = http://grub4dos.chenall.net/;
+     description = "GRUB for DOS is the dos extension of GRUB";
