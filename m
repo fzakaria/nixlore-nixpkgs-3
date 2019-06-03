@@ -1,15 +1,25 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: introduce a patches file in <pkg>/nix-support/
-Date: Mon, 03 Jun 2019 15:35:06 +0000
-Message-ID: <61974.c498308365@nixpkgs.nixlore.dev>
-In-Reply-To: <61974@nixpkgs.nixlore.dev>
-References: <61974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Mon, 03 Jun 2019 17:38:22 +0000
+Message-ID: <61923.rc289957158@nixpkgs.nixlore.dev>
+In-Reply-To: <61923.rc289641806@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev> <61923.rc289641806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61974#issuecomment-498308365
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r289957158
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased onto staging since there is some positive comments that this makes sense
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -277,7 +278,46 @@ in
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    services.postgresql.enable = mkIf usePostgresql (mkDefault true);
+> +    assertions = [
+> +      { assertion = cfg.database.createDatabase -> cfg.database.user == cfg.user;
+> +        message = "services.gitea.database.user must match services.gitea.user if the database is to be automatically provisioned";
+
+The `createDatabase` option provisions a local `mysql` or `postgresql` database using local socket authentication, which ties a local user/system account to a `mysql`/`postgresql` account.
