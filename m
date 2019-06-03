@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strategies: init at 0.2.3
-Date: Mon, 03 Jun 2019 18:45:49 +0000
-Message-ID: <62627.rc289983643@nixpkgs.nixlore.dev>
-In-Reply-To: <62627.rc289979981@nixpkgs.nixlore.dev>
-References: <62627@nixpkgs.nixlore.dev> <62627.rc289979981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: set LD_PRELOAD=.../v4l2convert.so
+Date: Mon, 03 Jun 2019 19:07:38 +0000
+Message-ID: <62622.merged.1559588858@nixpkgs.nixlore.dev>
+In-Reply-To: <62622@nixpkgs.nixlore.dev>
+References: <62622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627#discussion_r289983643
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62622
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/strategies/default.nix b/pkgs/development/python-modules/strategies/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "02i4ydrs9k61p8iv2vl2akks8p9gc88rw8031wlwb1zqsyjmb328";
-> +  };
-> +
-> +  propagatedBuildInputs = [ multipledispatch toolz ];
-> +  checkInputs = [ pytest ];
-> +
-> +  meta = {
-
-Does seem unusual to have lib as an argument at the top just for meta though
+Merged into master as 8c09536ef10e72c9421c05403c68134480ba7fde.
