@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replacement of openssl with libressl with a overlay results in infinite recursion
-Date: Mon, 03 Jun 2019 16:33:50 +0000
-Message-ID: <62589.c498331396@nixpkgs.nixlore.dev>
-In-Reply-To: <62589@nixpkgs.nixlore.dev>
-References: <62589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.14 -> 3.7.15
+Date: Mon, 03 Jun 2019 16:41:50 +0000
+Message-ID: <62558.merged.1559580110@nixpkgs.nixlore.dev>
+In-Reply-To: <62558@nixpkgs.nixlore.dev>
+References: <62558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62589#issuecomment-498331396
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62558
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a different issue from https://github.com/NixOS/nixpkgs/issues/56994?
+Merged into master as 6eb0be091cdfbb3312f79671aaf7b0baa7a0404c.
