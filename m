@@ -1,35 +1,50 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gbenchmark: 1.4.1 -> 1.5.0
-Date: Mon, 03 Jun 2019 10:43:01 +0000
-Message-ID: <62599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gbenchmark: 1.4.1 -> 1.5.0
+Date: Mon, 03 Jun 2019 10:43:02 +0000
+Message-ID: <62599.patch.c15359c30bfd@nixpkgs.nixlore.dev>
+In-Reply-To: <62599@nixpkgs.nixlore.dev>
+References: <62599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62599/commits/c15359c30bfd26ff1d450eb6e0a142153f0c7315
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gbenchmark/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-I'll merge after tests.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62599
-base-commit: ad3172922613f1dd0c16f0d0f67482955dbf916f
+diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
+index dc5c2024c02a..7e35ed2e5309 100644
+--- a/pkgs/development/libraries/gbenchmark/default.nix
++++ b/pkgs/development/libraries/gbenchmark/default.nix
+@@ -2,20 +2,24 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gbenchmark-${version}";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "benchmark";
+     rev = "v${version}";
+-    sha256 = "0l1f6azka85fkb8kdmh4qmmpxhsv7lr7wvll6sld31mfz0cai1kd";
++    sha256 = "0r9dbg4cbk47gwmayys31a83m3y67k0kh1f6pl8i869rbd609ndh";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ gtest ];
++  postPatch = ''
++    cp -r ${gtest.src} googletest
++    chmod -R u+w googletest
++  '';
+ 
+   enableParallelBuilding = true;
++  doCheck = true;
+ 
+   meta = with stdenv.lib; {
+     description = "A microbenchmark support library";
