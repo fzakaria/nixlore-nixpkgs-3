@@ -1,44 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgt: 1.0.77 -> 1.0.78, touchup
-Date: Tue, 04 Jun 2019 19:57:41 +0000
-Message-ID: <62683.patch.0fc454c57d48@nixpkgs.nixlore.dev>
-In-Reply-To: <62683@nixpkgs.nixlore.dev>
-References: <62683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trash: 0.9.1 -> 0.9.2
+Date: Tue, 04 Jun 2019 20:00:23 +0000
+Message-ID: <62684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62683/commits/0fc454c57d482ca399e292cd65a0c8eb91131424
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62684
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tgt/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/tgt/default.nix b/pkgs/tools/networking/tgt/default.nix
-index 4491d183aad7..a9e9f351aae3 100644
---- a/pkgs/tools/networking/tgt/default.nix
-+++ b/pkgs/tools/networking/tgt/default.nix
-@@ -1,16 +1,15 @@
- { stdenv, fetchFromGitHub, libxslt, libaio, systemd, perl, perlPackages
- , docbook_xsl }:
- 
--let
--  version = "1.0.77";
--in stdenv.mkDerivation rec {
--  name = "tgt-${version}";
-+stdenv.mkDerivation rec {
-+  pname = "tgt";
-+  version = "1.0.78";
- 
-   src = fetchFromGitHub {
-     owner = "fujita";
--    repo = "tgt";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "1qhck8v5057wn9nb1nsq6dzhvqzz51x8i3n0p1x36zbsmdjy2ajw";
-+    sha256 = "0778silfwvbpqljxdid96nn0vkdii3fszqp6w6w2bn9hdyxhqrjp";
-   };
- 
-   buildInputs = [ libxslt systemd libaio docbook_xsl ];
+Update to latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS **(this is a Darwin-only package)**
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62684
+base-commit: 984120f4c957f75216bd157c24ea38d8f9730411
