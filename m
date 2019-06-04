@@ -1,18 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
-Date: Tue, 04 Jun 2019 17:46:09 +0000
-Message-ID: <62608.c498773516@nixpkgs.nixlore.dev>
-In-Reply-To: <62608@nixpkgs.nixlore.dev>
-References: <62608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20190501_a -> 20190601_b
+Date: Tue, 04 Jun 2019 17:47:40 +0000
+Message-ID: <62630.r245602803@nixpkgs.nixlore.dev>
+In-Reply-To: <62630@nixpkgs.nixlore.dev>
+References: <62630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#issuecomment-498773516
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62630#pullrequestreview-245602803
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Always? (I'm not saying that's a bad idea, I'm just wondering if there are any downsides)
+Approved.
 
-I was also wondering if this is a good idea or not. An obvious downside is that we introduce an additional dependency and increase the size, but that shouldn't make a significant difference (and we also enable all other features by default).
-But we can skip it for now as there are also a few open bug reports and I didn't test it yet.
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
