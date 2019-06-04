@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iperf3: symlink manpage to iperf & split man output
-Date: Tue, 04 Jun 2019 12:38:46 +0000
-Message-ID: <62610.c498653571@nixpkgs.nixlore.dev>
-In-Reply-To: <62610@nixpkgs.nixlore.dev>
-References: <62610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Lua updater update :)
+Date: Tue, 04 Jun 2019 12:41:24 +0000
+Message-ID: <62654.merged.1559652084@nixpkgs.nixlore.dev>
+In-Reply-To: <62654@nixpkgs.nixlore.dev>
+References: <62654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62610#issuecomment-498653571
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62654
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, changed.
+Merged into master as e4961046383ff87830965423d57909bfaf460c3d.
