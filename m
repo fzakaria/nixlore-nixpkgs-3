@@ -1,25 +1,35 @@
-From: "Echaleon" <Echaleon@users.noreply.github.com>
+From: "guserav" <guserav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support for ZFS Systemd Mount generator
-Date: Tue, 04 Jun 2019 03:37:54 +0000
-Message-ID: <62644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python37Packages.py3status: Fix prefetch replacements
+Date: Tue, 04 Jun 2019 03:42:05 +0000
+Message-ID: <62645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62644
-X-GitHub-Login: Echaleon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62645
+X-GitHub-Login: guserav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently, support for a systemd mount generator landed in ZFS stable, and support for it is present in both 0.7.13 and 0.8.0. It's fairly simple to use, and works successfully on Arch, though it doesn't (yet) support encrypted datasets, though it's fairly easy to write your own unit file.
+###### Motivation for this change
+I found my py3status crashing with ```py3status: setup error (FileNotFoundError) parse_config.py line 722``` after doing an update. It seems like this error comes from the fact that the replaces of in this case file to the path in /nix/store are failing because the py3status repo changed from '' to ""
 
-The benefit of this is that it allows the use of native ZFS mountpoints, streamlining administration. Using it is fairly simple, with just a few lines of code: https://zfsonlinux.org/manpages/0.7.13/man8/zfs-mount-generator.8.html
+###### Things done
+Adjusted the sed commands and checked with the code base if they would apply.
 
-Relevant issues and merge requests:
-https://github.com/zfsonlinux/zfs/pull/7329
-https://github.com/zfsonlinux/zfs/issues/8750
-https://github.com/zfsonlinux/zfs/pull/8848
-
-I've used this on Arch and it works wonderfully. I would try and do the integration myself, but my nix skills are not up to par yet.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/62644
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62645
+base-commit: 19b9dd603a2e4988f9ac19af868b952cdec85717
