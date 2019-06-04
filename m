@@ -1,22 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.wownero: 0.5.0.2 -> 0.6.0.0
-Date: Tue, 04 Jun 2019 06:08:02 +0000
-Message-ID: <62643.r245245963@nixpkgs.nixlore.dev>
-In-Reply-To: <62643@nixpkgs.nixlore.dev>
-References: <62643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: 2.0.15 -> 2.0.18
+Date: Tue, 04 Jun 2019 06:08:29 +0000
+Message-ID: <62592.r245246095@nixpkgs.nixlore.dev>
+In-Reply-To: <62592@nixpkgs.nixlore.dev>
+References: <62592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62643#pullrequestreview-245245963
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62592#pullrequestreview-245246095
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build eval
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
+Unless there's a reason to avoid it, let's bump to latest which is now 2.0.17.
 
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+(Hardly your fault-- presumably that version wasn't out when this was created)
