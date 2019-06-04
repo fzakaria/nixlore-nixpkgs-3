@@ -1,43 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] conmon: 0.0.1pre52_xxxx -> 0.2.0
-Date: Tue, 04 Jun 2019 20:54:29 +0000
-Message-ID: <62701.patch.7e59e33b8a60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] cri-o: 1.14.1 -> 1.14.2
+Date: Tue, 04 Jun 2019 20:54:30 +0000
+Message-ID: <62701.patch.1af13e8aad77@nixpkgs.nixlore.dev>
 In-Reply-To: <62701@nixpkgs.nixlore.dev>
 References: <62701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62701/commits/7e59e33b8a603662073bf45fcee04605fa1f5ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62701/commits/1af13e8aad77360205527dfdf4c3858458ed0b57
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/conmon/releases/tag/v0.2.0
 ---
- pkgs/applications/virtualization/podman/conmon.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
-index a8e15d075b30..dfc3cc353165 100644
---- a/pkgs/applications/virtualization/podman/conmon.nix
-+++ b/pkgs/applications/virtualization/podman/conmon.nix
-@@ -4,14 +4,14 @@ with lib;
- with builtins;
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index 6e2790ef8590..51dd2b1e6dfa 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -17,7 +17,7 @@
  
- stdenv.mkDerivation rec {
--  name = "conmon-${version}";
--  version = "0.0.1pre52_${substring 0 7 src.rev}";
-+  pname = "conmon";
-+  version = "0.2.0";
+ buildGoPackage rec {
+   project = "cri-o";
+-  version = "1.14.1";
++  version = "1.14.2";
+   name = "${project}-${version}${flavor}";
  
-   src = fetchFromGitHub {
-     owner  = "containers";
--    repo   = "conmon";
--    rev    = "6905a4dc47830fbd1110e937228057c0b073ebe1";
--    sha256 = "1igny1hr2q1zrhsaxcx7l8xkdr5ragl8pj18qbr1lpa2v5v2f6hs";
-+    repo   = pname;
-+    rev    = "v${version}";
-+    sha256 = "08fgkbv7hq62lcq39za9pm2s2j92ismgrkvfm7acwbvajqh9syjb";
+   goPackagePath = "github.com/${project}/${project}";
+@@ -26,7 +26,7 @@ buildGoPackage rec {
+     owner = "cri-o";
+     repo = "cri-o";
+     rev = "v${version}";
+-    sha256 = "1cclxarwabk5zlqysm2dzgsm6qkxyzbnlylr0gs57ppn4ibky3nk";
++    sha256 = "1p3yzcjljbpwhnsa512rc3zgbrnibh2bflfg4bdjhnfpqzg18376";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   outputs = [ "bin" "out" ];
