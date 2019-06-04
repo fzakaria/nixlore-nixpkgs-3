@@ -1,15 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsMacport crashes on start with new Darwin stdenv
-Date: Tue, 04 Jun 2019 00:41:50 +0000
-Message-ID: <61596.c498476171@nixpkgs.nixlore.dev>
-In-Reply-To: <61596@nixpkgs.nixlore.dev>
-References: <61596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.0-rc5 -> 0.8.0
+Date: Tue, 04 Jun 2019 02:33:45 +0000
+Message-ID: <61969.c498495985@nixpkgs.nixlore.dev>
+In-Reply-To: <61969@nixpkgs.nixlore.dev>
+References: <61969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61596#issuecomment-498476171
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61969#issuecomment-498495985
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this appears to be fixed in my Hydra builds, as well.
+i've been running zfsUnstable for the better part of a year with no issues, btw
