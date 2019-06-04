@@ -1,44 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Lua updater update :)
-Date: Tue, 04 Jun 2019 10:21:58 +0000
-Message-ID: <62654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] luarocks-nix: update that fixes indentation
+Date: Tue, 04 Jun 2019 10:21:59 +0000
+Message-ID: <62654.patch.441ef28ac5a3@nixpkgs.nixlore.dev>
+In-Reply-To: <62654@nixpkgs.nixlore.dev>
+References: <62654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62654/commits/441ef28ac5a3d15e6914e2e9ba0b9ed3a7677de3
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by @dtzWill work on improving luarocks-nix and because I wanted to move some packages to the generated ones, I've done some cleanup first (will convert the packages in a follow up PR).
-
-To sum up:
-- bumps luarocks-nix fixing some indentation issues, stop crashing upon missing package description, also saves test dependencies (new addition in luarocks rockspec format 3). There seems to be a slight indent regression on the fetchFromGit aspect but that part is ugly anyway and I am looking forward to a replacement anyway.
-- allows to specify a target interpreter. For isntance when trying to generate "digestif" (a latex LSP server) that works only for lua5.3, the current script won't work because it is launched with the interpreter 5.2. Luarocks allows to pass --lua-dir to specify an alternate target lua which is what I use.
-- use `--server-only` instead of `--server` . I realized luarocks would sometimes fetch an update from a different server than the one that I specified :s this should make the script faster as well as more deterministic
-- Now that luarocks-nix supports rockspec, some server constraints (basically pointing at my own manifest on luarocks.org) become unnecessary and can now point at the official version. I plan to remove some others in a follow up PR.
-- the update script would fail with no argument without displaying the help. Fixed.
-
-I regenerated the generated-packages.csv which bumps the nvim client, luassert and luv. @dtzWill could you check the luv update please ?
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Finally fixes indentation.
+- removed buildType as it was not used
+- doesn't crash on missing description anymore
 ---
+ pkgs/development/tools/misc/luarocks/luarocks-nix.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62654
-base-commit: 2b1eabc14507be020d52c2ecb08da7a0f217a82f
+diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+index 198da09e1d06..d9f481425b62 100644
+--- a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
++++ b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+@@ -4,7 +4,7 @@ luarocks.overrideAttrs(old: {
+   src = fetchFromGitHub {
+     owner = "teto";
+     repo = "luarocks";
+-    rev = "ca52159dcb544161e5bef1e4e366f3da31fa4555";
+-    sha256 = "13g7vpyirq51qmmnjsqhhiia9wdnq9aw4da0n3r7l1ar95q168sn";
++    rev = "595456f1246d66e5bdce0de838d0d6188274991c";
++    sha256 = "14nn0n5a0m516lnbwljy85h7y98zwnfbcyz7hgsm6fn4p8316yz2";
+   };
+ })
