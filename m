@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: 1.45.1 -> 1.45.2
-Date: Tue, 04 Jun 2019 06:37:28 +0000
-Message-ID: <62189.merged.1559630248@nixpkgs.nixlore.dev>
-In-Reply-To: <62189@nixpkgs.nixlore.dev>
-References: <62189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/86] Haskell override clean up
+Date: Tue, 04 Jun 2019 08:27:13 +0000
+Message-ID: <62407.c498574398@nixpkgs.nixlore.dev>
+In-Reply-To: <62407@nixpkgs.nixlore.dev>
+References: <62407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62189
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62407#issuecomment-498574398
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8ef8fd06bd03a8bbbf39805c0b7d967b3b8790fa.
+I merged the `heap` fix directly into `master` as 45d727057958d911453b7401482157c874d2e95a.
