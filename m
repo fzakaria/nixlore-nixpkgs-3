@@ -1,19 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add .github/FUNDING.yml
-Date: Tue, 04 Jun 2019 06:05:38 +0000
-Message-ID: <62338.c498534041@nixpkgs.nixlore.dev>
-In-Reply-To: <62338@nixpkgs.nixlore.dev>
-References: <62338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.14.1 -> 1.14.2
+Date: Tue, 04 Jun 2019 06:22:01 +0000
+Message-ID: <62456.c498537708@nixpkgs.nixlore.dev>
+In-Reply-To: <62456@nixpkgs.nixlore.dev>
+References: <62456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62338#issuecomment-498534041
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62456#issuecomment-498537708
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil with update you mean the "Donations/expenses history"?
-
-That's an ongoing effort... https://github.com/NixOS/nixos-foundation/issues/1
-
-I think this PR is good since it links the current official donation page. Anything else is another issue.
+LGTM. Tests run clean locally.
+```
+nix-build ./nixos/release.nix -A tests.kubernetes.rbac.singlenode -A tests.kubernetes.rbac.multinode -A tests.kubernetes.dns.singlenode -A tests.kubernetes.dns.multinode
+/nix/store/kgnciapazjrm3wgvp8mdffd4zxjxm894-vm-test-run-kubernetes-rbac-singlenode
+/nix/store/4k8al94h8brr2rbq5hdg7b4zx8znmhh5-vm-test-run-kubernetes-rbac-multinode
+/nix/store/vd8m653rq5am9i77x8wxx1vzs1vzwvln-vm-test-run-kubernetes-dns-singlenode
+/nix/store/lyg791fz31vcvcn74b4lkirsr0xsv782-vm-test-run-kubernetes-dns-multinode
+```
