@@ -1,15 +1,21 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Networking proxy arp fix
-Date: Tue, 04 Jun 2019 16:51:54 +0000
-Message-ID: <62640.closed.1559667114@nixpkgs.nixlore.dev>
-In-Reply-To: <62640@nixpkgs.nixlore.dev>
-References: <62640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caja-with-extensions: init
+Date: Tue, 04 Jun 2019 16:54:02 +0000
+Message-ID: <62609.r245574939@nixpkgs.nixlore.dev>
+In-Reply-To: <62609@nixpkgs.nixlore.dev>
+References: <62609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62640
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62609#pullrequestreview-245574939
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run and tested the binaries
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
