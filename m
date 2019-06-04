@@ -1,31 +1,34 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lvm2: silence warning about unrecognized configure flag
-Date: Tue, 04 Jun 2019 12:57:29 +0000
-Message-ID: <62660.patch.ecd693153f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <62660@nixpkgs.nixlore.dev>
-References: <62660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.swagger-spec-validator: init at 2.4.3
+Date: Tue, 04 Jun 2019 13:02:06 +0000
+Message-ID: <62661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62660/commits/ecd693153f2b7e42e2e6a8d5916e86749a490a5c
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62661
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---enable-applib has been removed.
----
- pkgs/os-specific/linux/lvm2/default.nix | 1 -
- 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index d6522e60e9e7..d5b451177325 100644
---- a/pkgs/os-specific/linux/lvm2/default.nix
-+++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -21,7 +21,6 @@ stdenv.mkDerivation {
-     "--enable-udev_rules"
-     "--enable-udev_sync"
-     "--enable-pkgconfig"
--    "--enable-applib"
-     "--enable-cmdlib"
-   ] ++ stdenv.lib.optional enable_dmeventd " --enable-dmeventd"
-   ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62661
+base-commit: ab3e932325a674883c2a3e15447194a05ed6c449
