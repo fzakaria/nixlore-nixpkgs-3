@@ -1,39 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newt: 0.52.20 -> 0.52.21
-Date: Tue, 04 Jun 2019 06:34:30 +0000
-Message-ID: <62649.patch.c782fe1edc1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newt: 0.52.20 -> 0.52.21
+Date: Tue, 04 Jun 2019 06:34:50 +0000
+Message-ID: <62649.c498540806@nixpkgs.nixlore.dev>
 In-Reply-To: <62649@nixpkgs.nixlore.dev>
 References: <62649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62649/commits/c782fe1edc1b775e75655ec9b032f8b3b057c076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62649#issuecomment-498540806
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pagure.io/newt/blob/134326743ac8063f79b6b34eb9d80ffdd55e6540/f/CHANGES#_1
----
- pkgs/development/libraries/newt/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
-index 1a5656b7ca16..60dc00a335d9 100644
---- a/pkgs/development/libraries/newt/default.nix
-+++ b/pkgs/development/libraries/newt/default.nix
-@@ -1,11 +1,12 @@
- { fetchurl, stdenv, slang, popt }:
- 
- stdenv.mkDerivation rec {
--  name = "newt-0.52.20";
-+  pname = "newt";
-+  version = "0.52.21";
- 
-   src = fetchurl {
--    url = "https://fedorahosted.org/releases/n/e/newt/${name}.tar.gz";
--    sha256 = "1g3dpfnvaw7vljbr7nzq1rl88d6r8cmrvvng9inphgzwxxmvlrld";
-+    url = "https://fedorahosted.org/releases/n/e/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "0cdvbancr7y4nrj8257y5n45hmhizr8isynagy4fpsnpammv8pi6";
-   };
- 
-   patchPhase = ''
+staging version of #62181 .
