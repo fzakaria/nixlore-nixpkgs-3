@@ -1,33 +1,73 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: azure-keyvault: init at 1.1.0
-Date: Tue, 04 Jun 2019 14:56:05 +0000
-Message-ID: <62666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: azure-keyvault: init at 1.1.0
+Date: Tue, 04 Jun 2019 14:56:06 +0000
+Message-ID: <62666.patch.cea0341d05c3@nixpkgs.nixlore.dev>
+In-Reply-To: <62666@nixpkgs.nixlore.dev>
+References: <62666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62666/commits/cea0341d05c37337cf8250200cd8c617c5622a2e
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/azure-keyvault/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-keyvault/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62666
-base-commit: 474566bccbe50dc12c5142d2759fad53bed47c28
+diff --git a/pkgs/development/python-modules/azure-keyvault/default.nix b/pkgs/development/python-modules/azure-keyvault/default.nix
+new file mode 100644
+index 000000000000..6607b5ea4052
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-keyvault/default.nix
+@@ -0,0 +1,34 @@
++{ pkgs
++, buildPythonPackage
++, fetchPypi
++, azure-common
++, isPyPy
++, python
++, msrestazure
++}:
++
++# lowPrio to avoid a collision with azure-common's azure/__init__.py file
++pkgs.lib.lowPrio (buildPythonPackage rec {
++  version = "1.1.0";
++  pname = "azure-keyvault";
++  disabled = isPyPy;
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "0jfxm8lx8dzs3v2b04ljizk8gfckbm5l2v86rm7k0npbfvryba1p";
++  };
++
++  propagatedBuildInputs = [ azure-common msrestazure ];
++
++  postInstall = ''
++    echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
++  '';
++
++  meta = with pkgs.lib; {
++    description = "This is the Microsoft Azure Key Vault Client Library.";
++    homepage = "https://azure.microsoft.com/en-us/develop/python/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ vanschelven ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 575237b1ebf2..f7e6c46dd362 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -249,6 +249,8 @@ in {
+ 
+   azure-common = callPackage ../development/python-modules/azure-common { };
+ 
++  azure-keyvault = callPackage ../development/python-modules/azure-keyvault { };
++
+   azure-mgmt-common = callPackage ../development/python-modules/azure-mgmt-common { };
+ 
+   azure-mgmt-compute = callPackage ../development/python-modules/azure-mgmt-compute { };
