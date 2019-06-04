@@ -1,35 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newt: 0.52.20 -> 0.52.21
-Date: Tue, 04 Jun 2019 06:34:29 +0000
-Message-ID: <62649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newt: 0.52.20 -> 0.52.21
+Date: Tue, 04 Jun 2019 06:34:30 +0000
+Message-ID: <62649.patch.c782fe1edc1b@nixpkgs.nixlore.dev>
+In-Reply-To: <62649@nixpkgs.nixlore.dev>
+References: <62649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62649/commits/c782fe1edc1b775e75655ec9b032f8b3b057c076
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://pagure.io/newt/blob/134326743ac8063f79b6b34eb9d80ffdd55e6540/f/CHANGES#_1
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/newt/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62649
-base-commit: dc423728091b9b4a9b16e6b54e13721ab16e5d18
+diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
+index 1a5656b7ca16..60dc00a335d9 100644
+--- a/pkgs/development/libraries/newt/default.nix
++++ b/pkgs/development/libraries/newt/default.nix
+@@ -1,11 +1,12 @@
+ { fetchurl, stdenv, slang, popt }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "newt-0.52.20";
++  pname = "newt";
++  version = "0.52.21";
+ 
+   src = fetchurl {
+-    url = "https://fedorahosted.org/releases/n/e/newt/${name}.tar.gz";
+-    sha256 = "1g3dpfnvaw7vljbr7nzq1rl88d6r8cmrvvng9inphgzwxxmvlrld";
++    url = "https://fedorahosted.org/releases/n/e/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "0cdvbancr7y4nrj8257y5n45hmhizr8isynagy4fpsnpammv8pi6";
+   };
+ 
+   patchPhase = ''
