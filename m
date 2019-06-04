@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Lua updater update :)
-Date: Tue, 04 Jun 2019 10:47:59 +0000
-Message-ID: <62654.c498620924@nixpkgs.nixlore.dev>
-In-Reply-To: <62654@nixpkgs.nixlore.dev>
-References: <62654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetrap: restore "t" executable
+Date: Tue, 04 Jun 2019 10:49:19 +0000
+Message-ID: <62621.merged.1559645359@nixpkgs.nixlore.dev>
+In-Reply-To: <62621@nixpkgs.nixlore.dev>
+References: <62621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62654#issuecomment-498620924
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62621
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build luaPackages.nvim-client luaPackages.luv luaPackages.luassert
+Merged into master as 36de7f41814755fe26c6459bcb2a6c0a33fe6cc4.
