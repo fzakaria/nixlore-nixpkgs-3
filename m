@@ -1,17 +1,18 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase,keybase-gui: 3.2.2 -> 4.0.0
-Date: Tue, 04 Jun 2019 13:14:47 +0000
-Message-ID: <62220.c498666386@nixpkgs.nixlore.dev>
-In-Reply-To: <62220@nixpkgs.nixlore.dev>
-References: <62220@nixpkgs.nixlore.dev>
+Subject: Re: python gtk can't find icons
+Date: Tue, 04 Jun 2019 13:17:23 +0000
+Message-ID: <62140.c498667380@nixpkgs.nixlore.dev>
+In-Reply-To: <62140@nixpkgs.nixlore.dev>
+References: <62140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62220#issuecomment-498666386
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62140#issuecomment-498667380
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it might be because `buildGoPackage` defines multiple outputs (`outputs = [ "bin" "out" ];` in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix#L232), and the binary ends up in the `bin` one, which gets the `result-bin` symlink. I assume if we were building a go library, the library parts would end up in `out` (symlinked in `result`).
+Probably. Though I'm a bit uncertain why it should be necessary. Apparently `XDG_ICON_DIRS` is just used by `wrapGAppsHook` to add extra directories to `XDG_DATA_DIRS` (it's not a standard xdg variable). So I don't see how that would've helped in your case actually :confused: 
+https://github.com/NixOS/nixpkgs/blob/d1cd9ff16c30567565c17992285e49b75b754bf1/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh#L21-L23
 
-Shall we merge this?
+`hicolor-icon-theme` itself contains a skeleton directory tree, which I'm guessing is what actually helped you out. Perhaps some qt package should propagate hicolor-icon-theme, though I'm honestly not sure.
