@@ -1,35 +1,35 @@
-From: "guserav" <guserav@users.noreply.github.com>
+From: "guserav" <erik.zeiske@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python37Packages.py3status: Fix prefetch replacements
-Date: Tue, 04 Jun 2019 03:42:05 +0000
-Message-ID: <62645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python37Packages.py3status: Fix reference to file
+Date: Tue, 04 Jun 2019 03:42:06 +0000
+Message-ID: <62645.patch.93b3d2caf953@nixpkgs.nixlore.dev>
+In-Reply-To: <62645@nixpkgs.nixlore.dev>
+References: <62645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62645/commits/93b3d2caf953327178ef27407c608355eafd1156
 X-GitHub-Login: guserav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I found my py3status crashing with ```py3status: setup error (FileNotFoundError) parse_config.py line 722``` after doing an update. It seems like this error comes from the fact that the replaces of in this case file to the path in /nix/store are failing because the py3status repo changed from '' to ""
-
-###### Things done
-Adjusted the sed commands and checked with the code base if they would apply.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This [commit](https://github.com/ultrabug/py3status/commit/1cf927a81351918125de1ec565d8025372ee345e#diff-2210fb6908bd366a820146751f2d00efR719)
+changed the usage of '' to "" for file. This results in the current
+state to a missed replace and therefor py3status crashes with the error
+py3status: setup error (FileNotFoundError) parse_config.py line 722
 ---
+ pkgs/development/python-modules/py3status/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62645
-base-commit: 19b9dd603a2e4988f9ac19af868b952cdec85717
+diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
+index 8cca405f7bfd..2c376251514e 100644
+--- a/pkgs/development/python-modules/py3status/default.nix
++++ b/pkgs/development/python-modules/py3status/default.nix
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ pytz requests tzlocal i3ipc pydbus pygobject3 pyserial ];
+   buildInputs = [ file ];
+   prePatch = ''
+-    sed -i -e "s|'file|'${file}/bin/file|" py3status/parse_config.py
++    sed -i -e "s|\"file|\"${file}/bin/file|" py3status/parse_config.py
+     sed -i -e "s|\[\"acpi\"|\[\"${acpi}/bin/acpi\"|" py3status/modules/battery_level.py
+     sed -i -e "s|notify-send|${libnotify}/bin/notify-send|" py3status/modules/battery_level.py
+     sed -i -e "s|/usr/bin/whoami|${coreutils}/bin/whoami|" py3status/modules/external_script.py
