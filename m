@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] now-cli: 15.0.10 -> 15.3.0
-Date: Tue, 04 Jun 2019 20:10:28 +0000
-Message-ID: <62486.r245675713@nixpkgs.nixlore.dev>
-In-Reply-To: <62486@nixpkgs.nixlore.dev>
-References: <62486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set
+Date: Tue, 04 Jun 2019 20:14:58 +0000
+Message-ID: <62245.c498825799@nixpkgs.nixlore.dev>
+In-Reply-To: <62245@nixpkgs.nixlore.dev>
+References: <62245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62486#pullrequestreview-245675713
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245#issuecomment-498825799
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+cython 0.29.10: 4939d64219b492e0ef864a93101eb98647afeaad ( https://github.com/cython/cython/blob/0.29.10/CHANGES.rst )
