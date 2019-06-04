@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: 1.20.4 -> 1.20.5
-Date: Tue, 04 Jun 2019 06:02:43 +0000
-Message-ID: <62275.c498533465@nixpkgs.nixlore.dev>
-In-Reply-To: <62275@nixpkgs.nixlore.dev>
-References: <62275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add .github/FUNDING.yml
+Date: Tue, 04 Jun 2019 06:05:38 +0000
+Message-ID: <62338.c498534041@nixpkgs.nixlore.dev>
+In-Reply-To: <62338@nixpkgs.nixlore.dev>
+References: <62338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62275#issuecomment-498533465
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62338#issuecomment-498534041
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been using it on my laptop FWIW, all good here.  Only one limited data point but at least not entirely broken :).
+@Infinisil with update you mean the "Donations/expenses history"?
+
+That's an ongoing effort... https://github.com/NixOS/nixos-foundation/issues/1
+
+I think this PR is good since it links the current official donation page. Anything else is another issue.
