@@ -1,34 +1,65 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.flask-swagger: init at 0.2.14
-Date: Tue, 04 Jun 2019 15:16:06 +0000
-Message-ID: <62670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.flask-swagger: init at 0.2.14
+Date: Tue, 04 Jun 2019 15:16:07 +0000
+Message-ID: <62670.patch.35442093e160@nixpkgs.nixlore.dev>
+In-Reply-To: <62670@nixpkgs.nixlore.dev>
+References: <62670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62670/commits/35442093e160b8047ae2ec39a555ba76c42ce215
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-swagger/default.nix  | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-swagger/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62670
-base-commit: 741d20c900025c4e5bc6f14a5703bd9340461640
+diff --git a/pkgs/development/python-modules/flask-swagger/default.nix b/pkgs/development/python-modules/flask-swagger/default.nix
+new file mode 100644
+index 000000000000..808d6ea67367
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-swagger/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, flask, pyyaml }:
++
++buildPythonPackage rec {
++  version = "0.2.14";
++  pname = "flask-swagger";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b4085f5bc36df4c20b6548cd1413adc9cf35719b0f0695367cd542065145294d";
++  };
++
++  doCheck = true;
++
++  propagatedBuildInputs = [
++    flask
++    pyyaml
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/gangverk/flask-swagger";
++    license = licenses.mit;
++    description = "Extract swagger specs from your flask project";
++    maintainers = with maintainers; [ vanschelven ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 575237b1ebf2..6951e72677f0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2719,6 +2719,8 @@ in {
+ 
+   flask_sqlalchemy = callPackage ../development/python-modules/flask-sqlalchemy { };
+ 
++  flask-swagger = callPackage ../development/python-modules/flask-swagger { };
++
+   flask_testing = callPackage ../development/python-modules/flask-testing { };
+ 
+   flask_wtf = callPackage ../development/python-modules/flask-wtf { };
