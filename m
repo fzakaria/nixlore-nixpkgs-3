@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.ListMoreUtilsXS.x86_64-darwin is broken
-Date: Thu, 16 May 2019 14:20:59 +0000
-Message-ID: <39350.reopened.1558016459@nixpkgs.nixlore.dev>
-In-Reply-To: <39350@nixpkgs.nixlore.dev>
-References: <39350@nixpkgs.nixlore.dev>
+Subject: Re: Policy for outdated packages
+Date: Tue, 04 Jun 2019 19:23:46 +0000
+Message-ID: <39282.c498808129@nixpkgs.nixlore.dev>
+In-Reply-To: <39282@nixpkgs.nixlore.dev>
+References: <39282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39350
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39282#issuecomment-498808129
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@ShalokShalom What exactly do you mean by “broken”? I don't see how we could automatically set `meta.broken = true` for not-updated-for-a-long-time packages -- for instance, the last release of perl (which I guess we can agree should not be marked as broken) is ~a year old.
