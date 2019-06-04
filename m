@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.8.2 -> 1.8.3
-Date: Tue, 04 Jun 2019 21:21:22 +0000
-Message-ID: <62706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.8.2 -> 1.8.3
+Date: Tue, 04 Jun 2019 21:21:23 +0000
+Message-ID: <62706.patch.13b6e9287e19@nixpkgs.nixlore.dev>
+In-Reply-To: <62706@nixpkgs.nixlore.dev>
+References: <62706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62706/commits/13b6e9287e199aee42f79ab103269aa930a73ca0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Looks like nice update:
-
 https://github.com/containers/buildah/releases/tag/v1.8.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/buildah/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62706
-base-commit: 08f2e282e1d286b7846822cf664f3ef4afa3417f
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 9d429ab9ba31..8fd60f05b86c 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -3,13 +3,13 @@
+ , go-md2man }:
+ 
+ let
+-  version = "1.8.2";
++  version = "1.8.3";
+ 
+   src = fetchFromGitHub {
+     rev    = "v${version}";
+     owner  = "containers";
+     repo   = "buildah";
+-    sha256 = "1r91ndnc3ysrfdjybsnlnbkw26n25mfwc9i8ys5y3c26fq8ic3zd";
++    sha256 = "12fi67pnp07zrk72zniiciw2nhmzn6lmbkydv5sib08x765izn6s";
+   };
+ 
+   goPackagePath = "github.com/containers/buildah";
