@@ -1,34 +1,32 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "jarlg" <jarlg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eudev: use utillinuxMinimal
-Date: Tue, 04 Jun 2019 12:56:31 +0000
-Message-ID: <62658.patch.a37db0289f14@nixpkgs.nixlore.dev>
-In-Reply-To: <62658@nixpkgs.nixlore.dev>
-References: <62658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/undervolt: correct description of numerical input
+Date: Tue, 04 Jun 2019 12:57:03 +0000
+Message-ID: <62659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62658/commits/a37db0289f1401178a16b191c9d4e3302728d3b5
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62659
+X-GitHub-Login: jarlg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presumably, the target audience for eudev are people who wish to avoid pulling
-in systemd for whatever reason; it makes sense then to make the default build
-not pull in systemd via utillinux.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Undervolt only accepts negative integers, and crashes if given floating points.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6246cc4a5fb5..4e89dcd0f70a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15966,7 +15966,7 @@ in
-     stdenv = crossLibcStdenv;
-   };
- 
--  eudev = callPackage ../os-specific/linux/eudev {};
-+  eudev = callPackage ../os-specific/linux/eudev { utillinux = utillinuxMinimal; };
- 
-   libudev0-shim = callPackage ../os-specific/linux/libudev0-shim { };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62659
+base-commit: 0c2eff0539993f330f0cd014549bf9aae18cec69
