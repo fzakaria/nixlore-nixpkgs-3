@@ -1,15 +1,28 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set
-Date: Tue, 04 Jun 2019 20:14:58 +0000
-Message-ID: <62245.c498825799@nixpkgs.nixlore.dev>
-In-Reply-To: <62245@nixpkgs.nixlore.dev>
-References: <62245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.strict-rfc3339: init at 0.7
+Date: Tue, 04 Jun 2019 20:51:05 +0000
+Message-ID: <62313.c498838658@nixpkgs.nixlore.dev>
+In-Reply-To: <62313@nixpkgs.nixlore.dev>
+References: <62313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62245#issuecomment-498825799
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62313#issuecomment-498838658
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cython 0.29.10: 4939d64219b492e0ef864a93101eb98647afeaad ( https://github.com/cython/cython/blob/0.29.10/CHANGES.rst )
+> > > that also happens to be a dependency of the jsonschema package, for which a separate PR will be openend soon
+> > 
+> > 
+> > Pretty sure we already have `jsonschema`.
+> > Also seems to be optional https://github.com/Julian/jsonschema/blob/master/setup.cfg#L40
+> 
+> You are correct.
+> 
+> What I should have said is that, since this is an optional dependency of `jsonschema`, it is a dependency of packages that have `jsonschema[format]` as a requirement.
+
+Thanks for clearing that up :+1: .
+
+Testing if everything builds now.
+@GrahamcOfBorg build pythonPackages.strict-rfc3339 python37Packages.strict-rfc3339 python36Packages.strict-rfc3339 python35Packages.strict-rfc3339
