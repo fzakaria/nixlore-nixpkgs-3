@@ -1,15 +1,23 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
-Date: Tue, 04 Jun 2019 13:30:38 +0000
-Message-ID: <62608.c498672477@nixpkgs.nixlore.dev>
-In-Reply-To: <62608@nixpkgs.nixlore.dev>
-References: <62608@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2019 13:37:52 +0000
+Message-ID: <62608.rc290299442@nixpkgs.nixlore.dev>
+In-Reply-To: <62608.rc289873808@nixpkgs.nixlore.dev>
+References: <62608@nixpkgs.nixlore.dev> <62608.rc289873808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#issuecomment-498672477
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#discussion_r290299442
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested waybar with this pr, and it works as expected.
+> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+> @@ -34,7 +27,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [
+>      wayland libxkbcommon pcre json_c dbus libevdev
+>      pango cairo libinput libcap pam gdk_pixbuf
+> -    wlroots wayland-protocols
+> +    wlroots wayland-protocols swaybg
+
+I think I was confused, however if upstream sway doesn't provide a way to set the background program then surely we shouldn't either
