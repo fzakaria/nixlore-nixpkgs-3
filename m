@@ -1,71 +1,34 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] luaPackages.lua-lsp: init at scm-2
-Date: Tue, 04 Jun 2019 15:14:05 +0000
-Message-ID: <62669.patch.1b2e667ad685@nixpkgs.nixlore.dev>
-In-Reply-To: <62669@nixpkgs.nixlore.dev>
-References: <62669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-swagger: init at 0.2.14
+Date: Tue, 04 Jun 2019 15:16:06 +0000
+Message-ID: <62670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62669/commits/1b2e667ad6859fc7251029f9f93fde86fd755f0b
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62670
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index aa8f32786817..0c52faef1bff 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -19,6 +19,7 @@ ltermbox,,,,
- lua-cmsgpack,,,,
- lua_cliargs,,,,
- lua-iconv,,,,
-+lua-lsp,,http://luarocks.org/dev,,
- lua-messagepack,,,,
- lua-term,,,,
- lua-toml,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 65df0a3ed94f..e7557930f110 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -419,6 +419,35 @@ lua-iconv = buildLuarocksPackage {
-     };
-   };
- };
-+lua-lsp = buildLuarocksPackage {
-+  pname = "lua-lsp";
-+  version = "scm-2";
-+
-+  knownRockspec = (fetchurl {
-+    url    = http://luarocks.org/dev/lua-lsp-scm-2.rockspec;
-+    sha256 = "0qk3i6j0km4d1fs61fxhkmnbxmgpq24nygr8wknl6hbj2kya25rb";
-+  }).outPath;
-+
-+  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
-+  "url": "git://github.com/Alloyed/lua-lsp",
-+  "rev": "0de511803ed616214333210a2d003cf05a64dc18",
-+  "date": "2018-09-08T10:11:54-04:00",
-+  "sha256": "15dnsyh5664vi7qn73y2r114rhs5l9lfi84pwqkq5cafkiiy49qa",
-+  "fetchSubmodules": true
-+}
-+ '') ["date"]) ;
-+
-+  disabled = (luaOlder "5.1") || (luaAtLeast "5.4");
-+  propagatedBuildInputs = [ lua dkjson lpeglabel inspect ];
-+
-+  meta = {
-+    homepage = "https://github.com/Alloyed/lua-lsp";
-+    description = "No summary";
-+    license = {
-+      fullName = "MIT";
-+    };
-+  };
-+};
- lua-messagepack = buildLuarocksPackage {
-   pname = "lua-messagepack";
-   version = "0.5.1-2";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62670
+base-commit: 741d20c900025c4e5bc6f14a5703bd9340461640
