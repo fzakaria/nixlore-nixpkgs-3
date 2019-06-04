@@ -1,15 +1,39 @@
-From: "guserav" <guserav@users.noreply.github.com>
+From: "rail" <rail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge branch 'master' into py3status-fix
-Date: Tue, 04 Jun 2019 03:42:10 +0000
-Message-ID: <62645.patch.f870071e2f64@nixpkgs.nixlore.dev>
-In-Reply-To: <62645@nixpkgs.nixlore.dev>
-References: <62645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: fix man installation path
+Date: Tue, 04 Jun 2019 04:09:07 +0000
+Message-ID: <62646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62645/commits/f870071e2f64a70a885fe0ddf990583e7b4683b8
-X-GitHub-Login: guserav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62646
+X-GitHub-Login: rail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f870071e2f64a70a885fe0ddf990583e7b4683b8 is a merge and has no patch of its own.]
+This fixes the man installation path and so it's properly linked to
+`/run/current-system/sw/share/man/man1/skopeo.1.gz`.
+
+
+###### Motivation for this change
+running `man skopeo` won't find the manpage
+
+###### Things done
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62646
+base-commit: c4fc74b19cae7f30151be743f3e2dca43f33ca0f
