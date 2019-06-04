@@ -1,27 +1,23 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Amazon Images for Aarch64
-Date: Tue, 04 Jun 2019 15:14:31 +0000
-Message-ID: <62042.rc290350977@nixpkgs.nixlore.dev>
-In-Reply-To: <62042.patch.84742e22934d@nixpkgs.nixlore.dev>
-References: <62042@nixpkgs.nixlore.dev> <62042.patch.84742e22934d@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2019 16:25:02 +0000
+Message-ID: <62042.rc290384332@nixpkgs.nixlore.dev>
+In-Reply-To: <62042.patch.9898fd0e8e47@nixpkgs.nixlore.dev>
+References: <62042@nixpkgs.nixlore.dev> <62042.patch.9898fd0e8e47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#discussion_r290350977
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#discussion_r290384332
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-> @@ -1,279 +1,258 @@
-> [...]
-> +# https://docs.aws.amazon.com/vm-import/latest/userguide/vmimport-image-import.html
-> +
-> +# set -x
-> +set -euo pipefail
-> +
-> +# configuration
-> +state_dir=/home/deploy/amis/ec2-images
-> +home_region=us-west-2
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -196,6 +196,22 @@ in rec {
+>    );
+>  
+>  
+> +  # A disk image that can be imported to Amazon EC2 and registered as an AMI
+> +  amazon_image = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (system:
 
-I can't tell the home region of the `nixos-amis` bucket, this is probably wrong.
+`amazon_image` -> `amazonImage`.
