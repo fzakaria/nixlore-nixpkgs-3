@@ -1,19 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Fri, 31 May 2019 19:18:06 +0000
-Message-ID: <9415.c497830127@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2019 15:58:40 +0000
+Message-ID: <9415.c498734194@nixpkgs.nixlore.dev>
 In-Reply-To: <9415@nixpkgs.nixlore.dev>
 References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-497830127
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-498734194
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timjrd you won't be able to bundle `nixGL` because for now, nixGL must know the targeted driver at buildtime.
-
-> They might use versions of libc, libstdc++, etc taken from nix. But that doesn't prevent versioning conflicts with nix apps that depend on other versions of libc, libstdc++, etc taken from nix too, correct?
-
-That's why you MUST use nixgl with the same `nixpkgs` clone as the one used for your application. The `nixGL` derivation does have a `pkgs` attribute which *MUST* be set to the same `nixpkgs` clone as the one used by your application.
+OK, I eventually managed to get my AppImage "automatically" working on Ubuntu 18 using `patchelf`, `LD_LIBRARY_PATH`, and `LIBGL_DRIVERS_PATH` in a hacky [wrapper script](https://github.com/timjrd/OpenSpace.AppImage/blob/0f7a5c34b09a168294305647c22bc156c31f3335/default.nix#L36). It should be extendable to other distributions, although it's not very robust. [This helper script](https://github.com/timjrd/OpenSpace.AppImage/blob/master/broken-dlopen.hs) was very useful to find missing dlopened libraries.
