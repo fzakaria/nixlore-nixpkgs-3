@@ -1,38 +1,43 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] podman: 1.3.1 -> 1.3.2
-Date: Tue, 04 Jun 2019 20:54:28 +0000
-Message-ID: <62701.patch.71304bf88c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] conmon: 0.0.1pre52_xxxx -> 0.2.0
+Date: Tue, 04 Jun 2019 20:54:29 +0000
+Message-ID: <62701.patch.7e59e33b8a60@nixpkgs.nixlore.dev>
 In-Reply-To: <62701@nixpkgs.nixlore.dev>
 References: <62701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62701/commits/71304bf88c5e51eb94703104aff2878f224185b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62701/commits/7e59e33b8a603662073bf45fcee04605fa1f5ee3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/containers/conmon/releases/tag/v0.2.0
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/podman/conmon.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 4ea831168d84..b07365a5ca11 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
+index a8e15d075b30..dfc3cc353165 100644
+--- a/pkgs/applications/virtualization/podman/conmon.nix
++++ b/pkgs/applications/virtualization/podman/conmon.nix
+@@ -4,14 +4,14 @@ with lib;
+ with builtins;
  
- buildGoPackage rec {
-   name = "podman-${version}";
--  version = "1.3.1";
-+  version = "1.3.2";
+ stdenv.mkDerivation rec {
+-  name = "conmon-${version}";
+-  version = "0.0.1pre52_${substring 0 7 src.rev}";
++  pname = "conmon";
++  version = "0.2.0";
  
    src = fetchFromGitHub {
      owner  = "containers";
-     repo   = "libpod";
-     rev    = "v${version}";
--    sha256 = "0x1md2w43mdfzp9dsz8vbgs72dlkwsvh16hkgq90596gwipcg36x";
-+    sha256 = "1j5n08273igj6wm9rrwks9nnklv91060bn1yv3ak78csxc05whs3";
+-    repo   = "conmon";
+-    rev    = "6905a4dc47830fbd1110e937228057c0b073ebe1";
+-    sha256 = "1igny1hr2q1zrhsaxcx7l8xkdr5ragl8pj18qbr1lpa2v5v2f6hs";
++    repo   = pname;
++    rev    = "v${version}";
++    sha256 = "08fgkbv7hq62lcq39za9pm2s2j92ismgrkvfm7acwbvajqh9syjb";
    };
  
-   goPackagePath = "github.com/containers/libpod";
+   nativeBuildInputs = [ pkgconfig ];
