@@ -1,31 +1,75 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-redis-lock: init at 3.3.1
-Date: Tue, 04 Jun 2019 15:10:13 +0000
-Message-ID: <62668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: python-redis-lock: init at 3.3.1
+Date: Tue, 04 Jun 2019 15:10:14 +0000
+Message-ID: <62668.patch.535b2d71bcef@nixpkgs.nixlore.dev>
+In-Reply-To: <62668@nixpkgs.nixlore.dev>
+References: <62668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62668/commits/535b2d71bceffa4115f1bcfe2f7be19aeabc1dfe
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-redis-lock/default.nix             | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-redis-lock/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62668
-base-commit: bed470aa5505635286c392ed15199bb636c7e352
+diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+new file mode 100644
+index 000000000000..65c5e08d934c
+--- /dev/null
++++ b/pkgs/development/python-modules/python-redis-lock/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, redis
++, pytest
++, process-tests
++, pkgs
++, withDjango ? false, django_redis
++}:
++
++buildPythonPackage rec {
++  pname = "python-redis-lock";
++  version = "3.3.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "5316d473ce6ce86a774b9f9c110d84c3a9bd1a2abfda5d99e9c0c8a872a8e6d6";
++  };
++
++  checkInputs = [ pytest process-tests pkgs.redis ];
++
++  checkPhase = ''
++    pytest tests/
++  '';
++
++  propagatedBuildInputs = [ redis ]
++  ++ stdenv.lib.optional withDjango django_redis;
++
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/ionelmc/python-redis-lock";
++    license = licenses.bsd2;
++    description = "Lock context manager implemented via redis SETNX/BLPOP";
++    maintainers = with maintainers; [ vanschelven ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 575237b1ebf2..e6421d8dbc9b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -850,6 +850,8 @@ in {
+ 
+   python-rapidjson = callPackage ../development/python-modules/python-rapidjson { };
+ 
++  python-redis-lock = callPackage ../development/python-modules/python-redis-lock { };
++
+   python-sql = callPackage ../development/python-modules/python-sql { };
+ 
+   python-snappy = callPackage ../development/python-modules/python-snappy {
