@@ -1,15 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dune: 1.9.2 -> 1.10.0
-Date: Tue, 04 Jun 2019 15:18:18 +0000
-Message-ID: <62256.c498717117@nixpkgs.nixlore.dev>
-In-Reply-To: <62256@nixpkgs.nixlore.dev>
-References: <62256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapper: init at v0.4.1
+Date: Tue, 04 Jun 2019 15:21:20 +0000
+Message-ID: <62289.rc290354406@nixpkgs.nixlore.dev>
+In-Reply-To: <62289.rc289299191@nixpkgs.nixlore.dev>
+References: <62289@nixpkgs.nixlore.dev> <62289.rc289299191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256#issuecomment-498717117
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62289#discussion_r290354406
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I first tried a solution with `fetchpatch` but it doesn't work because it is a patch for an unreleased version which has moved from `jbuild` to `dune`, which is not the case of the last released version.
+> diff --git a/pkgs/development/tools/dapper/default.nix b/pkgs/development/tools/dapper/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Docker Build Wrapper";
+> +    homepage = https://github.com/rancher/dapper;
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ ngerstle ];
+
+Same applies here - if you want I can take it over maintenance wise. I also would like to move on with `k3s` after that as well. Did you start working on it by any chance?
