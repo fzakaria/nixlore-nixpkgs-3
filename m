@@ -1,35 +1,50 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: sh: fix (patch a test to be able to install again)
-Date: Tue, 04 Jun 2019 15:05:28 +0000
-Message-ID: <62667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: sh: fix (patch a test to be able to install again)
+Date: Tue, 04 Jun 2019 15:05:29 +0000
+Message-ID: <62667.patch.927e9d4ff2a7@nixpkgs.nixlore.dev>
+In-Reply-To: <62667@nixpkgs.nixlore.dev>
+References: <62667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62667/commits/927e9d4ff2a7f46a6594654b882287449fd5fa57
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-On NixOS 19.03, one test failed because of an extra LC_CTYPE=C.UTF-8
-'cruft variable. The test has been patched to remove this variable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://github.com/amoffat/sh/pull/468
 ---
+ pkgs/development/python-modules/sh/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62667
-base-commit: 693a4efa4c49e701ad8719ade4c4087ca61db1a0
+diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
+index 964386564e45..aa18f07e49e5 100644
+--- a/pkgs/development/python-modules/sh/default.nix
++++ b/pkgs/development/python-modules/sh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, python, coverage, lsof, glibcLocales }:
++{ stdenv, buildPythonPackage, fetchPypi, fetchpatch, python, coverage, lsof, glibcLocales }:
+ 
+ buildPythonPackage rec {
+   pname = "sh";
+@@ -9,9 +9,17 @@ buildPythonPackage rec {
+     sha256 = "1z2hx357xp3v4cv44xmqp7lli3frndqpyfmpbxf7n76h7s1zaaxm";
+   };
+ 
+-  # Disable tests that fail on Darwin
+-  # Some of the failures are due to Nix using GNU coreutils
+-  patches = [ ./disable-broken-tests-darwin.patch ];
++  patches = [
++    # Disable tests that fail on Darwin
++    # Some of the failures are due to Nix using GNU coreutils
++    ./disable-broken-tests-darwin.patch
++    # Fix tests for Python 3.7. See: https://github.com/amoffat/sh/pull/468
++    (fetchpatch {
++      url = "https://github.com/amoffat/sh/commit/b6202f75706473f02084d819e0765056afa43664.patch";
++      sha256 = "1kzxyxcc88zhgn2kmfg9yrbs4n405b2jq7qykb453l52hy10vi94";
++      excludes = [ ".travis.yml" ];
++    })
++  ];
+ 
+   postPatch = ''
+     sed -i 's#/usr/bin/env python#${python.interpreter}#' test.py
