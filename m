@@ -1,25 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
-Date: Tue, 04 Jun 2019 13:24:20 +0000
-Message-ID: <62608.rc290293329@nixpkgs.nixlore.dev>
-In-Reply-To: <62608.rc289873808@nixpkgs.nixlore.dev>
-References: <62608@nixpkgs.nixlore.dev> <62608.rc289873808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/undervolt: correct description of numerical input
+Date: Tue, 04 Jun 2019 13:24:31 +0000
+Message-ID: <62659.c498670069@nixpkgs.nixlore.dev>
+In-Reply-To: <62659@nixpkgs.nixlore.dev>
+References: <62659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#discussion_r290293329
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62659#issuecomment-498670069
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -34,7 +27,7 @@ stdenv.mkDerivation rec {
->    buildInputs = [
->      wayland libxkbcommon pcre json_c dbus libevdev
->      pango cairo libinput libcap pam gdk_pixbuf
-> -    wlroots wayland-protocols
-> +    wlroots wayland-protocols swaybg
-
-> Update: But unfortunately something like this doesn't seem to exist (AFAIK).
-
-Doesn't https://github.com/swaywm/sway/blob/master/sway/commands/swaybg_command.c pull in a custom command from the command line or am I just confused
+A further improvement is to enforce these constraints with types, e.g., `types.int` or whatever is appropriate in this case.
