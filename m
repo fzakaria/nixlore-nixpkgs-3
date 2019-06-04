@@ -1,24 +1,17 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inter: 3.5 -> 3.7
-Date: Tue, 04 Jun 2019 05:59:49 +0000
-Message-ID: <62352.rc290135777@nixpkgs.nixlore.dev>
-In-Reply-To: <62352.rc289597486@nixpkgs.nixlore.dev>
-References: <62352@nixpkgs.nixlore.dev> <62352.rc289597486@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2019 06:01:19 +0000
+Message-ID: <62352.c498533168@nixpkgs.nixlore.dev>
+In-Reply-To: <62352@nixpkgs.nixlore.dev>
+References: <62352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62352#discussion_r290135777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62352#issuecomment-498533168
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-> @@ -1,7 +1,7 @@
->  { lib, fetchzip }:
->  
->  let
-> -  version = "3.5";
-> +  version = "3.7";
->  in fetchzip {
+(merging, but concerns and such still encouraged -- especially if there's a disagreement re:resolution of comments above!)
 
-Answered in other comment, sorry about that.  In short: can't use fetchFromGitHub to grab release assets unfortunately, but if we could yes that's preferred :).
+:heart:
