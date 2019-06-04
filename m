@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsyslog: 8.1904.0 -> 8.1905.0
-Date: Tue, 04 Jun 2019 12:45:00 +0000
-Message-ID: <62564.merged.1559652300@nixpkgs.nixlore.dev>
-In-Reply-To: <62564@nixpkgs.nixlore.dev>
-References: <62564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eudev: use utillinuxMinimal
+Date: Tue, 04 Jun 2019 12:56:30 +0000
+Message-ID: <62658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62564
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62658
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48d5837b8824a54be2bb90b0cb984d414eb68125.
+Presumably, the target audience for eudev are people who wish to avoid pulling
+in systemd for whatever reason; it makes sense then to make the default build
+not pull in systemd via utillinux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62658
+base-commit: 0c2eff0539993f330f0cd014549bf9aae18cec69
