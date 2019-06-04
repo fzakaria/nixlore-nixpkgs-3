@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trinity: small clean up
-Date: Tue, 04 Jun 2019 17:56:43 +0000
-Message-ID: <62165.c498777346@nixpkgs.nixlore.dev>
-In-Reply-To: <62165@nixpkgs.nixlore.dev>
-References: <62165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qjackctl: 0.5.7 -> 0.5.8
+Date: Tue, 04 Jun 2019 19:22:06 +0000
+Message-ID: <62550.r245651811@nixpkgs.nixlore.dev>
+In-Reply-To: <62550@nixpkgs.nixlore.dev>
+References: <62550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62165#issuecomment-498777346
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62550#pullrequestreview-245651811
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil thanks!
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
