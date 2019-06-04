@@ -1,35 +1,61 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] luarocks-nix: update that fixes indentation
-Date: Tue, 04 Jun 2019 10:21:59 +0000
-Message-ID: <62654.patch.441ef28ac5a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] update-luarocks: doesn't crash when no arguments
+Date: Tue, 04 Jun 2019 10:22:00 +0000
+Message-ID: <62654.patch.cf45c7857ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <62654@nixpkgs.nixlore.dev>
 References: <62654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62654/commits/441ef28ac5a3d15e6914e2e9ba0b9ed3a7677de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62654/commits/cf45c7857ad71363eede99c245e97f7204a8d519
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally fixes indentation.
-- removed buildType as it was not used
-- doesn't crash on missing description anymore
+define print_help function before it gets called.
 ---
- pkgs/development/tools/misc/luarocks/luarocks-nix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/scripts/update-luarocks-packages | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-index 198da09e1d06..d9f481425b62 100644
---- a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-+++ b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-@@ -4,7 +4,7 @@ luarocks.overrideAttrs(old: {
-   src = fetchFromGitHub {
-     owner = "teto";
-     repo = "luarocks";
--    rev = "ca52159dcb544161e5bef1e4e366f3da31fa4555";
--    sha256 = "13g7vpyirq51qmmnjsqhhiia9wdnq9aw4da0n3r7l1ar95q168sn";
-+    rev = "595456f1246d66e5bdce0de838d0d6188274991c";
-+    sha256 = "14nn0n5a0m516lnbwljy85h7y98zwnfbcyz7hgsm6fn4p8316yz2";
-   };
- })
+diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+index e7ab61b1a9c7..f4b8eeac3d89 100755
+--- a/maintainers/scripts/update-luarocks-packages
++++ b/maintainers/scripts/update-luarocks-packages
+@@ -12,11 +12,6 @@
+ # stop the script upon C-C
+ set -eu -o pipefail
+ 
+-if [ $# -lt 1 ]; then
+-	print_help
+-    exit 1
+-fi
+-
+ CSV_FILE="maintainers/scripts/luarocks-packages.csv"
+ TMP_FILE="$(mktemp)"
+ 
+@@ -25,16 +20,21 @@ exit_trap()
+   local lc="$BASH_COMMAND" rc=$?
+   test $rc -eq 0 || echo -e "*** error $rc: $lc.\nGenerated temporary file in $TMP_FILE" >&2
+ }
+-trap exit_trap EXIT
+ 
+ print_help() {
+     echo "Usage: $0 <GENERATED_FILE>"
+     echo "(most likely pkgs/development/lua-modules/generated-packages.nix)"
+-	echo ""
+-	echo " -c <CSV_FILE> to set the list of luarocks package to generate"
+-	exit 1
++    echo ""
++    echo " -c <CSV_FILE> to set the list of luarocks package to generate"
++    exit 1
+ }
+ 
++if [ $# -lt 1 ]; then
++    print_help
++    exit 1
++fi
++
++trap exit_trap EXIT
+ 
+ while getopts ":hc:" opt; do
+   case $opt in
