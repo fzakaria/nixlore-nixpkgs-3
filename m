@@ -1,33 +1,70 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytest-flask: init at 0.15.0
-Date: Tue, 04 Jun 2019 14:44:11 +0000
-Message-ID: <62665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytest-flask: init at 0.15.0
+Date: Tue, 04 Jun 2019 14:44:12 +0000
+Message-ID: <62665.patch.e2b348defe4b@nixpkgs.nixlore.dev>
+In-Reply-To: <62665@nixpkgs.nixlore.dev>
+References: <62665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62665/commits/e2b348defe4b72f45b720e3ad565a5de28295e86
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytest-flask/default.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-flask/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62665
-base-commit: 421b747e6ab93f75f730b61cbeed0280954fabef
+diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
+new file mode 100644
+index 000000000000..b58b934dadc4
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-flask/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest, flask, werkzeug, setuptools_scm }:
++
++buildPythonPackage rec {
++  pname = "pytest-flask";
++  version = "0.15.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0jdzrib94vwfpl8524h34aqzqndh3h4xn706v32xh412c8dphx6q";
++  };
++
++  doCheck = false;
++
++  buildInputs = [
++     pytest
++  ];
++
++  propagatedBuildInputs = [
++    flask
++    werkzeug
++  ];
++
++  nativeBuildInputs = [ setuptools_scm ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/pytest-dev/pytest-flask/";
++    license = licenses.mit;
++    description = "A set of py.test fixtures to test Flask applications";
++    maintainers = with maintainers; [ vanschelven ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 575237b1ebf2..06fbdf27226b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -808,6 +808,8 @@ in {
+ 
+   pytest-env = callPackage ../development/python-modules/pytest-env { };
+ 
++  pytest-flask = callPackage ../development/python-modules/pytest-flask { };
++
+   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
+ 
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
