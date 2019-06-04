@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-bin: 0.17.8 -> 0.17.14
-Date: Tue, 04 Jun 2019 15:03:41 +0000
-Message-ID: <62507.r245509603@nixpkgs.nixlore.dev>
-In-Reply-To: <62507@nixpkgs.nixlore.dev>
-References: <62507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dune: 1.9.2 -> 1.10.0
+Date: Tue, 04 Jun 2019 15:06:27 +0000
+Message-ID: <62256.c498712179@nixpkgs.nixlore.dev>
+In-Reply-To: <62256@nixpkgs.nixlore.dev>
+References: <62256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62507#pullrequestreview-245509603
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256#issuecomment-498712179
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hash need to be updated for Darwin too
+At this point you should ask upstream (camomile) to release a new version.
