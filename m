@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamy: 2.1.1 -> 2.3.2
-Date: Tue, 04 Jun 2019 01:06:46 +0000
-Message-ID: <62613.r245192675@nixpkgs.nixlore.dev>
-In-Reply-To: <62613@nixpkgs.nixlore.dev>
-References: <62613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 0.4.3 -> 0.4.4
+Date: Tue, 04 Jun 2019 01:42:41 +0000
+Message-ID: <62561.c498486896@nixpkgs.nixlore.dev>
+In-Reply-To: <62561@nixpkgs.nixlore.dev>
+References: <62561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62613#pullrequestreview-245192675
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62561#issuecomment-498486896
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like upstream uses go modules, would you mind updating the expression to [`buildGoModule`](https://nixos.org/nixpkgs/manual/#ssec-go-modules)?
+@risicle @dywedir Thank you!!
