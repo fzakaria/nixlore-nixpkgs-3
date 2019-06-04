@@ -1,41 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skype: 8.45.0.41 -> 8.46.0.60
-Date: Tue, 04 Jun 2019 19:55:37 +0000
-Message-ID: <62682.patch.5ae032bedae9@nixpkgs.nixlore.dev>
-In-Reply-To: <62682@nixpkgs.nixlore.dev>
-References: <62682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tgt: 1.0.77 -> 1.0.78, touchup
+Date: Tue, 04 Jun 2019 19:57:40 +0000
+Message-ID: <62683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62682/commits/5ae032bedae95204cb6690efa932e8bd06461244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62683
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://support.skype.com/en/faq/FA34778/release-notes-for-skype-for-windows-mac-linux-and-web
----
- .../networking/instant-messengers/skypeforlinux/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-index 0c1d307fa550..92416dce6c8a 100644
---- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-@@ -7,7 +7,7 @@ let
- 
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.45.0.41";
-+  version = "8.46.0.60";
- 
-   rpath = stdenv.lib.makeLibraryPath [
-     alsaLib
-@@ -58,7 +58,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb";
--        sha256 = "1k54gpaphkjv5qhqlwm2vbxbbci7nra4a5l0bhylkkzhsip6cvcm";
-+        sha256 = "0v7a28zmgx1mxqgyfrj8byvjs9ibnirqplly8ll221gns8qjvrls";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+Update all the things!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62683
+base-commit: 984120f4c957f75216bd157c24ea38d8f9730411
