@@ -1,39 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyotherside: 1.5.4 -> 1.5.5
-Date: Tue, 04 Jun 2019 21:19:54 +0000
-Message-ID: <62705.patch.eced6258022a@nixpkgs.nixlore.dev>
-In-Reply-To: <62705@nixpkgs.nixlore.dev>
-References: <62705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.8.2 -> 1.8.3
+Date: Tue, 04 Jun 2019 21:21:22 +0000
+Message-ID: <62706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62705/commits/eced6258022a9430a9009adff09a14b885107583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62706
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thp/pyotherside/releases/tag/1.5.5
----
- pkgs/development/libraries/pyotherside/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/pyotherside/default.nix b/pkgs/development/libraries/pyotherside/default.nix
-index 94347a546fc9..aff7b409ad07 100644
---- a/pkgs/development/libraries/pyotherside/default.nix
-+++ b/pkgs/development/libraries/pyotherside/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pyotherside";
--  version = "1.5.4";
-+  version = "1.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "thp";
-     repo = "pyotherside";
-     rev = version;
--    sha256 = "1cmmsmzmis4a463p2fjlzbkpw8r53wfvq3mldyfgmi14dkxr3ln3";
-+    sha256 = "1mczagl7mrgw9rqxlasgybrkfigdw1g7k542q75am8gp82m6wka9";
-   };
- 
-   nativeBuildInputs = [ qmake ];
+Looks like nice update:
+
+https://github.com/containers/buildah/releases/tag/v1.8.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62706
+base-commit: 08f2e282e1d286b7846822cf664f3ef4afa3417f
