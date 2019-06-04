@@ -1,12 +1,12 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] luaPackages.digestif: init at scm-1
-Date: Tue, 04 Jun 2019 15:14:03 +0000
-Message-ID: <62669.patch.2fc71c7404c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] luaPackages.lpeglabel: init at 1.5.0
+Date: Tue, 04 Jun 2019 15:14:04 +0000
+Message-ID: <62669.patch.021e04d0eb5d@nixpkgs.nixlore.dev>
 In-Reply-To: <62669@nixpkgs.nixlore.dev>
 References: <62669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62669/commits/2fc71c7404c556c720f214a3dfc872b624bff617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62669/commits/021e04d0eb5da9ce085e279a7f9c787339a68181
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 ---
  maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
+ .../lua-modules/generated-packages.nix        | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 0d6dcf13e792..cda369a1348f 100644
+index cda369a1348f..aa8f32786817 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -3,6 +3,7 @@ ansicolors,,,,
- argparse,,,,
- basexx,,,,
- binaryheap,,,,
-+digestif,,http://luarocks.org/dev,,lua5_3
- dkjson,,,,
- fifo,,,,
- http,,,,
+@@ -11,6 +11,7 @@ inspect,,,,
+ ldoc,,,,
+ lgi,,,,
+ lpeg_patterns,,,,
++lpeglabel,,,,
+ lpty,,,,
+ lrexlib-gnu,,,,
+ lrexlib-posix,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 5d27d7360f37..c85e5f31d2a0 100644
+index c85e5f31d2a0..65df0a3ed94f 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -92,6 +92,35 @@ binaryheap = buildLuarocksPackage {
+@@ -257,6 +257,25 @@ lpeg_patterns = buildLuarocksPackage {
      };
    };
  };
-+digestif = buildLuarocksPackage {
-+  pname = "digestif";
-+  version = "scm-1";
++lpeglabel = buildLuarocksPackage {
++  pname = "lpeglabel";
++  version = "1.5.0-1";
 +
-+  knownRockspec = (fetchurl {
-+    url    = http://luarocks.org/dev/digestif-scm-1.rockspec;
-+    sha256 = "18rixbni4hmrmh3qj3vpjbsphzdvchswajphc9ysm52ccpyzh687";
-+  }).outPath;
-+
-+  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
-+  "url": "git://github.com/astoff/digestif",
-+  "rev": "19442554ae18607707f09e6663d65bb8bb4ebb58",
-+  "date": "2019-06-01T15:41:36+02:00",
-+  "sha256": "1sglkgx2s1xc725h9b97jhfbi3scs32si83xss5m3n0xidwmlbzb",
-+  "fetchSubmodules": true
-+}
-+ '') ["date"]) ;
-+
-+  disabled = (luaOlder "5.3");
-+  propagatedBuildInputs = [ lua lpeg dkjson ];
++  src = fetchurl {
++    url    = https://luarocks.org/lpeglabel-1.5.0-1.src.rock;
++    sha256 = "068mwvwwn5n69pdm04qnk354391w9mk34jsczxql0xi5qgmz6w8j";
++  };
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
 +
 +  meta = {
-+    homepage = "https://github.com/astoff/digestif/";
-+    description = "Code analyzer for TeX.";
++    homepage = "https://github.com/sqmedeiros/lpeglabel/";
++    description = "Parsing Expression Grammars For Lua with Labeled Failures";
 +    license = {
-+      fullName = "MIT";
++      fullName = "MIT/X11";
 +    };
 +  };
 +};
- dkjson = buildLuarocksPackage {
-   pname = "dkjson";
-   version = "2.5-2";
+ lpty = buildLuarocksPackage {
+   pname = "lpty";
+   version = "1.2.2-1";
