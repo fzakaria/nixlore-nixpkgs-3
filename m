@@ -1,27 +1,17 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kube3d
-Date: Tue, 04 Jun 2019 09:11:57 +0000
-Message-ID: <61190.rc290199911@nixpkgs.nixlore.dev>
-In-Reply-To: <61190.rc289785566@nixpkgs.nixlore.dev>
-References: <61190@nixpkgs.nixlore.dev> <61190.rc289785566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] texlive: 2019 (wip)
+Date: Tue, 04 Jun 2019 09:32:50 +0000
+Message-ID: <61469.c498597071@nixpkgs.nixlore.dev>
+In-Reply-To: <61469@nixpkgs.nixlore.dev>
+References: <61469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61190#discussion_r290199911
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61469#issuecomment-498597071
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  goDeps = ./deps.nix;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/rancher/k3d;
-> +    description = "A helper to run k3s (Lightweight Kubernetes. 5 less than k8s) in a docker container";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ ngerstle ];
+Seems to work well for my needs? And I'm not confident about the hosting situation, but mostly I have no idea what to expect from NixOS'ers tex usage ^_^.
 
-Yep.
+And apparently this latest conflict which I'll address tomorrow / next push, time for bed for me O:).
