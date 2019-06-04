@@ -1,57 +1,53 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] cri-tools: nixpkgs-fmt
-Date: Tue, 04 Jun 2019 20:54:35 +0000
-Message-ID: <62701.patch.786bfe0c277e@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] docker-compose: 1.23.2 -> 1.24.0
+Date: Tue, 04 Jun 2019 20:54:36 +0000
+Message-ID: <62701.patch.c864ce970327@nixpkgs.nixlore.dev>
 In-Reply-To: <62701@nixpkgs.nixlore.dev>
 References: <62701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62701/commits/786bfe0c277e73149f41b040f6da621a11cf1e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62701/commits/c864ce9703274da77598d4c85ee11ac8e06eea6b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/cri-tools/default.nix      | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+https://github.com/docker/compose/releases/tag/1.24.0
 
-diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
-index dc1dd6d2fee7..1435fd2bde0e 100644
---- a/pkgs/tools/virtualization/cri-tools/default.nix
-+++ b/pkgs/tools/virtualization/cri-tools/default.nix
-@@ -4,20 +4,20 @@ buildGoPackage
- rec {
-   pname = "cri-tools";
-   version = "1.14.0";
--    src = fetchFromGitHub {
--      owner = "kubernetes-incubator";
--      repo = pname;
--      rev = "v${version}";
--      sha256 = "0v5i7shbn7b6av1d2z6r5czyjdll9i7xim9975lpnz1136xb6li7";
--    };
-+  src = fetchFromGitHub {
-+    owner = "kubernetes-incubator";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0v5i7shbn7b6av1d2z6r5czyjdll9i7xim9975lpnz1136xb6li7";
-+  };
+Add new req dep paramiko.
+---
+ .../virtualization/docker-compose/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker-compose/default.nix b/pkgs/applications/virtualization/docker-compose/default.nix
+index 7ab11ee6a5c7..d8327c99dbb2 100644
+--- a/pkgs/applications/virtualization/docker-compose/default.nix
++++ b/pkgs/applications/virtualization/docker-compose/default.nix
+@@ -3,15 +3,15 @@
+ , pyyaml, backports_ssl_match_hostname, colorama, docopt
+ , dockerpty, docker, ipaddress, jsonschema, requests
+ , six, texttable, websocket_client, cached-property
+-, enum34, functools32,
++, enum34, functools32, paramiko
+ }:
+ buildPythonApplication rec {
+-  version = "1.23.2";
++  version = "1.24.0";
+   pname = "docker-compose";
  
--    goPackagePath = "github.com/kubernetes-incubator/cri-tools";
--    subPackages = [ "cmd/crictl" "cmd/critest" ];
-+  goPackagePath = "github.com/kubernetes-incubator/cri-tools";
-+  subPackages = [ "cmd/crictl" "cmd/critest" ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1x2jlh7z2znvyz2pqcpn0gigfiqnx8s59pc7xlvy9ryd76g9w1zz";
++    sha256 = "0sd3bwmz80a2rffviq9vvyxic41ya08yj41k8x1m4vv74wcab0jm";
+   };
  
--    meta = {
--      description = "CLI and validation tools for Kubelet Container Runtime Interface (CRI)";
--      homepage = https://github.com/kubernetes-sigs/cri-tools;
--      license = lib.licenses.asl20;
--    };
--  }
-+  meta = {
-+    description = "CLI and validation tools for Kubelet Container Runtime Interface (CRI)";
-+    homepage = https://github.com/kubernetes-sigs/cri-tools;
-+    license = lib.licenses.asl20;
-+  };
-+}
- 
+   # lots of networking and other fails
+@@ -20,7 +20,7 @@ buildPythonApplication rec {
+   propagatedBuildInputs = [
+     pyyaml backports_ssl_match_hostname colorama dockerpty docker
+     ipaddress jsonschema requests six texttable websocket_client
+-    docopt cached-property
++    docopt cached-property paramiko
+   ] ++
+     stdenv.lib.optional (pythonOlder "3.4") enum34 ++
+     stdenv.lib.optional (pythonOlder "3.2") functools32;
