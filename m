@@ -1,19 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: 2.0.15 -> 2.0.18
-Date: Tue, 04 Jun 2019 06:08:29 +0000
-Message-ID: <62592.r245246095@nixpkgs.nixlore.dev>
-In-Reply-To: <62592@nixpkgs.nixlore.dev>
-References: <62592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerc: init at 0.1.0
+Date: Tue, 04 Jun 2019 06:16:18 +0000
+Message-ID: <62648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62592#pullrequestreview-245246095
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62648
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Unless there's a reason to avoid it, let's bump to latest which is now 2.0.17.
+Fully tested and works, but since I will not switch to aerc in the near future, I just leave this as a draft until somebody wants to actually maintain this package.
 
-(Hardly your fault-- presumably that version wasn't out when this was created)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62648
+base-commit: 95fbb1207d016285f821103084a9caa5d8f5e763
