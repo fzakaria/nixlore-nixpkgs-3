@@ -1,17 +1,18 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
-Date: Tue, 04 Jun 2019 17:20:04 +0000
-Message-ID: <62635.c498764160@nixpkgs.nixlore.dev>
-In-Reply-To: <62635@nixpkgs.nixlore.dev>
-References: <62635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: 1.0 -> 1.1.1
+Date: Tue, 04 Jun 2019 17:20:24 +0000
+Message-ID: <62608.c498764299@nixpkgs.nixlore.dev>
+In-Reply-To: <62608@nixpkgs.nixlore.dev>
+References: <62608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-498764160
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62608#issuecomment-498764299
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The structure change of nixos/modules/virtualisation/azure-images.nix might break nixops, assuming nixops isn't already broken. 
+> Edit: And while we're at it, we could also consider enabling the RDP backend:
+primeos/nixpkgs-primeos:default.nix@master#L16 
 
-Wrt storage account, I am sure it is still a legacy storage account, since it was created a zillion years ago :-)
+Always? (I'm not saying that's a bad idea, I'm just wondering if there are any downsides)
