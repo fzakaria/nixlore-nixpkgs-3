@@ -1,36 +1,34 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "Pawel Kruszewski" <kruszewsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcompare: init at 4.2.10.23938
-Date: Tue, 04 Jun 2019 22:21:52 +0000
-Message-ID: <62708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ktor
+Date: Tue, 04 Jun 2019 22:21:53 +0000
+Message-ID: <62708.patch.1991fc2cae4f@nixpkgs.nixlore.dev>
+In-Reply-To: <62708@nixpkgs.nixlore.dev>
+References: <62708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708/commits/1991fc2cae4f20a99c4775afde14d6a8903852da
 X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I was missing Beyond Compare merge/diff application in the repo.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-###### Notes
-This is initial commit. App works on my NixOS machine with xmonad. I have not tested it with other windows managers.
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62708
-base-commit: b4ae37b39a62460a993596e821ae9ce1a9a229c3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e54fac92a678..ccf6f2fbb91c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3385,6 +3385,11 @@
+     githubId = 10544;
+     name = "Giuluo Eulisse";
+   };
++  ktor = {
++    email = "kruszewsky@gmail.com";
++    github = "ktor";
++    name = "Pawel Kruszewski";
++  };
+   ktosiek = {
+     email = "tomasz.kontusz@gmail.com";
+     github = "ktosiek";
