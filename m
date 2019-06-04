@@ -1,29 +1,17 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Amazon Images for Aarch64
-Date: Tue, 04 Jun 2019 16:44:23 +0000
-Message-ID: <62042.rc290392139@nixpkgs.nixlore.dev>
-In-Reply-To: <62042.rc290350770@nixpkgs.nixlore.dev>
-References: <62042@nixpkgs.nixlore.dev> <62042.rc290350770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] txr: 209 -> 216
+Date: Tue, 04 Jun 2019 18:51:26 +0000
+Message-ID: <61929.c498796968@nixpkgs.nixlore.dev>
+In-Reply-To: <61929@nixpkgs.nixlore.dev>
+References: <61929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#discussion_r290392139
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61929#issuecomment-498796968
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-> @@ -1,279 +1,258 @@
-> [...]
-> +home_region=us-west-2
-> +bucket=nixos-amis
-> +
-> +regions=(eu-west-1 eu-west-2 eu-west-3 eu-central-1
-> +         us-east-1 us-east-2 us-west-1 us-west-2
-> +         ca-central-1
-> +         ap-southeast-1 ap-southeast-2 ap-northeast-1 ap-northeast-2
-> +         ap-south-1 ap-east-1
+@Infinisil or @grahamc : I'd like to poke a bit at the Darwin failure--and email upstream to see if they have any ideas (or it's a bug in which case I'm glad to have reported it :)).  Anyway I can't seem to get the full build log from any of the failed attempts, only the summaries.  And the full log for the last build which just says "no attempt since disabled on this platform" in its own way :).
 
-Some regions can be individually disabled and enabled, see the Amazon docs on [Managing AWS Regions][]. I think `ap-east-1` is the only region that this applies to, and is disabled by default.
-
-[Managing AWS Regions]: https://docs.aws.amazon.com/general/latest/gr/rande-manage.html
+Can either of you help -- grab me a build log from a failure? I suppose ideally we'd do it with some of TXR's debug/checking but for a first pass just seeing the failure would be good.  Thanks!
