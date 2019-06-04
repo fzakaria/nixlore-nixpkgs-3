@@ -1,15 +1,15 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update packet python
-Date: Tue, 04 Jun 2019 16:29:23 +0000
-Message-ID: <62265.c498745893@nixpkgs.nixlore.dev>
-In-Reply-To: <62265@nixpkgs.nixlore.dev>
-References: <62265@nixpkgs.nixlore.dev>
+Subject: Re: move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ ?
+Date: Tue, 04 Jun 2019 16:31:09 +0000
+Message-ID: <62062.c498746501@nixpkgs.nixlore.dev>
+In-Reply-To: <62062@nixpkgs.nixlore.dev>
+References: <62062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62265#issuecomment-498745893
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62062#issuecomment-498746501
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep I've seen all three flavors. IMO python.pkgs would make more sense for 2&3 compatible packages since pythonPackages.$foo refers to the python2 version atm and python3Packages is python3, so there doesn't seem to be one prefix to indicate both versions well. But, this is probably not the place to change convention :D.
+It means that removing pkgs/misc/vim-plugins/generated.nix shouldn't prevent nixpkgs evaluation (like for haskell or lua generated file). It makes some tasks faster (when the file generated is not valid nix or when rebasing for instance)
