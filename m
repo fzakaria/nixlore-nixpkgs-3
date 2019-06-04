@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard: add 'namespace' option to set interface netns
-Date: Tue, 04 Jun 2019 06:21:00 +0000
-Message-ID: <60983.c498537506@nixpkgs.nixlore.dev>
-In-Reply-To: <60983@nixpkgs.nixlore.dev>
-References: <60983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicity: enable tests
+Date: Tue, 04 Jun 2019 08:59:59 +0000
+Message-ID: <60956.merged.1559638799@nixpkgs.nixlore.dev>
+In-Reply-To: <60956@nixpkgs.nixlore.dev>
+References: <60956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60983#issuecomment-498537506
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60956
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently there is orjail, which does the same thing for tor: https://github.com/orjail/orjail
+Merged into master as 346791875c7131555bee1f7f36a53e7bdd79ea9d.
