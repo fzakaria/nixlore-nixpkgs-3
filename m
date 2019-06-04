@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] release-cross.nix changes/fixes
-Date: Tue, 04 Jun 2019 00:13:43 +0000
-Message-ID: <61168.merged.1559607223@nixpkgs.nixlore.dev>
-In-Reply-To: <61168@nixpkgs.nixlore.dev>
-References: <61168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kube3d
+Date: Tue, 04 Jun 2019 08:14:22 +0000
+Message-ID: <61190.rc290176448@nixpkgs.nixlore.dev>
+In-Reply-To: <61190.rc289785566@nixpkgs.nixlore.dev>
+References: <61190@nixpkgs.nixlore.dev> <61190.rc289785566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61168
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61190#discussion_r290176448
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dc423728091b9b4a9b16e6b54e13721ab16e5d18.
+> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/rancher/k3d;
+> +    description = "A helper to run k3s (Lightweight Kubernetes. 5 less than k8s) in a docker container";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ ngerstle ];
+
+I think I will be able to commit more time over summer to this. And it happened to be that I am doing a lot of stuff around k8s these days.
