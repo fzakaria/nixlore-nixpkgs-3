@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: 3.2.2 -> 3.3
-Date: Tue, 04 Jun 2019 18:33:48 +0000
-Message-ID: <62567.r245626652@nixpkgs.nixlore.dev>
-In-Reply-To: <62567@nixpkgs.nixlore.dev>
-References: <62567@nixpkgs.nixlore.dev>
+Subject: Re: ZFS root breaks documentation.nixos.includeAllModules
+Date: Tue, 04 Jun 2019 18:34:14 +0000
+Message-ID: <62602.closed.1559673254@nixpkgs.nixlore.dev>
+In-Reply-To: <62602@nixpkgs.nixlore.dev>
+References: <62602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62567#pullrequestreview-245626652
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62602
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+Closed.
