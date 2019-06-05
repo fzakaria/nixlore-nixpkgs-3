@@ -1,28 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_60: 60.4.0 -> 60.7.0
-Date: Wed, 05 Jun 2019 15:03:45 +0000
-Message-ID: <62691.c499122381@nixpkgs.nixlore.dev>
-In-Reply-To: <62691@nixpkgs.nixlore.dev>
-References: <62691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: sh: fix (patch a test to be able to install again)
+Date: Wed, 05 Jun 2019 15:15:17 +0000
+Message-ID: <62667.rc290793569@nixpkgs.nixlore.dev>
+In-Reply-To: <62667.rc290772110@nixpkgs.nixlore.dev>
+References: <62667@nixpkgs.nixlore.dev> <62667.rc290772110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62691#issuecomment-499122381
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62667#discussion_r290793569
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, the patch just needs to be dropped.
+> diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
+> @@ -11,7 +11,7 @@ buildPythonPackage rec {
+>  
+>    # Disable tests that fail on Darwin
+>    # Some of the failures are due to Nix using GNU coreutils
+> -  patches = [ ./disable-broken-tests-darwin.patch ];
+> +  patches = [ ./disable-broken-tests.patch ];
 
-I did that when upgrading to intermediate version a while back
-but missed when gathering for the PR.
-
-(so it builds and works for me, but...d'oh)
-
-On Wed, 05 Jun 2019 06:08:06 -0700, Nikolay Amiantov <notifications@github.com> wrote:
-> I reverted it for now ; I'll check errors more thoroughly later today.
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/62691#issuecomment-499075373Non-text part: text/html
+The suggestion seems to work; to answer the other question myself: I just ran `find -type f | xargs grep "github.com.*patch"` which seems to indicate that the suggested pattern is quite wide-spread in nixpkgs; I'll change the PR as requested.
