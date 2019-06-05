@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: add bundled libraries to LD_LIBRARY_PATH
-Date: Wed, 05 Jun 2019 03:36:28 +0000
-Message-ID: <61668.c498926504@nixpkgs.nixlore.dev>
-In-Reply-To: <61668@nixpkgs.nixlore.dev>
-References: <61668@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Scribes
+Date: Wed, 05 Jun 2019 13:55:35 +0000
+Message-ID: <61638.c499093274@nixpkgs.nixlore.dev>
+In-Reply-To: <61638@nixpkgs.nixlore.dev>
+References: <61638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61668#issuecomment-498926504
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61638#issuecomment-499093274
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.jellyfin
+@jtojnar I've discovered the editor 'howl' which reminds me of Scribes. You might want to check it out.
