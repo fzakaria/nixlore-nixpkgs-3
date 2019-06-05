@@ -1,35 +1,37 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim: 8.1.1234 -> 8.1.1467 [security]
-Date: Wed, 05 Jun 2019 11:26:39 +0000
-Message-ID: <62723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vim: 8.1.1234 -> 8.1.1365 [security]
+Date: Wed, 05 Jun 2019 11:26:40 +0000
+Message-ID: <62723.patch.117c46e6cf66@nixpkgs.nixlore.dev>
+In-Reply-To: <62723@nixpkgs.nixlore.dev>
+References: <62723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62723/commits/117c46e6cf66be6c604cf38a9076a0307ada300d
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes a security issue (details: https://github.com/numirias/security/blob/master/doc/2019-06-04_ace-vim-neovim.md)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62723
-base-commit: ec2b43e07a636558be6a8fd13cf81fcbb7a50c44
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 8f2986c1a49b..a6e6fbf67a27 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.1.1234";
++  version = "8.1.1365";
+ 
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "1ywrgciwqh1kg93kfq54zh0gdxwzgy1h49wsjdsl6s4mfscmpwng";
++    sha256 = "1z353qw30l4kzw2zm5dxbsg4k7m6mhaqnx2zdqwwkjd8ag44bfgw";
+   };
+ 
+   enableParallelBuilding = true;
