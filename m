@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document wrapGAppsHook
-Date: Mon, 27 May 2019 23:03:45 +0000
-Message-ID: <16285.c496318009@nixpkgs.nixlore.dev>
-In-Reply-To: <16285@nixpkgs.nixlore.dev>
-References: <16285@nixpkgs.nixlore.dev>
+Subject: Re: SIGTRAP in zathura-0.3.3 in print dialog.
+Date: Wed, 05 Jun 2019 12:07:03 +0000
+Message-ID: <16287.c499055753@nixpkgs.nixlore.dev>
+In-Reply-To: <16287@nixpkgs.nixlore.dev>
+References: <16287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16285#issuecomment-496318009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16287#issuecomment-499055753
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbenst It should go to `nativeBuildInputs`, though. But be wary of https://github.com/NixOS/nixpkgs/issues/56943
+The patches were removed in https://github.com/NixOS/nixpkgs/pull/37932. However, the crash was not actually caused by them but rather by missing GSettings schemas.
