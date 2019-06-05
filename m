@@ -1,15 +1,27 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: 74.0.3729.157 -> 75.0.3770.80
-Date: Wed, 05 Jun 2019 15:52:18 +0000
-Message-ID: <62720.c499143228@nixpkgs.nixlore.dev>
-In-Reply-To: <62720@nixpkgs.nixlore.dev>
-References: <62720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
+Date: Wed, 05 Jun 2019 15:55:00 +0000
+Message-ID: <62733.rc290813660@nixpkgs.nixlore.dev>
+In-Reply-To: <62733.rc290811644@nixpkgs.nixlore.dev>
+References: <62733@nixpkgs.nixlore.dev> <62733.rc290811644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62720#issuecomment-499143228
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290813660
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with test results, please merge.
+> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
+> @@ -8,16 +9,21 @@
+> [...]
+>    };
+>  
+> +  patches = [ (fetchurl {
+> +    url = "https://github.com/fhackenberger/ktikz/commit/972685a406517bb85eb561f2c8e26f029eacd7db.patch";
+> +    sha256 = "16jwsl18marfw5m888vwxdd1h7cqa37rkfqgirzdliacb1cr4f58";
+> +  })];
+> +
+>    meta = with stdenv.lib; {
+
+And... voilà :-)
