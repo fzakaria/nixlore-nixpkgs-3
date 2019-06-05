@@ -1,22 +1,15 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.strict-rfc3339: init at 0.7
-Date: Wed, 05 Jun 2019 07:57:02 +0000
-Message-ID: <62313.rc290618879@nixpkgs.nixlore.dev>
-In-Reply-To: <62313.rc290492344@nixpkgs.nixlore.dev>
-References: <62313@nixpkgs.nixlore.dev> <62313.rc290492344@nixpkgs.nixlore.dev>
+Subject: Re: move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ ?
+Date: Wed, 05 Jun 2019 08:28:35 +0000
+Message-ID: <62062.c498989206@nixpkgs.nixlore.dev>
+In-Reply-To: <62062@nixpkgs.nixlore.dev>
+References: <62062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62313#discussion_r290618879
-X-GitHub-Login: vanschelven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62062#issuecomment-498989206
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2737,6 +2737,8 @@ in {
->  
->    python2-pythondialog = callPackage ../development/python-modules/python2-pythondialog { };
->  
-> +  strict-rfc3339 = callPackage ../development/python-modules/strict-rfc3339 { };
-
-Done
+So it should fallback to an empty set if the file does not exists?
