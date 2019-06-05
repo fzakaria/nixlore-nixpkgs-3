@@ -1,55 +1,66 @@
 From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] module system: prettify a bit error when unique option defined twice
-Date: Wed, 05 Jun 2019 00:13:00 +0000
-Message-ID: <62712.patch.bfb6ef1d5933@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/containers: give a name to an anonymous container module
+Date: Wed, 05 Jun 2019 00:13:01 +0000
+Message-ID: <62712.patch.f7940bb95d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <62712@nixpkgs.nixlore.dev>
 References: <62712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62712/commits/bfb6ef1d59338e07f94f395cc56c98c116987c3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62712/commits/f7940bb95d1b88f17fb42cc13b98b660cec8aee4
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error can be reproduced like:
+See https://github.com/NixOS/nixpkgs/issues/15747. Previously this module was called `<unknown-file>`
+in error messages, now it is called a bit more close to real:
 ```
-$ nix-instantiate ./nixos -A system --arg configuration '
-  { fileSystems."/".device = "nodev";
-    boot.loader.grub.devices = [ "nodev" ];
-    containers.t.config.imports = [ <nixpkgs/nixos/modules/virtualisation/amazon-image.nix> ];
-  }'
+module at /home/danbst/dev/nixpkgs/nixos/modules/virtualisation/containers.nix:470
 ```
-
-Previously error was:
-```
-error: The unique option `containers.t.networking.hostName' is defined multiple times, in `/nix/var/nix/profiles/per-user/root/channels/nixpkgs/nixos/modules/virtualisation/amazon-image.nix' and `module at /home/danbst/dev/nixpkgs/nixos/modules/virtualisation/containers.nix:470'.
-(use '--show-trace' to show detailed location information)
-```
-
-Now it is:
-```
-error: The unique option `containers.t.networking.hostName' is defined multiple times, in:
- - /nix/var/nix/profiles/per-user/root/channels/nixpkgs/nixos/modules/virtualisation/amazon-image.nix
- - module at /home/danbst/dev/nixpkgs/nixos/modules/virtualisation/containers.nix:470.
-(use '--show-trace' to show detailed location information)
-```
-
-Related: https://github.com/NixOS/nixpkgs/issues/15747
 ---
- lib/options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/virtualisation/containers.nix | 32 ++++++++++++---------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/lib/options.nix b/lib/options.nix
-index a16a980398d6..d2eae3ae3a98 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -101,7 +101,7 @@ rec {
-   mergeOneOption = loc: defs:
-     if defs == [] then abort "This case should never happen."
-     else if length defs != 1 then
--      throw "The unique option `${showOption loc}' is defined multiple times, in ${showFiles (getFiles defs)}."
-+      throw "The unique option `${showOption loc}' is defined multiple times, in:\n - ${concatStringsSep "\n - " (getFiles defs)}."
-     else (head defs).value;
- 
-   /* "Merge" option definitions by checking that they all have the same value. */
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index d10c4feecb43..9069bfb77ea1 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -465,20 +465,24 @@ in
+                 merge = loc: defs: (import ../../lib/eval-config.nix {
+                   inherit system;
+                   modules =
+-                    let extraConfig =
+-                      { boot.isContainer = true;
+-                        networking.hostName = mkDefault name;
+-                        networking.useDHCP = false;
+-                        assertions = [
+-                          {
+-                            assertion =  config.privateNetwork -> stringLength name < 12;
+-                            message = ''
+-                              Container name `${name}` is too long: When `privateNetwork` is enabled, container names can
+-                              not be longer than 11 characters, because the container's interface name is derived from it.
+-                              This might be fixed in the future. See https://github.com/NixOS/nixpkgs/issues/38509
+-                            '';
+-                          }
+-                        ];
++                    let
++                      extraConfig = {
++                        _file = "module at ${__curPos.file}:${toString __curPos.line}";
++                        config = {
++                          boot.isContainer = true;
++                          networking.hostName = mkDefault name;
++                          networking.useDHCP = false;
++                          assertions = [
++                            {
++                              assertion =  config.privateNetwork -> stringLength name < 12;
++                              message = ''
++                                Container name `${name}` is too long: When `privateNetwork` is enabled, container names can
++                                not be longer than 11 characters, because the container's interface name is derived from it.
++                                This might be fixed in the future. See https://github.com/NixOS/nixpkgs/issues/38509
++                              '';
++                            }
++                          ];
++                        };
+                       };
+                     in [ extraConfig ] ++ (map (x: x.value) defs);
+                   prefix = [ "containers" name ];
