@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: 8.1.1234 -> 8.1.1467 [security]
-Date: Wed, 05 Jun 2019 20:20:41 +0000
-Message-ID: <62723.closed.1559766041@nixpkgs.nixlore.dev>
-In-Reply-To: <62723@nixpkgs.nixlore.dev>
-References: <62723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyotherside: 1.5.4 -> 1.5.5
+Date: Wed, 05 Jun 2019 20:27:29 +0000
+Message-ID: <62705.r246239368@nixpkgs.nixlore.dev>
+In-Reply-To: <62705@nixpkgs.nixlore.dev>
+References: <62705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62723
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62705#pullrequestreview-246239368
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested with yubikey-manager-qt too
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
