@@ -1,37 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: Don't ignore old overrides
-Date: Wed, 05 Jun 2019 21:44:07 +0000
-Message-ID: <62742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: Don't ignore overrides
+Date: Wed, 05 Jun 2019 21:44:08 +0000
+Message-ID: <62742.patch.8ac6e24571bd@nixpkgs.nixlore.dev>
+In-Reply-To: <62742@nixpkgs.nixlore.dev>
+References: <62742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62742/commits/8ac6e24571bd7fdb5fd84053d2929ab373a285d6
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevented `pkgs.haskell.packages.${compiler}` overlays from propagating
-to `pkgs.haskellPackages`
-
-E.g. if you use this overlay:
-```nix
-self: super: {
-  haskell = super.haskell // {
-    packages = super.haskell.packages // {
-      ghc865 = super.haskell.packages.ghc865.override (old: {
-        overrides = super.lib.composeExtensions (old.overrides or (hself: hsuper: {})) (hself: hsuper: {
-          foobarbaz = "foobarbaz";
-        });
-      });
-    };
-  };
-}
-```
-
-You now have access to `foobarbaz` through `pkgs.haskellPackages.foobarbaz` in addition to `pkgs.haskell.packages.ghc865.foobarbaz`.
-
-Pinging @peti @r-ryantm @basvandijk @domenkozar
-
+This prevented haskell.packages.${compiler} overlays from propagating
+to haskellPackages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/62742
-base-commit: 576ffb1f32267a022efc0976c4b95b85b4b5d16d
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 526bbfcf0355..610686d4a3bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7491,9 +7491,7 @@ in
+ 
+   haskell = callPackage ./haskell-packages.nix { };
+ 
+-  haskellPackages = dontRecurseIntoAttrs (haskell.packages.ghc865.override {
+-    overrides = haskell.packageOverrides;
+-  });
++  haskellPackages = dontRecurseIntoAttrs haskell.packages.ghc865;
+ 
+   inherit (haskellPackages) ghc;
+ 
