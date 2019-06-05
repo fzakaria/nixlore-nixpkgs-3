@@ -1,27 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-quick-stats: init at 2.0.8
-Date: Wed, 05 Jun 2019 17:32:36 +0000
-Message-ID: <62730.rc290852922@nixpkgs.nixlore.dev>
-In-Reply-To: <62730.rc290817139@nixpkgs.nixlore.dev>
-References: <62730@nixpkgs.nixlore.dev> <62730.rc290817139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim: 8.1.1234 -> 8.1.1467 [security]
+Date: Wed, 05 Jun 2019 17:34:15 +0000
+Message-ID: <62723.c499181553@nixpkgs.nixlore.dev>
+In-Reply-To: <62723@nixpkgs.nixlore.dev>
+References: <62723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62730#discussion_r290852922
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62723#issuecomment-499181553
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-quick-stats/default.nix b/pkgs/applications/version-management/git-and-tools/git-quick-stats/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +    fixupPhase = ''
-> +        patchShebangs $out/bin
-> +
-> +        wrapProgram $out/bin/git-quick-stats --prefix PATH : "${wrapperPath}"
-> +    '';
-> +
-> +    meta = {
+FYI the patched VIM is already in staging: #62590 (r-ryantm automatically targets bumps against staging with >100 rebuilds).
 
-Sorry missed this comment, yes you should
+If this patch is security relevant we could also cherry-pick the bump from staging to master, right?
