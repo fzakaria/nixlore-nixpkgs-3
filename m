@@ -1,15 +1,16 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibm-plex: 1.4.1 -> 2.0.0
-Date: Wed, 05 Jun 2019 07:14:01 +0000
-Message-ID: <62678.merged.1559718841@nixpkgs.nixlore.dev>
-In-Reply-To: <62678@nixpkgs.nixlore.dev>
-References: <62678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lpeg: 1.0.1 -> 1.0.2
+Date: Wed, 05 Jun 2019 07:17:23 +0000
+Message-ID: <62716.c498967673@nixpkgs.nixlore.dev>
+In-Reply-To: <62716@nixpkgs.nixlore.dev>
+References: <62716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62678
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62716#issuecomment-498967673
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0017d7b7e0d36ec7c905ab75b59494eb36fb2d0.
+CC @vyp this effectively removes you from the maintainer's list.
+As the generated package is straightforward I think it should be ok in general but I will add the possibility to add maintainers in the generated packages.
