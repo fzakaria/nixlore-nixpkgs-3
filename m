@@ -1,39 +1,36 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam_u2f: 1.0.8 -> 1.0.9
-Date: Wed, 05 Jun 2019 10:43:10 +0000
-Message-ID: <62721.patch.e7a0328c533c@nixpkgs.nixlore.dev>
-In-Reply-To: <62721@nixpkgs.nixlore.dev>
-References: <62721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-bloat: 0.6.4 -> 0.7.0
+Date: Wed, 05 Jun 2019 11:10:43 +0000
+Message-ID: <62722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62721/commits/e7a0328c533c61615ec4e0ed3af79da2c3b9f5a1
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62722
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2019-12209 & CVE-2019-12210.
+###### Motivation for this change
 
-https://developers.yubico.com/pam-u2f/Release_Notes.html
+Update `cargo-bloat` to the latest release.
+https://github.com/RazrFalcon/cargo-bloat/releases/tag/v0.7.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/pam_u2f/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pam_u2f/default.nix b/pkgs/os-specific/linux/pam_u2f/default.nix
-index 58e3f79d42b2..72846e185ebd 100644
---- a/pkgs/os-specific/linux/pam_u2f/default.nix
-+++ b/pkgs/os-specific/linux/pam_u2f/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name    = "pam_u2f-${version}";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src     = fetchurl {
-     url = "https://developers.yubico.com/pam-u2f/Releases/${name}.tar.gz";
--    sha256 = "1kz7d3vr5dag1d5zq14kcp887p5d0q079dy1sqyl8ndi567asjh3";
-+    sha256 = "16awjzx348imjz141fzzldy00qpdmw2g37rnq430w5mnzak078jj";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62722
+base-commit: ec2b43e07a636558be6a8fd13cf81fcbb7a50c44
