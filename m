@@ -1,16 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctor: 1.5.7.1 -> 2.0.10
-Date: Wed, 05 Jun 2019 23:03:15 +0000
-Message-ID: <62707.c499287370@nixpkgs.nixlore.dev>
-In-Reply-To: <62707@nixpkgs.nixlore.dev>
-References: <62707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.8.4 -> 4.8.5
+Date: Wed, 05 Jun 2019 23:21:18 +0000
+Message-ID: <62703.r246304123@nixpkgs.nixlore.dev>
+In-Reply-To: <62703@nixpkgs.nixlore.dev>
+References: <62703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62707#issuecomment-499287370
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62703#pullrequestreview-246304123
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, is there someway I can use this nix expression to run their tests?
-* https://github.com/asciidoctor/asciidoctor/blob/master/Rakefile
+Approved.
+
+LGTM (nits from @alexarice aside.)
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
