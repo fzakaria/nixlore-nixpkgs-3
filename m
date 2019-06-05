@@ -1,15 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sndio: 1.2.0 -> 1.5.0
-Date: Wed, 05 Jun 2019 10:35:36 +0000
-Message-ID: <62572.merged.1559730936@nixpkgs.nixlore.dev>
-In-Reply-To: <62572@nixpkgs.nixlore.dev>
-References: <62572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_u2f: 1.0.8 -> 1.0.9
+Date: Wed, 05 Jun 2019 10:43:09 +0000
+Message-ID: <62721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62572
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62721
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964e5fd4f6141ed39f81133511e8491ef3b6a8d6.
+###### Motivation for this change
+Fixes CVE-2019-12209 & CVE-2019-12210.
+
+https://developers.yubico.com/pam-u2f/Release_Notes.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62721
+base-commit: 964e5fd4f6141ed39f81133511e8491ef3b6a8d6
