@@ -1,30 +1,22 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
-Date: Wed, 05 Jun 2019 11:31:22 +0000
-Message-ID: <62708.rc290693487@nixpkgs.nixlore.dev>
-In-Reply-To: <62708.patch.803108a1a6b3@nixpkgs.nixlore.dev>
-References: <62708@nixpkgs.nixlore.dev> <62708.patch.803108a1a6b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_u2f: 1.0.8 -> 1.0.9
+Date: Wed, 05 Jun 2019 11:31:28 +0000
+Message-ID: <62721.r245948822@nixpkgs.nixlore.dev>
+In-Reply-To: <62721@nixpkgs.nixlore.dev>
+References: <62721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r290693487
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62721#pullrequestreview-245948822
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    description = "GUI application that allows to quickly and easily compare files and folders";
-> +    longDescription = ''
-> +        Beyond Compare is focused. Beyond Compare allows you to quickly and easily compare your files and folders.  By using simple, powerful commands you can focus on the differences you're interested in and ignore those you're not.  You can then merge the changes, synchronize your files, and generate reports for your records.
-> +    '';
-> +    homepage = https://www.scootersoftware.com;
-> +    license = stdenv.lib.licenses.unfree;
-> +    maintainers = [ maintainers.ktor ];
-> +    platforms = platforms.linux;
+Approved.
 
-If you download the `amd64` binary then other architectures won't work either.
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries, working with my yubi key
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
