@@ -1,15 +1,28 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Fady-Ibra" <Fady-Ibra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mawled: init at 20170517
-Date: Sat, 18 May 2019 18:24:24 +0000
-Message-ID: <25858.closed.1558203864@nixpkgs.nixlore.dev>
-In-Reply-To: <25858@nixpkgs.nixlore.dev>
-References: <25858@nixpkgs.nixlore.dev>
+Subject: Re: docker-compose suddenly needs sudo
+Date: Wed, 05 Jun 2019 18:20:31 +0000
+Message-ID: <26023.c499198334@nixpkgs.nixlore.dev>
+In-Reply-To: <26023@nixpkgs.nixlore.dev>
+References: <26023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25858
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26023#issuecomment-499198334
+X-GitHub-Login: Fady-Ibra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+One of the reasons is that the current user has not been added to the docker group.
+To check if the current user is in the docker group, we can use:
+```
+cat /etc/group | grep docker
+```
+If we do not see the current user in the output of the previous command, we will add it by using this command:
+```
+sudo gpasswd -a $USER docker
+```
+
+And lastly, we need to restart the docker service by using the command:
+```
+sudo service docker restart
+```
