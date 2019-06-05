@@ -1,17 +1,15 @@
-From: "mlvzk" <mlvzk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating GRUB menu [?] takes far longer on 17.09ish (on EC2) than I remember
-Date: Thu, 25 Apr 2019 11:51:38 +0000
-Message-ID: <23878.c486640405@nixpkgs.nixlore.dev>
-In-Reply-To: <23878@nixpkgs.nixlore.dev>
-References: <23878@nixpkgs.nixlore.dev>
+Subject: Re: Discussion: libcryptui
+Date: Wed, 05 Jun 2019 12:23:45 +0000
+Message-ID: <23752.c499060693@nixpkgs.nixlore.dev>
+In-Reply-To: <23752@nixpkgs.nixlore.dev>
+References: <23752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23878#issuecomment-486640405
-X-GitHub-Login: mlvzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23752#issuecomment-499060693
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This started happening to me too after setting `boot.loader.grub.useOSProber` to true. It takes 5 minutes to finish and processes show `grub-mount` at 100% cpu usage.
-It only takes seconds on my Void Linux on the same computer, and detects the same entries as NixOS.
-NixOS version: 19.03
+It is mostly in maintenance mode with intent to deprecate it in the future. However, there is not a replacement yet so projects like Evolution and Almanah still depend on it. I packaged it together with Almanah in https://github.com/NixOS/nixpkgs/pull/57001
