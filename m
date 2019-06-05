@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: move ./pkgs/misc/vim-plugins/update.py to maintainers/scripts/ ?
-Date: Wed, 05 Jun 2019 08:28:35 +0000
-Message-ID: <62062.c498989206@nixpkgs.nixlore.dev>
-In-Reply-To: <62062@nixpkgs.nixlore.dev>
-References: <62062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dune: 1.9.2 -> 1.10.0
+Date: Wed, 05 Jun 2019 08:48:50 +0000
+Message-ID: <62256.c498996172@nixpkgs.nixlore.dev>
+In-Reply-To: <62256@nixpkgs.nixlore.dev>
+References: <62256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62062#issuecomment-498989206
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256#issuecomment-498996172
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it should fallback to an empty set if the file does not exists?
+According to @diml, another fix for this is just to use the `jbuilder` binary instead of the `dune` binary for projects that still use `jbuild` files.
