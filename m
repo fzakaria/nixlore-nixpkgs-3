@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: 1.8.0 -> 1.9.0
-Date: Wed, 05 Jun 2019 04:40:38 +0000
-Message-ID: <62263.c498935948@nixpkgs.nixlore.dev>
-In-Reply-To: <62263@nixpkgs.nixlore.dev>
-References: <62263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pmd: 6.14.0 -> 6.15.0
+Date: Wed, 05 Jun 2019 06:11:00 +0000
+Message-ID: <62503.merged.1559715060@nixpkgs.nixlore.dev>
+In-Reply-To: <62503@nixpkgs.nixlore.dev>
+References: <62503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62263#issuecomment-498935948
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62503
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But really, thank you too :sparkles:
+Merged into master as 97b23ec91dea8bfb098b66eb5ba48e325a727fd9.
