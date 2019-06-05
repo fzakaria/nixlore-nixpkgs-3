@@ -1,26 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
-Date: Wed, 05 Jun 2019 21:46:21 +0000
-Message-ID: <62733.rc290948517@nixpkgs.nixlore.dev>
-In-Reply-To: <62733.rc290827090@nixpkgs.nixlore.dev>
-References: <62733@nixpkgs.nixlore.dev> <62733.rc290827090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-redis-lock: init at 3.3.1
+Date: Wed, 05 Jun 2019 21:48:34 +0000
+Message-ID: <62668.c499268218@nixpkgs.nixlore.dev>
+In-Reply-To: <62668@nixpkgs.nixlore.dev>
+References: <62668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290948517
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62668#issuecomment-499268218
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
-> @@ -46,24 +53,22 @@ stdenv.mkDerivation rec {
->      # lrelease command:
->      LRELEASECOMMAND = lrelease
->      # qcollectiongenerator command:
-> -    #QCOLLECTIONGENERATORCOMMAND = qcollectiongenerator
-> +    QCOLLECTIONGENERATORCOMMAND = qhelpgenerator
->  
->      # TikZ documentation default file path:
->      TIKZ_DOCUMENTATION_DEFAULT = @out@/share/doc/texmf/pgf/pgfmanual.pdf.gz
+Note that though you've set `doCheck = true;`, it's not actually picking up any tests.
 
-That is weird. The other `qmakeFlags` appear to work, don’t they?
+You may have to set the `checkPhase` to something like `pytest tests/` by the looks of it, of course adding `pytest` as a `checkInput`.
+
+One trick you can use to decode how a project wants their tests to be run is following their `.travis.yml`.
