@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-quick-stats: init at 2.0.8
+Subject: Re: [PATCH 0/1] libmatroska: 1.5.0 -> 1.5.2
 Date: Wed, 05 Jun 2019 16:01:00 +0000
-Message-ID: <62730.rc290816422@nixpkgs.nixlore.dev>
-In-Reply-To: <62730.patch.8d1374bbe114@nixpkgs.nixlore.dev>
-References: <62730@nixpkgs.nixlore.dev> <62730.patch.8d1374bbe114@nixpkgs.nixlore.dev>
+Message-ID: <62731.c499146964@nixpkgs.nixlore.dev>
+In-Reply-To: <62731@nixpkgs.nixlore.dev>
+References: <62731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62730#discussion_r290816422
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62731#issuecomment-499146964
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-quick-stats/default.nix b/pkgs/applications/version-management/git-and-tools/git-quick-stats/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    fixupPhase = ''
-> +        patchShebangs $out/bin
-> +
-> +        wrapProgram $out/bin/git-quick-stats --prefix PATH : "${wrapperPath}"
-> +    '';
-> +
-> +    meta = {
-> +        description = "Git quick statistics is a simple and efficient way to access various statistics in git repository";
-
-descriptions should not start with the package name
+@GrahamcOfBorg build libmatroska
