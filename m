@@ -1,27 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
-Date: Wed, 05 Jun 2019 15:55:00 +0000
-Message-ID: <62733.rc290813660@nixpkgs.nixlore.dev>
-In-Reply-To: <62733.rc290811644@nixpkgs.nixlore.dev>
-References: <62733@nixpkgs.nixlore.dev> <62733.rc290811644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-quick-stats: init at 2.0.8
+Date: Wed, 05 Jun 2019 15:57:07 +0000
+Message-ID: <62730.rc290814596@nixpkgs.nixlore.dev>
+In-Reply-To: <62730.patch.214aac55b145@nixpkgs.nixlore.dev>
+References: <62730@nixpkgs.nixlore.dev> <62730.patch.214aac55b145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290813660
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62730#discussion_r290814596
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
-> @@ -8,16 +9,21 @@
-> [...]
->    };
+> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+> @@ -131,6 +131,8 @@ let
 >  
-> +  patches = [ (fetchurl {
-> +    url = "https://github.com/fhackenberger/ktikz/commit/972685a406517bb85eb561f2c8e26f029eacd7db.patch";
-> +    sha256 = "16jwsl18marfw5m888vwxdd1h7cqa37rkfqgirzdliacb1cr4f58";
-> +  })];
-> +
->    meta = with stdenv.lib; {
+>    gitstatus = callPackage ./gitstatus { };
+>  
+> +  git-quick-stats = callPackage ./git-quick-stats { };
 
-And... voilà :-)
+can this be moved to between `git-open` and `git-radar`
