@@ -1,15 +1,15 @@
-From: "ktf" <ktf@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpssh: init at 1.3.3
-Date: Wed, 05 Jun 2019 06:09:30 +0000
-Message-ID: <62662.c498951539@nixpkgs.nixlore.dev>
-In-Reply-To: <62662@nixpkgs.nixlore.dev>
-References: <62662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.cjson: move to generated
+Date: Wed, 05 Jun 2019 06:23:43 +0000
+Message-ID: <62714.merged.1559715823@nixpkgs.nixlore.dev>
+In-Reply-To: <62714@nixpkgs.nixlore.dev>
+References: <62714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62662#issuecomment-498951539
-X-GitHub-Login: ktf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62714
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've addressed all the comments. New commit force pushed.
+Merged into master as 62d4e044e7eec51b31f44a70de46737505fb7796.
