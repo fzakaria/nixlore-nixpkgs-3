@@ -1,20 +1,41 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
-Date: Wed, 05 Jun 2019 09:16:47 +0000
-Message-ID: <62718.c499005589@nixpkgs.nixlore.dev>
-In-Reply-To: <62718@nixpkgs.nixlore.dev>
-References: <62718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.buildLayeredImage: restore layer sharing
+Date: Wed, 05 Jun 2019 09:17:38 +0000
+Message-ID: <62719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-499005589
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62719
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also (unrelated to this PR, I guess, but worth mentioning), the naming is wrong: this `mathcomp-analysis` package is named “coq8.8-mathcomp” and has version “1.7.0-analysis-0.1.0”.
+###### Motivation for this change
 
-I could not reproduce this,
-> nix-repl> with import ./. {}; coqPackages.mathcomp-analysis.name
+PR #58431 added /nix/store to each layer.tar. However, the timestamp was
+not explicitly set while adding /nix and /nix/store to the archive. This
+resulted in different SHA256 hashes of layer.tar between image builds.
 
-and all the variants I could think of give the right versions.
+This change sets time and owner when tar'ing /nix/store.
+
+Since #58431 was also backported to 19.03, this change should probably also be backported.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62719
+base-commit: 8b3d0b00d571878d0e5635f471ef3944b049478b
