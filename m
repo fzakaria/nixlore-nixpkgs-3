@@ -1,13 +1,13 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
-Date: Wed, 05 Jun 2019 21:18:06 +0000
-Message-ID: <62733.rc290939060@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2019 21:19:43 +0000
+Message-ID: <62733.rc290939595@nixpkgs.nixlore.dev>
 In-Reply-To: <62733.rc290827090@nixpkgs.nixlore.dev>
 References: <62733@nixpkgs.nixlore.dev> <62733.rc290827090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290939060
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290939595
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      # TikZ documentation default file path:
 >      TIKZ_DOCUMENTATION_DEFAULT = @out@/share/doc/texmf/pgf/pgfmanual.pdf.gz
 
-@jtojnar Thanks! This does indeed produce a valid package. Are your sure that it also sets `CONFIG += release` correctly ?
-
-I could find no clue about this.
+The [original file](https://github.com/fhackenberger/ktikz/blob/d7f983be538c8f3e6bd678a600208552326c6c4c/qmake/qtikzconfig.pri#L45-L46) contains the same lines so not rewriting it should not change anything.
