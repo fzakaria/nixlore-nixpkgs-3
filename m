@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-flask: init at 0.15.0
-Date: Wed, 05 Jun 2019 21:49:46 +0000
-Message-ID: <62665.c499268569@nixpkgs.nixlore.dev>
-In-Reply-To: <62665@nixpkgs.nixlore.dev>
-References: <62665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
+Date: Wed, 05 Jun 2019 21:51:20 +0000
+Message-ID: <62733.rc290950038@nixpkgs.nixlore.dev>
+In-Reply-To: <62733.rc290827090@nixpkgs.nixlore.dev>
+References: <62733@nixpkgs.nixlore.dev> <62733.rc290827090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62665#issuecomment-499268569
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290950038
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As in https://github.com/NixOS/nixpkgs/pull/62668, notice that this isn't actually picking up/running any tests.
+> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
+> @@ -46,24 +53,22 @@ stdenv.mkDerivation rec {
+>      # lrelease command:
+>      LRELEASECOMMAND = lrelease
+>      # qcollectiongenerator command:
+> -    #QCOLLECTIONGENERATORCOMMAND = qcollectiongenerator
+> +    QCOLLECTIONGENERATORCOMMAND = qhelpgenerator
+>  
+>      # TikZ documentation default file path:
+>      TIKZ_DOCUMENTATION_DEFAULT = @out@/share/doc/texmf/pgf/pgfmanual.pdf.gz
+
+Even if the includes overrode the `qmakeFlags` https://github.com/fhackenberger/ktikz/blob/d7f983be538c8f3e6bd678a600208552326c6c4c/qtikz.pro#L10-L12, why does it use `$PREFIX` instead of `/usr/share`?
