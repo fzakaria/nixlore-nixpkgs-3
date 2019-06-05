@@ -1,23 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "wiedzmin" <wiedzmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 6.6.8 -> 6.7.6
-Date: Wed, 05 Jun 2019 18:32:02 +0000
-Message-ID: <62727.r246184166@nixpkgs.nixlore.dev>
-In-Reply-To: <62727@nixpkgs.nixlore.dev>
-References: <62727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-quick-stats: init at 2.0.8
+Date: Wed, 05 Jun 2019 18:35:13 +0000
+Message-ID: <62730.rc290878874@nixpkgs.nixlore.dev>
+In-Reply-To: <62730.rc290833062@nixpkgs.nixlore.dev>
+References: <62730@nixpkgs.nixlore.dev> <62730.rc290833062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62727#pullrequestreview-246184166
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62730#discussion_r290878874
+X-GitHub-Login: wiedzmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-quick-stats/default.nix b/pkgs/applications/version-management/git-and-tools/git-quick-stats/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +    pname = "git-quick-stats";
+> +    version = "2.0.8";
+> +
+> +    src = fetchFromGitHub {
+> +        owner = "arzzen";
+> +        repo = pname;
+> +        rev = "c11bce17bdb1c7f1272c556605b48770646bf807";
 
-#
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg evals
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+Oh, missed existing tag, thanks!
