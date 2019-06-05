@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build packages for config builders
-Date: Wed, 05 Jun 2019 18:47:17 +0000
-Message-ID: <62333.merged.1559760437@nixpkgs.nixlore.dev>
-In-Reply-To: <62333@nixpkgs.nixlore.dev>
-References: <62333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cross build packages in extlinux builder when hostPlafrom differs from buildPlatform
+Date: Wed, 05 Jun 2019 19:04:53 +0000
+Message-ID: <62318.c499214434@nixpkgs.nixlore.dev>
+In-Reply-To: <62318@nixpkgs.nixlore.dev>
+References: <62318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62333
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62318#issuecomment-499214434
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8c12edfdf2e163768fa5380af3cf99fdd29866d.
+Closing this in favor of #62333
