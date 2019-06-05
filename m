@@ -1,49 +1,28 @@
-From: "ghasshee" <ghasshee@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sagemath8.6 inotebook cannot load jmol
-Date: Wed, 05 Jun 2019 16:24:00 +0000
-Message-ID: <62736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
+Date: Wed, 05 Jun 2019 16:27:19 +0000
+Message-ID: <62733.rc290827090@nixpkgs.nixlore.dev>
+In-Reply-To: <62733.patch.3277a77ebb86@nixpkgs.nixlore.dev>
+References: <62733@nixpkgs.nixlore.dev> <62733.patch.3277a77ebb86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62736
-X-GitHub-Login: ghasshee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r290827090
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
+> @@ -46,24 +53,22 @@ stdenv.mkDerivation rec {
+>      # lrelease command:
+>      LRELEASECOMMAND = lrelease
+>      # qcollectiongenerator command:
+> -    #QCOLLECTIONGENERATORCOMMAND = qcollectiongenerator
+> +    QCOLLECTIONGENERATORCOMMAND = qhelpgenerator
+>  
+>      # TikZ documentation default file path:
+>      TIKZ_DOCUMENTATION_DEFAULT = @out@/share/doc/texmf/pgf/pgfmanual.pdf.gz
 
-in sage interpreter, it can call jmol correctly. 
-But in inotebook mode, it does not. 
-
-### Steps to reproduce
-
-open browser inotebook with : 
+```suggestion
+    TIKZ_DOCUMENTATION_DEFAULT = ${pgf}/share/texmf-nix/doc/generic/pgf/pgfmanual.pdf
 ```
-sage -inotebook
-``` 
-
-Then create new sheet and 
-copy paste and run : 
-```
-x,y,z = var('x,y,z')
-f = x^3-x*z^2+y^2*z
-g = x^2+y^2+z^2-1
-implicit_plot3d(g*f,(x,-1,1),(y,-1,1),(z,-1,1))
-``` 
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.5, NixOS, 19.03.172765.55df3fe5f3f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(ghasshee): `"nixos-19.03.172765.55df3fe5f3f, nixpkgs-19.03pre161900.61c3169a0e1"`
- - channels(root): `"nixos-19.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62736
