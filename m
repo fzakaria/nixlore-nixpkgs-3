@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] avahi: set service directory and refactor module
-Date: Wed, 05 Jun 2019 14:09:19 +0000
-Message-ID: <62153.rc290757454@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2019 14:16:05 +0000
+Message-ID: <62153.rc290761057@nixpkgs.nixlore.dev>
 In-Reply-To: <62153.rc290748454@nixpkgs.nixlore.dev>
 References: <62153@nixpkgs.nixlore.dev> <62153.rc290748454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r290757454
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62153#discussion_r290761057
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      };
 > +    openFirewall = mkOption {
 
-Ah, missed that part that we previously already opened the firewall unconditionally.
-
-In that case, I guess it's fine to have that option, keep it set to true (to not break things), and allow people to set it to false and restrict the firewall.
+okay :)
