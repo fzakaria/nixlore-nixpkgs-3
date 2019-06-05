@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: fix tray menu with StatusNotifierItem trays
-Date: Wed, 05 Jun 2019 02:48:07 +0000
-Message-ID: <62595.c498918467@nixpkgs.nixlore.dev>
-In-Reply-To: <62595@nixpkgs.nixlore.dev>
-References: <62595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpssh: init at 1.3.3
+Date: Wed, 05 Jun 2019 02:52:47 +0000
+Message-ID: <62662.rc290565753@nixpkgs.nixlore.dev>
+In-Reply-To: <62662.patch.e6980dce6d64@nixpkgs.nixlore.dev>
+References: <62662@nixpkgs.nixlore.dev> <62662.patch.e6980dce6d64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62595#issuecomment-498918467
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62662#discussion_r290565753
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:sparkles: Thanks for fixing this @cstrahan
+> diff --git a/pkgs/tools/networking/mpssh/default.nix b/pkgs/tools/networking/mpssh/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile --replace /usr/local $out
+> +    substituteInPlace Makefile --replace "-o root" ""
+> +    '';
+> +  buildPhase = "make CC=$CC LD=$CC BIN=$out/bin";
+> +
+> +  preConfigure = ''
+
+Does this serve a purpose, or just leftover to be cleaned up?
