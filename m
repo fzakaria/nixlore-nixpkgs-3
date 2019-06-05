@@ -1,16 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
-Date: Wed, 05 Jun 2019 09:23:36 +0000
-Message-ID: <62718.c499007857@nixpkgs.nixlore.dev>
-In-Reply-To: <62718@nixpkgs.nixlore.dev>
-References: <62718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: restore layer sharing
+Date: Wed, 05 Jun 2019 09:24:15 +0000
+Message-ID: <62719.c499008070@nixpkgs.nixlore.dev>
+In-Reply-To: <62719@nixpkgs.nixlore.dev>
+References: <62719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-499007857
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62719#issuecomment-499008070
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-repl> lib.getVersion coqPackages.mathcomp-analysis.name
-"1.9.0-analysis-0.2.2"
+@GrahamcOfBorg test docker-tools
