@@ -1,15 +1,27 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonnet: 0.12.1 -> 0.13.0
-Date: Wed, 05 Jun 2019 15:18:28 +0000
-Message-ID: <62732.merged.1559747908@nixpkgs.nixlore.dev>
-In-Reply-To: <62732@nixpkgs.nixlore.dev>
-References: <62732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
+Date: Wed, 05 Jun 2019 15:21:51 +0000
+Message-ID: <62708.rc290797189@nixpkgs.nixlore.dev>
+In-Reply-To: <62708.rc290695517@nixpkgs.nixlore.dev>
+References: <62708@nixpkgs.nixlore.dev> <62708.rc290695517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62732
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r290797189
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 220e1d7e7f15f6a0b49b2073ecb20b903547a4a5.
+> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    cp -R usr/share $out/
+> +    cp -R usr/lib $out/
+> +    cp -R usr/bin $out/
+> +
+> +    # Remove library that refuses to be autoPatchelf'ed
+> +    rm $out/lib/beyondcompare/ext/bcompare_ext_kde.amd64.so
+> +
+> +    find $out -name "bcompare" -exec sed -E -i "s:/usr/lib/beyondcompare:$out/lib/beyondcompare:g" {} \; -exec sed -E -i "s:/bin/bash:/usr/bin/env bash:g" {} \;
+
+Nope, can remove replace the find, thx! /bin/bash is used inside the script as well, not only in shebang.
