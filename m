@@ -1,41 +1,39 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromium: 74.0.3729.157 -> 75.0.3770.80
-Date: Wed, 05 Jun 2019 09:18:22 +0000
-Message-ID: <62720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: use LLVM 8.0.0 to more closely match upstream
+Date: Wed, 05 Jun 2019 09:18:23 +0000
+Message-ID: <62720.patch.4481a0150b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <62720@nixpkgs.nixlore.dev>
+References: <62720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62720/commits/4481a0150b7ba3e0e6c907a730f16f9a96c138fe
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://chromereleases.googleblog.com/2019/06/stable-channel-update-for-desktop.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/chromium/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Tested stable on x86_64: YouTube, WebGL, audio, Speedometer, Octane 2.0 are working
-
-Tested dev on x86_64: YouTube, WebGL, audio are working
-
-Not seeing any severe Linux bugs listed on https://crbug.com
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62720
-base-commit: d0017d7b7e0d36ec7c905ab75b59494eb36fb2d0
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index cfc2da2bdd23..60ff4b278800 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -1,4 +1,4 @@
+-{ newScope, config, stdenv, llvmPackages, gcc8Stdenv, llvmPackages_7
++{ newScope, config, stdenv, llvmPackages, gcc8Stdenv, llvmPackages_8
+ , makeWrapper, makeDesktopItem, ed
+ , glib, gtk3, gnome3, gsettings-desktop-schemas
+ , libva ? null
+@@ -18,8 +18,8 @@
+ }:
+ 
+ let
+-  stdenv_ = if stdenv.isAarch64 then gcc8Stdenv else llvmPackages_7.stdenv;
+-  llvmPackages_ = if stdenv.isAarch64 then llvmPackages else llvmPackages_7;
++  stdenv_ = if stdenv.isAarch64 then gcc8Stdenv else llvmPackages_8.stdenv;
++  llvmPackages_ = if stdenv.isAarch64 then llvmPackages else llvmPackages_8;
+ in let
+   stdenv = stdenv_;
+   llvmPackages = llvmPackages_;
