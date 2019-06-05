@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-quick-stats: init at 2.0.8
-Date: Wed, 05 Jun 2019 18:04:14 +0000
-Message-ID: <62730.r246169072@nixpkgs.nixlore.dev>
-In-Reply-To: <62730@nixpkgs.nixlore.dev>
-References: <62730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caja-dropbox: fix python dependency
+Date: Wed, 05 Jun 2019 18:10:24 +0000
+Message-ID: <62617.c499194655@nixpkgs.nixlore.dev>
+In-Reply-To: <62617@nixpkgs.nixlore.dev>
+References: <62617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62730#pullrequestreview-246169072
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62617#issuecomment-499194655
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@romildo @jtojnar is this ok now?
