@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: 3.2.2 -> 3.3
-Date: Wed, 05 Jun 2019 13:49:59 +0000
-Message-ID: <62567.merged.1559742599@nixpkgs.nixlore.dev>
-In-Reply-To: <62567@nixpkgs.nixlore.dev>
-References: <62567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lpeg: 1.0.1 -> 1.0.2
+Date: Wed, 05 Jun 2019 13:57:32 +0000
+Message-ID: <62716.c499094077@nixpkgs.nixlore.dev>
+In-Reply-To: <62716@nixpkgs.nixlore.dev>
+References: <62716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62567
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62716#issuecomment-499094077
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40567497a94cc7244ce19df5071ea6b73f75eb9d.
+yep that's possible but not as readable. I will implement a better solution.
