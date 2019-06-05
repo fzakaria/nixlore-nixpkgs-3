@@ -1,16 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Update
-Date: Wed, 05 Jun 2019 13:59:47 +0000
-Message-ID: <62724.c499095003@nixpkgs.nixlore.dev>
-In-Reply-To: <62724@nixpkgs.nixlore.dev>
-References: <62724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
+Date: Wed, 05 Jun 2019 14:15:21 +0000
+Message-ID: <62733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62724#issuecomment-499095003
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while at it could you please update the neomake repo to neomake/neomake https://github.com/neomake/neomake/ ? the current nixpkgs one hasn't been updated in ages.
-(was planning to do it myself but as you want to update vimPlugins :p)
+###### Motivation for this change
+
+No update in two years, and a broken package ;-)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62733
+base-commit: a6549852e829b1497a76f81e09c57f14dae9fe70
