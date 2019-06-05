@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpssh: init at 1.3.3
-Date: Wed, 05 Jun 2019 02:52:47 +0000
-Message-ID: <62662.rc290565753@nixpkgs.nixlore.dev>
-In-Reply-To: <62662.patch.e6980dce6d64@nixpkgs.nixlore.dev>
-References: <62662@nixpkgs.nixlore.dev> <62662.patch.e6980dce6d64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: 3.05 -> 3.07
+Date: Wed, 05 Jun 2019 03:04:26 +0000
+Message-ID: <62685.merged.1559703866@nixpkgs.nixlore.dev>
+In-Reply-To: <62685@nixpkgs.nixlore.dev>
+References: <62685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62662#discussion_r290565753
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62685
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mpssh/default.nix b/pkgs/tools/networking/mpssh/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace Makefile --replace /usr/local $out
-> +    substituteInPlace Makefile --replace "-o root" ""
-> +    '';
-> +  buildPhase = "make CC=$CC LD=$CC BIN=$out/bin";
-> +
-> +  preConfigure = ''
-
-Does this serve a purpose, or just leftover to be cleaned up?
+Merged into master as 7eec89bf47a6bb938ff08bd77c20229cd4d25ac0.
