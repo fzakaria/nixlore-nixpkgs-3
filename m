@@ -1,65 +1,72 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mystem: init at 3.1
-Date: Thu, 06 Jun 2019 17:35:47 +0000
-Message-ID: <62780.patch.16492f9815c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.pymystem3: init at 0.2.0
+Date: Thu, 06 Jun 2019 17:35:48 +0000
+Message-ID: <62780.patch.394626f9d91c@nixpkgs.nixlore.dev>
 In-Reply-To: <62780@nixpkgs.nixlore.dev>
 References: <62780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62780/commits/16492f9815c375376f7e67fb619294a7b58278aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62780/commits/394626f9d91cc56be525012747547e9b6682b016
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mystem/default.nix | 26 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/misc/mystem/default.nix
+ .../python-modules/pymystem3/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymystem3/default.nix
 
-diff --git a/pkgs/applications/misc/mystem/default.nix b/pkgs/applications/misc/mystem/default.nix
+diff --git a/pkgs/development/python-modules/pymystem3/default.nix b/pkgs/development/python-modules/pymystem3/default.nix
 new file mode 100644
-index 000000000000..45b83b727485
+index 000000000000..5311d9817528
 --- /dev/null
-+++ b/pkgs/applications/misc/mystem/default.nix
-@@ -0,0 +1,26 @@
-+{stdenv, fetchurl }:
++++ b/pkgs/development/python-modules/pymystem3/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, requests
++, flake8
++, mock
++, pytest
++, mystem
++}:
 +
-+stdenv.mkDerivation rec {
-+  name = "mystem-${version}";
-+  version = "3.1";
++buildPythonPackage rec {
++  pname = "pymystem3";
++  version = "0.2.0";
 +
-+  src = fetchurl {
-+    url = "http://download.cdn.yandex.net/mystem/${name}-linux-64bit.tar.gz";
-+    sha256 = "0q3vxvyj5bqllqnlivy5llss39z7j0bgpn6kv8mrc54vjdhppx10";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "15gv78m17g958gfka6rr3rg230g6b5ssgk8bfpsp7k2iajhxdbhs";
 +  };
 +
-+  buildCommand = ''
-+    tar -xaf "$src"
-+    mkdir -p $out/bin
-+    install -Dm755 mystem $out/bin/mystem
-+    patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) $out/bin/mystem
++  propagatedBuildInputs = [ requests ];
++  checkInputs = [ flake8 mock pytest ];
++
++  postPatch = ''
++    sed -i 's#^_mystem_info = .*#_mystem_info = ["${mystem}/bin", "${mystem}/bin/mystem"]#' pymystem3/constants.py
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Morphological analysis of Russian text";
-+    homepage = https://yandex.ru/dev/mystem/;
-+    license = licenses.unfreeRedistributable;
++  meta = with lib; {
++    description = "Python wrapper for the Yandex MyStem 3.1 morpholocial analyzer of the Russian language";
++    homepage = https://github.com/nlpub/pymystem3;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ abbradar ];
-+    platforms = [ "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04e880d9f102..02c978ec5153 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19292,6 +19292,8 @@ in
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e21463ab93f9..dcec335eb58a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -637,6 +637,8 @@ in {
  
-   mupdf = callPackage ../applications/misc/mupdf { };
+   pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
  
-+  mystem = callPackage ../applications/misc/mystem { };
++  pymystem3 = callPackage ../development/python-modules/pymystem3 { };
 +
-   diffpdf = libsForQt5.callPackage ../applications/misc/diffpdf { };
+   pymysql = callPackage ../development/python-modules/pymysql { };
  
-   diff-pdf = callPackage ../applications/misc/diff-pdf { wxGTK = wxGTK31; };
+   Pmw = callPackage ../development/python-modules/Pmw { };
