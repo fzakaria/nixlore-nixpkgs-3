@@ -1,15 +1,18 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
-Date: Thu, 06 Jun 2019 07:24:42 +0000
-Message-ID: <62718.c499380629@nixpkgs.nixlore.dev>
-In-Reply-To: <62718@nixpkgs.nixlore.dev>
-References: <62718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: restore layer sharing
+Date: Thu, 06 Jun 2019 07:26:53 +0000
+Message-ID: <62719.c499381308@nixpkgs.nixlore.dev>
+In-Reply-To: <62719@nixpkgs.nixlore.dev>
+References: <62719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-499380629
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62719#issuecomment-499381308
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl, would it be `analysis-0.1.0+coq-8.8.1+mathcomp-1.7.0` ?
+Oh, that's really cool if you have a test!
+
+Since this PR fixes a bug, I think it would be better to merge it quickly.
+So, could you open another PR with the test?
