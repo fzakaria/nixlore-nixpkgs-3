@@ -1,26 +1,23 @@
 From: "deadloko" <deadloko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Feature/qt clang integration
-Date: Thu, 06 Jun 2019 14:47:33 +0000
-Message-ID: <61348.rc291220401@nixpkgs.nixlore.dev>
-In-Reply-To: <61348.rc291206229@nixpkgs.nixlore.dev>
-References: <61348@nixpkgs.nixlore.dev> <61348.rc291206229@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2019 14:49:12 +0000
+Message-ID: <61348.rc291221344@nixpkgs.nixlore.dev>
+In-Reply-To: <61348.rc291206651@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev> <61348.rc291206651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r291220401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r291221344
 X-GitHub-Login: deadloko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-> @@ -8,6 +8,17 @@ with stdenv.lib;
->  let
->    baseVersion = "4.9";
->    revision = "1";
+> @@ -34,6 +50,29 @@ stdenv.mkDerivation rec {
+>    preConfigure = ''
+>      substituteInPlace src/plugins/plugins.pro \
+>        --replace '$$[QT_INSTALL_QML]/QtQuick/Controls' '${qtquickcontrols}/${qtbase.qtQmlPrefix}/QtQuick/Controls'
 > +
-> +  # Fetch clang from qt vendor, this contains submodules like this:
-> +  # clang<-clang-tools-extra<-clazy.
-> +  clang_qt_vendor = llvmPackages_8.clang-unwrapped.overrideAttrs (oldAttrs: rec {
-> +  src = fetchgit {
+> +    # Fix paths for llvm/clang includes directories.
 
-Done.
+Ok, but you commented in wrong place, fix for include directories still needed. Patches to correct clazy plugin name is now fetched from upstream.
