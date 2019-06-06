@@ -1,27 +1,22 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sngrep: init at 1.4.6
-Date: Thu, 06 Jun 2019 20:17:10 +0000
-Message-ID: <62769.rc291353677@nixpkgs.nixlore.dev>
-In-Reply-To: <62769.rc291276889@nixpkgs.nixlore.dev>
-References: <62769@nixpkgs.nixlore.dev> <62769.rc291276889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sigrok suite: enable for darwin
+Date: Thu, 06 Jun 2019 20:26:51 +0000
+Message-ID: <62782.rc291357279@nixpkgs.nixlore.dev>
+In-Reply-To: <62782.rc291353052@nixpkgs.nixlore.dev>
+References: <62782@nixpkgs.nixlore.dev> <62782.rc291353052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62769#discussion_r291353677
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62782#discussion_r291357279
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    "--enable-eep"
-> +  ];
-> +
-> +  preConfigure = "sh bootstrap.sh";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A tool for displaying SIP calls message flows from terminal";
-> +    homepage = https://github.com/irontec/sngrep;
+> diff --git a/pkgs/development/libraries/librevisa/default.nix b/pkgs/development/libraries/librevisa/default.nix
+> @@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
+>      '';
+>      homepage = http://www.librevisa.org/;
+>      license = licenses.gpl3Plus;
+> -    platforms = platforms.linux;
 
-Sorry about the very minimal review messages as well
+That's starting to get kinda prescriptive... do we really want someone trying to bring up a new platform like e.g. FreeBSD to have to go round adding their platform to _all packages_ they want to use?
