@@ -1,16 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3.gnome-disk-utility unable to find sgdisk
-Date: Thu, 06 Jun 2019 02:30:48 +0000
-Message-ID: <62749.c499324851@nixpkgs.nixlore.dev>
-In-Reply-To: <62749@nixpkgs.nixlore.dev>
-References: <62749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] font-awesome: 5.8.2 -> 5.9.0
+Date: Thu, 06 Jun 2019 02:40:25 +0000
+Message-ID: <62750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62749#issuecomment-499324851
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62750
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could patch libblockdev
-* https://github.com/storaged-project/libblockdev/blob/5ce832affe811df8985127f9f1e471b55d21f7f4/src/plugins/part.c
+###### Motivation for this change
+Update `font-awesome` to the latest release.
+https://github.com/FortAwesome/Font-Awesome/releases/tag/5.9.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62750
+base-commit: 7a35dcef0a3157e925c511cce3cc3ecddd20aba9
