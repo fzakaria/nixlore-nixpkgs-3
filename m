@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: fix clang and darwin build
-Date: Thu, 06 Jun 2019 16:04:12 +0000
-Message-ID: <62777.c499560235@nixpkgs.nixlore.dev>
-In-Reply-To: <62777@nixpkgs.nixlore.dev>
-References: <62777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] star: 2.7.0f -> 2.7.1a
+Date: Thu, 06 Jun 2019 16:10:35 +0000
+Message-ID: <62577.merged.1559837435@nixpkgs.nixlore.dev>
+In-Reply-To: <62577@nixpkgs.nixlore.dev>
+References: <62577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62777#issuecomment-499560235
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62577
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thefloweringash seems to be right
+Merged into master as 8ebf0eefbeba389f675f535cf959624e024ab496.
