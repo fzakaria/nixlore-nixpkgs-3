@@ -1,33 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phoronix-test-suite: init at 8.8.1
-Date: Thu, 06 Jun 2019 11:38:41 +0000
-Message-ID: <62509.c499459245@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2019 13:01:21 +0000
+Message-ID: <62509.c499483583@nixpkgs.nixlore.dev>
 In-Reply-To: <62509@nixpkgs.nixlore.dev>
 References: <62509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62509#issuecomment-499459245
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62509#issuecomment-499483583
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you give a short list of examples for some tests that work out-of-the-box with that derivation?
-
-First it's helpful to setup batch mode, so you don't have to give names to every single run.
-
-https://dustymabe.com/2012/12/30/running-benchmarks-with-the-phoronix-test-suite/
-
-Then just try some tests:
-
-`phoronix-test-suite batch-benchmark pts/iozone pts/compress-7zip`
-
-You find all tests with: `phoronix-test-suite list-available-tests `
-
-They are downloaded and compiled by gcc. Some need extra dependencies, some don't run.
-
-Maybe a FHS environment would help here.
-
-I'm not sure if we should include gcc or document the usage using nix-shell, so you can use different gcc versions and dependencies.
-
-phoronix-test-suite want's to download dependencies itself using the systems package manager like apt. Maybe we can integrate nix shell later. (it's all PHP)
+OK, I see where the complication comes in here. I did try to run the cpu test suite (pts/cpu) with nix-shell but some tests fail to compile. That seems more complicated to fix since it would require patching of the build script? How about this: let's merge the base version since it seems to work in principle. You could then open an issue with a list of tests that need to be fixed and we could try fix test-suite by test-suite.
