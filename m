@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
-Date: Thu, 06 Jun 2019 07:29:19 +0000
-Message-ID: <62753.rc291051782@nixpkgs.nixlore.dev>
-In-Reply-To: <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
-References: <62753@nixpkgs.nixlore.dev> <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Update
+Date: Thu, 06 Jun 2019 07:30:39 +0000
+Message-ID: <62724.c499382384@nixpkgs.nixlore.dev>
+In-Reply-To: <62724@nixpkgs.nixlore.dev>
+References: <62724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r291051782
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62724#issuecomment-499382384
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    sha256 = "0b919ilvv3zi17fnzngnnmg28dxqlq0dvj3fdvb50kh3ibrhdcfz";
-> +  };
-> +
-> +  buildInputs = [ appimage-run];
-> +
-> +  unpackPhase = ":";
-> +
-> +  installPhase = ''
-
-I'm not sure on this but would it be a good idea to run the preInstall and postInstall hooks so that people can override them
+my bad I went a bit fast. Thanks.
