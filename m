@@ -1,15 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcc: use llvm 7.x
-Date: Thu, 06 Jun 2019 16:28:56 +0000
-Message-ID: <61474.merged.1559838536@nixpkgs.nixlore.dev>
-In-Reply-To: <61474@nixpkgs.nixlore.dev>
-References: <61474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Feature/qt clang integration
+Date: Thu, 06 Jun 2019 17:32:48 +0000
+Message-ID: <61348.rc291292961@nixpkgs.nixlore.dev>
+In-Reply-To: <61348.rc291206651@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev> <61348.rc291206651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61474
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#discussion_r291292961
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 00322ccb73ed5d5204b7d9e4fad41573337f1470.
+> diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+> @@ -34,6 +50,29 @@ stdenv.mkDerivation rec {
+>    preConfigure = ''
+>      substituteInPlace src/plugins/plugins.pro \
+>        --replace '$$[QT_INSTALL_QML]/QtQuick/Controls' '${qtquickcontrols}/${qtbase.qtQmlPrefix}/QtQuick/Controls'
+> +
+> +    # Fix paths for llvm/clang includes directories.
+
+Ah yes, was commenting from phone.
