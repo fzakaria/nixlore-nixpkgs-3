@@ -1,36 +1,35 @@
-From: "Yegor Timoshenko" <yegortimoshenko@transumption.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ledger-live-desktop: 1.9.1 -> 1.12.0
-Date: Thu, 06 Jun 2019 05:25:46 +0000
-Message-ID: <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
-In-Reply-To: <62753@nixpkgs.nixlore.dev>
-References: <62753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagecodecs-lite: init at 2019.4.20
+Date: Thu, 06 Jun 2019 05:34:16 +0000
+Message-ID: <62754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753/commits/cbf9b5df75d6bfc4aeda7391e721c230af931db1
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62754
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
-index 1377342c9a00..0417d2913de5 100644
---- a/pkgs/applications/altcoins/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ledger-live-desktop";
--  version = "1.9.1";
-+  version = "1.12.0";
- 
-   src = fetchurl {
-     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
--    sha256 = "0b919ilvv3zi17fnzngnnmg28dxqlq0dvj3fdvb50kh3ibrhdcfz";
-+    sha256 = "0sn0ri8kqvy36d6vjwsb0mh54nwic58416m6q5drl1schsn6wyvj";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Motivation for this change
+Block-oriented, in-memory buffer transformation, compression, and decompression functions. Needed for `tifffile`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62754
+base-commit: b0811157880f2798a3159532215b16b6ed5e2f98
