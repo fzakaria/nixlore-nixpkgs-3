@@ -1,35 +1,44 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tables: 3.4.4 -> 3.5.2
-Date: Thu, 06 Jun 2019 17:49:36 +0000
-Message-ID: <62781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tables: 3.4.4 -> 3.5.2
+Date: Thu, 06 Jun 2019 17:49:37 +0000
+Message-ID: <62781.patch.bc70e81b0547@nixpkgs.nixlore.dev>
+In-Reply-To: <62781@nixpkgs.nixlore.dev>
+References: <62781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62781/commits/bc70e81b05474f630044a49fd31991aee71a2557
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update pytables. Fixes, for instance, the following annoying bug: https://github.com/pandas-dev/pandas/issues/24839
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/tables/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62781
-base-commit: 9d11c30cf9626b6a2bc955eb47506dbf03a5e917
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index b042108d088e..7b1b4f7c36f3 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, fetchPypi, python, buildPythonPackage
+-, cython, bzip2, lzo, numpy, numexpr, hdf5, six, c-blosc }:
++, cython, bzip2, lzo, numpy, numexpr, hdf5, six, c-blosc, mock }:
+ 
+ buildPythonPackage rec {
+-  version = "3.4.4";
++  version = "3.5.2";
+   pname = "tables";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "bdc5c073712af2a43babd139c4855fc99496bb2c3f3f5d1b4770a985e6f9ce29";
++    sha256 = "1hikrki0hx94ass31pn0jyz9iy0zhnkjacfk86m21cxsc8if685j";
+   };
+ 
+   buildInputs = [ hdf5 cython bzip2 lzo c-blosc ];
+-  propagatedBuildInputs = [ numpy numexpr six ];
++  propagatedBuildInputs = [ numpy numexpr six mock ];
+ 
+   # The setup script complains about missing run-paths, but they are
+   # actually set.
