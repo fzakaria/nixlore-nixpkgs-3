@@ -1,25 +1,33 @@
-From: "Alexey Shmalko" <rasen.dubi@gmail.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] melpa-stable-packages: 2019-06-06
-Date: Thu, 06 Jun 2019 21:24:52 +0000
-Message-ID: <62784.patch.ff6cd5d6f26a@nixpkgs.nixlore.dev>
-In-Reply-To: <62784@nixpkgs.nixlore.dev>
-References: <62784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glrnvim: init at 0.1.1
+Date: Thu, 06 Jun 2019 22:12:22 +0000
+Message-ID: <62785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62784/commits/ff6cd5d6f26ac53be7c31a6ed5e32a2e0f93ece0
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62785
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../emacs-modes/melpa-stable-generated.nix    | 86956 +++++++++++++---
- .../emacs-modes/melpa-stable-packages.nix     |     6 +-
- 2 files changed, 70339 insertions(+), 16623 deletions(-)
 
-[nixlore: this patch is 4244411 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ff6cd5d6f26ac53be7c31a6ed5e32a2e0f93ece0.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62785
+base-commit: 19436d38d1ec697a861a537870fb6b06d5aa87c8
