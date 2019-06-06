@@ -1,45 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpd: nixos module support for standard users
-Date: Thu, 06 Jun 2019 12:24:58 +0000
-Message-ID: <62771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpd_clientlib: name -> pname
+Date: Thu, 06 Jun 2019 12:24:59 +0000
+Message-ID: <62771.patch.bab18f861554@nixpkgs.nixlore.dev>
+In-Reply-To: <62771@nixpkgs.nixlore.dev>
+References: <62771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62771/commits/bab18f861554731c71ab1225e78c9f5612db5889
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Lots of new upstream activity.
-
-Upstream is now using meson instead of autotools, so that's what we will use too.
-
-There was a lot of redundant logic in order to deal with optional features (managing both flags and build inputs), so we now just add everything to buildinputs but use the flags to determine what is built in. If a dependency is not used, we don't have a reference to it either.
-
-The nixos module now allows running mpd in a normal systemd user session (default is still system-wide) and we use the unit files from upstream instead of duplicating them.
-
-Running fine here.
-
-Cc: @astsmtl @fuuzetsu @ehmry @fpletz
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mpd/clientlib.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62771
-base-commit: 48e8049c857c92a7ac8a77bbcefca166827c872c
+diff --git a/pkgs/servers/mpd/clientlib.nix b/pkgs/servers/mpd/clientlib.nix
+index d8aed78e28ae..9f43aeb51fe0 100644
+--- a/pkgs/servers/mpd/clientlib.nix
++++ b/pkgs/servers/mpd/clientlib.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, meson, ninja, fixDarwinDylibNames }:
+ 
+ stdenv.mkDerivation rec {
++  pname = "libmpdclient";
+   version = "2.16";
+-  name = "libmpdclient-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "MusicPlayerDaemon";
