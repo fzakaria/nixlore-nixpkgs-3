@@ -1,38 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages.simple-io: 1.0.0 -> 1.2.0
-Date: Thu, 06 Jun 2019 15:12:56 +0000
-Message-ID: <62776.patch.7af35549ed60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [coq] simple-io: 1.0.0 -> 1.2.0; QuickChick: init at 1.1.0 for Coq 8.9
+Date: Thu, 06 Jun 2019 15:13:25 +0000
+Message-ID: <62776.c499537808@nixpkgs.nixlore.dev>
 In-Reply-To: <62776@nixpkgs.nixlore.dev>
 References: <62776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62776/commits/7af35549ed609c8497caec8ebbcc58d5736ef0d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62776#issuecomment-499537808
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/simple-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
-index e685de4e9741..e74b158d33a3 100644
---- a/pkgs/development/coq-modules/simple-io/default.nix
-+++ b/pkgs/development/coq-modules/simple-io/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, coq, coq-ext-lib }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.0";
-+  version = "1.2.0";
-   name = "coq${coq.coq-version}-simple-io-${version}";
-   src = fetchFromGitHub {
-     owner = "Lysxia";
-     repo = "coq-simple-io";
-     rev = version;
--    sha256 = "06gnbl8chv6ig18rlxnp8gg0np6863kxd7j15h46q0v1cnpx84lp";
-+    sha256 = "1im1vwp7l7ha8swnhgbih0qjg187n8yx14i003nf6yy7p0ryxc9m";
-   };
- 
-   buildInputs = [ coq ] ++ (with coq.ocamlPackages; [ ocaml ocamlbuild ]);
+@GrahamcOfBorg build coqPackages.QuickChick coqPackages_8_9.QuickChick
