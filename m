@@ -1,27 +1,28 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrdox: init at v1.0.0
-Date: Thu, 06 Jun 2019 07:41:00 +0000
-Message-ID: <62739.rc291055406@nixpkgs.nixlore.dev>
-In-Reply-To: <62739.patch.232638475d97@nixpkgs.nixlore.dev>
-References: <62739@nixpkgs.nixlore.dev> <62739.patch.232638475d97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
+Date: Thu, 06 Jun 2019 07:41:15 +0000
+Message-ID: <62733.rc291055503@nixpkgs.nixlore.dev>
+In-Reply-To: <62733.rc290827090@nixpkgs.nixlore.dev>
+References: <62733@nixpkgs.nixlore.dev> <62733.rc290827090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62739#discussion_r291055406
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r291055503
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/adrdox/default.nix b/pkgs/development/tools/documentation/adrdox/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    "20190508" = "e253735b1626ddb49d53f3beee9ca1d4b8ac7dda";
-> +  }.${version};
-> +
-> +  src = fetchTarball {
-> +    url = "https://github.com/adamdruppe/adrdox/archive/${commit}.tar.gz";
-> +    sha256 = "1cmh7ivxv4kpxgzhd94sahmq6xg9yznh87qnnysqcj546xyxcpd3";
-> +  };
-> +  buildInputs = [ dmd ];
+> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
+> @@ -46,24 +53,22 @@ stdenv.mkDerivation rec {
+>      # lrelease command:
+>      LRELEASECOMMAND = lrelease
+>      # qcollectiongenerator command:
+> -    #QCOLLECTIONGENERATORCOMMAND = qcollectiongenerator
+> +    QCOLLECTIONGENERATORCOMMAND = qhelpgenerator
+>  
+>      # TikZ documentation default file path:
+>      TIKZ_DOCUMENTATION_DEFAULT = @out@/share/doc/texmf/pgf/pgfmanual.pdf.gz
 
-newline before buildInputs would look nice imo
+Well, it is more complicated than that, as the value is only a default used when everything else fails. I see no point in packaging pgf manual when the whole pdflatex suite is not installed. And when installed, the "correct" manual is taken from the latex path.
+
+Ignoring this for now and removing any patching of TIKZ_DOCUMENTATION_DEFAULT.
