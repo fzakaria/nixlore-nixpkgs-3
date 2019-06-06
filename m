@@ -1,25 +1,22 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sngrep: init at 1.4.6
-Date: Thu, 06 Jun 2019 20:14:39 +0000
-Message-ID: <62769.rc291352801@nixpkgs.nixlore.dev>
-In-Reply-To: <62769.rc291276641@nixpkgs.nixlore.dev>
-References: <62769@nixpkgs.nixlore.dev> <62769.rc291276641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sigrok suite: enable for darwin
+Date: Thu, 06 Jun 2019 20:15:23 +0000
+Message-ID: <62782.rc291353052@nixpkgs.nixlore.dev>
+In-Reply-To: <62782.patch.c96a6e23d81f@nixpkgs.nixlore.dev>
+References: <62782@nixpkgs.nixlore.dev> <62782.patch.c96a6e23d81f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62769#discussion_r291352801
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62782#discussion_r291353052
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
-> @@ -0,0 +1,34 @@
-> +{stdenv, autoconf, automake, fetchFromGitHub, libpcap, ncurses, openssl, pcre}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "sngrep-${version}";
+> diff --git a/pkgs/development/libraries/librevisa/default.nix b/pkgs/development/libraries/librevisa/default.nix
+> @@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
+>      '';
+>      homepage = http://www.librevisa.org/;
+>      license = licenses.gpl3Plus;
+> -    platforms = platforms.linux;
 
-I don't know of any documentation but yes, if you do not specify the name attribute it will be set by 
-```
-name = "${pname}-${version}"
-```
+This should be ```platforms.unix``` or ```platforms.linux ++ platforms.darwin``` to be more specific on what is supported.
