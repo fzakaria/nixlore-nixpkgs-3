@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: init at 8.8.1
-Date: Thu, 06 Jun 2019 18:48:00 +0000
-Message-ID: <62509.merged.1559846880@nixpkgs.nixlore.dev>
-In-Reply-To: <62509@nixpkgs.nixlore.dev>
-References: <62509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lhapdf: 6.2.1 -> 6.2.3
+Date: Thu, 06 Jun 2019 19:05:37 +0000
+Message-ID: <62458.merged.1559847937@nixpkgs.nixlore.dev>
+In-Reply-To: <62458@nixpkgs.nixlore.dev>
+References: <62458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62509
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62458
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99255f73b58c1dfac14fbb8fa4a608f94b2e3e22.
+Merged into master as 3471705998e7840ea7303454d43f47e5584dacf4.
