@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-bin: 0.17.8 -> 0.17.14
-Date: Thu, 06 Jun 2019 16:18:24 +0000
-Message-ID: <62507.merged.1559837904@nixpkgs.nixlore.dev>
-In-Reply-To: <62507@nixpkgs.nixlore.dev>
-References: <62507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.opium: init at 0.17.1
+Date: Thu, 06 Jun 2019 17:02:11 +0000
+Message-ID: <62455.rc291281004@nixpkgs.nixlore.dev>
+In-Reply-To: <62455.patch.dd3812725a59@nixpkgs.nixlore.dev>
+References: <62455@nixpkgs.nixlore.dev> <62455.patch.dd3812725a59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62507
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62455#discussion_r291281004
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1579a5b9dfc369a0402420065d15514b0e885f78.
+> diff --git a/pkgs/development/ocaml-modules/opium/default.nix b/pkgs/development/ocaml-modules/opium/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, stringext
+> +
+> +, alcotest
+> +}:
+> +
+> +buildDunePackage rec {
+> +	pname = "opium";
+> +	inherit (opium_kernel) version src meta minimumOCamlVersion;
+
+what is the difference between these two packages, one just seems to have more build inputs
