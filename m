@@ -1,82 +1,28 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vis: leverage lua environments
-Date: Thu, 06 Jun 2019 07:43:54 +0000
-Message-ID: <62762.patch.d88778e1a991@nixpkgs.nixlore.dev>
-In-Reply-To: <62762@nixpkgs.nixlore.dev>
-References: <62762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
+Date: Thu, 06 Jun 2019 08:30:24 +0000
+Message-ID: <62718.c499400682@nixpkgs.nixlore.dev>
+In-Reply-To: <62718@nixpkgs.nixlore.dev>
+References: <62718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62762/commits/d88778e1a9915bc57b9fddfa0308faa3ce11a154
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-499400682
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-simplify implem
----
- pkgs/applications/editors/vis/default.nix | 14 ++++++--------
- pkgs/top-level/all-packages.nix           |  4 +---
- 2 files changed, 7 insertions(+), 11 deletions(-)
+CoqEAL does not build with Coq 8.7 or 8.9, e.g.:
 
-diff --git a/pkgs/applications/editors/vis/default.nix b/pkgs/applications/editors/vis/default.nix
-index 7825188fea9b..7efc02cccfe3 100644
---- a/pkgs/applications/editors/vis/default.nix
-+++ b/pkgs/applications/editors/vis/default.nix
-@@ -1,10 +1,13 @@
- { stdenv, fetchFromGitHub, pkgconfig, makeWrapper, makeDesktopItem
--, ncurses, libtermkey, lpeg, lua
-+, ncurses, libtermkey, lua
- , acl ? null, libselinux ? null
- }:
- 
-+let
-+  luaEnv = lua.withPackages(ps: [ps.lpeg]);
-+in
- stdenv.mkDerivation rec {
--  name = "vis-${version}";
-+  pname = "vis";
-   version  = "0.5";
- 
-   src = fetchFromGitHub {
-@@ -19,8 +22,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     ncurses
-     libtermkey
--    lua
--    lpeg
-+    luaEnv
-   ] ++ stdenv.lib.optionals stdenv.isLinux [
-     acl
-     libselinux
-@@ -30,16 +32,12 @@ stdenv.mkDerivation rec {
-     patchShebangs ./configure
-   '';
- 
--  LUA_CPATH="${lpeg}/lib/lua/${lua.luaversion}/?.so;";
--  LUA_PATH="${lpeg}/share/lua/${lua.luaversion}/?.lua";
- 
-   postInstall = ''
-     mkdir -p "$out/share/applications"
-     cp $desktopItem/share/applications/* $out/share/applications
-     echo wrapping $out/bin/vis with runtime environment
-     wrapProgram $out/bin/vis \
--      --prefix LUA_CPATH ';' "${lpeg}/lib/lua/${lua.luaversion}/?.so" \
--      --prefix LUA_PATH ';' "${lpeg}/share/lua/${lua.luaversion}/?.lua" \
-       --prefix VIS_PATH : "\$HOME/.config:$out/share/vis"
-   '';
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b0e1cf58d63..5327f533f32b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20568,9 +20568,7 @@ in
- 
-   neovim-remote = callPackage ../applications/editors/neovim/neovim-remote.nix { pythonPackages = python3Packages; };
- 
--  vis = callPackage ../applications/editors/vis {
--    inherit (lua52Packages) lpeg;
--  };
-+  vis = callPackage ../applications/editors/vis { };
- 
-   virt-viewer = callPackage ../applications/virtualization/virt-viewer { };
- 
+ builder for '/nix/store/n57zd4031f9y3xkjfcxz122m938hhaha-coq8.8-mathcomp-1.9.0-coqeal-1.0.0.drv' failed with exit code 2; last 10 log lines:
+  COQC refinements/refinements.v
+  COQC refinements/pos.v
+  COQC refinements/binnat.v
+  File "./refinements/binnat.v", line 379, characters 0-4:
+  Error: Attempt to save an incomplete proof (in proof Rnat_ltE)
+  make[2]: *** [Makefile.coq:657: refinements/binnat.vo] Error 1
+  make[1]: *** [Makefile.coq:318: all] Error 2
+  make[1]: Leaving directory '/build/source'
+  make: *** [Makefile.common:67: this-build] Error 2
+
+About naming, something looks wrong: it is OK to have different versions of a library for different versions of Coq. But for a given version of Coq, one version of the library should be enough. Otherwise you are bound to have to deal with an exponential mess.
