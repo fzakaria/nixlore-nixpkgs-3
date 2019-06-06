@@ -1,22 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sigrok suite: enable for darwin
-Date: Thu, 06 Jun 2019 22:25:31 +0000
-Message-ID: <62782.rc291394986@nixpkgs.nixlore.dev>
-In-Reply-To: <62782.rc291353052@nixpkgs.nixlore.dev>
-References: <62782@nixpkgs.nixlore.dev> <62782.rc291353052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glrnvim: init at 0.1.1
+Date: Thu, 06 Jun 2019 22:38:46 +0000
+Message-ID: <62785.rc291398196@nixpkgs.nixlore.dev>
+In-Reply-To: <62785.patch.03804014a830@nixpkgs.nixlore.dev>
+References: <62785@nixpkgs.nixlore.dev> <62785.patch.03804014a830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62782#discussion_r291394986
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62785#discussion_r291398196
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librevisa/default.nix b/pkgs/development/libraries/librevisa/default.nix
-> @@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
->      '';
->      homepage = http://www.librevisa.org/;
->      license = licenses.gpl3Plus;
-> -    platforms = platforms.linux;
+> diff --git a/pkgs/applications/editors/neovim/glrnvim/default.nix b/pkgs/applications/editors/neovim/glrnvim/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, rustPlatform, makeWrapper, alacritty, neovim }:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "glrnvim";
+> +  version = "0.1.1";
+> +
+> +  src = builtins.fetchTarball {
 
-Oh! Never would have guessed - ok.
+For GitHub sources you can use `fetchFromGitHub`.
