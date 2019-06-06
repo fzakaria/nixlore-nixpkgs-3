@@ -1,15 +1,15 @@
-From: "jarlg" <jarlg@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/undervolt: correct description of numerical input
-Date: Thu, 06 Jun 2019 06:52:17 +0000
-Message-ID: <62659.c499372243@nixpkgs.nixlore.dev>
-In-Reply-To: <62659@nixpkgs.nixlore.dev>
-References: <62659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bloat: 0.6.4 -> 0.7.0
+Date: Thu, 06 Jun 2019 06:54:02 +0000
+Message-ID: <62722.c499372681@nixpkgs.nixlore.dev>
+In-Reply-To: <62722@nixpkgs.nixlore.dev>
+References: <62722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62659#issuecomment-499372243
-X-GitHub-Login: jarlg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62722#issuecomment-499372681
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Synthetica9 No, I am happy with my laptop's default (97C ). The CPU (or GPU) is throttled upon reaching these temperature thresholds.
+Thanks!
