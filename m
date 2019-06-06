@@ -1,80 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] coqPackages.QuickChick: init at 1.1.0 for Coq 8.9
-Date: Thu, 06 Jun 2019 15:12:55 +0000
-Message-ID: <62776.patch.281b26533d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coqPackages.simple-io: 1.0.0 -> 1.2.0
+Date: Thu, 06 Jun 2019 15:12:56 +0000
+Message-ID: <62776.patch.7af35549ed60@nixpkgs.nixlore.dev>
 In-Reply-To: <62776@nixpkgs.nixlore.dev>
 References: <62776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62776/commits/281b26533d461c83ab4b39510d672e7d2a21616f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62776/commits/7af35549ed609c8497caec8ebbcc58d5736ef0d9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes QuickChick for Coq 8.7 as it is broken
-(probably due to a too recent ssreflect).
 ---
- .../coq-modules/QuickChick/default.nix        | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ pkgs/development/coq-modules/simple-io/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
-index ee1aeb1503e0..874b99f2bebf 100644
---- a/pkgs/development/coq-modules/QuickChick/default.nix
-+++ b/pkgs/development/coq-modules/QuickChick/default.nix
-@@ -14,23 +14,23 @@ let params =
-       sha256 = "0fri4nih40vfb0fbr82dsi631ydkw48xszinq43lyinpknf54y17";
-     };
+diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
+index e685de4e9741..e74b158d33a3 100644
+--- a/pkgs/development/coq-modules/simple-io/default.nix
++++ b/pkgs/development/coq-modules/simple-io/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, coq, coq-ext-lib }:
  
--    "8.7" = {
--      version = "20171212";
--      rev = "195e550a1cf0810497734356437a1720ebb6d744";
--      sha256 = "0zm23y89z0h4iamy74qk9qi2pz2cj3ga6ygav0w79n0qyqwhxcq1";
--    };
-     "8.8" = rec {
--      preConfigure = "substituteInPlace Makefile --replace quickChickTool.byte quickChickTool.native";
-       version = "20190311";
-       rev = "22af9e9a223d0038f05638654422e637e863b355";
-       sha256 = "00rnr19lg6lg0haq1sy4ld38p7imzand6fc52fvfq27gblxkp2aq";
--      buildInputs = with coq.ocamlPackages; [ ocamlbuild num ];
--      propagatedBuildInputs = [ coq-ext-lib simple-io ];
-+    };
-+
-+    "8.9" = rec {
-+      version = "1.1.0";
-+      rev = "v${version}";
-+      sha256 = "1c34v1k37rk7v0xk2czv5n79mbjxjrm6nh3llg2mpfmdsqi68wf3";
-     };
-   };
-   param = params."${coq.coq-version}";
- in
- 
-+let recent = stdenv.lib.versionAtLeast coq.coq-version "8.8"; in
-+
  stdenv.mkDerivation rec {
- 
-   name = "coq${coq.coq-version}-QuickChick-${param.version}";
-@@ -41,16 +41,19 @@ stdenv.mkDerivation rec {
-     inherit (param) rev sha256;
+-  version = "1.0.0";
++  version = "1.2.0";
+   name = "coq${coq.coq-version}-simple-io-${version}";
+   src = fetchFromGitHub {
+     owner = "Lysxia";
+     repo = "coq-simple-io";
+     rev = version;
+-    sha256 = "06gnbl8chv6ig18rlxnp8gg0np6863kxd7j15h46q0v1cnpx84lp";
++    sha256 = "1im1vwp7l7ha8swnhgbih0qjg187n8yx14i003nf6yy7p0ryxc9m";
    };
  
-+  preConfigure = stdenv.lib.optionalString recent
-+    "substituteInPlace Makefile --replace quickChickTool.byte quickChickTool.native";
-+
-   buildInputs = [ coq ]
-   ++ (with coq.ocamlPackages; [ ocaml camlp5 findlib ])
--  ++ (param.buildInputs or [])
-+  ++ stdenv.lib.optionals recent
-+     (with coq.ocamlPackages; [ ocamlbuild num ])
-   ;
--  propagatedBuildInputs = [ ssreflect ] ++ (param.propagatedBuildInputs or []);
-+  propagatedBuildInputs = [ ssreflect ]
-+  ++ stdenv.lib.optionals recent [ coq-ext-lib simple-io ];
- 
-   enableParallelBuilding = false;
- 
--  preConfigure = param.preConfigure or null;
--
-   installPhase = ''
-     make -f Makefile.coq COQLIB=$out/lib/coq/${coq.coq-version}/ install
-   '';
+   buildInputs = [ coq ] ++ (with coq.ocamlPackages; [ ocaml ocamlbuild ]);
