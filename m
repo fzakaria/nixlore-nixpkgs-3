@@ -1,22 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sigrok suite: enable for darwin
-Date: Thu, 06 Jun 2019 20:15:23 +0000
-Message-ID: <62782.rc291353052@nixpkgs.nixlore.dev>
-In-Reply-To: <62782.patch.c96a6e23d81f@nixpkgs.nixlore.dev>
-References: <62782@nixpkgs.nixlore.dev> <62782.patch.c96a6e23d81f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sngrep: init at 1.4.6
+Date: Thu, 06 Jun 2019 20:16:06 +0000
+Message-ID: <62769.rc291353299@nixpkgs.nixlore.dev>
+In-Reply-To: <62769.patch.4d75d04d52d1@nixpkgs.nixlore.dev>
+References: <62769@nixpkgs.nixlore.dev> <62769.patch.4d75d04d52d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62782#discussion_r291353052
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62769#discussion_r291353299
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librevisa/default.nix b/pkgs/development/libraries/librevisa/default.nix
-> @@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
->      '';
->      homepage = http://www.librevisa.org/;
->      license = licenses.gpl3Plus;
-> -    platforms = platforms.linux;
+> diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sngrep";
+> +  version = "1.4.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "irontec";
+> +    repo = "${pname}";
 
-This should be ```platforms.unix``` or ```platforms.linux ++ platforms.darwin``` to be more specific on what is supported.
+`repo = pname;` is sufficient as `pname` is a string already. "${pname}" effectively converts pname from a string to a string and places inside an empty string
