@@ -1,37 +1,91 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "David Meister" <thedavidmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
-Date: Thu, 06 Jun 2019 05:25:43 +0000
-Message-ID: <62753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ledger-live-desktop: init at 1.9.1
+Date: Thu, 06 Jun 2019 05:25:44 +0000
+Message-ID: <62753.patch.659e3f7274ce@nixpkgs.nixlore.dev>
+In-Reply-To: <62753@nixpkgs.nixlore.dev>
+References: <62753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753/commits/659e3f7274ce85d4e3db2f49764a9aba45cd854e
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Update pkgs/applications/altcoins/ledger-live-desktop/default.nix
 
-Adds ledger live desktop, the app that manages ledger S/X/blue
+Co-Authored-By: Benjamin Hipple <bhipple@protonmail.com>
+add preInstall and postInstall for ledger-live-desktop
 
-https://www.ledger.com/
+updated longDescription for ledger-live-desktop
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+resolving feedback
 ---
+ .../altcoins/ledger-live-desktop/default.nix  | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/ledger-live-desktop/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62753
-base-commit: 886176e3d60404192d3c003c08918b3dd83ae68b
+diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
+new file mode 100644
+index 000000000000..40f29b7286e8
+--- /dev/null
++++ b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
+@@ -0,0 +1,44 @@
++{
++ stdenv,
++ appimage-run,
++ fetchurl,
++ runtimeShell,
++}:
++
++stdenv.mkDerivation rec {
++  github-user = "LedgerHQ";
++  pname = "ledger-live-desktop";
++  version = "1.9.1";
++
++  src = fetchurl {
++    url = "https://github.com/${github-user}/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
++    sha256 = "0b919ilvv3zi17fnzngnnmg28dxqlq0dvj3fdvb50kh3ibrhdcfz";
++  };
++
++  buildInputs = [ appimage-run ];
++
++  unpackPhase = ":";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share}
++    cp $src $out/share/${pname}
++    echo "#!${runtimeShell}" > $out/bin/${pname}
++    echo "${appimage-run}/bin/appimage-run $out/share/${pname}" >> $out/bin/${pname}
++    chmod +x $out/bin/${pname} $out/share/${pname}
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = ''
++    The companion to your Ledger hardware wallet
++    Easily set up and manage your Ledger device
++    '';
++    homepage = https://www.ledger.com/live;
++    license = licenses.mit;
++    maintainers = with maintainers; [ thedavidmeister ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9235c30ffb8..01960f6bd8f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4385,6 +4385,8 @@ in
+ 
+   leatherman = callPackage ../development/libraries/leatherman { };
+ 
++  ledger-live-desktop = callPackage ../applications/altcoins/ledger-live-desktop { };
++
+   ledmon = callPackage ../tools/system/ledmon { };
+ 
+   leela = callPackage ../tools/graphics/leela { };
