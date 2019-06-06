@@ -1,38 +1,78 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/mediawiki: init service to replace httpd subservice
-Date: Thu, 06 Jun 2019 01:30:12 +0000
-Message-ID: <62748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mediawiki: init at 1.32.2
+Date: Thu, 06 Jun 2019 01:30:13 +0000
+Message-ID: <62748.patch.e7178768481f@nixpkgs.nixlore.dev>
+In-Reply-To: <62748@nixpkgs.nixlore.dev>
+References: <62748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62748/commits/e7178768481f88a63d0949098a204a3a0e599d80
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Continue to remove `httpd.extraSubservices`.
-
-See [part 1](https://github.com/NixOS/nixpkgs/pull/57752) and [part 2](https://github.com/NixOS/nixpkgs/pull/62175) for prior work on the topic. I still need to write release notes for 19.09, but waiting for module review before going ahead with that.
-
-A big thanks to @tstarling of the Wikimedia foundation for all his help on this module over IRC.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/mediawiki/default.nix | 39 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/mediawiki/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62748
-base-commit: 72ef4786e160147660055787650b138fc2a69c40
+diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
+new file mode 100644
+index 000000000000..e526afe661cf
+--- /dev/null
++++ b/pkgs/servers/web-apps/mediawiki/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchurl, makeWrapper, writeText }:
++
++stdenv.mkDerivation rec {
++  pname = "mediawiki";
++  version = "1.33.0";
++
++  src = with stdenv.lib; fetchurl {
++    url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
++    sha256 = "0rydzmr64r3p5n6g8v9rifk277z1v31p82s8ka8xap8cfkca4dc3";
++  };
++
++  prePatch = ''
++    sed -i 's|$vars = Installer::getExistingLocalSettings();|$vars = null;|' includes/installer/CliInstaller.php
++  '';
++
++  phpConfig = writeText "LocalSettings.php" ''
++  <?php
++    return require(getenv('MEDIAWIKI_CONFIG'));
++  ?>
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/mediawiki
++    cp -r * $out/share/mediawiki
++    cp ${phpConfig} $out/share/mediawiki/LocalSettings.php
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "The collaborative editing software that runs Wikipedia";
++    license = licenses.gpl2Plus;
++    homepage = "https://www.mediawiki.org/";
++    platforms = platforms.all;
++    maintainers = [ maintainers.redvers ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79388cefe841..e0351d3e1082 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4579,6 +4579,8 @@ in
+       };
+     };
+ 
++  mediawiki = callPackage ../servers/web-apps/mediawiki { };
++
+   memtier-benchmark = callPackage ../tools/networking/memtier-benchmark { };
+ 
+   memtest86-efi = callPackage ../tools/misc/memtest86-efi { };
