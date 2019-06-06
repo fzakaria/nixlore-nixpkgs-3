@@ -1,17 +1,22 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.swagger-spec-validator: init at 2.4.3
-Date: Thu, 06 Jun 2019 22:24:43 +0000
-Message-ID: <62661.c499690304@nixpkgs.nixlore.dev>
-In-Reply-To: <62661@nixpkgs.nixlore.dev>
-References: <62661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sigrok suite: enable for darwin
+Date: Thu, 06 Jun 2019 22:25:31 +0000
+Message-ID: <62782.rc291394986@nixpkgs.nixlore.dev>
+In-Reply-To: <62782.rc291353052@nixpkgs.nixlore.dev>
+References: <62782@nixpkgs.nixlore.dev> <62782.rc291353052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62661#issuecomment-499690304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62782#discussion_r291394986
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tests are not packaged
+> diff --git a/pkgs/development/libraries/librevisa/default.nix b/pkgs/development/libraries/librevisa/default.nix
+> @@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
+>      '';
+>      homepage = http://www.librevisa.org/;
+>      license = licenses.gpl3Plus;
+> -    platforms = platforms.linux;
 
-In these cases I tend to use `fetchFromGitHub` to grab the source instead - usually the authors keep tags corresponding to version numbers.
+Oh! Never would have guessed - ok.
