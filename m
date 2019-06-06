@@ -1,32 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] fsv: only works on linux
-Date: Thu, 06 Jun 2019 05:01:48 +0000
-Message-ID: <62752.patch.9edd19631234@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] libtommatch: fix substituteInPlace
+Date: Thu, 06 Jun 2019 05:01:49 +0000
+Message-ID: <62752.patch.a430a5c96377@nixpkgs.nixlore.dev>
 In-Reply-To: <62752@nixpkgs.nixlore.dev>
 References: <62752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62752/commits/9edd19631234bfdcc2ff1a267a7edc1d11f306f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62752/commits/a430a5c96377ea356f24dd75754a1c9a3cd513fc
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/94218493
+var name was changed
 ---
- pkgs/applications/misc/fsv/default.nix | 2 +-
+ pkgs/development/libraries/libtommath/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/fsv/default.nix b/pkgs/applications/misc/fsv/default.nix
-index 152078065395..00e11858fb41 100644
---- a/pkgs/applications/misc/fsv/default.nix
-+++ b/pkgs/applications/misc/fsv/default.nix
-@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
-     '';
-     homepage    = https://github.com/mcuelenaere/fsv;
-     license     = licenses.lgpl2;
--    platforms   = platforms.mesaPlatforms;
-+    platforms   = platforms.linux;
-     maintainers = with maintainers; [ rnhmjoj ];
-   };
- }
+diff --git a/pkgs/development/libraries/libtommath/default.nix b/pkgs/development/libraries/libtommath/default.nix
+index 15c392fa7923..a90377dad34a 100644
+--- a/pkgs/development/libraries/libtommath/default.nix
++++ b/pkgs/development/libraries/libtommath/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ libtool ];
+ 
+   postPatch = ''
+-    substituteInPlace makefile.shared --replace "LT:=glibtool" "LT:=libtool"
++    substituteInPlace makefile.shared --replace glibtool libtool
+     substituteInPlace makefile_include.mk --replace "shell arch" "shell uname -m"
+   '';
+ 
