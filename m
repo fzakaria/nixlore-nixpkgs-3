@@ -1,31 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] opencv2: only works on linux
-Date: Thu, 06 Jun 2019 05:01:56 +0000
-Message-ID: <62752.patch.50998c847509@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] openimageio1: mark broken on x86_64-darwin
+Date: Thu, 06 Jun 2019 05:01:57 +0000
+Message-ID: <62752.patch.402b717de71a@nixpkgs.nixlore.dev>
 In-Reply-To: <62752@nixpkgs.nixlore.dev>
 References: <62752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62752/commits/50998c84750973bc7a98dffdf2df268f21a429cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62752/commits/402b717de71a305ca74a9af6270d7f7d3c84e53c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/94234038
+https://hydra.nixos.org/build/93723034
 ---
- pkgs/development/libraries/opencv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/graphics/openimageio/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
-index 4532285e53dc..123b8807a74f 100644
---- a/pkgs/development/libraries/opencv/default.nix
-+++ b/pkgs/development/libraries/opencv/default.nix
-@@ -89,6 +89,6 @@ stdenv.mkDerivation rec {
-     homepage = https://opencv.org/;
+diff --git a/pkgs/applications/graphics/openimageio/default.nix b/pkgs/applications/graphics/openimageio/default.nix
+index a3fc0ea46f43..00b33b652164 100644
+--- a/pkgs/applications/graphics/openimageio/default.nix
++++ b/pkgs/applications/graphics/openimageio/default.nix
+@@ -41,5 +41,6 @@ stdenv.mkDerivation rec {
      license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.linux;
+     maintainers = [ maintainers.goibhniu ];
+     platforms = platforms.unix;
++    badPlatforms = [ "x86_64-darwin" ];
    };
  }
