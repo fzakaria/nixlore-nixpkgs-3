@@ -1,17 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
-Date: Thu, 06 Jun 2019 04:19:08 +0000
-Message-ID: <62635.c499342345@nixpkgs.nixlore.dev>
-In-Reply-To: <62635@nixpkgs.nixlore.dev>
-References: <62635@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.gnome-disk-utility unable to find sgdisk
+Date: Thu, 06 Jun 2019 04:28:39 +0000
+Message-ID: <62749.c499343715@nixpkgs.nixlore.dev>
+In-Reply-To: <62749@nixpkgs.nixlore.dev>
+References: <62749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-499342345
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62749#issuecomment-499343715
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I patched this up to not touch `./azure-images.nix`.
+> Maybe we could patch libblockdev
+> 
+>     * https://github.com/storaged-project/libblockdev/blob/5ce832affe811df8985127f9f1e471b55d21f7f4/src/plugins/part.c
 
-I haven't tested any upgrade scenarios (though I don't think I really change anything substantive). Or NixOps.
+Hey, nice find :). That does indeed fix it. PR incoming.
