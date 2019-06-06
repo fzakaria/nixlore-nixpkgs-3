@@ -1,17 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5.qtbase build fails on darwin
-Date: Thu, 06 Jun 2019 19:19:47 +0000
-Message-ID: <61585.c499631685@nixpkgs.nixlore.dev>
-In-Reply-To: <61585@nixpkgs.nixlore.dev>
-References: <61585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zlib: enable check and parallel building
+Date: Thu, 06 Jun 2019 20:07:50 +0000
+Message-ID: <62025.rc291350408@nixpkgs.nixlore.dev>
+In-Reply-To: <62025.rc287558943@nixpkgs.nixlore.dev>
+References: <62025@nixpkgs.nixlore.dev> <62025.rc287558943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61585#issuecomment-499631685
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62025#discussion_r291350408
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arximboldi This is a known issue. The `qt512` was never properly introduced on darwin, this is why we still use `qt511` there:
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -80,6 +83,7 @@ stdenv.mkDerivation (rec {
+>      description = "Lossless data-compression library";
+>      license = licenses.zlib;
+>      platforms = platforms.all;
+> +    maintainers = [ ];
 
-https://github.com/NixOS/nixpkgs/blob/3471705998e7840ea7303454d43f47e5584dacf4/pkgs/top-level/all-packages.nix#L12773-L12774
+Removed the irrelevant change
