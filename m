@@ -1,34 +1,46 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Tifffile
-Date: Thu, 06 Jun 2019 05:35:56 +0000
-Message-ID: <62755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tifffile: add missing dependency
+Date: Thu, 06 Jun 2019 05:35:57 +0000
+Message-ID: <62755.patch.00d6f3b77af2@nixpkgs.nixlore.dev>
+In-Reply-To: <62755@nixpkgs.nixlore.dev>
+References: <62755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62755/commits/00d6f3b77af250185556e5323318633ed7adec1a
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add missing dependency to `tifffile`. Note: do not merge until https://github.com/NixOS/nixpkgs/pull/62754 is merged
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/tifffile/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62755
-base-commit: db60b6501c78d4ef6b5c7e2304b3b7430def8060
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index 03ab35e9e196..dc9f441cf6a4 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -1,6 +1,7 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy27
++{ lib, fetchPypi, buildPythonPackage, isPy27, isPy3k
+ , numpy, enum34, futures, pathlib
+ , pytest
++, imagecodecs-lite
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,11 +24,12 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [ numpy ]
+-    ++ lib.optional isPy27 [ futures enum34 pathlib ];
++    ++ lib.optional isPy27 [ futures enum34 pathlib ]
++    ++ lib.optional isPy3k [ imagecodecs-lite ];
+ 
+   meta = with lib; {
+     description = "Read and write image data from and to TIFF files.";
+-    homepage = https://www.lfd.uci.edu/~gohlke/;
++    homepage = "https://www.lfd.uci.edu/~gohlke/";
+     maintainers = [ maintainers.lebastr ];
+     license = licenses.bsd3;
+   };
