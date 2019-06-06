@@ -1,36 +1,57 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.psutil: 5.5.1 -> 5.6.2
-Date: Thu, 06 Jun 2019 00:57:29 +0000
-Message-ID: <62746.patch.8ed5dd20495f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.antlr4-python2-runtime: init at 4.7.2
+Date: Thu, 06 Jun 2019 00:57:30 +0000
+Message-ID: <62746.patch.e72174174f26@nixpkgs.nixlore.dev>
 In-Reply-To: <62746@nixpkgs.nixlore.dev>
 References: <62746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62746/commits/8ed5dd20495f00dadabf761236aafb80088c723a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62746/commits/e72174174f26d237c25f8786242f10e80e87d556
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../antlr4-python2-runtime/default.nix         | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/antlr4-python2-runtime/default.nix
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index d46f2ddc2d17..9c2273d9bc8d 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/antlr4-python2-runtime/default.nix b/pkgs/development/python-modules/antlr4-python2-runtime/default.nix
+new file mode 100644
+index 000000000000..b343be1d7bbf
+--- /dev/null
++++ b/pkgs/development/python-modules/antlr4-python2-runtime/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "antlr4-python2-runtime";
++  version = "4.7.2";
++  disabled = isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "04ljic5wnqpizln8q3c78pqrckz6q5nb433if00j1mlyv2yja22q";
++  };
++
++  meta = {
++    description = "Runtime for ANTLR";
++    homepage = "https://www.antlr.org/";
++    license = stdenv.lib.licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 884945e97c20..759e84a50b27 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1069,6 +1069,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.5.1";
-+  version = "5.6.2";
+   amqplib = callPackage ../development/python-modules/amqplib {};
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "045qaqvn6k90bj5bcy259yrwcd2afgznaav3sfhphy9b8ambzkkj";
-+    sha256 = "1v95vb5385qscfdvphv8l2w22bmir3d7yhpi02n58v3mlqy1r3l2";
-   };
++  antlr4-python2-runtime = callPackage ../development/python-modules/antlr4-python2-runtime {};
++
+   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {};
  
-   # No tests in archive
+   apipkg = callPackage ../development/python-modules/apipkg {};
