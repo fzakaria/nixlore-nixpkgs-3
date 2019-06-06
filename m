@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] patchShebangs: Allow multiple args
-Date: Thu, 06 Jun 2019 01:40:38 +0000
-Message-ID: <60559.rc290994408@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2019 09:00:21 +0000
+Message-ID: <60559.rc291084810@nixpkgs.nixlore.dev>
 In-Reply-To: <60559.rc287581802@nixpkgs.nixlore.dev>
 References: <60559@nixpkgs.nixlore.dev> <60559.rc287581802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r290994408
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60559#discussion_r291084810
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        echo "No arguments supplied to patchShebangs" >&2
 > +        exit 0
 
-Oops meant "greater than 0". That is non-zero code.
+ohhhh
