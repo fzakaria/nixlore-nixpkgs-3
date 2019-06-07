@@ -1,17 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] certbot: 0.31.0 -> ... -> 0.35.0
-Date: Fri, 07 Jun 2019 03:15:58 +0000
-Message-ID: <61203.c499742824@nixpkgs.nixlore.dev>
-In-Reply-To: <61203@nixpkgs.nixlore.dev>
-References: <61203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] TSM client
+Date: Fri, 07 Jun 2019 08:29:20 +0000
+Message-ID: <61312.rc291497387@nixpkgs.nixlore.dev>
+In-Reply-To: <61312.patch.fe0bfb3fec22@nixpkgs.nixlore.dev>
+References: <61312@nixpkgs.nixlore.dev> <61312.patch.fe0bfb3fec22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61203#issuecomment-499742824
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r291497387
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce import problem, and seems to work fine in deployments (unless we've decoupled it from nginx module's enableACME).
+> diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
+> @@ -0,0 +1,125 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, gnutar
+> +, jdk  # optional (needed for `dsmj` GUI application)
 
-Not sure how to resolve-- any thoughts? If I get a chance I'll see if our acme test does indeed include executing this, which would at least give some positive indicator things are okay :).
+Does it support any (also conceivable future) jdk? Do we need version restriction here?
