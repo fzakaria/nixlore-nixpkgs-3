@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] video2midi: init at 0.3.7
-Date: Fri, 07 Jun 2019 05:21:00 +0000
-Message-ID: <61826.c499760378@nixpkgs.nixlore.dev>
-In-Reply-To: <61826@nixpkgs.nixlore.dev>
-References: <61826@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qtbase build fails on darwin
+Date: Fri, 07 Jun 2019 10:59:42 +0000
+Message-ID: <61585.c499844029@nixpkgs.nixlore.dev>
+In-Reply-To: <61585@nixpkgs.nixlore.dev>
+References: <61585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61826#issuecomment-499760378
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61585#issuecomment-499844029
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexarice Corrected, thanks!
+Thanks @veprbl !
