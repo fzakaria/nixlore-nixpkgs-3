@@ -1,36 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-csharp: init at 2017-03-29
-Date: Fri, 07 Jun 2019 00:29:18 +0000
-Message-ID: <62789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-csharp: init at 2017-03-29
+Date: Fri, 07 Jun 2019 00:29:19 +0000
+Message-ID: <62789.patch.cb64dcc2be0d@nixpkgs.nixlore.dev>
+In-Reply-To: <62789@nixpkgs.nixlore.dev>
+References: <62789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62789/commits/cb64dcc2be0d7a80d028343527c28772d4265ec4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Better csharp highlighting.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-$ nix path-info -Sh /nix/store/hs40lkg1vjcb9b7sds345lysal4rmkw0-vimplugin-vim-csharp-2017-03-29
-/nix/store/hs40lkg1vjcb9b7sds345lysal4rmkw0-vimplugin-vim-csharp-2017-03-29      306.3K
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62789
-base-commit: 7fe8e5181ab9d88f08cfe084a8c76db5b7b67cf0
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 1c88c2ce80ff..44f92bf21e51 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2410,6 +2410,17 @@ let
+     };
+   };
+ 
++  vim-csharp = buildVimPluginFrom2Nix {
++    pname = "vim-csharp";
++    version = "2017-03-29";
++    src = fetchFromGitHub {
++      owner = "OrangeT";
++      repo = "vim-csharp";
++      rev = "b5982fc69bba7d507638a308d6875b031054280d";
++      sha256 = "16sf3yqvd36b4rkrh6w7jskvlkrgymwa13xcvh586lmlc7g6ilcx";
++    };
++  };
++
+   vim-css-color = buildVimPluginFrom2Nix {
+     pname = "vim-css-color";
+     version = "2019-05-14";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index b556e1174e7d..9d89ebbffac4 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -226,6 +226,7 @@ NLKNguyen/papercolor-theme
+ noc7c9/vim-iced-coffee-script
+ ntpeters/vim-better-whitespace
+ nvie/vim-flake8
++OrangeT/vim-csharp
+ osyo-manga/shabadou.vim
+ osyo-manga/vim-anzu
+ osyo-manga/vim-textobj-multiblock
