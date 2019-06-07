@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pixiecore: initial commit
-Date: Thu, 06 Jun 2019 23:44:47 +0000
-Message-ID: <62113.r246864277@nixpkgs.nixlore.dev>
-In-Reply-To: <62113@nixpkgs.nixlore.dev>
-References: <62113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.django_silk: fix build, enable tests
+Date: Fri, 07 Jun 2019 01:25:22 +0000
+Message-ID: <62544.c499726789@nixpkgs.nixlore.dev>
+In-Reply-To: <62544@nixpkgs.nixlore.dev>
+References: <62544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62113#pullrequestreview-246864277
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62544#issuecomment-499726789
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please rewrite your git history.
+@GrahamcOfBorg build pythonPackages.django_silk python3Packages.django_silk
