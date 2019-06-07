@@ -1,15 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.wownero: 0.5.0.2 -> 0.6.1.2
-Date: Fri, 07 Jun 2019 12:23:06 +0000
-Message-ID: <62790.c499864327@nixpkgs.nixlore.dev>
-In-Reply-To: <62790@nixpkgs.nixlore.dev>
-References: <62790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 1password: 0.5.6 -> 0.5.6-003
+Date: Fri, 07 Jun 2019 12:30:03 +0000
+Message-ID: <62823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62790#issuecomment-499864327
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62823
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @mmahut
+###### Motivation for this change
+The downloads page list `0.5.6-003` as latest version
+
+from [1password team](https://discussions.agilebits.com/discussion/comment/504575/#Comment_504575):
+> For anyone wondering, the build is listed as 0.5.6-003, as we are testing some changes to our build process that will make things more flexible, this is expected :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62823
+base-commit: d838603450735522439d0e15d1688c73f0461810
