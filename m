@@ -1,38 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpgtk: 6.0.5 -> 6.0.7
-Date: Fri, 07 Jun 2019 02:52:27 +0000
-Message-ID: <62795.patch.5f8d1b9d6a81@nixpkgs.nixlore.dev>
-In-Reply-To: <62795@nixpkgs.nixlore.dev>
-References: <62795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grim: 1.1 -> 1.2.0
+Date: Fri, 07 Jun 2019 02:55:42 +0000
+Message-ID: <62796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62795/commits/5f8d1b9d6a817faa61ab60c16e37903d9d36db44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62796
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/wpgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
-index 419004049396..8cd26c805079 100644
---- a/pkgs/tools/X11/wpgtk/default.nix
-+++ b/pkgs/tools/X11/wpgtk/default.nix
-@@ -3,13 +3,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "wpgtk";
--  version = "6.0.5";
-+  version = "6.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "deviantfero";
-     repo = "wpgtk";
-     rev = version;
--    sha256 = "00nrc6ad2y0ivics6gpg63s86m8014a79yjn1q6d905qx32kk9dr";
-+    sha256 = "14qk7kmi37ppxh2m69g7wb7w2wh62nbsy3z4ns7hsns3p21va7y3";
-   };
- 
-   buildInputs = [
+https://github.com/emersion/grim/releases/tag/v1.2.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62796
+base-commit: 7fe8e5181ab9d88f08cfe084a8c76db5b7b67cf0
