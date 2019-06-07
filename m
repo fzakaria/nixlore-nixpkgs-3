@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Trezor GPG agent
-Date: Mon, 20 May 2019 21:07:54 +0000
-Message-ID: <47891.c494151584@nixpkgs.nixlore.dev>
-In-Reply-To: <47891@nixpkgs.nixlore.dev>
-References: <47891@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot-builder fails when fwupd is present
+Date: Fri, 07 Jun 2019 14:17:17 +0000
+Message-ID: <47640.c499902417@nixpkgs.nixlore.dev>
+In-Reply-To: <47640@nixpkgs.nixlore.dev>
+References: <47640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891#issuecomment-494151584
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47640#issuecomment-499902417
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah yeah I've been using it on unstable, something might have broke in master. Will check it out soon.
+So, to be sure, after having run `fwupdmgr update && nixos-rebuild switch`, the system is in an unbootable state?
