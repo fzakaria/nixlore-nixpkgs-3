@@ -1,64 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle: 8.5 -> 8.5.1, security fix!
-Date: Fri, 07 Jun 2019 03:51:58 +0000
-Message-ID: <62803.patch.88dc06921945@nixpkgs.nixlore.dev>
-In-Reply-To: <62803@nixpkgs.nixlore.dev>
-References: <62803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libevdev: 1.6.0 -> 1.7.0
+Date: Fri, 07 Jun 2019 03:54:23 +0000
+Message-ID: <62804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62803/commits/88dc06921945c22f07a03d871f820675d26da7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62804
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the source variant needs special handling, sorry.
----
- pkgs/applications/networking/browsers/firefox/packages.nix  | 2 +-
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 539a98893f3a..9cbd03ccda9e 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -246,7 +246,7 @@ in rec {
- 
-   tor-browser-8-5 = tbcommon rec {
-     ffversion = "60.7.0esr";
--    tbversion = "8.5.0";
-+    tbversion = "8.5.0"; # TODO: update to match binary bundle (8.5.1 currently)
- 
-     # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
-     src = fetchFromGitHub {
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 88fbcb76774b..8891c59adb7a 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -89,7 +89,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "8.5";
-+  version = "8.5.1";
- 
-   lang = "en-US";
- 
-@@ -99,7 +99,7 @@ let
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "09ixdq4n41cf5f3agmam3n669fflz6vwpalxpai07p2alal80g2x";
-+      sha256 = "1mi587rh63ylhww0l8rr58qwbh9h7sk0c666mf84xk5b10s77hjb";
-     };
- 
-     "i686-linux" = fetchurl {
-@@ -107,7 +107,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "0lgxwb8hll29sk7rpnraw9gfz7f9sb81gjsbxdnmm34y1vrabjv7";
-+      sha256 = "0lgxwb9hll29sk7rpnraw9gfz7f9sb81gjsbxdnmm34y1vrabjv7";
-     };
-   };
- in
+https://lists.freedesktop.org/archives/input-tools/2019-June/001512.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62804
+base-commit: 3ef530a9ba3bc4bc2d4bbcca82687f6b705f5218
