@@ -1,30 +1,44 @@
-From: "Robert Scott" <robert.scott@digital.cabinet-office.gov.uk>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] poco: enable for darwin
-Date: Fri, 07 Jun 2019 22:52:45 +0000
-Message-ID: <62843.patch.a3e1bcc8a3f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cctz: fix for darwin
+Date: Fri, 07 Jun 2019 22:52:46 +0000
+Message-ID: <62843.patch.eeb256968d10@nixpkgs.nixlore.dev>
 In-Reply-To: <62843@nixpkgs.nixlore.dev>
 References: <62843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62843/commits/a3e1bcc8a3f7c6fd45efdf4ba8cdab96dfd67b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62843/commits/eeb256968d10aa34b8d547464bf4efcb11ca43ed
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+only minor tweaks needed
 ---
- pkgs/development/libraries/poco/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/cctz/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
-index 4dffa7486a1c..cdd7015d8851 100644
---- a/pkgs/development/libraries/poco/default.nix
-+++ b/pkgs/development/libraries/poco/default.nix
-@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
-     description = "Cross-platform C++ libraries with a network/internet focus";
-     license = licenses.boost;
-     maintainers = with maintainers; [ orivej ];
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+diff --git a/pkgs/development/libraries/cctz/default.nix b/pkgs/development/libraries/cctz/default.nix
+index 2930ffa61e3c..832b070c8837 100644
+--- a/pkgs/development/libraries/cctz/default.nix
++++ b/pkgs/development/libraries/cctz/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, darwin }:
+ 
+ stdenv.mkDerivation rec {
+   name = "cctz-${version}";
+@@ -13,8 +13,14 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
++  buildInputs = stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Foundation;
++
+   installTargets = [ "install_hdrs" "install_shared_lib" ];
+ 
++  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
++    install_name_tool -id $out/lib/libcctz.so $out/lib/libcctz.so
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
