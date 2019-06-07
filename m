@@ -1,22 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bloop: 1.2.5 -> 1.3.2
-Date: Fri, 07 Jun 2019 07:43:18 +0000
-Message-ID: <62812.c499790231@nixpkgs.nixlore.dev>
-In-Reply-To: <62812@nixpkgs.nixlore.dev>
-References: <62812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kore: 3.3.0 -> 3.3.1
+Date: Fri, 07 Jun 2019 07:45:58 +0000
+Message-ID: <62810.r246954788@nixpkgs.nixlore.dev>
+In-Reply-To: <62810@nixpkgs.nixlore.dev>
+References: <62810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62812#issuecomment-499790231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62810#pullrequestreview-246954788
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to test this, however, even with the server running I get:
+Approved.
 
-```
-$ ./blp-client 
-Command not found: blp-client
-```
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
 
-Is this expected?
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
