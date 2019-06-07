@@ -1,21 +1,30 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs packages update: 2019-06-06
-Date: Fri, 07 Jun 2019 17:56:11 +0000
-Message-ID: <62784.r247229546@nixpkgs.nixlore.dev>
-In-Reply-To: <62784@nixpkgs.nixlore.dev>
-References: <62784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-redis-lock: init at 3.3.1
+Date: Fri, 07 Jun 2019 17:57:07 +0000
+Message-ID: <62668.rc291694999@nixpkgs.nixlore.dev>
+In-Reply-To: <62668.patch.535b2d71bcef@nixpkgs.nixlore.dev>
+References: <62668@nixpkgs.nixlore.dev> <62668.patch.535b2d71bcef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62784#pullrequestreview-247229546
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62668#discussion_r291694999
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv
+> +, buildPythonPackage
+> +, fetchPypi
+> +, redis
+> +, pytest
+> +, process-tests
+> +, pkgs
 
-I've merged this PR into my 19.03 branch yesterday and have used it all day without issues.
+```suggestion
+, pkgs
+, withDjango ? false, django_redis
+```
 
-(The lsp-java module has improved quite a lot but my config needed a few adjustments due to changed option names.)
-
-Reviewed-by: rycee <rycee@users.noreply.github.com>
+There's an `extras_require` for this so we can add an argument to enable/disable the feature.
