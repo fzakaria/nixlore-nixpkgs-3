@@ -1,38 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kore: 3.3.0 -> 3.3.1
-Date: Fri, 07 Jun 2019 04:02:33 +0000
-Message-ID: <62810.patch.54d97f0d7d07@nixpkgs.nixlore.dev>
-In-Reply-To: <62810@nixpkgs.nixlore.dev>
-References: <62810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xkeyboardconfig: 2.24 -> 2.27
+Date: Fri, 07 Jun 2019 04:05:44 +0000
+Message-ID: <62811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62810/commits/54d97f0d7d07fa500d22227018c229f6c0e7351b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62811
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/kore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/kore/default.nix b/pkgs/development/web/kore/default.nix
-index 5ccb42ea4177..a59db6d4d1ae 100644
---- a/pkgs/development/web/kore/default.nix
-+++ b/pkgs/development/web/kore/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kore";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "jorisvink";
-     repo = pname;
-     rev = "${version}-release";
--    sha256 = "19jd1jkyrylvqbrxdz7i3xvymwi1dzx97iq6fcp76fw7nm7gxgk4";
-+    sha256 = "0jlvry9p1f7284cscfsg04ngbaq038yx3nz815jcr5s3d2jzps3h";
-   };
- 
-   buildInputs = [ openssl ];
+https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/tags/xkeyboard-config-2.27
+
+(and intermediate releases)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62811
+base-commit: 87a69edf672be2d09fd742cc8c036ec697299e7f
