@@ -1,15 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-csharp: init at 2017-03-29
-Date: Fri, 07 Jun 2019 03:03:21 +0000
-Message-ID: <62789.merged.1559876601@nixpkgs.nixlore.dev>
-In-Reply-To: <62789@nixpkgs.nixlore.dev>
-References: <62789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyotherside: 1.5.5 -> 1.5.6
+Date: Fri, 07 Jun 2019 03:04:01 +0000
+Message-ID: <62799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62789
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62799
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e091771346ad4093c24c522385cec1a1a2ea6d59.
+###### Motivation for this change
+
+https://github.com/thp/pyotherside/releases/tag/1.5.6
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62799
+base-commit: e091771346ad4093c24c522385cec1a1a2ea6d59
