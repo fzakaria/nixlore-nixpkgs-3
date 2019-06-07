@@ -1,36 +1,21 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "PyroLagus" <PyroLagus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.bjoern: 2.2.3 -> 3.0.1
-Date: Fri, 07 Jun 2019 22:04:56 +0000
-Message-ID: <62840.patch.17ab139b9b77@nixpkgs.nixlore.dev>
-In-Reply-To: <62840@nixpkgs.nixlore.dev>
-References: <62840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Change handle from c0dehero to pyrolagus
+Date: Fri, 07 Jun 2019 22:10:18 +0000
+Message-ID: <62841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62840/commits/17ab139b9b775dc9f09ea114de81c15d37b8d86f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62841
+X-GitHub-Login: PyroLagus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bjoern/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/bjoern/default.nix b/pkgs/development/python-modules/bjoern/default.nix
-index 4a4a4a86d5ec..ddbb2f0d27e8 100644
---- a/pkgs/development/python-modules/bjoern/default.nix
-+++ b/pkgs/development/python-modules/bjoern/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "bjoern";
--  version = "2.2.3";
-+  version = "3.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1lbwqmqrl32jlfzhffxsb1fm7xbbjgbhjr21imk656agvpib2wx2";
-+    sha256 = "1ajmmfzr6fm8h8s7m69f2ffx0wk6snjvdx527hhj00bzn7zybnmn";
-   };
- 
-   buildInputs = [ libev ];
+I changed my username on GitHub from c0dehero to pyrolagus. This is where I first added my handle to maintainers.nix: https://github.com/NixOS/nixpkgs/pull/7862
+
+I didn't change [voxelands.nix](https://github.com/NixOS/nixpkgs/blob/6eb186990215d1af5cd37a5898fc0d429531df69/pkgs/games/voxelands/default.nix) because that package is probably better off being deleted; the project looks dead and the URL just redirects to some spam/referral website. Should I open up an issue suggesting deletion, or what is the protocol for package removal?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62841
+base-commit: 8acf0935f99bf62b9fad304ffaf07cc1256e8d0b
