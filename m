@@ -1,36 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireless-regdb: 2019-03-01 -> 2019-06-03
-Date: Fri, 07 Jun 2019 03:49:46 +0000
-Message-ID: <62802.patch.b791d03480fc@nixpkgs.nixlore.dev>
-In-Reply-To: <62802@nixpkgs.nixlore.dev>
-References: <62802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle: 8.5 -> 8.5.1, security fix!
+Date: Fri, 07 Jun 2019 03:51:57 +0000
+Message-ID: <62803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62802/commits/b791d03480fc54f9943cd9a45abd232b9148d5d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62803
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/wireless-regdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/wireless-regdb/default.nix b/pkgs/data/misc/wireless-regdb/default.nix
-index e44526cbe66e..43847b4b3b68 100644
---- a/pkgs/data/misc/wireless-regdb/default.nix
-+++ b/pkgs/data/misc/wireless-regdb/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wireless-regdb";
--  version = "2019.03.01";
-+  version = "2019.06.03";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/network/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0pwipig8bik1gca440hfv0xa23bi49jfiqc69xvcb6sr0rq6ykis";
-+    sha256 = "1gslvh0aqdkv48jyr2ddq153mw28i7qz2ybrjj9qvkk3dgc7x4fd";
-   };
- 
-   dontBuild = true;
+I think the source variant needs special handling, sorry.
+
+https://blog.torproject.org/new-release-tor-browser-851
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62803
+base-commit: 4fcf0bbb20866f61414b2ffb4ae5a6ad4d192899
