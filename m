@@ -1,12 +1,12 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-appservice-discord: init at 0.5.2
-Date: Fri, 07 Jun 2019 22:42:25 +0000
-Message-ID: <62744.rc291774444@nixpkgs.nixlore.dev>
-In-Reply-To: <62744.rc291760690@nixpkgs.nixlore.dev>
-References: <62744@nixpkgs.nixlore.dev> <62744.rc291760690@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2019 22:42:31 +0000
+Message-ID: <62744.rc291774464@nixpkgs.nixlore.dev>
+In-Reply-To: <62744.rc291762198@nixpkgs.nixlore.dev>
+References: <62744@nixpkgs.nixlore.dev> <62744.rc291762198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#discussion_r291774444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#discussion_r291774464
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/matrix-appservice-discord.nix b/nixos/modules/services/misc/matrix-appservice-discord.nix
 > @@ -0,0 +1,118 @@
 > [...]
-> +
-> +          Secret tokens should be specified using <option>environmentFile</option>
-> +          instead of this world-readable attribute set.
+> +            --file='${registrationYAML}' \
+> +            --config='${configYAML}' \
+> +            --port='${toString cfg.port}'
 > +        '';
-> +      };
-> +
-> +      environmentFile = mkOption {
-> +        type = types.nullOr types.path;
+> +        Restart = "always";
+> +        DynamicUser = true;
+> +        StateDirectory = baseNameOf dataDir;
+> +        EnvironmentFile = cfg.environmentFile;
 
-Should I set it to `with types; nullOr (either (path str))`?
+What are the criteria that we need to validate?
