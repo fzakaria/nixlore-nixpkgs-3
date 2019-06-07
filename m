@@ -1,43 +1,27 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bloop: allow specifying extra cli options
-Date: Fri, 07 Jun 2019 05:40:40 +0000
-Message-ID: <62812.patch.17c2f79e39ec@nixpkgs.nixlore.dev>
-In-Reply-To: <62812@nixpkgs.nixlore.dev>
-References: <62812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
+Date: Fri, 07 Jun 2019 05:54:45 +0000
+Message-ID: <62753.rc291460158@nixpkgs.nixlore.dev>
+In-Reply-To: <62753.rc291351371@nixpkgs.nixlore.dev>
+References: <62753@nixpkgs.nixlore.dev> <62753.rc291351371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62812/commits/17c2f79e39ecfd7ef7e995a2c8397447f1f75d14
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r291460158
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/development/bloop.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  github-user = "LedgerHQ";
+> +  pname = "ledger-live-desktop";
+> +  version = "1.9.1";
+> +
+> +  src = fetchurl {
 
-diff --git a/nixos/modules/services/development/bloop.nix b/nixos/modules/services/development/bloop.nix
-index 5cb88cc49a1c..226718a9e80a 100644
---- a/nixos/modules/services/development/bloop.nix
-+++ b/nixos/modules/services/development/bloop.nix
-@@ -9,6 +9,20 @@ let
- in {
- 
-   options.services.bloop = {
-+    extraOptions = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      example = [
-+        "-J-Xmx2G"
-+        "-J-XX:MaxInlineLevel=20"
-+        "-J-XX:+UseParallelGC"
-+      ];
-+      description = ''
-+        Specifies additional command line argument to pass to bloop
-+        java process.
-+      '';
-+    };
-+
-     install = mkOption {
-       type = types.bool;
-       default = false;
+@bhipple but we don't want the tarball of the git repo we want the app image that is built and shipped as part of the releases
