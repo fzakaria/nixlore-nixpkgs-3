@@ -1,52 +1,37 @@
-From: "Markus Schmidl" <marenz2569@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ntfs3g: remove obsolete CVE-2017-0358 patch
-Date: Fri, 07 Jun 2019 11:54:29 +0000
-Message-ID: <62822.patch.fb3b220fde4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] linux: 4.9.171 -> 4.9.172
+Date: Fri, 07 Jun 2019 11:54:30 +0000
+Message-ID: <62822.patch.c5c38532a8d7@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/fb3b220fde4ec582addac9c8a4f370dcd73fa39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/c5c38532a8d72826cb02fc2cb206bed5f466036c
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* ntfs-3g: remove patch as it been fixed  (#60697)
-
-* ntfs3g: fetchpatch is unused
-
-(cherry picked from commit 3e5a0bea6ef88ebc0deacb6f0ece5a80a21435f1)
+(cherry picked from commit 9d7638371fbc59fc916c32a5d8e9308dace29e6a)
 ---
- pkgs/tools/filesystems/ntfs-3g/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
-index 7ee54a63fbb8..c919bfade3ac 100644
---- a/pkgs/tools/filesystems/ntfs-3g/default.nix
-+++ b/pkgs/tools/filesystems/ntfs-3g/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, fetchpatch, utillinux, libuuid
-+{stdenv, fetchurl, utillinux, libuuid
- , crypto ? false, libgcrypt, gnutls, pkgconfig}:
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 87b9036dc9af..39ffdaee2a28 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-@@ -12,17 +12,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = stdenv.lib.optional crypto pkgconfig;
+ buildLinux (args // rec {
+-  version = "4.9.171";
++  version = "4.9.172";
+   extraMeta.branch = "4.9";
  
    src = fetchurl {
--    url = "http://tuxera.com/opensource/ntfs-3g_ntfsprogs-${version}.tgz";
-+    url = "https://tuxera.com/opensource/ntfs-3g_ntfsprogs-${version}.tgz";
-     sha256 = "1mb228p80hv97pgk3myyvgp975r9mxq56c6bdn1n24kngcfh4niy";
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "00bznn1x8rq0wgjpl8sbp0cp4mzpbzjdnf2rvm8rinklpy9dj723";
++    sha256 = "03mlbqaj4jz4s72a034i1z8h5swdk04brdzllrlv1h4wk0q8whj9";
    };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/n/ntfs-3g/1:2016.2.22AR.1+dfsg-1/debian/patches/0003-CVE-2017-0358.patch";
--      sha256 = "0hd05q9q06r18k8pmppvch1sslzqln5fvqj51d5r72g4mnpavpj3";
--    })
--  ];
--
-   patchPhase = ''
-     substituteInPlace src/Makefile.in --replace /sbin '@sbindir@'
-     substituteInPlace ntfsprogs/Makefile.in --replace /sbin '@sbindir@'
+ } // (args.argsOverride or {}))
