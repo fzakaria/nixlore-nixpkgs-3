@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat: 2.4 -> 2.5
-Date: Fri, 07 Jun 2019 08:02:42 +0000
-Message-ID: <62815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat: 2.4 -> 2.5
+Date: Fri, 07 Jun 2019 08:02:43 +0000
+Message-ID: <62815.patch.153bfb4b4eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <62815@nixpkgs.nixlore.dev>
+References: <62815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62815/commits/153bfb4b4eaff19d5af33292c30c11bb898b6ae1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changelog [1]:
 
@@ -63,23 +63,36 @@ Changelog [1]:
     - tests: fix compilation of tests on FreeBSD
 
 [1] https://weechat.org/files/changelog/ChangeLog-2.5.html#v2.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/irc/weechat/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62815
-base-commit: d22cbb40f5b34ea31f9c8ff0d82ef024178f9219
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 6bdade7198ab..cde5fe5f8f6e 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -28,22 +28,14 @@ let
+   in
+     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
+     stdenv.mkDerivation rec {
+-      version = "2.4";
++      version = "2.5";
+       name = "weechat-${version}";
+ 
+       src = fetchurl {
+         url = "https://weechat.org/files/src/weechat-${version}.tar.bz2";
+-        sha256 = "1z80y5fbrb56wdcx9njrf203r8282wnn3piw3yffk5lvhklsz9k1";
++        sha256 = "14giv8j1phmpg3i9whx45nmskan501lwcq352ps9z52rkja2qxsc";
+       };
+ 
+-      patches = [
+-        (fetchpatch {
+-          url = https://github.com/weechat/weechat/commit/6a9937f08ad2c14aeb0a847ffb99e652d47d8251.patch;
+-          sha256 = "1blhgxwqs65dvpw3ppxszxrsg02rx7qck1w71h61ljinyjzri3bp";
+-          excludes = [ "ChangeLog.adoc" ];
+-        })
+-      ];
+-
+       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
+ 
+       enableParallelBuilding = true;
