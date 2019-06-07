@@ -1,15 +1,33 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "lfont" <lfont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cassandra: Argument list too long
-Date: Fri, 07 Jun 2019 14:03:43 +0000
-Message-ID: <62765.c499897320@nixpkgs.nixlore.dev>
-In-Reply-To: <62765@nixpkgs.nixlore.dev>
-References: <62765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aseprite-unfree: 1.2.9 -> 1.2.11
+Date: Fri, 07 Jun 2019 14:04:37 +0000
+Message-ID: <62825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62765#issuecomment-499897320
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62825
+X-GitHub-Login: lfont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar issues: https://github.com/NixOS/nixpkgs/issues/49206 https://github.com/NixOS/nixpkgs/issues/41340
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62825
+base-commit: 0e54f4948407e20b193767cc6725a5d60a5100b9
