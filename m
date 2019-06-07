@@ -1,63 +1,63 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.py-vapid: init at 1.5.0
-Date: Fri, 07 Jun 2019 03:26:49 +0000
-Message-ID: <62801.patch.b6c3bad619c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.http-ece: init at 1.1.0
+Date: Fri, 07 Jun 2019 03:26:50 +0000
+Message-ID: <62801.patch.0b90dd7822f5@nixpkgs.nixlore.dev>
 In-Reply-To: <62801@nixpkgs.nixlore.dev>
 References: <62801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62801/commits/b6c3bad619c0de34b26bc791e8dc8651d7ccd4c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62801/commits/0b90dd7822f57dcdd6d8bada3168ccd5f05d11b9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-vapid/default.nix       | 24 +++++++++++++++++++
+ .../python-modules/http-ece/default.nix       | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-vapid/default.nix
+ create mode 100644 pkgs/development/python-modules/http-ece/default.nix
 
-diff --git a/pkgs/development/python-modules/py-vapid/default.nix b/pkgs/development/python-modules/py-vapid/default.nix
+diff --git a/pkgs/development/python-modules/http-ece/default.nix b/pkgs/development/python-modules/http-ece/default.nix
 new file mode 100644
-index 000000000000..d5af1c1c33dd
+index 000000000000..1f50608d3d1b
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-vapid/default.nix
++++ b/pkgs/development/python-modules/http-ece/default.nix
 @@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, flake8, mock, nose, pytest
-+, cryptography
-+}:
++{ lib, fetchPypi, buildPythonPackage
++, coverage, flake8, mock, nose
++, cryptography }:
 +
 +buildPythonPackage rec {
-+  pname = "py-vapid";
-+  version = "1.5.0";
++  pname = "http_ece";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1b3g4ljkpi6ka5n63bl5y47r3qhxjmr6qfamqwxnmna2567b5las";
++    sha256 = "1y5ln09ji4dwpzhxr77cggk02kghq7lql60a6969a5n2lwpvqblk";
 +  };
 +
 +  propagatedBuildInputs = [ cryptography ];
 +
-+  checkInputs = [ flake8 mock nose pytest ];
++  checkInputs = [ coverage flake8 mock nose ];
 +
 +  meta = with lib; {
-+    description = "VAPID is a voluntary standard for WebPush subscription providers";
-+    homepage = https://github.com/mozilla-services/vapid;
-+    license = licenses.mpl20;
++    description = "Encipher HTTP Messages";
++    homepage = https://github.com/martinthomson/encrypted-content-encoding;
++    license = licenses.mit;
++    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 46de38b0bf35..9c89b862ade5 100644
+index 9c89b862ade5..abfce31d6b1a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -862,6 +862,8 @@ in {
+@@ -481,6 +481,8 @@ in {
  
-   pytricia =  callPackage ../development/python-modules/pytricia { };
+   hopcroftkarp = callPackage ../development/python-modules/hopcroftkarp { };
  
-+  py-vapid = callPackage ../development/python-modules/py-vapid { };
++  http-ece = callPackage ../development/python-modules/http-ece { };
 +
-   PyWebDAV = callPackage ../development/python-modules/pywebdav { };
+   httpsig = callPackage ../development/python-modules/httpsig { };
  
-   pyxml = disabledIf isPy3k (callPackage ../development/python-modules/pyxml{ });
+   httptools = callPackage ../development/python-modules/httptools { };
