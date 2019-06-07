@@ -1,17 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptsetup: enable kernel crypto api support again
-Date: Fri, 07 Jun 2019 22:56:19 +0000
-Message-ID: <62838.c500064037@nixpkgs.nixlore.dev>
-In-Reply-To: <62838@nixpkgs.nixlore.dev>
-References: <62838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: init at 0.5.2
+Date: Fri, 07 Jun 2019 22:59:18 +0000
+Message-ID: <62744.rc291777095@nixpkgs.nixlore.dev>
+In-Reply-To: <62744.rc291760690@nixpkgs.nixlore.dev>
+References: <62744@nixpkgs.nixlore.dev> <62744.rc291760690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62838#issuecomment-500064037
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#discussion_r291777095
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests timed out, trying again.
+> diff --git a/nixos/modules/services/misc/matrix-appservice-discord.nix b/nixos/modules/services/misc/matrix-appservice-discord.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +
+> +          Secret tokens should be specified using <option>environmentFile</option>
+> +          instead of this world-readable attribute set.
+> +        '';
+> +      };
+> +
+> +      environmentFile = mkOption {
+> +        type = types.nullOr types.path;
 
-@GrahamcOfBorg test installer.luksroot-format1 installer.luksroot-format2
+Missed the `nullIOr` part while reading the type declaration, but this seems reasonable :+1:
