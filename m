@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 2.4 -> 2.5
-Date: Fri, 07 Jun 2019 11:28:42 +0000
-Message-ID: <62815.merged.1559906922@nixpkgs.nixlore.dev>
-In-Reply-To: <62815@nixpkgs.nixlore.dev>
-References: <62815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kore: 3.3.0 -> 3.3.1
+Date: Fri, 07 Jun 2019 11:29:00 +0000
+Message-ID: <62810.merged.1559906940@nixpkgs.nixlore.dev>
+In-Reply-To: <62810@nixpkgs.nixlore.dev>
+References: <62810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62815
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62810
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d1c058e86a3fcd33b0b52742ddadb5aaee16b49.
+Merged into master as 1f7bc5792dbd7a008a3f69b217489cb764ca2365.
