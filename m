@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg build fails on mac os x
-Date: Fri, 07 Jun 2019 13:48:24 +0000
-Message-ID: <60313.reopened.1559915304@nixpkgs.nixlore.dev>
-In-Reply-To: <60313@nixpkgs.nixlore.dev>
-References: <60313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/mautrix-telegram: init module
+Date: Fri, 07 Jun 2019 14:18:18 +0000
+Message-ID: <60151.c499902799@nixpkgs.nixlore.dev>
+In-Reply-To: <60151@nixpkgs.nixlore.dev>
+References: <60151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60313
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60151#issuecomment-499902799
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/tulir/mautrix-telegram/pull/332 has been merged in upstream.
