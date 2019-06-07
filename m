@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfr: 0.143 -> 0.145
-Date: Fri, 07 Jun 2019 16:06:11 +0000
-Message-ID: <62372.merged.1559923571@nixpkgs.nixlore.dev>
-In-Reply-To: <62372@nixpkgs.nixlore.dev>
-References: <62372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routinator: init at 0.4.0
+Date: Fri, 07 Jun 2019 16:48:55 +0000
+Message-ID: <62267.c499957896@nixpkgs.nixlore.dev>
+In-Reply-To: <62267@nixpkgs.nixlore.dev>
+References: <62267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62372
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62267#issuecomment-499957896
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 090bf6c7c8636df6452d7805ac31e93d6638ddc4.
+@aanderse I've updated the pull request to include the current version.
