@@ -1,55 +1,50 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] nixos/hostapd: escape interface names for hostapd
-Date: Fri, 07 Jun 2019 11:54:51 +0000
-Message-ID: <62822.patch.0d6993a9c603@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] looking-glass-client: fix build
+Date: Fri, 07 Jun 2019 11:54:52 +0000
+Message-ID: <62822.patch.1de46907c84a@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/0d6993a9c6038f7bcf0993f614c0908e263ea59f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/1de46907c84acb1c38c084aa4eace1ccad142978
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem as described in acbadcdbba3e768a936c88e45a843bd72ecf247c.
+spice-protocol removed the spice/error_codes.h header file [1], which
+looking-glass-client was still using.
 
-When using multiple interfaces for wifi with `networking.wlanInterfaces`
-and the interface for `hostapd` contains a dash, this will fail as
-systemd escapes dashes in its device names.
+[1] https://gitlab.freedesktop.org/spice/spice-protocol/commit/334cef51d03134a50d85827ea3c2ebc1ebb09e1c
 
-(cherry picked from commit f975bbae114682523197385e820b4f51dcd04cf6)
+(cherry picked from commit 6e90393eadfda850024604082e651f02c7638600)
 ---
- nixos/modules/services/networking/hostapd.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../virtualization/looking-glass-client/default.nix   | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index 9f74e4963296..45ca72525aac 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index ca8e4985016b..afb2088c6a6e 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
 @@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, pkgs, utils, ... }:
+-{ stdenv, fetchFromGitHub
++{ stdenv, fetchFromGitHub, fetchpatch
+ , cmake, pkgconfig, SDL2, SDL, SDL2_ttf, openssl, spice-protocol, fontconfig
+ , libX11, freefont_ttf, nettle, libconfig
+ }:
+@@ -21,6 +21,15 @@ stdenv.mkDerivation rec {
+     libX11 freefont_ttf nettle libconfig cmake
+   ];
  
- # TODO:
- #
-@@ -12,6 +12,8 @@ let
- 
-   cfg = config.services.hostapd;
- 
-+  escapedInterface = utils.escapeSystemdPath cfg.interface;
++  patches = [
++    # Fix obsolete spice header usage. Remove with the next release. See https://github.com/gnif/LookingGlass/pull/126
++    (fetchpatch {
++      url = "https://github.com/gnif/LookingGlass/commit/2567447b24b28458ba0f09c766a643ad8d753255.patch";
++      sha256 = "04j2h75rpxd71szry15f31r6s0kgk96i8q9khdv9q3i2fvkf242n";
++      stripLen = 1;
++    })
++  ];
 +
-   configFile = pkgs.writeText "hostapd.conf" ''
-     interface=${cfg.interface}
-     driver=${cfg.driver}
-@@ -157,8 +159,8 @@ in
-       { description = "hostapd wireless AP";
+   enableParallelBuilding = true;
  
-         path = [ pkgs.hostapd ];
--        after = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
--        bindsTo = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
-+        after = [ "sys-subsystem-net-devices-${escapedInterface}.device" ];
-+        bindsTo = [ "sys-subsystem-net-devices-${escapedInterface}.device" ];
-         requiredBy = [ "network-link-${cfg.interface}.service" ];
- 
-         serviceConfig =
+   sourceRoot = "source/client";
