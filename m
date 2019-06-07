@@ -1,23 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package/Service: Pleroma
-Date: Fri, 07 Jun 2019 11:09:05 +0000
-Message-ID: <62820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 2.4 -> 2.5
+Date: Fri, 07 Jun 2019 11:24:34 +0000
+Message-ID: <62815.r247041994@nixpkgs.nixlore.dev>
+In-Reply-To: <62815@nixpkgs.nixlore.dev>
+References: <62815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62820
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62815#pullrequestreview-247041994
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-(I think) We want a plemora package and service.
-
-This is the tracking issue.
-
-* (Relevant) Topics: elixir, postgres, 
-* URL: https://pleroma.social/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62820
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
