@@ -1,19 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minder: init at 1.5.0
-Date: Fri, 07 Jun 2019 06:31:16 +0000
-Message-ID: <62808.r246932694@nixpkgs.nixlore.dev>
-In-Reply-To: <62808@nixpkgs.nixlore.dev>
-References: <62808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.64.1 -> 0.73.0
+Date: Fri, 07 Jun 2019 06:35:08 +0000
+Message-ID: <62786.merged.1559889308@nixpkgs.nixlore.dev>
+In-Reply-To: <62786@nixpkgs.nixlore.dev>
+References: <62786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62808#pullrequestreview-246932694
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62786
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Have tested with nix-review and I can't see anything obviously wrong with the code. My only concern is that the executable file is called `com.github.phase1geo.minder`. I found this a bit confusing so it could be worth patching this to just be `minder`
-
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+Merged into master as d22cbb40f5b34ea31f9c8ff0d82ef024178f9219.
