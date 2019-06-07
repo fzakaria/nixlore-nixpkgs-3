@@ -1,46 +1,39 @@
-From: "Stefano Mazzucco" <stefano@curso.re>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] awesome: use makeWrapper rather than wrapProgram
-Date: Fri, 07 Jun 2019 11:55:39 +0000
-Message-ID: <62822.patch.49a91551e1cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nix-review: 2.0.0 -> 2.0.1
+Date: Fri, 07 Jun 2019 11:55:40 +0000
+Message-ID: <62822.patch.2dcbd447e42c@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/49a91551e1cc5ad27f13e812470654b2843ab01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/2dcbd447e42c5044919a01178ec30ffd139b9fd5
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using wrapProgram makes so that the generated "awesome" wrapper duplicates its
-command line options at every restart.
-
-As @psychon puts it:
-
-> AwesomeWM restarts via execvp(argv[0], argv). In NixOS, wrapProgram is used
-> to generate a wrapper around the real binary. wrapProgram calls makeWrapper
-> with --argv0 '$0'. I guess this is what makes awesomeWM run the wrapper again
-> on restart. Without this --argv0 awesomeWM would directly restart itself
-> instead of the wrapper, I think.
-
-(cherry picked from commit 88f84c08d7ade406e0c49a73edab19f3501b4083)
+(cherry picked from commit cf5ed1d004a3b0eac1cc0242ccd9324a78b4d577)
 ---
- pkgs/applications/window-managers/awesome/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/nix-review/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-index 364771de80fd..fc7ec0294f7a 100644
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ b/pkgs/applications/window-managers/awesome/default.nix
-@@ -46,7 +46,10 @@ with luaPackages; stdenv.mkDerivation rec {
-   LUA_PATH  = "?.lua;${lgi}/share/lua/${lua.luaversion}/?.lua;${lgi}/share/lua/${lua.luaversion}/lgi/?.lua";
+diff --git a/pkgs/tools/package-management/nix-review/default.nix b/pkgs/tools/package-management/nix-review/default.nix
+index 367405f552fb..43e261b106bf 100644
+--- a/pkgs/tools/package-management/nix-review/default.nix
++++ b/pkgs/tools/package-management/nix-review/default.nix
+@@ -8,13 +8,13 @@
  
-   postInstall = ''
--    wrapProgram $out/bin/awesome \
-+    # Don't use wrapProgram or or the wrapper will duplicate the --search
-+    # arguments every restart
-+    mv "$out/bin/awesome" "$out/bin/.awesome-wrapped"
-+    makeWrapper "$out/bin/.awesome-wrapped" "$out/bin/awesome" \
-       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-       --add-flags '--search ${lgi}/lib/lua/${lua.luaversion}' \
-       --add-flags '--search ${lgi}/share/lua/${lua.luaversion}' \
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nix-review";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nix-review";
+     rev = version;
+-    sha256 = "1hichipf02yz9n2n1fnky5rm9wxwcd04xlr0y05y78ixw8xb5ah0";
++    sha256 = "19x0wbb8annmzi67r79112j9kjzz99n3qd6adh80iqx2dh47pk5g";
+   };
+ 
+   makeWrapperArgs = [
