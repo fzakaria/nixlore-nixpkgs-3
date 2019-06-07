@@ -1,47 +1,62 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mtdutils: 1.5.2 -> 2.1.0
-Date: Fri, 07 Jun 2019 03:57:10 +0000
-Message-ID: <62805.patch.82edce94d67a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mtd-utils: 2.1.0 -> 2.1.1
+Date: Fri, 07 Jun 2019 03:57:11 +0000
+Message-ID: <62805.patch.affa543398ec@nixpkgs.nixlore.dev>
 In-Reply-To: <62805@nixpkgs.nixlore.dev>
 References: <62805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62805/commits/82edce94d67a7d265a5d748c422ed54be45bd4e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62805/commits/affa543398ecffdce9b32c4cdfbe11289ae604dd
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://lists.infradead.org/pipermail/linux-mtd/2019-March/088267.html
-
-And the previous releases, hardcoded version in URL I think caused
-this to be missed by auto-updaters for a while now.
-
-1.5.2, FWIW in 2015:
-
-http://lists.infradead.org/pipermail/linux-mtd/2015-August/060723.html
++ cleanup
++ enable tests and parallel building
++ add zstd support
 ---
- pkgs/tools/filesystems/mtdutils/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/mtdutils/default.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/mtdutils/default.nix b/pkgs/tools/filesystems/mtdutils/default.nix
-index d0ceaf94a75f..586f1cd94e7f 100644
+index 586f1cd94e7f..0461c732e1a6 100644
 --- a/pkgs/tools/filesystems/mtdutils/default.nix
 +++ b/pkgs/tools/filesystems/mtdutils/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, libuuid, lzo, zlib, acl }:
+@@ -1,25 +1,27 @@
+-{ stdenv, fetchurl, libuuid, lzo, zlib, acl }:
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, cmocka, acl, libuuid, lzo, zlib, zstd }:
  
  stdenv.mkDerivation rec {
--  name = "mtd-utils-${version}";
--  version = "1.5.2";
-+  pname = "mtd-utils";
-+  version = "2.1.0";
+   pname = "mtd-utils";
+-  version = "2.1.0";
++  version = "2.1.1";
  
    src = fetchurl {
--    url = ftp://ftp.infradead.org/pub/mtd-utils/mtd-utils-1.5.2.tar.bz2;
--    sha256 = "007lhsd8yb34l899r4m37whhzdw815cz4fnjbpnblfha524p7dax";
-+    url = "ftp://ftp.infradead.org/pub/${pname}/${pname}-${version}.tar.bz2";
-+    sha256 = "1ljb8nmfhpj0fyiyi9m5biaflvmf3idc0i4fbq9f9blkdnq9bfdl";
+     url = "ftp://ftp.infradead.org/pub/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "1ljb8nmfhpj0fyiyi9m5biaflvmf3idc0i4fbq9f9blkdnq9bfdl";
++    sha256 = "1lijl89l7hljx8xx70vrz9srd3h41v5gh4b0lvqnlv831yvyh5cd";
    };
  
-   patchPhase = ''
+-  patchPhase = ''
+-    sed -i -e s,/usr/local,, -e s,/usr,$out, common.mk
+-  '';
++  nativeBuildInputs = [ autoreconfHook cmocka pkgconfig ];
++  buildInputs = [ acl libuuid lzo zlib zstd ];
+ 
+-  buildInputs = [ libuuid lzo zlib acl ];
++  configureFlags = [ "--enable-unit-tests" "--enable-tests" ];
++  enableParallelBuilding = true;
++
++  doCheck = true;
+ 
+   meta = {
+     description = "Tools for MTD filesystems";
+     license = stdenv.lib.licenses.gpl2Plus;
+-    homepage = http://www.linux-mtd.infradead.org/;
+-    maintainers = with stdenv.lib.maintainers; [viric];
++    homepage = "http://www.linux-mtd.infradead.org/";
++    maintainers = with stdenv.lib.maintainers; [ viric ];
+     platforms = with stdenv.lib.platforms; linux;
+   };
+ }
