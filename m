@@ -1,27 +1,27 @@
 From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
-Date: Fri, 07 Jun 2019 05:59:27 +0000
-Message-ID: <62753.rc291460971@nixpkgs.nixlore.dev>
-In-Reply-To: <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
-References: <62753@nixpkgs.nixlore.dev> <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2019 06:01:04 +0000
+Message-ID: <62753.rc291461243@nixpkgs.nixlore.dev>
+In-Reply-To: <62753.rc291052490@nixpkgs.nixlore.dev>
+References: <62753@nixpkgs.nixlore.dev> <62753.rc291052490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r291460971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r291461243
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
-> @@ -0,0 +1,42 @@
+> @@ -0,0 +1,40 @@
 > [...]
-> +    url = "https://github.com/${github-user}/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
-> +    sha256 = "0b919ilvv3zi17fnzngnnmg28dxqlq0dvj3fdvb50kh3ibrhdcfz";
-> +  };
+> +    cp $src $out/share/${pname}
+> +    echo "#!${runtimeShell}" > $out/bin/${pname}
+> +    echo "${appimage-run}/bin/appimage-run $out/share/${pname}" >> $out/bin/${pname}
+> +    chmod +x $out/bin/${pname} $out/share/${pname}
+> +  '';
 > +
-> +  buildInputs = [ appimage-run ];
-> +
-> +  unpackPhase = ":";
-> +  preInstall = ":";
+> +  meta = with stdenv.lib; {
+> +    description = "Ledger Live (Desktop)";
 
-@alexarice like this?
+@alexarice this is the description pasted from their github repo
