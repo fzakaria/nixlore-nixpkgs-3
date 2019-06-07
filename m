@@ -1,44 +1,42 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cctz: fix for darwin
-Date: Fri, 07 Jun 2019 22:52:46 +0000
-Message-ID: <62843.patch.eeb256968d10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] boost: fix building with gcc on darwin
+Date: Fri, 07 Jun 2019 22:52:47 +0000
+Message-ID: <62843.patch.0f3c49497fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <62843@nixpkgs.nixlore.dev>
 References: <62843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62843/commits/eeb256968d10aa34b8d547464bf4efcb11ca43ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62843/commits/0f3c49497fbdbddb032aaa91b3abf492669fed6c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-only minor tweaks needed
+the trick is that both stdenv and buildPackages.stdenv need to be
+overridden to get this to work
 ---
- pkgs/development/libraries/cctz/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/boost/generic.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/cctz/default.nix b/pkgs/development/libraries/cctz/default.nix
-index 2930ffa61e3c..832b070c8837 100644
---- a/pkgs/development/libraries/cctz/default.nix
-+++ b/pkgs/development/libraries/cctz/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchFromGitHub, darwin }:
- 
- stdenv.mkDerivation rec {
-   name = "cctz-${version}";
-@@ -13,8 +13,14 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-+  buildInputs = stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Foundation;
-+
-   installTargets = [ "install_hdrs" "install_shared_lib" ];
- 
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -id $out/lib/libcctz.so $out/lib/libcctz.so
-+  '';
-+
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 90dd8ff1744f..e4a181e818b1 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, icu, expat, zlib, bzip2, python, fixDarwinDylibNames, libiconv
+ , which
+ , buildPackages
++, darwin
+ , toolset ? /**/ if stdenv.cc.isClang  then "clang"
+             else null
+ , enableRelease ? true
+@@ -140,7 +141,8 @@ stdenv.mkDerivation {
    enableParallelBuilding = true;
  
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ which ];
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ]
++    ++ optional (stdenv.isDarwin && buildPackages.stdenv.cc.isGNU) darwin.cctools;
+   buildInputs = [ expat zlib bzip2 libiconv ]
+     ++ optional (stdenv.hostPlatform == stdenv.buildPlatform) icu
+     ++ optional stdenv.isDarwin fixDarwinDylibNames
