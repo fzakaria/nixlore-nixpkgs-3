@@ -1,44 +1,29 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblockdev: add gptfdisk as a dependency
-Date: Fri, 07 Jun 2019 23:35:05 +0000
-Message-ID: <62757.c500070233@nixpkgs.nixlore.dev>
-In-Reply-To: <62757@nixpkgs.nixlore.dev>
-References: <62757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: init at 0.5.2
+Date: Fri, 07 Jun 2019 23:41:33 +0000
+Message-ID: <62744.rc291782366@nixpkgs.nixlore.dev>
+In-Reply-To: <62744.rc291760690@nixpkgs.nixlore.dev>
+References: <62744@nixpkgs.nixlore.dev> <62744.rc291760690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62757#issuecomment-500070233
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#discussion_r291782366
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should fix things as proposed for gnome-disk-utility, note there's more utilities that are expected like this
+> diff --git a/nixos/modules/services/misc/matrix-appservice-discord.nix b/nixos/modules/services/misc/matrix-appservice-discord.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +
+> +          Secret tokens should be specified using <option>environmentFile</option>
+> +          instead of this world-readable attribute set.
+> +        '';
+> +      };
+> +
+> +      environmentFile = mkOption {
+> +        type = types.nullOr types.path;
 
-I forgot to mention that gnome-disk-utility only seems to care about `sgdisk` (at least from this library). Creating various volume types, including btrfs and swap, all work after the change. gnome-disk-utility doesn't support creating LVM or RAID volumes.
-
-There doesn't seem to be anything else in nixpkgs which would rely on further patching either. These are the reverse dependencies according to `nix-review`:
-
-* atom       
-* atom-beta  
-* cantata     
-* clementine
-* clementineUnfree
-* far2l
-* gnome3.gnome-control-center  
-* gnome3.gnome-disk-utility
-* gnome3.gvfs  
-* gvfs
-* hal-flash    
-* psensor
-* rabbitvcs  
-* rapid-photo-downloader
-* spaceFM
-* udiskie  
-* udisks
-* usermount    
-* xfce.gigolo
-* xfce.gvfs
-
-As far as I can tell none of them involve creating/formatting filesystems. So I think we're probably safe just to patch the `sgdisk` path, although I'm happy to include the other utilities in the patch for completeness if you'd prefer.
-
-I'd also like it if this could be covered by tests, but without being able to predict new features I'm not sure how to do that effectively.
+Actually, I'm not sure whether I understand correctly.
+Is `either (path str)` preventing the copy into the store, even if the user specifies a `path`?
+If not, maybe should we simply put `type = nullOr string` instead.
