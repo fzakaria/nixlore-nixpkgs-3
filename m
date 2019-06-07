@@ -1,27 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: disable tests on darwin
-Date: Fri, 07 Jun 2019 20:35:05 +0000
-Message-ID: <62836.c500029785@nixpkgs.nixlore.dev>
-In-Reply-To: <62836@nixpkgs.nixlore.dev>
-References: <62836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipv6 privacy extensions
+Date: Fri, 07 Jun 2019 20:43:24 +0000
+Message-ID: <62835.rc291747869@nixpkgs.nixlore.dev>
+In-Reply-To: <62835.patch.ab225fc1ab94@nixpkgs.nixlore.dev>
+References: <62835@nixpkgs.nixlore.dev> <62835.patch.ab225fc1ab94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62836#issuecomment-500029785
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62835#discussion_r291747869
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I worked on alternative solution along the lines of:
-```bash
-substituteInPlace tests/gpg/Makefile.am --replace 'GNUPGHOME=$(abs_builddir)' "GNUPGHOME=$TMPDIR"
-substituteInPlace tests/gpg/Makefile.am --replace ' ./' ' $(GNUPGHOME)/'
-substituteInPlace tests/gpg/Makefile.am --replace ' private-keys-v1.d' ' $(GNUPGHOME)/private-keys-v1.d'
-substituteInPlace tests/gpg/Makefile.am --replace 'echo disable-scdaemon' "( echo disable-scdaemon; echo extra-socket $TMPDIR/e; echo browser-socket $TMPDIR/b )"
-substituteInPlace tests/json/Makefile.am --replace 'GNUPGHOME=$(abs_builddir)' "GNUPGHOME=$TMPDIR"
-substituteInPlace tests/json/Makefile.am --replace ' ./' ' $(GNUPGHOME)/'
-substituteInPlace tests/json/Makefile.am --replace ' private-keys-v1.d' ' $(GNUPGHOME)/private-keys-v1.d'
-substituteInPlace tests/json/Makefile.am --replace ' openpgp-revocs.d' ' $(GNUPGHOME)/openpgp-revocs.d'
-substituteInPlace tests/json/Makefile.am --replace 'echo disable-scdaemon' "( echo disable-scdaemon; echo extra-socket $TMPDIR/e; echo browser-socket $TMPDIR/b )"
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -112,6 +112,19 @@
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +     IPv6 Privacy Extensions are now enabled by default for undeclared
+> +     interfaces. The previous behaviour was quite misleading — even though
+> +     the default value for
+> +     <option>networking.interfaces.*.preferTempAddress</option> was
+
+```suggestion
+     <option>networking.interfaces.<name?>.preferTempAddress</option> was
 ```
-Unfortunately putting `GNUPGHOME` for "gpg" and "json" tests leads to a conflict. There is no room for 2 extra characters in GNUPGHOME to move those into separate directories. The only remaining option is to either fix the tests or implement a cleanup. I'm not ready to pursue either of these options.
