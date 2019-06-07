@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: init at 0.5.2
-Date: Fri, 07 Jun 2019 21:39:33 +0000
-Message-ID: <62744.r247313243@nixpkgs.nixlore.dev>
-In-Reply-To: <62744@nixpkgs.nixlore.dev>
-References: <62744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: disable tests on darwin
+Date: Fri, 07 Jun 2019 21:42:01 +0000
+Message-ID: <62836.merged.1559943721@nixpkgs.nixlore.dev>
+In-Reply-To: <62836@nixpkgs.nixlore.dev>
+References: <62836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#pullrequestreview-247313243
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62836
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks a lot for doing this! This was one of the matrix bridges I wanted to package, but I didn't have time to :)
+Merged into master as b0053ae92e5b92ae1869480d8faec833c8511e90.
