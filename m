@@ -1,25 +1,25 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ubootRock64: update U-Boot and rkbin
-Date: Fri, 07 Jun 2019 03:12:48 +0000
-Message-ID: <62800.patch.1bb093e4ff01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ubootRockPro64: update U-Boot and rkbin
+Date: Fri, 07 Jun 2019 03:12:49 +0000
+Message-ID: <62800.patch.367dfad37e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <62800@nixpkgs.nixlore.dev>
 References: <62800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62800/commits/1bb093e4ff017737b6665b0465a88968d2af279f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62800/commits/367dfad37e9a46e24bab880d652e898e16b73526
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/uboot/rock64.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/misc/uboot/rockpro64.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/misc/uboot/rock64.nix b/pkgs/misc/uboot/rock64.nix
-index 614d1ec1f8fb..e49b4b519f1c 100644
---- a/pkgs/misc/uboot/rock64.nix
-+++ b/pkgs/misc/uboot/rock64.nix
+diff --git a/pkgs/misc/uboot/rockpro64.nix b/pkgs/misc/uboot/rockpro64.nix
+index be5f7afa342c..45f6d5de2a9a 100644
+--- a/pkgs/misc/uboot/rockpro64.nix
++++ b/pkgs/misc/uboot/rockpro64.nix
 @@ -2,8 +2,8 @@
    rkbin = fetchFromGitHub {
      owner = "ayufan-rock64";
@@ -31,7 +31,7 @@ index 614d1ec1f8fb..e49b4b519f1c 100644
    };
  in buildUBoot rec {
    version = "2017.09";
-@@ -11,11 +11,11 @@ in buildUBoot rec {
+@@ -11,17 +11,17 @@ in buildUBoot rec {
    src = fetchFromGitHub {
      owner = "ayufan-rock64";
      repo = "linux-u-boot";
@@ -44,5 +44,13 @@ index 614d1ec1f8fb..e49b4b519f1c 100644
 -  patches = [ ./rock64-fdt-dtc-compatibility.patch ];
 +  extraPatches = [ ./rock64-fdt-dtc-compatibility.patch ];
  
-   extraMakeFlags = [ "BL31=${armTrustedFirmwareRK3328}/bl31.elf" "u-boot.itb" "all" ];
+   # Upstream ATF hangs in SPL
+-  extraMakeFlags = [ "BL31=${rkbin}/rk33/rk3399_bl31_v1.17.elf" "u-boot.itb" "all" ];
++  extraMakeFlags = [ "BL31=${rkbin}/rk33/rk3399_bl31_v1.25.elf" "u-boot.itb" "all" ];
  
+   postBuild = ''
+-    ./tools/mkimage -n rk3399 -T rksd -d ${rkbin}/rk33/rk3399_ddr_933MHz_v1.13.bin idbloader.img
++    ./tools/mkimage -n rk3399 -T rksd -d ${rkbin}/rk33/rk3399_ddr_933MHz_v1.19.bin idbloader.img
+     cat spl/u-boot-spl.bin >> idbloader.img
+     dd if=u-boot.itb of=idbloader.img seek=448 conv=notrunc
+   '';
