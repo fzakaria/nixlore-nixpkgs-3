@@ -1,17 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change handle from c0dehero to pyrolagus
-Date: Fri, 07 Jun 2019 22:24:18 +0000
-Message-ID: <62841.c500057916@nixpkgs.nixlore.dev>
-In-Reply-To: <62841@nixpkgs.nixlore.dev>
-References: <62841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lkl: fix cross
+Date: Fri, 07 Jun 2019 22:27:49 +0000
+Message-ID: <62842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62841#issuecomment-500057916
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62842
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The eval [breaks](https://gist.github.com/GrahamcOfBorg/482b7f451bd409ee3c745747e538c31c) because of the package you did not change.
+###### Motivation for this change
 
-Considering it hasn't been updated, and you're not maintaining it anymore, this PR could use an empty list for its maintainers attribute, and another PR could be opened to remove it, in case this warrants more discussion. (Though I don't think it would be an issue.)
+I was working on lkl and realized it would be easy to make it cross compile.
+
+###### Things done
+
+Adds the necessary `makeFlags` for cross, based on the Linux kernel derivation.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62842
+base-commit: 8acf0935f99bf62b9fad304ffaf07cc1256e8d0b
