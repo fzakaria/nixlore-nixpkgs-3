@@ -1,72 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/home-assistant: account for introduction of manifest.json
-Date: Fri, 07 Jun 2019 11:55:21 +0000
-Message-ID: <62822.patch.a5e80d3579a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] firefox: 66.0.3 -> 66.0.4
+Date: Fri, 07 Jun 2019 11:55:22 +0000
+Message-ID: <62822.patch.8838032e905c@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/a5e80d3579a878eb3f82c3e3f9c77e6ae772c09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/8838032e905cda5eb6689a3a5eaffab8c4e0b17f
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `availableComponents` now only contain a single attribute for
-every integration.
-
-(cherry picked from commit d280603bd18cb27ce2e6bf6a0f8a163d8568214f)
+(cherry picked from commit 1f6ddfc7e039e0f1003116b8e9e7110f363e26e2)
 ---
- .../modules/services/misc/home-assistant.nix  | 35 +++++++------------
- 1 file changed, 13 insertions(+), 22 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 5ee5e4dc5632..31873a44135a 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -21,32 +21,23 @@ let
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 29d7511f3890..3df9ac163468 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -10,10 +10,10 @@ rec {
  
-   availableComponents = cfg.package.availableComponents;
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "66.0.3";
++    ffversion = "66.0.4";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "31pfzgys4dv4fskaasz47fviksjj9xp60r875q0i7z1n6kx25fzkpsg18a98fkqm3g8qmljccy93w68ysywnh1zzrv8djsaza7l0mz8";
++      sha512 = "0mz2xrznma3hwb2b36hlv4qmnzbfcfhrxbxqhc8yyqxnc0fm4vxbbzh1pzvghp4182n98l1dignw95v11pfgi3gss7sz1zkiywz47sw";
+     };
  
--  # Given component "parentConfig.platform", returns whether config.parentConfig
--  # is a list containing a set with set.platform == "platform".
-+  usedPlatforms = config:
-+    if isAttrs config then
-+      optional (config ? platform) config.platform
-+      ++ concatMap usedPlatforms (attrValues config)
-+    else if isList config then
-+      concatMap usedPlatforms config
-+    else [ ];
-+
-+  # Given a component "platform", looks up whether it is used in the config
-+  # as `platform = "platform";`.
-   #
--  # For example, the component sensor.luftdaten is used as follows:
-+  # For example, the component mqtt.sensor is used as follows:
-   # config.sensor = [ {
--  #   platform = "luftdaten";
-+  #   platform = "mqtt";
-   #   ...
-   # } ];
--  #
--  # Beginning with 0.87 Home Assistant is migrating their components to the
--  # scheme "platform.subComponent", e.g. "hue.light" instead of "light.hue".
--  # See https://developers.home-assistant.io/blog/2019/02/19/the-great-migration.html.
--  # Hence, we also check whether we find an entry in the config when interpreting
--  # the first part of the path as the component.
--  useComponentPlatform = component:
--    let
--      path = splitString "." component;
--      # old: platform is the last part of path
--      parentConfig = attrByPath (init path) null cfg.config;
--      platform = last path;
--      # new: platform is the first part of the path
--      parentConfig' = attrByPath (tail path) null cfg.config;
--      platform' = head path;
--    in
--      (isList parentConfig && any (item: item.platform or null == platform) parentConfig)
--      || (isList parentConfig' && any (item: item.platform or null == platform') parentConfig');
-+  useComponentPlatform = component: elem component (usedPlatforms cfg.config);
- 
-   # Returns whether component is used in config
-   useComponent = component:
+     patches = [
