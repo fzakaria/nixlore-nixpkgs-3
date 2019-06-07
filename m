@@ -1,48 +1,40 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] browserpass: 3.0.1 -> 3.0.6
-Date: Fri, 07 Jun 2019 11:55:05 +0000
-Message-ID: <62822.patch.a892c4204942@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] linux: 4.14.115 -> 4.14.116
+Date: Fri, 07 Jun 2019 11:55:06 +0000
+Message-ID: <62822.patch.118a19c9ad09@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/a892c42049425b817dabdcc00ce9049b6be2a589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/118a19c9ad09cd09c73c76d85392491f2a52e8ab
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry pick commit a10239f92cf04a10f0a92ee986629afef35f1399
+(cherry picked from commit a03324e9baadde07c5f0063a4c6c065416865c85)
 ---
- pkgs/tools/security/browserpass/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index c1c9e679f22c..055444d5566d 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -8,13 +8,13 @@ let
-   v2 = callPackage ./2.nix {};
- in buildGoPackage rec {
-   pname = "browserpass";
--  version = "3.0.1";
-+  version = "3.0.6";
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 231ae0ed983b..94b8fb209bc1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
-   src = fetchFromGitHub {
-     owner = "browserpass";
-     repo = "browserpass-native";
-     rev = version;
--    sha256 = "1i3xxysiiapz9y2v0gp13inx7j0d7n0khpmcsy9k95pzn53526dx";
-+    sha256 = "0q3bsla07zjl6i69nj1axbkg2ia89pvh0jg6nlqgbm2kpzzbn0pz";
+ buildLinux (args // rec {
+-  version = "4.14.115";
++  version = "4.14.116";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "11k1a58l4x22ir8ma9rhdm9gsylpj8dr2izxd0yha8qk39qn3bmp";
++    sha256 = "1gcdisdbgrh4mh9d38jy7pv0xi58mra1zddbdp3lxary2sazlnm0";
    };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -27,6 +27,8 @@ in buildGoPackage rec {
-     # variables to be valid by default
-     substituteInPlace Makefile \
-       --replace "PREFIX ?= /usr" ""
-+    sed -i -e 's/SED :=.*/SED := sed/' Makefile
-+    sed -i -e 's/INSTALL :=.*/INSTALL := install/' Makefile
-   '';
- 
-   DESTDIR = placeholder "bin";
+ } // (args.argsOverride or {}))
