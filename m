@@ -1,52 +1,40 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] kupfer: fix broken build
-Date: Fri, 07 Jun 2019 11:55:13 +0000
-Message-ID: <62822.patch.04954e39df88@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] runc: 1.0.0-rc7 -> 1.0.0-rc8
+Date: Fri, 07 Jun 2019 11:55:14 +0000
+Message-ID: <62822.patch.6e29f22551d0@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/04954e39df88487bf5b6bb5e532520e83a6c22ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/6e29f22551d08974bd68e17db307d1f002152433
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 545af899c2b4178a5bf8ffe5636e04a6939ad055)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
+(cherry picked from commit c64087b4a3eb736bd58b4f09729d95c15204cf3d)
 ---
- pkgs/applications/misc/kupfer/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix           | 6 +++++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/virtualization/runc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/kupfer/default.nix b/pkgs/applications/misc/kupfer/default.nix
-index 33a2cf932095..7acbd3389f9a 100644
---- a/pkgs/applications/misc/kupfer/default.nix
-+++ b/pkgs/applications/misc/kupfer/default.nix
-@@ -30,6 +30,10 @@ buildPythonApplication rec {
-   buildInputs = [ hicolor-icon-theme docutils libwnck3 keybinder3 ];
-   propagatedBuildInputs = [ pygobject3 gtk3 pyxdg dbus-python pycairo ];
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+index 1801dd9eddb6..f19f4c5b27ea 100644
+--- a/pkgs/applications/virtualization/runc/default.nix
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -5,13 +5,13 @@ with lib;
  
-+  # without strictDeps kupfer fails to build: Could not find the python module 'gi.repository.Gtk'
-+  # see https://github.com/NixOS/nixpkgs/issues/56943 for details
-+  strictDeps = false;
-+
-   postInstall = let
-     pythonPath = (stdenv.lib.concatMapStringsSep ":"
-       (m: "${m}/lib/${python.libPrefix}/site-packages")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f18f775ec2b8..879c10f86bf2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18056,7 +18056,11 @@ in
+ buildGoPackage rec {
+   name = "runc-${version}";
+-  version = "1.0.0-rc7";
++  version = "1.0.0-rc8";
  
-   kubetail = callPackage ../applications/networking/cluster/kubetail { } ;
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     rev = "v${version}";
+-    sha256 = "1baryjpka8wmzc6c66bir12i390ix3641a06j33shpsb683ws3fj";
++    sha256 = "05s4p12mgmdcy7gjralh41wlgds6m69zdgwbpdn1xjj2487dmhxf";
+   };
  
--  kupfer = callPackage ../applications/misc/kupfer { };
-+  kupfer = callPackage ../applications/misc/kupfer {
-+    # using python36 as there appears to be a waf issue with python37
-+    # see https://github.com/NixOS/nixpkgs/issues/60498
-+    python3Packages = python36Packages;
-+  };
- 
-   lame = callPackage ../development/libraries/lame { };
- 
+   goPackagePath = "github.com/opencontainers/runc";
