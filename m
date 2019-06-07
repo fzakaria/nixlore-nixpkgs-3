@@ -1,46 +1,55 @@
-From: "klntsky" <klntsky@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] pax-rs: fix missing Cargo.lock
-Date: Fri, 07 Jun 2019 11:54:50 +0000
-Message-ID: <62822.patch.5eee6de143f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] nixos/hostapd: escape interface names for hostapd
+Date: Fri, 07 Jun 2019 11:54:51 +0000
+Message-ID: <62822.patch.0d6993a9c603@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/5eee6de143f5fb7b867cc74dba6316a69971dc50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/0d6993a9c6038f7bcf0993f614c0908e263ea59f
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8c99fb0eb04b0f4cf921f2ee5ee1596cc41c136)
----
- maintainers/maintainer-list.nix           | 2 +-
- pkgs/development/tools/pax-rs/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Same problem as described in acbadcdbba3e768a936c88e45a843bd72ecf247c.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 99c448a51f2d..37c5fdd3c1e7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2475,7 +2475,7 @@
-   klntsky = {
-     email = "klntsky@gmail.com";
-     name = "Vladimir Kalnitsky";
--    github = "8084";
-+    github = "klntsky";
-   };
-   kmeakin = {
-     email = "karlwfmeakin@gmail.com";
-diff --git a/pkgs/development/tools/pax-rs/default.nix b/pkgs/development/tools/pax-rs/default.nix
-index 3a4f35c0412b..7c52a13b7e72 100644
---- a/pkgs/development/tools/pax-rs/default.nix
-+++ b/pkgs/development/tools/pax-rs/default.nix
-@@ -26,7 +26,7 @@ buildRustPackage rec {
-       };
+When using multiple interfaces for wifi with `networking.wlanInterfaces`
+and the interface for `hostapd` contains a dash, this will fail as
+systemd escapes dashes in its device names.
+
+(cherry picked from commit f975bbae114682523197385e820b4f51dcd04cf6)
+---
+ nixos/modules/services/networking/hostapd.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+index 9f74e4963296..45ca72525aac 100644
+--- a/nixos/modules/services/networking/hostapd.nix
++++ b/nixos/modules/services/networking/hostapd.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
  
-       cargo-lock = fetchurl {
--        url = "https://gist.github.com/8084/c7863424d7df0c379782015f6bb3b399/raw/1cf7481e33984fd1510dc77ed677606d08fa8eb6/Cargo.lock";
-+        url = "https://gist.github.com/klntsky/c7863424d7df0c379782015f6bb3b399/raw/1cf7481e33984fd1510dc77ed677606d08fa8eb6/Cargo.lock";
-         sha256 = "0ff1b64b99cbca1cc2ceabcd2e4f7bc3411e3a2a9fbb9db2204d9240fe38ddeb";
-       };
-     in
+ # TODO:
+ #
+@@ -12,6 +12,8 @@ let
+ 
+   cfg = config.services.hostapd;
+ 
++  escapedInterface = utils.escapeSystemdPath cfg.interface;
++
+   configFile = pkgs.writeText "hostapd.conf" ''
+     interface=${cfg.interface}
+     driver=${cfg.driver}
+@@ -157,8 +159,8 @@ in
+       { description = "hostapd wireless AP";
+ 
+         path = [ pkgs.hostapd ];
+-        after = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
+-        bindsTo = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        after = [ "sys-subsystem-net-devices-${escapedInterface}.device" ];
++        bindsTo = [ "sys-subsystem-net-devices-${escapedInterface}.device" ];
+         requiredBy = [ "network-link-${cfg.interface}.service" ];
+ 
+         serviceConfig =
