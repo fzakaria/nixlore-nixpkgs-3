@@ -1,37 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] php71: 7.1.27 -> 7.1.28
-Date: Fri, 07 Jun 2019 11:54:53 +0000
-Message-ID: <62822.patch.a42f3e833877@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] php71: 7.1.28 -> 7.1.29
+Date: Fri, 07 Jun 2019 11:54:54 +0000
+Message-ID: <62822.patch.0fad70e569f8@nixpkgs.nixlore.dev>
 In-Reply-To: <62822@nixpkgs.nixlore.dev>
 References: <62822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/a42f3e833877d05658cfec408f6b6a4808bbd3af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62822/commits/0fad70e569f86903e100d108226e618ffe28a9f6
 X-GitHub-Login: Veske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security release:
-https://www.php.net/archive/2019.php#id2019-04-04-3
-
-(cherry picked from commit b8446dcc57e0fb4d2eae3becd9c51ad77bcba0de)
+Changelog: https://www.php.net/ChangeLog-7.php#7.1.29
+(cherry picked from commit 2a0125c0cefc4ee6204a844e7d71bab6727063d9)
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 46832f02e726..9394f429dc83 100644
+index 9394f429dc83..21c85ced78ff 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
 @@ -248,8 +248,8 @@ let
  
  in {
    php71 = generic {
--    version = "7.1.27";
--    sha256 = "0jzcyilvdy05w30vz5ln46lqm9hi36h5bibiwhl1b4a1179yrmys";
-+    version = "7.1.28";
-+    sha256 = "1jal5kr3h9krgb4x46l7wg9czfiigax6vni6cagfdi8zzqrqg7kk";
+-    version = "7.1.28";
+-    sha256 = "1jal5kr3h9krgb4x46l7wg9czfiigax6vni6cagfdi8zzqrqg7kk";
++    version = "7.1.29";
++    sha256 = "0dc3p3xq430vawcryw3xb4d1ckkz44rdnvfr833jsrl2zrzd2a45";
  
      # https://bugs.php.net/bug.php?id=76826
      extraPatches = optional stdenv.isDarwin ./php71-darwin-isfinite.patch;
