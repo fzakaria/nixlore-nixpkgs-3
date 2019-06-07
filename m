@@ -1,27 +1,15 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
-Date: Fri, 07 Jun 2019 06:01:16 +0000
-Message-ID: <62753.rc291461273@nixpkgs.nixlore.dev>
-In-Reply-To: <62753.rc291052618@nixpkgs.nixlore.dev>
-References: <62753@nixpkgs.nixlore.dev> <62753.rc291052618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asttokens: fix python3 build
+Date: Fri, 07 Jun 2019 06:02:37 +0000
+Message-ID: <62788.c499767720@nixpkgs.nixlore.dev>
+In-Reply-To: <62788@nixpkgs.nixlore.dev>
+References: <62788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r291461273
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62788#issuecomment-499767720
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    chmod +x $out/bin/${pname} $out/share/${pname}
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Ledger Live (Desktop)";
-> +    longDescription = ''
-> +      Ledger Live (Desktop)
-> +    '';
-
-@alexarice how's this?
+Thanks.
