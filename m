@@ -1,46 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: displaylink: broken on xorg.server > 1.19.6
-Date: Sat, 08 Jun 2019 19:45:58 +0000
-Message-ID: <62871@nixpkgs.nixlore.dev>
+Subject: Re: Pinning nixpkgs in configuration.nix?
+Date: Sat, 08 Jun 2019 19:53:21 +0000
+Message-ID: <62832.c500156488@nixpkgs.nixlore.dev>
+In-Reply-To: <62832@nixpkgs.nixlore.dev>
+References: <62832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62871
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-500156488
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Displaylink is broken as of b981b8e0feffbc12baa68294bb3a291c2f96cffe, which updates xorg.server to be 1.20.3.
+> It does support the flag. I guess the following line refers to that:
 
-This is a known issue both on the evdi driver (part of DisplayLink) - https://github.com/DisplayLink/evdi/issues/133 and on the official website https://support.displaylink.com/knowledgebase/articles/1181623-displaylink-ubuntu-driver-after-recent-x-upgrades .
+I'm pretty sure as well. But it seems as this sentence can be missed easily, so I'll open a PR later which adds some more helpful nix flags to the man page.
 
-I have tried applying the fix the suggest on there site 
-```
-services.xserver.config = 
-  ''
-    Section "Device"
-      Identifier "DisplayLink"
-      Driver "modesetting"
-      Option "PageFlip" "false"
-    EndSection  
-  '';
-```
+> There might be some unsafe eval hacks but I think creating your own script that will call nixos-rebuild with the correct -I nixpkgs=… flag is cleaner.
 
-But that still does not fix the problem, the only solution I have gotten to work is downgrading to 1.19.6.
+That's an interesting approach! But may I ask how you update your Nix path then?
 
-I have tried running the latest version of evdi (1.6.1) and Dispalylink (5.1.26), but that still does not solve the problem.
+> The issue with defining nixpkgs in configuration.nix is that by the time we evaluate the expression, we already need to know NIX_PATH to be able to use angle bracket paths. We would need to split the config parsing to two stages similarly to what we already do with virtualization options.
 
+That's basically what I tried to explain in https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-500140031.
 
-### Steps to reproduce
--
-
-
-## Technical details
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-Currently running on 19.03 using commit 00322ccb73ed5d5204b7d9e4fad41573337f1470 on nix-channels nixos-19.03.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62871
+From my point of view it's not really worth to make the module system even more complex to achieve this, I'm using the approach with two rebuilds for a new nixpkgs for at least a year and it works pretty great here, however we should improve the documentation (either in the manual or in the wiki) before closing this issue.
