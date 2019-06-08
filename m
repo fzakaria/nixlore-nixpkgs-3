@@ -1,36 +1,29 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox: 67.0 -> 67.0.1
-Date: Sat, 08 Jun 2019 16:14:57 +0000
-Message-ID: <62867.patch.08d9edbcd768@nixpkgs.nixlore.dev>
-In-Reply-To: <62867@nixpkgs.nixlore.dev>
-References: <62867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: fixes validation for cross-compilation
+Date: Sat, 08 Jun 2019 16:23:22 +0000
+Message-ID: <62853.c500137381@nixpkgs.nixlore.dev>
+In-Reply-To: <62853@nixpkgs.nixlore.dev>
+References: <62853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62867/commits/08d9edbcd768b15adde3ac01db0ea30aee4328f9
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62853#issuecomment-500137381
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03128836bbe43608a38c0faa94ff879106bbf902)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+First of all sorry for the breakage I caused!
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 8dbcccff45e9..adfd390c50b3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -10,10 +10,10 @@ rec {
- 
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "67.0";
-+    ffversion = "67.0.1";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "0lwljfcbb1avnlafyrw5z08l3wxixfk6nv91blp6sc45mvsk89l77ckfyay7jy4v6c84q4a9h0wbh2mnx0r1xm3fhy9lshlm1n0s051";
-+      sha512 = "1cbhlbgni08phqqiqlh1c29kl8b1w2sify4756bm4a01hmhfnhgwfa6v88vhzqy9h4c0045g8g4w14l2521k8w6rcijl1nvh14xdczf";
-     };
- 
-     patches = [
+In fact @fpletz and I discussed about this in #58718.
+
+> The issue here is that, AFAIUI, cfgc.package will not resolve to the right nativeBuildInput, though I do not understand why exactly.
+
+Same here, we assumed that `nativeBuildInputs` would solve the problem. I'd like to wait for the suggestions of somebody with more experience in cross-compilation first, but I'm happy to help finding an appropriate solution :)
+
+On a side-note: there are some other modules like [`services.prometheus`](https://github.com/NixOS/nixpkgs/blob/70de27bbb4758038e5b87f725d964eefda4898e1/nixos/modules/services/monitoring/prometheus/default.nix#L26-L40) which use a similar approach to validate their configs, I guess they need to be fixed as well.
+
+> This is not as simple as testing with any other sshd, ideally you want to test with the one that will run the configuration
+
+Naively asked: why? In other words: which sort of issues do you have in mind?
+
+The current validation only ensures the syntactical correctness of the resulting sshd configuration, so we shouldn't experience too much behavioral differences in that case, right?
