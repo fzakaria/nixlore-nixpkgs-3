@@ -1,30 +1,34 @@
-From: "kvaster" <kvaster@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cassandra: Argument list too long
-Date: Sat, 08 Jun 2019 14:22:25 +0000
-Message-ID: <62765.c500127917@nixpkgs.nixlore.dev>
-In-Reply-To: <62765@nixpkgs.nixlore.dev>
-References: <62765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.matchpy: 0.4.6 -> 0.5.1, fix build
+Date: Sat, 08 Jun 2019 14:30:34 +0000
+Message-ID: <62863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62765#issuecomment-500127917
-X-GitHub-Login: kvaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62863
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm newbie to nixos - getting to it right now.
-I'm getting error:
-```
-/nix/store/yfzm8n98rya154alaid27c3f4mdljbzh-cassandra-3.11.3/bin/cassandra: line 5: /nix/store/yfzm8n98rya154alaid27c3f4mdljbzh-cassandra-3.11.3/bin/cassandra: Argument list too long
-```
+###### Motivation for this change
+Was trying to fix `matchpy`, realized it was also a bit out of date. This bumps it and also fixes the tests - it really does seem to want `pytest_3` for now (though it looks like it's ok with us tricking it over the hypothesis version)
 
-And content of this file:
-```
-#! /nix/store/x0mlaj4z4ciycaycfwc36l1932mwywfj-bash-4.4-p23/bin/bash -e
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:}'/nix/store/jhah1057vq9d6j6jqzq0yhhlc6fybdj6-gcc-7.4.0-lib/lib'
-export PATH='/nix/store/x0mlaj4z4ciycaycfwc36l1932mwywfj-bash-4.4-p23/bin:/nix/store/f0arr116wr3nd50isay5rfk1dfywaxl8-getopt-1.1.6/bin:/nix/store/3p2qamd2c4gh6icx9mvx3yy9mrqgqljn-gawk-4.2.1/bin:/nix/store/c297h7c49pbqklw8l3cr5n52lbydv5xq-which-2.21/bin:/nix/store/76w4dc60kql8v8bvmfxq41j7vyl9qhia-openjdk-8u212-ga-jre/bin:/nix/store/lv1ba8dhrlz9nx61ad5ki2bc76gxwjyi-procps-3.3.15/bin'${PATH:+':'}$PATH
-export JAVA_HOME='/nix/store/76w4dc60kql8v8bvmfxq41j7vyl9qhia-openjdk-8u212-ga-jre'
-exec "/nix/store/yfzm8n98rya154alaid27c3f4mdljbzh-cassandra-3.11.3/bin/cassandra"  "${extraFlagsArray[@]}" "$@"
-```
+###### Things done
 
-It seems that argument is too long cause script is calling itself - deep recursion.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62863
+base-commit: 635e3b1e6fd73e2dca50db9b0002be84bce68f14
