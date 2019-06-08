@@ -1,39 +1,43 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-x11: Put absolute library paths into ICD config files.
-Date: Sat, 08 Jun 2019 18:38:53 +0000
-Message-ID: <62870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-x11: Put absolute library paths into ICD config files.
+Date: Sat, 08 Jun 2019 18:38:54 +0000
+Message-ID: <62870.patch.a4de5673de10@nixpkgs.nixlore.dev>
+In-Reply-To: <62870@nixpkgs.nixlore.dev>
+References: <62870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62870/commits/a4de5673de10e1623c893b7f107825daaacb5420
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-If absolute library paths are used then use of `RUNPATH` or `LD_LIBRARY_PATH` becomes unnecessary. See the discussion here: https://github.com/NixOS/nixpkgs/pull/60985#discussion_r290238476
-
-This will allow removing `addOpenGLRunpath` from vulkan-loader and similar things.
-
-###### Things done
-
-Checked that with NVidia all of the following still work, including 32-bit program on 64-bit system: `glxinfo`, `glxgears`, `es2_info`, `es2gears`,`vulkan-info`, `opencl-info`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62870
-base-commit: 70de27bbb4758038e5b87f725d964eefda4898e1
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 56012aafea9c..c403e3916cb2 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -58,14 +58,16 @@ installPhase() {
+         mkdir $i/lib/vdpau
+         mv $i/lib/libvdpau* $i/lib/vdpau
+ 
+-        # Install ICDs.
+-        install -Dm644 nvidia.icd $i/etc/OpenCL/vendors/nvidia.icd
++        # Install ICDs, make absolute paths.
++        sed -E "s#(libnvidia-opencl)#$i/lib/\\1#" nvidia.icd > nvidia.icd.fixed
++        install -Dm644 nvidia.icd.fixed $i/etc/OpenCL/vendors/nvidia.icd
+         if [ -e nvidia_icd.json.template ]; then
+-            sed "s#__NV_VK_ICD__#libGLX_nvidia.so#" nvidia_icd.json.template > nvidia_icd.json
++            sed "s#__NV_VK_ICD__#$i/lib/libGLX_nvidia.so#" nvidia_icd.json.template > nvidia_icd.json
+             install -Dm644 nvidia_icd.json $i/share/vulkan/icd.d/nvidia.json
+         fi
+         if [ "$useGLVND" = "1" ]; then
+-            install -Dm644 10_nvidia.json $i/share/glvnd/egl_vendor.d/nvidia.json
++            sed -E "s#(libEGL_nvidia)#$i/lib/\\1#" 10_nvidia.json > 10_nvidia.json.fixed
++            install -Dm644 10_nvidia.json.fixed $i/share/glvnd/egl_vendor.d/nvidia.json
+         fi
+ 
+     done
