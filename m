@@ -1,55 +1,44 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] boehm-gc: remove libatomic_ops build input
-Date: Sat, 08 Jun 2019 02:29:41 +0000
-Message-ID: <62850.patch.e44fd14f6983@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] guile: 2.2.3 -> 2.2.4
+Date: Sat, 08 Jun 2019 02:29:42 +0000
+Message-ID: <62850.patch.08fed3bf0295@nixpkgs.nixlore.dev>
 In-Reply-To: <62850@nixpkgs.nixlore.dev>
 References: <62850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62850/commits/e44fd14f6983cf2d756fda0eba1112cd5ab9ea77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62850/commits/08fed3bf0295044a6444d6274792b918e689656b
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boehm-gc/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/development/interpreters/guile/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index fbf8891a70f6..003d466f011e 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, pkgconfig, libatomic_ops
-+{ lib, stdenv, fetchurl, fetchpatch
- , enableLargeConfig ? false # doc: https://github.com/ivmai/bdwgc/blob/v7.6.6/doc/README.macros#L179
- }:
+diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
+index fb8e75e8793a..49715bf256bb 100644
+--- a/pkgs/development/interpreters/guile/default.nix
++++ b/pkgs/development/interpreters/guile/default.nix
+@@ -12,11 +12,11 @@
  
-@@ -14,9 +14,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1798rp3mcfkgs38ynkbg2p47bq59pisrc6mn0l20pb5iczf0ssj3";
+ (rec {
+   name = "guile-${version}";
+-  version = "2.2.3";
++  version = "2.2.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/guile/${name}.tar.xz";
+-    sha256 = "11j01agvnci2cx32wwpqs9078856yxmvs15gcsz7ganpkj2ahlw3";
++    sha256 = "07p3g0v2ba2vlfbfidqzlgbhnzdx46wh2rgc5gszq1mjyx5bks6r";
    };
  
--  buildInputs = [ libatomic_ops ];
--  nativeBuildInputs = [ pkgconfig ];
--
-   outputs = [ "out" "dev" "doc" ];
-   separateDebugInfo = stdenv.isLinux;
+   outputs = [ "out" "dev" "info" ];
+@@ -42,7 +42,6 @@
  
-@@ -29,14 +26,9 @@ stdenv.mkDerivation rec {
-     lib.optional stdenv.hostPlatform.isRiscV ./riscv.patch;
- 
-   configureFlags =
--    [ "--enable-cplusplus" ]
-+    [ "--enable-cplusplus" "--with-libatomic-ops=none" ]
-     ++ lib.optional enableLargeConfig "--enable-large-config"
--    ++ lib.optional (stdenv.hostPlatform.libc == "musl") "--disable-static"
--    # Configure script can't detect whether C11 atomic intrinsics are available
--    # when cross-compiling, so it links to libatomic_ops, which has to be
--    # propagated to all dependencies. To avoid this, assume that the intrinsics
--    # are available.
--    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--with-libatomic-ops=none";
-+    ++ lib.optional (stdenv.hostPlatform.libc == "musl") "--disable-static";
- 
-   doCheck = true; # not cross;
- 
+   patches = [
+     ./eai_system.patch
+-    ./riscv.patch
+   ] ++ stdenv.lib.optional (coverageAnalysis != null) ./gcov-file-name.patch
+     ++ stdenv.lib.optional stdenv.isDarwin (fetchpatch {
+       url = "https://gitlab.gnome.org/GNOME/gtk-osx/raw/52898977f165777ad9ef169f7d4818f2d4c9b731/patches/guile-clocktime.patch";
