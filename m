@@ -1,90 +1,39 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-loader: Always include /run/opengl-driver(-32)/share in search path.
-Date: Sat, 08 Jun 2019 18:28:40 +0000
-Message-ID: <62869.patch.bc96146e75fb@nixpkgs.nixlore.dev>
-In-Reply-To: <62869@nixpkgs.nixlore.dev>
-References: <62869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: Put absolute library paths into ICD config files.
+Date: Sat, 08 Jun 2019 18:38:53 +0000
+Message-ID: <62870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62869/commits/bc96146e75fb68dcc1d0e4f779e75fc99e4a05b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62870
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though FALLBACK_DATA_DIRS is set to include this, it only applies when XDG_DATA_DIRS is not defined, so the NixOS opengl.nix module still had to include these in the search path. Use a simple patch to force a default search path, consulted after all other search paths.
+###### Motivation for this change
 
-Note that FALLBACK_DATA_DIRS is no longer set, and the default (/usr/local/share:/usr/share) applies.
+If absolute library paths are used then use of `RUNPATH` or `LD_LIBRARY_PATH` becomes unnecessary. See the discussion here: https://github.com/NixOS/nixpkgs/pull/60985#discussion_r290238476
+
+This will allow removing `addOpenGLRunpath` from vulkan-loader and similar things.
+
+###### Things done
+
+Checked that with NVidia all of the following still work, including 32-bit program on 64-bit system: `glxinfo`, `glxgears`, `es2_info`, `es2gears`,`vulkan-info`, `opencl-info`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../libraries/vulkan-loader/default.nix       |  4 +-
- .../vulkan-loader/system-search-path.patch    | 45 +++++++++++++++++++
- 2 files changed, 48 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/vulkan-loader/system-search-path.patch
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index 891ad373e027..a44e91e1bf5c 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -21,8 +21,10 @@ stdenv.mkDerivation rec {
-   buildInputs = [ cmake python3 xlibsWrapper libxcb libXrandr libXext wayland ];
-   enableParallelBuilding = true;
- 
-+  patches = [ ./system-search-path.patch ];
-+
-   cmakeFlags = [
--    "-DFALLBACK_DATA_DIRS=${addOpenGLRunpath.driverLink}/share:/usr/local/share:/usr/share"
-+    "-DSYSTEM_SEARCH_PATH=${addOpenGLRunpath.driverLink}/share"
-     "-DVULKAN_HEADERS_INSTALL_DIR=${vulkan-headers}"
-   ];
- 
-diff --git a/pkgs/development/libraries/vulkan-loader/system-search-path.patch b/pkgs/development/libraries/vulkan-loader/system-search-path.patch
-new file mode 100644
-index 000000000000..26f83e6d534f
---- /dev/null
-+++ b/pkgs/development/libraries/vulkan-loader/system-search-path.patch
-@@ -0,0 +1,45 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 9ac5ce835..cbdb0ff56 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -88,6 +88,12 @@ if(UNIX)
-+             STRING
-+             "Search path to use when XDG_DATA_DIRS is unset or empty or the current process is SUID/SGID. Default is freedesktop compliant."
-+         )
-++    set(
-++        SYSTEM_SEARCH_PATH ""
-++        CACHE
-++            STRING
-++            "Search path to always use, after all other search paths."
-++    )
-+ endif()
-+ 
-+ if(UNIX AND NOT APPLE) # i.e.: Linux
-+@@ -184,6 +190,7 @@ if(UNIX)
-+     add_definitions(-DFALLBACK_CONFIG_DIRS="${FALLBACK_CONFIG_DIRS}")
-+     add_definitions(-DFALLBACK_DATA_DIRS="${FALLBACK_DATA_DIRS}")
-+     add_definitions(-DSYSCONFDIR="${CMAKE_INSTALL_FULL_SYSCONFDIR}")
-++    add_definitions(-DSYSTEM_SEARCH_PATH="${SYSTEM_SEARCH_PATH}")
-+ 
-+     # Make sure /etc is searched by the loader
-+     if(NOT (CMAKE_INSTALL_FULL_SYSCONFDIR STREQUAL "/etc"))
-+diff --git a/loader/loader.c b/loader/loader.c
-+index 0d3b5a947..abe357004 100644
-+--- a/loader/loader.c
-++++ b/loader/loader.c
-+@@ -3688,6 +3688,7 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
-+                 search_path_size += DetermineDataFilePathSize(xdgdatahome, rel_size);
-+                 search_path_size += DetermineDataFilePathSize(home_root, rel_size);
-+             }
-++            search_path_size += DetermineDataFilePathSize(SYSTEM_SEARCH_PATH, rel_size);
-+ #endif
-+         }
-+     }
-+@@ -3737,6 +3738,7 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
-+                 CopyDataFilePath(xdgdatahome, relative_location, rel_size, &cur_path_ptr);
-+                 CopyDataFilePath(home_root, relative_location, rel_size, &cur_path_ptr);
-+             }
-++            CopyDataFilePath(SYSTEM_SEARCH_PATH, relative_location, rel_size, &cur_path_ptr);
-+         }
-+ 
-+         // Remove the last path separator
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62870
+base-commit: 70de27bbb4758038e5b87f725d964eefda4898e1
