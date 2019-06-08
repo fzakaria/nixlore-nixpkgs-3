@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Feature/qt clang integration
-Date: Fri, 07 Jun 2019 21:31:48 +0000
-Message-ID: <61348.c500045761@nixpkgs.nixlore.dev>
-In-Reply-To: <61348@nixpkgs.nixlore.dev>
-References: <61348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chunkwm: init at 0.4.9
+Date: Sat, 08 Jun 2019 09:26:34 +0000
+Message-ID: <61376.merged.1559985994@nixpkgs.nixlore.dev>
+In-Reply-To: <61376@nixpkgs.nixlore.dev>
+References: <61376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#issuecomment-500045761
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61376
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot's timeout kicked in ;_; Can someone try to build this?
+Merged into master as c969ca3b994aead12cf854fa754fec977ad8e5d8.
