@@ -1,24 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boehm-gc: remove libatomic_ops, guile: 2.2.3 -> 2.2.4
-Date: Sat, 08 Jun 2019 02:52:52 +0000
-Message-ID: <62850.rc291792084@nixpkgs.nixlore.dev>
-In-Reply-To: <62850.patch.e44fd14f6983@nixpkgs.nixlore.dev>
-References: <62850@nixpkgs.nixlore.dev> <62850.patch.e44fd14f6983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avahi: add Python support
+Date: Sat, 08 Jun 2019 03:02:40 +0000
+Message-ID: <62851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62850#discussion_r291792084
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62851
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-> @@ -14,9 +14,6 @@ stdenv.mkDerivation rec {
->      sha256 = "1798rp3mcfkgs38ynkbg2p47bq59pisrc6mn0l20pb5iczf0ssj3";
->    };
->  
-> -  buildInputs = [ libatomic_ops ];
+Adds support for the avahi Python library. It can be used as `python2Packages.avahi` or `python3Packages.avahi`.
 
-Could you verify this works on 32-bit arm? I recall having to add it for static nix compilation, but maybe that was just because boost thought it needed it:
+I tested that the module could be imported.
 
-https://github.com/NixOS/nixpkgs/pull/56281/commits/f1a5fb8051940d73f56eb5984a00705d83c4042d
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62851
+base-commit: db50ff636745076e4f1086481935eafb61825428
