@@ -1,40 +1,35 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sshd: fixes validation for cross-compilation
-Date: Sat, 08 Jun 2019 05:18:31 +0000
-Message-ID: <62853.patch.861bbbcb3c40@nixpkgs.nixlore.dev>
-In-Reply-To: <62853@nixpkgs.nixlore.dev>
-References: <62853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jack: option to adjust dmix buffering
+Date: Sat, 08 Jun 2019 06:21:45 +0000
+Message-ID: <62854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62853/commits/861bbbcb3c406f4a5a7131e48f2621431514c91e
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62854
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/62853
----
- nixos/modules/services/networking/ssh/sshd.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 89f56a726f46..0f9d2420903b 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -4,7 +4,15 @@ with lib;
- 
- let
- 
--  sshconf = pkgs.runCommand "sshd.conf-validated" { nativeBuildInputs = [ cfgc.package ]; } ''
-+  # The splicing information needed for nativeBuildInputs isn't available
-+  # on the derivations likely to be used as `cfgc.package`.
-+  # This middle-ground solution ensures *an* sshd can do their basic validation
-+  # on the configuration.
-+  validationPackage = if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform
-+    then [ cfgc.package ]
-+    else [ pkgs.buildPackages.openssh ];
-+
-+  sshconf = pkgs.runCommand "sshd.conf-validated" { nativeBuildInputs = [ validationPackage ]; } ''
-     cat >$out <<EOL
-     ${cfg.extraConfig}
-     EOL
+cc @Infinisil
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62854
+base-commit: bfa0e4345e6b08024b7235850e51c3e34f8922cd
