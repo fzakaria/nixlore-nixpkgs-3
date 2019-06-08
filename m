@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zsh: move zsh setopt
-Date: Sat, 08 Jun 2019 18:22:14 +0000
-Message-ID: <58012.rc291815309@nixpkgs.nixlore.dev>
-In-Reply-To: <58012.patch.82ad143a5123@nixpkgs.nixlore.dev>
-References: <58012@nixpkgs.nixlore.dev> <58012.patch.82ad143a5123@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2019 18:53:33 +0000
+Message-ID: <58012.rc291816163@nixpkgs.nixlore.dev>
+In-Reply-To: <58012.rc291815309@nixpkgs.nixlore.dev>
+References: <58012@nixpkgs.nixlore.dev> <58012.rc291815309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58012#discussion_r291815309
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58012#discussion_r291816163
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      The setopt declarations will be evaluated at the end of zshrc, so any code in interactiveShellInit,
 > +      loginShellInit and promptInit may break if it relies on those options being set.
 
-Instead of `loginShellInit` you can write `<xref linkend="opt-programs.zsh.loginShellInit" />` to link the option's docs here. This shold be done for `interactiveShellInit` and `promptInit` as well.
+Thanks, updated PR.
