@@ -1,55 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.matchpy: 0.4.6 -> 0.5.1, fix build
-Date: Sat, 08 Jun 2019 14:30:35 +0000
-Message-ID: <62863.patch.0d14c00b4a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <62863@nixpkgs.nixlore.dev>
-References: <62863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
+Date: Sat, 08 Jun 2019 14:31:41 +0000
+Message-ID: <62864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62863/commits/0d14c00b4a7bd824bc1272e16f3ad88927e935b8
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matchpy/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/matchpy/default.nix b/pkgs/development/python-modules/matchpy/default.nix
-index dcac40b873ca..a9f37b52c1b4 100644
---- a/pkgs/development/python-modules/matchpy/default.nix
-+++ b/pkgs/development/python-modules/matchpy/default.nix
-@@ -3,7 +3,7 @@
- , fetchPypi
- , hopcroftkarp
- , multiset
--, pytest
-+, pytest_3
- , pytestrunner
- , hypothesis
- , setuptools_scm
-@@ -12,16 +12,20 @@
- 
- buildPythonPackage rec {
-   pname = "matchpy";
--  version = "0.4.6";
-+  version = "0.5.1";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "eefa1e50a10e1255db61bc2522a6768ad0701f8854859f293ebaa442286faadd";
-+    sha256 = "1vvf1cd9kw5z1mzvypc9f030nd18lgvvjc8j56b1s9b7dyslli2r";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "hypothesis>=3.6,<4.0" "hypothesis"
-+  '';
-+
-   buildInputs = [ setuptools_scm pytestrunner ];
--  checkInputs = [ pytest hypothesis ];
-+  checkInputs = [ pytest_3 hypothesis ];
-   propagatedBuildInputs = [ hopcroftkarp multiset ];
- 
-   meta = with lib; {
+This PR introduces a package and a module for [matrix-appservice-irc](https://github.com/matrix-org/matrix-appservice-irc).
+
+Configuration files are generated from attribute sets (cf https://github.com/NixOS/rfcs/pull/42).
+
+###### Blockers
+
+- [x] ~~Removal of app service registration (to protect the AS' token)~~
+- [ ] Serialisation of the config attribute set which contains `mkOverride` values (https://github.com/NixOS/nixpkgs/pull/63589#discussion_r299780638)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62864
+base-commit: 4557b9f1f50aa813ae673fe6fcd30ca872968947
