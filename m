@@ -1,35 +1,36 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: update nixpkgs-mozilla rev
-Date: Sat, 08 Jun 2019 14:17:31 +0000
-Message-ID: <62862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: update nixpkgs-mozilla rev
+Date: Sat, 08 Jun 2019 14:17:32 +0000
+Message-ID: <62862.patch.4356b98d8582@nixpkgs.nixlore.dev>
+In-Reply-To: <62862@nixpkgs.nixlore.dev>
+References: <62862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62862/commits/4356b98d85829d6e6c1780008085c3412ed64384
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The previous one didn't work, returning a TOML parse error.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/rust.section.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62862
-base-commit: 635e3b1e6fd73e2dca50db9b0002be84bce68f14
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 14b36f55f52f..2d9338f2e89b 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -336,9 +336,9 @@ with import <nixpkgs> {};
+ let src = fetchFromGitHub {
+       owner = "mozilla";
+       repo = "nixpkgs-mozilla";
+-      # commit from: 2018-03-27
+-      rev = "2945b0b6b2fd19e7d23bac695afd65e320efcebe";
+-      sha256 = "034m1dryrzh2lmjvk3c0krgip652dql46w5yfwpvh7gavd3iypyw";
++      # commit from: 2019-05-15
++      rev = "9f35c4b09fd44a77227e79ff0c1b4b6a69dff533";
++      sha256 = "18h0nvh55b5an4gmlgfbvwbyqj91bklf1zymis6lbdh75571qaz0";
+    };
+ in
+ with import "${src.out}/rust-overlay.nix" pkgs pkgs;
