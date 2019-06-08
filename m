@@ -1,45 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exim: add patch for CVE-2019-10149
-Date: Sat, 08 Jun 2019 14:04:37 +0000
-Message-ID: <62861.patch.bce378d215b6@nixpkgs.nixlore.dev>
-In-Reply-To: <62861@nixpkgs.nixlore.dev>
-References: <62861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: update nixpkgs-mozilla rev
+Date: Sat, 08 Jun 2019 14:17:31 +0000
+Message-ID: <62862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62861/commits/bce378d215b6891b0c504867cee376274b021af6
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62862
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/exim/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-index 07623a80f243..f4bdb1c30538 100644
---- a/pkgs/servers/mail/exim/default.nix
-+++ b/pkgs/servers/mail/exim/default.nix
-@@ -1,4 +1,4 @@
--{ coreutils, db, fetchurl, openssl, pcre, perl, pkgconfig, stdenv
-+{ coreutils, db, fetchurl, openssl, pcre, perl, pkgconfig, stdenv, fetchpatch
- , enableLDAP ? false, openldap
- , enableMySQL ? false, mysql, zlib
- , enableAuthDovecot ? false, dovecot
-@@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
-     sha256 = "066ip7a5lqfn9rcr14j4nm0kqysw6mzvbbb0ip50lmfm0fqsqmzc";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-10149.patch";
-+      url = https://git.exim.org/exim.git/patch/d740d2111f189760593a303124ff6b9b1f83453d;
-+      stripLen = 1;
-+      includes = ["src/deliver.c"];
-+      sha256 = "0va872q2d3nizr001hfs1yaa4w5lffppk4hkim2ywcpq8ap5kxfk";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ coreutils db openssl perl pcre ]
-     ++ stdenv.lib.optional enableLDAP openldap
+The previous one didn't work, returning a TOML parse error.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62862
+base-commit: 635e3b1e6fd73e2dca50db9b0002be84bce68f14
