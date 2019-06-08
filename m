@@ -1,13 +1,13 @@
-From: "zopsicle" <zopsicle@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adrdox: init at v1.0.0
-Date: Sat, 08 Jun 2019 13:35:07 +0000
-Message-ID: <62739.rc291806862@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2019 13:35:50 +0000
+Message-ID: <62739.rc291806887@nixpkgs.nixlore.dev>
 In-Reply-To: <62739.rc291055293@nixpkgs.nixlore.dev>
 References: <62739@nixpkgs.nixlore.dev> <62739.rc291055293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62739#discussion_r291806862
-X-GitHub-Login: zopsicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62739#discussion_r291806887
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    mv doc2 $out/bin
 
-It seems not to create the directory, I tried that but it said that the directory did not yet exist.
+Ah I am probably wrong then
