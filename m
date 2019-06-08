@@ -1,36 +1,30 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "kvaster" <kvaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: update nixpkgs-mozilla rev
-Date: Sat, 08 Jun 2019 14:17:32 +0000
-Message-ID: <62862.patch.4356b98d8582@nixpkgs.nixlore.dev>
-In-Reply-To: <62862@nixpkgs.nixlore.dev>
-References: <62862@nixpkgs.nixlore.dev>
+Subject: Re: Cassandra: Argument list too long
+Date: Sat, 08 Jun 2019 14:22:25 +0000
+Message-ID: <62765.c500127917@nixpkgs.nixlore.dev>
+In-Reply-To: <62765@nixpkgs.nixlore.dev>
+References: <62765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62862/commits/4356b98d85829d6e6c1780008085c3412ed64384
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62765#issuecomment-500127917
+X-GitHub-Login: kvaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous one didn't work, returning a TOML parse error.
----
- doc/languages-frameworks/rust.section.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm newbie to nixos - getting to it right now.
+I'm getting error:
+```
+/nix/store/yfzm8n98rya154alaid27c3f4mdljbzh-cassandra-3.11.3/bin/cassandra: line 5: /nix/store/yfzm8n98rya154alaid27c3f4mdljbzh-cassandra-3.11.3/bin/cassandra: Argument list too long
+```
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 14b36f55f52f..2d9338f2e89b 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -336,9 +336,9 @@ with import <nixpkgs> {};
- let src = fetchFromGitHub {
-       owner = "mozilla";
-       repo = "nixpkgs-mozilla";
--      # commit from: 2018-03-27
--      rev = "2945b0b6b2fd19e7d23bac695afd65e320efcebe";
--      sha256 = "034m1dryrzh2lmjvk3c0krgip652dql46w5yfwpvh7gavd3iypyw";
-+      # commit from: 2019-05-15
-+      rev = "9f35c4b09fd44a77227e79ff0c1b4b6a69dff533";
-+      sha256 = "18h0nvh55b5an4gmlgfbvwbyqj91bklf1zymis6lbdh75571qaz0";
-    };
- in
- with import "${src.out}/rust-overlay.nix" pkgs pkgs;
+And content of this file:
+```
+#! /nix/store/x0mlaj4z4ciycaycfwc36l1932mwywfj-bash-4.4-p23/bin/bash -e
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:}'/nix/store/jhah1057vq9d6j6jqzq0yhhlc6fybdj6-gcc-7.4.0-lib/lib'
+export PATH='/nix/store/x0mlaj4z4ciycaycfwc36l1932mwywfj-bash-4.4-p23/bin:/nix/store/f0arr116wr3nd50isay5rfk1dfywaxl8-getopt-1.1.6/bin:/nix/store/3p2qamd2c4gh6icx9mvx3yy9mrqgqljn-gawk-4.2.1/bin:/nix/store/c297h7c49pbqklw8l3cr5n52lbydv5xq-which-2.21/bin:/nix/store/76w4dc60kql8v8bvmfxq41j7vyl9qhia-openjdk-8u212-ga-jre/bin:/nix/store/lv1ba8dhrlz9nx61ad5ki2bc76gxwjyi-procps-3.3.15/bin'${PATH:+':'}$PATH
+export JAVA_HOME='/nix/store/76w4dc60kql8v8bvmfxq41j7vyl9qhia-openjdk-8u212-ga-jre'
+exec "/nix/store/yfzm8n98rya154alaid27c3f4mdljbzh-cassandra-3.11.3/bin/cassandra"  "${extraFlagsArray[@]}" "$@"
+```
+
+It seems that argument is too long cause script is calling itself - deep recursion.
