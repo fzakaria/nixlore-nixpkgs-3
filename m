@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sacad: init at 2.0.6
-Date: Tue, 21 May 2019 00:39:03 +0000
-Message-ID: <34458.c494197312@nixpkgs.nixlore.dev>
-In-Reply-To: <34458@nixpkgs.nixlore.dev>
-References: <34458@nixpkgs.nixlore.dev>
+Subject: Re: chromium + enableWideVine segfaults
+Date: Sat, 08 Jun 2019 12:08:29 +0000
+Message-ID: <34123.c500119320@nixpkgs.nixlore.dev>
+In-Reply-To: <34123@nixpkgs.nixlore.dev>
+References: <34123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34458#issuecomment-494197312
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34123#issuecomment-500119320
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ayyjayess any interest in continuing with this PR?
+Any update on this?
