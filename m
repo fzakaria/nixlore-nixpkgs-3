@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bjoern: 2.2.3 -> 3.0.1
-Date: Sat, 08 Jun 2019 00:18:53 +0000
-Message-ID: <62840.c500075803@nixpkgs.nixlore.dev>
-In-Reply-To: <62840@nixpkgs.nixlore.dev>
-References: <62840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jgmenu: 1.1 -> 3.0
+Date: Sat, 08 Jun 2019 00:26:43 +0000
+Message-ID: <62821.c500076719@nixpkgs.nixlore.dev>
+In-Reply-To: <62821@nixpkgs.nixlore.dev>
+References: <62821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62840#issuecomment-500075803
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62821#issuecomment-500076719
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @risicle!
+> `./result/bin/jgmenu_run` fails for me with `./result/bin/jgmenu_run: line 73: exec: jgmenu: not found`.
+
+It expects to find `jgmenu` in `PATH`. It should work when the package is installed.
