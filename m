@@ -1,85 +1,52 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 86/92] pulseaudio: fix build and eval
-Date: Sun, 09 Jun 2019 10:32:08 +0000
-Message-ID: <62889.patch.3fb275d16648@nixpkgs.nixlore.dev>
+Subject: [PATCH 87/92] python3.pkgs.asyncssh: 1.16.1 -> 1.17.0
+Date: Sun, 09 Jun 2019 10:32:09 +0000
+Message-ID: <62889.patch.3df5b67ae434@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/3fb275d1664899cf3ba19b74f73f0c27407b521b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/3df5b67ae4348b22318f92bdb7d00cb5655495d8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ronf/asyncssh/blob/master/docs/changes.rst#release-1170-31-may-2019
 ---
- pkgs/servers/pulseaudio/default.nix | 42 +++++++++++------------------
- 1 file changed, 15 insertions(+), 27 deletions(-)
+ pkgs/development/python-modules/asyncssh/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index 66db4f32eea8..13b5d4c3c9f0 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -4,7 +4,6 @@
- , avahi, libjack2, libasyncns, lirc, dbus
- , sbc, bluez5, udev, openssl, fftwFloat
- , speexdsp, systemd, webrtc-audio-processing
--, fetchpatch
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index 5320d5be1087..a078a4207163 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -5,12 +5,12 @@
  
- , x11Support ? false
+ buildPythonPackage rec {
+   pname = "asyncssh";
+-  version = "1.16.1";
++  version = "1.17.0";
+   disabled = pythonOlder "3.4";
  
-@@ -60,19 +59,21 @@ stdenv.mkDerivation rec {
-       ++ lib.optionals bluetoothSupport [ bluez5 sbc ]
-       ++ lib.optional remoteControlSupport lirc
-       ++ lib.optional zeroconfSupport  avahi
--    );
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0qia1ay2dhwps5sfh0hif7mrv7yxvykxs9l7cmfp4m6hmqnn3r5r";
++    sha256 = "1qrpkdyl77956qg6g7g66bbd6bfvb2nwi2sjy3v3li8m3irx8d7d";
+   };
+ 
+   patches = [
+@@ -21,13 +21,6 @@ buildPythonPackage rec {
+     # However that broke the test on NixOS, failing with
+     # "Operation not permitted"
+     ./fix-sftp-chmod-test-nixos.patch
 -
--    patches = [
--      # The following two patches fix alsalib headers move, remove after the next release
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/993d3fd89e5611997f1e165bf03edefb0204b0a4.patch";
--        sha256 = "17icnf8026947j1dqw4k16f91vy6zyg7q41zv2j6pxh9fncb1s71";
--      })
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/b89d33bb182c42db5ad3987b0e91b7bf62f421e8.patch";
--        sha256 = "0jccpc0dgkb0v4xrkyca2pm2k4i6pvahs9bq4hbg34173p23g5nb";
--      })
--    ];
-+  );
-+
-+  patches = [
-+    # The following two patches fix alsalib headers move, remove after the next release
-+    (fetchpatch {
-+      name = "alsa-asoundlib-include.patch";
-+      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/993d3fd89e5611997f1e165bf03edefb0204b0a4.patch";
-+      sha256 = "17icnf8026947j1dqw4k16f91vy6zyg7q41zv2j6pxh9fncb1s71";
-+    })
-+    (fetchpatch {
-+      name = "alsa-use-case-include.patch";
-+      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/b89d33bb182c42db5ad3987b0e91b7bf62f421e8.patch";
-+      sha256 = "0jccpc0dgkb0v4xrkyca2pm2k4i6pvahs9bq4hbg34173p23g5nb";
-+    })
-+  ];
- 
-   preConfigure = ''
-     # Performs and autoreconf
-@@ -130,19 +131,6 @@ stdenv.mkDerivation rec {
-      --prefix GIO_EXTRA_MODULES : "${lib.getLib gnome3.dconf}/lib/gio/modules"
-   '';
- 
--  patches = [
+-    # Restore libnacl support for curve25519/ed25519 as a fallback for PyCA
+-    # Fixes https://github.com/ronf/asyncssh/issues/206 with older openssl
 -    (fetchpatch {
--      name = "alsa-asoundlib-include.patch";
--      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/993d3fd89e5611997f1e165bf03edefb0204b0a4.patch";
--      sha256 = "17icnf8026947j1dqw4k16f91vy6zyg7q41zv2j6pxh9fncb1s71";
+-      url = "https://github.com/ronf/asyncssh/commit/1dee113bb3e4a6888de562b0413e9abd6a0f0f04.patch";
+-      sha256 = "04bckdj7i6xk24lizkn3a8cj375pkz7yc57fc0vk222c6jzwzaml";
 -    })
--    (fetchpatch {
--      name = "alsa-use-case-include.patch";
--      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/b89d33bb182c42db5ad3987b0e91b7bf62f421e8.patch";
--      sha256 = "0jccpc0dgkb0v4xrkyca2pm2k4i6pvahs9bq4hbg34173p23g5nb";
--    })
--  ];
--
-   meta = {
-     description = "Sound server for POSIX and Win32 systems";
-     homepage    = http://www.pulseaudio.org/;
+   ];
+ 
+   propagatedBuildInputs = [
