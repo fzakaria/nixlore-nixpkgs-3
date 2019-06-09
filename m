@@ -1,25 +1,27 @@
 From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
-Date: Sun, 09 Jun 2019 18:28:23 +0000
-Message-ID: <62899.rc291845427@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2019 18:28:50 +0000
+Message-ID: <62899.rc291845443@nixpkgs.nixlore.dev>
 In-Reply-To: <62899@nixpkgs.nixlore.dev>
 References: <62899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r291845427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r291845443
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/generate-node-packages.sh b/pkgs/development/compilers/elm/packages/generate-node-packages.sh
-> @@ -0,0 +1,7 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p nodePackages.node2nix
+> diff --git a/pkgs/development/compilers/elm/packages/README.md b/pkgs/development/compilers/elm/packages/README.md
+> @@ -0,0 +1,25 @@
+> [...]
+> +Some node packages might use [binwrap](https://github.com/avh4/binwrap) typically for installing
+> +[elmi-to-json](https://github.com/stoeffel/elmi-to-json). Binwrap is not compatible with nix.
+> +To overcome issues with those packages apply [patch-binwrap.nix](patch-binwrap.nix) which essentially does 2 things.
 > +
-> +set -eu -o pipefail
+> +1. It replaces binwrap scripts with noop shell scripts
+> +2. It uses nix for installing the binaries to expected location in `node_modeules`
 > +
-> +rm -f node-env.nix
-> +node2nix --nodejs-10 -i node-packages.json -o node-packages.nix -c node-composition.nix
+> +Example usage be found in `elm/default.nix`.
 
-similar to https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/generate.sh
+please review my ~english~ czenglish
