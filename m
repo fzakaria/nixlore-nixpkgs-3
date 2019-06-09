@@ -1,31 +1,34 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-networkd: Only generate [Match] if present
-Date: Sun, 09 Jun 2019 17:14:01 +0000
-Message-ID: <62902.patch.8e489018d334@nixpkgs.nixlore.dev>
-In-Reply-To: <62902@nixpkgs.nixlore.dev>
-References: <62902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.insert-ordered-containers: fix build
+Date: Sun, 09 Jun 2019 17:22:38 +0000
+Message-ID: <62903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62902/commits/8e489018d334c5825736161655ca533880c59403
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62903
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fix build package haskellPackages.insert-ordered-containers
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 63a6f7fbe099..882db9130ea8 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -669,7 +669,7 @@ let
-     };
-   };
- 
--  commonMatchText = def: ''
-+  commonMatchText = def: optionalString (def.matchConfig != {}) ''
-     [Match]
-     ${attrsToSection def.matchConfig}
-   '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62903
+base-commit: 98e3b90b6c8f400ae5438ef868eb992a64b75ce5
