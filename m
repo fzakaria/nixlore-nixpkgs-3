@@ -1,37 +1,39 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_7: skip failing X86 test cases on armv7l fixes #57472
-Date: Sun, 09 Jun 2019 13:38:22 +0000
-Message-ID: <62894.patch.744ab4254cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <62894@nixpkgs.nixlore.dev>
-References: <62894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "alsaLib: 1.1.8 -> 1.1.9"
+Date: Sun, 09 Jun 2019 13:47:38 +0000
+Message-ID: <62895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62894/commits/744ab4254cc74fe617193910eb9bad5e4ceca898
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62895
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/7/llvm.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index 34f8a5478d1b..7fdd6aa44ee1 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -89,6 +89,14 @@ in stdenv.mkDerivation (rec {
-     substituteInPlace unittests/Support/CMakeLists.txt \
-       --replace "add_subdirectory(DynamicLibrary)" ""
-     rm unittests/Support/DynamicLibrary/DynamicLibraryTest.cpp
-+  '' + optionalString stdenv.hostPlatform.isAarch32 ''
-+    # skip failing X86 test cases on armv7l
-+    rm test/DebugInfo/X86/debug_addr.ll
-+    rm test/tools/llvm-dwarfdump/X86/debug_addr.s
-+    rm test/tools/llvm-dwarfdump/X86/debug_addr_address_size_mismatch.s
-+    rm test/tools/llvm-dwarfdump/X86/debug_addr_dwarf4.s
-+    rm test/tools/llvm-dwarfdump/X86/debug_addr_unsupported_version.s
-+    rm test/tools/llvm-dwarfdump/X86/debug_addr_version_mismatch.s
-   '' + ''
-     patchShebangs test/BugPoint/compile-custom.ll.py
-   '';
+###### Motivation for this change
+
+This reverts commit 2a5923aa2e37d3e3cc4979879ce466942498f139.
+
+Breaks sound, at least for some people.
+https://discourse.nixos.org/t/no-sound-on-unstable/3130
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62895
+base-commit: 7bf37e1f8bc9c810f15ec2ef0d4c977533015681
