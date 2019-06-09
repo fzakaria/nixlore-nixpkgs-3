@@ -1,15 +1,17 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Azure version of NixOS blob
-Date: Sun, 09 Jun 2019 02:46:29 +0000
-Message-ID: <36262.c500180280@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2019 13:01:07 +0000
+Message-ID: <36262.c500210230@nixpkgs.nixlore.dev>
 In-Reply-To: <36262@nixpkgs.nixlore.dev>
 References: <36262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-500180280
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-500210230
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-howdy, I'm happy to help out with maintenance as Microsoft provide me with $13k/year of Azure hosting as part their community MVP program. I've sent in https://github.com/NixOS/nixos-homepage/pull/282 which corrects the `az` cli instructions. This pull-request replaces https://github.com/NixOS/nixos-homepage/pull/226.
+@ghuntley hey.. that's cool.. but iirc, we still need to address this https://github.com/Azure/WALinuxAgent/pull/135 issue right?
+
+I haven't test your above PR to create simple NixOS server though...
