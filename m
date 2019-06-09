@@ -1,15 +1,15 @@
 From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperfine: 1.4.0 -> 1.6.0
-Date: Sun, 09 Jun 2019 09:36:13 +0000
-Message-ID: <62883.merged.1560072973@nixpkgs.nixlore.dev>
-In-Reply-To: <62883@nixpkgs.nixlore.dev>
-References: <62883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.14.1 -> 0.14.2
+Date: Sun, 09 Jun 2019 09:38:52 +0000
+Message-ID: <62886.merged.1560073132@nixpkgs.nixlore.dev>
+In-Reply-To: <62886@nixpkgs.nixlore.dev>
+References: <62886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62886
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc14332f8cd24026a93a23fd3691997537a8ffe4.
+Merged into master as f1c31bdd62b3d1277d603d0b801040855f4711e0.
