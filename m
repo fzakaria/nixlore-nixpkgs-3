@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 8.2.1 -> 8.3
-Date: Sun, 09 Jun 2019 12:59:35 +0000
-Message-ID: <61545.c500210129@nixpkgs.nixlore.dev>
-In-Reply-To: <61545@nixpkgs.nixlore.dev>
-References: <61545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaLib: 1.1.8 -> 1.1.9
+Date: Sun, 09 Jun 2019 13:22:59 +0000
+Message-ID: <61269.c500211927@nixpkgs.nixlore.dev>
+In-Reply-To: <61269@nixpkgs.nixlore.dev>
+References: <61269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61545#issuecomment-500210129
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61269#issuecomment-500211927
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm hoping this fixes #51293
+This commit broke the sound on both of my nixos machines. pulse will no longer recognize any output devices, instead it only lists "Dummy Output".
 
-Darwin seems [worsened](https://hydra.nixos.org/job/nixpkgs/trunk/gdb.x86_64-darwin), actually, blocking nixpkgs-unstable channel ATM:
-> darwin-nat.c:39:10: fatal error: 'bfd/mach-o.h' file not found
+Since alsa-lib has no listed maintainer, CC @MarcWeber @fps @AndersonTorres. Any idea how to debug this?
