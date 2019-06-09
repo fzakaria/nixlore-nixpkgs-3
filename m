@@ -1,50 +1,41 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/92] pulseaudio: fix alsa due to alsaLib headers move
-Date: Sun, 09 Jun 2019 10:31:51 +0000
-Message-ID: <62889.patch.b4fa23991b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/92] harfbuzz: 2.5.0 -> 2.5.1
+Date: Sun, 09 Jun 2019 10:31:52 +0000
+Message-ID: <62889.patch.137a63f9f63c@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/b4fa23991b46310979d667e1253eed2544f18f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/137a63f9f63cb95473b1e67b04fd73c634bfb14d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pulseaudio alsa module would fail to load due to missing symbols.
+https://github.com/harfbuzz/harfbuzz/releases/tag/2.5.1
 ---
- pkgs/servers/pulseaudio/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index a913643df081..0b3d9eb53ad7 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -4,6 +4,7 @@
- , avahi, libjack2, libasyncns, lirc, dbus
- , sbc, bluez5, udev, openssl, fftwFloat
- , speexdsp, systemd, webrtc-audio-processing
-+, fetchpatch
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 7ec74d8974e4..a405633c1b8d 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -8,7 +8,7 @@
+ }:
  
- , x11Support ? false
+ let
+-  version = "2.5.0";
++  version = "2.5.1";
+   inherit (stdenv.lib) optional optionals optionalString;
+ in
  
-@@ -61,6 +62,18 @@ stdenv.mkDerivation rec {
-       ++ lib.optional zeroconfSupport  avahi
-     );
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
  
-+    patches = [
-+      # The following two patches fix alsalib headers move, remove after the next release
-+      (fetchpatch {
-+        url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/993d3fd89e5611997f1e165bf03edefb0204b0a4.patch";
-+        sha256 = "17icnf8026947j1dqw4k16f91vy6zyg7q41zv2j6pxh9fncb1s71";
-+      })
-+      (fetchpatch {
-+        url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/b89d33bb182c42db5ad3987b0e91b7bf62f421e8.patch";
-+        sha256 = "0jccpc0dgkb0v4xrkyca2pm2k4i6pvahs9bq4hbg34173p23g5nb";
-+      })
-+    ];
-+
-   preConfigure = ''
-     # Performs and autoreconf
-     export NOCONFIGURE="yes"
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.xz";
+-    sha256 = "1vqnqkzz7ws29g5djf31jj6a9dbid8a27a8y4balmy5lipwp774m";
++    sha256 = "17kiyq23g7bnjvyn2yg4gyr7i7qjam65n20whsrplpxxk9bk8j3d";
+   };
+ 
+   postPatch = ''
