@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: add nocaps option that turns Caps Lock into Control
-Date: Sun, 09 Jun 2019 07:42:33 +0000
-Message-ID: <61858.merged.1560066153@nixpkgs.nixlore.dev>
-In-Reply-To: <61858@nixpkgs.nixlore.dev>
-References: <61858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.12.4-P1 -> 9.14.2
+Date: Sun, 09 Jun 2019 07:56:06 +0000
+Message-ID: <61619.c500193303@nixpkgs.nixlore.dev>
+In-Reply-To: <61619@nixpkgs.nixlore.dev>
+References: <61619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61858
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61619#issuecomment-500193303
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d2bd93da80ea943c49a76f96448ba6d6a85d936.
+This is in nixos-unstable now.  The darwin problem from this PR was trivial to fix in #62882, but [the test](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.bind.x86_64-linux) is broken, most likely due to this PR as well.  Any idea what's wrong?
