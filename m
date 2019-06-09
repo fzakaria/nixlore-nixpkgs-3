@@ -1,17 +1,27 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager: Error opening Spice console, SpiceClientGtk missing
-Date: Sun, 09 Jun 2019 22:31:38 +0000
-Message-ID: <62647.c500250784@nixpkgs.nixlore.dev>
-In-Reply-To: <62647@nixpkgs.nixlore.dev>
-References: <62647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strategies: init at 0.2.3
+Date: Sun, 09 Jun 2019 22:37:11 +0000
+Message-ID: <62627.rc291853097@nixpkgs.nixlore.dev>
+In-Reply-To: <62627.rc289979981@nixpkgs.nixlore.dev>
+References: <62627@nixpkgs.nixlore.dev> <62627.rc289979981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62647#issuecomment-500250784
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62627#discussion_r291853097
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem on NixOS master and reverting https://github.com/NixOS/nixpkgs/commit/b6ddecf2b2f4816b8d1d3a83495fca57422b5971 fixes it.
+> diff --git a/pkgs/development/python-modules/strategies/default.nix b/pkgs/development/python-modules/strategies/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "02i4ydrs9k61p8iv2vl2akks8p9gc88rw8031wlwb1zqsyjmb328";
+> +  };
+> +
+> +  propagatedBuildInputs = [ multipledispatch toolz ];
+> +  checkInputs = [ pytest ];
+> +
+> +  meta = {
 
-Still seeing this on master 4ef13060f40b3aabc6aa250335fbbfdfc26c5a8b after a reboot.
+It's just a syntactical difference and a lot of packages skip the `with stdenv.lib` part. Resolving this for now as it's just a question of style.
