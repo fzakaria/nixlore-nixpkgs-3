@@ -1,31 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mplus-outline-fonts: update homepage
-Date: Sun, 09 Jun 2019 05:00:23 +0000
-Message-ID: <62878.patch.699d75198d57@nixpkgs.nixlore.dev>
-In-Reply-To: <62878@nixpkgs.nixlore.dev>
-References: <62878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxel: 0.8.3 -> 0.9.0
+Date: Sun, 09 Jun 2019 06:11:28 +0000
+Message-ID: <62807.merged.1560060688@nixpkgs.nixlore.dev>
+In-Reply-To: <62807@nixpkgs.nixlore.dev>
+References: <62807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62878/commits/699d75198d5726582445cb003a301e607228472e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62807
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/mplus-outline-fonts/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/data/fonts/mplus-outline-fonts/default.nix b/pkgs/data/fonts/mplus-outline-fonts/default.nix
-index b13a4826975b..03bc8a0db4da 100644
---- a/pkgs/data/fonts/mplus-outline-fonts/default.nix
-+++ b/pkgs/data/fonts/mplus-outline-fonts/default.nix
-@@ -17,7 +17,7 @@ in fetchzip rec {
- 
-   meta = with lib; {
-     description = "M+ Outline Fonts";
--    homepage = http://mplus-fonts.sourceforge.jp/mplus-outline-fonts/index-en.html;
-+    homepage = "https://mplus-fonts.osdn.jp/about-en.html";
-     license = licenses.mit;
-     maintainers = with maintainers; [ henrytill ];
-     platforms = platforms.all;
+Merged into master as b8bf4e406be5626e9c5daaf1832045c09070ab6a.
