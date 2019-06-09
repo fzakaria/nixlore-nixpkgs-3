@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-quick-stats: init at 2.0.8
-Date: Sun, 09 Jun 2019 12:37:56 +0000
-Message-ID: <62440.r247399927@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2019 13:09:33 +0000
+Message-ID: <62440.merged.1560085773@nixpkgs.nixlore.dev>
 In-Reply-To: <62440@nixpkgs.nixlore.dev>
 References: <62440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62440#pullrequestreview-247399927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62440
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as fa9e51d8b6e4b6dd1aede635eab4eb5824e36645.
