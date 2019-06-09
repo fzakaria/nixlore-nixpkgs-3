@@ -1,15 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: add bundled libraries to LD_LIBRARY_PATH
-Date: Sat, 08 Jun 2019 16:02:42 +0000
-Message-ID: <61668.merged.1560009762@nixpkgs.nixlore.dev>
-In-Reply-To: <61668@nixpkgs.nixlore.dev>
-References: <61668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ansible: 2.7.6 -> 2.8.0
+Date: Sun, 09 Jun 2019 02:07:44 +0000
+Message-ID: <61664.c500178902@nixpkgs.nixlore.dev>
+In-Reply-To: <61664@nixpkgs.nixlore.dev>
+References: <61664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61668
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61664#issuecomment-500178902
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70de27bbb4758038e5b87f725d964eefda4898e1.
+I took the liberty to bump it to `2.8.1`, I hope you don't mind
+@GrahamcOfBorg build ansible_2_6 ansible_2_7 ansible
