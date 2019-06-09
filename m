@@ -1,36 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.neuron: fix for darwin
-Date: Sun, 09 Jun 2019 00:32:59 +0000
-Message-ID: <62875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.neuron: fix for darwin
+Date: Sun, 09 Jun 2019 00:33:00 +0000
+Message-ID: <62875.patch.709225308334@nixpkgs.nixlore.dev>
+In-Reply-To: <62875@nixpkgs.nixlore.dev>
+References: <62875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62875/commits/70922530833496b4153ef2975771a82a09f66a6a
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build on darwin by un-compensating for some of the darwin quirks the neuron source is expecting but we don't have.
-
-Also disable for non-x86 as the source claims `#error "This code has only been tested on x86 and powerpc platforms."`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+un-compensate for some of the darwin quirks the neuron
+source is expecting
 ---
+ pkgs/applications/science/biology/neuron/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62875
-base-commit: aea4b4a030d23de777545485ae172e086bd07923
+diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
+index 35710fd1fe1f..1dc0688d5e97 100644
+--- a/pkgs/applications/science/biology/neuron/default.nix
++++ b/pkgs/applications/science/biology/neuron/default.nix
+@@ -33,6 +33,12 @@ stdenv.mkDerivation rec {
+       --replace 'float abs(float arg);' "" \
+       --replace 'short abs(short arg);' "" \
+       --replace 'long abs(long arg);' ""
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    # we are darwin, but we don't have all the quirks the source wants to compensate for
++    substituteInPlace src/nrnpython/setup.py.in --replace 'readline="edit"' 'readline="readline"'
++    for f in src/nrnpython/*.[ch] ; do
++      substituteInPlace $f --replace "<Python/Python.h>" "<Python.h>"
++    done
+   '';
+ 
+   enableParallelBuilding = true;
