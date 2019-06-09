@@ -1,42 +1,66 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "steve-chavez" <stevechavezast@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pg-safeupdate: init at 1.2
-Date: Sun, 09 Jun 2019 19:39:05 +0000
-Message-ID: <62907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg-safeupdate: init at 1.2
+Date: Sun, 09 Jun 2019 19:39:06 +0000
+Message-ID: <62907.patch.fe128611a5a2@nixpkgs.nixlore.dev>
+In-Reply-To: <62907@nixpkgs.nixlore.dev>
+References: <62907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62907/commits/fe128611a5a2a8d90f0ffd67efa43410bbb17856
 X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[pg-safeupdate](https://github.com/eradman/pg-safeupdate) is a simple extension to PostgreSQL that raises an error if UPDATE and DELETE are executed without specifying conditions.
-
-To test this works you can do:
-```sql
-load 'safeupdate';
-create temp table items( id int );
-delete from items;
--- ERROR:  21000: DELETE requires a WHERE clause
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+safeupdate is a simple extension to PostgreSQL that raises an error if
+UPDATE and DELETE are executed without specifying conditions.
 ---
+ .../sql/postgresql/ext/pg_safeupdate.nix      | 27 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62907
-base-commit: f6fc49d0bfd177d84d64c15bada936a64e724de0
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
+new file mode 100644
+index 000000000000..b835141e2ca7
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "pg-safeupdate";
++  version = "1.2";
++
++  buildInputs = [ postgresql ];
++
++  src = fetchFromGitHub {
++    owner  = "eradman";
++    repo   = pname;
++    rev    = version;
++    sha256 = "010m57jcv5v8pyfm1cqs3a306y750lvnvla9m5d98v5vdx3349jg";
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin # for buildEnv, see https://github.com/NixOS/nixpkgs/issues/22653
++    install -D safeupdate.so -t $out/lib
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A simple extension to PostgreSQL that requires criteria for UPDATE and DELETE";
++    homepage    = "https://github.com/eradman/pg-safeupdate";
++    platforms   = postgresql.meta.platforms;
++    license     = licenses.postgresql;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index f3d2ac68884d..de8f3c257197 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -44,4 +44,6 @@ self: super: {
+     pgrouting = super.callPackage ./ext/pgrouting.nix { };
+ 
+     pg_partman = super.callPackage ./ext/pg_partman.nix { };
++
++    pg_safeupdate = super.callPackage ./ext/pg_safeupdate.nix { };
+ }
