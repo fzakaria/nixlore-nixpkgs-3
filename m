@@ -1,39 +1,40 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-bt: unstable-2019-05-26 -> 1.0
-Date: Sun, 09 Jun 2019 21:20:53 +0000
-Message-ID: <62910.patch.6b8db6414520@nixpkgs.nixlore.dev>
-In-Reply-To: <62910@nixpkgs.nixlore.dev>
-References: <62910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 2019-02-24 -> 2019-07-04
+Date: Sun, 09 Jun 2019 21:23:04 +0000
+Message-ID: <62911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62910/commits/6b8db6414520c71d832b4bb4b5a7b57e4846ac91
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62911
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/synapse-bt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/p2p/synapse-bt/default.nix b/pkgs/applications/networking/p2p/synapse-bt/default.nix
-index 6e37a87dc9f1..f3c7f8ccf18a 100644
---- a/pkgs/applications/networking/p2p/synapse-bt/default.nix
-+++ b/pkgs/applications/networking/p2p/synapse-bt/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "synapse-bt";
--  version = "unstable-2019-05-26";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Luminarys";
-     repo = "synapse";
--    rev = "4a6e6c33b4c36eca89d216906d615797ba9a519e";
--    sha256 = "0110y3lkzfhgvmdg6q71jyp5q9jjp2bzdb6cwnkp8c734c2k1gfw";
-+    rev = version;
-+    sha256 = "01npv3zwia5d534zdwisd9xfng507adv4qkljf8z0zm0khqqn71a";
-   };
- 
-   cargoSha256 = "0m4jigz6la3mf4yq217849ilcncb7d97mqyw2qicff4rbscdgf6h";
+Bump to the latest revision of `mautrix-whatsapp` to regain
+compatibility with matrix-synapse 0.99.5.
+
+Please note that it was necessary to alter some of the sources in
+`deps.nix`, please read the comment at the top of the file for further
+information.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62911
+base-commit: def7d562e01430ab48f4ab84a6363bfdbe6e584a
