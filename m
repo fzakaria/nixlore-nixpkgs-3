@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs packages update: 2019-06-06
-Date: Sun, 09 Jun 2019 21:56:11 +0000
-Message-ID: <62784.merged.1560117371@nixpkgs.nixlore.dev>
-In-Reply-To: <62784@nixpkgs.nixlore.dev>
-References: <62784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orc: disable tests on armv7l
+Date: Sun, 09 Jun 2019 21:56:18 +0000
+Message-ID: <62896.r247416636@nixpkgs.nixlore.dev>
+In-Reply-To: <62896@nixpkgs.nixlore.dev>
+References: <62896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62784
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62896#pullrequestreview-247416636
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a592a9053de107895892d4bdf7cdd166ea83008c.
+Approved.
+
+I've had this in an overlay for a long time.
+
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
