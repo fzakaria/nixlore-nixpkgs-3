@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.12.4-P1 -> 9.14.2
-Date: Sun, 09 Jun 2019 07:56:06 +0000
-Message-ID: <61619.c500193303@nixpkgs.nixlore.dev>
-In-Reply-To: <61619@nixpkgs.nixlore.dev>
-References: <61619@nixpkgs.nixlore.dev>
+Subject: Re: Kernel crash after launch nixosTests
+Date: Sun, 09 Jun 2019 07:59:15 +0000
+Message-ID: <61909.c500193484@nixpkgs.nixlore.dev>
+In-Reply-To: <61909@nixpkgs.nixlore.dev>
+References: <61909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61619#issuecomment-500193303
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61909#issuecomment-500193484
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in nixos-unstable now.  The darwin problem from this PR was trivial to fix in #62882, but [the test](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.bind.x86_64-linux) is broken, most likely due to this PR as well.  Any idea what's wrong?
+This patch merged in linux kernel 5.1.8 - https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/mm/compaction.c?h=v5.1.8&id=6b036c707d5b4476b6be9213fc5253c28324589d
+https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.1.8
