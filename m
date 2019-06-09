@@ -1,52 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/92]_mesa:_don=E2=80=99t_use_valgrind-light_on_aarch32?=
-Date: Sun, 09 Jun 2019 10:30:48 +0000
-Message-ID: <62889.patch.476c580605c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/92] busybox: only use stdenv.cc.libc.static when it exists
+Date: Sun, 09 Jun 2019 10:30:49 +0000
+Message-ID: <62889.patch.dbd1a4481fca@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/476c580605c071cbadbd8715984b7da08f58d303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/dbd1a4481fca373b4a13d052c7c45075d8d5f143
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-valgrind-light doesn’t appear to work correctly on aarch32. It’s also
-not a required dependency on mesa, so in the future we may be able to
-disable it for other platforms
+causes on evaluation error on macOS otherwise
 ---
- pkgs/development/libraries/mesa/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/busybox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 05c5116a01d5..79947ae2f15f 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -2,7 +2,7 @@
- , pkgconfig, intltool, autoreconfHook
- , file, expat, libdrm, xorg, wayland, wayland-protocols, openssl
- , llvmPackages, libffi, libomxil-bellagio, libva-minimal
--, libelf, libvdpau, valgrind-light, python2, python2Packages
-+, libelf, libvdpau, python2, python2Packages
- , libglvnd
- , enableRadv ? true
- , galliumDrivers ? null
-@@ -10,6 +10,7 @@
- , vulkanDrivers ? null
- , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" "drm" ]
- , OpenGL, Xplugin
-+, withValgrind ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32, valgrind-light
- }:
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index a0f0a4c47e34..7270877c52e4 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
  
- /** Packaging design:
-@@ -146,7 +147,8 @@ let self = stdenv.mkDerivation {
-     libffi libvdpau libelf libXvMC
-     libpthreadstubs openssl /*or another sha1 provider*/
-   ] ++ lib.optionals (elem "wayland" eglPlatforms) [ wayland wayland-protocols ]
--    ++ lib.optionals stdenv.isLinux [ valgrind-light libomxil-bellagio libva-minimal ];
-+    ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal ]
-+    ++ lib.optional withValgrind valgrind-light;
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-  buildInputs = lib.optionals (enableStatic && !useMusl) [ stdenv.cc.libc stdenv.cc.libc.static ];
++  buildInputs = lib.optionals (enableStatic && !useMusl && stdenv.cc.libc ? static) [ stdenv.cc.libc stdenv.cc.libc.static ];
  
    enableParallelBuilding = true;
-   doCheck = false;
+ 
