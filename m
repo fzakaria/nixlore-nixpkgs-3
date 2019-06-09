@@ -1,47 +1,70 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/92] nixos/networkd: use the route section for default routes
-Date: Sun, 09 Jun 2019 10:31:28 +0000
-Message-ID: <62889.patch.d600da70457a@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/92] nixos/networkd: rename GatewayOnlink to GatewayOnLink
+Date: Sun, 09 Jun 2019 10:31:29 +0000
+Message-ID: <62889.patch.1b7b1dbe2f88@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/d600da70457a8ca8d9543eb48b73e7c5eae1656f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/1b7b1dbe2f88a3c8f0c5416d4e43de10977915cc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With systemd v242 using the `Gateway` attribute of the `[Network]`
-section will lead to "onlink" routes on all the device that are matched
-by the default configuration (typically all devices) causing multiple
-default routes (even on localhost).
+This follows upstreams renaming of the option [1].
 
-We can only avoid that - while keeping our default route option - when
-we mark the route as explicitly not on link. Only gateways that are
-within a subnet of one of the assigned interface addresses will be
-installed into the routing table.
+[1] https://github.com/systemd/systemd/commit/9cb8c5593443d24c19e40bfd4fc06d672f8c554c
 ---
- nixos/modules/tasks/network-interfaces-systemd.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-1909.xml         | 10 ++++++++++
+ nixos/modules/system/boot/networkd.nix             |  2 +-
+ nixos/modules/tasks/network-interfaces-systemd.nix |  2 +-
+ 3 files changed, 12 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 60b4a3bc17b6..bac642fa539f 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -104,6 +104,16 @@
+       </link>
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The option <option>systemd.network.networks.&lt;name&gt;.routes.*.routeConfig.GatewayOnlink</option>
++      was renamed to <option>systemd.network.networks.&lt;name&gt;.routes.*.routeConfig.GatewayOnLink</option>
++      (capital <literal>L</literal>). This follows
++      <link xlink:href="https://github.com/systemd/systemd/commit/9cb8c5593443d24c19e40bfd4fc06d672f8c554c">
++        upstreams renaming
++      </link> of the setting.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 63a6f7fbe099..14a3832b0dc0 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -203,7 +203,7 @@ let
+ 
+   checkRoute = checkUnitConfig "Route" [
+     (assertOnlyFields [
+-      "Gateway" "GatewayOnlink" "Destination" "Source" "Metric"
++      "Gateway" "GatewayOnLink" "Destination" "Source" "Metric"
+       "IPv6Preference" "Scope" "PreferredSource" "Table" "Protocol" "Type"
+       "InitialCongestionWindow" "InitialAdvertisedReceiveWindow" "QuickAck"
+       "MTUBytes"
 diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index dd9ba9eec426..b9c1387cea5a 100644
+index b9c1387cea5a..857aaf1e6e30 100644
 --- a/nixos/modules/tasks/network-interfaces-systemd.nix
 +++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -59,7 +59,14 @@ in
-           in {
-             DHCP = override (dhcpStr cfg.useDHCP);
-           } // optionalAttrs (gateway != [ ]) {
--            gateway = override gateway;
-+            routes = override [
-+              {
-+                routeConfig = {
-+                  Gateway = gateway;
-+                  GatewayOnlink = false;
-+                };
-+              }
-+            ];
-           } // optionalAttrs (domains != [ ]) {
-             domains = override domains;
-           };
+@@ -63,7 +63,7 @@ in
+               {
+                 routeConfig = {
+                   Gateway = gateway;
+-                  GatewayOnlink = false;
++                  GatewayOnLink = false;
+                 };
+               }
+             ];
