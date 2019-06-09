@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nim: 0.19.4 -> 0.20.0
-Date: Sun, 09 Jun 2019 23:44:59 +0000
-Message-ID: <62845.c500255184@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2019 23:45:46 +0000
+Message-ID: <62845.c500255234@nixpkgs.nixlore.dev>
 In-Reply-To: <62845@nixpkgs.nixlore.dev>
 References: <62845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62845#issuecomment-500255184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62845#issuecomment-500255234
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nim mosdepth nrpl
+cc @ehmry @peterhoeg
