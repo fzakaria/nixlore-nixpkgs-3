@@ -1,40 +1,50 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/92] python3.pkgs.scandir: 1.7 -> 1.10.0
-Date: Sun, 09 Jun 2019 10:31:50 +0000
-Message-ID: <62889.patch.aceffe6f0c0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/92] pulseaudio: fix alsa due to alsaLib headers move
+Date: Sun, 09 Jun 2019 10:31:51 +0000
+Message-ID: <62889.patch.b4fa23991b46@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/aceffe6f0c0c9fdadbb85b86cb0896b8ab7fcf4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/b4fa23991b46310979d667e1253eed2544f18f89
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The pulseaudio alsa module would fail to load due to missing symbols.
 ---
- pkgs/development/python-modules/scandir/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/pulseaudio/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/scandir/default.nix b/pkgs/development/python-modules/scandir/default.nix
-index 9aa2269c9575..2736eb2ee9a3 100644
---- a/pkgs/development/python-modules/scandir/default.nix
-+++ b/pkgs/development/python-modules/scandir/default.nix
-@@ -2,13 +2,15 @@
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index a913643df081..0b3d9eb53ad7 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -4,6 +4,7 @@
+ , avahi, libjack2, libasyncns, lirc, dbus
+ , sbc, bluez5, udev, openssl, fftwFloat
+ , speexdsp, systemd, webrtc-audio-processing
++, fetchpatch
  
- buildPythonPackage rec {
-   pname = "scandir";
--  version = "1.7";
-+  version = "1.10.0";
+ , x11Support ? false
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 ="0gbnhjzg42rj87ljv9kb648rfxph69ly3c8r9841dxy4d7l5pmdj";
-+    sha256 ="1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
-   };
+@@ -61,6 +62,18 @@ stdenv.mkDerivation rec {
+       ++ lib.optional zeroconfSupport  avahi
+     );
  
-+  checkPhase = "python test/run_tests.py";
++    patches = [
++      # The following two patches fix alsalib headers move, remove after the next release
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/993d3fd89e5611997f1e165bf03edefb0204b0a4.patch";
++        sha256 = "17icnf8026947j1dqw4k16f91vy6zyg7q41zv2j6pxh9fncb1s71";
++      })
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/commit/b89d33bb182c42db5ad3987b0e91b7bf62f421e8.patch";
++        sha256 = "0jccpc0dgkb0v4xrkyca2pm2k4i6pvahs9bq4hbg34173p23g5nb";
++      })
++    ];
 +
-   meta = with lib; {
-     description = "A better directory iterator and faster os.walk()";
-     homepage = https://github.com/benhoyt/scandir;
+   preConfigure = ''
+     # Performs and autoreconf
+     export NOCONFIGURE="yes"
