@@ -1,56 +1,32 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] nixos/tests/os-prober.nix: apply review suggestions
-Date: Sun, 09 Jun 2019 18:30:26 +0000
-Message-ID: <62904.patch.9a69fab1e315@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] nixos/tests/os-prober.nix: fix typo
+Date: Sun, 09 Jun 2019 18:30:27 +0000
+Message-ID: <62904.patch.d1ac443ccaf2@nixpkgs.nixlore.dev>
 In-Reply-To: <62904@nixpkgs.nixlore.dev>
 References: <62904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62904/commits/9a69fab1e315f05975a2cc0c573f1ee55258cde4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62904/commits/d1ac443ccaf2d5ee9bd4bc0a7155290bd8bba99f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Léo Gaspard <github@leo.gaspard.ninja>
 ---
- nixos/tests/os-prober.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ nixos/tests/os-prober.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
-index 2cfb3f5f690d..eb62dd763122 100644
+index eb62dd763122..a386a5d43bc6 100644
 --- a/nixos/tests/os-prober.nix
 +++ b/nixos/tests/os-prober.nix
-@@ -51,11 +51,10 @@ let
-       options = [ "ro" ];
-     };
-     nix.binaryCaches = lib.mkForce [ ];
--    nix.extraOptions =
--      ''
-+    nix.extraOptions = ''
-       hashed-mirrors =
-       connect-timeout = 1
--      '';
-+    '';
-     services.udisks2.enable = lib.mkForce false;
+@@ -34,7 +34,7 @@ let
+     '';
    };
-   # /etc/nixos/configuration.nix for the vm
-@@ -66,16 +65,15 @@ let
-             <nixpkgs/nixos/modules/testing/test-instrumentation.nix>
-           ];
-     } // (builtins.fromJSON (builtins.readFile ${
--      pkgs.writeText "simpleConfig.json" 
--      (builtins.toJSON simpleConfig)
-+      pkgs.writeText "simpleConfig.json" (builtins.toJSON simpleConfig)
-     })))
-   '';
- in {
-   name = "os-prober";
  
-   machine = { config, pkgs, ... }: (simpleConfig // {
--    imports = [ ../modules/profiles/installation-device.nix
--                ../modules/profiles/base.nix ];
-+      imports = [ ../modules/profiles/installation-device.nix
-+                  ../modules/profiles/base.nix ];
-       virtualisation.memorySize = 1024;
-       # The test cannot access the network, so any packages
-       # nixos-rebuild needs must be included in the VM.
+-  # options to add the disk to the test vim
++  # options to add the disk to the test vm
+   QEMU_OPTS = "-drive index=2,file=${debianImage}/disk-image.qcow2,read-only,if=virtio";
+ 
+   # a part of the configuration of the test vm
