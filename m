@@ -1,55 +1,34 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/92] patchShebangs: Exit if no arguments were given
-Date: Sun, 09 Jun 2019 10:30:54 +0000
-Message-ID: <62889.patch.7c3d7521f0d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/92] openssl: 1.0.2r -> 1.0.2s
+Date: Sun, 09 Jun 2019 10:30:55 +0000
+Message-ID: <62889.patch.c83b9bb6aace@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/7c3d7521f0d3e1a2562b0b341be52639248811bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/c83b9bb6aaceeece94dab4df0c5040fcf847fc16
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit "patchShebangs: Allow for multiple arguments" 4a1e51f957b57f78
-removed the check. We don't want to break existing usages so this
-introduces it again with a successful exit code.
+https://mta.openssl.org/pipermail/openssl-announce/2019-May/000151.html
 ---
- pkgs/build-support/setup-hooks/patch-shebangs.sh | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 3a879db2c0ac..3e900d0704cf 100644
---- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -32,7 +32,7 @@ patchShebangs() {
-         shift
-     fi
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 1c0d124b5c02..6bb3d8113da8 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -120,8 +120,8 @@ let
+ in {
  
--    header "patching script interpreter paths in $@"
-+    echo "patching script interpreter paths in $@"
-     local f
-     local oldPath
-     local newPath
-@@ -41,6 +41,11 @@ patchShebangs() {
-     local oldInterpreterLine
-     local newInterpreterLine
- 
-+    if [ $# -eq 0 ]; then
-+        echo "No arguments supplied to patchShebangs" >0
-+        return 0
-+    fi
-+
-     local f
-     while IFS= read -r -d $'\0' f; do
-         isScript "$f" || continue
-@@ -61,7 +66,7 @@ patchShebangs() {
-             # - options: something starting with a '-'
-             # - environment variables: foo=bar
-             if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
--                echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
-+                echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)" >0
-                 exit 1
-             fi
+   openssl_1_0_2 = common {
+-    version = "1.0.2r";
+-    sha256 = "1mnh27zf6r1bhm5d9fxqq9slv2gz0d9z2ij9i679b0wapa5x0ldf";
++    version = "1.0.2s";
++    sha256 = "15mbmg8hf7s12vr3v2bdc0pi9y4pdbnsxhzk4fyyap42jaa5rgfa";
+     patches = [
+       ./1.0.2/nix-ssl-cert-file.patch
  
