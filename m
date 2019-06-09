@@ -1,35 +1,52 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: Fix build with MariaDB
-Date: Sun, 09 Jun 2019 09:55:35 +0000
-Message-ID: <62888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: Fix build with MariaDB
+Date: Sun, 09 Jun 2019 09:55:36 +0000
+Message-ID: <62888.patch.d35441699ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <62888@nixpkgs.nixlore.dev>
+References: <62888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62888/commits/d35441699ea6d76c2420b73356303f3a934506df
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 10.2 → 10.3 upgrade (#44343) broke it.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The 10.2 → 10.3 upgrade (#44343) broke it
 ---
+ pkgs/servers/mail/exim/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62888
-base-commit: e0818a15305561ea1ebe36203d914465fd71453d
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index 60ff9cab2d3d..71df355babb9 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -16,12 +16,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ coreutils db openssl perl pcre ]
+     ++ stdenv.lib.optional enableLDAP openldap
+-    ++ stdenv.lib.optionals enableMySQL [ mysql zlib ]
++    ++ stdenv.lib.optionals enableMySQL [ mysql.connector-c zlib ]
+     ++ stdenv.lib.optional enableAuthDovecot dovecot
+     ++ stdenv.lib.optional enablePAM pam;
+ 
+   preBuild = ''
+-    ${stdenv.lib.optionalString enableMySQL "PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${mysql}/share/mysql/pkgconfig/"}
+     sed '
+       s:^\(BIN_DIRECTORY\)=.*:\1='"$out"'/bin:
+       s:^\(CONFIGURE_FILE\)=.*:\1=/etc/exim.conf:
+@@ -52,10 +51,10 @@ stdenv.mkDerivation rec {
+       ''}
+       ${stdenv.lib.optionalString enableMySQL ''
+         s:^# \(LOOKUP_MYSQL=yes\)$:\1:
+-        s:^# \(LOOKUP_MYSQL_PC=mariadb\)$:\1:
+-        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -lmysqlclient:
+-        s:^# \(LOOKUP_LIBS\)=.*:\1=-lmysqlclient:
+-        s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${mysql}/include/mysql/:
++        s:^# \(LOOKUP_MYSQL_PC=mysql.connector-c\)$:\1:
++        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -lmysqlclient -L${mysql.connector-c}/lib/mysql -lssl -ldl -lm -lpthread -lz:
++        s:^# \(LOOKUP_LIBS\)=.*:\1=-lmysqlclient -L${mysql.connector-c}/lib/mysql -lssl -ldl -lm -lpthread -lz:
++        s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${mysql.connector-c}/include/mysql/:
+       ''}
+       ${stdenv.lib.optionalString enableAuthDovecot ''
+         s:^# \(AUTH_DOVECOT\)=.*:\1=yes:
