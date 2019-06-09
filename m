@@ -1,37 +1,62 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/92] gnutar: 1.31 -> 1.32
-Date: Sun, 09 Jun 2019 10:30:43 +0000
-Message-ID: <62889.patch.7f91e5fb0372@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/92] mosh: upstream patch to fix w/newer clang/libcxx (c++17)
+Date: Sun, 09 Jun 2019 10:30:44 +0000
+Message-ID: <62889.patch.208fbe20ad05@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/7f91e5fb037298c0cfd3f2899461e891cfae77b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/208fbe20ad05098d42457cb81b1cbddd67bd4509
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/info-gnu/2019-02/msg00010.html
+Remove special-casing no longer needed.
 ---
- pkgs/tools/archivers/gnutar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/mosh/default.nix | 12 ++++++++++--
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
-index a6f5052ad08a..8730eaf12cc0 100644
---- a/pkgs/tools/archivers/gnutar/default.nix
-+++ b/pkgs/tools/archivers/gnutar/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+index 9f81e0d57211..98d2625aade9 100644
+--- a/pkgs/tools/networking/mosh/default.nix
++++ b/pkgs/tools/networking/mosh/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, zlib, protobuf, ncurses, pkgconfig
++{ lib, stdenv, fetchurl, fetchpatch, zlib, protobuf, ncurses, pkgconfig
+ , makeWrapper, perlPackages, openssl, autoreconfHook, openssh, bash-completion
+ , libutempter ? null, withUtempter ? stdenv.isLinux }:
  
- stdenv.mkDerivation rec {
-   name = "gnutar-${version}";
--  version = "1.31";
-+  version = "1.32";
+@@ -15,7 +15,15 @@ stdenv.mkDerivation rec {
+     ++ (with perlPackages; [ perl IOTty ])
+     ++ lib.optional withUtempter libutempter;
  
-   src = fetchurl {
-     url = "mirror://gnu/tar/tar-${version}.tar.xz";
--    sha256 = "1h9dxhjhz1jnyhmh6jfhqw1g1sxqbg3cd32vpwg7x2xxxqffzwrp";
-+    sha256 = "1n7xy657ii0sa42zx6944v2m4v9qrh6sqgmw17l3nch3y43sxlyh";
+-  patches = [ ./ssh_path.patch ./utempter_path.patch ];
++  patches = [
++    ./ssh_path.patch
++    ./utempter_path.patch
++    # Fix w/c++17, ::bind vs std::bind
++    (fetchpatch {
++      url = "https://github.com/mobile-shell/mosh/commit/e5f8a826ef9ff5da4cfce3bb8151f9526ec19db0.patch";
++      sha256 = "15518rb0r5w1zn4s6981bf1sz6ins6gpn2saizfzhmr13hw4gmhm";
++    })
++  ];
+   postPatch = ''
+     substituteInPlace scripts/mosh.pl \
+         --subst-var-by ssh "${openssh}/bin/ssh"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index daf9dd2a8b15..c290d549e792 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4486,9 +4486,7 @@ in
+     docbook-xsl = docbook_xsl;
    };
  
-   # avoid retaining reference to CF during stdenv bootstrap
+-  mosh = callPackage ../tools/networking/mosh {
+-    stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
+-  };
++  mosh = callPackage ../tools/networking/mosh { };
+ 
+   motuclient = callPackage ../applications/science/misc/motu-client { };
+ 
