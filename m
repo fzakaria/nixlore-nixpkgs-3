@@ -1,27 +1,31 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dconf: disable tests on armv7l
-Date: Sun, 09 Jun 2019 14:09:57 +0000
-Message-ID: <62898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dconf: disable tests on armv7l
+Date: Sun, 09 Jun 2019 14:09:58 +0000
+Message-ID: <62898.patch.b0aa6aea86a8@nixpkgs.nixlore.dev>
+In-Reply-To: <62898@nixpkgs.nixlore.dev>
+References: <62898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62898/commits/b0aa6aea86a89831375472c65e87a1cece899252
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/62898
-base-commit: 6e448db9d6a2bf27144dac2850a028f1c4baf2e9
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index e20804d9e621..04884dbc435e 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=true"
+   ];
+ 
+-  doCheck = !stdenv.isAarch64;
++  doCheck = (!stdenv.isAarch32 && !stdenv.isAarch64);
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
