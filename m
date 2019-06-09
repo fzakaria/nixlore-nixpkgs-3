@@ -1,20 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Renaming zpool / dataset and back breaks boot under some circumstance
-Date: Sun, 09 Jun 2019 20:09:56 +0000
-Message-ID: <62908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shc: 4.0.1 -> 4.0.2
+Date: Sun, 09 Jun 2019 20:29:06 +0000
+Message-ID: <62568.merged.1560112146@nixpkgs.nixlore.dev>
+In-Reply-To: <62568@nixpkgs.nixlore.dev>
+References: <62568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62908
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62568
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I renamed my root zpool and dataset using export-import-export for the zpool and zfs rename for the dataset. I forgot to do a nixos-rebuild switch after changing my configuration files to support the new configuration, so I renamed everything back.
-
-This somehow broke my grub and I couldn't get back to the nixos grub menu.
-
-Importing and exporting the zpool on the livecd seems to be what fixed the problem in the end, I don't know what's going on. I have not had time to make a reproducer.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/62908
+Merged into master as 621c8f6b9b4d31a471f1e7b644d5f6bacc92d669.
