@@ -1,15 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/92] Merge pull request #62189 from dtzWill/update/e2fsprogs-1.45.2
-Date: Sun, 09 Jun 2019 10:31:49 +0000
-Message-ID: <62889.patch.8ef8fd06bd03@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/92] python3.pkgs.scandir: 1.7 -> 1.10.0
+Date: Sun, 09 Jun 2019 10:31:50 +0000
+Message-ID: <62889.patch.aceffe6f0c0c@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/8ef8fd06bd03a8bbbf39805c0b7d967b3b8790fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/aceffe6f0c0c9fdadbb85b86cb0896b8ab7fcf4e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8ef8fd06bd03a8bbbf39805c0b7d967b3b8790fa is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/scandir/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scandir/default.nix b/pkgs/development/python-modules/scandir/default.nix
+index 9aa2269c9575..2736eb2ee9a3 100644
+--- a/pkgs/development/python-modules/scandir/default.nix
++++ b/pkgs/development/python-modules/scandir/default.nix
+@@ -2,13 +2,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "scandir";
+-  version = "1.7";
++  version = "1.10.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 ="0gbnhjzg42rj87ljv9kb648rfxph69ly3c8r9841dxy4d7l5pmdj";
++    sha256 ="1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
+   };
+ 
++  checkPhase = "python test/run_tests.py";
++
+   meta = with lib; {
+     description = "A better directory iterator and faster os.walk()";
+     homepage = https://github.com/benhoyt/scandir;
