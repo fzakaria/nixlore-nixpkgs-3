@@ -1,33 +1,36 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
-Date: Sun, 09 Jun 2019 03:09:01 +0000
-Message-ID: <62635.c500181168@nixpkgs.nixlore.dev>
-In-Reply-To: <62635@nixpkgs.nixlore.dev>
-References: <62635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] mirrors: rename sourceforgejp to osdn
+Date: Sun, 09 Jun 2019 05:00:16 +0000
+Message-ID: <62878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-500181168
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62878
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re: The Azure images are old and there are issues with them:
+###### Motivation for this change
+SourceForge.jp renamed to OSDN on May 11, 2015. https://osdn.net/projects/sourceforge/news/24923
 
-I can confirm this.
+From [Wikipedia](https://en.wikipedia.org/wiki/OSDN#History):
+> On May 11, 2015, the site was renamed from "SourceForge.JP" to "OSDN".[[10](https://osdn.net/projects/sourceforge/news/24923)][[11](http://internet.watch.impress.co.jp/docs/news/20150408_696843.html)] In the same month that OSDN changed the site name, SourceForge caused two controversies: DevShare adware and project hijacking. In contrast, OSDN totally refuses adware bundling and project hijacking.
+###### Things done
 
-```
-Deployment failed. Correlation ID: 7216c8b3-d58e-46cf-9912-518a3dc54308. {
-  "status": "Failed",
-  "error": {
-    "code": "ResourceDeploymentFailure",
-    "message": "The resource operation completed with terminal provisioning state 'Failed'.",
-    "details": [
-      {
-        "code": "InvalidVhd",
-        "message": "The VHD for disk 'osdisk_d9edd9a8ee' with blob https://mycoolmachine.blob.core.windows.net/virtual-machines/osdisk_d9edd9a8ee.vhd has an unsupported virtual size of 30719.390625 MB. The size must be a whole number in (MBs)."
-      }
-    ]
-  }
-}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62878
+base-commit: 80b51d983ae77f47910ba26305023efbfdb62e91
