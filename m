@@ -1,17 +1,27 @@
-From: "PyroLagus" <PyroLagus@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove Voxelands package
-Date: Sun, 09 Jun 2019 14:08:08 +0000
-Message-ID: <62849.c500214917@nixpkgs.nixlore.dev>
-In-Reply-To: <62849@nixpkgs.nixlore.dev>
-References: <62849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dconf: disable tests on armv7l
+Date: Sun, 09 Jun 2019 14:09:57 +0000
+Message-ID: <62898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62849#issuecomment-500214917
-X-GitHub-Login: PyroLagus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62898
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose we could just replace the fetchurl with a fetchgitlab, but the package is going to break eventually anyways when its dependencies become incompatible. And most people are going to want Minetest anyways, which is in the repository.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Either way, I think that URL should be removed as soon as possible. I don't know if it serves malware as well, but it was obviously put up to trick people into visiting it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62898
+base-commit: 6e448db9d6a2bf27144dac2850a028f1c4baf2e9
