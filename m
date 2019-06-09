@@ -1,48 +1,40 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.reflex: dontCheck
-Date: Sun, 09 Jun 2019 02:20:15 +0000
-Message-ID: <62876.patch.5e411564cbab@nixpkgs.nixlore.dev>
-In-Reply-To: <62876@nixpkgs.nixlore.dev>
-References: <62876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs-irony: prebuild irony-server executable
+Date: Sun, 09 Jun 2019 02:58:07 +0000
+Message-ID: <62877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62876/commits/5e411564cbab7be52cdd4fc74c620e738f223175
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62877
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reflex uses hlint in its test suite, failing the build if there are
-any lint warnings. hlint depends on a newer haskell-src-exts than the
-rest of the nixpkgs haskell infrastructure, so this avoids reflex
-dependening on multiple versions of haskell-src-exts, which would
-otherwise abort the build.
----
- pkgs/development/haskell-modules/configuration-common.nix       | 1 +
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+This has melpaBuild compile the irony-server executable automatically.
+This means each user of the irony executable doesn’t have to wait for
+it to compile on each new use. This depends on this PR to work
+correctly:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 26e0f56d506c..ec84fad972fe 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -357,6 +357,7 @@ self: super: {
-   pwstore-cli = dontCheck super.pwstore-cli;
-   quantities = dontCheck super.quantities;
-   redis-io = dontCheck super.redis-io;
-+  reflex = dontCheck super.reflex; # test suite uses hlint, which has different haskell-src-exts version
-   rethinkdb = dontCheck super.rethinkdb;
-   Rlang-QQ = dontCheck super.Rlang-QQ;
-   safecopy = dontCheck super.safecopy;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3d215cb03eda..8f57116eff20 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8097,7 +8097,6 @@ broken-packages:
-   - refh
-   - refined
-   - reflection-extras
--  - reflex
-   - reflex-animation
-   - reflex-backend-wai
-   - reflex-basic-host
+https://github.com/Sarcasm/irony-mode/pull/537
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62877
+base-commit: dd125a10abb85443459b4c846b7b411f0d657eb2
