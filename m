@@ -1,50 +1,150 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/92] libevent: 2.1.8 -> 2.1.10
-Date: Sun, 09 Jun 2019 10:31:18 +0000
-Message-ID: <62889.patch.5ccacc251426@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/92] ghc: add bash to buildInputs
+Date: Sun, 09 Jun 2019 10:31:19 +0000
+Message-ID: <62889.patch.88f3e0a79626@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/5ccacc251426d1c5bf295487fb01f266b871c8b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/88f3e0a796266ea7eae5bf1ef3a50f14a1145775
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #62417
 ---
- pkgs/development/libraries/libevent/default.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ pkgs/development/compilers/ghc/8.2.2.nix | 3 ++-
+ pkgs/development/compilers/ghc/8.4.4.nix | 3 ++-
+ pkgs/development/compilers/ghc/8.6.4.nix | 3 ++-
+ pkgs/development/compilers/ghc/8.6.5.nix | 3 ++-
+ pkgs/development/compilers/ghc/8.8.1.nix | 3 ++-
+ pkgs/development/compilers/ghc/head.nix  | 3 ++-
+ 6 files changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
-index 39d2c29b0127..2bc2bcb5b856 100644
---- a/pkgs/development/libraries/libevent/default.nix
-+++ b/pkgs/development/libraries/libevent/default.nix
-@@ -6,25 +6,13 @@ assert sslSupport -> openssl != null;
+diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
+index a88cf9c01165..b9099699b024 100644
+--- a/pkgs/development/compilers/ghc/8.2.2.nix
++++ b/pkgs/development/compilers/ghc/8.2.2.nix
+@@ -3,6 +3,7 @@
+ # build-tools
+ , bootPkgs
+ , autoconf, autoreconfHook, automake, coreutils, fetchurl, fetchpatch, perl, python3, sphinx
++, bash
+ , runCommand
  
- stdenv.mkDerivation rec {
-   name = "libevent-${version}";
--  version = "2.1.8";
-+  version = "2.1.10";
+ , libiconv ? null, ncurses
+@@ -218,7 +219,7 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
  
-   src = fetchurl {
-     url = "https://github.com/libevent/libevent/releases/download/release-${version}-stable/libevent-${version}-stable.tar.gz";
--    sha256 = "1hhxnxlr0fsdv7bdmzsnhdz16fxf3jg2r6vyljcl3kj6pflcap4n";
-+    sha256 = "1c25928gdv495clxk2v1d4gkr5py7ack4gx2n7d13frnld0syr78";
-   };
+-  buildInputs = [ perl ] ++ (libDeps hostPlatform);
++  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
  
--  #NOTE: Patches to support libressl-2.7. These are taken from libevent upstream, and can both be dropped with the next release.
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/libevent/libevent/commit/22dd14945c25600de3cf8b91000c66703b551e4f.patch";
--      sha256 = "0fzcb241cp9mm7j6baw22blcglbc083ryigzyjaij8r530av10kd";
--    })
--    (fetchpatch {
--      url = "https://github.com/libevent/libevent/commit/28b8075400c70b2d2da2ce07e590c2ec6d11783d.patch";
--      sha256 = "0dkzlk44033xksg2iq5w90r3lnziwl1mgz291nzqq906zrya0sdb";
--    })
--  ];
--
-   # libevent_openssl is moved into its own output, so that openssl isn't present
-   # in the default closure.
-   outputs = [ "out" "dev" ]
+   propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+     ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
+diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
+index da72c351ec66..50f6905e5b7c 100644
+--- a/pkgs/development/compilers/ghc/8.4.4.nix
++++ b/pkgs/development/compilers/ghc/8.4.4.nix
+@@ -3,6 +3,7 @@
+ # build-tools
+ , bootPkgs
+ , autoconf, automake, coreutils, fetchurl, fetchpatch, perl, python3, m4, sphinx
++, bash
+ 
+ , libiconv ? null, ncurses
+ 
+@@ -195,7 +196,7 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
+-  buildInputs = [ perl ] ++ (libDeps hostPlatform);
++  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+     ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
+diff --git a/pkgs/development/compilers/ghc/8.6.4.nix b/pkgs/development/compilers/ghc/8.6.4.nix
+index 54c53691574e..5feb0a2032cf 100644
+--- a/pkgs/development/compilers/ghc/8.6.4.nix
++++ b/pkgs/development/compilers/ghc/8.6.4.nix
+@@ -3,6 +3,7 @@
+ # build-tools
+ , bootPkgs
+ , autoconf, automake, coreutils, fetchurl, fetchpatch, perl, python3, m4, sphinx
++, bash
+ 
+ , libiconv ? null, ncurses
+ 
+@@ -194,7 +195,7 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
+-  buildInputs = [ perl ] ++ (libDeps hostPlatform);
++  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+     ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
+diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
+index bc45540036d2..d84f2cca059e 100644
+--- a/pkgs/development/compilers/ghc/8.6.5.nix
++++ b/pkgs/development/compilers/ghc/8.6.5.nix
+@@ -3,6 +3,7 @@
+ # build-tools
+ , bootPkgs
+ , autoconf, automake, coreutils, fetchurl, fetchpatch, perl, python3, m4, sphinx
++, bash
+ 
+ , libiconv ? null, ncurses
+ 
+@@ -194,7 +195,7 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
+-  buildInputs = [ perl ] ++ (libDeps hostPlatform);
++  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+     ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
+diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
+index ad2d64866f85..c180dc6ac861 100644
+--- a/pkgs/development/compilers/ghc/8.8.1.nix
++++ b/pkgs/development/compilers/ghc/8.8.1.nix
+@@ -3,6 +3,7 @@
+ # build-tools
+ , bootPkgs
+ , autoconf, automake, coreutils, fetchurl, fetchpatch, perl, python3, m4, sphinx
++, bash
+ 
+ , libiconv ? null, ncurses
+ 
+@@ -179,7 +180,7 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
+-  buildInputs = [ perl ] ++ (libDeps hostPlatform);
++  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+     ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 46d8dfafd0fe..b263b8b187d3 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -3,6 +3,7 @@
+ # build-tools
+ , bootPkgs
+ , autoconf, automake, coreutils, fetchgit, fetchurl, fetchpatch, perl, python3, m4, sphinx
++, bash
+ 
+ , libiconv ? null, ncurses
+ 
+@@ -177,7 +178,7 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
+-  buildInputs = [ perl ] ++ (libDeps hostPlatform);
++  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+     ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
