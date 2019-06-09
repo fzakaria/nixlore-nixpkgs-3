@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bird: Fix reload
-Date: Sun, 09 Jun 2019 16:34:31 +0000
-Message-ID: <62269.merged.1560098071@nixpkgs.nixlore.dev>
-In-Reply-To: <62269@nixpkgs.nixlore.dev>
-References: <62269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osl: 1.10.4 -> 1.10.5
+Date: Sun, 09 Jun 2019 20:30:31 +0000
+Message-ID: <62491.merged.1560112231@nixpkgs.nixlore.dev>
+In-Reply-To: <62491@nixpkgs.nixlore.dev>
+References: <62491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62269
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62491
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98e3b90b6c8f400ae5438ef868eb992a64b75ce5.
+Merged into master as 64c2ffbe75517f105e84d4c2b199e043742c3c40.
