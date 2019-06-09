@@ -1,43 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/92] harfbuzz: 2.3.1 -> 2.5.0
-Date: Sun, 09 Jun 2019 10:30:59 +0000
-Message-ID: <62889.patch.98bdeb049df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/92] gnupg: 2.2.15 -> 2.2.16
+Date: Sun, 09 Jun 2019 10:31:00 +0000
+Message-ID: <62889.patch.3f7657d7fb81@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/98bdeb049df2adc49c2b8b9650da1349103c0916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/3f7657d7fb814c06e140ea70b22c8af26289be97
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/2.5.0
+https://dev.gnupg.org/T4509
 ---
- pkgs/development/libraries/harfbuzz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 7c364c0fcdf5..7ec74d8974e4 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -8,7 +8,7 @@
- }:
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index fbb370027d7e..b360992c6bef 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null;
+ stdenv.mkDerivation rec {
+   name = "gnupg-${version}";
  
- let
--  version = "2.3.1";
-+  version = "2.5.0";
-   inherit (stdenv.lib) optional optionals optionalString;
- in
- 
-@@ -16,8 +16,8 @@ stdenv.mkDerivation {
-   name = "harfbuzz${optionalString withIcu "-icu"}-${version}";
+-  version = "2.2.15";
++  version = "2.2.16";
  
    src = fetchurl {
--    url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
--    sha256 = "0s74ramsbfa183rxkidqgfd2vbhrwicnrqzqsq440dwibffnj1gj";
-+    url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.xz";
-+    sha256 = "1vqnqkzz7ws29g5djf31jj6a9dbid8a27a8y4balmy5lipwp774m";
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "0m6lyphbb20i84isdxzfhcbzyc682hdrdv4aqkzmhrdksycf536b";
++    sha256 = "1jqlzp9b3kpfp1dkjqskm67jjrhvf9nh3lzf45321p7m9d2qvgkc";
    };
  
-   postPatch = ''
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
