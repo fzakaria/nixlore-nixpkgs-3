@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/92] Merge branch 'staging' into release-cross-fixes
-Date: Sun, 09 Jun 2019 10:30:51 +0000
-Message-ID: <62889.patch.872100cf4129@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/92] patchShebangs: Explain that script must be executable
+Date: Sun, 09 Jun 2019 10:30:52 +0000
+Message-ID: <62889.patch.81d3bd60a46d@nixpkgs.nixlore.dev>
 In-Reply-To: <62889@nixpkgs.nixlore.dev>
 References: <62889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/872100cf4129758917dfef9c0ebe4d8e9fa1ce28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62889/commits/81d3bd60a46d0f3eba92ca2659b4cbef50745368
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 872100cf4129758917dfef9c0ebe4d8e9fa1ce28 is a merge and has no patch of its own.]
+---
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index f4a865e96687..1dac1ca4d7b3 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -4,6 +4,8 @@
+ # /usr/bin/env gets special treatment so that ".../bin/env python" is
+ # rewritten to /nix/store/<hash>/bin/python.  Interpreters that are
+ # already in the store are left untouched.
++# A script file must be marked as executable, otherwise it will not be
++# considered.
+ 
+ fixupOutputHooks+=(patchShebangsAuto)
+ 
