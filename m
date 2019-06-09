@@ -1,29 +1,31 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry: update patch url
-Date: Sun, 09 Jun 2019 14:04:29 +0000
-Message-ID: <62897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry: update patch url
+Date: Sun, 09 Jun 2019 14:04:30 +0000
+Message-ID: <62897.patch.4958f6941e53@nixpkgs.nixlore.dev>
+In-Reply-To: <62897@nixpkgs.nixlore.dev>
+References: <62897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62897/commits/4958f6941e53e0c941278a1b455a85282aa3f8d1
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pinentry/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62897
-base-commit: 6e448db9d6a2bf27144dac2850a028f1c4baf2e9
+diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+index ba7ef7a3cfdd..43a3f7135af2 100644
+--- a/pkgs/tools/security/pinentry/default.nix
++++ b/pkgs/tools/security/pinentry/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = lib.optionals (gtk2 != null) [
+     (fetchpatch {
+-      url = "https://salsa.debian.org/debian/pinentry/raw/debian/1.1.0-1/debian/patches/"
++      url = "https://salsa.debian.org/debian/pinentry/raw/debian/1.1.0-2/debian/patches/"
+           + "0007-gtk2-When-X11-input-grabbing-fails-try-again-over-0..patch";
+       sha256 = "15r1axby3fdlzz9wg5zx7miv7gqx2jy4immaw4xmmw5skiifnhfd";
+     })
