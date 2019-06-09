@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.reflex: dontCheck
-Date: Sun, 09 Jun 2019 21:41:08 +0000
-Message-ID: <62876.c500247834@nixpkgs.nixlore.dev>
-In-Reply-To: <62876@nixpkgs.nixlore.dev>
-References: <62876@nixpkgs.nixlore.dev>
+Subject: Re: Cassandra: Argument list too long
+Date: Sun, 09 Jun 2019 21:41:45 +0000
+Message-ID: <62765.c500247883@nixpkgs.nixlore.dev>
+In-Reply-To: <62765@nixpkgs.nixlore.dev>
+References: <62765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62876#issuecomment-500247834
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62765#issuecomment-500247883
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How hard would it be to either bump haskell-src-exts or downgrade hlint? This is probably okay as a temporary workaround, but it sounds like anything using hlint will hit the samei ssue.
+This was broken by #59090 (which I've been reverting for a while now) and the fix is waiting on a review of #59179
