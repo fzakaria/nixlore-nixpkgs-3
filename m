@@ -1,15 +1,35 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolvconf service: init
-Date: Mon, 10 Jun 2019 16:07:30 +0000
-Message-ID: <62955.c500475624@nixpkgs.nixlore.dev>
-In-Reply-To: <62955@nixpkgs.nixlore.dev>
-References: <62955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] NetworkManager fixes
+Date: Mon, 10 Jun 2019 16:10:21 +0000
+Message-ID: <62956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62955#issuecomment-500475624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62956
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Messed up with issue numbers, I meant https://github.com/NixOS/nixpkgs/issues/61490).
+###### Motivation for this change
+
+Assortment of NetworkManager fixes that I did while working on https://github.com/NixOS/nixpkgs/pull/62955. In particular `insertNameservers` and `appendNameservers` now work simultaneously and `strongswan` configuration isn't installed when not enabled.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62956
+base-commit: c58b5f6f4bc5ef11b2581e851aca63773a429db6
