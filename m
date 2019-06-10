@@ -1,32 +1,24 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update nixos/modules/services/networking/networkmanager.nix
-Date: Mon, 10 Jun 2019 16:10:26 +0000
-Message-ID: <62956.patch.48b3e7053424@nixpkgs.nixlore.dev>
-In-Reply-To: <62956@nixpkgs.nixlore.dev>
-References: <62956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xvfb_run: fix hash
+Date: Mon, 10 Jun 2019 16:21:41 +0000
+Message-ID: <62926.rc292083061@nixpkgs.nixlore.dev>
+In-Reply-To: <62926.rc291977098@nixpkgs.nixlore.dev>
+References: <62926@nixpkgs.nixlore.dev> <62926.rc291977098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62956/commits/48b3e7053424f6af56c44b72fe87bb776e69f1bf
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62926#discussion_r292083061
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: worldofpeace <worldofpeace@protonmail.ch>
----
- nixos/modules/services/networking/networkmanager.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
+> @@ -2,8 +2,9 @@
+>  , xauth, utillinux, which, fontsConf, gawk, coreutils }:
+>  let
+>    xvfb_run = fetchurl {
+> -    url = https://projects.archlinux.org/svntogit/packages.git/plain/trunk/xvfb-run?h=packages/xorg-server;
+> -    sha256 = "1f9mrhqy0l72i3674n98bqlq9a10h0rh9qfjiwvivz3hjhq5c0gz";
+> +    # https://git.archlinux.org/svntogit/packages.git/?h=packages/xorg-server
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 76fdcd08d8ab..b5ee7c470e32 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -70,7 +70,7 @@ let
-   overrideNameserversScript = pkgs.writeScript "02overridedns" ''
-     #!/bin/sh
-     PATH=${with pkgs; makeBinPath [ gnused gnugrep coreutils ]}
--    tmp=`mktemp`
-+    tmp=$(mktemp)
-     sed '/nameserver /d' /etc/resolv.conf > $tmp
-     grep 'nameserver ' /etc/resolv.conf | \
-       grep -vf ${ns (cfg.appendNameservers ++ cfg.insertNameservers)} > $tmp.ns
+Thanks
