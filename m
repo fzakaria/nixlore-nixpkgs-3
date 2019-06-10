@@ -1,61 +1,20 @@
-From: "Aria Edmonds" <aria@ar1as.space>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jost: init at 3.3
-Date: Mon, 10 Jun 2019 10:41:37 +0000
-Message-ID: <62939.patch.8e58a54b09b1@nixpkgs.nixlore.dev>
-In-Reply-To: <62939@nixpkgs.nixlore.dev>
-References: <62939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad: 0.8.7 -> 0.9.2
+Date: Mon, 10 Jun 2019 10:44:51 +0000
+Message-ID: <62922.c500373094@nixpkgs.nixlore.dev>
+In-Reply-To: <62922@nixpkgs.nixlore.dev>
+References: <62922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62939/commits/8e58a54b09b1c53abecffbb0baa19962c6df06c9
-X-GitHub-Login: ar1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62922#issuecomment-500373094
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/jost/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/data/fonts/jost/default.nix
+Builds but does't run.
 
-diff --git a/pkgs/data/fonts/jost/default.nix b/pkgs/data/fonts/jost/default.nix
-new file mode 100644
-index 000000000000..ecada2eda7b7
---- /dev/null
-+++ b/pkgs/data/fonts/jost/default.nix
-@@ -0,0 +1,22 @@
-+{stdenv, fetchzip}:
-+
-+let
-+  version = "3.3";
-+in fetchzip {
-+  name = "jost-${version}";
-+  url = "https://github.com/indestructible-type/Jost/releases/download/${version}/Jost.zip";
-+
-+  postFetch = ''
-+    mkdir -p $out/share/fonts
-+    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-+  '';
-+
-+  sha256="00nrhs3aif2hc4yhjhbn9ywmydl2w0g0hv5m5is8gv7wx8yi2j9z";
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/indestructible-type/Jost;
-+    description = "A sans serif font by Indestructible Type";
-+    license = licenses.ofl;
-+    maintainers = [ maintainers.ar1a ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6963debd91e8..c2b5e50786a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16330,6 +16330,8 @@ in
- 
-   iwona = callPackage ../data/fonts/iwona { };
- 
-+  jost = callPackage ../data/fonts/jost { };
-+
-   junicode = callPackage ../data/fonts/junicode { };
- 
-   kanji-stroke-order-font = callPackage ../data/fonts/kanji-stroke-order-font {};
+```
+[nix-shell:~/.cache/nix-review/pr-62922/results/nomad/bin]$ ./nomad 
+./nomad: symbol lookup error: ./nomad: undefined symbol: nvmlDeviceGetGraphicsRunningProcesses
+```
