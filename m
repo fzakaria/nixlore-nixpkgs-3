@@ -1,27 +1,31 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
-Date: Mon, 10 Jun 2019 20:46:42 +0000
-Message-ID: <62899.rc292184524@nixpkgs.nixlore.dev>
-In-Reply-To: <62899.rc291884727@nixpkgs.nixlore.dev>
-References: <62899@nixpkgs.nixlore.dev> <62899.rc291884727@nixpkgs.nixlore.dev>
+Subject: uvloop isn't using system libuv
+Date: Mon, 10 Jun 2019 20:56:54 +0000
+Message-ID: <62970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r292184524
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62970
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -30,12 +39,25 @@ let
-> [...]
-> +            /*
-> +            Node/NPM based dependecies can be upgraded using script
-> +            `packages/generate-node-packages.sh`.
-> +            Packages which rely on `bin-wrap` will fail by default
-> +            and can be patched using `patchBinwrap` function defined in `packages/patch-binwrap.nix`.
-> +            */
-> +            elm-test = patchBinwrap [elmi-to-json] elmNodePackages.elm-test;
-> +            elm-verify-examples = patchBinwrap [elmi-to-json] elmNodePackages.elm-verify-examples;
+## Issue description
 
-feel free to submit suggestion as I'm not entirely sure if I understand what you mean fully.
+uvloop should have a way to build with the system libuv. However, currently, it is trying to build libuv itself each time.
+
+See https://github.com/MagicStack/uvloop/blob/master/setup.py#L72
+
+https://hydra.nixos.org/build/94429522
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/62970
