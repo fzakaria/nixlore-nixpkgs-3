@@ -1,33 +1,40 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] waybar: 0.6.7 -> 0.7.0
-Date: Mon, 10 Jun 2019 13:08:14 +0000
-Message-ID: <62947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] waybar: 0.6.7 -> 0.6.8
+Date: Mon, 10 Jun 2019 13:08:15 +0000
+Message-ID: <62947.patch.f350ad823197@nixpkgs.nixlore.dev>
+In-Reply-To: <62947@nixpkgs.nixlore.dev>
+References: <62947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62947/commits/f350ad82319778b309082955d15b0d8a55f8fd53
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/waybar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62947
-base-commit: 32b374f780601d7fa4153d1813dd1df09de525a1
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 045b78b92c5a..43378a3e9970 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -8,14 +8,14 @@
+ , mpdSupport   ? true,  mpd_clientlib
+ }:
+   stdenv.mkDerivation rec {
+-    name = "waybar-${version}";
+-    version = "0.6.7";
++    pname = "waybar";
++    version = "0.6.8";
+ 
+     src = fetchFromGitHub {
+       owner = "Alexays";
+       repo = "Waybar";
+       rev = version;
+-      sha256 = "1rkqxszay2fns8c2q0b668mjacr4wb7drlbfi55z9w5f9cfxgifw";
++      sha256 = "0wyp1p9r1k8jnjq8clp2fx8xa3f4lfrgbp67fxrjh9718p4br0ab";
+     };
+ 
+     nativeBuildInputs = [
