@@ -1,19 +1,35 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Write a guide for debugging (not even WIP)
-Date: Mon, 10 Jun 2019 10:40:57 +0000
-Message-ID: <62913.c500372120@nixpkgs.nixlore.dev>
-In-Reply-To: <62913@nixpkgs.nixlore.dev>
-References: <62913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jost: init at 3.3
+Date: Mon, 10 Jun 2019 10:41:36 +0000
+Message-ID: <62939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62913#issuecomment-500372120
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62939
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant papercut thread / forum posts:
-- https://discourse.nixos.org/t/the-papercut-thread-post-your-small-annoyances-confusions-here/3100/40?u=joepie91
-- https://discourse.nixos.org/t/the-papercut-thread-post-your-small-annoyances-confusions-here/3100/16?u=joepie91
-- https://discourse.nixos.org/t/debugging-broken-builds/3138
-- https://discourse.nixos.org/t/how-to-debug-expression-evaluation/3142?u=joepie91
+###### Motivation for this change
+
+Add the "Jost*" font
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62939
+base-commit: 80971ab7923d9d46442a41ee46c95ff418c18153
