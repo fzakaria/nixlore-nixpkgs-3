@@ -1,23 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mirrors: rename sourceforgejp to osdn
-Date: Mon, 10 Jun 2019 04:52:15 +0000
-Message-ID: <62878.rc291878944@nixpkgs.nixlore.dev>
-In-Reply-To: <62878.rc291851819@nixpkgs.nixlore.dev>
-References: <62878@nixpkgs.nixlore.dev> <62878.rc291851819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.insert-ordered-containers: fix build
+Date: Mon, 10 Jun 2019 04:57:05 +0000
+Message-ID: <62903.c500291724@nixpkgs.nixlore.dev>
+In-Reply-To: <62903@nixpkgs.nixlore.dev>
+References: <62903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62878#discussion_r291878944
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62903#issuecomment-500291724
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/kochi-substitute-naga10/default.nix b/pkgs/data/fonts/kochi-substitute-naga10/default.nix
-> @@ -5,7 +5,7 @@ in
->  fetchzip {
->    name = "kochi-substitute-naga10-${version}";
->  
-> -  url = "mirror://sourceforgejp/efont/5411/kochi-substitute-${version}.tar.bz2";
-> +  url = "mirror://osdn/efont/efont/5411/kochi-substitute-${version}.tar.bz2";
-
-yes, fixed. Thanks!
+Checked patch in rev 168d1031af4 (latest nixos-unstable) - worked build
