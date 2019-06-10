@@ -1,33 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nomad: no need to pin to go 1.10, drop/clean
-Date: Mon, 10 Jun 2019 03:06:56 +0000
-Message-ID: <62922.patch.0c8bc3b5cca5@nixpkgs.nixlore.dev>
-In-Reply-To: <62922@nixpkgs.nixlore.dev>
-References: <62922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-overlayfs: 0.3 -> 0.4
+Date: Mon, 10 Jun 2019 03:07:53 +0000
+Message-ID: <62923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62922/commits/0c8bc3b5cca5cd7507905c6bd0808d242318b0d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62923
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6963debd91e8..2418eb5f1e47 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4826,9 +4826,7 @@ in
- 
-   noip = callPackage ../tools/networking/noip { };
- 
--  nomad = callPackage ../applications/networking/cluster/nomad {
--    buildGoPackage = buildGo110Package;
--  };
-+  nomad = callPackage ../applications/networking/cluster/nomad { };
- 
-   notable = callPackage ../applications/misc/notable { };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62923
+base-commit: 144f1c2a7d092598cdd76289ecc1f85fc683da1e
