@@ -1,18 +1,41 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
-Date: Mon, 10 Jun 2019 16:01:55 +0000
-Message-ID: <62864.c500473552@nixpkgs.nixlore.dev>
-In-Reply-To: <62864@nixpkgs.nixlore.dev>
-References: <62864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resolvconf service: init
+Date: Mon, 10 Jun 2019 16:03:53 +0000
+Message-ID: <62955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864#issuecomment-500473552
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62955
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 wrote:
-> @pacien before I start the testing - can you please move the package into its own directory as done for the discord bridge? It's IMHO better to move such big packages into their own directory as they tend to make the maintenance of such a big package set even harder and it's easier for me to cherry-pick this onto my nixpkgs tracking branch I use to deploy my stuff :)
+###### Motivation for this change
 
-Even though I agree that it's simpler to isolate and cherry-pick, I remember having been told to do the exact opposite for another PR: https://github.com/NixOS/nixpkgs/pull/58096#issuecomment-483024600
+This is a refactor of how resolvconf is managed on NixOS. We split it
+into a separate service which is enabled internally depending on whether
+we want /etc/resolv.conf to be managed by it. Various services now take
+advantage of those configuration options, in particular NetworkManager
+which fixes #61490.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested that #61490 is fixed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62955
+base-commit: 6fe71e632c6a641cee53320c58119e0ae70146d5
