@@ -1,37 +1,39 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: 10.3.4 -> 10.3.5
-Date: Mon, 10 Jun 2019 19:23:05 +0000
-Message-ID: <62965.patch.1debfdbf9ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <62965@nixpkgs.nixlore.dev>
-References: <62965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generate-config: add support for bcache
+Date: Mon, 10 Jun 2019 19:24:48 +0000
+Message-ID: <62966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62965/commits/1debfdbf9ae9c2d460df87ed7b3c4eeb8a666c92
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62966
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add "bcache" to boot.initrd.availableKernelModules if a bcache device is
+detected.
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index e481c7aaa037..45f58cc7ab92 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.3.4";
-+  version = "10.3.5";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "0wc69dnc3bvzn26nw9ql814y2v7rypjlrw9iqkdganba9pkxa74j";
-+    sha256 = "12asyrj2ax699gaf8402xfx049n6x0v8j5sba229vw1s66c2m8j2";
-   };
- 
-   buildInputs = [
+This fixes a problem I've had one too many times: I install NixOS and
+forget to add "bcache", resulting in an unbootable machine (until fixed
+with Live CD). Now NixOS will do it for me.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62966
+base-commit: 221a40b7dd54f4b2844bcf199f69fd955cc686b5
