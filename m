@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.15 -> 2.0.16
-Date: Mon, 10 Jun 2019 20:44:00 +0000
-Message-ID: <62918.merged.1560199440@nixpkgs.nixlore.dev>
-In-Reply-To: <62918@nixpkgs.nixlore.dev>
-References: <62918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
+Date: Mon, 10 Jun 2019 20:46:42 +0000
+Message-ID: <62899.rc292184524@nixpkgs.nixlore.dev>
+In-Reply-To: <62899.rc291884727@nixpkgs.nixlore.dev>
+References: <62899@nixpkgs.nixlore.dev> <62899.rc291884727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62918
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r292184524
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd736e6aa77d22ee9d0cd0dc9dd12f7cee70fbbc.
+> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+> @@ -30,12 +39,25 @@ let
+> [...]
+> +            /*
+> +            Node/NPM based dependecies can be upgraded using script
+> +            `packages/generate-node-packages.sh`.
+> +            Packages which rely on `bin-wrap` will fail by default
+> +            and can be patched using `patchBinwrap` function defined in `packages/patch-binwrap.nix`.
+> +            */
+> +            elm-test = patchBinwrap [elmi-to-json] elmNodePackages.elm-test;
+> +            elm-verify-examples = patchBinwrap [elmi-to-json] elmNodePackages.elm-verify-examples;
+
+feel free to submit suggestion as I'm not entirely sure if I understand what you mean fully.
