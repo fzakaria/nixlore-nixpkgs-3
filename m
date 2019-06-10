@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python modules/robotframework sshlibrary
-Date: Mon, 10 Jun 2019 12:15:31 +0000
-Message-ID: <62943.c500395081@nixpkgs.nixlore.dev>
-In-Reply-To: <62943@nixpkgs.nixlore.dev>
-References: <62943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] udisks1: mark as broken
+Date: Mon, 10 Jun 2019 12:32:43 +0000
+Message-ID: <62946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62943#issuecomment-500395081
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62946
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase instead of using a merge.
+The build has been broken for a long time; udisks1 is also deprecated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62946
+base-commit: 8f2a77e1de8b53688993d712445874dd0e1fb1b6
