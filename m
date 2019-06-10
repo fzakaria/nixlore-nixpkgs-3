@@ -1,37 +1,43 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xpra: drop conflicting hunk from patch
-Date: Mon, 10 Jun 2019 03:04:23 +0000
-Message-ID: <62920.patch.f7b8537fbdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <62920@nixpkgs.nixlore.dev>
-References: <62920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul: 1.4.2 -> 1.5.1
+Date: Mon, 10 Jun 2019 03:05:33 +0000
+Message-ID: <62921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62920/commits/f7b8537fbdbd81e2c8e4c9f67e0be245d598ed53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62921
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xpra/fix-paths.patch | 9 ---------
- 1 file changed, 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/xpra/fix-paths.patch b/pkgs/tools/X11/xpra/fix-paths.patch
-index ac8107235be5..6de9dccfb167 100644
---- a/pkgs/tools/X11/xpra/fix-paths.patch
-+++ b/pkgs/tools/X11/xpra/fix-paths.patch
-@@ -1,14 +1,5 @@
- --- a/setup.py
- +++ b/setup.py
--@@ -1885,7 +1885,7 @@
--     if OSX:
--         pycairo = "py3cairo"
--     else:
---        pycairo = "pycairo"
--+        pycairo = "py3cairo"
--     cython_add(Extension("xpra.client.gtk3.cairo_workaround",
--                 ["xpra/client/gtk3/cairo_workaround.pyx"],
--                 **pkgconfig(pycairo)
- @@ -2363,10 +2363,7 @@
-      v4l2_pkgconfig = pkgconfig()
-      #fuly warning: cython makes this difficult,
+Changelogs, read careful for security and compatibility:
+
+* https://github.com/hashicorp/consul/blob/v1.5.1/CHANGELOG.md
+* https://github.com/hashicorp/consul/blob/v1.5.0/CHANGELOG.md
+  **CVE-2019-9900 and CVE-2019-9901**
+* https://github.com/hashicorp/consul/blob/v1.4.5/CHANGELOG.md
+* https://github.com/hashicorp/consul/blob/v1.4.4/CHANGELOG.md
+  **CVE-2019-9764** (introduced in 1.4.3)
+* https://github.com/hashicorp/consul/blob/v1.4.3/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62921
+base-commit: 0a59b4d3b4a68920ec2fdd4d43b6d8118287f473
