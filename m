@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/memcached: Isolate the service
-Date: Mon, 10 Jun 2019 08:00:45 +0000
-Message-ID: <62936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/memcached: Isolate the service
+Date: Mon, 10 Jun 2019 08:00:46 +0000
+Message-ID: <62936.patch.c0e5acb16dec@nixpkgs.nixlore.dev>
+In-Reply-To: <62936@nixpkgs.nixlore.dev>
+References: <62936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62936/commits/c0e5acb16dece02c6e8f8f3090949ae2b7b45d03
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 memcached is (as the name suggests) an in-memory database so FS access
 is not required.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/memcached.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62936
-base-commit: 80b51d983ae77f47910ba26305023efbfdb62e91
+diff --git a/nixos/modules/services/databases/memcached.nix b/nixos/modules/services/databases/memcached.nix
+index 052ff1f308eb..f9e403dfc0c2 100644
+--- a/nixos/modules/services/databases/memcached.nix
++++ b/nixos/modules/services/databases/memcached.nix
+@@ -86,7 +86,25 @@ in
+         in "${memcached}/bin/memcached ${networking} -m ${toString cfg.maxMemory} -c ${toString cfg.maxConnections} ${concatStringsSep " " cfg.extraOptions}";
+ 
+         User = cfg.user;
++
++        # Filesystem access
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
+         RuntimeDirectory = "memcached";
++        # Caps
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++        # Misc.
++        LockPersonality = true;
++        RestrictRealtime = true;
++        PrivateMounts = true;
++        PrivateUsers = true;
++        MemoryDenyWriteExecute = true;
+       };
+     };
+   };
