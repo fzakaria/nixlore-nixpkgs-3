@@ -1,20 +1,15 @@
-From: "bosomt" <bosomt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for Package: 'jdownloader'
-Date: Tue, 04 Jun 2019 08:11:49 +0000
-Message-ID: <41321.c498569160@nixpkgs.nixlore.dev>
-In-Reply-To: <41321@nixpkgs.nixlore.dev>
-References: <41321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: allows to be less strict on modDirVersion
+Date: Mon, 10 Jun 2019 02:46:35 +0000
+Message-ID: <41262.closed.1560134795@nixpkgs.nixlore.dev>
+In-Reply-To: <41262@nixpkgs.nixlore.dev>
+References: <41262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41321#issuecomment-498569160
-X-GitHub-Login: bosomt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41262
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MicrosoftTakeover thank you very much !
-
-but i will stay with remote web management, that tool is asking for:
-718,2 MB will be downloaded in total.
-2,3 GB more disk space will be used.
-that's little bit too much ;)
+Closed without merging.
