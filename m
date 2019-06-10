@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaLib: 1.1.8 -> 1.1.9
-Date: Sun, 09 Jun 2019 14:18:30 +0000
-Message-ID: <61269.c500215607@nixpkgs.nixlore.dev>
-In-Reply-To: <61269@nixpkgs.nixlore.dev>
-References: <61269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Feature/qt clang integration
+Date: Mon, 10 Jun 2019 09:35:01 +0000
+Message-ID: <61348.c500354534@nixpkgs.nixlore.dev>
+In-Reply-To: <61348@nixpkgs.nixlore.dev>
+References: <61348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61269#issuecomment-500215607
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61348#issuecomment-500354534
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted for now in https://github.com/NixOS/nixpkgs/pull/62895.
+Let's not keep this stalled - you tested it on two machines so this should be enough. Merging, thanks!
