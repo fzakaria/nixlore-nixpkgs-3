@@ -1,39 +1,74 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acme-tiny: 2016-03-26 -> 4.0.4
-Date: Mon, 10 Jun 2019 03:20:41 +0000
-Message-ID: <62931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acme-tiny: 2016-03-26 -> 4.0.4
+Date: Mon, 10 Jun 2019 03:20:42 +0000
+Message-ID: <62931.patch.ea18bea382d5@nixpkgs.nixlore.dev>
+In-Reply-To: <62931@nixpkgs.nixlore.dev>
+References: <62931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62931/commits/ea18bea382d5efdead57b7abb29b93d9275e7143
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 * fetch from pypi
 * nearly fix tests,
   but they seem to hang so leaving disabled for now
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/acme-tiny/default.nix      | 36 ++++++++-----------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
-Have not tried actually using this script, sorry.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62931
-base-commit: 144f1c2a7d092598cdd76289ecc1f85fc683da1e
+diff --git a/pkgs/development/python-modules/acme-tiny/default.nix b/pkgs/development/python-modules/acme-tiny/default.nix
+index 759ed2086fce..e212e83c2708 100644
+--- a/pkgs/development/python-modules/acme-tiny/default.nix
++++ b/pkgs/development/python-modules/acme-tiny/default.nix
+@@ -1,34 +1,26 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub
+-, python, openssl }:
++{ stdenv, buildPythonPackage, fetchPypi, setuptools_scm, fusepy, fuse
++, openssl }:
+ 
+ buildPythonPackage rec {
+   pname = "acme-tiny";
+-  version = "2016-03-26";
++  version = "4.0.4";
+ 
+-  src = fetchFromGitHub {
+-    sha256 = "0ngmr3kxcvlqa9mrv3gx0rg4r67xvdjplqfminxliri3ipak853g";
+-    rev = "7a5a2558c8d6e5ab2a59b9fec9633d9e63127971";
+-    repo = "acme-tiny";
+-    owner = "diafygi";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0vqlmvk34jgvgx3qdsh50q7m4aiy02786jyjjcq45dcws7a4f9f1";
+   };
+ 
+-  # source doesn't have any python "packaging" as such
+-  configurePhase = " ";
+-  buildPhase = " ";
+-  # the tests are... complex
+-  doCheck = false;
+-
+   patchPhase = ''
+-    substituteInPlace acme_tiny.py --replace "openssl" "${openssl.bin}/bin/openssl"
++    substituteInPlace acme_tiny.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
++    substituteInPlace tests/monkey.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
++    substituteInPlace tests/test_module.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
++    substituteInPlace tests/monkey.py --replace /etc/ssl/openssl.cnf ${openssl.out}/etc/ssl/openssl.cnf
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/${python.sitePackages}/
+-    cp acme_tiny.py $out/${python.sitePackages}/
+-    mkdir -p $out/bin
+-    ln -s $out/${python.sitePackages}/acme_tiny.py $out/bin/acme_tiny
+-    chmod +x $out/bin/acme_tiny
+-  '';
++  buildInputs = [ setuptools_scm ];
++  checkInputs = [ fusepy fuse ];
++
++  doCheck = false; # seems to hang, not sure
+ 
+   meta = with stdenv.lib; {
+     description = "A tiny script to issue and renew TLS certs from Let's Encrypt";
