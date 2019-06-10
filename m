@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bootloop after corrupt suspend without ability to rollback to prev. gen
-Date: Thu, 30 May 2019 11:20:54 +0000
-Message-ID: <42750.c497297024@nixpkgs.nixlore.dev>
-In-Reply-To: <42750@nixpkgs.nixlore.dev>
-References: <42750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: export QT_PLUGIN_PATH in shellHook
+Date: Mon, 10 Jun 2019 02:47:20 +0000
+Message-ID: <42864.c500274487@nixpkgs.nixlore.dev>
+In-Reply-To: <42864@nixpkgs.nixlore.dev>
+References: <42864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42750#issuecomment-497297024
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42864#issuecomment-500274487
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@denten could you paste here the steps you used to clear the image, in case other people are bitten by this?
+seems like more holistic solutions are coming up. closing
