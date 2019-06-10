@@ -1,40 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwhich: 2019-03-20 -> 1.1.0
-Date: Mon, 10 Jun 2019 03:18:53 +0000
-Message-ID: <62930.patch.e1985734071e@nixpkgs.nixlore.dev>
-In-Reply-To: <62930@nixpkgs.nixlore.dev>
-References: <62930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acme-tiny: 2016-03-26 -> 4.0.4
+Date: Mon, 10 Jun 2019 03:20:41 +0000
+Message-ID: <62931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62930/commits/e1985734071e0f82e2ae47b68e61ea85c3bf6d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62931
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-musl, openbsd support
----
- pkgs/development/tools/misc/libwhich/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/libwhich/default.nix b/pkgs/development/tools/misc/libwhich/default.nix
-index 58aca8a8b5a4..c751c2755587 100644
---- a/pkgs/development/tools/misc/libwhich/default.nix
-+++ b/pkgs/development/tools/misc/libwhich/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwhich";
--  version = "2019-03-20";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "vtjnash";
-     repo = pname;
--    rev = "b348872107c77cba50b60475aa8ce2ddba86aac0";
--    sha256 = "0fd8hsdc9b9v83j89mxvisgrz77q9rlxnbzd6j63wq66h95r02r9";
-+    rev = "v${version}";
-+    sha256 = "0s0pqai61jszmi495k621rdlf288ij67adkz72hwqqarqp54idhb";
-   };
- 
-   installPhase = ''
+* fetch from pypi
+* nearly fix tests,
+  but they seem to hang so leaving disabled for now
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Have not tried actually using this script, sorry.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62931
+base-commit: 144f1c2a7d092598cdd76289ecc1f85fc683da1e
