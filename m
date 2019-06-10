@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mlgmpidl: 1.2.8 -> 1.2.10
-Date: Mon, 10 Jun 2019 15:18:53 +0000
-Message-ID: <62944.c500455940@nixpkgs.nixlore.dev>
-In-Reply-To: <62944@nixpkgs.nixlore.dev>
-References: <62944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mirrors: rename sourceforgejp to osdn
+Date: Mon, 10 Jun 2019 15:39:16 +0000
+Message-ID: <62878.merged.1560181156@nixpkgs.nixlore.dev>
+In-Reply-To: <62878@nixpkgs.nixlore.dev>
+References: <62878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62944#issuecomment-500455940
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62878
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build glsurf framac
+Merged into master as b6db1b9edff5f905b9751b6dbc743ce1dc5f8a65.
