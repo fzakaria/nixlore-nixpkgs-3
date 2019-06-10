@@ -1,15 +1,36 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: 7.4.909 -> 8.1.1517
-Date: Mon, 10 Jun 2019 06:39:07 +0000
-Message-ID: <62934.c500308917@nixpkgs.nixlore.dev>
-In-Reply-To: <62934@nixpkgs.nixlore.dev>
-References: <62934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-notes: document changed CargoSha256 hashes
+Date: Mon, 10 Jun 2019 06:44:39 +0000
+Message-ID: <62935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62934#issuecomment-500308917
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62935
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested some basic functionality, such as `:py3 print("hello")` and `:ruby print("hello")`. I also verified that it builds with `usePython27` set (and that `:py print("hello")` works there). I was somewhat tempted to just enable both python2 and python3 simultaneously, which apparently works with some limitations, but decided it was better not to.
+###### Motivation for this change
+
+cargoSha256 hashes change as result of changes in cargo-vendor, as
+discussed in #60668.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62935
+base-commit: 80b51d983ae77f47910ba26305023efbfdb62e91
