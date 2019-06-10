@@ -1,37 +1,32 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bind: Remove deprecated flag from rndc-confgen
-Date: Mon, 10 Jun 2019 23:10:59 +0000
-Message-ID: <62972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: Remove deprecated flag from rndc-confgen
+Date: Mon, 10 Jun 2019 23:11:00 +0000
+Message-ID: <62972.patch.a77d2d67852c@nixpkgs.nixlore.dev>
+In-Reply-To: <62972@nixpkgs.nixlore.dev>
+References: <62972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62972/commits/a77d2d67852c03670833ae7529209e83851d74b2
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes bind.service startup issue after NixOS/nixpkgs#61619
-
-###### Motivation for this change
-
-The bind service won't start on current unstable channel.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/bind.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62972
-base-commit: 1b37a0e9a82909fcd828bf5d040d1fa553df6739
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index 98486cefd528..7f89cff22329 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -184,7 +184,7 @@ in
+       preStart = ''
+         mkdir -m 0755 -p /etc/bind
+         if ! [ -f "/etc/bind/rndc.key" ]; then
+-          ${pkgs.bind.out}/sbin/rndc-confgen -r /dev/urandom -c /etc/bind/rndc.key -u ${bindUser} -a -A hmac-sha256 2>/dev/null
++          ${pkgs.bind.out}/sbin/rndc-confgen -c /etc/bind/rndc.key -u ${bindUser} -a -A hmac-sha256 2>/dev/null
+         fi
+ 
+         ${pkgs.coreutils}/bin/mkdir -p /run/named
