@@ -1,18 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.65.0 -> 7.65.1
-Date: Mon, 10 Jun 2019 11:37:02 +0000
-Message-ID: <62928.c500386081@nixpkgs.nixlore.dev>
-In-Reply-To: <62928@nixpkgs.nixlore.dev>
-References: <62928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.3.2 -> 0.3.3
+Date: Mon, 10 Jun 2019 11:37:35 +0000
+Message-ID: <62916.r247570512@nixpkgs.nixlore.dev>
+In-Reply-To: <62916@nixpkgs.nixlore.dev>
+References: <62916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62928#issuecomment-500386081
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62916#pullrequestreview-247570512
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg go go gadget rebuild
-@GrahamcOfBorg if at first you don't succeed, try try again
-@GrahamcOfBorg get knocked down, you get up again, never gonna keep borg down
-@GrahamcOfBorg build curl
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg evals
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
