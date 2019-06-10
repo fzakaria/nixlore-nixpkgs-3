@@ -1,38 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: 3.0.7 - security!
-Date: Mon, 10 Jun 2019 12:08:34 +0000
-Message-ID: <62945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: 3.0.7 - security!
+Date: Mon, 10 Jun 2019 12:08:35 +0000
+Message-ID: <62945.patch.02e6a5fd123f@nixpkgs.nixlore.dev>
+In-Reply-To: <62945@nixpkgs.nixlore.dev>
+References: <62945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62945/commits/02e6a5fd123f53d856b7e403c286f30df95ccba7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 http://www.jbkempf.com/blog/post/2019/VLC-3.0.7-and-security
 
 NEWS here: https://www.videolan.org/developers/vlc-branch/NEWS
 (will likely always point to latest release, FWIW, scroll as needed)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/vlc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62945
-base-commit: 8f2a77e1de8b53688993d712445874dd0e1fb1b6
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 7f1233a4e04e..c9fc11e889df 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -26,11 +26,11 @@ assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null);
+ 
+ stdenv.mkDerivation rec {
+   name = "vlc-${version}";
+-  version = "3.0.6";
++  version = "3.0.7";
+ 
+   src = fetchurl {
+     url = "http://get.videolan.org/vlc/${version}/${name}.tar.xz";
+-    sha256 = "1lvyyahv6g9zv7m5g5qinyrwmw47zdsd5ysimb862j7kw15nvh8q";
++    sha256 = "05irswyg9acflxzy4vfyvgi643r72vsvagv118zawjqg1wagxdaw";
+   };
+ 
+   # VLC uses a *ton* of libraries for various pieces of functionality, many of
