@@ -1,15 +1,18 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl: 7.65.0 -> 7.65.1
-Date: Mon, 10 Jun 2019 11:29:12 +0000
-Message-ID: <62928.c500384249@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2019 11:37:02 +0000
+Message-ID: <62928.c500386081@nixpkgs.nixlore.dev>
 In-Reply-To: <62928@nixpkgs.nixlore.dev>
 References: <62928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62928#issuecomment-500384249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62928#issuecomment-500386081
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg round2fight
+@GrahamcOfBorg go go gadget rebuild
+@GrahamcOfBorg if at first you don't succeed, try try again
+@GrahamcOfBorg get knocked down, you get up again, never gonna keep borg down
+@GrahamcOfBorg build curl
