@@ -1,17 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nim: 0.19.4 -> 0.20.0
-Date: Mon, 10 Jun 2019 09:56:52 +0000
-Message-ID: <62845.c500360647@nixpkgs.nixlore.dev>
-In-Reply-To: <62845@nixpkgs.nixlore.dev>
-References: <62845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
+Date: Mon, 10 Jun 2019 10:03:46 +0000
+Message-ID: <62753.rc291952051@nixpkgs.nixlore.dev>
+In-Reply-To: <62753.rc291052618@nixpkgs.nixlore.dev>
+References: <62753@nixpkgs.nixlore.dev> <62753.rc291052618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62845#issuecomment-500360647
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r291952051
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice cleanups as well! Could you please run the relevant ```pre``` and ```post``` hooks from the various phases as well?
+> diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    chmod +x $out/bin/${pname} $out/share/${pname}
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Ledger Live (Desktop)";
+> +    longDescription = ''
+> +      Ledger Live (Desktop)
+> +    '';
 
-Also, are you sure that ```tzdata``` isn't needed a proper buildInput?
+@alexarice how's this?
