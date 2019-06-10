@@ -1,24 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.4.20 -> 0.4.21 (module, drop deps.nix)
-Date: Mon, 10 Jun 2019 03:13:09 +0000
-Message-ID: <62917.rc291868729@nixpkgs.nixlore.dev>
-In-Reply-To: <62917.patch.594d5d848703@nixpkgs.nixlore.dev>
-References: <62917@nixpkgs.nixlore.dev> <62917.patch.594d5d848703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xvfb_run: fix hash
+Date: Mon, 10 Jun 2019 03:13:22 +0000
+Message-ID: <62926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62917#discussion_r291868729
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62926
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-> @@ -1,21 +1,21 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGoModule, fetchFromGitHub }:
->  
-> -buildGoPackage rec {
-> +buildGoModule rec {
->    name = "ipfs-${version}";
+###### Motivation for this change
+While trying to upgrade from 18.09 to 19.03 locally, I had to override the `xvfb_run` hash.
 
-buildGoModule won't accept `pname =` ?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62926
+base-commit: 144f1c2a7d092598cdd76289ecc1f85fc683da1e
