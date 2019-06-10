@@ -1,73 +1,40 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restoring OpenCL support in Mesa
-Date: Mon, 10 Jun 2019 20:03:30 +0000
-Message-ID: <62933.c500573226@nixpkgs.nixlore.dev>
-In-Reply-To: <62933@nixpkgs.nixlore.dev>
-References: <62933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generate-config: add dm-snapshot module if LVM is detected
+Date: Mon, 10 Jun 2019 20:10:36 +0000
+Message-ID: <62969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62933#issuecomment-500573226
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62969
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like just reverting d21b670 and patching up a few omissions makes something that at least builds `libMesaOpenCL.so` (in mesa-drivers) and even `/run/opengl-driver/etc/OpenCL/vendors/mesa.icd` seems to show up correctly.  I guess mesa-drivers is already in `hardware.opengl.extraPackages`.  Before I create an `opencl` output, I'd like to understand whether it's still worthwhile.  mesa-drivers already looks pretty large, so is the overhead of carrying libclang all that significant?
+###### Motivation for this change
+Without this, the system becomes unbootable if the user creates a LVM
+snapshot and reboots.
 
-Also, I can't yet claim that it actually works.  The Mesa OpenCL ICD is picked up just fine, but my device (Vega 64 GPU) is not found.  Haven't investigated closely yet.  It should be supported, as it works fine in the Mesa that Fedora ships.
+Fixes https://github.com/NixOS/nixpkgs/issues/33646
 
-In case anyone is curious, these are the changes I made:
+(The same kind of problem was fixed in RHEL a few years back:
+https://bugzilla.redhat.com/show_bug.cgi?id=1287940)
 
-```
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 5bc1dfaf878..4826722c956 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -10,6 +10,7 @@
- , vulkanDrivers ? null
- , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" "drm" ]
- , OpenGL, Xplugin
-+, libclc
- }:
- 
- /** Packaging design:
-@@ -69,6 +70,7 @@ in
- let
-   version = "18.3.4";
-   branch  = head (splitString "." version);
-+  clang = if llvmPackages ? clang-unwrapped then llvmPackages.clang-unwrapped else llvmPackages.clang;
- in
- 
- let self = stdenv.mkDerivation {
-@@ -131,7 +133,9 @@ let self = stdenv.mkDerivation {
-     "--enable-llvm-shared-libs"
-     (enableFeature stdenv.isLinux "omx-bellagio")
-     (enableFeature stdenv.isLinux "va")
--    "--disable-opencl"
-+   "--enable-opencl"
-+   "--enable-opencl-icd"
-+   "--with-clang-libdir=${clang}/lib"
-   ];
- 
-   nativeBuildInputs = [
-@@ -147,7 +151,7 @@ let self = stdenv.mkDerivation {
-   buildInputs = with xorg; [
-     expat llvmPackages.llvm libglvnd xorgproto
-     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
--    libffi libvdpau libelf libXvMC
-+    libffi libvdpau libelf libXvMC libclc clang
-     libpthreadstubs openssl /*or another sha1 provider*/
-   ] ++ lib.optionals (elem "wayland" eglPlatforms) [ wayland wayland-protocols ]
-     ++ lib.optionals stdenv.isLinux [ valgrind-light libomxil-bellagio libva-minimal ];
-@@ -173,7 +177,9 @@ let self = stdenv.mkDerivation {
-       $out/lib/vdpau         \
-       $out/lib/bellagio      \
-       $out/lib/libxatracker* \
--      $out/lib/libvulkan_*
-+      $out/lib/libvulkan_*   \
-+      $out/lib/gallium-pipe  \
-+      $out/lib/libMesaOpenCL*
- 
-     # Move other drivers to a separate output
-     mv $out/lib/dri/* $drivers/lib/dri # */
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62969
+base-commit: 9e45f6feac633fdc41eaaaa1ad65d77bda252472
