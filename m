@@ -1,15 +1,39 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matoruru" <matoruru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update lilypond*
-Date: Mon, 10 Jun 2019 08:45:02 +0000
-Message-ID: <62937.c500340181@nixpkgs.nixlore.dev>
-In-Reply-To: <62937@nixpkgs.nixlore.dev>
-References: <62937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim module: init at 0.3.4
+Date: Mon, 10 Jun 2019 08:53:57 +0000
+Message-ID: <62938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62937#issuecomment-500340181
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938
+X-GitHub-Login: matoruru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, nice
+I added a module for neovim settings.
+
+My motivations for this are that a module for setting default editor to neovim did not exist and to provide the `programs.neovim.defaultEditor`.
+
+It works on my environment and is almost same to [programs.vim module](https://github.com/NixOS/nixpkgs/blob/release-19.03/nixos/modules/programs/vim.nix).
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62938
+base-commit: 80b51d983ae77f47910ba26305023efbfdb62e91
