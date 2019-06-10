@@ -1,21 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.10.3 -> 0.11.0
-Date: Mon, 10 Jun 2019 20:40:41 +0000
-Message-ID: <62925.r247833372@nixpkgs.nixlore.dev>
-In-Reply-To: <62925@nixpkgs.nixlore.dev>
-References: <62925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
+Date: Mon, 10 Jun 2019 20:40:49 +0000
+Message-ID: <62899.rc292182330@nixpkgs.nixlore.dev>
+In-Reply-To: <62899.rc291845367@nixpkgs.nixlore.dev>
+References: <62899@nixpkgs.nixlore.dev> <62899.rc291845367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62925#pullrequestreview-247833372
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r292182330
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/elm/packages/patches/elmi-to-json.patch b/pkgs/development/compilers/elm/packages/patches/elmi-to-json.patch
+> @@ -0,0 +1,31 @@
+> [...]
+> ++  - directory
+> ++  - filepath
+> ++  - optparse-applicative
+> ++  - safe-exceptions
+> ++  - text
+> +   ghc-options:
+> +   - -Wall
+> +   - -Werror
 
-@mmahut Thank you for your help, very much appreciated!
+I have an issue with `doJailbreak`. Apparently because of elmi-to-nix uses `package.yaml` and doesn't contain `.cabal` file. I dug into `haskell.lib` using repl but it seems to me there is not build in a way to deal with it so I think patch might be still the best option.
 
-LGTM
-
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+```
+jailbreak-cabal: dieVerbatim: user error (jailbreak-cabal: Error Parsing: file "elmi-to-json.cabal" doesn't exist.
+```
