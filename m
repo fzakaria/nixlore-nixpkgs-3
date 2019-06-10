@@ -1,19 +1,15 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Write a guide for debugging (not even WIP)
-Date: Mon, 10 Jun 2019 22:29:27 +0000
-Message-ID: <62913.c500618099@nixpkgs.nixlore.dev>
-In-Reply-To: <62913@nixpkgs.nixlore.dev>
-References: <62913@nixpkgs.nixlore.dev>
+Subject: Re: Restoring OpenCL support in Mesa
+Date: Mon, 10 Jun 2019 22:42:25 +0000
+Message-ID: <62933.c500620859@nixpkgs.nixlore.dev>
+In-Reply-To: <62933@nixpkgs.nixlore.dev>
+References: <62933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62913#issuecomment-500618099
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62933#issuecomment-500620859
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this factoid from the bot:
-
-```
-Use NIX_COUNT_CALLS=1 and/or NIX_SHOW_STATS=1 to profile Nix evaluation
-```
+IIRC we now don't really need to separate `.out` and `.drivers`, as package closures should only refer to the libglvnd stubs.  We indirect some paths through `${libglvnd.driverLink}` as well, and `dlopen()` cases would be likely suspects for that.  (I haven't really thought about these ATM.)
