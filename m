@@ -1,38 +1,38 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] waybar: 0.6.9 -> 0.7.0
-Date: Mon, 10 Jun 2019 13:08:18 +0000
-Message-ID: <62947.patch.0e8b303b8125@nixpkgs.nixlore.dev>
-In-Reply-To: <62947@nixpkgs.nixlore.dev>
-References: <62947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Resilio sync configuration fix and NixOS test
+Date: Mon, 10 Jun 2019 13:18:50 +0000
+Message-ID: <62948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62947/commits/0e8b303b81252923b44d51cb5528f7a6e41d008d
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62948
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index e704d028e226..0be04c895e35 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -9,13 +9,13 @@
- }:
-   stdenv.mkDerivation rec {
-     pname = "waybar";
--    version = "0.6.9";
-+    version = "0.7.0";
- 
-     src = fetchFromGitHub {
-       owner = "Alexays";
-       repo = "Waybar";
-       rev = version;
--      sha256 = "08j4awlsi50n6lr3799vxy5l3jrl93s4n20csxi68p54xk80r2qc";
-+      sha256 = "0fylq8sz00zv7jvjp7pgckabvmhanpcsqfvpw8c84vy4d8dvqbkx";
-     };
- 
-     nativeBuildInputs = [
+This change bundles two commits:
+
+- The first commit fixes an error in the configuration when `directoryRoot` is used. The option was placed in the wrong section for current versions of Resilio Sync.
+- The second commit adds tests for Resilio Sync. This test would have caught the configuration error solved in the first commit.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62948
+base-commit: f9fbc9b11887ff8a3e043fb200a5abff4b86d16c
