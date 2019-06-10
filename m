@@ -1,31 +1,33 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] udisks-glue: mark as broken
-Date: Mon, 10 Jun 2019 12:32:45 +0000
-Message-ID: <62946.patch.f83357f60bb8@nixpkgs.nixlore.dev>
-In-Reply-To: <62946@nixpkgs.nixlore.dev>
-References: <62946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] waybar: 0.6.7 -> 0.7.0
+Date: Mon, 10 Jun 2019 13:08:14 +0000
+Message-ID: <62947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62946/commits/f83357f60bb872b7041380bc838f4042d51068c4
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62947
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only consumer of udisks1
----
- pkgs/os-specific/linux/udisks-glue/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/udisks-glue/default.nix b/pkgs/os-specific/linux/udisks-glue/default.nix
-index 37af3c92ea53..29e3fd2e2a8d 100644
---- a/pkgs/os-specific/linux/udisks-glue/default.nix
-+++ b/pkgs/os-specific/linux/udisks-glue/default.nix
-@@ -19,5 +19,7 @@ stdenv.mkDerivation {
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [pSub];
-     license = stdenv.lib.licenses.bsd2;
-+    broken = true;
-+    hydraPlatforms = [];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62947
+base-commit: 32b374f780601d7fa4153d1813dd1df09de525a1
