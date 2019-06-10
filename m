@@ -1,49 +1,32 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] networkmanager service: install strongswan configuration file only if enabled
-Date: Mon, 10 Jun 2019 16:10:25 +0000
-Message-ID: <62956.patch.493bb6035a88@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Update nixos/modules/services/networking/networkmanager.nix
+Date: Mon, 10 Jun 2019 16:10:26 +0000
+Message-ID: <62956.patch.48b3e7053424@nixpkgs.nixlore.dev>
 In-Reply-To: <62956@nixpkgs.nixlore.dev>
 References: <62956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62956/commits/493bb6035a88273250b48af69387fc5a7a372413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62956/commits/48b3e7053424f6af56c44b72fe87bb776e69f1bf
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: worldofpeace <worldofpeace@protonmail.ch>
 ---
- nixos/modules/services/networking/networkmanager.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/networkmanager.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 2dc3681f2b46..76fdcd08d8ab 100644
+index 76fdcd08d8ab..b5ee7c470e32 100644
 --- a/nixos/modules/services/networking/networkmanager.nix
 +++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -421,9 +421,6 @@ in {
-       { source = "${networkmanager-l2tp}/lib/NetworkManager/VPN/nm-l2tp-service.name";
-         target = "NetworkManager/VPN/nm-l2tp-service.name";
-       }
--      { source = "${networkmanager_strongswan}/lib/NetworkManager/VPN/nm-strongswan-service.name";
--        target = "NetworkManager/VPN/nm-strongswan-service.name";
--      }
-       { source = "${networkmanager-iodine}/lib/NetworkManager/VPN/nm-iodine-service.name";
-         target = "NetworkManager/VPN/nm-iodine-service.name";
-       }
-@@ -436,11 +433,15 @@ in {
-         target = "NetworkManager/dispatcher.d/${dispatcherTypesSubdirMap.${s.type}}03userscript${lib.fixedWidthNumber 4 i}";
-         mode = "0544";
-       }) cfg.dispatcherScripts
--      ++ optional (dynamicHostsEnabled)
-+      ++ optional dynamicHostsEnabled
-            { target = "NetworkManager/dnsmasq.d/dyndns.conf";
-              text = concatMapStrings (n: ''
-                hostsdir=/run/NetworkManager/hostsdirs/${n}
-              '') (attrNames cfg.dynamicHosts.hostsDirs);
-+           }
-+      ++ optional cfg.enableStrongSwan
-+           { source = "${pkgs.networkmanager_strongswan}/lib/NetworkManager/VPN/nm-strongswan-service.name";
-+             target = "NetworkManager/VPN/nm-strongswan-service.name";
-            };
- 
-     environment.systemPackages = cfg.packages;
+@@ -70,7 +70,7 @@ let
+   overrideNameserversScript = pkgs.writeScript "02overridedns" ''
+     #!/bin/sh
+     PATH=${with pkgs; makeBinPath [ gnused gnugrep coreutils ]}
+-    tmp=`mktemp`
++    tmp=$(mktemp)
+     sed '/nameserver /d' /etc/resolv.conf > $tmp
+     grep 'nameserver ' /etc/resolv.conf | \
+       grep -vf ${ns (cfg.appendNameservers ++ cfg.insertNameservers)} > $tmp.ns
