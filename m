@@ -1,40 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-generate-config: add support for bcache
-Date: Mon, 10 Jun 2019 19:24:49 +0000
-Message-ID: <62966.patch.4755811a12c1@nixpkgs.nixlore.dev>
-In-Reply-To: <62966@nixpkgs.nixlore.dev>
-References: <62966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] backport wasmtime
+Date: Mon, 10 Jun 2019 19:27:54 +0000
+Message-ID: <62858.c500560894@nixpkgs.nixlore.dev>
+In-Reply-To: <62858@nixpkgs.nixlore.dev>
+References: <62858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62966/commits/4755811a12c11b5ed6f6ccd6036526d5869d9b17
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62858#issuecomment-500560894
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add "bcache" to boot.initrd.availableKernelModules if a bcache device is
-detected.
-
-This fixes a problem I've had one too many times: I install NixOS and
-forget to add "bcache", resulting in an unbootable machine (until fixed
-with Live CD). Now NixOS will do it for me.
----
- nixos/modules/installer/tools/nixos-generate-config.pl | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index b7e5b99a9e01..0ccdac30d915 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -258,6 +258,11 @@ foreach my $path (glob "/sys/class/{block,mmc_host}/*") {
-     }
- }
- 
-+# Add bcache module, if needed.
-+my @bcacheDevices = glob("/dev/bcache*");
-+if (scalar @bcacheDevices > 0) {
-+    push @initrdAvailableKernelModules, "bcache";
-+}
- 
- my $virt = `systemd-detect-virt`;
- chomp $virt;
+I think it just came from a successful `cargo build` run.
