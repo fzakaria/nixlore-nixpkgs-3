@@ -1,27 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
-Date: Tue, 11 Jun 2019 07:59:14 +0000
-Message-ID: <62899.rc292323435@nixpkgs.nixlore.dev>
-In-Reply-To: <62899.rc291845367@nixpkgs.nixlore.dev>
-References: <62899@nixpkgs.nixlore.dev> <62899.rc291845367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riemann-tools: 0.2.13 -> 0.2.14, add more config options
+Date: Tue, 11 Jun 2019 08:03:01 +0000
+Message-ID: <62607.c500733072@nixpkgs.nixlore.dev>
+In-Reply-To: <62607@nixpkgs.nixlore.dev>
+References: <62607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r292323435
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62607#issuecomment-500733072
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/patches/elmi-to-json.patch b/pkgs/development/compilers/elm/packages/patches/elmi-to-json.patch
-> @@ -0,0 +1,31 @@
-> [...]
-> ++  - directory
-> ++  - filepath
-> ++  - optparse-applicative
-> ++  - safe-exceptions
-> ++  - text
-> +   ghc-options:
-> +   - -Wall
-> +   - -Werror
-
-That's a bug in nixpkgs then, jailbreak should come after hpack has been ran.
+Thanks for your advice @srhb 
+I renamed the config option and removed the special option for attributes.
