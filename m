@@ -1,27 +1,15 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-safeupdate: init at 1.2
-Date: Tue, 11 Jun 2019 15:47:27 +0000
-Message-ID: <62907.rc292528521@nixpkgs.nixlore.dev>
-In-Reply-To: <62907.rc292458002@nixpkgs.nixlore.dev>
-References: <62907@nixpkgs.nixlore.dev> <62907.rc292458002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_tables: init at 1.2.0
+Date: Tue, 11 Jun 2019 15:59:32 +0000
+Message-ID: <62950.c500908220@nixpkgs.nixlore.dev>
+In-Reply-To: <62950@nixpkgs.nixlore.dev>
+References: <62950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62907#discussion_r292528521
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62950#issuecomment-500908220
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  version = "1.2";
-> +
-> +  buildInputs = [ postgresql ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner  = "eradman";
-> +    repo   = pname;
-> +    rev    = "${pname}-${version}";
-
-@marsam Done!
+@GrahamcOfBorg build postgresql.pkgs.temporal_tables
