@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] php: update build config and php package
-Date: Tue, 11 Jun 2019 10:22:17 +0000
-Message-ID: <62783.c500781326@nixpkgs.nixlore.dev>
-In-Reply-To: <62783@nixpkgs.nixlore.dev>
-References: <62783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_tables: init at 1.2.0
+Date: Tue, 11 Jun 2019 10:23:51 +0000
+Message-ID: <62950.c500781758@nixpkgs.nixlore.dev>
+In-Reply-To: <62950@nixpkgs.nixlore.dev>
+References: <62950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62783#issuecomment-500781326
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62950#issuecomment-500781758
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an option how to check?
+@GrahamcOfBorg build postgresql.pkgs.temporal_tables
