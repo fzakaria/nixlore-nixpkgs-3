@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caja-dropbox: fix python dependency
-Date: Tue, 11 Jun 2019 13:18:40 +0000
-Message-ID: <62617.c500836937@nixpkgs.nixlore.dev>
-In-Reply-To: <62617@nixpkgs.nixlore.dev>
-References: <62617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caja-with-extensions: init
+Date: Tue, 11 Jun 2019 13:18:41 +0000
+Message-ID: <62609.c500836944@nixpkgs.nixlore.dev>
+In-Reply-To: <62609@nixpkgs.nixlore.dev>
+References: <62609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62617#issuecomment-500836937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62609#issuecomment-500836944
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
