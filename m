@@ -1,37 +1,31 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melpa-stable-packages: remove unstable packages
-Date: Tue, 11 Jun 2019 20:04:44 +0000
-Message-ID: <62995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melpa-stable-packages: remove unstable packages
+Date: Tue, 11 Jun 2019 20:04:45 +0000
+Message-ID: <62995.patch.fcbec7e738b0@nixpkgs.nixlore.dev>
+In-Reply-To: <62995@nixpkgs.nixlore.dev>
+References: <62995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62995/commits/fcbec7e738b0560dc42dbaee5ad18b49f42d8e0a
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+During the last melpa-stable-packages update, there was an update script
+invocation error which resulted in melpa-stable-packages to also include
+all the unstable packages.
 
-During the last [melpa-stable-packages update](https://github.com/NixOS/nixpkgs/pull/62784), there was an update script invocation error which resulted in melpa-stable-packages to also include all the unstable packages.
-
-I have re-run the script correctly, so this commit removes all the unstable packages that were accidentally included.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I have re-run the script correctly, so this commit removes all the
+unstable packages that were accidentally included.
 ---
+ .../emacs-modes/melpa-stable-generated.nix    | 54544 +---------------
+ .../emacs-modes/melpa-stable-packages.nix     |     6 +-
+ 2 files changed, 902 insertions(+), 53648 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62995
-base-commit: 0dd06ec6e70454a7397e66b490cc557a3ea5b157
+[nixlore: this patch is 2459920 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/fcbec7e738b0560dc42dbaee5ad18b49f42d8e0a.patch
