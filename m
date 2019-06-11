@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riemann-tools: 0.2.13 -> 0.2.14, add more config options
-Date: Tue, 11 Jun 2019 18:04:34 +0000
-Message-ID: <62607.r248347965@nixpkgs.nixlore.dev>
-In-Reply-To: <62607@nixpkgs.nixlore.dev>
-References: <62607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: 7.4.909 -> 8.1.1517
+Date: Tue, 11 Jun 2019 18:17:22 +0000
+Message-ID: <62934.c500962735@nixpkgs.nixlore.dev>
+In-Reply-To: <62934@nixpkgs.nixlore.dev>
+References: <62934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62607#pullrequestreview-248347965
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62934#issuecomment-500962735
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+Updated to the just-released [snapshot-156](https://github.com/macvim-dev/macvim/releases/tag/snapshot-156) which includes a fix for the recent Vim CVE (relating to modelines).
