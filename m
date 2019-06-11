@@ -1,26 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: Don't ignore old overrides
-Date: Tue, 11 Jun 2019 22:45:03 +0000
-Message-ID: <62742.rc292688719@nixpkgs.nixlore.dev>
-In-Reply-To: <62742.rc290961655@nixpkgs.nixlore.dev>
-References: <62742@nixpkgs.nixlore.dev> <62742.rc290961655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.5.2 -> 1.0.0
+Date: Tue, 11 Jun 2019 22:49:09 +0000
+Message-ID: <62990.rc292689584@nixpkgs.nixlore.dev>
+In-Reply-To: <62990.rc292685488@nixpkgs.nixlore.dev>
+References: <62990@nixpkgs.nixlore.dev> <62990.rc292685488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62742#discussion_r292688719
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62990#discussion_r292689584
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7491,9 +7491,9 @@ in
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -23,18 +23,22 @@ let
+> [...]
+>      # adds an entry point for the service
+>      ./homeserver-script.patch
+>    ];
 >  
->    haskell = callPackage ./haskell-packages.nix { };
->  
-> -  haskellPackages = dontRecurseIntoAttrs (haskell.packages.ghc865.override {
-> -    overrides = haskell.packageOverrides;
-> -  });
-> +  haskellPackages = dontRecurseIntoAttrs (haskell.packages.ghc865.override (old: {
-> +    overrides = lib.composeExtensions (old.overrides or (self: super: {})) haskell.packageOverrides;
+> +  postPatch = ''
+> +    substituteInPlace tests/http/__init__.py --replace '"openssl"' '"${openssl}/bin/openssl"'
+> +  '';
+> +
 
-Not really sure, there might be some `.extend/.override/packageOverrides` whatever magic we're not seeing here, or maybe not. Unless somebody has a reason to keep this, I'll just remove this.
+Ah, yes! Thanks!
