@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
-Date: Tue, 11 Jun 2019 02:52:38 +0000
-Message-ID: <56119.c500667077@nixpkgs.nixlore.dev>
-In-Reply-To: <56119@nixpkgs.nixlore.dev>
-References: <56119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipad_charge: enable installation udev rules
+Date: Tue, 11 Jun 2019 03:24:24 +0000
+Message-ID: <56131.merged.1560223464@nixpkgs.nixlore.dev>
+In-Reply-To: <56131@nixpkgs.nixlore.dev>
+References: <56131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#issuecomment-500667077
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56131
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer did you change your mind on this?
+Merged into master as 82dd4e03e463a2fb02909d0d81a8db666d5625ec.
