@@ -1,17 +1,42 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Tue, 11 Jun 2019 00:43:55 +0000
-Message-ID: <61923.c500643351@nixpkgs.nixlore.dev>
-In-Reply-To: <61923@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pi-hole
+Date: Tue, 11 Jun 2019 11:03:00 +0000
+Message-ID: <61617.c500793160@nixpkgs.nixlore.dev>
+In-Reply-To: <61617@nixpkgs.nixlore.dev>
+References: <61617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-500643351
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-500793160
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 if you feel I've adequately addressed your most recent comments please feel free to merge as after you reported back on testing I feel this is ready.
+@boredom101 looking forward to it!
 
-Thanks everyone!
+FWIW I've got pihole running quite nicely in docker from nix with 
+
+```nix
+  docker-containers.pihole = {
+    image = "pihole/pihole:latest";
+    ports = [
+      "${serverIP}:53:53/tcp"
+      "${serverIP}:53:53/udp"
+      "3080:80"
+      "30443:443"
+    ];
+    volumes = [
+      "/var/lib/pihole/:/etc/pihole/"
+      "/var/lib/dnsmasq.d:/etc/dnsmasq.d/"
+    ];
+    environment = {
+      ServerIP = serverIP;
+    };
+    extraDockerOptions = [
+      "--cap-add=NET_ADMIN"
+      "--dns=127.0.0.1"
+      "--dns=1.1.1.1"
+    ];
+    workdir = "/var/lib/pihole/";
+  };
+```
