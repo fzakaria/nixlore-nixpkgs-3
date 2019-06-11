@@ -1,17 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: refactor
-Date: Tue, 11 Jun 2019 12:47:50 +0000
-Message-ID: <60664.c500825605@nixpkgs.nixlore.dev>
-In-Reply-To: <60664@nixpkgs.nixlore.dev>
-References: <60664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add support for Epson network scanners
+Date: Tue, 11 Jun 2019 21:44:30 +0000
+Message-ID: <60568.c501035056@nixpkgs.nixlore.dev>
+In-Reply-To: <60568@nixpkgs.nixlore.dev>
+References: <60568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60664#issuecomment-500825605
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60568#issuecomment-501035056
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone else actually tried using this?
-
-On a sidenote, I have some WIP infrastructure at https://github.com/deliciouslytyped/nix-ghidra-wip using a factored (WIP) out library: https://github.com/deliciouslytyped/nix-rootedoverlay
+@symphorien thanks for checking. How do we get it merged? I believe you are marked as the package maintainer so I hoped you can nudge it in.
