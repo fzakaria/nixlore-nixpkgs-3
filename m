@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restoring OpenCL support in Mesa
-Date: Tue, 11 Jun 2019 09:52:50 +0000
-Message-ID: <62933.c500771668@nixpkgs.nixlore.dev>
-In-Reply-To: <62933@nixpkgs.nixlore.dev>
-References: <62933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php: update build config and php package
+Date: Tue, 11 Jun 2019 10:04:02 +0000
+Message-ID: <62783.c500775467@nixpkgs.nixlore.dev>
+In-Reply-To: <62783@nixpkgs.nixlore.dev>
+References: <62783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62933#issuecomment-500771668
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62783#issuecomment-500775467
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@athas Hacky way: `NIX_CFLAGS_COMPILE = [ "-UPIPE_SEARCH_DIR" "-DPIPE_SEARCH_DIR=\"${placeholder "drivers"}/lib/gallium-pipe\"" ];`
+@Izorkin Why are you looking to generate the parsers with `re2c`? What functionality is missing that gets added? I've noticed several times when compiling libraries the warning that `re2c` is unavailable but I don't know what adding it does.
