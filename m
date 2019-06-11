@@ -1,37 +1,31 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] papirus-icon-theme: use pname instead of name
-Date: Tue, 11 Jun 2019 19:03:46 +0000
-Message-ID: <62991.patch.6c3550f8c79b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] papirus-icon-theme: restrict to linux platforms
+Date: Tue, 11 Jun 2019 19:03:47 +0000
+Message-ID: <62991.patch.28915d1b5aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <62991@nixpkgs.nixlore.dev>
 References: <62991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62991/commits/6c3550f8c79bc72b6085a6c5d8a0f2f258f12155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62991/commits/28915d1b5aaf3c8633ffaffd6d51cdff70f680ce
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/papirus-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/icons/papirus-icon-theme/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
-index 51d77f8f0159..45af1b7cab48 100644
+index 45af1b7cab48..9e3dcfa04198 100644
 --- a/pkgs/data/icons/papirus-icon-theme/default.nix
 +++ b/pkgs/data/icons/papirus-icon-theme/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub, gtk3 }:
- 
- stdenv.mkDerivation rec {
--  name = "papirus-icon-theme-${version}";
-+  pname = "papirus-icon-theme";
-   version = "20190521";
- 
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
--    repo = "papirus-icon-theme";
-+    repo = pname;
-     rev = version;
-     sha256 = "192s14bf2ni46jkiifbsl82qy1miy8fnxs2fpqwf6s6jlv9x4zxs";
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+     description = "Papirus icon theme";
+     homepage = https://github.com/PapirusDevelopmentTeam/papirus-icon-theme;
+     license = licenses.lgpl3;
+-    platforms = platforms.all;
++    # darwin gives hash mismatch in source, probably because of file names differing only in case
++    platforms = platforms.linux;
    };
+ }
