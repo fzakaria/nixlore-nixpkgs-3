@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdesktop: enable darwin support without libgssglue and credssp
-Date: Tue, 11 Jun 2019 01:31:54 +0000
-Message-ID: <58941.merged.1560216714@nixpkgs.nixlore.dev>
-In-Reply-To: <58941@nixpkgs.nixlore.dev>
-References: <58941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cgit: add support for default filters
+Date: Tue, 11 Jun 2019 06:55:34 +0000
+Message-ID: <58565.c500712244@nixpkgs.nixlore.dev>
+In-Reply-To: <58565@nixpkgs.nixlore.dev>
+References: <58565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58941
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58565#issuecomment-500712244
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d641d2b7410777aa4cda884aeea50e49bffb9d32.
+Yes, having those lines as examples is a good idea.
+
+The 2nd commit should have prefix "nixos/cgit: [...]".
