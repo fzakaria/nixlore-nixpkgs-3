@@ -1,31 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-safeupdate: init at 1.2
-Date: Tue, 11 Jun 2019 13:36:03 +0000
-Message-ID: <62907.rc292458002@nixpkgs.nixlore.dev>
-In-Reply-To: <62907.patch.fe128611a5a2@nixpkgs.nixlore.dev>
-References: <62907@nixpkgs.nixlore.dev> <62907.patch.fe128611a5a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update lilypond*
+Date: Tue, 11 Jun 2019 13:37:37 +0000
+Message-ID: <62937.c500844809@nixpkgs.nixlore.dev>
+In-Reply-To: <62937@nixpkgs.nixlore.dev>
+References: <62937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62907#discussion_r292458002
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62937#issuecomment-500844809
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  version = "1.2";
-> +
-> +  buildInputs = [ postgresql ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner  = "eradman";
-> +    repo   = pname;
-> +    rev    = "${pname}-${version}";
+>```nix
+>self: super {
+>  lilypond-with-improviso = super.lilypond-with-fonts [ improviso ];
+>}
+>```
 
-looks like upstream was retagged, can you update it with the new hash?
-```suggestion
-    rev    = version;
-```
-and before merge it, would you mind squashing the commits?
+This is probably impossible as `improviso` has to be imported from its scope…
