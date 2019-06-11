@@ -1,15 +1,35 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: 7.4.909 -> 8.1.1517
-Date: Tue, 11 Jun 2019 18:21:28 +0000
-Message-ID: <62934.c500964257@nixpkgs.nixlore.dev>
-In-Reply-To: <62934@nixpkgs.nixlore.dev>
-References: <62934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.99.5.2 -> 1.0.0
+Date: Tue, 11 Jun 2019 18:37:17 +0000
+Message-ID: <62990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62934#issuecomment-500964257
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62990
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also gone ahead and added myself as a maintainer.
+###### Motivation for this change
+https://matrix.org/blog/2019/06/11/synapse-1-0-0-released
+https://matrix.org/blog/2019/06/11/introducing-matrix-1-0-and-the-matrix-org-foundation
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62990
+base-commit: da6a07817ec4ebf47fbeeb2761f709965becb04f
