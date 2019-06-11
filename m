@@ -1,35 +1,32 @@
-From: "caadar" <caadar@users.noreply.github.com>
+From: "caadar" <v88m@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add Bash completions for ZFS.
-Date: Tue, 11 Jun 2019 16:52:58 +0000
-Message-ID: <62986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add Bash completions for ZFS.
+Date: Tue, 11 Jun 2019 16:52:59 +0000
+Message-ID: <62986.patch.14cf06431a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <62986@nixpkgs.nixlore.dev>
+References: <62986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62986/commits/14cf06431a2ed60ab1d4834fce8e168004e1a3f6
 X-GitHub-Login: caadar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-zfs and zpool commands bash completion support.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62986
-base-commit: 11d1932f11cd45a17176e84de4d8b71467fe9f66
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 5e20f112fee2..60a95128f3a4 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -130,6 +130,9 @@ let
+ 
+         # Remove tests because they add a runtime dependency on gcc
+         rm -rf $out/share/zfs/zfs-tests
++
++        # Add Bash completions.
++        install -v -m444 -D contrib/bash_completion.d/zfs $out/etc/bash_completion.d/zfs
+       '';
+ 
+       outputs = [ "out" ] ++ optionals buildUser [ "lib" "dev" ];
