@@ -1,116 +1,35 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] redmine: 3.4.10 -> 3.4.11
-Date: Tue, 11 Jun 2019 16:41:11 +0000
-Message-ID: <62984.patch.49bd8811665c@nixpkgs.nixlore.dev>
-In-Reply-To: <62984@nixpkgs.nixlore.dev>
-References: <62984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-file-transfer: 3.8 -> 3.9
+Date: Tue, 11 Jun 2019 16:48:11 +0000
+Message-ID: <62985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62984/commits/49bd8811665c440a5d2b9f38fbada5cb498a272f
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62985
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/redmine/Gemfile.lock          |  6 +++---
- .../version-management/redmine/default.nix           |  4 ++--
- .../version-management/redmine/gemset.nix            | 12 ++++++------
- 3 files changed, 11 insertions(+), 11 deletions(-)
+###### Motivation for this change
+https://github.com/whoozle/android-file-transfer-linux/releases/tag/v3.9
 
-diff --git a/pkgs/applications/version-management/redmine/Gemfile.lock b/pkgs/applications/version-management/redmine/Gemfile.lock
-index 888175335a7a..21296d343b44 100644
---- a/pkgs/applications/version-management/redmine/Gemfile.lock
-+++ b/pkgs/applications/version-management/redmine/Gemfile.lock
-@@ -57,7 +57,7 @@ GEM
-       addressable
-     docile (1.1.5)
-     erubis (2.7.0)
--    ffi (1.10.0)
-+    ffi (1.11.1)
-     globalid (0.4.2)
-       activesupport (>= 4.2.0)
-     htmlentities (4.3.4)
-@@ -88,7 +88,7 @@ GEM
-     pg (0.18.4)
-     protected_attributes (1.1.4)
-       activemodel (>= 4.0.1, < 5.0)
--    public_suffix (3.0.3)
-+    public_suffix (3.1.0)
-     rack (1.6.11)
-     rack-openid (1.4.2)
-       rack (>= 1.1.0)
-@@ -135,7 +135,7 @@ GEM
-       railties (>= 3.0, < 5.1)
-       roadie (~> 3.1)
-     ruby-openid (2.3.0)
--    rubyzip (1.2.2)
-+    rubyzip (1.2.3)
-     selenium-webdriver (2.53.4)
-       childprocess (~> 0.5)
-       rubyzip (~> 1.0)
-diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
-index 12f3d18a32c5..c97bf5127dc8 100644
---- a/pkgs/applications/version-management/redmine/default.nix
-+++ b/pkgs/applications/version-management/redmine/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, bundlerEnv, ruby }:
- 
- let
--  version = "3.4.10";
-+  version = "3.4.11";
-   rubyEnv = bundlerEnv {
-     name = "redmine-env-${version}";
- 
-@@ -15,7 +15,7 @@ in
- 
-     src = fetchurl {
-       url = "https://www.redmine.org/releases/${name}.tar.gz";
--      sha256 = "08clfg7wgp4wnajawdn7qgrv7r8lk8d8haqkl7iz77ygdi3mpyrh";
-+      sha256 = "14987sd9ff2n3982qlfwd4m0g1m10w8jyv791nica3wppvnrxh0r";
-     };
- 
-     buildInputs = [ rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler ];
-diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
-index 87b0b0b4f7ad..4ef4bd404270 100644
---- a/pkgs/applications/version-management/redmine/gemset.nix
-+++ b/pkgs/applications/version-management/redmine/gemset.nix
-@@ -166,10 +166,10 @@
-   ffi = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0j8pzj8raxbir5w5k6s7a042sb5k02pg0f8s4na1r5lan901j00p";
-+      sha256 = "06mvxpjply8qh4j3fj9wh08kdzwkbnvsiysh0vrhlk5cwxzjmblh";
-       type = "gem";
-     };
--    version = "1.10.0";
-+    version = "1.11.1";
-   };
-   globalid = {
-     dependencies = ["activesupport"];
-@@ -342,10 +342,10 @@
-   public_suffix = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "08q64b5br692dd3v0a9wq9q5dvycc6kmiqmjbdxkxbfizggsvx6l";
-+      sha256 = "1c7c5xxkx91hwj4572hbnyvxmydb90q69wlpr2l0dxrmwx2p365l";
-       type = "gem";
-     };
--    version = "3.0.3";
-+    version = "3.1.0";
-   };
-   rack = {
-     source = {
-@@ -504,10 +504,10 @@
-   rubyzip = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1n1lb2sdwh9h27y244hxzg1lrxxg2m53pk1vq7p33bna003qkyrj";
-+      sha256 = "1w9gw28ly3zyqydnm8phxchf4ymyjl2r7zf7c12z8kla10cpmhlc";
-       type = "gem";
-     };
--    version = "1.2.2";
-+    version = "1.2.3";
-   };
-   selenium-webdriver = {
-     dependencies = ["childprocess" "rubyzip" "websocket"];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @xaverdh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62985
+base-commit: 11d1932f11cd45a17176e84de4d8b71467fe9f66
