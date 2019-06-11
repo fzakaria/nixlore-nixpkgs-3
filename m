@@ -1,16 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] php: update build config and php package
-Date: Tue, 11 Jun 2019 19:11:27 +0000
-Message-ID: <62783.c500982269@nixpkgs.nixlore.dev>
-In-Reply-To: <62783@nixpkgs.nixlore.dev>
-References: <62783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg-safeupdate: init at 1.2
+Date: Tue, 11 Jun 2019 19:19:28 +0000
+Message-ID: <62907.merged.1560280768@nixpkgs.nixlore.dev>
+In-Reply-To: <62907@nixpkgs.nixlore.dev>
+References: <62907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62783#issuecomment-500982269
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62907
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found information - https://grokbase.com/t/php/php-internals/0832kd02zs/rfc-replace-the-flex-based-scanner-with-an-re2c-1-based-lexer
-Packages re2c replace flex lexer.
+Merged into master as e1f3167d6d2829efa111bebff66d5e4987b90d38.
