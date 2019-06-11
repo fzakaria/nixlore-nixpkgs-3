@@ -1,15 +1,28 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.4.20 -> 0.4.21 (module, drop deps.nix)
-Date: Tue, 11 Jun 2019 13:50:25 +0000
-Message-ID: <62917.merged.1560261025@nixpkgs.nixlore.dev>
-In-Reply-To: <62917@nixpkgs.nixlore.dev>
-References: <62917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update lilypond*
+Date: Tue, 11 Jun 2019 13:51:55 +0000
+Message-ID: <62937.c500850933@nixpkgs.nixlore.dev>
+In-Reply-To: <62937@nixpkgs.nixlore.dev>
+References: <62937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62917
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62937#issuecomment-500850933
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd90a3dc07adc93df35559e166ac3943f9322ea.
+Ah, I see. It actually works like this:
+
+```nix
+self: super {
+  my-idris = super.idrisPackages.with-packages (with super.idrisPackages; [ contrib pruviloj ]);
+}
+```
+
+So maybe this would be a feasible goal:
+```nix
+self: super {
+  lilypond-with-improviso = super.lilypond-with-fonts (with super.openlilylib-fonts; [ improviso ]);
+}
+```
