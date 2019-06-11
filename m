@@ -1,15 +1,19 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iso: error nixos-install with nur packages
-Date: Tue, 11 Jun 2019 20:21:02 +0000
-Message-ID: <53582.c501007419@nixpkgs.nixlore.dev>
-In-Reply-To: <53582@nixpkgs.nixlore.dev>
-References: <53582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: fix wrapper detection patch by checking result of find_executable
+Date: Tue, 11 Jun 2019 22:55:18 +0000
+Message-ID: <53712.r248477541@nixpkgs.nixlore.dev>
+In-Reply-To: <53712@nixpkgs.nixlore.dev>
+References: <53712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53582#issuecomment-501007419
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53712#pullrequestreview-248477541
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably a duplicate of NixOS/nix#2405.
+Approved.
+
+Thanks! LGTM :+1:
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
