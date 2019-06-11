@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipad_charge: enable installation udev rules
-Date: Tue, 11 Jun 2019 03:24:24 +0000
-Message-ID: <56131.merged.1560223464@nixpkgs.nixlore.dev>
-In-Reply-To: <56131@nixpkgs.nixlore.dev>
-References: <56131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
+Date: Tue, 11 Jun 2019 08:17:02 +0000
+Message-ID: <56119.c500737632@nixpkgs.nixlore.dev>
+In-Reply-To: <56119@nixpkgs.nixlore.dev>
+References: <56119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56131
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#issuecomment-500737632
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82dd4e03e463a2fb02909d0d81a8db666d5625ec.
+Regarding pinentry, https://github.com/NixOS/nixpkgs/pull/49270 will split it into multiple outputs instead of overrides.
