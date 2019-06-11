@@ -1,23 +1,24 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.12.4-P1 -> 9.14.2
-Date: Mon, 10 Jun 2019 22:24:03 +0000
-Message-ID: <61619.c500616820@nixpkgs.nixlore.dev>
-In-Reply-To: <61619@nixpkgs.nixlore.dev>
-References: <61619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
+Date: Tue, 11 Jun 2019 00:24:11 +0000
+Message-ID: <61923.rc292238688@nixpkgs.nixlore.dev>
+In-Reply-To: <61923.rc289863586@nixpkgs.nixlore.dev>
+References: <61923@nixpkgs.nixlore.dev> <61923.rc289863586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61619#issuecomment-500616820
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#discussion_r292238688
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Encountered the issue of bind.service not starting today. Nothing helpful from systemd logs, as the command to generate the rndc.key is piped to /dev/null on stderr.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -159,7 +159,8 @@ in
+>  
+>          socket = mkOption {
+>            type = types.nullOr types.path;
+> -          default = null;
+> +          default = if (cfg.database.createDatabase && usePostgresql) then "/run/postgresql" else if (cfg.database.createDatabase && useMysql) then "/run/mysqld/mysqld.sock" else null;
+> +          defaultText = "null";
 
-Removing that, I saw the following error:
-```bash
-# /nix/store/hjz9av8c209pm0nirbim1ylpjfpmdyjl-bind-9.14.2/sbin/rndc-confgen -r /dev/urandom -c /etc/bind/rndc.key -u named -a -A hmac
-rndc-confgen: The -r option has been deprecated.
-```
-
-Removing the `-r` flag fixes the command, as the deprecation is hard. I will rebuild and test, and push a PR if it all goes well.
+The default database type is `sqlite` so the default value for `socket` will be `null`.
