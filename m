@@ -1,22 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: fixes validation for cross-compilation
-Date: Tue, 11 Jun 2019 19:55:45 +0000
-Message-ID: <62853.c500998778@nixpkgs.nixlore.dev>
-In-Reply-To: <62853@nixpkgs.nixlore.dev>
-References: <62853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgcenter: 0.6.1 -> 0.6.2
+Date: Tue, 11 Jun 2019 20:00:13 +0000
+Message-ID: <62982.r248405493@nixpkgs.nixlore.dev>
+In-Reply-To: <62982@nixpkgs.nixlore.dev>
+References: <62982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62853#issuecomment-500998778
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62982#pullrequestreview-248405493
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Middle ground would be something like:
-```
-if stdenv.buildPlatform == stdenv.hostPlatform
-  then [ cfgc.package ]
-  else [ pkgs.buildPackages.openssh ]
-```
+Approved.
 
-That would address both potential closure size concerns and fix cross-compilation (if only a bit verbose).
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
