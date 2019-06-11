@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run check phase by default
-Date: Wed, 22 May 2019 00:29:02 +0000
-Message-ID: <33599.closed.1558484942@nixpkgs.nixlore.dev>
-In-Reply-To: <33599@nixpkgs.nixlore.dev>
-References: <33599@nixpkgs.nixlore.dev>
+Subject: Re: [discussion] patchShebangs and cross: what tools to use?
+Date: Tue, 11 Jun 2019 19:21:36 +0000
+Message-ID: <33956.c500985835@nixpkgs.nixlore.dev>
+In-Reply-To: <33956@nixpkgs.nixlore.dev>
+References: <33956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33599
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-500985835
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Addressed in https://github.com/NixOS/nixpkgs/pull/43833
