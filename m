@@ -1,15 +1,15 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-safeupdate: init at 1.2
-Date: Tue, 11 Jun 2019 00:23:45 +0000
-Message-ID: <62907.c500639932@nixpkgs.nixlore.dev>
-In-Reply-To: <62907@nixpkgs.nixlore.dev>
-References: <62907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: 0.9.0 -> 0.10.0
+Date: Tue, 11 Jun 2019 00:48:51 +0000
+Message-ID: <62912.c500644185@nixpkgs.nixlore.dev>
+In-Reply-To: <62912@nixpkgs.nixlore.dev>
+References: <62912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62907#issuecomment-500639932
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62912#issuecomment-500644185
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Thank you. All corrections done!
+aarch64 is breaking here, hence the borg failure -- but x86_64-linux is fine, so I suggest we go ahead and pull this in (from the looks of Hydra, it was already busted on aarch64 anyway)
