@@ -1,27 +1,34 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qtikz: unstable-20161122 -> 0.12
-Date: Tue, 11 Jun 2019 11:15:15 +0000
-Message-ID: <62733.rc292402465@nixpkgs.nixlore.dev>
-In-Reply-To: <62733.rc291359936@nixpkgs.nixlore.dev>
-References: <62733@nixpkgs.nixlore.dev> <62733.rc291359936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hwloc: 2.0.3 -> 2.0.4
+Date: Tue, 11 Jun 2019 11:17:12 +0000
+Message-ID: <62977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62733#discussion_r292402465
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62977
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
-> @@ -1,70 +1,58 @@
-> [...]
->    meta = with stdenv.lib; {
->      description = "Editor for the TikZ language";
-> +    homepage = "https://github.com/fhackenberger/ktikz";
->      license = licenses.gpl2;
->      platforms = platforms.linux;
->      maintainers = [ maintainers.layus ];
-> +    longDescription = ''
-> +      You will also need a working *tex installation in your PATH, containing at least `preview` and `pgf`.
+###### Motivation for this change
+Regular update: https://raw.githubusercontent.com/open-mpi/hwloc/v2.0/NEWS
 
-I don't fully understand how texlive works in nixos but it is my understanding that adding a minimal texlive to this package wouldn't interfere much / increase store size  if the user had a bigger/different texlive installed. If that is the case it would surely be worth including this minimal texlive and using makeWrapper to include it in the path. Apologies if my rambling doesn't make a lot of sense
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/62977
+base-commit: dd14c5b21d6e85db88cf9cd6e2235fafd53cf4b3
