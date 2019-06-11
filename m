@@ -1,35 +1,38 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-file-transfer: 3.8 -> 3.9
-Date: Tue, 11 Jun 2019 16:48:11 +0000
-Message-ID: <62985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-file-transfer: 3.8 -> 3.9
+Date: Tue, 11 Jun 2019 16:48:12 +0000
+Message-ID: <62985.patch.f7b41ceef693@nixpkgs.nixlore.dev>
+In-Reply-To: <62985@nixpkgs.nixlore.dev>
+References: <62985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62985/commits/f7b41ceef693e276244fe7d2329f927f679bbe92
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/whoozle/android-file-transfer-linux/releases/tag/v3.9
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @xaverdh
+ pkgs/tools/filesystems/android-file-transfer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62985
-base-commit: 11d1932f11cd45a17176e84de4d8b71467fe9f66
+diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
+index 015408351fde..3a29d272b15b 100644
+--- a/pkgs/tools/filesystems/android-file-transfer/default.nix
++++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "android-file-transfer";
+-  version = "3.8";
++  version = "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "whoozle";
+     repo = "android-file-transfer-linux";
+     rev = "v${version}";
+-    sha256 = "0sym33a0ccdka2cpzv003n2xniid70z0gkjxx93gd2bajkgs9ggc";
++    sha256 = "1pwayyd5xrmngfrmv2vwr8ns2wi199xkxf7dks8fl9zmlpizg3c3";
+   };
+ 
+   nativeBuildInputs = [ cmake readline pkgconfig ];
