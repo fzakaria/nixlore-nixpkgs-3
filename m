@@ -1,15 +1,27 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restoring OpenCL support in Mesa
-Date: Tue, 11 Jun 2019 08:33:40 +0000
-Message-ID: <62933.c500743402@nixpkgs.nixlore.dev>
-In-Reply-To: <62933@nixpkgs.nixlore.dev>
-References: <62933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
+Date: Tue, 11 Jun 2019 08:34:22 +0000
+Message-ID: <62899.rc292338536@nixpkgs.nixlore.dev>
+In-Reply-To: <62899.rc291845367@nixpkgs.nixlore.dev>
+References: <62899@nixpkgs.nixlore.dev> <62899.rc291845367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62933#issuecomment-500743402
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r292338536
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine with me, as it'll certainly simplify my task here (rebuilding now to see whether that's actually the case).  I'm too much of a novice to be able to evaluate the impact, however.  I assume the split was made for a reason, and as I've been using NixOS for all of two days, I don't really know if those reasons have changed since then.
+> diff --git a/pkgs/development/compilers/elm/packages/patches/elmi-to-json.patch b/pkgs/development/compilers/elm/packages/patches/elmi-to-json.patch
+> @@ -0,0 +1,31 @@
+> [...]
+> ++  - directory
+> ++  - filepath
+> ++  - optparse-applicative
+> ++  - safe-exceptions
+> ++  - text
+> +   ghc-options:
+> +   - -Wall
+> +   - -Werror
+
+https://github.com/NixOS/cabal2nix/issues/421
