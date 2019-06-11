@@ -1,34 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octopus: 8.4 -> 9.0
-Date: Tue, 11 Jun 2019 11:04:27 +0000
-Message-ID: <62976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octopus: 8.4 -> 9.0
+Date: Tue, 11 Jun 2019 11:04:28 +0000
+Message-ID: <62976.patch.4df1e91b3169@nixpkgs.nixlore.dev>
+In-Reply-To: <62976@nixpkgs.nixlore.dev>
+References: <62976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62976/commits/4df1e91b3169d331e69c6bf55d99e871c105e655
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular update: https://octopus-code.org/wiki/Changes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/chemistry/octopus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62976
-base-commit: dd14c5b21d6e85db88cf9cd6e2235fafd53cf4b3
+diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
+index 5fc71c9fc6ba..4b580a6cf52e 100644
+--- a/pkgs/applications/science/chemistry/octopus/default.nix
++++ b/pkgs/applications/science/chemistry/octopus/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "8.4";
++  version = "9.0";
+   fftwAll = symlinkJoin { name ="ftw-dev-out"; paths = [ fftw.dev fftw.out ]; };
+ 
+ in stdenv.mkDerivation {
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.tddft.org/programs/octopus/down.php?file=${version}/octopus-${version}.tar.gz";
+-    sha256 = "1fx5ssnf65b9ld7xs9rvvg8i80pblxpyhqkir0a7xshkk1g60z55";
++    sha256 = "0p1gjykjnzm4m93mgjsmnxd0n2j381jk5kn3a7gkzxanixp60ilm";
+   };
+ 
+   nativeBuildInputs = [ perl procps fftw.dev ];
