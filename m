@@ -1,29 +1,33 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitlbee-discord: fix build
-Date: Tue, 11 Jun 2019 20:39:22 +0000
-Message-ID: <62997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitlbee-discord: set BITLBEE_DATADIR
+Date: Tue, 11 Jun 2019 20:39:23 +0000
+Message-ID: <62997.patch.ce3d22e55351@nixpkgs.nixlore.dev>
+In-Reply-To: <62997@nixpkgs.nixlore.dev>
+References: <62997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62997/commits/ce3d22e5535170de89bc0cf7586036bf93f57a50
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Build fails otherwise
 
+Signed-off-by: William Casarin <jb55@jb55.com>
 ---
+ .../networking/instant-messengers/bitlbee-discord/default.nix    | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/62997
-base-commit: 0dd06ec6e70454a7397e66b490cc557a3ea5b157
+diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
+index bed5b17a5ce5..73e7b74e77f7 100644
+--- a/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     export BITLBEE_PLUGINDIR=$out/lib/bitlbee
++    export BITLBEE_DATADIR=$out/share/bitlbee
+     ./autogen.sh
+   '';
+ 
