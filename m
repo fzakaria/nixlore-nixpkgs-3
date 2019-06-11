@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql55: fix build under clang 6 (and newer)
-Date: Tue, 11 Jun 2019 21:45:13 +0000
-Message-ID: <62900.merged.1560289513@nixpkgs.nixlore.dev>
-In-Reply-To: <62900@nixpkgs.nixlore.dev>
-References: <62900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_7: skip failing X86 test cases on armv7l
+Date: Tue, 11 Jun 2019 21:45:45 +0000
+Message-ID: <62894.merged.1560289545@nixpkgs.nixlore.dev>
+In-Reply-To: <62894@nixpkgs.nixlore.dev>
+References: <62894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62894
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 288eb1485b88807d47a988fc86bf44eab50fb974.
+Merged into master as 4e74a13fcb9bd9ab848193425b4e150b7c8fcd47.
