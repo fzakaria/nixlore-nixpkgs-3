@@ -1,29 +1,37 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "yotann" <yotann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] TSM client
-Date: Tue, 11 Jun 2019 17:15:37 +0000
-Message-ID: <61312.c500939316@nixpkgs.nixlore.dev>
-In-Reply-To: <61312@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA/Xorg segfaults with hardened profile
+Date: Wed, 12 Jun 2019 17:01:53 +0000
+Message-ID: <61489.c501366032@nixpkgs.nixlore.dev>
+In-Reply-To: <61489@nixpkgs.nixlore.dev>
+References: <61489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#issuecomment-500939316
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61489#issuecomment-501366032
+X-GitHub-Login: yotann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your suggestions, @spacefrogg. It is really good to see that I will not be the sole user of that package! I applied most of your requested changes.
+FWIW, I got the same crash with the open-source radeon driver. I solved it by changing `environment.memoryAllocator.provider`. The problem seems to be in `xf86AllocateEntityPrivateIndex`:
 
-Considering your suggestion to create a wrapper script in a NixOS module, I beg to differ. Since creating that wrapper concerns several of your per-line requests, I will concentrate my response to that concept here.
-
-I am convinced that the symlink to `dsm.sys` in `/etc` *from within the package* is a better approach than reassembling the `DSM_DIR` (and adding `dsm.sys`) *outside of* the core package, for the following reasons:
-
-* It is certainly right that a reference to `/etc` constitutes a dependency on state outside of the package. However, this is standard practice in most packages containing system software in nixpkgs. For instance, most server software that handles logins reference `/etc/pam.d` somewhere inside their binaries to find out how to authenticate users and alike. While such software references `/etc` via a hardcoded path inside some binary in most cases (or is patched to do so, e.g. `fuse`), using a symlink is no different. In particular, a symlink causes no further problems.
-* According to IBM's documentation (https://www.ibm.com/support/knowledgecenter/en/SSEQVQ_8.1.7/client/c_cfg_spevunix.html), the directory pointed to by `DSM_DIR` must contain most of the executables, `dsm.sys`, and "resource files". Those, in turn, encompass the language directories (`EN_US` and similar), but probably more. All of those files are simply static data, with `dsm.sys` being the lone exception. Therefore, it's no problem to let the environment variable point to the directory inside the package. In contrast, reassembling the `DSM_DIR` outside of the package is complicated, occupies additional space, and is prone to missing files. For instance, the example wrapper for the NixOS module is only symlinking `EN_US` thereby losing support for other languages.
-* Removing the wrappers from the `tsm-client` package would render that package useless without the NixOS module, e.g., if used on other distributions where Nix is installed, but NixOS modules can't be used. Users would likely have to write a similar wrapper by hand.
-* I expect this to be even more of a problem for API users, as software linking against the `tsm-client` certainly brings no script for rebuilding the `DSMI_DIR`, leaving that task again for the user.
-* Adding other packages to the `PATH` via a wrapper in the derivation is a common method in nixpkgs -- grepping in nixpkgs for `makeWrapper` yields many examples for this, `git` and `vim` amongst them. Removing the wrapper from the `tsm-client` package cuts the dependency on `procps` and `jdk` for non-NixOS users. The unwrapped binaries actually do depend on outside state as they will invoke whatever happens to be in `PATH`. I can't imagine a use case where it is necessary to call the command line utilities without `procps` or (optionally) `java` in the `PATH`.
-* Adding `DSM_CONFIG` and `DSM_LOG` to the wrapper does make it behave the same whether called by systemd or by hand, but there is no need for that. In fact, the environment variables are used to modify the behaviour of `dsmc`. If the user wants to connect to a different server, s/he will likely provide her/his own `dsm.opt` file.
-* In contrast, providing config files to systemd services by adding environment variables like `DSM_CONFIG` is a standard method. Most software uses command line options for this (like `sshd -C /path/to/config-file`) but it is the same principle. (Note that I replaced the environment variable with the `-se` command line option now.)
-
-On a sidenote: I used to have a similar setup on my machines -- I reassembled the `DSM_DIR` (the directory where my package's symlink `dsm_dir` points to) in `/etc/tsm-client` and -- from time to time -- had to adjust my copy of the directory as it turned out I missed some important files in the package's directory. I think that now I understand much better how IBM wants that directory to be used. Based on my understanding, the symlink to `/etc` appears to me to be a solution that is much more robust and less complicated than reassembling the `DSM_DIR` directory by script or wrapper.
+```
+(EE) Backtrace:
+(EE) 0: /nix/store/.../bin/X (OsSigHandler+0x29) [0x59aef9]
+(EE) 1: /nix/store/.../lib/libpthread.so.0 (funlockfile+0x50) [0x7f4f176368af]
+(EE) 2: /nix/store/.../lib/libc.so.6 (__memmove_avx_unaligned_erms+0x211) [0x7f4f175bebf1]
+(EE) 3: /nix/store/.../lib/libhardened_malloc.so (realloc+0x35d) [0x7f4f17cb470d]
+(EE) 4: /nix/store/.../bin/X (XNFreallocarray+0x9) [0x59dba9]
+(EE) 5: /nix/store/.../bin/X (xf86AllocateEntityPrivateIndex+0x58) [0x4759a8]
+(EE) 6: /nix/store/.../lib/xorg/modules/drivers/radeon_drv.so (radeon_platform_probe+0x185) [0x75f31c6fbe85]
+(EE) 7: /nix/store/.../bin/X (doPlatformProbe+0x194) [0x49b3b4]
+(EE) 8: /nix/store/.../bin/X (probeSingleDevice+0x9a) [0x49b4aa]
+(EE) 9: /nix/store/.../bin/X (xf86platformProbeDev+0x18d) [0x49be8d]
+(EE) 10: /nix/store/.../bin/X (xf86CallDriverProbe+0xa5) [0x474be5]
+(EE) 11: /nix/store/.../bin/X (xf86BusConfig+0x45) [0x475505]
+(EE) 12: /nix/store/.../bin/X (InitOutput+0x944) [0x482e04]
+(EE) 13: /nix/store/.../bin/X (dix_main+0x18f) [0x4461ff]
+(EE) 14: /nix/store/.../lib/libc.so.6 (__libc_start_main+0xee) [0x7f4f1748eb8e]
+(EE) 15: /nix/store/.../bin/X (_start+0x2a) [0x43010a]
+(EE) 
+(EE) Segmentation fault at address 0x75ffd0c12890
+```
