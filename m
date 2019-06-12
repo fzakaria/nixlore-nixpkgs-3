@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add useOzone and 'chromiumOzone' variant
-Date: Wed, 12 Jun 2019 09:02:20 +0000
-Message-ID: <61008.c501185182@nixpkgs.nixlore.dev>
-In-Reply-To: <61008@nixpkgs.nixlore.dev>
-References: <61008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add support for Epson network scanners
+Date: Wed, 12 Jun 2019 17:58:58 +0000
+Message-ID: <60568.c501387906@nixpkgs.nixlore.dev>
+In-Reply-To: <60568@nixpkgs.nixlore.dev>
+References: <60568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61008#issuecomment-501185182
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60568#issuecomment-501387906
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens This is a replacement for #50486?
+Sorry, I don't have merge rights. We can only wait for someone who can to notice this PR.
