@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svgbob: init at 2018-10-05
-Date: Wed, 12 Jun 2019 11:14:18 +0000
-Message-ID: <63008.rc292859828@nixpkgs.nixlore.dev>
-In-Reply-To: <63008.patch.7f645e6f1c37@nixpkgs.nixlore.dev>
-References: <63008@nixpkgs.nixlore.dev> <63008.patch.7f645e6f1c37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php: update build config and php package
+Date: Wed, 12 Jun 2019 11:14:23 +0000
+Message-ID: <62783.merged.1560338063@nixpkgs.nixlore.dev>
+In-Reply-To: <62783@nixpkgs.nixlore.dev>
+References: <62783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63008#discussion_r292859828
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62783
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  sourceRoot = "source/svgbob_cli";
-> +
-> +  cargoSha256 = "0mnq1s809f394x83gjv9zljr07c94k48zkrwxs6ibi19shgmrnnd";
-> +
-> +  # Test tries to build outdated examples
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-
-`platforms`?
+Merged into master as 039983bd7a491e0ce9eebff761e7b9c3cce6b696.
