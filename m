@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] go: 1.12.5->1.12.6, 1.11.10->1.11.11
-Date: Wed, 12 Jun 2019 14:49:27 +0000
-Message-ID: <63035.c501308476@nixpkgs.nixlore.dev>
-In-Reply-To: <63035@nixpkgs.nixlore.dev>
-References: <63035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adlplug, opnplug: 1.0.0 -> 1.0.1
+Date: Wed, 12 Jun 2019 14:50:36 +0000
+Message-ID: <63025.c501309045@nixpkgs.nixlore.dev>
+In-Reply-To: <63025@nixpkgs.nixlore.dev>
+References: <63025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035#issuecomment-501308476
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63025#issuecomment-501309045
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build go_1_11 go_1_12 go-ethereum
+@GrahamcOfBorg build opnplug adlplug
