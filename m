@@ -1,15 +1,39 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 530 -> 551
-Date: Wed, 12 Jun 2019 21:32:44 +0000
-Message-ID: <63015.c501463185@nixpkgs.nixlore.dev>
-In-Reply-To: <63015@nixpkgs.nixlore.dev>
-References: <63015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] winePackages.fonts: init at 4.0
+Date: Wed, 12 Jun 2019 21:39:27 +0000
+Message-ID: <63044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63015#issuecomment-501463185
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63044
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested 551 on x86_64-linux and everything I use seems to work fine.
+###### Motivation for this change
+> Wine's fonts should be a natural candidate for their own subpackage
+
+https://wiki.winehq.org/Packaging
+
+They are a replacement for some Microsoft fonts not available in other
+replacement packages, e.g. Tahoma.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63044
+base-commit: 35ee15ded888a00e13448f912321f0c698452e16
