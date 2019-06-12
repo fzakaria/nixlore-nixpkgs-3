@@ -1,48 +1,31 @@
 From: "Daniel Vianna" <dmlvianna@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pytest-testmon: init at 0.9.16
-Date: Wed, 12 Jun 2019 02:20:12 +0000
-Message-ID: <63010.patch.7227c5174e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pytest-watch: init at 4.2.0
+Date: Wed, 12 Jun 2019 02:20:13 +0000
+Message-ID: <63010.patch.1675172c2b93@nixpkgs.nixlore.dev>
 In-Reply-To: <63010@nixpkgs.nixlore.dev>
 References: <63010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63010/commits/7227c5174e23a5e06ade6f75007f51753287bfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63010/commits/1675172c2b93e9c9ca0dca1c0fc3dcba133c6308
 X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  5 +++
- .../python-modules/pytest-testmon/default.nix | 33 +++++++++++++++++++
+ .../python-modules/pytest-watch/default.nix   | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-testmon/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-watch/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 91f5f7c26f14..f5e72c8a2455 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1333,6 +1333,11 @@
-     github = "dmjio";
-     name = "David Johnson";
-   };
-+  dmvianna = {
-+    email = "dmlvianna@gmail.com";
-+    github = "dmvianna";
-+    name = "Daniel Vianna";
-+  };
-   dochang = {
-     email = "dochang@gmail.com";
-     github = "dochang";
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
+diff --git a/pkgs/development/python-modules/pytest-watch/default.nix b/pkgs/development/python-modules/pytest-watch/default.nix
 new file mode 100644
-index 000000000000..ed75449094df
+index 000000000000..e494b1c5a8bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -0,0 +1,33 @@
-+{ pkgs
-+, lib
++++ b/pkgs/development/python-modules/pytest-watch/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, pkgs
 +, pythonPackages
 +, buildPythonPackage
 +, fetchPypi
@@ -50,40 +33,36 @@ index 000000000000..ed75449094df
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-testmon";
-+  version = "0.9.16";
++  pname = "pytest-watch";
++  version = "4.2.0";
 +  disabled = pythonOlder "3.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "df00594e55f8f8f826e0e345dc23863ebac066eb749f8229c515a0373669c5bb";
++    sha256 = "06136f03d5b361718b8d0d234042f7b2f203910d8568f63df2f866b547b3d4b9";
 +  };
 +
-+  doCheck = false; # tests written in Python 2; library compiles and runs properly otherwise.
-+  buildInputs = with pkgs; [ glibcLocales ];
-+  propagatedBuildInputs = with pythonPackages; [ pytest coverage ];
-+  preConfigure = ''
-+    export LC_ALL="en_US.UTF-8"
-+  '';
++  doCheck = true;
++  propagatedBuildInputs = with pythonPackages; [ colorama docopt pytest watchdog ];
 +  
 +  meta = with lib; {
-+    homepage = "https://github.com/tarpas/pytest-testmon/";
-+    description = "This is a py.test plug-in which automatically selects and re-executes only tests affected by recent changes";
++    homepage = "https://github.com/joeyespo/pytest-watch";
++    description = "Local continuous test runner with pytest and watchdog.";
 +    license = licenses.mit;
-+    maintainers = [ maintainers.dmvianna ];
++    maintainers = with maintainers; [ dmvianna ];
 +  };
 +}
 +
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9e3f6c93934..e9547f28e3d8 100644
+index e9547f28e3d8..34d1c05c0803 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -821,6 +821,8 @@ in {
+@@ -1741,6 +1741,8 @@ in {
  
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
  
-+  pytest-testmon = callPackage ../development/python-modules/pytest-testmon { };
++  pytest-watch = callPackage ../development/python-modules/pytest-watch { };
 +
-   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
+   pytestpep8 = callPackage ../development/python-modules/pytest-pep8 { };
  
-   python-binance = callPackage ../development/python-modules/python-binance { };
+   pytest-pep257 = callPackage ../development/python-modules/pytest-pep257 { };
