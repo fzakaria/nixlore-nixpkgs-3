@@ -1,15 +1,33 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] Merge pull request #63018 from dtzWill/update/xclock-1.1.0
-Date: Wed, 12 Jun 2019 14:47:39 +0000
-Message-ID: <63035.patch.3f00ca96f2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] bitlbee-discord: set BITLBEE_DATADIR
+Date: Wed, 12 Jun 2019 14:47:40 +0000
+Message-ID: <63035.patch.6845a8323a48@nixpkgs.nixlore.dev>
 In-Reply-To: <63035@nixpkgs.nixlore.dev>
 References: <63035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/3f00ca96f2da69e93a0b4a8bbf1b22bc651c2871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/6845a8323a4853754e36ec9513b234e642872a2d
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3f00ca96f2da69e93a0b4a8bbf1b22bc651c2871 is a merge and has no patch of its own.]
+Build fails otherwise
+
+Signed-off-by: William Casarin <jb55@jb55.com>
+---
+ .../networking/instant-messengers/bitlbee-discord/default.nix    | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
+index bed5b17a5ce5..73e7b74e77f7 100644
+--- a/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     export BITLBEE_PLUGINDIR=$out/lib/bitlbee
++    export BITLBEE_DATADIR=$out/share/bitlbee
+     ./autogen.sh
+   '';
+ 
