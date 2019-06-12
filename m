@@ -1,27 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svgbob: init at 2018-10-05
-Date: Wed, 12 Jun 2019 14:24:42 +0000
-Message-ID: <63008.rc292942958@nixpkgs.nixlore.dev>
-In-Reply-To: <63008.rc292859828@nixpkgs.nixlore.dev>
-References: <63008@nixpkgs.nixlore.dev> <63008.rc292859828@nixpkgs.nixlore.dev>
+Subject: Re: No haddock manpage
+Date: Wed, 12 Jun 2019 14:25:44 +0000
+Message-ID: <63026.c501298009@nixpkgs.nixlore.dev>
+In-Reply-To: <63026@nixpkgs.nixlore.dev>
+References: <63026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63008#discussion_r292942958
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63026#issuecomment-501298009
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  sourceRoot = "source/svgbob_cli";
-> +
-> +  cargoSha256 = "0mnq1s809f394x83gjv9zljr07c94k48zkrwxs6ibi19shgmrnnd";
-> +
-> +  # Test tries to build outdated examples
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
+I don't think ghc provides a manpage for haddock. All of the documentation is in html:
 
-Fixed
+https://haskell-haddock.readthedocs.io/en/latest/invoking.html
+
+Since its Sphinx, it shouldn't be too hard to make it, but that should probably be brought up as a GHC ticket:
+
+https://gitlab.haskell.org/ghc/ghc/blob/master/docs/users_guide/ghc.mk#L24
