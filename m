@@ -1,17 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waf: Added support for optional extra tools
-Date: Wed, 12 Jun 2019 21:52:04 +0000
-Message-ID: <63042.c501468584@nixpkgs.nixlore.dev>
-In-Reply-To: <63042@nixpkgs.nixlore.dev>
-References: <63042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: init at 0.1.35
+Date: Wed, 12 Jun 2019 21:54:27 +0000
+Message-ID: <63041.rc293133540@nixpkgs.nixlore.dev>
+In-Reply-To: <63041.patch.66ee3ae31f27@nixpkgs.nixlore.dev>
+References: <63041@nixpkgs.nixlore.dev> <63041.patch.66ee3ae31f27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63042#issuecomment-501468584
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63041#discussion_r293133540
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason not to include all the tools by default?
+> diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +        ./cmd/eksctl
+> +
+> +      runHook postBuild
+> +    '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A CLI for Amazon EKS";
+> +    homepage = https://github.com/weaveworks/eksctl;
 
-e.g. https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=waf
+Hint: We're probably going to deprecate unquotes URL syntax when RFC 45 is approved.
+
+```suggestion
+    homepage = "https://github.com/weaveworks/eksctl";
+```
