@@ -1,30 +1,15 @@
-From: "Daniel Vianna" <dmlvianna@gmail.com>
+From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] Update pkgs/development/python-modules/pytest-testmon/default.nix
-Date: Wed, 12 Jun 2019 02:04:53 +0000
-Message-ID: <63007.patch.cb459a9da7a9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_20/25]_Merge_branch_'master'_of_https://github.com/nixos?= =?utf-8?q?/nixpkgs_into_pytest=E2=80=A6?=
+Date: Wed, 12 Jun 2019 02:04:54 +0000
+Message-ID: <63007.patch.c56d7dec37aa@nixpkgs.nixlore.dev>
 In-Reply-To: <63007@nixpkgs.nixlore.dev>
 References: <63007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007/commits/cb459a9da7a9430669372e2a94a304ba02d31031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007/commits/c56d7dec37aa0afee1d67f436e31ca5694de9fac
 X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: worldofpeace <worldofpeace@protonmail.ch>
----
- pkgs/development/python-modules/pytest-testmon/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index 3e1909af3bf3..dda3f8cc314c 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -1,6 +1,5 @@
- { pkgs
- , lib
--, pythonPackages
- , buildPythonPackage
- , fetchPypi
- , coverage
+[nixlore: commit c56d7dec37aa0afee1d67f436e31ca5694de9fac is a merge and has no patch of its own.]
