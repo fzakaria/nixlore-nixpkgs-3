@@ -1,31 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: fix install completions
-Date: Wed, 12 Jun 2019 23:23:04 +0000
-Message-ID: <63047.patch.f00a9f26894b@nixpkgs.nixlore.dev>
-In-Reply-To: <63047@nixpkgs.nixlore.dev>
-References: <63047@nixpkgs.nixlore.dev>
+Subject: Re: `__OSX_AVAILABLE_STARTING` error when building on macOS 10.14
+Date: Wed, 12 Jun 2019 23:39:02 +0000
+Message-ID: <63046.c501493145@nixpkgs.nixlore.dev>
+In-Reply-To: <63046@nixpkgs.nixlore.dev>
+References: <63046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63047/commits/f00a9f26894bfa6bf71764a986656c9f9b4eee65
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63046#issuecomment-501493145
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index aadf787cc52e..b422fe2c3222 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -132,7 +132,7 @@ let
-         rm -rf $out/share/zfs/zfs-tests
- 
-         # Add Bash completions.
--        install -v -m444 -D -t $out/share/bash-completion/completions contrib/bash_completion.d
-+        install -v -m444 -D -t $out/share/bash-completion/completions contrib/bash_completion.d/zfs
-       '';
- 
-       outputs = [ "out" ] ++ optionals buildUser [ "lib" "dev" ];
+Could you post a reproduction of what you are running?
