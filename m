@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20190501 -> 20190521
-Date: Wed, 12 Jun 2019 11:35:46 +0000
-Message-ID: <62494.closed.1560339346@nixpkgs.nixlore.dev>
-In-Reply-To: <62494@nixpkgs.nixlore.dev>
-References: <62494@nixpkgs.nixlore.dev>
+Subject: Re: Regression: /bin/sh shebang in ghc
+Date: Wed, 12 Jun 2019 11:41:11 +0000
+Message-ID: <62417.c501236114@nixpkgs.nixlore.dev>
+In-Reply-To: <62417@nixpkgs.nixlore.dev>
+References: <62417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62494
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62417#issuecomment-501236114
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you @matthewbauer and @peti for the speedy fix.
