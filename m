@@ -1,15 +1,37 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Bash completions for ZFS.
-Date: Wed, 12 Jun 2019 22:15:36 +0000
-Message-ID: <62986.merged.1560377736@nixpkgs.nixlore.dev>
-In-Reply-To: <62986@nixpkgs.nixlore.dev>
-References: <62986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 11.10.4 -> 11.10.5
+Date: Wed, 12 Jun 2019 22:53:35 +0000
+Message-ID: <63045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62986
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63045
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57301d9b2fc8e2f8fad375cb5ae8256e0988b6a7.
+###### Motivation for this change
+
+Security update to 11.10.5
+
+https://about.gitlab.com/2019/06/03/security-release-gitlab-11-dot-11-dot-1-released/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63045
+base-commit: bf01a3ba948eaad0994ef73695defd15dcca05fc
