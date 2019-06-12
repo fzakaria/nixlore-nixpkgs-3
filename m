@@ -1,31 +1,15 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] parity: activate "final" feature
-Date: Wed, 12 Jun 2019 02:46:53 +0000
-Message-ID: <63011.patch.4907ef3c8f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <63011@nixpkgs.nixlore.dev>
-References: <63011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cmd2_8: remove
+Date: Wed, 12 Jun 2019 02:56:26 +0000
+Message-ID: <62998.c501101277@nixpkgs.nixlore.dev>
+In-Reply-To: <62998@nixpkgs.nixlore.dev>
+References: <62998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63011/commits/4907ef3c8f0e5370eea47b8e186a4b5e3dc68f91
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62998#issuecomment-501101277
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/parity/parity.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/altcoins/parity/parity.nix b/pkgs/applications/altcoins/parity/parity.nix
-index e9b76726115d..011a44fe1709 100644
---- a/pkgs/applications/altcoins/parity/parity.nix
-+++ b/pkgs/applications/altcoins/parity/parity.nix
-@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage rec {
-     systemd.lib systemd.dev openssl openssl.dev
-   ];
- 
-+  cargoBuildFlags = [ "--features final" ];
-+
-   # test result: FAILED. 80 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out
-   doCheck = false;
- 
+some attempted to fix the tests previously but as no package depends on it and it's python2 (come on), I am all for removing it.
