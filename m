@@ -1,34 +1,31 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] go: 1.12.5->1.12.6, 1.11.10->1.11.11
-Date: Wed, 12 Jun 2019 14:47:29 +0000
-Message-ID: <63035@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] php: fix zts options
+Date: Wed, 12 Jun 2019 14:47:30 +0000
+Message-ID: <63035.patch.f93d637ef936@nixpkgs.nixlore.dev>
+In-Reply-To: <63035@nixpkgs.nixlore.dev>
+References: <63035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/f93d637ef9368347d70857f1a1efef3f4439ee7e
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63035
-base-commit: 7953a6526938ad25b25bd9216060a9d349ae4653
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 9a6b2f99f4ae..ee980e1cdbc5 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -48,7 +48,7 @@ let
+   , ftpSupport ? config.php.ftp or true
+   , fpmSupport ? config.php.fpm or true
+   , gmpSupport ? config.php.gmp or true
+-  , ztsSupport ? config.php.zts or false
++  , ztsSupport ? (config.php.zts or false) || (apxs2Support)
+   , calendarSupport ? config.php.calendar or true
+   , sodiumSupport ? (config.php.sodium or true) && (versionAtLeast version "7.2")
+   , tidySupport ? (config.php.tidy or false)
