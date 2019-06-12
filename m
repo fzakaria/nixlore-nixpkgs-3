@@ -1,16 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] go: 1.12.5->1.12.6, 1.11.10->1.11.11
-Date: Wed, 12 Jun 2019 16:26:05 +0000
-Message-ID: <63035.c501350843@nixpkgs.nixlore.dev>
-In-Reply-To: <63035@nixpkgs.nixlore.dev>
-References: <63035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.26.0 -> 0.26.1
+Date: Wed, 12 Jun 2019 16:35:52 +0000
+Message-ID: <63038.merged.1560357352@nixpkgs.nixlore.dev>
+In-Reply-To: <63038@nixpkgs.nixlore.dev>
+References: <63038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035#issuecomment-501350843
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63038
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvolosatovs This is because @kalbasit changed the target branch to `staging` instead of `master`.
-Any commit from `master` that was not already in `staging` went along for the ride.
+Merged into master as f41667a774a2a6ac5a619c4590ea09d9bce91e70.
