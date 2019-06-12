@@ -1,40 +1,92 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] octopus: 8.4 -> 9.0
-Date: Wed, 12 Jun 2019 14:47:32 +0000
-Message-ID: <63035.patch.4df1e91b3169@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] phpPackages: build phpPackages with re2c
+Date: Wed, 12 Jun 2019 14:47:33 +0000
+Message-ID: <63035.patch.925f803e28b3@nixpkgs.nixlore.dev>
 In-Reply-To: <63035@nixpkgs.nixlore.dev>
 References: <63035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/4df1e91b3169d331e69c6bf55d99e871c105e655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/925f803e28b3b45692587bfedcf38491ad525534
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/chemistry/octopus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/build-pecl.nix             | 4 ++--
+ pkgs/development/interpreters/php/default.nix | 6 ++----
+ pkgs/top-level/php-packages.nix               | 4 ++--
+ 3 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
-index 5fc71c9fc6ba..4b580a6cf52e 100644
---- a/pkgs/applications/science/chemistry/octopus/default.nix
-+++ b/pkgs/applications/science/chemistry/octopus/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
+index d08f8822d751..a1030e3b34fa 100644
+--- a/pkgs/build-support/build-pecl.nix
++++ b/pkgs/build-support/build-pecl.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, php, autoreconfHook, fetchurl }:
++{ stdenv, php, autoreconfHook, fetchurl, re2c }:
  
- let
--  version = "8.4";
-+  version = "9.0";
-   fftwAll = symlinkJoin { name ="ftw-dev-out"; paths = [ fftw.dev fftw.out ]; };
+ { pname
+ , version
+@@ -17,7 +17,7 @@ stdenv.mkDerivation (args // {
  
- in stdenv.mkDerivation {
-@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+   inherit src;
  
-   src = fetchurl {
-     url = "http://www.tddft.org/programs/octopus/down.php?file=${version}/octopus-${version}.tar.gz";
--    sha256 = "1fx5ssnf65b9ld7xs9rvvg8i80pblxpyhqkir0a7xshkk1g60z55";
-+    sha256 = "0p1gjykjnzm4m93mgjsmnxd0n2j381jk5kn3a7gkzxanixp60ilm";
+-  nativeBuildInputs = [ autoreconfHook ] ++ nativeBuildInputs;
++  nativeBuildInputs = [ autoreconfHook re2c ] ++ nativeBuildInputs;
+   buildInputs = [ php ] ++ buildInputs;
+ 
+   makeFlags = [ "EXTENSION_DIR=$(out)/lib/php/extensions" ] ++ makeFlags;
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index ee980e1cdbc5..718a7963b2e4 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -59,8 +59,7 @@ let
+   , cliSupport ? config.php.cli or true
+   , pharSupport ? config.php.phar or true
+   , xmlrpcSupport ? (config.php.xmlrpc or false) && (libxml2Support)
+-  , re2cSupport ? config.php.re2c or true
+-  , cgotoSupport ? (config.php.cgoto or false) && (re2cSupport)
++  , cgotoSupport ? config.php.cgoto or false
+   , valgrindSupport ? (config.php.valgrind or true) && (versionAtLeast version "7.2")
+   , valgrindPcreSupport ? (config.php.valgrindPcreSupport or false) && (valgrindSupport) && (versionAtLeast version "7.2")
+   }:
+@@ -76,7 +75,7 @@ let
+ 
+       enableParallelBuilding = true;
+ 
+-      nativeBuildInputs = [ pkgconfig autoconf ];
++      nativeBuildInputs = [ pkgconfig autoconf re2c ];
+       buildInputs = [ flex bison ]
+         ++ optional (versionOlder version "7.3") pcre
+         ++ optional (versionAtLeast version "7.3") pcre2
+@@ -108,7 +107,6 @@ let
+         ++ optional tidySupport html-tidy
+         ++ optional argon2Support libargon2
+         ++ optional libzipSupport libzip
+-        ++ optional re2cSupport re2c
+         ++ optional valgrindSupport valgrind;
+ 
+       CXXFLAGS = optional stdenv.cc.isClang "-std=c++11";
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 119b99c3a56e..72712001ba85 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -4,7 +4,7 @@ let
+   self = with self; {
+     buildPecl = import ../build-support/build-pecl.nix {
+       inherit php;
+-      inherit (pkgs) stdenv autoreconfHook fetchurl;
++      inherit (pkgs) stdenv autoreconfHook fetchurl re2c;
+     };
+ 
+     # Wrap mkDerivation to prepend pname with "php-" to make names consistent
+@@ -216,7 +216,7 @@ let
+ 
+     sha256 = "0jhivxj1nkkza4h23z33y7xhffii60d7dr51h1czjk10qywl7pyd";
+ 
+-    buildInputs = [ pkgs.re2c pkgs.oracle-instantclient ];
++    buildInputs = [ pkgs.oracle-instantclient ];
+     configureFlags = [ "--with-oci8=shared,instantclient,${pkgs.oracle-instantclient}/lib" ];
    };
  
-   nativeBuildInputs = [ perl procps fftw.dev ];
