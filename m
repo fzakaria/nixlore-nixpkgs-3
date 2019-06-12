@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adlplug, opnplug: 1.0.0 -> 1.0.1
-Date: Wed, 12 Jun 2019 17:31:44 +0000
-Message-ID: <63025.merged.1560360704@nixpkgs.nixlore.dev>
-In-Reply-To: <63025@nixpkgs.nixlore.dev>
-References: <63025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox, firefox-bin: 67.0.1 -> 67.0.2
+Date: Wed, 12 Jun 2019 17:39:53 +0000
+Message-ID: <63031.c501380676@nixpkgs.nixlore.dev>
+In-Reply-To: <63031@nixpkgs.nixlore.dev>
+References: <63031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63025
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63031#issuecomment-501380676
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 876660fed983111d46765cc9354dee7d5c4f9e67.
+https://github.com/NixOS/nixpkgs/pull/63016 was first this time.  The diff is identical.
