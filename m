@@ -1,65 +1,43 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] php: update build config
-Date: Wed, 12 Jun 2019 14:47:34 +0000
-Message-ID: <63035.patch.a6a26c1bc57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] phpPackages.event: 2.5.1 -> 2.5.2
+Date: Wed, 12 Jun 2019 14:47:35 +0000
+Message-ID: <63035.patch.59c4b84d65c6@nixpkgs.nixlore.dev>
 In-Reply-To: <63035@nixpkgs.nixlore.dev>
 References: <63035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/a6a26c1bc57a065cf66c8c9b8735f198c4c4f1c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63035/commits/59c4b84d65c63770675ceffca3fc838fd9854d0c
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/top-level/php-packages.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 718a7963b2e4..a4a0b41210a4 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -1,10 +1,10 @@
- # pcre functionality is tested in nixos/tests/php-pcre.nix
--{ lib, stdenv, fetchurl, flex, bison, autoconf
-+{ lib, stdenv, fetchurl, autoconf, bison, libtool, pkgconfig, re2c
- , mysql, libxml2, readline, zlib, curl, postgresql, gettext
--, openssl, pcre, pcre2, pkgconfig, sqlite, config, libjpeg, libpng, freetype
-+, openssl, pcre, pcre2, sqlite, config, libjpeg, libpng, freetype
- , libxslt, libmcrypt, bzip2, icu, openldap, cyrus_sasl, libmhash, unixODBC
- , uwimap, pam, gmp, apacheHttpd, libiconv, systemd, libsodium, html-tidy, libargon2
--, libzip, re2c, valgrind
-+, libzip, valgrind
- }:
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 72712001ba85..bfc83961d86a 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -143,12 +143,17 @@ let
+   };
  
- with lib;
-@@ -61,7 +61,6 @@ let
-   , xmlrpcSupport ? (config.php.xmlrpc or false) && (libxml2Support)
-   , cgotoSupport ? config.php.cgoto or false
-   , valgrindSupport ? (config.php.valgrind or true) && (versionAtLeast version "7.2")
--  , valgrindPcreSupport ? (config.php.valgrindPcreSupport or false) && (valgrindSupport) && (versionAtLeast version "7.2")
-   }:
+   event = buildPecl rec {
+-    version = "2.5.1";
++    version = "2.5.2";
+     pname = "event";
  
-     let
-@@ -75,8 +74,8 @@ let
+-    sha256 = "0hnvmlbl994fjliqc3c65gv6f6syh9zmlfcbizqs3k67bbmkhiad";
++    sha256 = "0b9zbwyyfcrzs1gcpqn2dkjq6jliw89g2m981f8ildbp84snkpcf";
  
-       enableParallelBuilding = true;
- 
--      nativeBuildInputs = [ pkgconfig autoconf re2c ];
--      buildInputs = [ flex bison ]
-+      nativeBuildInputs = [ autoconf bison libtool pkgconfig re2c ];
-+      buildInputs = [ ]
-         ++ optional (versionOlder version "7.3") pcre
-         ++ optional (versionAtLeast version "7.3") pcre2
-         ++ optional withSystemd systemd
-@@ -190,8 +189,7 @@ let
-       ++ optional (!pharSupport) "--disable-phar"
-       ++ optional xmlrpcSupport "--with-xmlrpc"
-       ++ optional cgotoSupport "--enable-re2c-cgoto"
--      ++ optional valgrindSupport "--with-valgrind=${valgrind.dev}"
--      ++ optional valgrindPcreSupport "--with-pcre-valgrind";
-+      ++ optional valgrindSupport "--with-valgrind=${valgrind.dev}";
- 
-       hardeningDisable = [ "bindnow" ];
+-    configureFlags = [ "--with-event-libevent-dir=${pkgs.libevent.dev}" ];
++    configureFlags = [
++      "--with-event-libevent-dir=${pkgs.libevent.dev}"
++      "--with-event-core"
++      "--with-event-extra"
++      "--with-event-pthreads"
++    ];
+     nativeBuildInputs = [ pkgs.pkgconfig ];
+     buildInputs = with pkgs; [ openssl libevent ];
  
