@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.26.0 -> 0.26.1
-Date: Wed, 12 Jun 2019 16:36:38 +0000
-Message-ID: <63038.c501355489@nixpkgs.nixlore.dev>
-In-Reply-To: <63038@nixpkgs.nixlore.dev>
-References: <63038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.46 -> 75.0.3770.8
+Date: Wed, 12 Jun 2019 16:50:35 +0000
+Message-ID: <63034.c501361338@nixpkgs.nixlore.dev>
+In-Reply-To: <63034@nixpkgs.nixlore.dev>
+References: <63034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63038#issuecomment-501355489
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63034#issuecomment-501361338
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! fyi, I took a stab at writing an update script, which was uncannily successful, might PR that soon.
+What happened to the `Things done` checklist in the PR template? Did you test this? Did you do this for selenium, and does selenium work with the updated chromedriver?
