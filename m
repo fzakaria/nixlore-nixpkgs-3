@@ -1,42 +1,45 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/stunnel: Fix CA files
-Date: Wed, 12 Jun 2019 11:04:27 +0000
-Message-ID: <63029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/stunnel: Fix CA files
+Date: Wed, 12 Jun 2019 11:04:28 +0000
+Message-ID: <63029.patch.4b83b73cb763@nixpkgs.nixlore.dev>
+In-Reply-To: <63029@nixpkgs.nixlore.dev>
+References: <63029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63029/commits/4b83b73cb763ba4afa8c671db0ec892dd413820a
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default is the .crt file from the ssl package.
-However, with CApath, it's assumed to be a directory containing
-certificates, while with CAfile, it's properly recognised as a file.
-
-Relevant strace output:
-stat("/etc/ssl/certs/ca-certificates.crt/2e5ac55d.0", 0x7fc580f3d610) = -1 ENOTDIR (Not a directory)
-
-cc @lschuermann
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/stunnel.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63029
-base-commit: 8e0563e7e661936a8fda94e80c2209263c5d99c0
+diff --git a/nixos/modules/services/networking/stunnel.nix b/nixos/modules/services/networking/stunnel.nix
+index cbc899f2b4d7..da950a23e693 100644
+--- a/nixos/modules/services/networking/stunnel.nix
++++ b/nixos/modules/services/networking/stunnel.nix
+@@ -57,7 +57,13 @@ let
+       };
+ 
+       CAPath = mkOption {
+-        type = types.path;
++        type = types.nullOr types.path;
++        default = null;
++        description = "Path to a directory containing certificates to validate against.";
++      };
++
++      CAFile = mkOption {
++        type = types.nullOr types.path;
+         default = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+         description = "Path to a file containing certificates to validate against.";
+       };
+@@ -196,6 +202,7 @@ in
+                verifyChain = ${yesNo v.verifyChain}
+                verifyPeer = ${yesNo v.verifyPeer}
+                ${optionalString (v.CAPath != null) "CApath = ${v.CAPath}"}
++               ${optionalString (v.CAFile != null) "CAFile = ${v.CAFile}"}
+                ${optionalString (v.verifyHostname != null) "checkHost = ${v.verifyHostname}"}
+                OCSPaia = yes
+ 
