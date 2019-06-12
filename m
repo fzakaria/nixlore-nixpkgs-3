@@ -1,15 +1,27 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 11.48 -> 11.50
-Date: Wed, 12 Jun 2019 14:07:54 +0000
-Message-ID: <62987.merged.1560348474@nixpkgs.nixlore.dev>
-In-Reply-To: <62987@nixpkgs.nixlore.dev>
-References: <62987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgbob: init at 2018-10-05
+Date: Wed, 12 Jun 2019 14:24:42 +0000
+Message-ID: <63008.rc292942958@nixpkgs.nixlore.dev>
+In-Reply-To: <63008.rc292859828@nixpkgs.nixlore.dev>
+References: <63008@nixpkgs.nixlore.dev> <63008.rc292859828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62987
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63008#discussion_r292942958
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e37d6efadcf1adc3f579cabe728d16a7a73d7fe3.
+> diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  sourceRoot = "source/svgbob_cli";
+> +
+> +  cargoSha256 = "0mnq1s809f394x83gjv9zljr07c94k48zkrwxs6ibi19shgmrnnd";
+> +
+> +  # Test tries to build outdated examples
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+
+Fixed
