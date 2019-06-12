@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel: 0.24.0 -> 0.26.0
-Date: Wed, 12 Jun 2019 11:06:24 +0000
-Message-ID: <62336.c501225818@nixpkgs.nixlore.dev>
-In-Reply-To: <62336@nixpkgs.nixlore.dev>
-References: <62336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20190501 -> 20190521
+Date: Wed, 12 Jun 2019 11:35:46 +0000
+Message-ID: <62494.c501234469@nixpkgs.nixlore.dev>
+In-Reply-To: <62494@nixpkgs.nixlore.dev>
+References: <62494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62336#issuecomment-501225818
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62494#issuecomment-501234469
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it okay if we leave the commits as-is? I’d only squash in the fixup commits (`git rebase --autosquash`).
+Superseded by https://github.com/NixOS/nixpkgs/pull/62991.
