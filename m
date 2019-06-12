@@ -1,15 +1,14 @@
-From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
+From: "Daniel Vianna" <dmlvianna@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/25]_Merge_branch_'master'_of_https://github.com/nixos?= =?utf-8?q?/nixpkgs_into_pytest=E2=80=A6?=
-Date: Wed, 12 Jun 2019 02:04:54 +0000
-Message-ID: <63007.patch.c56d7dec37aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] Merge branch 'master' of https://github.com/nixos/nixpkgs into pytest-watch-4.2.0
+Date: Wed, 12 Jun 2019 02:04:55 +0000
+Message-ID: <63007.patch.918e142852c5@nixpkgs.nixlore.dev>
 In-Reply-To: <63007@nixpkgs.nixlore.dev>
 References: <63007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007/commits/c56d7dec37aa0afee1d67f436e31ca5694de9fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007/commits/918e142852c551d38e9eeefe4b9c86287787fee5
 X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c56d7dec37aa0afee1d67f436e31ca5694de9fac is a merge and has no patch of its own.]
