@@ -1,16 +1,33 @@
-From: "pierreis" <pierreis@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fbthrift: init at 2019.06.10.00
-Date: Thu, 13 Jun 2019 22:10:49 +0000
-Message-ID: <63097.c501897246@nixpkgs.nixlore.dev>
-In-Reply-To: <63097@nixpkgs.nixlore.dev>
-References: <63097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: Generate a JWT secret for git LFS
+Date: Thu, 13 Jun 2019 22:12:50 +0000
+Message-ID: <63101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097#issuecomment-501897246
-X-GitHub-Login: pierreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63101
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments have all been fixed.
-Commits have been split by derivation.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63101
+base-commit: 616e52e21be358fbd76d7cbd9a6d4744232490fb
