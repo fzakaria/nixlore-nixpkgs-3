@@ -1,30 +1,34 @@
-From: "caadar" <v88m@posteo.net>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add ZFS completions/zpool
-Date: Thu, 13 Jun 2019 13:30:33 +0000
-Message-ID: <63081.patch.fcbbfeeaa8b8@nixpkgs.nixlore.dev>
-In-Reply-To: <63081@nixpkgs.nixlore.dev>
-References: <63081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] SPAdes: init at 3.13.1
+Date: Thu, 13 Jun 2019 13:44:42 +0000
+Message-ID: <63082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63081/commits/fcbbfeeaa8b83348728afc8899d8ea2a2441c99f
-X-GitHub-Login: caadar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63082
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Bioinformatic tool used into my laboratory
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index b422fe2c3222..5a8e3435a3dd 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -133,6 +133,7 @@ let
- 
-         # Add Bash completions.
-         install -v -m444 -D -t $out/share/bash-completion/completions contrib/bash_completion.d/zfs
-+        (cd $out/share/bash-completion/completions; ln -s zfs zpool)
-       '';
- 
-       outputs = [ "out" ] ++ optionals buildUser [ "lib" "dev" ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63082
+base-commit: 45e3058f78e4d861f88499d5e67e9b0ad5e6f509
