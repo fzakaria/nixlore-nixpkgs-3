@@ -1,53 +1,42 @@
-From: "Benjamin Esham" <benjamin@esham.io>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/61] perlPackages.ImageExifTool: 11.48 -> 11.50
-Date: Thu, 13 Jun 2019 12:23:45 +0000
-Message-ID: <63078.patch.842693b9ae9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/61] pythonPackages.flask_migrate: 2.3.1 -> 2.5.2
+Date: Thu, 13 Jun 2019 12:23:46 +0000
+Message-ID: <63078.patch.a017a1139dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/842693b9ae9ac9eee27e1aac6740376f7036a64c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/a017a1139dcd19d818deda339dcaf98ca433b2d4
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/flask-migrate/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4e7f134c9d33..524ba086250f 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8059,11 +8059,11 @@ let
+diff --git a/pkgs/development/python-modules/flask-migrate/default.nix b/pkgs/development/python-modules/flask-migrate/default.nix
+index 90c2349ae534..d7fbec5715de 100644
+--- a/pkgs/development/python-modules/flask-migrate/default.nix
++++ b/pkgs/development/python-modules/flask-migrate/default.nix
+@@ -4,15 +4,15 @@ with stdenv.lib;
  
-   ImageExifTool = buildPerlPackage rec {
-     name = "Image-ExifTool-${version}";
--    version = "11.48";
-+    version = "11.50";
+ buildPythonPackage rec {
+   pname = "Flask-Migrate";
+-  version = "2.3.1";
++  version = "2.5.2";
  
-     src = fetchurl {
-       url = "https://www.sno.phy.queensu.ca/~phil/exiftool/${name}.tar.gz";
--      sha256 = "0whbwrrmwvj311fxksf47i47cyfgzd2d5cnh6ixg74rb1n6k9986";
-+      sha256 = "0d8v48y94z8maxkmw1rv7v9m0jg2dc8xbp581njb6yhr7abwqdv3";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1awlb4q1l9iv794qjjxxyhcv4i69j77kh7nsg17a6kb909mglml3";
++    sha256 = "00nm76w4xymsiih6hq8y46wp026v7zkzq15cx39hp929ba3z2vx9";
+   };
  
-     meta = with stdenv.lib; {
-@@ -8072,11 +8072,11 @@ let
+-  checkInputs = optional isPy3k glibcLocales;
+-  propagatedBuildInputs = [ flask flask_sqlalchemy flask_script alembic ];
++  checkInputs = [ flask_script ] ++ optional isPy3k glibcLocales;
++  propagatedBuildInputs = [ flask flask_sqlalchemy alembic ];
  
-       longDescription = ''
-         ExifTool is a platform-independent Perl library plus a command-line
--        application for reading, writing and editing meta information in
--        image, audio and video files.  ExifTool supports many different types
--        of metadata including EXIF, GPS, IPTC, XMP, JFIF, GeoTIFF, ICC
--        Profile, Photoshop IRB, FlashPix, AFCP and ID3, as well as the maker
--        notes of many digital cameras by Canon, Casio, DJI, FLIR, FujiFilm, HP,
-+        application for reading, writing and editing meta information in a wide
-+        variety of files. ExifTool supports many different metadata formats
-+        including EXIF, GPS, IPTC, XMP, JFIF, GeoTIFF, ICC Profile, Photoshop
-+        IRB, FlashPix, AFCP and ID3, as well as the maker notes of many digital
-+        cameras by Canon, Casio, DJI, FLIR, FujiFilm, GE, GoPro, HP,
-         JVC/Victor, Kodak, Leaf, Minolta/Konica-Minolta, Motorola, Nikon,
-         Nintendo, Olympus/Epson, Panasonic/Leica, Pentax/Asahi, Phase One,
-         Reconyx, Ricoh, Samsung, Sanyo, Sigma/Foveon and Sony.
+   # tests invoke the flask cli which uses click and therefore has py3k encoding troubles
+   preCheck = optionalString isPy3k ''
