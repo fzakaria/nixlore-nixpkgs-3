@@ -1,34 +1,69 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] SPAdes: init at 3.13.1
-Date: Thu, 13 Jun 2019 13:44:42 +0000
-Message-ID: <63082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] SPAdes: init at 3.13.1
+Date: Thu, 13 Jun 2019 13:44:43 +0000
+Message-ID: <63082.patch.9fc6fc9cd489@nixpkgs.nixlore.dev>
+In-Reply-To: <63082@nixpkgs.nixlore.dev>
+References: <63082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63082/commits/9fc6fc9cd489263ae83922e5a043d1f0aca3ded0
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bioinformatic tool used into my laboratory
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/biology/spades/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/spades/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63082
-base-commit: 45e3058f78e4d861f88499d5e67e9b0ad5e6f509
+diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
+new file mode 100644
+index 000000000000..2ce657ded2a5
+--- /dev/null
++++ b/pkgs/applications/science/biology/spades/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, zlib, bzip2, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "SPAdes";
++  version = "3.13.1";
++
++  src = fetchurl {
++    url = "http://cab.spbu.ru/files/release${version}/${pname}-${version}.tar.gz";
++    sha256 = "0giayz197lmq2108filkn9izma3i803sb3iskv9hs5snzdr9p8ld";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ zlib bzip2 ];
++
++  doCheck = true;
++
++  postUnpack = ''
++    sourceRoot=''${sourceRoot}/src
++    echo Source root reset to ''${sourceRoot}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "St. Petersburg genome assembler: assembly toolkit containing various assembly pipelines";
++    license = licenses.gpl2;
++    homepage = http://cab.spbu.ru/software/spades/;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.bzizou ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9aabb3a0b8fd..df286bd4c5f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22975,6 +22975,8 @@ in
+ 
+   seaview = callPackage ../applications/science/biology/seaview { };
+ 
++  SPAdes = callPackage ../applications/science/biology/spades { };
++
+   trimal = callPackage ../applications/science/biology/trimal { };
+ 
+   varscan = callPackage ../applications/science/biology/varscan { };
