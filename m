@@ -1,42 +1,63 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.toggl-cli: init at 2.1.0 (and its dependencies)
-Date: Thu, 13 Jun 2019 16:30:12 +0000
-Message-ID: <63092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.readchar: init at 2.0.0
+Date: Thu, 13 Jun 2019 16:30:13 +0000
+Message-ID: <63092.patch.195935f62631@nixpkgs.nixlore.dev>
+In-Reply-To: <63092@nixpkgs.nixlore.dev>
+References: <63092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092/commits/195935f62631f519b15e15b2e1c7ff7cb5b667bd
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- pythonPackages.togglCli: init at 2.1.0
-
-And its dependencies:
-
-- pythonPackages.validate_email: init at 1.3
-- pythonPackages.readchar: init at 2.0.1
-- pythonPackages.inquirer: init at 2.6.3
-- pythonPackages.PTable: init at 0.9.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/readchar/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/readchar/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63092
-base-commit: afd0817677a0fffc7ff80ce8f5d2c970d57d2446
+diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
+new file mode 100644
+index 000000000000..1ed4539dca08
+--- /dev/null
++++ b/pkgs/development/python-modules/readchar/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, flake8, pytest, pytestcov, pexpect }:
++
++buildPythonPackage rec {
++  pname = "readchar";
++  version = "2.0.0";
++
++  # Don't use wheels on PyPI
++  src = fetchFromGitHub {
++    owner = "magmax";
++    repo = "python-${pname}";
++    rev = version;
++    sha256 = "0j1vj4f2j8x5f40rs6h8qplklcxcdbvkkvjpkpmr1xagw05i12bm";
++  };
++
++  nativeBuildInputs = [ flake8 ];
++  checkInputs = [ pytest pytestcov pexpect ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/magmax/python-readchar";
++    description = "Python library to read characters and key strokes";
++    license = licenses.mit;
++    maintainers = [ maintainers.mmahut ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 828cf517d5c8..8c2a45c91481 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4254,6 +4254,8 @@ in {
+ 
+   readme_renderer = callPackage ../development/python-modules/readme_renderer { };
+ 
++  readchar = callPackage ../development/python-modules/readchar { };
++
+   rivet = disabledIf isPy3k (toPythonModule (pkgs.rivet.override {
+     python2 = python;
+   }));
