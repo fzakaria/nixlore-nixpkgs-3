@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: 1.12.44 -> 1.12.45
-Date: Thu, 13 Jun 2019 14:27:08 +0000
-Message-ID: <62798.merged.1560436028@nixpkgs.nixlore.dev>
-In-Reply-To: <62798@nixpkgs.nixlore.dev>
-References: <62798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
+Date: Thu, 13 Jun 2019 14:43:57 +0000
+Message-ID: <62899.rc293417380@nixpkgs.nixlore.dev>
+In-Reply-To: <62899@nixpkgs.nixlore.dev>
+References: <62899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62798
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62899#discussion_r293417380
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd21f3fb474d1077a7b196d8e58229f509226693.
+> diff --git a/pkgs/development/compilers/elm/packages/node-packages.json b/pkgs/development/compilers/elm/packages/node-packages.json
+> @@ -0,0 +1,7 @@
+> +[
+> +    "elm-test",
+> +    "elm-verify-examples",
+> +    "elm-doc-preview",
+> +    { "elm-analyse": "0.16.3" },
+
+possible fix for 0.16.4 https://github.com/stil4m/elm-analyse/pull/208
