@@ -1,61 +1,140 @@
-From: "Aria Edmonds" <aria@ar1as.space>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/61] jost: init at 3.3
-Date: Thu, 13 Jun 2019 12:23:38 +0000
-Message-ID: <63078.patch.8e58a54b09b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/61] nixos/gitea: utilize mysql|postgresql.ensureDatabases & ensureUsers to provision databases
+Date: Thu, 13 Jun 2019 12:23:39 +0000
+Message-ID: <63078.patch.615f8b8982b2@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/8e58a54b09b1c53abecffbb0baa19962c6df06c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/615f8b8982b26bbb1a3e202be020d27a9f205c62
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/jost/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/data/fonts/jost/default.nix
+ nixos/modules/services/misc/gitea.nix | 53 ++++++++++++++++-----------
+ nixos/tests/gitea.nix                 | 16 +-------
+ 2 files changed, 33 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/data/fonts/jost/default.nix b/pkgs/data/fonts/jost/default.nix
-new file mode 100644
-index 000000000000..ecada2eda7b7
---- /dev/null
-+++ b/pkgs/data/fonts/jost/default.nix
-@@ -0,0 +1,22 @@
-+{stdenv, fetchzip}:
-+
-+let
-+  version = "3.3";
-+in fetchzip {
-+  name = "jost-${version}";
-+  url = "https://github.com/indestructible-type/Jost/releases/download/${version}/Jost.zip";
-+
-+  postFetch = ''
-+    mkdir -p $out/share/fonts
-+    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-+  '';
-+
-+  sha256="00nrhs3aif2hc4yhjhbn9ywmydl2w0g0hv5m5is8gv7wx8yi2j9z";
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/indestructible-type/Jost;
-+    description = "A sans serif font by Indestructible Type";
-+    license = licenses.ofl;
-+    maintainers = [ maintainers.ar1a ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6963debd91e8..c2b5e50786a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16330,6 +16330,8 @@ in
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 6fd4183bd6b4..5f654230bf4c 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -159,7 +159,8 @@ in
  
-   iwona = callPackage ../data/fonts/iwona { };
+         socket = mkOption {
+           type = types.nullOr types.path;
+-          default = null;
++          default = if (cfg.database.createDatabase && usePostgresql) then "/run/postgresql" else if (cfg.database.createDatabase && useMysql) then "/run/mysqld/mysqld.sock" else null;
++          defaultText = "null";
+           example = "/run/mysqld/mysqld.sock";
+           description = "Path to the unix socket file to use for authentication.";
+         };
+@@ -173,10 +174,7 @@ in
+         createDatabase = mkOption {
+           type = types.bool;
+           default = true;
+-          description = ''
+-            Whether to create a local postgresql database automatically.
+-            This only applies if database type "postgres" is selected.
+-          '';
++          description = "Whether to create a local database automatically.";
+         };
+       };
  
-+  jost = callPackage ../data/fonts/jost { };
+@@ -277,7 +275,34 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    services.postgresql.enable = mkIf usePostgresql (mkDefault true);
++    assertions = [
++      { assertion = cfg.database.createDatabase -> cfg.database.user == cfg.user;
++        message = "services.gitea.database.user must match services.gitea.user if the database is to be automatically provisioned";
++      }
++    ];
 +
-   junicode = callPackage ../data/fonts/junicode { };
++    services.postgresql = optionalAttrs (usePostgresql && cfg.database.createDatabase) {
++      enable = mkDefault true;
++
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        { name = cfg.database.user;
++          ensurePermissions = { "DATABASE ${cfg.database.name}" = "ALL PRIVILEGES"; };
++        }
++      ];
++    };
++
++    services.mysql = optionalAttrs (useMysql && cfg.database.createDatabase) {
++      enable = mkDefault true;
++      package = mkDefault pkgs.mariadb;
++
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        { name = cfg.database.user;
++          ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
++        }
++      ];
++    };
  
-   kanji-stroke-order-font = callPackage ../data/fonts/kanji-stroke-order-font {};
+     systemd.services.gitea = {
+       description = "gitea";
+@@ -331,22 +356,6 @@ in
+         then
+           sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${gitea.bin}/bin/gitea,g' ${cfg.stateDir}/.ssh/authorized_keys
+         fi
+-      '' + optionalString (usePostgresql && cfg.database.createDatabase) ''
+-        if ! test -e "${cfg.stateDir}/db-created"; then
+-          echo "CREATE ROLE ${cfg.database.user}
+-                  WITH ENCRYPTED PASSWORD '$(head -n1 ${cfg.database.passwordFile})'
+-                  NOCREATEDB NOCREATEROLE LOGIN"   |
+-            ${pkgs.sudo}/bin/sudo -u ${pg.superUser} ${pg.package}/bin/psql
+-          ${pkgs.sudo}/bin/sudo -u ${pg.superUser} \
+-            ${pg.package}/bin/createdb             \
+-            --owner=${cfg.database.user}           \
+-            --encoding=UTF8                        \
+-            --lc-collate=C                         \
+-            --lc-ctype=C                           \
+-            --template=template0                   \
+-            ${cfg.database.name}
+-          touch "${cfg.stateDir}/db-created"
+-        fi
+       '' + ''
+         chown ${cfg.user} -R ${cfg.stateDir}
+       '';
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index cccf8c7cd44f..b8ab6dabc8c1 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -13,18 +13,8 @@ with pkgs.lib;
+ 
+     machine =
+       { config, pkgs, ... }:
+-      { services.mysql.enable = true;
+-        services.mysql.package = pkgs.mariadb;
+-        services.mysql.ensureDatabases = [ "gitea" ];
+-        services.mysql.ensureUsers = [
+-          { name = "gitea";
+-            ensurePermissions = { "gitea.*" = "ALL PRIVILEGES"; };
+-          }
+-        ];
+-
+-        services.gitea.enable = true;
++      { services.gitea.enable = true;
+         services.gitea.database.type = "mysql";
+-        services.gitea.database.socket = "/run/mysqld/mysqld.sock";
+       };
+ 
+     testScript = ''
+@@ -42,10 +32,8 @@ with pkgs.lib;
+ 
+     machine =
+       { config, pkgs, ... }:
+-      {
+-        services.gitea.enable = true;
++      { services.gitea.enable = true;
+         services.gitea.database.type = "postgres";
+-        services.gitea.database.passwordFile = pkgs.writeText "db-password" "secret";
+       };
+ 
+     testScript = ''
