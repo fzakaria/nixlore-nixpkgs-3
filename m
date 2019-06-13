@@ -1,16 +1,27 @@
-From: "tscholak" <tscholak@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 8.2.1 -> 8.3
-Date: Thu, 13 Jun 2019 11:13:01 +0000
-Message-ID: <61545.c501659094@nixpkgs.nixlore.dev>
-In-Reply-To: <61545@nixpkgs.nixlore.dev>
-References: <61545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] blast: init at 2.10.0
+Date: Thu, 13 Jun 2019 11:45:20 +0000
+Message-ID: <61430.rc293335815@nixpkgs.nixlore.dev>
+In-Reply-To: <61430.rc288456600@nixpkgs.nixlore.dev>
+References: <61430@nixpkgs.nixlore.dev> <61430.rc288456600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61545#issuecomment-501659094
-X-GitHub-Login: tscholak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#discussion_r293335815
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat seems to have been sorted out by this commit: https://github.com/NixOS/nixpkgs/commit/80b51d983ae77f47910ba26305023efbfdb62e91
-thanks @matthewbauer
+> diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +  '';
+> +
+> +  nativeBuildInputs = [ perl ];
+> +
+> +  buildInputs = [ coreutils gawk zlib boost bzip2 cpio ];
+> +  hardeningDisable = [ "format" ];
+> +
+> +  patches = [ ./no_slash_bin.patch ];
+
+I replaced the uses of the patch that I could with `substituteInPlace`, but the remaining ones don't seem to lend themselves to doing so.
