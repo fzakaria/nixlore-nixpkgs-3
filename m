@@ -1,19 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: extract stubs
-Date: Thu, 13 Jun 2019 19:26:12 +0000
-Message-ID: <56261.r249557942@nixpkgs.nixlore.dev>
-In-Reply-To: <56261@nixpkgs.nixlore.dev>
-References: <56261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Thu, 13 Jun 2019 19:36:41 +0000
+Message-ID: <56199.rc293544658@nixpkgs.nixlore.dev>
+In-Reply-To: <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev> <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56261#pullrequestreview-249557942
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#discussion_r293544658
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -26,23 +26,27 @@
+>  
+>  with stdenv.lib;
+>  
+> +if ! elem stdenv.hostPlatform.system platforms.mesaPlatforms then
 
-Looks good! We should merge this together with https://github.com/NixOS/nixpkgs/pull/56199 to avoid several rebuilds.
-
-Reviewed-by: abbradar <abbradar@users.noreply.github.com>
+This was removed intentionally. meta.platforms should handle this error
