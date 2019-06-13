@@ -1,17 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: build with meson
-Date: Thu, 13 Jun 2019 17:37:17 +0000
-Message-ID: <56199.c501805697@nixpkgs.nixlore.dev>
-In-Reply-To: <56199@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: extract stubs
+Date: Thu, 13 Jun 2019 19:26:12 +0000
+Message-ID: <56261.r249557942@nixpkgs.nixlore.dev>
+In-Reply-To: <56261@nixpkgs.nixlore.dev>
+References: <56261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-501805697
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56261#pullrequestreview-249557942
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been rebasing this myself, but I've been using both Sway and GNOME with Mesa 19.1 and the updated libdrm without issue. I've even been using a tip build of Sway with Iris successfully.
+Approved.
 
-It feels like time to get this and #56261 and #57773 into staging.
+Looks good! We should merge this together with https://github.com/NixOS/nixpkgs/pull/56199 to avoid several rebuilds.
+
+Reviewed-by: abbradar <abbradar@users.noreply.github.com>
