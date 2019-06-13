@@ -1,22 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 69: binutils-2.31.1: 3 advisories
-Date: Thu, 13 Jun 2019 07:23:22 +0000
-Message-ID: <63061@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 69: bubblewrap-0.3.1: 1 advisory
+Date: Thu, 13 Jun 2019 07:23:49 +0000
+Message-ID: <63062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63062
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=binutils&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=binutils+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=bubblewrap&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bubblewrap+in%3Apath&type=Code)
 
-* [ ] [CVE-2018-17358](https://nvd.nist.gov/vuln/detail/CVE-2018-17358) (nixos-unstable, nixos-19.03)
-* [ ] [CVE-2018-17359](https://nvd.nist.gov/vuln/detail/CVE-2018-17359) (nixos-unstable, nixos-19.03)
-* [ ] [CVE-2018-17360](https://nvd.nist.gov/vuln/detail/CVE-2018-17360) (nixos-unstable, nixos-19.03)
+* [x] [CVE-2019-12439](https://nvd.nist.gov/vuln/detail/CVE-2019-12439) (nixos-19.03)
 
-Scanned versions: nixos-unstable: 98e3b90b6c8; nixos-19.03: 4649b6ef4b5. May contain false positives.
+Scanned versions: nixos-19.03: 4649b6ef4b5. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63061
+GitHub: https://github.com/NixOS/nixpkgs/issues/63062
