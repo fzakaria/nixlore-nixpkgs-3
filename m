@@ -1,36 +1,39 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/61] jenkins: 2.164.3 -> 2.176.1
-Date: Thu, 13 Jun 2019 12:24:09 +0000
-Message-ID: <63078.patch.5443b3d5a88c@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/61] oh-my-zsh: 2019-06-08 -> 2019-06-11
+Date: Thu, 13 Jun 2019 12:24:10 +0000
+Message-ID: <63078.patch.eb359ddb730e@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/5443b3d5a88c3c3b0f12d3bd6b94d0d9f7a989ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/eb359ddb730e38fc33f06ca374d9ebb740a5b165
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index babc46115e80..d7822886a5fd 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 437ee86fcc63..de8c95200582 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -4,13 +4,13 @@
+ { stdenv, fetchgit }:
  
  stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.164.3";
-+  version = "2.176.1";
+-  version = "2019-06-08";
++  version = "2019-06-11";
+   name = "oh-my-zsh-${version}";
+-  rev = "d69bad8eb4157e5fd5c1a4ce98f93cf522477a8c";
++  rev = "69f37800beb064445fad9c947ac24504609151cd";
  
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "03m5ykl6kqih9li2fhyq9rf8x8djaj2rgjd2p897zzw5j0grkbx8";
-+    sha256 = "130f9x4fvnf9a9ykf48axj9fgqaj2ssr9jhsflpi1gg78ch6xg4b";
+   src = fetchgit { inherit rev;
+     url = "https://github.com/robbyrussell/oh-my-zsh";
+-    sha256 = "0j6x1kzki3k5p75lr50l48c7wdgi59h8l9lvixvkzp5bknsmsmrd";
++    sha256 = "1wbjbw70y94bwj7s6mmbdxlnn63jsphpd3562pvvx94bd5yxgsxn";
    };
  
-   buildCommand = ''
+   pathsToLink = [ "/share/oh-my-zsh" ];
