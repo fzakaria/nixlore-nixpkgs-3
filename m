@@ -1,63 +1,35 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: Generate a JWT secret for git LFS
-Date: Thu, 13 Jun 2019 22:12:51 +0000
-Message-ID: <63101.patch.8c3dd6f5e792@nixpkgs.nixlore.dev>
-In-Reply-To: <63101@nixpkgs.nixlore.dev>
-References: <63101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
+Date: Thu, 13 Jun 2019 22:20:54 +0000
+Message-ID: <63102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63101/commits/8c3dd6f5e792e8aa53bdb115a673f444aaf86e5b
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63102
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index d1807a906197..5a964e672ede 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -38,6 +38,7 @@ let
-     HTTP_PORT = ${toString cfg.httpPort}
-     ROOT_URL = ${cfg.rootUrl}
-     STATIC_ROOT_PATH = ${cfg.staticRootPath}
-+    LFS_JWT_SECRET = #jwtsecret#
- 
-     [session]
-     COOKIE_NAME = session
-@@ -326,21 +327,28 @@ in
-       preStart = let
-         runConfig = "${cfg.stateDir}/custom/conf/app.ini";
-         secretKey = "${cfg.stateDir}/custom/conf/secret_key";
-+        jwtSecret = "${cfg.stateDir}/custom/conf/jwt_secret";
-       in ''
-         # copy custom configuration and generate a random secret key if needed
-         ${optionalString (cfg.useWizard == false) ''
-           cp -f ${configFile} ${runConfig}
- 
-           if [ ! -e ${secretKey} ]; then
--              head -c 16 /dev/urandom | base64 > ${secretKey}
-+              ${gitea.bin}/bin/gitea generate secret SECRET_KEY > ${secretKey}
-           fi
- 
--          KEY=$(head -n1 ${secretKey})
--          DBPASS=$(head -n1 ${cfg.database.passwordFile})
-+          if [ ! -e ${jwtSecret} ]; then
-+              ${gitea.bin}/bin/gitea generate secret LFS_JWT_SECRET > ${jwtSecret}
-+          fi
-+
-+          KEY="$(head -n1 ${secretKey})"
-+          DBPASS="$(head -n1 ${cfg.database.passwordFile})"
-+          JWTSECRET="$(head -n1 ${jwtSecret})"
-           sed -e "s,#secretkey#,$KEY,g" \
-               -e "s,#dbpass#,$DBPASS,g" \
-+              -e "s,#jwtsecet#,$JWTSECET,g" \
-               -i ${runConfig}
--          chmod 640 ${runConfig} ${secretKey}
-+          chmod 640 ${runConfig} ${secretKey} ${jwtSecret}
-         ''}
- 
-         # update all hooks' binary paths
+Adding latest releases of multinomials and coqeal + fixing mathcomp extra packages (i.e. reducing the number of dependencies by taking into account arguments that used to be ignored and fixing the naming policy)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63102
+base-commit: 7815c86c104a99417db844791dcda34fe7a7965f
