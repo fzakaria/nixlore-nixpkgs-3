@@ -1,33 +1,15 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/61] bazel-watcher: disable nix hacks on bazel
-Date: Thu, 13 Jun 2019 12:24:25 +0000
-Message-ID: <63078.patch.222dca998221@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/61] bazel-watcher: 0.9.1 -> 0.10.3 (#63054)
+Date: Thu, 13 Jun 2019 12:24:26 +0000
+Message-ID: <63078.patch.5e42394a05b7@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/222dca99822118a8d2942395a741db4eb8ab0154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/5e42394a05b761f69c1a1fb39b99a63c821b3ea5
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93b4a3fca9d6..5b7553bb7ee4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8847,7 +8847,9 @@ in
- 
-   bazel-remote = callPackage ../development/tools/build-managers/bazel/bazel-remote { };
- 
--  bazel-watcher = callPackage ../development/tools/bazel-watcher { };
-+  bazel-watcher = callPackage ../development/tools/bazel-watcher {
-+    buildBazelPackage = buildBazelPackage.override { enableNixHacks = false; };
-+  };
- 
-   bazelisk = callPackage ../development/tools/bazelisk { };
- 
+[nixlore: commit 5e42394a05b761f69c1a1fb39b99a63c821b3ea5 is a merge and has no patch of its own.]
