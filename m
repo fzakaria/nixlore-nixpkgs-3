@@ -1,22 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fbthrift: init at 2019.06.10.00
-Date: Thu, 13 Jun 2019 19:47:29 +0000
-Message-ID: <63097.rc293548373@nixpkgs.nixlore.dev>
-In-Reply-To: <63097.rc293535026@nixpkgs.nixlore.dev>
-References: <63097@nixpkgs.nixlore.dev> <63097.rc293535026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rustc: 1.34.2 -> 1.35.0
+Date: Thu, 13 Jun 2019 19:52:05 +0000
+Message-ID: <63099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097#discussion_r293548373
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63099
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-> @@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
->      sha256 = "1hl9s69a5ql5nckc0ifh2fzlgsgv1wsn6yhqkpnrhasqkhj0hgv4";
->    };
->  
-> -  outputs = [ "out" "dev" ];
+###### Motivation for this change
 
-Perhaps the installed CMake files point to wrong location? Check the files under `share/cmake` in the `dev` output.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63099
+base-commit: 7815c86c104a99417db844791dcda34fe7a7965f
