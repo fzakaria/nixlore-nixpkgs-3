@@ -1,39 +1,47 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/61] oh-my-zsh: 2019-06-08 -> 2019-06-11
-Date: Thu, 13 Jun 2019 12:24:10 +0000
-Message-ID: <63078.patch.eb359ddb730e@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/61] adlplug, opnplug: 1.0.0 -> 1.0.1 (#63025)
+Date: Thu, 13 Jun 2019 12:24:11 +0000
+Message-ID: <63078.patch.876660fed983@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/eb359ddb730e38fc33f06ca374d9ebb740a5b165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/876660fed983111d46765cc9354dee7d5c4f9e67
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ pkgs/applications/audio/adlplug/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 437ee86fcc63..de8c95200582 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -4,13 +4,13 @@
- { stdenv, fetchgit }:
+diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
+index 5872f53d75dc..631e0c9cca52 100644
+--- a/pkgs/applications/audio/adlplug/default.nix
++++ b/pkgs/applications/audio/adlplug/default.nix
+@@ -5,13 +5,13 @@
  
  stdenv.mkDerivation rec {
--  version = "2019-06-08";
-+  version = "2019-06-11";
-   name = "oh-my-zsh-${version}";
--  rev = "d69bad8eb4157e5fd5c1a4ce98f93cf522477a8c";
-+  rev = "69f37800beb064445fad9c947ac24504609151cd";
+   inherit pname;
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   src = fetchgit { inherit rev;
-     url = "https://github.com/robbyrussell/oh-my-zsh";
--    sha256 = "0j6x1kzki3k5p75lr50l48c7wdgi59h8l9lvixvkzp5bknsmsmrd";
-+    sha256 = "1wbjbw70y94bwj7s6mmbdxlnn63jsphpd3562pvvx94bd5yxgsxn";
+   src = fetchFromGitHub {
+     owner = "jpcima";
+     repo = "ADLplug";
+     rev = "v${version}";
+-    sha256 = "1rpd7v1rx74cv7nhs70ah0bly314rjzj70cp30mvhns2hzk66s3c";
++    sha256 = "0n9srdlgl1j528ap5xmllrqs1w6ibc5yf9sphvl1q9kjnizxrs2c";
+     fetchSubmodules = true;
    };
  
-   pathsToLink = [ "/share/oh-my-zsh" ];
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+   meta = with stdenv.lib; {
+-    description = "Synthesizer plugin for ADLMIDI and OPNMIDI (VST/LV2)";
++    description = "OPL3 and OPN2 FM Chip Synthesizer";
+     homepage = src.meta.homepage;
+     license = licenses.boost;
+     platforms = platforms.linux;
