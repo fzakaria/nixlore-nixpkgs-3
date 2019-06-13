@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 11.10.4 -> 11.10.5
-Date: Thu, 13 Jun 2019 06:21:59 +0000
-Message-ID: <63045.c501565573@nixpkgs.nixlore.dev>
-In-Reply-To: <63045@nixpkgs.nixlore.dev>
-References: <63045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jost: init at 3.3
+Date: Thu, 13 Jun 2019 06:29:29 +0000
+Message-ID: <62939.merged.1560407369@nixpkgs.nixlore.dev>
+In-Reply-To: <62939@nixpkgs.nixlore.dev>
+References: <62939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63045#issuecomment-501565573
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62939
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the record, I opened just againts release-19.03 as my plan to open an udate to 11.11.3 againts master. Is this okay process wide? Or should we _always_ have commits in both master and release-19.03?
+Merged into master as 4bfbcdbe817b03e112d363c2314e642348901ca9.
