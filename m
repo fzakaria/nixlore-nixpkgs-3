@@ -1,49 +1,80 @@
 From: "Pierre" <github@dyn.matri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] folly: 2019.05.27.00 -> 2019.06.10.00
-Date: Thu, 13 Jun 2019 18:36:07 +0000
-Message-ID: <63097.patch.a23f3cc2420b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] fizz: init at v2019.06.10.00
+Date: Thu, 13 Jun 2019 18:36:08 +0000
+Message-ID: <63097.patch.3c83ba9e1352@nixpkgs.nixlore.dev>
 In-Reply-To: <63097@nixpkgs.nixlore.dev>
 References: <63097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097/commits/a23f3cc2420b064af45c798b91684a3a67a10c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097/commits/3c83ba9e13529137148bc3f5be44158b648e789a
 X-GitHub-Login: pierreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/folly/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/fizz/default.nix | 41 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/fizz/default.nix
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 00ac6abbc8eb..affd0429a9c0 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -2,14 +2,14 @@
- , google-gflags, libiberty, openssl }:
- 
- stdenv.mkDerivation rec {
--  name = "folly-${version}";
--  version = "2019.05.27.00";
-+  pname = "folly";
+diff --git a/pkgs/development/libraries/fizz/default.nix b/pkgs/development/libraries/fizz/default.nix
+new file mode 100644
+index 000000000000..ae0c6463cef8
+--- /dev/null
++++ b/pkgs/development/libraries/fizz/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, cmake, boost, libevent, double-conversion, glog
++, google-gflags, libiberty, openssl, folly, libsodium, gtest, zlib }:
++
++stdenv.mkDerivation rec {
++  pname = "fizz";
 +  version = "2019.06.10.00";
++
++  src = fetchFromGitHub {
++    owner = "facebookincubator";
++    repo = "fizz";
++    rev = "v${version}";
++    sha256 = "1v7ry6yl6xnpr01ix25v4m19n69finkl7412594sbvssdfvvg2lb";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeDir = "../fizz";
++  NIX_LDFLAGS = "-lz";
++
++  buildInputs = [
++    boost
++    double-conversion
++    folly
++    glog
++    google-gflags
++    gtest
++    libevent
++    libiberty
++    libsodium
++    openssl
++    zlib
++  ];
++
++  meta = with stdenv.lib; {
++    description = "C++14 implementation of the TLS-1.3 standard";
++    homepage = https://github.com/facebookincubator/fizz;
++    license = licenses.bsd3;
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    maintainers = with maintainers; [ pierreis ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c61d49eb74b..3c661f6daf5a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10384,6 +10384,8 @@ in
  
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "00xacaziqllps069xzg7iz68rj5hr8mj3rbi4shkrr9jq51y9ikj";
-+    sha256 = "1lli9a01ypna6kcw00mapknjb4cdrgiggn1rsj1ayji1fwmcyyfn";
-   };
+   fontconfig-ultimate = callPackage ../development/libraries/fontconfig-ultimate {};
  
-   nativeBuildInputs = [ cmake ];
-@@ -25,8 +25,6 @@ stdenv.mkDerivation rec {
-     openssl
-   ];
++  fizz = callPackage ../development/libraries/fizz { };
++
+   folly = callPackage ../development/libraries/folly { };
  
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     description = "An open-source C++ library developed and used at Facebook";
-     homepage = https://github.com/facebook/folly;
+   folks = callPackage ../development/libraries/folks { };
