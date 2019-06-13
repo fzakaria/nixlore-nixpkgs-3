@@ -1,43 +1,25 @@
-From: "pirboazo" <pirboazo@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tootle - has no icons , crash on startup after add account
-Date: Thu, 13 Jun 2019 15:43:19 +0000
-Message-ID: <63089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel.nix: boot.vesa implies nomodeset
+Date: Thu, 13 Jun 2019 15:59:58 +0000
+Message-ID: <63090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63089
-X-GitHub-Login: pirboazo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63090
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Hi @dtzWill 
-i open 3 issues on tootle  : https://github.com/bleakgrey/tootle
-No icons 
-![Selection_023](https://user-images.githubusercontent.com/1702929/59446476-dddefa00-8e01-11e9-961a-4be0c3f444e1.png)
-Impossible to mdify setting 
-crash after append a new account.
+Without nomodeset the console is reset to 80x25 after Grub.
 
+###### Motivation for this change
 
+The standard configuration, even with `boot.vesa = true`, results in a tiny virtual console.
 
-### Steps to reproduce
-Just install and launch application
+###### Things done
 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/m57p0m5m6fz7j58g1bamsrxq5prsgpl2-bash-interactive-4.4-p23-dev
-copying path '/nix/store/m57p0m5m6fz7j58g1bamsrxq5prsgpl2-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.50, NixOS, 19.03.172880.49dc8087a20 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172880.49dc8087a20"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Tested this configuration on a VM; did not test this actual change.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63089
+GitHub: https://github.com/NixOS/nixpkgs/pull/63090
+base-commit: b6e10d79e96487b412ae8a8db5d1bff1b2b58646
