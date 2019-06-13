@@ -1,42 +1,67 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/61] pythonPackages.flask_migrate: 2.3.1 -> 2.5.2
-Date: Thu, 13 Jun 2019 12:23:46 +0000
-Message-ID: <63078.patch.a017a1139dcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/61] svgbob: init at 2018-10-05
+Date: Thu, 13 Jun 2019 12:23:47 +0000
+Message-ID: <63078.patch.7f645e6f1c37@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/a017a1139dcd19d818deda339dcaf98ca433b2d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/7f645e6f1c3795126322772686656bbb0fe69df3
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-migrate/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/graphics/svgbob/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/graphics/svgbob/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-migrate/default.nix b/pkgs/development/python-modules/flask-migrate/default.nix
-index 90c2349ae534..d7fbec5715de 100644
---- a/pkgs/development/python-modules/flask-migrate/default.nix
-+++ b/pkgs/development/python-modules/flask-migrate/default.nix
-@@ -4,15 +4,15 @@ with stdenv.lib;
+diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
+new file mode 100644
+index 000000000000..ecf982c21cda
+--- /dev/null
++++ b/pkgs/tools/graphics/svgbob/default.nix
+@@ -0,0 +1,28 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "svgbob";
++  version = "unstable-2018-10-05";
++
++  src = fetchFromGitHub {
++    owner = "ivanceras";
++    repo = pname;
++    rev = "43fb0364e989d0e9a7656b148c947d47cc769622";
++    sha256 = "1imjj57dx1af3wrs214yzaa2qfk8ld00nj3nx4z450gw2xjjj1gw";
++  };
++
++  sourceRoot = "source/svgbob_cli";
++
++  cargoSha256 = "0mnq1s809f394x83gjv9zljr07c94k48zkrwxs6ibi19shgmrnnd";
++
++  # Test tries to build outdated examples
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Convert your ascii diagram scribbles into happy little SVG";
++    homepage = "https://github.com/ivanceras/svgbob";
++    license = licenses.asl20;
++    maintainers = [ maintainers.marsam ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7134db9c6f2b..c6c1d88e17e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6023,6 +6023,8 @@ in
  
- buildPythonPackage rec {
-   pname = "Flask-Migrate";
--  version = "2.3.1";
-+  version = "2.5.2";
+   super-user-spark = haskellPackages.callPackage ../applications/misc/super_user_spark { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1awlb4q1l9iv794qjjxxyhcv4i69j77kh7nsg17a6kb909mglml3";
-+    sha256 = "00nm76w4xymsiih6hq8y46wp026v7zkzq15cx39hp929ba3z2vx9";
-   };
++  svgbob = callPackage ../tools/graphics/svgbob { };
++
+   svgcleaner = callPackage ../tools/graphics/svgcleaner { };
  
--  checkInputs = optional isPy3k glibcLocales;
--  propagatedBuildInputs = [ flask flask_sqlalchemy flask_script alembic ];
-+  checkInputs = [ flask_script ] ++ optional isPy3k glibcLocales;
-+  propagatedBuildInputs = [ flask flask_sqlalchemy alembic ];
- 
-   # tests invoke the flask cli which uses click and therefore has py3k encoding troubles
-   preCheck = optionalString isPy3k ''
+   ssdeep = callPackage ../tools/security/ssdeep { };
