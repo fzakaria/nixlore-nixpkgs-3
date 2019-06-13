@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winePackages.fonts: init at 4.0
-Date: Thu, 13 Jun 2019 16:21:23 +0000
-Message-ID: <63044.c501774374@nixpkgs.nixlore.dev>
-In-Reply-To: <63044@nixpkgs.nixlore.dev>
-References: <63044@nixpkgs.nixlore.dev>
+Subject: Re: No haddock manpage
+Date: Thu, 13 Jun 2019 16:23:15 +0000
+Message-ID: <63026.c501775092@nixpkgs.nixlore.dev>
+In-Reply-To: <63026@nixpkgs.nixlore.dev>
+References: <63026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63044#issuecomment-501774374
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63026#issuecomment-501775092
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the normal build of Wine also build the fonts? Should they just be an extra output?
+The debian man pages is quite out of date (2.6.1 vs. 2.22.0). It looks like it's hosted here:
+
+https://salsa.debian.org/haskell-team/DHG_packages/blob/master/p/ghc/debian/haddock.man
+
+but not maintained by ghc
