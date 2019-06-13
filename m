@@ -1,90 +1,75 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/phd: remove unmaintained service
-Date: Thu, 13 Jun 2019 21:21:03 +0000
-Message-ID: <63100.patch.e278ff48bc29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/httpd: remove unmaintained subservice (phabricator)
+Date: Thu, 13 Jun 2019 21:21:04 +0000
+Message-ID: <63100.patch.a49b546c92e0@nixpkgs.nixlore.dev>
 In-Reply-To: <63100@nixpkgs.nixlore.dev>
 References: <63100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63100/commits/e278ff48bc290c8b0a1d92bf15972b2d3ecc0938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63100/commits/a49b546c92e0b221d4a81398caf02484641e1f7f
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix       |  1 -
- nixos/modules/services/misc/phd.nix | 52 -----------------------------
- 2 files changed, 53 deletions(-)
- delete mode 100644 nixos/modules/services/misc/phd.nix
+ .../web-servers/apache-httpd/phabricator.nix  | 50 -------------------
+ 1 file changed, 50 deletions(-)
+ delete mode 100644 nixos/modules/services/web-servers/apache-httpd/phabricator.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4f841ecfe0da..e29ba17ba86f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -442,7 +442,6 @@
-   ./services/misc/packagekit.nix
-   ./services/misc/paperless.nix
-   ./services/misc/parsoid.nix
--  ./services/misc/phd.nix
-   ./services/misc/plex.nix
-   ./services/misc/tautulli.nix
-   ./services/misc/pykms.nix
-diff --git a/nixos/modules/services/misc/phd.nix b/nixos/modules/services/misc/phd.nix
+diff --git a/nixos/modules/services/web-servers/apache-httpd/phabricator.nix b/nixos/modules/services/web-servers/apache-httpd/phabricator.nix
 deleted file mode 100644
-index e605ce5de16e..000000000000
---- a/nixos/modules/services/misc/phd.nix
+index efd4a7b5f0fb..000000000000
+--- a/nixos/modules/services/web-servers/apache-httpd/phabricator.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,50 +0,0 @@
 -{ config, lib, pkgs, ... }:
 -
 -with lib;
 -
 -let
+-  phabricatorRoot = pkgs.phabricator;
+-in {
 -
--  cfg = config.services.phd;
--
--in
--
--{
--
--  ###### interface
+-  enablePHP = true;
+-  extraApacheModules = [ "mod_rewrite" ];
+-  DocumentRoot = "${phabricatorRoot}/phabricator/webroot";
 -
 -  options = {
--
--    services.phd = {
--
--      enable = mkOption {
--        default = false;
--        description = "
--          Enable daemons for phabricator.
--        ";
+-      git = mkOption {
+-          default = true;
+-          description = "Enable git repositories.";
 -      };
--
--    };
--
+-      mercurial = mkOption {
+-          default = true;
+-          description = "Enable mercurial repositories.";
+-      };
+-      subversion = mkOption {
+-          default = true;
+-          description = "Enable subversion repositories.";
+-      };
 -  };
 -
--  ###### implementation
+-  extraConfig = ''
+-      DocumentRoot ${phabricatorRoot}/phabricator/webroot
 -
--  config = mkIf cfg.enable {
+-      RewriteEngine on
+-      RewriteRule ^/rsrc/(.*) - [L,QSA]
+-      RewriteRule ^/favicon.ico - [L,QSA]
+-      RewriteRule ^(.*)$ /index.php?__path__=$1 [B,L,QSA]
+-  '';
 -
--    systemd.services.phd = {
--      path = [ pkgs.phabricator pkgs.php pkgs.mercurial pkgs.git pkgs.subversion ];
+-  extraServerPath = [
+-      "${pkgs.which}"
+-      "${pkgs.diffutils}"
+-      ] ++
+-      (if config.mercurial then ["${pkgs.mercurial}"] else []) ++
+-      (if config.subversion then ["${pkgs.subversion.out}"] else []) ++
+-      (if config.git then ["${pkgs.git}"] else []);
 -
--      after = [ "httpd.service" ];
--      wantedBy = [ "multi-user.target" ];
--
--      serviceConfig = {
--        ExecStart = "${pkgs.phabricator}/phabricator/bin/phd start";
--        ExecStop = "${pkgs.phabricator}/phabricator/bin/phd stop";
--        User = "wwwrun";
--        RestartSec = "30s";
--        Restart = "always";
--        StartLimitInterval = "1m";
--      };
--    };
--
--  };
+-  startupScript = pkgs.writeScript "activatePhabricator" ''
+-      mkdir -p /var/repo
+-      chown wwwrun /var/repo
+-  '';
 -
 -}
