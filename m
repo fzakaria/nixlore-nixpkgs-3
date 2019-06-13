@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 67.0.1 -> 67.0.2
-Date: Thu, 13 Jun 2019 13:33:56 +0000
-Message-ID: <63016.merged.1560432836@nixpkgs.nixlore.dev>
-In-Reply-To: <63016@nixpkgs.nixlore.dev>
-References: <63016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: add size attribute for swap *files*
+Date: Thu, 13 Jun 2019 14:03:09 +0000
+Message-ID: <62963.c501716373@nixpkgs.nixlore.dev>
+In-Reply-To: <62963@nixpkgs.nixlore.dev>
+References: <62963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63016
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62963#issuecomment-501716373
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 762f89d157d3b838f1aef78c1ad9463b58f64377.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/63083.
