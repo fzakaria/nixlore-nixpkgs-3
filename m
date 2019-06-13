@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Fix Cassandra, improve config and tests
-Date: Thu, 13 Jun 2019 02:47:37 +0000
-Message-ID: <59179.c501527645@nixpkgs.nixlore.dev>
-In-Reply-To: <59179@nixpkgs.nixlore.dev>
-References: <59179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura: support plugins, add octoprint-plugin
+Date: Thu, 13 Jun 2019 18:00:26 +0000
+Message-ID: <59159.merged.1560448826@nixpkgs.nixlore.dev>
+In-Reply-To: <59159@nixpkgs.nixlore.dev>
+References: <59159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179#issuecomment-501527645
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59159
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I was responsible for those conflicts :laughing:
+Merged into master as 958350fbf7e1fe44557ce680d36077f2660ec817.
