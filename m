@@ -1,36 +1,30 @@
-From: "caadar" <caadar@users.noreply.github.com>
+From: "caadar" <v88m@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Improve ZFS Bash completions user expirience
-Date: Thu, 13 Jun 2019 13:30:32 +0000
-Message-ID: <63081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add ZFS completions/zpool
+Date: Thu, 13 Jun 2019 13:30:33 +0000
+Message-ID: <63081.patch.fcbbfeeaa8b8@nixpkgs.nixlore.dev>
+In-Reply-To: <63081@nixpkgs.nixlore.dev>
+References: <63081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63081/commits/fcbbfeeaa8b83348728afc8899d8ea2a2441c99f
 X-GitHub-Login: caadar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZFS needs a completions/zpool because completions/zfs is not sourced until the user attempts to autocomplete the zfs command. So zpool completions requires to try complete zfs
-command at first. Let's make zfs and zpool completions independant in work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63081
-base-commit: 371ce9234988c98c2b31b1a8e630c60f0fdbe207
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index b422fe2c3222..5a8e3435a3dd 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -133,6 +133,7 @@ let
+ 
+         # Add Bash completions.
+         install -v -m444 -D -t $out/share/bash-completion/completions contrib/bash_completion.d/zfs
++        (cd $out/share/bash-completion/completions; ln -s zfs zpool)
+       '';
+ 
+       outputs = [ "out" ] ++ optionals buildUser [ "lib" "dev" ];
