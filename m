@@ -1,19 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] drop unmaintained phabricator package, service, and httpd subservice
-Date: Thu, 13 Jun 2019 22:23:07 +0000
-Message-ID: <63100.r249634356@nixpkgs.nixlore.dev>
-In-Reply-To: <63100@nixpkgs.nixlore.dev>
-References: <63100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Deprecate types.loaOf
+Date: Thu, 13 Jun 2019 22:35:25 +0000
+Message-ID: <63103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63100#pullrequestreview-249634356
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fix issue #1800.
 
-This sounds good to me (while I didn't maintain these packages, I did maintain the Arcanist packages). In general we probably shouldn't be running/"endorsing" obsolete Phabricator versions at all.
+It turns out this is a lot of work: there are many instances of lists being used instead of sets.
+The main culprits are `users.users` and `environment.etc`.
+I think I have identified most of them but there are still some, moreover all this changes should be properly tested so I definitely need some help.
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63103
+base-commit: e11aab83403b665fff34fb3e84b1683773184604
