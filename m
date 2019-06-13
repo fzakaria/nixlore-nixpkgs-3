@@ -1,63 +1,67 @@
 From: "Marek Mahut" <marek.mahut@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.readchar: init at 2.0.0
-Date: Thu, 13 Jun 2019 16:30:13 +0000
-Message-ID: <63092.patch.195935f62631@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.ptable: init at unstable-2019-06-14
+Date: Thu, 13 Jun 2019 16:30:14 +0000
+Message-ID: <63092.patch.2088b61ffb7e@nixpkgs.nixlore.dev>
 In-Reply-To: <63092@nixpkgs.nixlore.dev>
 References: <63092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092/commits/195935f62631f519b15e15b2e1c7ff7cb5b667bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092/commits/2088b61ffb7e7738f51f8ce9f4cbb16f70429002
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The package name has been normalized to ptable from PTable.
 ---
- .../python-modules/readchar/default.nix       | 24 +++++++++++++++++++
+ .../python-modules/ptable/default.nix         | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/readchar/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ptable/default.nix
 
-diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
+diff --git a/pkgs/development/python-modules/ptable/default.nix b/pkgs/development/python-modules/ptable/default.nix
 new file mode 100644
-index 000000000000..1ed4539dca08
+index 000000000000..02429f589cfc
 --- /dev/null
-+++ b/pkgs/development/python-modules/readchar/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, flake8, pytest, pytestcov, pexpect }:
++++ b/pkgs/development/python-modules/ptable/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "readchar";
-+  version = "2.0.0";
++  pname = "ptable";
++  version = "unstable-2019-06-14";
 +
-+  # Don't use wheels on PyPI
++  # https://github.com/kxxoling/PTable/issues/27
 +  src = fetchFromGitHub {
-+    owner = "magmax";
-+    repo = "python-${pname}";
-+    rev = version;
-+    sha256 = "0j1vj4f2j8x5f40rs6h8qplklcxcdbvkkvjpkpmr1xagw05i12bm";
++    owner = "kxxoling";
++    repo = "PTable";
++    rev = "bcfdb92811ae1f39e1065f31544710bf87d3bc21";
++    sha256 = "1cj314rp6irlvr0a2c4xffsm2idsb0hzwr38vzz6z3kbhphcb63i";
 +  };
 +
-+  nativeBuildInputs = [ flake8 ];
-+  checkInputs = [ pytest pytestcov pexpect ];
++  checkInputs = [ nose ];
++
++  checkPhase = ''
++    nosetests --with-coverage --cover-package=prettytable --cover-min-percentage=75
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/magmax/python-readchar";
-+    description = "Python library to read characters and key strokes";
-+    license = licenses.mit;
++    homepage = "https://github.com/kxxoling/PTable";
++    description = "A simple Python library designed to make it quick and easy to represent tabular data in visually appealing ASCII tables";
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.mmahut ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 828cf517d5c8..8c2a45c91481 100644
+index 8c2a45c91481..72b06727f56d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4254,6 +4254,8 @@ in {
+@@ -3861,6 +3861,8 @@ in {
+     prompt_toolkit = self.prompt_toolkit;
+   };
  
-   readme_renderer = callPackage ../development/python-modules/readme_renderer { };
- 
-+  readchar = callPackage ../development/python-modules/readchar { };
++  ptable = callPackage ../development/python-modules/ptable { };
 +
-   rivet = disabledIf isPy3k (toPythonModule (pkgs.rivet.override {
-     python2 = python;
-   }));
+   publicsuffix = callPackage ../development/python-modules/publicsuffix {};
+ 
+   py = callPackage ../development/python-modules/py { };
