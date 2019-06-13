@@ -1,51 +1,49 @@
-From: "pierreis" <pierreis@users.noreply.github.com>
+From: "Pierre" <github@dyn.matri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fbthrift: init at 2019.06.10.00
-Date: Thu, 13 Jun 2019 18:36:06 +0000
-Message-ID: <63097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] folly: 2019.05.27.00 -> 2019.06.10.00
+Date: Thu, 13 Jun 2019 18:36:07 +0000
+Message-ID: <63097.patch.a23f3cc2420b@nixpkgs.nixlore.dev>
+In-Reply-To: <63097@nixpkgs.nixlore.dev>
+References: <63097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097/commits/a23f3cc2420b064af45c798b91684a3a67a10c26
 X-GitHub-Login: pierreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added Fbthrift library and its dependencies
-
-**New packages**:
-
-1. Fbthrift (v2019.06.10.00)
-2. Fizz (v2019.06.10.00)
-3. Wangle (v2019.06.10.00)
-4. rsocket-cpp (git master)
-
-**Updated packages**
-
-1. Folly (v2019.05.27.00 >> v2019.06.10.00)
-
-**Fixed packages**
-
-1. Fixed fmt cmake manifest generation
-
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/folly/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63097
-base-commit: 7815c86c104a99417db844791dcda34fe7a7965f
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 00ac6abbc8eb..affd0429a9c0 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -2,14 +2,14 @@
+ , google-gflags, libiberty, openssl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "folly-${version}";
+-  version = "2019.05.27.00";
++  pname = "folly";
++  version = "2019.06.10.00";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "folly";
+     rev = "v${version}";
+-    sha256 = "00xacaziqllps069xzg7iz68rj5hr8mj3rbi4shkrr9jq51y9ikj";
++    sha256 = "1lli9a01ypna6kcw00mapknjb4cdrgiggn1rsj1ayji1fwmcyyfn";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -25,8 +25,6 @@ stdenv.mkDerivation rec {
+     openssl
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   meta = with stdenv.lib; {
+     description = "An open-source C++ library developed and used at Facebook";
+     homepage = https://github.com/facebook/folly;
