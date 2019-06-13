@@ -1,20 +1,22 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "jeroendehaas" <jeroendehaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: GitHub Semantic
-Date: Thu, 13 Jun 2019 19:00:23 +0000
-Message-ID: <63098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fbthrift: init at 2019.06.10.00
+Date: Thu, 13 Jun 2019 19:09:27 +0000
+Message-ID: <63097.rc293535026@nixpkgs.nixlore.dev>
+In-Reply-To: <63097.patch.d9b030c25d74@nixpkgs.nixlore.dev>
+References: <63097@nixpkgs.nixlore.dev> <63097.patch.d9b030c25d74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63098
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097#discussion_r293535026
+X-GitHub-Login: jeroendehaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Semantic](https://github.com/github/semantic) is a Haskell library and command line tool for parsing, analyzing, and comparing source code.
+> diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+> @@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
+>      sha256 = "1hl9s69a5ql5nckc0ifh2fzlgsgv1wsn6yhqkpnrhasqkhj0hgv4";
+>    };
+>  
+> -  outputs = [ "out" "dev" ];
 
-> Semantic uses tree-sitter to generate parse trees, but layers in a more generalized notion of syntax terms across all supported programming languages.
-
-This means that is can produce syntax-aware diffs, in many programming languages.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63098
+What is the reason for no longer splitting the derivation?
