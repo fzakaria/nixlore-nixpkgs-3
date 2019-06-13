@@ -1,74 +1,57 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/61] nix: Add nixFlakes attribute for the flake branch
-Date: Thu, 13 Jun 2019 12:23:59 +0000
-Message-ID: <63078.patch.abd51d042c50@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/61] bazel: 0.26.0 -> 0.26.1
+Date: Thu, 13 Jun 2019 12:24:00 +0000
+Message-ID: <63078.patch.f41667a774a2@nixpkgs.nixlore.dev>
 In-Reply-To: <63078@nixpkgs.nixlore.dev>
 References: <63078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/abd51d042c5036a3f1c3566b3e1025f955c43baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63078/commits/f41667a774a2a6ac5a619c4590ea09d9bce91e70
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 18 ++++++++++++++++--
- pkgs/top-level/all-packages.nix               |  3 ++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ .../tools/build-managers/bazel/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 6d0e07d60f98..7ba83b700375 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -11,7 +11,7 @@ let
- common =
-   { lib, stdenv, fetchurl, fetchpatch, perl, curl, bzip2, sqlite, openssl ? null, xz
-   , pkgconfig, boehmgc, perlPackages, libsodium, brotli, boost, editline
--  , autoreconfHook, autoconf-archive, bison, flex, libxml2, libxslt, docbook5, docbook_xsl_ns
-+  , autoreconfHook, autoconf-archive, bison, flex, libxml2, libxslt, docbook5, docbook_xsl_ns, jq
-   , busybox-sandbox-shell
-   , storeDir
-   , stateDir
-@@ -37,7 +37,7 @@ common =
-       nativeBuildInputs =
-         [ pkgconfig ]
-         ++ lib.optionals (!is20) [ curl perl ]
--        ++ lib.optionals fromGit [ autoreconfHook autoconf-archive bison flex libxml2 libxslt docbook5 docbook_xsl_ns ];
-+        ++ lib.optionals fromGit [ autoreconfHook autoconf-archive bison flex libxml2 libxslt docbook5 docbook_xsl_ns jq ];
+diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+index aa007eb555e8..16c914349e78 100644
+--- a/pkgs/development/tools/build-managers/bazel/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/default.nix
+@@ -34,12 +34,12 @@ let
+       sha256 = "d868ce50d592ef4aad7dec4dd32ae68d2151261913450fac8390b3fd474bb898";
+     })
+      (fetchurl {
+-         url = "https://mirror.bazel.build/bazel_java_tools/releases/javac10/v3.1/java_tools_javac10_linux-v3.1.zip";
+-         sha256 = "a0cd51f9db1bf05a722ff7f5c60a07fa1c7d27428fff0815c342d32aa6c53576";
++         url = "https://mirror.bazel.build/bazel_java_tools/releases/javac10/v3.2/java_tools_javac10_linux-v3.2.zip";
++         sha256 = "b93e7c556b01815afb6c248aa73f06b7ec912805bde8898eedac1e20d08f2e67";
+      })
+     (fetchurl {
+-        url = "https://mirror.bazel.build/bazel_java_tools/releases/javac10/v3.1/java_tools_javac10_darwin-v3.1.zip";
+-        sha256 = "c646aad8808b8ec5844d6a80a1287fc8e13203375fe40d6af4819eff48b9bbaf";
++        url = "https://mirror.bazel.build/bazel_java_tools/releases/javac10/v3.2/java_tools_javac10_darwin-v3.2.zip";
++        sha256 = "1437327179b4284f7082cee0bdc3328f040e62fc5cc59c32f6824b8c520e2b7b";
+     })
+     (fetchurl {
+         url = "https://mirror.bazel.build/bazel_coverage_output_generator/releases/coverage_output_generator-v1.0.zip";
+@@ -98,7 +98,7 @@ let
+ in
+ stdenv.mkDerivation rec {
  
-       buildInputs = [ curl openssl sqlite xz bzip2 ]
-         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
-@@ -193,4 +193,18 @@ in rec {
-     inherit storeDir stateDir confDir boehmgc;
-   });
+-  version = "0.26.0";
++  version = "0.26.1";
  
-+  nixFlakes = lib.lowPrio (callPackage common rec {
-+    name = "nix-2.3${suffix}";
-+    suffix = "pre20190612_06010ea";
-+    src = fetchFromGitHub {
-+      owner = "NixOS";
-+      repo = "nix";
-+      rev = "06010eaf199005a393f212023ec5e8bc97978537";
-+      sha256 = "1fq99fmlag5hxvgzxrclgfsnc1fhhfwnslyshad1934wi9nzx1s2";
-+    };
-+    fromGit = true;
-+
-+    inherit storeDir stateDir confDir boehmgc;
-+  });
-+
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7134db9c6f2b..30163fe7ec77 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23373,7 +23373,8 @@ in
-     nix
-     nix1
-     nixStable
--    nixUnstable;
-+    nixUnstable
-+    nixFlakes;
+   meta = with lib; {
+     homepage = "https://github.com/bazelbuild/bazel/";
+@@ -174,7 +174,7 @@ stdenv.mkDerivation rec {
  
-   nixops = callPackage ../tools/package-management/nixops { };
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/${name}-dist.zip";
+-    sha256 = "d26dadf62959255d58e523da3448a6222af768fe1224e321b120c1d5bbe4b4f2";
++    sha256 = "000ny51hwnjyizm1md4w8q7m832jhf3c767pgbvg6nc7h67lzsf0";
+   };
  
+   # Necessary for the tests to pass on Darwin with sandbox enabled.
