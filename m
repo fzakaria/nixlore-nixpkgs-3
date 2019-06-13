@@ -1,35 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.{bignums, coqprime}: enable for Coq 8.10
-Date: Thu, 13 Jun 2019 06:46:44 +0000
-Message-ID: <63058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.bignums: enable for Coq 8.10
+Date: Thu, 13 Jun 2019 06:46:45 +0000
+Message-ID: <63058.patch.b1dfbef2f29e@nixpkgs.nixlore.dev>
+In-Reply-To: <63058@nixpkgs.nixlore.dev>
+References: <63058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63058/commits/b1dfbef2f29e7328c284d2bb9e2696dfb50527c4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Libraries for latest version of Coq.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/bignums/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63058
-base-commit: 4bfbcdbe817b03e112d363c2314e642348901ca9
+diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
+index 14a7f2dc4e24..a074b27ff658 100644
+--- a/pkgs/development/coq-modules/bignums/default.nix
++++ b/pkgs/development/coq-modules/bignums/default.nix
+@@ -17,6 +17,10 @@ let params = {
+         rev = "V8.9.0";
+         sha256 = "03qz1w2xb2j5p06liz5yyafl0fl9vprcqm6j0iwi7rxwghl00p01";
+       };
++      "8.10" = {
++        rev = "V8.10+beta1";
++        sha256 = "1slw227idwjw9a21vj3s6kal22mrmvvlpg8r7xk590ml99bn6404";
++      };
+     };
+     param = params."${coq.coq-version}";
+ in
