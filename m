@@ -1,21 +1,22 @@
-From: "ktf" <ktf@users.noreply.github.com>
+From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `__OSX_AVAILABLE_STARTING` error when building on macOS 10.14
-Date: Thu, 13 Jun 2019 21:26:59 +0000
-Message-ID: <63046.c501885226@nixpkgs.nixlore.dev>
-In-Reply-To: <63046@nixpkgs.nixlore.dev>
-References: <63046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] pythonPackages.pytest-watch: init at 4.2.0
+Date: Thu, 13 Jun 2019 22:09:18 +0000
+Message-ID: <63007.rc293596070@nixpkgs.nixlore.dev>
+In-Reply-To: <63007.rc293182008@nixpkgs.nixlore.dev>
+References: <63007@nixpkgs.nixlore.dev> <63007.rc293182008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63046#issuecomment-501885226
-X-GitHub-Login: ktf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r293596070
+X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More on this. The actual issue seems the inclusion of:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1333,6 +1333,11 @@
+>      github = "dmjio";
+>      name = "David Johnson";
+>    };
+> +  dmvianna = {
 
-```
-pkgs.darwin.apple_sdk.frameworks.AGL
-```
-
-(which is done by glew...)
+Done: #63071
