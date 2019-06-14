@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.21.0 -> 2.22.0
-Date: Fri, 14 Jun 2019 15:25:26 +0000
-Message-ID: <62848.merged.1560525926@nixpkgs.nixlore.dev>
-In-Reply-To: <62848@nixpkgs.nixlore.dev>
-References: <62848@nixpkgs.nixlore.dev>
+Subject: Re: erlang/generic-builder.nix doesn't work for Erlang/OTP 22
+Date: Fri, 14 Jun 2019 15:35:46 +0000
+Message-ID: <62775.c502156555@nixpkgs.nixlore.dev>
+In-Reply-To: <62775@nixpkgs.nixlore.dev>
+References: <62775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62848
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62775#issuecomment-502156555
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc8e700a2faa1a272c2ab9697b64a0e4227faf9.
+I think it makes sense to open a pr with your changes.
