@@ -1,33 +1,32 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.infix: init at 1.2
-Date: Fri, 14 Jun 2019 00:23:29 +0000
-Message-ID: <63075.c501924375@nixpkgs.nixlore.dev>
-In-Reply-To: <63075@nixpkgs.nixlore.dev>
-References: <63075@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2019 00:30:09 +0000
+Message-ID: <63075.rc293624431@nixpkgs.nixlore.dev>
+In-Reply-To: <63075.patch.2d4c71b902f2@nixpkgs.nixlore.dev>
+References: <63075@nixpkgs.nixlore.dev> <63075.patch.2d4c71b902f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63075#issuecomment-501924375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63075#discussion_r293624431
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I intend to merge `pycategories` to nixpkgs and this is a dependency. I know it is unmaintained, but it works and we use it.
+> diff --git a/pkgs/development/python-modules/infix/default.nix b/pkgs/development/python-modules/infix/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  version = "1.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "a1bfdcf875bc072f41e426d0673f2e3017750743bb90cc725fffb292eb09648c";
+> +  };
+> +
+> +  doCheck = true;
 
-Ahh now I understand. Also note that it's totally acceptable to have one pr with multiple packages, i.e adding this and `pycategories`.
-
-However I really think having this package globally available isn't a good idea. You can't submit issues upstream or submit prs (maintained fork would be needed). Especially when the author vehemently directs you not to even use it.
-
-So what you can do is add it privately for `pycategories`, like
-```nix
-...
-
-let
-
-infix = callPackage ./infix.nix {};
-
-in
-
-buildPythonPackage {
-...
+```suggestion
+  # No Tests
+  doCheck = false;
 ```
+
+I don't see any tests.
