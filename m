@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc8 should be the default compiler
-Date: Fri, 14 Jun 2019 15:55:28 +0000
-Message-ID: <63126.c502163631@nixpkgs.nixlore.dev>
-In-Reply-To: <63126@nixpkgs.nixlore.dev>
-References: <63126@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [WIP] Build nixpkgs with gcc 8 by default
+Date: Fri, 14 Jun 2019 16:03:28 +0000
+Message-ID: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63126#issuecomment-502163631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**staging-next**: Things get merged to staging (basically always), and staging-next is there to make things smoother when getting the stuff to master.  Some more details were described [in an RFC](https://github.com/NixOS/rfcs/pull/26), but so far it's been mostly just two people actively taking part in this, so there hasn't been need for much coordination.
+Reopened https://github.com/NixOS/nixpkgs/pull/53760
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63132
+base-commit: 6ff8958beff01de79240170cacfd9ac2d9c7c30b
