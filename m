@@ -1,18 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ip rule` not working on ARM64, `sslh.transparent` broken
-Date: Fri, 14 Jun 2019 13:33:57 +0000
-Message-ID: <61602.c502111019@nixpkgs.nixlore.dev>
-In-Reply-To: <61602@nixpkgs.nixlore.dev>
-References: <61602@nixpkgs.nixlore.dev>
+Subject: Re: grub efi fails on latest nixos-unstable
+Date: Fri, 14 Jun 2019 15:29:43 +0000
+Message-ID: <61718.c502154125@nixpkgs.nixlore.dev>
+In-Reply-To: <61718@nixpkgs.nixlore.dev>
+References: <61718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61602#issuecomment-502111019
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-502154125
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Discourse doesn't seem to add links anymore when referencing a PR:
+@BadDecisionsAlex 
+There is no need in steps 2,4 if you're booting using unstable live USB
+> Remove grub and fall back to the minimal loader
 
-This is also a problem for the `networking.wg-quick` module:
-https://discourse.nixos.org/t/ip-rule-address-family-not-supported-by-protocol/3166
+Sorry, but no. I want to keep EFI partition as small as possible and I also want to run garbage collection as seldom as possible. For now I just reverted commit https://github.com/NixOS/nixpkgs/commit/df4d0fab2f62fc1ce1d904dbbfd29e5c66da67bf locally
+
+TBH I don't understand why we are pulling release candidates for such critical components as boot loaders.
