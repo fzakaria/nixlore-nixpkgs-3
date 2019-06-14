@@ -1,58 +1,45 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] emacs-packages: Fix melpa indentation
-Date: Fri, 14 Jun 2019 16:04:00 +0000
-Message-ID: <63132.patch.6619e9c47b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] emacs-packages: Drop manually created `gn` package
+Date: Fri, 14 Jun 2019 16:04:01 +0000
+Message-ID: <63132.patch.3b632b78a23c@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/6619e9c47b4720ce00d6ded616f6f7d3ae4d327c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/3b632b78a23c2c0bf266cacdcf3eaf2450890dc7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/melpa-packages.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../editors/emacs-modes/gn/default.nix        | 20 -------------------
+ 1 file changed, 20 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/gn/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 3ae494baf923..37b2330cecb5 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -189,13 +189,13 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
-             (attrs.nativeBuildInputs or []) ++ [ external.git ];
-         });
- 
--      kubernetes = super.kubernetes.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        kubernetes = super.kubernetes.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
--      # upstream issue: missing file header
-+        # upstream issue: missing file header
-         mhc = super.mhc.override {
-           inherit (self.melpaPackages) calfw;
-         };
-@@ -212,7 +212,6 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
- 
-         # Telega has a server portion for it's network protocol
-         telega = super.telega.overrideAttrs(old: {
+diff --git a/pkgs/applications/editors/emacs-modes/gn/default.nix b/pkgs/applications/editors/emacs-modes/gn/default.nix
+deleted file mode 100644
+index 39e7d1abf386..000000000000
+--- a/pkgs/applications/editors/emacs-modes/gn/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ stdenv, fetchgit, emacs }:
 -
-           buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
- 
-           postBuild = ''
-@@ -225,7 +224,6 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
-             mkdir -p $out/bin
-             install -m755 -Dt $out/bin ./source/server/telega-server
-           '';
+-stdenv.mkDerivation {
+-  name = "gn-mode-2017-09-21";
+-  src = fetchgit {
+-    url = "https://chromium.googlesource.com/chromium/src/tools/gn";
+-    rev = "34f2780efb3fe14fe361ec161ad58440de5a6b36";
+-    sha256 = "10cisqz3l6ny3471yi7y1z8v622lpl65zh0liqr6absvmy63g866";
+-  };
+-  buildInputs = [ emacs ];
 -
-         });
- 
-         vdiff-magit = super.vdiff-magit.overrideAttrs (attrs: {
+-  buildPhase = ''
+-    emacs --batch -f batch-byte-compile misc/emacs/gn-mode.el
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/share/emacs/site-lisp/
+-    cp misc/emacs/gn-mode.el* $out/share/emacs/site-lisp/
+-  '';
+-}
