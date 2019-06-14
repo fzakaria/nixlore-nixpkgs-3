@@ -1,25 +1,31 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "casidiablo" <casidiablo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meta issue about lua ecosystem progress
-Date: Fri, 14 Jun 2019 05:42:27 +0000
-Message-ID: <56398.c501975684@nixpkgs.nixlore.dev>
-In-Reply-To: <56398@nixpkgs.nixlore.dev>
-References: <56398@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Live media on Dell XPS 15 9570. 18.09 and 19.09pre won't boot. 17.09 boots but cannot start display manager.
+Date: Fri, 14 Jun 2019 06:40:26 +0000
+Message-ID: <56514.c501988572@nixpkgs.nixlore.dev>
+In-Reply-To: <56514@nixpkgs.nixlore.dev>
+References: <56514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56398#issuecomment-501975684
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56514#issuecomment-501988572
+X-GitHub-Login: casidiablo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some nice things that would require upstream luarocks changes (from a brief preliminary investigation):
-- [ ] Make `luarocks doc` work for luarocks derivations in the current profile
-- [ ] Make `luarocks show` work for luarocks derivations in the current profile
-- [ ] Make `luarocks list` work for luarocks derivations in the current profile
-- [ ] Make the `luarocks.loader` module and the `luarocks which` command work for luarocks derivations in the current profile?
+I also had problems with the stable version of the USB boot. It worked with the unstable version.
 
-None of these are super necessary, but all would be potentially useful.
+I then had troubles making the display manager work with the nvidia drivers, but copying @tomvonclef configuration worked:
 
-These would require changes to luarocks to make it capable of searching multiple rocks trees for the relevant operations. It already does this for `luarocks make`/`luarocks install` if you use `--deps-mode=all` (and explicitly specify the locations of the rocks trees), but it does not do this for other operations AFAICT.
-
-They would also need changes to add a way to have `luarocks` *find* these rocks trees to begin with.
+```nix
+  # GPU
+  #https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-401630839
+  # > 10000 FPS with glmark2
+  hardware.nvidia = {
+    modesetting.enable = true;
+    optimus_prime = {
+      enable = true;
+      nvidiaBusId = "PCI:1:0:0";
+      intelBusId = "PCI:0:2:0";
+    };
+  };
+```
