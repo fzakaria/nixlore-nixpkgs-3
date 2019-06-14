@@ -1,15 +1,25 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: Fix build with MariaDB
-Date: Fri, 14 Jun 2019 21:13:00 +0000
-Message-ID: <62888.c502265057@nixpkgs.nixlore.dev>
-In-Reply-To: <62888@nixpkgs.nixlore.dev>
-References: <62888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: kubeconfig: don't store absolute path to gcloud binary
+Date: Fri, 14 Jun 2019 21:39:56 +0000
+Message-ID: <63037.rc294002994@nixpkgs.nixlore.dev>
+In-Reply-To: <63037.rc293264193@nixpkgs.nixlore.dev>
+References: <63037@nixpkgs.nixlore.dev> <63037.rc293264193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62888#issuecomment-502265057
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63037#discussion_r294002994
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. Done.
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -68,7 +67,7 @@ in stdenv.mkDerivation rec {
+>      disable_update_check = true" >> $out/google-cloud-sdk/properties
+>  
+>      # setup bash completion
+> -    mkdir -p "$out/etc/bash_completion.d/"
+> +    mkdir -p $out/etc/bash_completion.d/
+
+yeah, that was just to remove the superfluous double quotes and match style with the rest - we don't have spaces in `$out` etc.
+
+In fact, I should change the line below that one too :-)
