@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_babl:_0.1.62_=E2=86=92_0.1.66?=
-Date: Fri, 14 Jun 2019 08:35:11 +0000
-Message-ID: <63115.patch.b5c9e8c40b5b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_gimp:_2.10.10_=E2=86=92_2.10.12?=
+Date: Fri, 14 Jun 2019 08:35:12 +0000
+Message-ID: <63115.patch.c421767ca1ec@nixpkgs.nixlore.dev>
 In-Reply-To: <63115@nixpkgs.nixlore.dev>
 References: <63115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63115/commits/b5c9e8c40b5bbee96311f7e41a8eacbb4e76bf1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63115/commits/c421767ca1ec80b134b1dcfadebd0fb684aa625e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/babl/blob/BABL_0_1_66/NEWS
+https://www.gimp.org/news/2019/06/12/gimp-2-10-12-released/
 ---
- pkgs/development/libraries/babl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/gimp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
-index 947065997ec9..eff6ff626325 100644
---- a/pkgs/development/libraries/babl/default.nix
-+++ b/pkgs/development/libraries/babl/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "babl-0.1.62";
-+  pname = "babl";
-+  version = "0.1.66";
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index 657a9dd27e50..a2a6fe3c14f7 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -9,11 +9,11 @@ let
+   inherit (python2Packages) pygtk wrapPython python;
+ in stdenv.mkDerivation rec {
+   pname = "gimp";
+-  version = "2.10.10";
++  version = "2.10.12";
  
    src = fetchurl {
--    url = "https://ftp.gtk.org/pub/babl/0.1/${name}.tar.bz2";
--    sha256 = "047msfzj8v4sfl61a2xhd69r9rh2pjq4lzpk3j10ijyv9qbry9yw";
-+    url = "https://ftp.gtk.org/pub/babl/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
-+    sha256 = "0qx1dwbinxihwl2lmxi60qiqi402jlrdcnixx14kk6j88n9xi79n";
+     url = "http://download.gimp.org/pub/gimp/v${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "0xwck5nbpb945s1cyij3kfqw1pchbhx8i5vf5hgywyjw4r1z5l8j";
++    sha256 = "0wdcr8d2ink4swn5r4v13bsiya6s3xm4ya97sdbhs4l40y7bb03x";
    };
  
-   doCheck = true;
+   nativeBuildInputs = [ pkgconfig intltool gettext wrapPython ];
