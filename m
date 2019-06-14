@@ -1,40 +1,40 @@
-From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] grub2: 2.04-rc1 -> 2.04 (#67622)
-Date: Fri, 14 Jun 2019 16:04:45 +0000
-Message-ID: <63132.patch.8ba94a8fe8eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] iosevka-bin: 2.2.1 -> 2.3.0
+Date: Fri, 14 Jun 2019 16:04:46 +0000
+Message-ID: <63132.patch.346f49596b36@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/8ba94a8fe8eb8904f6a2ce4cdd114ea4741b57da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/346f49596b36e62aeef7f899c101119931e373a8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/grub/2.0x.nix | 4 ++--
+ pkgs/data/fonts/iosevka/bin.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index a176ef13fccb..7e30ffe0b288 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -31,7 +31,7 @@ let
-   canEfi = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) efiSystemsBuild);
-   inPCSystems = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) pcSystems);
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+index 0676d3c0e1f6..dba89c473b38 100644
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ b/pkgs/data/fonts/iosevka/bin.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
  
--  version = "2.04-rc1";
-+  version = "2.04";
+ let
+-  version = "2.2.1";
++  version = "2.3.0";
+ in fetchzip rec {
+   name = "iosevka-bin-${version}";
  
- in (
+@@ -12,7 +12,7 @@ in fetchzip rec {
+     unzip -j $downloadedFile \*.ttc -d $out/share/fonts/iosevka
+   '';
  
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-   src = fetchgit {
-     url = "git://git.savannah.gnu.org/grub.git";
-     rev = "${pname}-${version}";
--    sha256 = "0xkcfxs0hbzvi33kg4abkayl8b7gym9sv8ljbwlh2kpz8i4kmnk0";
-+    sha256 = "02gly3xw88pj4zzqjniv1fxa1ilknbq1mdk30bj6qy8n44g90i8w";
-   };
+-  sha256 = "0d5ys9k8adj9v1hpwbmjqshzpjlnyj81xwp0328vc5q8pvjcfly6";
++  sha256 = "0nry6zsmvcj44rijhbvrry84rh5hrixzb4n1mx9c27vvpy33a56w";
  
-   patches = [
+   meta = with stdenv.lib; {
+     homepage = https://be5invis.github.io/Iosevka/;
