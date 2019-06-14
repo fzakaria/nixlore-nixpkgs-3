@@ -1,23 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deprecate types.loaOf
-Date: Fri, 14 Jun 2019 10:19:18 +0000
-Message-ID: <63103.rc293748735@nixpkgs.nixlore.dev>
-In-Reply-To: <63103.rc293718898@nixpkgs.nixlore.dev>
-References: <63103@nixpkgs.nixlore.dev> <63103.rc293718898@nixpkgs.nixlore.dev>
+Subject: Re: pytorch-1.1.0
+Date: Fri, 14 Jun 2019 10:36:07 +0000
+Message-ID: <63073.c502060128@nixpkgs.nixlore.dev>
+In-Reply-To: <63073@nixpkgs.nixlore.dev>
+References: <63073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#discussion_r293748735
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63073#issuecomment-502060128
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -318,7 +318,7 @@ rec {
->              def;
->          attrOnly = attrsOf elemType;
->        in mkOptionType rec {
-> -        name = "loaOf";
-> +        name = builtins.trace "types.loaOf is deprecated; use types.attrsOf instead" "loaOf";
-
-Ok, I'm working on it.
+pytorch seems to build using commit 556af7c19db90465703a9acc0b437cbcfb018ee0
+https://github.com/juliendehos/nixpkgs/commit/470166a4bd13fd16426852c996401b8c6cfce3b9
