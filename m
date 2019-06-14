@@ -1,32 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "boj" <boj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.infix: init at 1.2
-Date: Fri, 14 Jun 2019 00:30:09 +0000
-Message-ID: <63075.rc293624431@nixpkgs.nixlore.dev>
-In-Reply-To: <63075.patch.2d4c71b902f2@nixpkgs.nixlore.dev>
-References: <63075@nixpkgs.nixlore.dev> <63075.patch.2d4c71b902f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] habitat: 0.32.2 -> 0.82.0
+Date: Fri, 14 Jun 2019 00:31:13 +0000
+Message-ID: <63105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63075#discussion_r293624431
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63105
+X-GitHub-Login: boj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/infix/default.nix b/pkgs/development/python-modules/infix/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  version = "1.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "a1bfdcf875bc072f41e426d0673f2e3017750743bb90cc725fffb292eb09648c";
-> +  };
-> +
-> +  doCheck = true;
+###### Motivation for this change
 
-```suggestion
-  # No Tests
-  doCheck = false;
-```
+New attempt after closing https://github.com/NixOS/nixpkgs/pull/46138
 
-I don't see any tests.
+Fixes the cargoSha256 problem here for habitat: https://github.com/NixOS/nixpkgs/pull/62047
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63105
+base-commit: 7815c86c104a99417db844791dcda34fe7a7965f
