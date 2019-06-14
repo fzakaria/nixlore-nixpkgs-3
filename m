@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_ExifTool_11.50_won=E2=80=99t_launch_on_macOS?=
-Date: Fri, 14 Jun 2019 15:49:53 +0000
-Message-ID: <63111.c502161645@nixpkgs.nixlore.dev>
-In-Reply-To: <63111@nixpkgs.nixlore.dev>
-References: <63111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trimal: init at 1.4.1
+Date: Fri, 14 Jun 2019 15:50:25 +0000
+Message-ID: <63127.c502161826@nixpkgs.nixlore.dev>
+In-Reply-To: <63127@nixpkgs.nixlore.dev>
+References: <63127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63111#issuecomment-502161645
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63127#issuecomment-502161826
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks related to https://github.com/NixOS/nixpkgs/issues/2146, https://github.com/NixOS/nixpkgs/issues/35353, and https://github.com/NixOS/nixpkgs/issues/11133
+@GrahamcOfBorg eval
