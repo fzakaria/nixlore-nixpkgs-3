@@ -1,40 +1,27 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub efi fails on latest nixos-unstable
-Date: Fri, 14 Jun 2019 07:11:58 +0000
-Message-ID: <61718.c501996536@nixpkgs.nixlore.dev>
-In-Reply-To: <61718@nixpkgs.nixlore.dev>
-References: <61718@nixpkgs.nixlore.dev>
+Subject: Re: `ip rule` not working on ARM64, `sslh.transparent` broken
+Date: Fri, 14 Jun 2019 10:41:06 +0000
+Message-ID: <61602.c502061343@nixpkgs.nixlore.dev>
+In-Reply-To: <61602@nixpkgs.nixlore.dev>
+References: <61602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-501996536
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61602#issuecomment-502061343
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up:
-I accidentally updated yet again and had to go through the annoying rescue process another time.
-I finally just cut grub out altogether and now it boots fine.
-I'm sad though, I had a nicely customized grub loader that I am going to dearly miss :(
+@MarSoft thanks for the report :)
 
-If you run into this issue in the future follow these steps:
+Could you paste the output of the following command (unfortunately I don't have an aarch64 device/VM yet)?:
+```bash
+zcat /proc/config.gz| grep -E 'CONFIG_IP(V6)?_MULTIPLE_TABLES'
+```
 
-1. Boot with a live USB
-2. Mount as if you were installing nixos:
+On x86_64 this should output:
 ```
-# Change mounts to your actual `nixos` and `boot` partitions.
-mount /dev/sda1 /mnt
-mount /dev/sda2 /mnt/boot
-vim /mnt/etc/nixos/configuration.nix
+CONFIG_IP_MULTIPLE_TABLES=y
+CONFIG_IPV6_MULTIPLE_TABLES=y
 ```
-3. Remove grub and fall back to the minimal loader.
-My new `boot.loader` looks like:
-```nix
-boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-    efi.efiSysMountPoint = "/boot";
-};
-```
-4. `nixos-install --root /mnt`
-5. Go get a coffee.
+But on aarch64 `CONFIG_IP_MULTIPLE_TABLES` is probably not enabled.
