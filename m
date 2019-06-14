@@ -1,15 +1,46 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #67355 from adisbladis/xterm-de-disable
-Date: Fri, 14 Jun 2019 16:04:30 +0000
-Message-ID: <63132.patch.9db42e19ffad@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] rl-1909: note gnome3 profile style options
+Date: Fri, 14 Jun 2019 16:04:31 +0000
+Message-ID: <63132.patch.acced1a38138@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/9db42e19ffad22c7a6f6fd11c38741cebc0a54a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/acced1a38138a6c1e2f81b1ea4a3e404c2d68cdd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9db42e19ffad22c7a6f6fd11c38741cebc0a54a6 is a merge and has no patch of its own.]
+---
+ nixos/doc/manual/release-notes/rl-1909.xml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 560b31985176..e04d5842d6d9 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -57,6 +57,23 @@
+       and <option>services.xserver.desktopManager.xfce4-14</option> simultaneously or to downgrade from Xfce 4.14 after upgrading.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The GNOME 3 desktop manager module sports an interface to enable/disable core services, applications, and optional GNOME packages
++      like games.
++      <itemizedlist>
++      <para>This can be achieved with the following options which the desktop manager default enables, excluding <literal>games</literal>.</para>
++      <listitem><para><link linkend="opt-services.gnome3.core-os-services.enable"><literal>services.gnome3.core-os-services.enable</literal></link></para></listitem>
++      <listitem><para><link linkend="opt-services.gnome3.core-shell.enable"><literal>services.gnome3.core-shell.enable</literal></link></para></listitem>
++      <listitem><para><link linkend="opt-services.gnome3.core-utilities.enable"><literal>services.gnome3.core-utilities.enable</literal></link></para></listitem>
++      <listitem><para><link linkend="opt-services.gnome3.games.enable"><literal>services.gnome3.games.enable</literal></link></para></listitem>
++      </itemizedlist>
++      With these options we hope to give users finer grained control over their systems. Prior to this change you'd either have to manually
++      disable options or use <option>environment.gnome3.excludePackages</option> which only excluded the optional applications.
++      <option>environment.gnome3.excludePackages</option> is now unguarded, it can exclude any package installed with <option>environment.systemPackages</option>
++      in the GNOME 3 module.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
