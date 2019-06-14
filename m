@@ -1,45 +1,69 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] rl-1909: note gnome3 profile style options
-Date: Fri, 14 Jun 2019 16:04:31 +0000
-Message-ID: <63132.patch.acced1a38138@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] rl-1909: note changes to gnome3 defaults
+Date: Fri, 14 Jun 2019 16:04:32 +0000
+Message-ID: <63132.patch.266db0820ef4@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/acced1a38138a6c1e2f81b1ea4a3e404c2d68cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/266db0820ef4feda38192cd3b323d71133f0252c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1909.xml | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ nixos/doc/manual/release-notes/rl-1909.xml | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
 diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 560b31985176..e04d5842d6d9 100644
+index e04d5842d6d9..ae08e52098d3 100644
 --- a/nixos/doc/manual/release-notes/rl-1909.xml
 +++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -57,6 +57,23 @@
-       and <option>services.xserver.desktopManager.xfce4-14</option> simultaneously or to downgrade from Xfce 4.14 after upgrading.
+@@ -74,6 +74,47 @@
+       in the GNOME 3 module.
      </para>
     </listitem>
 +   <listitem>
 +    <para>
-+      The GNOME 3 desktop manager module sports an interface to enable/disable core services, applications, and optional GNOME packages
-+      like games.
-+      <itemizedlist>
-+      <para>This can be achieved with the following options which the desktop manager default enables, excluding <literal>games</literal>.</para>
-+      <listitem><para><link linkend="opt-services.gnome3.core-os-services.enable"><literal>services.gnome3.core-os-services.enable</literal></link></para></listitem>
-+      <listitem><para><link linkend="opt-services.gnome3.core-shell.enable"><literal>services.gnome3.core-shell.enable</literal></link></para></listitem>
-+      <listitem><para><link linkend="opt-services.gnome3.core-utilities.enable"><literal>services.gnome3.core-utilities.enable</literal></link></para></listitem>
-+      <listitem><para><link linkend="opt-services.gnome3.games.enable"><literal>services.gnome3.games.enable</literal></link></para></listitem>
-+      </itemizedlist>
-+      With these options we hope to give users finer grained control over their systems. Prior to this change you'd either have to manually
-+      disable options or use <option>environment.gnome3.excludePackages</option> which only excluded the optional applications.
-+      <option>environment.gnome3.excludePackages</option> is now unguarded, it can exclude any package installed with <option>environment.systemPackages</option>
-+      in the GNOME 3 module.
++     Orthogonal to the previous changes to the GNOME 3 desktop manager module, we've updated all default services and applications
++     to match as close as possible to a default reference GNOME 3 experience.
 +    </para>
++
++    <bridgehead>The following changes were enacted in <option>services.gnome3.core-utilities.enable</option></bridgehead>
++
++    <itemizedlist>
++     <title>Applications removed from defaults:</title>
++     <listitem><para><literal>accerciser</literal></para></listitem>
++     <listitem><para><literal>dconf-editor</literal></para></listitem>
++     <listitem><para><literal>evolution</literal></para></listitem>
++     <listitem><para><literal>gnome-documents</literal></para></listitem>
++     <listitem><para><literal>gnome-nettool</literal></para></listitem>
++     <listitem><para><literal>gnome-power-manager</literal></para></listitem>
++     <listitem><para><literal>gnome-todo</literal></para></listitem>
++     <listitem><para><literal>gnome-tweaks</literal></para></listitem>
++     <listitem><para><literal>gnome-usage</literal></para></listitem>
++     <listitem><para><literal>gucharmap</literal></para></listitem>
++     <listitem><para><literal>nautilus-sendto</literal></para></listitem>
++     <listitem><para><literal>vinagre</literal></para></listitem>
++    </itemizedlist>
++    <itemizedlist>
++     <title>Applications added to defaults:</title>
++     <listitem><para><literal>cheese</literal></para></listitem>
++     <listitem><para><literal>geary</literal></para></listitem>
++    </itemizedlist>
++
++    <bridgehead>The following changes were enacted in <option>services.gnome3.core-shell.enable</option></bridgehead>
++
++    <itemizedlist>
++     <title>Applications added to defaults:</title>
++     <listitem><para><literal>gnome-color-manager</literal></para></listitem>
++     <listitem><para><literal>orca</literal></para></listitem>
++    </itemizedlist>
++    <itemizedlist>
++     <title>Services enabled:</title>
++     <listitem><para><option>services.avahi.enable</option></para></listitem>
++    </itemizedlist>
 +   </listitem>
    </itemizedlist>
   </section>
