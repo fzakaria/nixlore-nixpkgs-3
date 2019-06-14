@@ -1,59 +1,61 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] emacs-packages.cua: Drop manually created package
-Date: Fri, 14 Jun 2019 16:04:03 +0000
-Message-ID: <63132.patch.221ed5646758@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] tacacs+: init 4.0.4.28
+Date: Fri, 14 Jun 2019 16:04:04 +0000
+Message-ID: <63132.patch.b1bf3a811d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/221ed5646758216322743fc2020003be925421c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/b1bf3a811d6f44010a6588c71a5ed738bd04c0ad
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's included in emacs since version 22
 ---
- pkgs/applications/editors/emacs-modes/cua/builder.sh      | 4 ----
- pkgs/applications/editors/emacs-modes/cua/default.nix     | 8 --------
- pkgs/applications/editors/emacs-modes/manual-packages.nix | 1 -
- 3 files changed, 13 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/cua/builder.sh
- delete mode 100644 pkgs/applications/editors/emacs-modes/cua/default.nix
+ pkgs/servers/tacacs+/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/tacacs+/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/cua/builder.sh b/pkgs/applications/editors/emacs-modes/cua/builder.sh
-deleted file mode 100644
-index 6f7bb428c1a6..000000000000
---- a/pkgs/applications/editors/emacs-modes/cua/builder.sh
-+++ /dev/null
-@@ -1,4 +0,0 @@
--source $stdenv/setup
--
--mkdir -p $out/emacs/site-lisp
--cp $src $out/emacs/site-lisp/cua.el
-diff --git a/pkgs/applications/editors/emacs-modes/cua/default.nix b/pkgs/applications/editors/emacs-modes/cua/default.nix
-deleted file mode 100644
-index 0305be28ad62..000000000000
---- a/pkgs/applications/editors/emacs-modes/cua/default.nix
-+++ /dev/null
-@@ -1,8 +0,0 @@
--{stdenv, fetchurl}: stdenv.mkDerivation {
--  name = "cua-mode-2.10";
--  builder = ./builder.sh;
--  src = fetchurl {
--    url = http://tarballs.nixos.org/cua-mode-2.10.el;
--    sha256 = "01877xjbq0v9wrpcbnhvppdn9wxliwkkjg3dr6k795mjgslwhr1b";
--  };
--}
-diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
-index 92c9f96ed70e..eec786a3626b 100644
---- a/pkgs/applications/editors/emacs-modes/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/manual-packages.nix
-@@ -149,7 +149,6 @@
-   colorThemeSolarized = callPackage ./color-theme-solarized {
-     colorTheme = self.color-theme;
-   };
--  cua = callPackage ./cua { };
-   emacsClangCompleteAsync = callPackage ./emacs-clang-complete-async { };
-   emacsSessionManagement = callPackage ./session-management-for-emacs { };
-   hsc3-mode = callPackage ./hsc3 { };
+diff --git a/pkgs/servers/tacacs+/default.nix b/pkgs/servers/tacacs+/default.nix
+new file mode 100644
+index 000000000000..01d8affd1e85
+--- /dev/null
++++ b/pkgs/servers/tacacs+/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, tcp_wrappers, flex, bison, perl }:
++
++stdenv.mkDerivation rec {
++  pname = "tacacs+";
++  version = "4.0.4.28";
++
++  src = fetchurl {
++    url = "ftp://ftp.shrubbery.net/pub/tac_plus/tacacs-F${version}.tar.gz";
++    sha256 = "17i18z3s58c8yy8jxp01q3hzz5nirs4cjxms18zzkli6ip4jszql";
++  };
++
++  nativeBuildInputs = [ flex bison ];
++  buildInputs = [ tcp_wrappers perl ];
++
++  meta = with stdenv.lib; {
++    description = "A protocol for authentication, authorization and accounting (AAA) services for routers and network devices";
++    homepage = "http://www.shrubbery.net/tac_plus/";
++    license = licenses.free;
++    maintainers = [ maintainers."0x4A6F" ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2408234e0563..9f2eebbc5315 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7823,6 +7823,8 @@ in
+   psc-package = haskell.lib.justStaticExecutables
+     (haskellPackages.callPackage ../development/compilers/purescript/psc-package { });
+ 
++  "tacacs+" = callPackage ../servers/tacacs+ { };
++
+   tamarin-prover =
+     (haskellPackages.callPackage ../applications/science/logic/tamarin-prover {
+       # NOTE: do not use the haskell packages 'graphviz' and 'maude'
