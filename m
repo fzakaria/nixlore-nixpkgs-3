@@ -1,21 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] drop unmaintained phabricator package, service, and httpd subservice
-Date: Fri, 14 Jun 2019 08:18:46 +0000
-Message-ID: <63100.r249766838@nixpkgs.nixlore.dev>
-In-Reply-To: <63100@nixpkgs.nixlore.dev>
-References: <63100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-xbuild: 0.5.11 -> 0.5.12
+Date: Fri, 14 Jun 2019 08:22:15 +0000
+Message-ID: <63109.c502017304@nixpkgs.nixlore.dev>
+In-Reply-To: <63109@nixpkgs.nixlore.dev>
+References: <63109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63100#pullrequestreview-249766838
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63109#issuecomment-502017304
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-agree. Maybe mention also in release notes?
-
-I was using an approach based on @thoughtpolice scripts: https://gist.github.com/danbst/0580293476b963755e359e0aa7e9eac5
-
-Reviewed-by: danbst <danbst@users.noreply.github.com>
+@GrahamcOfBorg build cargo-xbuild
