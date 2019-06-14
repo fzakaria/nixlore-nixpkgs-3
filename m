@@ -1,71 +1,41 @@
-From: "Florian Engel" <florianengel39@gmail.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] lolcat: 99.9.99 -> 100.0.0
-Date: Fri, 14 Jun 2019 16:03:40 +0000
-Message-ID: <63132.patch.8d9bfb53c1a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] pythonPackages.trezor: fix typo (pyarg vs pyargs)
+Date: Fri, 14 Jun 2019 16:03:41 +0000
+Message-ID: <63132.patch.a39eb9dda475@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/8d9bfb53c1a6173d0776185781a5e8212c9162be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/a39eb9dda475c568f0c0f593c316bdbca2f913e2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lolcat/Gemfile.lock |  6 +++---
- pkgs/tools/misc/lolcat/gemset.nix   | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/trezor/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/lolcat/Gemfile.lock b/pkgs/tools/misc/lolcat/Gemfile.lock
-index f6aa88bbdea1..ed48cc5921b0 100644
---- a/pkgs/tools/misc/lolcat/Gemfile.lock
-+++ b/pkgs/tools/misc/lolcat/Gemfile.lock
-@@ -1,13 +1,13 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    lolcat (99.9.99)
-+    lolcat (100.0.0)
-       manpages (~> 0.6.1)
-       optimist (~> 3.0.0)
--      paint (~> 2.0.0)
-+      paint (~> 2.1.0)
-     manpages (0.6.1)
-     optimist (3.0.0)
--    paint (2.0.3)
-+    paint (2.1.1)
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index 47aa23ca1143..9b7dc424ddc1 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -26,9 +26,6 @@ buildPythonPackage rec {
  
- PLATFORMS
-   ruby
-diff --git a/pkgs/tools/misc/lolcat/gemset.nix b/pkgs/tools/misc/lolcat/gemset.nix
-index f21e5637993d..2c2bc9cead10 100644
---- a/pkgs/tools/misc/lolcat/gemset.nix
-+++ b/pkgs/tools/misc/lolcat/gemset.nix
-@@ -5,10 +5,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0422869sf6hif1nrfzi8fwklnrdqj6hxxwg3403xvd9d50yndrn4";
-+      sha256 = "0k1m2ihcprjq9jdmq2v3xlf27hqbpr2vjnnyfwp3z2zspzbl0nys";
-       type = "gem";
-     };
--    version = "99.9.99";
-+    version = "100.0.0";
-   };
-   manpages = {
-     groups = ["default"];
-@@ -35,9 +35,9 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0ldb269l3pzkihmsws19cr9h3l6naw8c2fqpav8ck3nllnyiv7r2";
-+      sha256 = "0rrb2p2yk6ffhm0gz8ba431mf63kq7w27gwavxl7n8qd2splj4mh";
-       type = "gem";
-     };
--    version = "2.0.3";
-+    version = "2.1.1";
-   };
--}
-+}
-\ No newline at end of file
+   propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp shamir-mnemonic ];
+ 
+-  # build requires UTF-8 locale
+-  LANG = "en_US.UTF-8";
+-
+   checkInputs = [
+     pytest
+   ];
+@@ -36,7 +33,7 @@ buildPythonPackage rec {
+   # disable test_tx_api.py as it requires being online
+   checkPhase = ''
+     runHook preCheck
+-    ${python.interpreter} -m pytest --pyarg trezorlib.tests.unit_tests --ignore trezorlib/tests/unit_tests/test_tx_api.py
++    ${python.interpreter} -m pytest --pyargs trezorlib.tests.unit_tests --ignore trezorlib/tests/unit_tests/test_tx_api.py
+     runHook postCheck
+   '';
+ 
