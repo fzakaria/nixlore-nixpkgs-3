@@ -1,23 +1,28 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picolisp: fix help functionality
-Date: Fri, 14 Jun 2019 21:43:30 +0000
-Message-ID: <63139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picolisp: fix help functionality
+Date: Fri, 14 Jun 2019 21:43:31 +0000
+Message-ID: <63139.patch.6278dbf8c4df@nixpkgs.nixlore.dev>
+In-Reply-To: <63139@nixpkgs.nixlore.dev>
+References: <63139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63139/commits/6278dbf8c4df9e9fc63d0563c47ec778cd46cfd8
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Currently, trying to use help results in something like this:
+
 ```
 : (help 'db)
 ========================================
 w3m: Can't exec
 =======================================
 ```
+
 By including `w3m` as an input, the behaviour changes to:
+
 ```
 : (help 'db)
 ========================================
@@ -30,24 +35,25 @@ superclasses. See also aux, collect, request, fetch, init and step.
 ========================================
 -> db
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/picolisp/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63139
-base-commit: ebb3f4d4284edb104e7893f40550bdb0a0dc26b2
+diff --git a/pkgs/development/interpreters/picolisp/default.nix b/pkgs/development/interpreters/picolisp/default.nix
+index 058a83b6b436..a7e6f6e2dc74 100644
+--- a/pkgs/development/interpreters/picolisp/default.nix
++++ b/pkgs/development/interpreters/picolisp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, jdk, makeWrapper }:
++{ stdenv, fetchurl, jdk, w3m, makeWrapper }:
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
+ 
+ 
+     makeWrapper $out/bin/picolisp $out/bin/pil \
++      --prefix PATH : ${w3m}/bin \
+       --add-flags "$out/lib/picolisp/lib.l" \
+       --add-flags "@lib/misc.l" \
+       --add-flags "@lib/btree.l" \
