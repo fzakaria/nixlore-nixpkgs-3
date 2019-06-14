@@ -1,57 +1,45 @@
-From: "Jonas Nick" <jonasd.nick@gmail.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] clightning: 0.7.1 -> 0.7.2.1
-Date: Fri, 14 Jun 2019 16:03:54 +0000
-Message-ID: <63132.patch.f74070baf51a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] release-notes: add altcoins removal note
+Date: Fri, 14 Jun 2019 16:03:55 +0000
+Message-ID: <63132.patch.cec822a7bb3e@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/f74070baf51a14ccd34cb6b4c475358f4ce0b634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/cec822a7bb3e8b83faebbe6e4f194cd03c2322cb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/clightning.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Release notes for #67687 (bc08b42da4dbdc1c66385bab7a2eae2935e055c0) [1]
+Related issue: #25025 [2]
 
-diff --git a/pkgs/applications/blockchains/clightning.nix b/pkgs/applications/blockchains/clightning.nix
-index a8846431f1ef..b20a6b3e8aa8 100644
---- a/pkgs/applications/blockchains/clightning.nix
-+++ b/pkgs/applications/blockchains/clightning.nix
-@@ -4,17 +4,19 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "clightning";
--  version = "0.7.1";
-+  version = "0.7.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
--    sha256 = "557be34410f27a8d55d9f31a40717a8f5e99829f2bd114c24e7ca1dd5f6b7d85";
-+    sha256 = "3be716948efc1208b5e6a41e3034e4e4eecc5abbdac769fd1d999a104ac3a2ec";
-   };
- 
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ autoconf autogen automake libtool pkgconfig which unzip ];
--  buildInputs = [ sqlite gmp zlib python3 ];
-+  buildInputs =
-+    let py3 = python3.withPackages (p: [ p.Mako ]);
-+    in [ sqlite gmp zlib py3 ];
- 
-   makeFlags = [ "prefix=$(out) VERSION=v${version}" ];
- 
-@@ -23,7 +25,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postPatch = ''
--    patchShebangs tools/generate-wire.py
-+    patchShebangs \
-+      tools/generate-wire.py \
-+      tools/update-mocks.sh \
-+      tools/mockup.sh
-   '';
- 
-   doCheck = false;
+[1] https://github.com/NixOS/nixpkgs/issues/67687
+[2] https://github.com/NixOS/nixpkgs/issues/25025
+
+Suggested-by: @mmahut
+Signed-off-by: William Casarin <jb55@jb55.com>
+---
+ nixos/doc/manual/release-notes/rl-1909.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 3bb5bd84e0c9..a4419f1c8a17 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -628,6 +628,14 @@
+      </itemizedlist>
+     </para>
+    </listitem>
++   <listitem>
++     <para>
++       The <literal>altcoins</literal> categorization of packages has
++       been removed. You now access these packages at the top level,
++       ie. <literal>nix-shell -p dogecoin</literal> instead of
++       <literal>nix-shell -p altcoins.dogecoin</literal>, etc.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
