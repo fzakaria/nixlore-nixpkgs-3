@@ -1,21 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 75.0.3770.80 -> 75.0.3770.90
-Date: Fri, 14 Jun 2019 20:43:57 +0000
-Message-ID: <63136.c502256957@nixpkgs.nixlore.dev>
-In-Reply-To: <63136@nixpkgs.nixlore.dev>
-References: <63136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deprecate types.loaOf
+Date: Fri, 14 Jun 2019 21:20:39 +0000
+Message-ID: <63103.c502266991@nixpkgs.nixlore.dev>
+In-Reply-To: <63103@nixpkgs.nixlore.dev>
+References: <63103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63136#issuecomment-502256957
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#issuecomment-502266991
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-hash mismatch in fixed-output derivation '/nix/store/j1il421fdnqv5y5bkvhny4gl1648l9s3-chromium-76.0.3809.25.tar.xz':                                          
-  wanted: sha256:0f9qjhxvk8sajj7qa061crfmln65q7sniylrgp0qijwyw6xrmddi
-  got:    sha256:0pq7q7plbmfg2f6m74wl2l19k15ik2mvw56bfzk4c9cdns8w6b8a
-```
+This will break the [programs.ssh.matchBlocks](https://rycee.gitlab.io/home-manager/options.html#opt-programs.ssh.matchBlocks) option in Home Manager. That option allows use of list when the order matters and an attribute set as a convenience for users whose setup does not require a certain order.
 
-@ivan
+I believe I originally had it as a `listOf` but got complaints that it was cumbersome for simple setups.
+
+I don't particularly mind switching back to `listOf` since I, in principle, agree about the rationale for deprecating `loaOf` but thought I'd make a note of this use-case.
