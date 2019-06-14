@@ -1,23 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-sdk: kubeconfig: don't store absolute path to gcloud binary
-Date: Fri, 14 Jun 2019 21:42:27 +0000
-Message-ID: <63037.rc294003580@nixpkgs.nixlore.dev>
-In-Reply-To: <63037.rc293264193@nixpkgs.nixlore.dev>
-References: <63037@nixpkgs.nixlore.dev> <63037.rc293264193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: init at 0.5.2
+Date: Fri, 14 Jun 2019 22:59:19 +0000
+Message-ID: <62744.c502305103@nixpkgs.nixlore.dev>
+In-Reply-To: <62744@nixpkgs.nixlore.dev>
+References: <62744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63037#discussion_r294003580
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#issuecomment-502305103
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-> @@ -68,7 +67,7 @@ in stdenv.mkDerivation rec {
->      disable_update_check = true" >> $out/google-cloud-sdk/properties
->  
->      # setup bash completion
-> -    mkdir -p "$out/etc/bash_completion.d/"
-> +    mkdir -p $out/etc/bash_completion.d/
+@GrahamcOfBorg build matrix-appservice-discord
 
-done. :-)
+EDIT: wrong package
