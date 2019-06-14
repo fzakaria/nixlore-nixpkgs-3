@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] pythonPackages.pytest-watch: init at 4.2.0
-Date: Fri, 14 Jun 2019 02:40:29 +0000
-Message-ID: <63007.rc293642638@nixpkgs.nixlore.dev>
-In-Reply-To: <63007.patch.04b7c8f571bd@nixpkgs.nixlore.dev>
-References: <63007@nixpkgs.nixlore.dev> <63007.patch.04b7c8f571bd@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2019 02:47:43 +0000
+Message-ID: <63007.rc293643549@nixpkgs.nixlore.dev>
+In-Reply-To: <63007.rc293642638@nixpkgs.nixlore.dev>
+References: <63007@nixpkgs.nixlore.dev> <63007.rc293642638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r293642638
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r293643549
+X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,9 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +, lib
 > +, pythonPackages
 
-```suggestion
-, pytest
-, coverage
-```
-
-You need to add them as function arguments like this
+I'm glad you didn't mention it before. I just figured it out independently. I love when there's no magic.
