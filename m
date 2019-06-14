@@ -1,38 +1,189 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] light-locker: wrapGAppsHook to nativeBuildInputs
-Date: Fri, 14 Jun 2019 16:04:39 +0000
-Message-ID: <63132.patch.5f07745f098d@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] onboard: cleanups
+Date: Fri, 14 Jun 2019 16:04:40 +0000
+Message-ID: <63132.patch.896da4189235@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/5f07745f098da0f184f8738899f200728a339ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/896da41892351fa3a40f746ec5813c221a897dce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* workaround #56943
+* fix xdg autostart installed to site-packages
+* delete ubuntu icons
 ---
- pkgs/misc/screensavers/light-locker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/onboard/default.nix | 107 ++++++++++++---------
+ 1 file changed, 62 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/light-locker/default.nix b/pkgs/misc/screensavers/light-locker/default.nix
-index 0b840448f2c0..e3d3b109d1a9 100644
---- a/pkgs/misc/screensavers/light-locker/default.nix
-+++ b/pkgs/misc/screensavers/light-locker/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkgconfig
+diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
+index de2f86e9f9a2..79e3317e64da 100644
+--- a/pkgs/applications/misc/onboard/default.nix
++++ b/pkgs/applications/misc/onboard/default.nix
+@@ -29,14 +29,22 @@
+ }:
+ 
+ let
+-  customHunspell = hunspellWithDicts [hunspellDicts.en-us];
++
++  customHunspell = hunspellWithDicts [
++    hunspellDicts.en-us
++  ];
++
+   majorVersion = "1.4";
++
++in
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "onboard";
+   version = "${majorVersion}.1";
+-in python3.pkgs.buildPythonApplication rec {
+-  name = "onboard-${version}";
++
+   src = fetchurl {
+-    url = "https://launchpad.net/onboard/${majorVersion}/${version}/+download/${name}.tar.gz";
+-    sha256 = "01cae1ac5b1ef1ab985bd2d2d79ded6fc99ee04b1535cc1bb191e43a231a3865";
++    url = "https://launchpad.net/onboard/${majorVersion}/${version}/+download/${pname}-${version}.tar.gz";
++    sha256 = "0r9q38ikmr4in4dwqd8m9gh9xjbgxnfxglnjbfcapw8ybfnf3jh1";
+   };
+ 
+   patches = [
+@@ -48,62 +56,62 @@ in python3.pkgs.buildPythonApplication rec {
+     ./hunspell-use-xdg-datadirs.patch
+   ];
+ 
+-  # For tests
+-  LC_ALL = "en_US.UTF-8";
+-  doCheck = false;
+-  checkInputs = [
+-    # for Onboard.SpellChecker.aspell_cmd doctests
+-    (aspellWithDicts (dicts: with dicts; [ en ]))
+-
+-    # for Onboard.SpellChecker.hunspell_cmd doctests
+-    customHunspell
+-
+-    # for Onboard.SpellChecker.hunspell doctests
+-    hunspellDicts.en-us
+-    hunspellDicts.es-es
+-    hunspellDicts.it-it
+-
+-    python3.pkgs.nose
+-  ];
+-
+-  propagatedBuildInputs = [
+-    glib
+-    python3
+-    python3.pkgs.dbus-python
+-    python3.pkgs.distutils_extra
+-    python3.pkgs.pyatspi
+-    python3.pkgs.pycairo
+-    python3.pkgs.pygobject3
+-    python3.pkgs.systemd
++  nativeBuildInputs = [
++    gobject-introspection
++    intltool
++    pkgconfig
 +    wrapGAppsHook
    ];
  
    buildInputs = [
-@@ -45,7 +46,6 @@ stdenv.mkDerivation rec {
-     libXext
-     libXxf86vm
-     systemd
+     bash
++    glib
+     gnome3.dconf
+     gsettings-desktop-schemas
+     gtk3
+     hunspell
+     isocodes
+     libcanberra-gtk3
++    libxkbcommon
+     mousetweaks
+     udev
+-    libxkbcommon
 -    wrapGAppsHook
+     xorg.libXtst
+     xorg.libxkbfile
+   ] ++ stdenv.lib.optional atspiSupport at-spi2-core;
+ 
+-  nativeBuildInputs = [
+-    glibcLocales
+-    gobject-introspection # populate GI_TYPELIB_PATH
+-    intltool
+-    pkgconfig
++  propagatedBuildInputs = with python3.pkgs; [
++    dbus-python
++    distutils_extra
++    pyatspi
++    pycairo
++    pygobject3
++    systemd
    ];
  
-   mesonFlags = [
+   propagatedUserEnvPkgs = [
+     gnome3.dconf
+   ];
+ 
++  checkInputs = [
++    # for Onboard.SpellChecker.aspell_cmd doctests
++    (aspellWithDicts (dicts: with dicts; [ en ]))
++
++    # for Onboard.SpellChecker.hunspell_cmd doctests
++    customHunspell
++
++    # for Onboard.SpellChecker.hunspell doctests
++    hunspellDicts.en-us
++    hunspellDicts.es-es
++    hunspellDicts.it-it
++
++    python3.pkgs.nose
++  ];
++
++  # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
++
++  doCheck = false;
++
+   preBuild = ''
+     # Unnecessary file, has been removed upstream
+     # https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-296114062
+@@ -118,6 +126,9 @@ in python3.pkgs.buildPythonApplication rec {
+ 
+     patchShebangs .
+ 
++    substituteInPlace setup.py \
++      --replace "/etc" "$out/etc"
++
+     substituteInPlace  ./Onboard/LanguageSupport.py \
+       --replace "/usr/share/xml/iso-codes" "${isocodes}/share/xml/iso-codes" \
+       --replace "/usr/bin/yelp" "${yelp}/bin/yelp"
+@@ -149,16 +160,22 @@ in python3.pkgs.buildPythonApplication rec {
+       --replace '"killall",' '"${procps}/bin/pkill", "-x",'
+   '';
+ 
+-  postInstall = ''
+-    cp onboard-default-settings.gschema.override.example $out/share/glib-2.0/schemas/10_onboard-default-settings.gschema.override
++  installPhase = ''
++    ${python3.interpreter} setup.py install --prefix="$out"
+ 
++    cp onboard-default-settings.gschema.override.example $out/share/glib-2.0/schemas/10_onboard-default-settings.gschema.override
+     glib-compile-schemas $out/share/glib-2.0/schemas/
+   '';
+ 
+-  meta = {
++  # Remove ubuntu icons.
++  postFixup = ''
++    rm -rf  $out/share/icons/ubuntu-mono-*
++  '';
++
++  meta = with stdenv.lib; {
+     homepage = https://launchpad.net/onboard;
+-    description = "An onscreen keyboard useful for tablet PC users and for mobility impaired users.";
+-    maintainers = with stdenv.lib.maintainers; [ johnramsden ];
+-    license = stdenv.lib.licenses.gpl3;
++    description = "Onscreen keyboard useful for tablet PC users and for mobility impaired users";
++    maintainers = with maintainers; [ johnramsden ];
++    license = licenses.gpl3;
+   };
+ }
