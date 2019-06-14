@@ -1,32 +1,35 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.git2r: Use system libgit2
-Date: Fri, 14 Jun 2019 15:08:46 +0000
-Message-ID: <63129.patch.00b202e34a28@nixpkgs.nixlore.dev>
-In-Reply-To: <63129@nixpkgs.nixlore.dev>
-References: <63129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] zabbix: adding zabbix proxy support
+Date: Fri, 14 Jun 2019 15:16:10 +0000
+Message-ID: <63130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63129/commits/00b202e34a28a8fbcfda80ffa2d01740fae0c460
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise git2r builds a bundled libgit2
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index e571c72232c7..3ecd81d39f99 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -258,7 +258,7 @@ let
-     Formula = [ pkgs.gmp ];
-     geoCount = [ pkgs.gsl_1 ];
-     gdtools = [ pkgs.cairo.dev pkgs.fontconfig.lib pkgs.freetype.dev ];
--    git2r = [ pkgs.zlib.dev pkgs.openssl.dev pkgs.libssh2.dev ];
-+    git2r = [ pkgs.zlib.dev pkgs.openssl.dev pkgs.libssh2.dev pkgs.libgit2 pkgs.pkgconfig ];
-     GLAD = [ pkgs.gsl_1 ];
-     glpkAPI = [ pkgs.gmp pkgs.glpk ];
-     gmp = [ pkgs.gmp.dev ];
+Adding zabbix proxy support by creating a new zabbix proxy module along with zabbix-proxy subpackages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63130
+base-commit: b30b8f9f699d4993b0014cd4b20a706bdf1c557c
