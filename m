@@ -1,32 +1,33 @@
-From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.infix: init at 1.2
-Date: Thu, 13 Jun 2019 23:34:42 +0000
-Message-ID: <63075.c501915527@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2019 00:23:29 +0000
+Message-ID: <63075.c501924375@nixpkgs.nixlore.dev>
 In-Reply-To: <63075@nixpkgs.nixlore.dev>
 References: <63075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63075#issuecomment-501915527
-X-GitHub-Login: pasunboneleve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63075#issuecomment-501924375
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I intend to merge `pycategories` to nixpkgs and this is a dependency. I know it is unmaintained, but it works and we use it.
+> I intend to merge `pycategories` to nixpkgs and this is a dependency. I know it is unmaintained, but it works and we use it.
 
-https://gitlab.com/danielhones/pycategories
+Ahh now I understand. Also note that it's totally acceptable to have one pr with multiple packages, i.e adding this and `pycategories`.
 
---
-Daniel Vianna
+However I really think having this package globally available isn't a good idea. You can't submit issues upstream or submit prs (maintained fork would be needed). Especially when the author vehemently directs you not to even use it.
 
-> On 14 Jun 2019, at 9:02 am, worldofpeace <notifications@github.com> wrote:
->
-> Top of the README.md says
->
-> This project is an unmaintained experiment. Don't use it for production code.
->
-> So I don't see a reason for this to be in nixpkgs.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+So what you can do is add it privately for `pycategories`, like
+```nix
+...
+
+let
+
+infix = callPackage ./infix.nix {};
+
+in
+
+buildPythonPackage {
+...
+```
