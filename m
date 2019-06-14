@@ -1,40 +1,59 @@
-From: "Yann Hodique" <yann.hodique@gmail.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] govc: 0.20.0 -> 0.21.0
-Date: Fri, 14 Jun 2019 16:04:25 +0000
-Message-ID: <63132.patch.94387290a3f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] nixos/desktop-managers/xterm: Disable by default
+Date: Fri, 14 Jun 2019 16:04:26 +0000
+Message-ID: <63132.patch.f140dfb16180@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/94387290a3f1d7b9bdb69fc3e5a2102db1831540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/f140dfb161804871048c00f2c51485dd55b50efa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's a confusing default for some display managers that will default
+to it even when you have defined another display manager.
 ---
- pkgs/tools/virtualization/govc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml            | 6 ++++++
+ nixos/modules/services/x11/desktop-managers/xterm.nix | 3 +--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-index 0d239547752a..b53c211d379f 100644
---- a/pkgs/tools/virtualization/govc/default.nix
-+++ b/pkgs/tools/virtualization/govc/default.nix
-@@ -2,7 +2,7 @@
-   
- buildGoPackage rec {
-   pname = "govc";
--  version = "0.20.0";
-+  version = "0.21.0";
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index a4419f1c8a17..1a23d8f919cb 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -348,6 +348,12 @@
+        What used to be called <literal>emacsPackagesNg</literal> is now simply called <literal>emacsPackages</literal>.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       <option>services.xserver.desktopManager.xterm</option> is now disabled by default.
++       It was not useful except for debugging purposes and was confusingly set as default in some circumstances.
++     </para>
++   </listitem>
  
-   goPackagePath = "github.com/vmware/govmomi";
+   </itemizedlist>
+  </section>
+diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
+index ea441fbbe715..93987bd1dfc5 100644
+--- a/nixos/modules/services/x11/desktop-managers/xterm.nix
++++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
+@@ -5,7 +5,6 @@ with lib;
+ let
  
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "vmware";
-     repo = "govmomi";
--    sha256 = "16pgjhlps21vk3cb5h2y0b6skq095rd8kl0618rwrz84chdnzahk";
-+    sha256 = "0mig8w0szxqcii3gihrsm8n8hzziq9l6axc5z32nw9kiy9bi4130";
-   };
+   cfg = config.services.xserver.desktopManager.xterm;
+-  xserverEnabled = config.services.xserver.enable;
  
-   meta = {
+ in
+ 
+@@ -14,7 +13,7 @@ in
+ 
+     services.xserver.desktopManager.xterm.enable = mkOption {
+       type = types.bool;
+-      default = xserverEnabled;
++      default = false;
+       defaultText = "config.services.xserver.enable";
+       description = "Enable a xterm terminal as a desktop manager.";
+     };
