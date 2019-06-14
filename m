@@ -1,15 +1,15 @@
-From: "schell" <schell@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simple application with haskell and sdl2 segfaults
-Date: Thu, 23 May 2019 00:18:50 +0000
-Message-ID: <39965.c495021074@nixpkgs.nixlore.dev>
-In-Reply-To: <39965@nixpkgs.nixlore.dev>
-References: <39965@nixpkgs.nixlore.dev>
+Subject: Re: SSSD's depedency on NSCD should be optional or maybe removed
+Date: Fri, 14 Jun 2019 12:52:22 +0000
+Message-ID: <39733.c502097671@nixpkgs.nixlore.dev>
+In-Reply-To: <39733@nixpkgs.nixlore.dev>
+References: <39733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39965#issuecomment-495021074
-X-GitHub-Login: schell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39733#issuecomment-502097671
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I've run into this as well in https://github.com/haskell-game/sdl2/issues/196.
+We basically disable nscd's caching, and only (ab)use it as a service knowing all nss modules we want to be present - sssd should be the only thing to be really caching, if it's configured to do so.
