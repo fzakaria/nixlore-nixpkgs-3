@@ -1,43 +1,71 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pantheon.elementary-session-settings: add onboard autostart
-Date: Fri, 14 Jun 2019 16:04:41 +0000
-Message-ID: <63132.patch.5c04758bf764@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pantheon.switchboard-plug-a11y: hardcode path to onboard-settings
+Date: Fri, 14 Jun 2019 16:04:42 +0000
+Message-ID: <63132.patch.81a1bd6cfd6e@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/5c04758bf764dd797005f9369a881e7fc41844eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/81a1bd6cfd6e7033870f319c332ffcab3585d955
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktop/elementary-session-settings/default.nix        | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../apps/switchboard-plugs/a11y/default.nix         |  9 +++++++++
+ .../apps/switchboard-plugs/a11y/fix-paths.patch     | 13 +++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-index c262fb37dbc5..df12fba645f2 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-@@ -7,6 +7,7 @@
- , gnome-session
- , wingpanel
- , orca
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
+index a03594b7b18b..3b85b123fd03 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, substituteAll
+ , fetchFromGitHub
+ , pantheon
+ , meson
+@@ -9,6 +10,7 @@
+ , granite
+ , gtk3
+ , switchboard
 +, onboard
- , at-spi2-core
- , elementary-default-settings
- , writeShellScriptBin
-@@ -85,9 +86,9 @@ stdenv.mkDerivation rec {
-     cp -av ${./pantheon-mimeapps.list} $out/share/applications/pantheon-mimeapps.list
+ }:
  
-     mkdir -p $out/etc/xdg/autostart
--    cp -av ${gnome-keyring}/etc/xdg/autostart/* $out/etc/xdg/autostart
--    cp -av ${orca}/etc/xdg/autostart/* $out/etc/xdg/autostart
--    cp -av ${at-spi2-core}/etc/xdg/autostart/* $out/etc/xdg/autostart
-+    for package in ${gnome-keyring} ${orca} ${onboard} ${at-spi2-core}; do
-+      cp -av $package/etc/xdg/autostart/* $out/etc/xdg/autostart
-+    done
+ stdenv.mkDerivation rec {
+@@ -22,6 +24,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1wh46lrsliii5bbvfc4xnzgnii2v7sqxnbn43ylmyqppfv9mk1wd";
+   };
  
-     cp "${dockitemAutostart}" $out/etc/xdg/autostart/default-elementary-dockitems.desktop
- 
++  patches = [
++    (substituteAll {
++      src = ./fix-paths.patch;
++      inherit onboard;
++    })
++  ];
++
+   passthru = {
+     updateScript = pantheon.updateScript {
+       repoName = pname;
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch
+new file mode 100644
+index 000000000000..4d69390f39d9
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/Panes/Typing.vala b/src/Panes/Typing.vala
++index b4ae8b0..5b8fd7e 100644
++--- a/src/Panes/Typing.vala
+++++ b/src/Panes/Typing.vala
++@@ -83,7 +83,7 @@ public class Accessibility.Panes.Typing : Categories.Pane {
++ 
++         onboard_settings_label.clicked.connect (() => {
++             try {
++-                var appinfo = AppInfo.create_from_commandline ("onboard-settings", null, AppInfoCreateFlags.NONE);
+++                var appinfo = AppInfo.create_from_commandline ("@onboard@/bin/onboard-settings", null, AppInfoCreateFlags.NONE);
++                 appinfo.launch (null, null);
++             } catch (Error e) {
++                 warning ("%s\n", e.message);
