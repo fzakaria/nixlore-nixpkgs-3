@@ -1,27 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "ngerstle-cognite" <ngerstle-cognite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] TSM client
-Date: Fri, 14 Jun 2019 07:59:18 +0000
-Message-ID: <61312.rc293698219@nixpkgs.nixlore.dev>
-In-Reply-To: <61312.rc291501303@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev> <61312.rc291501303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kube3d
+Date: Fri, 14 Jun 2019 08:50:21 +0000
+Message-ID: <61190.c502026939@nixpkgs.nixlore.dev>
+In-Reply-To: <61190@nixpkgs.nixlore.dev>
+References: <61190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r293698219
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61190#issuecomment-502026939
+X-GitHub-Login: ngerstle-cognite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
-> @@ -0,0 +1,301 @@
-> [...]
-> +          tcpport = builtins.toString config.port;
-> +          nodename = config.node;
-> +          passwordaccess = if config.genPasswd then "generate" else "prompt";
-> +          passworddir = ''"${config.passwdDir}"'';
-> +        } // lib.attrsets.optionalAttrs (config.includeExclude!="") {
-> +          inclexcl = ''"${pkgs.writeText "inclexcl.dsm.sys" config.includeExclude}"'';
-> +        }
-> +      );
-
-You can still use `lines` to achieve your goal. A user can completely overwrite generated content by setting the variable with `mkForce`.
+What's remaining to get this merged?
