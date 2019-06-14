@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
-Date: Fri, 14 Jun 2019 16:21:58 +0000
-Message-ID: <62718.c502172606@nixpkgs.nixlore.dev>
-In-Reply-To: <62718@nixpkgs.nixlore.dev>
-References: <62718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] waybar: 0.6.7 -> 0.7.0
+Date: Fri, 14 Jun 2019 19:14:47 +0000
+Message-ID: <62947.c502230847@nixpkgs.nixlore.dev>
+In-Reply-To: <62947@nixpkgs.nixlore.dev>
+References: <62947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-502172606
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62947#issuecomment-502230847
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl is it okay to merge now?
+Waybar [0.6.9](https://github.com/Alexays/Waybar/releases/tag/0.6.9) released a couple of hours ago, could you update your PR? ^^
