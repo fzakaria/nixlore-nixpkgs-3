@@ -1,33 +1,71 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Florian Engel" <florianengel39@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] linux_latest-libre: fix build
-Date: Fri, 14 Jun 2019 16:03:39 +0000
-Message-ID: <63132.patch.3057b03c7cca@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] lolcat: 99.9.99 -> 100.0.0
+Date: Fri, 14 Jun 2019 16:03:40 +0000
+Message-ID: <63132.patch.8d9bfb53c1a6@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/3057b03c7ccab29ead64c14c53fc777a1d286821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/8d9bfb53c1a6173d0776185781a5e8212c9162be
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/lolcat/Gemfile.lock |  6 +++---
+ pkgs/tools/misc/lolcat/gemset.nix   | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 5eb050cbdff9..e4a4e40f370c 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -4,8 +4,8 @@
+diff --git a/pkgs/tools/misc/lolcat/Gemfile.lock b/pkgs/tools/misc/lolcat/Gemfile.lock
+index f6aa88bbdea1..ed48cc5921b0 100644
+--- a/pkgs/tools/misc/lolcat/Gemfile.lock
++++ b/pkgs/tools/misc/lolcat/Gemfile.lock
+@@ -1,13 +1,13 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    lolcat (99.9.99)
++    lolcat (100.0.0)
+       manpages (~> 0.6.1)
+       optimist (~> 3.0.0)
+-      paint (~> 2.0.0)
++      paint (~> 2.1.0)
+     manpages (0.6.1)
+     optimist (3.0.0)
+-    paint (2.0.3)
++    paint (2.1.1)
  
-     # Update this if linux_latest-libre fails to build.
-     # $ curl https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/tags/ | grep -Eo 'Revision [0-9]+'
--    rev = "16330";
--    sha256 = "1d7rsq2m6lp1784cgdg95aspgrnzxm6q9dxqalxja5cac8n6p11y";
-+    rev = "16604";
-+    sha256 = "0d2dh52zv073zr74ilspy0fy3ivys5pq32j7fljs4fwi2bcljf51";
-   }
- , ...
- }:
+ PLATFORMS
+   ruby
+diff --git a/pkgs/tools/misc/lolcat/gemset.nix b/pkgs/tools/misc/lolcat/gemset.nix
+index f21e5637993d..2c2bc9cead10 100644
+--- a/pkgs/tools/misc/lolcat/gemset.nix
++++ b/pkgs/tools/misc/lolcat/gemset.nix
+@@ -5,10 +5,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0422869sf6hif1nrfzi8fwklnrdqj6hxxwg3403xvd9d50yndrn4";
++      sha256 = "0k1m2ihcprjq9jdmq2v3xlf27hqbpr2vjnnyfwp3z2zspzbl0nys";
+       type = "gem";
+     };
+-    version = "99.9.99";
++    version = "100.0.0";
+   };
+   manpages = {
+     groups = ["default"];
+@@ -35,9 +35,9 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0ldb269l3pzkihmsws19cr9h3l6naw8c2fqpav8ck3nllnyiv7r2";
++      sha256 = "0rrb2p2yk6ffhm0gz8ba431mf63kq7w27gwavxl7n8qd2splj4mh";
+       type = "gem";
+     };
+-    version = "2.0.3";
++    version = "2.1.1";
+   };
+-}
++}
+\ No newline at end of file
