@@ -1,25 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deprecate types.loaOf
-Date: Fri, 14 Jun 2019 08:57:34 +0000
-Message-ID: <63103.rc293718898@nixpkgs.nixlore.dev>
-In-Reply-To: <63103.patch.03309899eb41@nixpkgs.nixlore.dev>
-References: <63103@nixpkgs.nixlore.dev> <63103.patch.03309899eb41@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: make v10 the default
+Date: Fri, 14 Jun 2019 09:13:22 +0000
+Message-ID: <63118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#discussion_r293718898
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63118
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -318,7 +318,7 @@ rec {
->              def;
->          attrOnly = attrsOf elemType;
->        in mkOptionType rec {
-> -        name = "loaOf";
-> +        name = builtins.trace "types.loaOf is deprecated; use types.attrsOf instead" "loaOf";
+Fixes #59693
 
-Yeah this isn't what we need. The warning needs to go in the `merge` function. There one has access to all definitions, which can then be filtered to lists only, and for each of them one can print a warning as I showed in my comment. would be even neater to include the file and line where the user needs to do this change.
+v10 is the current LTS version - it should be the default.
 
-I generally think our error messages suck too much. It's not too difficult to make them better, especially with all the info the module system gives access to.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63118
+base-commit: c21c6fcd7a14363849880b66f036047ea07b1db6
