@@ -1,33 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] pythonPackages.pytest-watch: init at 4.2.0
-Date: Thu, 13 Jun 2019 22:56:38 +0000
-Message-ID: <63007.r249644150@nixpkgs.nixlore.dev>
-In-Reply-To: <63007@nixpkgs.nixlore.dev>
-References: <63007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
+Date: Fri, 14 Jun 2019 00:16:45 +0000
+Message-ID: <62718.c501923216@nixpkgs.nixlore.dev>
+In-Reply-To: <62718@nixpkgs.nixlore.dev>
+References: <62718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#pullrequestreview-249644150
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-501923216
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> CoqEAL does not build with Coq 8.7 or 8.9, e.g.:
 
-We still need to fix
-> * don't use `pythonPackages` in python module expressions
-> all `pythonPackages.$pkgs` are in scope so you should reference them formally.
-
-Also can you revert partially https://github.com/NixOS/nixpkgs/pull/63007/commits/97752d7e9d02da962a1c50d7233f88e3934aaa67?
-So `checkPhase` is like in comment https://github.com/NixOS/nixpkgs/pull/63007#discussion_r293180998
-```nix
-checkInputs = [ pytest ];
-
-checkPhase = ''
-  pytest test
-'';
-```
-
-Doing `${pytest}/bin/pytest` isn't needed.
-
-Lastly see https://github.com/NixOS/nixpkgs/pull/63007#discussion_r293181272
+This should be fixed now...
