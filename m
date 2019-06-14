@@ -1,22 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial vdr plugin xineliboutput-2.1.0
-Date: Fri, 14 Jun 2019 10:07:23 +0000
-Message-ID: <63113.rc293744921@nixpkgs.nixlore.dev>
-In-Reply-To: <63113.patch.8eafd21f9e25@nixpkgs.nixlore.dev>
-References: <63113@nixpkgs.nixlore.dev> <63113.patch.8eafd21f9e25@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gimp:_2.10.10_=E2=86=92_2.10.12?=
+Date: Fri, 14 Jun 2019 10:07:52 +0000
+Message-ID: <63115.merged.1560506872@nixpkgs.nixlore.dev>
+In-Reply-To: <63115@nixpkgs.nixlore.dev>
+References: <63115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63113#discussion_r293744921
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63115
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-> @@ -11,6 +12,8 @@ let
->    };
->  in {
->  
-> +  xineliboutput = callPackage ./xineliboutput {};
-
-Is there a particular motivation to put this plugin in a separate file when all other plugin derivations are embedded in this file?
+Merged into master as d42ed2dcf396d4b4c748944442d5f6fc520900d8.
