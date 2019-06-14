@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: enable systemd-tmpfiles-setup and -clean for user sessions
-Date: Fri, 14 Jun 2019 20:43:16 +0000
-Message-ID: <62813.merged.1560544996@nixpkgs.nixlore.dev>
-In-Reply-To: <62813@nixpkgs.nixlore.dev>
-References: <62813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: Fix build with MariaDB
+Date: Fri, 14 Jun 2019 21:13:00 +0000
+Message-ID: <62888.c502265057@nixpkgs.nixlore.dev>
+In-Reply-To: <62888@nixpkgs.nixlore.dev>
+References: <62888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62813
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62888#issuecomment-502265057
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0818a15305561ea1ebe36203d914465fd71453d.
+Fair enough. Done.
