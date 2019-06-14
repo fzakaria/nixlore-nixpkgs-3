@@ -1,51 +1,78 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "Alexei Robyn" <shados@shados.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Lua/luarocks packaging improvements
-Date: Fri, 14 Jun 2019 02:27:09 +0000
-Message-ID: <63108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] luarocks-packages.csv: Sort rows, add some missing maintainers
+Date: Fri, 14 Jun 2019 02:27:10 +0000
+Message-ID: <63108.patch.5a249ec65730@nixpkgs.nixlore.dev>
+In-Reply-To: <63108@nixpkgs.nixlore.dev>
+References: <63108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63108/commits/5a249ec65730e7a074a90d0e5ecd1be59960c916
 X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I got annoyed by some issues in the existing luarocks packaging infrastructure while trying to use it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-    - Well, I used `--dry-run` and built the attrs separately for easier debugging
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-    - "Relevant documentation" is only up to date in the sense that there is no existing `buildLuarocksPackage` documentation, something this PR does not change ;).
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Details of the changes are given in the commit messages. Broadly:
-- Improved the `update-luarocks-packages` script
-- Fixed several bugs in and made improvements to `buildLuarocksPackages`
-- Migrated as many Lua packages as possible from hand-written derivations to generated luarocks-based ones
-
-I've done some history editing to break up the commits into somewhat-logical groupings to make things easier to look through. Interim commits don't necessarily represent a working state for nixpkgs, though.
-
-Some possible issues:
-- prosody's `withDBI` argument won't work on its own now, as `luadbi` has been split into the front-end `luadbi` module and the back-end `luadbi-mysql`, `luadbi-postgresql`, and `luadbi-sqlite3` modules. I *think* it should be sufficient to build prosody with arguments like `withDBI = true; withExtraLibs = [ lua.pkgs.luadbi-sqlite3 ];`, for example, but I don't have a prosody setup to test with.
-- I've removed various Darwin-specific makefile/builder tweaks in the Lua packages that were moved to generated luarocks ones. These *should* be unnecessary in the new packages, as in each case the package uses luarocks `builtin` build type, which is theoretically cross-platform. But I don't have a mac to test this assertion with.
-- I've tested that the main executables of each affected package (that has executables) run without throwing related errors, but that's not a guarantee they're working, of course.
-- `torchPackages` were broken before, and still are now. I spent some time and effort looking into getting them to build, but while most of it isn't too bad, torch itself and some of its dependent torch-specific packages do some fairly wonky things and make bad assumptions in their cmake files.
-    - e.g. torch assumes that the location of the `lua` binary and the install directory for torch are under a shared `$PREFIX`, and that it is OK to write to the system Lua share directory.
-    - They've been broken in unstable for months now. Is anyone actually using this in nixpkgs? @grwlf?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63108
-base-commit: 4cb64dba392ea83f32a9418c3538d71e6e970a6c
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index b958d2e72779..e0283e8f67ce 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -3,10 +3,13 @@ ansicolors,,,,,
+ argparse,,,,,
+ basexx,,,,,
+ binaryheap,,,,,vcunat
++busted,,http://luarocks.org/manifests/teto,,,
++cjson,lua-cjson,,,,
++coxpcall,,https://luarocks.org/manifests/hisham,1.17.0-1,,
+ digestif,,http://luarocks.org/dev,,lua5_3,
+ dkjson,,,,,
+ fifo,,,,,
+-http,,,,,
++http,,,,,vcunat
+ inspect,,,,,
+ ldoc,,,,,
+ lgi,,,,,
+@@ -17,33 +20,29 @@ lpty,,,,,
+ lrexlib-gnu,,,,,
+ lrexlib-posix,,,,,
+ ltermbox,,,,,
+-cjson,lua-cjson,,,,
+ lua-cmsgpack,,,,,
+-lua_cliargs,,,,,
+ lua-iconv,,,,,
+ lua-lsp,,http://luarocks.org/dev,,,
+ lua-messagepack,,,,,
+ lua-term,,,,,
+ lua-toml,,,,,
+ lua-zlib,,,,,koral
++lua_cliargs,,,3.0-1,,
+ luabitop,,,,,
+-luaevent,,,,,
+ luacheck,,,,,
++luaevent,,,,,
+ luaffi,,http://luarocks.org/dev,,,
+ luaposix,,,,,vyp lblasc
++luasystem,,,,,
+ luazip,,,,,
+ luuid,,,,,
++luv,,,,,
+ markdown,,,,,
++mediator_lua,,http://luarocks.org/manifests/teto,,,
++mpack,,,,,
++nvim-client,,,,,
+ penlight,,,,,
+ rapidjson,,,,,
+ say,,,,,
+ std__debug,std._debug,,,,
+ std_normalize,std.normalize,,,,
+-luv,,,,,
+-luasystem,,,,,
+-mediator_lua,,http://luarocks.org/manifests/teto,,,
+-mpack,,,,,
+-nvim-client,,,,,
+-busted,,http://luarocks.org/manifests/teto,,,
+-luassert,,,,,
+-coxpcall,,https://luarocks.org/manifests/hisham,1.17.0-1,,
