@@ -1,59 +1,46 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] nixos/desktop-managers/xterm: Disable by default
-Date: Fri, 14 Jun 2019 16:04:26 +0000
-Message-ID: <63132.patch.f140dfb16180@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] postgresqlPackages.postgis: 2.5.2 -> 2.5.3
+Date: Fri, 14 Jun 2019 16:04:27 +0000
+Message-ID: <63132.patch.f465a7494354@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/f140dfb161804871048c00f2c51485dd55b50efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/f465a74943549aa1b74329f4eb4e11a042f658ee
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a confusing default for some display managers that will default
-to it even when you have defined another display manager.
 ---
- nixos/doc/manual/release-notes/rl-1909.xml            | 6 ++++++
- nixos/modules/services/x11/desktop-managers/xterm.nix | 3 +--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/postgis.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index a4419f1c8a17..1a23d8f919cb 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -348,6 +348,12 @@
-        What used to be called <literal>emacsPackagesNg</literal> is now simply called <literal>emacsPackages</literal>.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       <option>services.xserver.desktopManager.xterm</option> is now disabled by default.
-+       It was not useful except for debugging purposes and was confusingly set as default in some circumstances.
-+     </para>
-+   </listitem>
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+index 33d050497da5..88090636ff21 100644
+--- a/pkgs/servers/sql/postgresql/ext/postgis.nix
++++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "postgis";
+-  version = "2.5.2";
++  version = "2.5.3";
  
-   </itemizedlist>
-  </section>
-diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
-index ea441fbbe715..93987bd1dfc5 100644
---- a/nixos/modules/services/x11/desktop-managers/xterm.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
-@@ -5,7 +5,6 @@ with lib;
- let
+   outputs = [ "out" "doc" ];
  
-   cfg = config.services.xserver.desktopManager.xterm;
--  xserverEnabled = config.services.xserver.enable;
+   src = fetchurl {
+     url = "https://download.osgeo.org/postgis/source/postgis-${version}.tar.gz";
+-    sha256 = "0pnva72f2w4jcgnl1y7nw5rdly4ipx3hji4c9yc9s0hna1n2ijxn";
++    sha256 = "16jm9v9y25dhfwd4hvhnynj6k3ikjbr3z3dpn8py50gr82fjds3j";
+   };
  
- in
- 
-@@ -14,7 +13,7 @@ in
- 
-     services.xserver.desktopManager.xterm.enable = mkOption {
-       type = types.bool;
--      default = xserverEnabled;
-+      default = false;
-       defaultText = "config.services.xserver.enable";
-       description = "Enable a xterm terminal as a desktop manager.";
-     };
+   buildInputs = [ libxml2 postgresql geos proj gdal json_c protobufc ]
+@@ -68,6 +68,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Geographic Objects for PostgreSQL";
+     homepage = https://postgis.net/;
++    changelog = "https://git.osgeo.org/gitea/postgis/postgis/raw/tag/${version}/NEWS";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.marcweber ];
+     inherit (postgresql.meta) platforms;
