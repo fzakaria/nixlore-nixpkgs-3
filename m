@@ -1,31 +1,15 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nomacs: really use Qt mkDerivation
-Date: Fri, 14 Jun 2019 16:03:52 +0000
-Message-ID: <63132.patch.9334ce105abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Merge pull request #67845 from flokli/redis-module
+Date: Fri, 14 Jun 2019 16:03:53 +0000
+Message-ID: <63132.patch.15f3e4eb814e@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/9334ce105abe3b5fe7e1ace3341e637b97fd1e18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/15f3e4eb814e7701492762326ebcfc8b21543a4d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/nomacs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index fbf595f15376..62fae518b929 100644
---- a/pkgs/applications/graphics/nomacs/default.nix
-+++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -15,7 +15,7 @@
- , quazip
- }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "nomacs";
-   version = "3.12";
- 
+[nixlore: commit 15f3e4eb814e7701492762326ebcfc8b21543a4d is a merge and has no patch of its own.]
