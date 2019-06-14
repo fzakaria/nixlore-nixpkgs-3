@@ -1,44 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] enchant: enable tests
-Date: Fri, 14 Jun 2019 16:05:05 +0000
-Message-ID: <63132.patch.c1069b51ec9b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_enchant:_2.2.4_=E2=86=92_2.2.5?=
+Date: Fri, 14 Jun 2019 16:05:06 +0000
+Message-ID: <63132.patch.eca6a1371f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/c1069b51ec9b6f44b9160e00b1cf81a21cc23bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/eca6a1371f4fd91a70491820f50d42d06a73a8b7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to enable relocatability as per https://github.com/AbiWord/enchant/issues/219 for tests to work.
+https://github.com/AbiWord/enchant/blob/v2.2.5/NEWS#L1-L4
 ---
- pkgs/development/libraries/enchant/2.x.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/enchant/2.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index 3e37480403de..185ab4739796 100644
+index 185ab4739796..92e34145abde 100644
 --- a/pkgs/development/libraries/enchant/2.x.nix
 +++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1p6a3qmrh8bjzds6x7rg9da0ir44gg804jzkf634h39wsa4vdmpm";
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "enchant";
+-  version = "2.2.4";
++  version = "2.2.5";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "1p6a3qmrh8bjzds6x7rg9da0ir44gg804jzkf634h39wsa4vdmpm";
++    sha256 = "0r41qjz3104h5raiwlw5ywwybafbxdjz12j1bnq3kq60jlr6d2pf";
    };
  
--
    nativeBuildInputs = [
-     pkgconfig
-   ];
-@@ -41,7 +40,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = false; # https://github.com/AbiWord/enchant/issues/219
-+  doCheck = true;
-+
-+  configureFlags = [
-+    "--enable-relocatable" # needed for tests
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "Generic spell checking library";
