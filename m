@@ -1,57 +1,166 @@
 From: "Marek Mahut" <marek.mahut@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixosTests.zabbix-proxy: init
-Date: Fri, 14 Jun 2019 15:16:16 +0000
-Message-ID: <63130.patch.d2670945f28f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] zabbix: ecaping homepage and adding myself as a maintainer
+Date: Fri, 14 Jun 2019 15:16:17 +0000
+Message-ID: <63130.patch.1a1c14dba8db@nixpkgs.nixlore.dev>
 In-Reply-To: <63130@nixpkgs.nixlore.dev>
 References: <63130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130/commits/d2670945f28f5e9f74d1dfd4ae253b7a06caf801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130/commits/1a1c14dba8db887447f4a39385b27e81179f10b9
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix    |  1 +
- nixos/tests/zabbix-proxy.nix | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 nixos/tests/zabbix-proxy.nix
+ pkgs/servers/monitoring/zabbix/2.0.nix     | 10 +++++-----
+ pkgs/servers/monitoring/zabbix/2.2.nix     | 12 ++++++------
+ pkgs/servers/monitoring/zabbix/3.4.nix     |  8 ++++----
+ pkgs/servers/monitoring/zabbix/default.nix | 12 ++++++------
+ 4 files changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 912e4f552313..7b3930a800ad 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -262,5 +262,6 @@ in
-   xrdp = handleTest ./xrdp.nix {};
-   xss-lock = handleTest ./xss-lock.nix {};
-   yabar = handleTest ./yabar.nix {};
-+  zabbix-proxy = handleTest ./zabbix-proxy.nix {};
-   zookeeper = handleTest ./zookeeper.nix {};
- }
-diff --git a/nixos/tests/zabbix-proxy.nix b/nixos/tests/zabbix-proxy.nix
-new file mode 100644
-index 000000000000..4a9e3b05a831
---- /dev/null
-+++ b/nixos/tests/zabbix-proxy.nix
-@@ -0,0 +1,20 @@
-+import ./make-test.nix {
-+  name = "zabbix-proxy";
-+
-+  nodes = {
-+    proxy =
-+      { pkgs, ... }:
-+
-+      {
-+        services.zabbixProxy.enable = true;
-+      };
-+  };
-+
-+  testScript = ''
-+    startAll;
-+
-+    $proxy->waitForUnit("zabbix-proxy.service");
-+    $proxy->waitForFile("/run/zabbix/zabbix_proxy.pid");
-+    $proxy->waitUntilSucceeds("curl -L localhost:10051 | grep OK");
-+  '';
-+}
+diff --git a/pkgs/servers/monitoring/zabbix/2.0.nix b/pkgs/servers/monitoring/zabbix/2.0.nix
+index 4328349276e6..2047ef7b5e10 100644
+--- a/pkgs/servers/monitoring/zabbix/2.0.nix
++++ b/pkgs/servers/monitoring/zabbix/2.0.nix
+@@ -65,9 +65,9 @@ in
+     meta = {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = "GPL";
+-      maintainers = [ stdenv.lib.maintainers.eelco ];
++      maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.mmahut ];
+       platforms = stdenv.lib.platforms.linux;
+     };
+   };
+@@ -82,9 +82,9 @@ in
+     meta = with stdenv.lib; {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution (client-side agent)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+@@ -111,7 +111,7 @@ in
+       description = "An enterprise-class open source distributed monitoring solution (client-server proxy)";
+       homepage = https://www.zabbix.com/;
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+diff --git a/pkgs/servers/monitoring/zabbix/2.2.nix b/pkgs/servers/monitoring/zabbix/2.2.nix
+index 60ee93c828ac..0c4c7c9f1015 100644
+--- a/pkgs/servers/monitoring/zabbix/2.2.nix
++++ b/pkgs/servers/monitoring/zabbix/2.2.nix
+@@ -77,9 +77,9 @@ in
+     meta = {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = "GPL";
+-      maintainers = [ stdenv.lib.maintainers.eelco ];
++      maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.mmahut ];
+       platforms = stdenv.lib.platforms.linux;
+     };
+   };
+@@ -94,9 +94,9 @@ in
+     meta = with stdenv.lib; {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution (client-side agent)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+@@ -121,9 +121,9 @@ in
+     meta = with stdenv.lib; {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution (client-server proxy)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+diff --git a/pkgs/servers/monitoring/zabbix/3.4.nix b/pkgs/servers/monitoring/zabbix/3.4.nix
+index 335576f38096..952c46fafb67 100644
+--- a/pkgs/servers/monitoring/zabbix/3.4.nix
++++ b/pkgs/servers/monitoring/zabbix/3.4.nix
+@@ -30,9 +30,9 @@ in
+     meta = with stdenv.lib; {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution (client-side agent)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+@@ -59,9 +59,9 @@ in
+     meta = with stdenv.lib; {
+       inherit branch;
+       description = "An enterprise-class open source distributed monitoring solution (client-server proxy)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+diff --git a/pkgs/servers/monitoring/zabbix/default.nix b/pkgs/servers/monitoring/zabbix/default.nix
+index beb4283d9e9a..289111e84186 100644
+--- a/pkgs/servers/monitoring/zabbix/default.nix
++++ b/pkgs/servers/monitoring/zabbix/default.nix
+@@ -49,9 +49,9 @@ in
+ 
+     meta = {
+       description = "An enterprise-class open source distributed monitoring solution";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = "GPL";
+-      maintainers = [ stdenv.lib.maintainers.eelco ];
++      maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.mmahut ];
+       platforms = stdenv.lib.platforms.linux;
+     };
+   };
+@@ -65,9 +65,9 @@ in
+ 
+     meta = with stdenv.lib; {
+       description = "An enterprise-class open source distributed monitoring solution (client-side agent)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
+@@ -91,9 +91,9 @@ in
+ 
+     meta = with stdenv.lib; {
+       description = "An enterprise-class open source distributed monitoring solution (client-server proxy)";
+-      homepage = https://www.zabbix.com/;
++      homepage = "https://www.zabbix.com/";
+       license = licenses.gpl2;
+-      maintainers = [ maintainers.eelco ];
++      maintainers = [ maintainers.eelco maintainers.mmahut ];
+       platforms = platforms.linux;
+     };
+   };
