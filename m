@@ -1,27 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pierreis" <pierreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deprecate types.loaOf
-Date: Fri, 14 Jun 2019 00:55:35 +0000
-Message-ID: <63103.rc293628003@nixpkgs.nixlore.dev>
-In-Reply-To: <63103.rc293624890@nixpkgs.nixlore.dev>
-References: <63103@nixpkgs.nixlore.dev> <63103.rc293624890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] habitat: 0.32.2 -> 0.82.0
+Date: Fri, 14 Jun 2019 01:02:23 +0000
+Message-ID: <63105.rc293629024@nixpkgs.nixlore.dev>
+In-Reply-To: <63105.patch.0765e308b3ae@nixpkgs.nixlore.dev>
+References: <63105@nixpkgs.nixlore.dev> <63105.patch.0765e308b3ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#discussion_r293628003
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63105#discussion_r293629024
+X-GitHub-Login: pierreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/exim.nix b/nixos/modules/services/mail/exim.nix
-> @@ -87,15 +87,13 @@ in
-> [...]
->        description = "Exim mail transfer agent user";
->        uid = config.ids.uids.exim;
->        group = cfg.group;
->      };
->  
-> -    users.groups = singleton {
-> -      name = cfg.group;
-> +    users.groups.${cfg.group} = singleton {
+> diff --git a/pkgs/applications/networking/cluster/habitat/default.nix b/pkgs/applications/networking/cluster/habitat/default.nix
+> @@ -33,8 +31,7 @@ buildRustPackage rec {
+>      description = "An application automation framework";
+>      homepage = https://www.habitat.sh;
+>      license = licenses.asl20;
+> -    maintainers = [ maintainers.rushmorem ];
+> -    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+> -    broken = true; # mark temporary as broken due git dependencies
+> +    maintainers = [ maintainers.boj maintainers.rushmorem ];
+> +    platforms = [ "x86_64-linux" ];
 
-Thank you, fixed.
+Why removing darwin support?
+I just successfully build the updated package on MacOS with a minor change.
+
+```suggestion
+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+```
