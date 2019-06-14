@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel.nix: boot.vesa implies nomodeset
-Date: Fri, 14 Jun 2019 09:17:32 +0000
-Message-ID: <63090.c502035957@nixpkgs.nixlore.dev>
-In-Reply-To: <63090@nixpkgs.nixlore.dev>
-References: <63090@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-fresh: doesn't build on unstable
+Date: Fri, 14 Jun 2019 09:25:06 +0000
+Message-ID: <63110.c502038544@nixpkgs.nixlore.dev>
+In-Reply-To: <63110@nixpkgs.nixlore.dev>
+References: <63110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63090#issuecomment-502035957
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63110#issuecomment-502038544
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c You made this configurable 10 years ago, any opinion on this? :)
+>  I guess there are various standard ways to get this back into the include path
+
+I'd recommend the `pkg-config` command.
