@@ -1,35 +1,43 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] emacs-packages.tramp: 2.3.0 -> 2.4.2
-Date: Fri, 14 Jun 2019 16:04:07 +0000
-Message-ID: <63132.patch.704e8c50235b@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] emacs-packages: Drop remnants of manually created packages
+Date: Fri, 14 Jun 2019 16:04:08 +0000
+Message-ID: <63132.patch.80bda4933272@nixpkgs.nixlore.dev>
 In-Reply-To: <63132@nixpkgs.nixlore.dev>
 References: <63132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/704e8c50235be34c2a761d48de42254b9764b00a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63132/commits/80bda4933272f7e244dc9702f39d18433988cdd0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/emacs-modes/tramp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/emacs-modes/manual-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/tramp/default.nix b/pkgs/applications/editors/emacs-modes/tramp/default.nix
-index b0cfe9979081..3b746c293d88 100644
---- a/pkgs/applications/editors/emacs-modes/tramp/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/tramp/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, emacs, texinfo }:
+diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+index eec786a3626b..582a8b5e71b3 100644
+--- a/pkgs/applications/editors/emacs-modes/manual-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+@@ -130,8 +130,6 @@
  
- stdenv.mkDerivation rec {
--  name = "tramp-2.3.0";
-+  name = "tramp-2.4.2";
-   src = fetchurl {
-     url = "mirror://gnu/tramp/${name}.tar.gz";
--    sha256 = "1srwm24lwyf00w1661wbx03xg6j943dk05jhwnwdjf99m82cqbgi";
-+    sha256 = "082nwvi99y0bvpl1yhn4yjc8a613jh1pdck253lxn062lkcxxw61";
+   railgun = callPackage ./railgun { };
+ 
+-  gn = callPackage ./gn { };
+-
+   structured-haskell-mode = self.shm;
+ 
+   thingatpt-plus = callPackage ./thingatpt-plus { };
+@@ -145,11 +143,9 @@
+   # From old emacsPackages (pre emacsPackagesNg)
+   cedet = callPackage ./cedet { };
+   cedille = callPackage ./cedille { cedille = pkgs.cedille; };
+-  coffee = callPackage ./coffee { };
+   colorThemeSolarized = callPackage ./color-theme-solarized {
+     colorTheme = self.color-theme;
    };
-   buildInputs = [ emacs texinfo ];
-   meta = {
+-  emacsClangCompleteAsync = callPackage ./emacs-clang-complete-async { };
+   emacsSessionManagement = callPackage ./session-management-for-emacs { };
+   hsc3-mode = callPackage ./hsc3 { };
+   hol_light_mode = callPackage ./hol_light { };
