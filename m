@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: Fix build with MariaDB
-Date: Fri, 14 Jun 2019 14:54:27 +0000
-Message-ID: <62888.c502140576@nixpkgs.nixlore.dev>
-In-Reply-To: <62888@nixpkgs.nixlore.dev>
-References: <62888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 20190115 -> 20190601
+Date: Fri, 14 Jun 2019 15:20:50 +0000
+Message-ID: <63001.merged.1560525650@nixpkgs.nixlore.dev>
+In-Reply-To: <63001@nixpkgs.nixlore.dev>
+References: <63001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62888#issuecomment-502140576
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63001
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin: Since you updated MariaDB, could you maybe take a look at this?
+Merged into master as 61508b5d92d71a9e397f27684fd02712c31df32a.
