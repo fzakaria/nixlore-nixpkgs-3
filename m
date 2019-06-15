@@ -1,15 +1,21 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enable grub debug output by default
-Date: Sat, 15 Jun 2019 16:03:03 +0000
-Message-ID: <62905.c502378389@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jun 2019 16:11:09 +0000
+Message-ID: <62905.c502379042@nixpkgs.nixlore.dev>
 In-Reply-To: <62905@nixpkgs.nixlore.dev>
 References: <62905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62905#issuecomment-502378389
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62905#issuecomment-502379042
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My rationale is that it's usually harder to enable boot debug stuff when your system is failing to boot - but if you've explicitly chosen boot eye candy/hiding information over boot output, sure why not I guess. The ideal case would be if the eye candy can fall back to showing the failure information on failure.
+>Should we hide the nixos stage1/etc output as well then?
+
+sure (https://github.com/NixOS/nixpkgs/issues/32556)
+
+>The ideal case would be if the eye candy can fall back to showing the failure information on failure.
+
+yes, it would be useful when the system fails to boot. but on NixOS you can just start with previous configuration, so less important than with other distros.
