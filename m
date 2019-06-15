@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sagemath8.6 inotebook cannot load jmol
-Date: Sat, 15 Jun 2019 12:02:41 +0000
-Message-ID: <62736.c502360870@nixpkgs.nixlore.dev>
-In-Reply-To: <62736@nixpkgs.nixlore.dev>
-References: <62736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbatticon: 1.6.8 -> 1.6.9
+Date: Sat, 15 Jun 2019 12:23:22 +0000
+Message-ID: <62994.merged.1560601402@nixpkgs.nixlore.dev>
+In-Reply-To: <62994@nixpkgs.nixlore.dev>
+References: <62994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62736#issuecomment-502360870
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62994
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the legacy sage notebook has some [special handling](https://github.com/sagemath/sagenb/search?q=jmol&unscoped_q=jmol) for jmol, which probably needs patching (probably tries to run a java applet in the browser? I have no experience with such things).
-
-However since that [notebook is deprecated](https://trac.sagemath.org/ticket/25837) and [jmol is out of favor too](https://trac.sagemath.org/ticket/22408), I'm not willing to invest much time into fixing this. I'll support you if you try to fix it yourself, but I suggest you try using the ipython notebook and threejs instead.
+Merged into master as ab4991ff5a889ea9056f13451aa8998de5ff72d2.
