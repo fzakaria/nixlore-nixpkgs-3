@@ -1,27 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: handle circular test dependencies
-Date: Sat, 15 Jun 2019 17:21:35 +0000
-Message-ID: <63168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.7.0 -> 60.7.1 [High security fixes]
+Date: Sat, 15 Jun 2019 17:45:54 +0000
+Message-ID: <63131.r250201398@nixpkgs.nixlore.dev>
+In-Reply-To: <63131@nixpkgs.nixlore.dev>
+References: <63131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63168
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63131#pullrequestreview-250201398
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-It's not uncommon for test tools to depend on each other in each others `checkInputs`. 
+Both run fine for me.
 
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63168
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
