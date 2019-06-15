@@ -1,15 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] phpfpm: do not run anything as root
-Date: Sat, 15 Jun 2019 14:01:02 +0000
-Message-ID: <63156.c502369421@nixpkgs.nixlore.dev>
-In-Reply-To: <63156@nixpkgs.nixlore.dev>
-References: <63156@nixpkgs.nixlore.dev>
+Subject: bitwarden-cli 1.7.4: build failed
+Date: Sat, 15 Jun 2019 14:12:17 +0000
+Message-ID: <63158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63156#issuecomment-502369421
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63158
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin there are many modules using `phpfpm` I suggest a checklist might be worth making.
+## Issue description
+
+bitwarden-cli 1.7.4 don't build on unstable
+
+### Steps to reproduce
+
+nix-env -iA nixos.bitwarden-cli
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.50, NixOS, 19.09pre182743.7815c86c104 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(kjuvi): `""`
+ - channels(root): `"nixos-19.09pre182743.7815c86c104"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63158
