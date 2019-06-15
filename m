@@ -1,36 +1,89 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] python: psutil: 5.6.2 -> 5.6.3
-Date: Sat, 15 Jun 2019 18:13:07 +0000
-Message-ID: <63169.patch.b43717c369e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] pythonPackages.azure-cli-telemetry: init at 1.0.2
+Date: Sat, 15 Jun 2019 18:13:08 +0000
+Message-ID: <63169.patch.39dbbf742a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <63169@nixpkgs.nixlore.dev>
 References: <63169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63169/commits/b43717c369e8ae56ddb140604876d43df529af2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63169/commits/39dbbf742a6ad02646d182f6f0c5ddc9e9460dad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-cli-telemetry/default.nix           | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-cli-telemetry/default.nix
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index 9c2273d9bc8d..37c19f5c14bd 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/azure-cli-telemetry/default.nix b/pkgs/development/python-modules/azure-cli-telemetry/default.nix
+new file mode 100644
+index 000000000000..73873076bda5
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-cli-telemetry/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, python
++, applicationinsights
++, portalocker
++}:
++
++buildPythonPackage rec {
++  pname = "azure-cli-telemetry";
++  version = "1.0.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "14wmxdsrrlnixaj52q37rrvp9wg5b54gf5wn2z1vq68kxpg1s560";
++  };
++
++  propagatedBuildInputs = [
++    applicationinsights
++    portalocker
++  ];
++
++  # tests are not published to pypi
++  doCheck = false;
++
++  # Remove overly restrictive version contraints and obsolete namespace setup
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "applicationinsights>=0.11.1,<0.11.8" "applicationinsights" \
++      --replace "portalocker==1.2.1" "portalocker"
++    substituteInPlace setup.cfg \
++      --replace "azure-namespace-package = azure-cli-nspkg" ""
++  '';
++
++  # Prevent these __init__'s from violating PEP420, only needed for python2
++  postInstall = lib.optionalString isPy3k ''
++    rm $out/${python.sitePackages}/azure/__init__.py \
++       $out/${python.sitePackages}/azure/cli/__init__.py
++  '';
++
++  meta = with lib; {
++    homepage = https://github.com/Azure/azure-cli;
++    description = "Next generation multi-platform command line experience for Azure";
++    platforms = platforms.all;
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 114b926b89e7..16f6de2a973c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -250,6 +250,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.6.2";
-+  version = "5.6.3";
+   azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1v95vb5385qscfdvphv8l2w22bmir3d7yhpi02n58v3mlqy1r3l2";
-+    sha256 = "863a85c1c0a5103a12c05a35e59d336e1d665747e531256e061213e2e90f63f3";
-   };
++  azure-cli-telemetry = callPackage ../development/python-modules/azure-cli-telemetry { };
++
+   azure-common = callPackage ../development/python-modules/azure-common { };
  
-   # No tests in archive
+   azure-cosmos = callPackage ../development/python-modules/azure-cosmos { };
