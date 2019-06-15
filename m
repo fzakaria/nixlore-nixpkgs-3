@@ -1,94 +1,50 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/selfoss: fix work with phpfpm-rootless mode
-Date: Sat, 15 Jun 2019 12:47:11 +0000
-Message-ID: <63156.patch.6290bf906773@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/tt-rss: fix work with phpfpm-rootless mode
+Date: Sat, 15 Jun 2019 12:47:12 +0000
+Message-ID: <63156.patch.6093c04b67a8@nixpkgs.nixlore.dev>
 In-Reply-To: <63156@nixpkgs.nixlore.dev>
 References: <63156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63156/commits/6290bf906773f3e45df27c4ffe0f199e1cd7798a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63156/commits/6093c04b67a82d4de611a139f9f7d6c7ec1dd7e8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/selfoss.nix | 45 ++++++++++++---------
- 1 file changed, 26 insertions(+), 19 deletions(-)
+ nixos/modules/services/web-apps/tt-rss.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
-index cd0f743a5fb8..6c5942d1e17d 100644
---- a/nixos/modules/services/web-apps/selfoss.nix
-+++ b/nixos/modules/services/web-apps/selfoss.nix
-@@ -3,9 +3,9 @@ with lib;
- let
-   cfg = config.services.selfoss;
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index 08297c7275a4..6afb193bb37e 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -513,12 +513,14 @@ let
  
--  poolName = "selfoss_pool";
--  phpfpmSocketName = "/run/phpfpm/${poolName}.sock";
--
-+  poolName = "selfoss";
-+  phpfpmSocketName = "/run/phpfpm-${poolName}/${poolName}.sock";
-+  group = "${cfg.user}";
-   dataDir = "/var/lib/selfoss";
- 
-   selfoss-config =
-@@ -116,21 +116,25 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    services.phpfpm.poolConfigs = mkIf (cfg.pool == "${poolName}") {
--      "${poolName}" = ''
--        listen = "${phpfpmSocketName}";
--        listen.owner = nginx
--        listen.group = nginx
--        listen.mode = 0600
--        user = nginx
--        pm = dynamic
--        pm.max_children = 75
--        pm.start_servers = 10
--        pm.min_spare_servers = 5
--        pm.max_spare_servers = 20
--        pm.max_requests = 500
--        catch_workers_output = 1
--      '';
-+    services.phpfpm.pools = mkIf (cfg.pool == "${poolName}") {
-+      "${poolName}" = {
+     services.phpfpm.pools = mkIf (cfg.pool == "${poolName}") {
+       "${poolName}" = {
+-        listen = "/var/run/phpfpm/${poolName}.sock";
 +        socketName = "${poolName}";
 +        phpPackage = pkgs.php;
-+        user = "${cfg.user}";
-+        group = "${group}";
-+        extraConfig = ''
++        user = "${config.services.nginx.user}";
++        group = "${config.services.nginx.group}";
+         extraConfig = ''
+-          listen.owner = nginx
+-          listen.group = nginx
 +          listen.owner = ${config.services.nginx.user}
 +          listen.group = ${config.services.nginx.group}
-+          listen.mode = 0600
-+          pm = dynamic
-+          pm.max_children = 75
-+          pm.start_servers = 10
-+          pm.min_spare_servers = 5
-+          pm.max_spare_servers = 20
-+          pm.max_requests = 500
-+          catch_workers_output = 1
-+        '';
-+      };
-     };
- 
-     systemd.services.selfoss-config = {
-@@ -145,7 +149,7 @@ in
-         # Create the files
-         cp -r "${pkgs.selfoss}/"* "${dataDir}"
-         ln -sf "${selfoss-config}" "${dataDir}/config.ini"
--        chown -R "${cfg.user}" "${dataDir}"
-+        chown -R "${cfg.user}":"${group}" "${dataDir}"
-         chmod -R 755 "${dataDir}"
-       '';
-       wantedBy = [ "multi-user.target" ];
-@@ -162,5 +166,8 @@ in
- 
-     };
- 
-+    users.users.nginx = {
-+      extraGroups = [ "${group}" ];
-+     };
-   };
- }
+           listen.mode = 0600
+-          user = ${cfg.user}
+           pm = dynamic
+           pm.max_children = 75
+           pm.start_servers = 10
+@@ -544,7 +546,7 @@ let
+           locations."~ \.php$" = {
+             extraConfig = ''
+               fastcgi_split_path_info ^(.+\.php)(/.+)$;
+-              fastcgi_pass unix:${config.services.phpfpm.pools.${cfg.pool}.listen};
++              fastcgi_pass unix:/run/phpfpm-${poolName}/${poolName}.sock;
+               fastcgi_index index.php;
+             '';
+           };
