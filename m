@@ -1,15 +1,18 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] metasploit: 4.16.1 -> 5.0.1
-Date: Wed, 12 Jun 2019 04:16:20 +0000
-Message-ID: <54405.c501114072@nixpkgs.nixlore.dev>
-In-Reply-To: <54405@nixpkgs.nixlore.dev>
-References: <54405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.overcommit: init at 0.46.0
+Date: Sat, 15 Jun 2019 10:25:51 +0000
+Message-ID: <54263.c502354746@nixpkgs.nixlore.dev>
+In-Reply-To: <54263@nixpkgs.nixlore.dev>
+References: <54263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54405#issuecomment-501114072
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54263#issuecomment-502354746
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This request isn't going anywhere, I do not have the knowledge to debug the build system, and this version is outdated anyhow.
+> @alyssais Are you still interested in giving your input? Otherwise I will close this PR because I am unable to fix this.
+
+I am, yes, but I have a lot going on at the moment, so will likely be at
+least a couple of weeks before I can get to it.
