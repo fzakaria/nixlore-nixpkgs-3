@@ -1,27 +1,27 @@
-From: "dckc" <dckc@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/idris: Fix install instructions
-Date: Sat, 15 Jun 2019 15:23:59 +0000
-Message-ID: <63163.rc294050728@nixpkgs.nixlore.dev>
-In-Reply-To: <63163.patch.eda8c3679564@nixpkgs.nixlore.dev>
-References: <63163@nixpkgs.nixlore.dev> <63163.patch.eda8c3679564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grsync: init at 1.2.6
+Date: Sat, 15 Jun 2019 15:24:59 +0000
+Message-ID: <63164.rc294050756@nixpkgs.nixlore.dev>
+In-Reply-To: <63164.patch.5672a51a805c@nixpkgs.nixlore.dev>
+References: <63164@nixpkgs.nixlore.dev> <63164.patch.5672a51a805c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63163#discussion_r294050728
-X-GitHub-Login: dckc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63164#discussion_r294050756
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/idris.section.md b/doc/languages-frameworks/idris.section.md
-> @@ -11,10 +11,21 @@ $ # On non-NixOS
+> diff --git a/pkgs/applications/misc/grsync/default.nix b/pkgs/applications/misc/grsync/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
 > +
-> +And then:
-> +
-> +```
-> +$ # On NixOS
-> +$ nix-env -iA nixos.idris
-> +$ # On non-NixOS
-> +$ nix-env -iA nixpkgs.idris
+> +  buildInputs = [
+> +    dee
+> +    gtk2
+> +    intltool
+> +    libdbusmenu-gtk2
+> +    libunity
+> +    pkg-config
 
-should this use `my-idris`? as in `nix-env -iA nixpkgs.my-idris`?
+pkg-config and possibly intltool should be nativeBuildInputs (executed during build not at runtime)
