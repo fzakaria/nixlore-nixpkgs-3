@@ -1,27 +1,33 @@
-From: "o1lo01ol1o" <o1lo01ol1o@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Updated proj to 6.1.0
-Date: Sat, 15 Jun 2019 02:44:59 +0000
-Message-ID: <63134.rc294032164@nixpkgs.nixlore.dev>
-In-Reply-To: <63134.rc293940989@nixpkgs.nixlore.dev>
-References: <63134@nixpkgs.nixlore.dev> <63134.rc293940989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timescaledb: disable telemetry
+Date: Sat, 15 Jun 2019 02:47:44 +0000
+Message-ID: <63144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63134#discussion_r294032164
-X-GitHub-Login: o1lo01ol1o
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63144
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12644,8 +12644,12 @@ in
-> [...]
->    prison = callPackage ../development/libraries/prison { };
-> +  
-> +  proj = proj_6_1_0;
->  
-> -  proj = callPackage ../development/libraries/proj { };
-> +  proj_6_1_0 = callPackage ../development/libraries/proj { };
-> +
-> +  proj_5_2_0 = callPackage ../development/libraries/proj/5.2.0.nix { };
+###### Motivation for this change
 
-@vbgl done.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63144
+base-commit: 8c14a6f641b7f3baa57e55e784a0d8626325446b
