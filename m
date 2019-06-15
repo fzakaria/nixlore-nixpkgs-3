@@ -1,35 +1,46 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv: 4.0.1 -> 4.1.0
-Date: Sat, 15 Jun 2019 14:21:33 +0000
-Message-ID: <63160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv: 4.0.1 -> 4.1.0
+Date: Sat, 15 Jun 2019 14:21:34 +0000
+Message-ID: <63160.patch.baf54b6b8be3@nixpkgs.nixlore.dev>
+In-Reply-To: <63160@nixpkgs.nixlore.dev>
+References: <63160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63160/commits/baf54b6b8be3593472ee38a8afc829afc582d3c9
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/opencv/opencv/wiki/ChangeLog#version410
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencv/4.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63160
-base-commit: 61ced729754788bf655f736ead5e331c6e6874f1
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index a21cd6d079bf..b4ad2bcb8679 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -35,20 +35,20 @@
+ }:
+ 
+ let
+-  version = "4.0.1";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "opencv";
+     repo   = "opencv";
+     rev    = version;
+-    sha256 = "1f0n2a57sn47w55vaxlwhr3g6xgchvr3gxicxbkyzai3pvj55k48";
++    sha256 = "0m1f51m11iz4vxfrmnhawksd669ld247rlfdq5fhkvfk3r7aidw6";
+   };
+ 
+   contribSrc = fetchFromGitHub {
+     owner  = "opencv";
+     repo   = "opencv_contrib";
+     rev    = version;
+-    sha256 = "0svw8f6nvnzmrc0baj6priq4hbijla4kl6gzy8yif1jfvcwb1syy";
++    sha256 = "1phmmba96m5znjf3wxwhxavgzgp3bs5qqsjk9ay1i63rdacz4vlf";
+   };
+ 
+   # Contrib must be built in order to enable Tesseract support:
