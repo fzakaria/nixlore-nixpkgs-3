@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbatticon: 1.6.8 -> 1.6.9
-Date: Sat, 15 Jun 2019 12:23:22 +0000
-Message-ID: <62994.merged.1560601402@nixpkgs.nixlore.dev>
-In-Reply-To: <62994@nixpkgs.nixlore.dev>
-References: <62994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: init at 0.1.35
+Date: Sat, 15 Jun 2019 12:38:19 +0000
+Message-ID: <63041.c502363464@nixpkgs.nixlore.dev>
+In-Reply-To: <63041@nixpkgs.nixlore.dev>
+References: <63041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62994
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63041#issuecomment-502363464
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab4991ff5a889ea9056f13451aa8998de5ff72d2.
+@JohnAZoidberg
+Yes, I have tried to use `eksctl` to create a `AWS EKS` cluster and delete the created `AWS EKS` cluster after that. 
+`eksctl` works as expected.
+
+BTW, could you invoke `@GrahamcOfBorg build eksctl`, if possible?
+Thank you!
