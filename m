@@ -1,17 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aarch64: misc. graphical boot fixes
-Date: Sat, 15 Jun 2019 18:57:07 +0000
-Message-ID: <63147.c502391109@nixpkgs.nixlore.dev>
-In-Reply-To: <63147@nixpkgs.nixlore.dev>
-References: <63147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reviewdog: init at 0.9.12
+Date: Sat, 15 Jun 2019 18:58:13 +0000
+Message-ID: <63148.r250203554@nixpkgs.nixlore.dev>
+In-Reply-To: <63148@nixpkgs.nixlore.dev>
+References: <63148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63147#issuecomment-502391109
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63148#pullrequestreview-250203554
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> *Why is it only Raspberry Pi and Allwinner?*
+Approved.
 
-I don't really have anything else I know how to do this on, yet.
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
