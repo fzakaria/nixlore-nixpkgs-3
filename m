@@ -1,27 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] zabbix: adding zabbix proxy support
-Date: Sat, 15 Jun 2019 11:59:22 +0000
-Message-ID: <63130.rc294044860@nixpkgs.nixlore.dev>
-In-Reply-To: <63130.rc294028375@nixpkgs.nixlore.dev>
-References: <63130@nixpkgs.nixlore.dev> <63130.rc294028375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: 0.8.0 -> 0.8.1
+Date: Sat, 15 Jun 2019 12:03:16 +0000
+Message-ID: <63154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130#discussion_r294044860
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63154
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/zabbix-proxy.nix b/nixos/modules/services/monitoring/zabbix-proxy.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +
-> +    users.users = singleton
-> +      { name = "zabbix";
-> +        uid = config.ids.uids.zabbix;
-> +        description = "Zabbix daemon user";
-> +      };
-> +
-> +    systemd.services."zabbix-proxy" =
+###### Motivation for this change
 
-I mentioned `services.postgresql.ensureDatabases` and `services.postgresql.ensureUsers` in another comment as they can be used to provision a database. Specifically take a look at https://github.com/NixOS/nixpkgs/pull/61923/commits/615f8b8982b26bbb1a3e202be020d27a9f205c62 post to see how I replaced usage of `sudo` to provision a `postgresql` database.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63154
+base-commit: b2405bfcb35bf20c904dbc66a7391a36e1b54c43
