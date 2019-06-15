@@ -1,15 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge staging-next into staging
-Date: Sat, 15 Jun 2019 08:50:42 +0000
-Message-ID: <63149.patch.31f22a5bb30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.cython: 0.29.7 -> 0.29.9
+Date: Sat, 15 Jun 2019 08:50:43 +0000
+Message-ID: <63149.patch.9a76582fcc4b@nixpkgs.nixlore.dev>
 In-Reply-To: <63149@nixpkgs.nixlore.dev>
 References: <63149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63149/commits/31f22a5bb30bc5885123225e14ea968384c9139b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63149/commits/9a76582fcc4bfad2af1f830cfee5029c0e8feb8b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 31f22a5bb30bc5885123225e14ea968384c9139b is a merge and has no patch of its own.]
+https://github.com/cython/cython/releases/tag/0.29.9
+https://github.com/cython/cython/releases/tag/0.29.8
+---
+ pkgs/development/python-modules/Cython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index 277a3b047d1c..b44f2a67f51b 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -26,11 +26,11 @@ let
+ 
+ in buildPythonPackage rec {
+   pname = "Cython";
+-  version = "0.29.7";
++  version = "0.29.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "55d081162191b7c11c7bfcb7c68e913827dfd5de6ecdbab1b99dab190586c1e8";
++    sha256 = "05gjdnhrsgprrp8n5mbvc96i4vnfgn1vjgqafqy3z7yj0qy073mq";
+   };
+ 
+   nativeBuildInputs = [
