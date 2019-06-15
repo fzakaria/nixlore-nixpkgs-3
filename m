@@ -1,16 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable grub debug output by default
-Date: Sat, 15 Jun 2019 16:38:39 +0000
-Message-ID: <62905.c502381148@nixpkgs.nixlore.dev>
-In-Reply-To: <62905@nixpkgs.nixlore.dev>
-References: <62905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
+Date: Sat, 15 Jun 2019 16:43:35 +0000
+Message-ID: <62718.c502381517@nixpkgs.nixlore.dev>
+In-Reply-To: <62718@nixpkgs.nixlore.dev>
+References: <62718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62905#issuecomment-502381148
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#issuecomment-502381517
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I haven't actually had a chance to test this functionality, which would be important in this going forward in any case. 
-Edit: To clarify, though i think samueldr will comment shortly: at the least I just want something more than getting dumped in a grub rescue prompt and "lol fix me bro."
+mathcomp-analysis does not build with Coq 8.7.
