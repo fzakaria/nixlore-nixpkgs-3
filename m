@@ -1,33 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: 0.8.0 -> 0.8.1
-Date: Sat, 15 Jun 2019 12:03:16 +0000
-Message-ID: <63154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: 0.8.0 -> 0.8.1
+Date: Sat, 15 Jun 2019 12:03:17 +0000
+Message-ID: <63154.patch.626e86a6dca4@nixpkgs.nixlore.dev>
+In-Reply-To: <63154@nixpkgs.nixlore.dev>
+References: <63154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63154/commits/626e86a6dca4d5e66a13252d91164a501a087ca3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63154
-base-commit: b2405bfcb35bf20c904dbc66a7391a36e1b54c43
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index b422fe2c3222..62b347ee7354 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -159,9 +159,9 @@ in {
+     # incompatibleKernelVersion = "4.20";
+ 
+     # this package should point to the latest release.
+-    version = "0.8.0";
++    version = "0.8.1";
+ 
+-    sha256 = "1lqb9q2im5bbm4l8kfb31cb6rvy37h5ni6rnqlki127ynilymkj8";
++    sha256 = "0wlbziijx08a9bmbyq4gfz4by9l5jrx44g18i99qnfm78k2q8a84";
+ 
+     extraPatches = [
+       ./build-fixes-unstable.patch
+@@ -174,9 +174,9 @@ in {
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+     # This is now "stable". Move to zfsStable after it's tested more.
+-    version = "0.8.0";
++    version = "0.8.1";
+ 
+-    sha256 = "1lqb9q2im5bbm4l8kfb31cb6rvy37h5ni6rnqlki127ynilymkj8";
++    sha256 = "0wlbziijx08a9bmbyq4gfz4by9l5jrx44g18i99qnfm78k2q8a84";
+     isUnstable = true;
+ 
+     extraPatches = [
