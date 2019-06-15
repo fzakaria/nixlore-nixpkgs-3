@@ -1,16 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: init at 0.1.35
-Date: Sat, 15 Jun 2019 08:59:00 +0000
-Message-ID: <63041.c502348479@nixpkgs.nixlore.dev>
-In-Reply-To: <63041@nixpkgs.nixlore.dev>
-References: <63041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 0.8.0 -> 0.8.1
+Date: Sat, 15 Jun 2019 08:59:13 +0000
+Message-ID: <62924.merged.1560589153@nixpkgs.nixlore.dev>
+In-Reply-To: <62924@nixpkgs.nixlore.dev>
+References: <62924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63041#issuecomment-502348479
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62924
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg Thanks for the review.
-@marsam Could we merge this PR? Thank you!
+Merged into master as dae3e46e16ba3ab3207aa6ea917e228c0e6d5a11.
