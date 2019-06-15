@@ -1,94 +1,57 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] pythonPackages.knack: init at 0.6.2
-Date: Sat, 15 Jun 2019 18:13:09 +0000
-Message-ID: <63169.patch.e8b88b2a618b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] pythonPackages.antlr4-python2-runtime: init at 4.7.2
+Date: Sat, 15 Jun 2019 18:13:10 +0000
+Message-ID: <63169.patch.5b40be29c0f1@nixpkgs.nixlore.dev>
 In-Reply-To: <63169@nixpkgs.nixlore.dev>
 References: <63169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63169/commits/e8b88b2a618b37a7c5f343f3f64dc806cd1c9e63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63169/commits/5b40be29c0f12139b6df735e580c4b66a6dec049
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/knack/default.nix          | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/knack/default.nix
+ .../antlr4-python2-runtime/default.nix         | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/antlr4-python2-runtime/default.nix
 
-diff --git a/pkgs/development/python-modules/knack/default.nix b/pkgs/development/python-modules/knack/default.nix
+diff --git a/pkgs/development/python-modules/antlr4-python2-runtime/default.nix b/pkgs/development/python-modules/antlr4-python2-runtime/default.nix
 new file mode 100644
-index 000000000000..f8427cd7d177
+index 000000000000..b343be1d7bbf
 --- /dev/null
-+++ b/pkgs/development/python-modules/knack/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, lib
-+, buildPythonPackage
-+, fetchPypi
-+, argcomplete
-+, colorama
-+, jmespath
-+, knack
-+, pygments
-+, pyyaml
-+, six
-+, tabulate
-+, mock
-+, vcrpy
-+, pytest
-+}:
++++ b/pkgs/development/python-modules/antlr4-python2-runtime/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
 +
 +buildPythonPackage rec {
-+  pname = "knack";
-+  version = "0.6.2";
++  pname = "antlr4-python2-runtime";
++  version = "4.7.2";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1kxxj9m2mvva9rz11m6pgdg0mi712d28faj4633rl23qa53sh7i8";
++    sha256 = "04ljic5wnqpizln8q3c78pqrckz6q5nb433if00j1mlyv2yja22q";
 +  };
 +
-+  propagatedBuildInputs = [
-+    argcomplete
-+    colorama
-+    jmespath
-+    pygments
-+    pyyaml
-+    six
-+    tabulate
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    vcrpy
-+    pytest
-+  ];
-+
-+  # tries to make a '/homeless-shelter' dir
-+  checkPhase = ''
-+    pytest -k 'not test_cli_exapp1'
-+  '';
-+
-+  meta = with lib; {
-+    homepage = https://github.com/microsoft/knack;
-+    description = "A Command-Line Interface framework";
-+    platforms = platforms.all;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
++  meta = {
++    description = "Runtime for ANTLR";
++    homepage = "https://www.antlr.org/";
++    license = stdenv.lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16f6de2a973c..9b70898d78ac 100644
+index 9b70898d78ac..fbcaed5d8992 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3160,6 +3160,8 @@ in {
+@@ -1092,6 +1092,8 @@ in {
  
-   kitchen = callPackage ../development/python-modules/kitchen { };
+   amqplib = callPackage ../development/python-modules/amqplib {};
  
-+  knack = callPackage ../development/python-modules/knack { };
++  antlr4-python2-runtime = callPackage ../development/python-modules/antlr4-python2-runtime {};
 +
-   kubernetes = callPackage ../development/python-modules/kubernetes { };
+   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {};
  
-   pylast = callPackage ../development/python-modules/pylast { };
+   apipkg = callPackage ../development/python-modules/apipkg {};
