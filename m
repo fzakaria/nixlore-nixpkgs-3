@@ -1,33 +1,72 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libxml2 and libxslt: build against python3 by default
-Date: Sat, 15 Jun 2019 18:46:00 +0000
-Message-ID: <63174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libxml2: use python3 for build and as default for bindings
+Date: Sat, 15 Jun 2019 18:46:01 +0000
+Message-ID: <63174.patch.e685b239e58d@nixpkgs.nixlore.dev>
+In-Reply-To: <63174@nixpkgs.nixlore.dev>
+References: <63174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63174/commits/e685b239e58dfe0056b506583476735dcbff1cdf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changing the default may cause breakage, however, users should have
+already switched to `pythonPackages.libxml2` long ago.
 ---
+ pkgs/development/libraries/libxml2/default.nix | 7 ++-----
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ pkgs/top-level/python-packages.nix             | 2 +-
+ 3 files changed, 6 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63174
-base-commit: 58d9dab886cb8b2cd590b055942c660f21ee8999
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 04954f3e1f5f..2d2fb89d5952 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,15 +1,12 @@
+ { stdenv, lib, fetchurl
+-, zlib, xz, python2, ncurses, findXMLCatalogs
++, zlib, xz, python, ncurses, findXMLCatalogs
+ , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+ , enableShared ? stdenv.hostPlatform.libc != "msvcrt"
+ , enableStatic ? !enableShared,
+ }:
+ 
+-let
+-  python = python2;
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "libxml2";
+   version = "2.9.9";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2a80fdc0b64..cc35ae589c69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12723,7 +12723,9 @@ in
+ 
+   libxmi = callPackage ../development/libraries/libxmi { };
+ 
+-  libxml2 = callPackage ../development/libraries/libxml2 { };
++  libxml2 = callPackage ../development/libraries/libxml2 {
++    python = if stdenv.isDarwin then python2 else python3;
++  };
+ 
+   libxml2Python = pkgs.buildEnv { # slightly hacky
+     name = "libxml2+py-${res.libxml2.version}";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d723bdb2b634..0a171d3a9cf1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3689,7 +3689,7 @@ in {
+   libplist = disabledIf isPy3k
+     (toPythonModule (pkgs.libplist.override{python2Packages=self; })).py;
+ 
+-  libxml2 = toPythonModule (pkgs.libxml2.override{pythonSupport=true; python2=python;}).py;
++  libxml2 = toPythonModule (pkgs.libxml2.override{pythonSupport=true; inherit python;}).py;
+ 
+   libxslt = disabledIf isPy3k
+     (toPythonModule (pkgs.libxslt.override{pythonSupport=true; python2=python; inherit (self) libxml2;})).py;
