@@ -1,33 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timescaledb: disable telemetry
-Date: Sat, 15 Jun 2019 02:47:44 +0000
-Message-ID: <63144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timescaledb: disable telemetry
+Date: Sat, 15 Jun 2019 02:47:45 +0000
+Message-ID: <63144.patch.6063569f0a54@nixpkgs.nixlore.dev>
+In-Reply-To: <63144@nixpkgs.nixlore.dev>
+References: <63144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63144/commits/6063569f0a546b3c22f1fa01791e4652615054a9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63144
-base-commit: 8c14a6f641b7f3baa57e55e784a0d8626325446b
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 17270e34f759..7fa128baabce 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1q3c4qsy4vb00a4p15km4w5d5xcppigf7rp4mqr3wln7i4d4lvnx";
+   };
+ 
++  cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" ];
++
+   # Fix the install phase which tries to install into the pgsql extension dir,
+   # and cannot be manually overridden. This is rather fragile but works OK.
+   patchPhase = ''
