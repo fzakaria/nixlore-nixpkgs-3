@@ -1,40 +1,67 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.azure-cosmos: init at 3.1.0
-Date: Sat, 15 Jun 2019 20:57:41 +0000
-Message-ID: <63176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.azure-cosmos: init at 3.1.0
+Date: Sat, 15 Jun 2019 20:57:42 +0000
+Message-ID: <63176.patch.cd730d57f09b@nixpkgs.nixlore.dev>
+In-Reply-To: <63176@nixpkgs.nixlore.dev>
+References: <63176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63176/commits/cd730d57f09bcaff075184ba750bff645187e9c9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-follow up to #63175
-
-This is the currently maintained version of pydocumentdb. 
-
-not related to #60435 separate repo, just similar name.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-$ nix path-info -Sh ./result
-/nix/store/2j40nsvfj0ppx35k5lk9mifi4br0lh81-python3.6-azure-cosmos-3.1.0         104.7M
+ .../python-modules/azure-cosmos/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-cosmos/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63176
-base-commit: 46ce40ba6a6f03d02d9ab7cad984c62baf488d6e
+diff --git a/pkgs/development/python-modules/azure-cosmos/default.nix b/pkgs/development/python-modules/azure-cosmos/default.nix
+new file mode 100644
+index 000000000000..2b7c7ded276c
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-cosmos/default.nix
+@@ -0,0 +1,28 @@
++{ buildPythonPackage
++, lib
++, fetchPypi
++, six
++, requests
++}:
++
++buildPythonPackage rec {
++  version = "3.1.0";
++  pname = "azure-cosmos";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1955kpn2y16k5mil90bnnyscnh1hyh4d5l5v5b90ms969p61i9zl";
++  };
++
++  propagatedBuildInputs = [ six requests ];
++
++  # requires an active Azure Cosmos service
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Azure Cosmos DB API";
++    homepage = https://github.com/Azure/azure-cosmos-python;
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61801eee1581..2a51428713ff 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -254,6 +254,8 @@ in {
+ 
+   azure-common = callPackage ../development/python-modules/azure-common { };
+ 
++  azure-cosmos = callPackage ../development/python-modules/azure-cosmos { };
++
+   azure-mgmt-common = callPackage ../development/python-modules/azure-mgmt-common { };
+ 
+   azure-mgmt-compute = callPackage ../development/python-modules/azure-mgmt-compute { };
