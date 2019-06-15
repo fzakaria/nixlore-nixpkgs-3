@@ -1,27 +1,36 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] zabbix: adding zabbix proxy support
-Date: Sat, 15 Jun 2019 09:59:56 +0000
-Message-ID: <63130.rc294041752@nixpkgs.nixlore.dev>
-In-Reply-To: <63130.rc294027949@nixpkgs.nixlore.dev>
-References: <63130@nixpkgs.nixlore.dev> <63130.rc294027949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/tests/prosody: update prosody tests
+Date: Sat, 15 Jun 2019 10:02:19 +0000
+Message-ID: <63150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130#discussion_r294041752
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63150
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/zabbix-proxy.nix b/nixos/modules/services/monitoring/zabbix-proxy.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +      type = types.str;
-> +      description = ''
-> +        Hostname or IP address of the database server.
-> +        Use an empty string ("") to use peer authentication.
-> +      '';
-> +    };
-> +
-> +    services.zabbixProxy.dbPassword = mkOption {
+###### Motivation for this change
+Moved ejabberd and prosody tests to xmpp folder.
+Update prosody test to check work in local network.
+Add test prosody test with mysql database.
 
-What is the best way to paste the content of the file into `zabbix_proxy.conf` which is writen using `configFile`? I haven't find anything useful.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63150
+base-commit: 49406d1a24037512e6fff1db1f69bc38df22b559
