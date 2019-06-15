@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoneminder doesn't start mysql
-Date: Sat, 15 Jun 2019 14:40:07 +0000
-Message-ID: <63152.c502372182@nixpkgs.nixlore.dev>
-In-Reply-To: <63152@nixpkgs.nixlore.dev>
-References: <63152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-control-center: Add mutter to dependencies
+Date: Sat, 15 Jun 2019 14:41:41 +0000
+Message-ID: <63124.merged.1560609701@nixpkgs.nixlore.dev>
+In-Reply-To: <63124@nixpkgs.nixlore.dev>
+References: <63124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63152#issuecomment-502372182
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63124
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or tell people to start mysql themselves in the documentation
-
-But if I say "createLocally" it is running on the same host and is adding to the config on my current host.
+Merged into master as 33a0ef8bb3eef84e937172ba1a18c016659393b4.
