@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli-material: Mark as broken
-Date: Sat, 15 Jun 2019 11:16:38 +0000
-Message-ID: <63121.c502357884@nixpkgs.nixlore.dev>
-In-Reply-To: <63121@nixpkgs.nixlore.dev>
-References: <63121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] zabbix: adding zabbix proxy support
+Date: Sat, 15 Jun 2019 11:33:14 +0000
+Message-ID: <63130.rc294044192@nixpkgs.nixlore.dev>
+In-Reply-To: <63130.rc294028375@nixpkgs.nixlore.dev>
+References: <63130@nixpkgs.nixlore.dev> <63130.rc294028375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63121#issuecomment-502357884
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130#discussion_r294044192
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-references need to be removed as well
+> diff --git a/nixos/modules/services/monitoring/zabbix-proxy.nix b/nixos/modules/services/monitoring/zabbix-proxy.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +
+> +    users.users = singleton
+> +      { name = "zabbix";
+> +        uid = config.ids.uids.zabbix;
+> +        description = "Zabbix daemon user";
+> +      };
+> +
+> +    systemd.services."zabbix-proxy" =
+
+I need sudo to `postgresql` user in order to create the database and its associated user.
