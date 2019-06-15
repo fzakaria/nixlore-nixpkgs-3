@@ -1,33 +1,23 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "duckfullstop" <duckfullstop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bitwarden-cli 1.7.4: build failed
-Date: Sat, 15 Jun 2019 14:12:17 +0000
-Message-ID: <63158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Enable kernel config option for raw HID devices
+Date: Sat, 15 Jun 2019 14:21:13 +0000
+Message-ID: <63142.c502370886@nixpkgs.nixlore.dev>
+In-Reply-To: <63142@nixpkgs.nixlore.dev>
+References: <63142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63158
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63142#issuecomment-502370886
+X-GitHub-Login: duckfullstop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> it's good practice to compare against other distributions. Is it enabled on debian/ubuntu for instance ?
 
-bitwarden-cli 1.7.4 don't build on unstable
+Here it is in Debian: https://salsa.debian.org/kernel-team/linux/blob/master/debian/config/config#L940
 
-### Steps to reproduce
+And in Ubuntu: https://kernel.ubuntu.com/git/ubuntu/ubuntu-cosmic.git/tree/arch/x86/configs/x86_64_defconfig#n242
 
-nix-env -iA nixos.bitwarden-cli
+And in CentOS: https://git.centos.org/rpms/kernel/blob/c7/f/SOURCES/kernel-3.10.0-x86_64.config#_4672
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.50, NixOS, 19.09pre182743.7815c86c104 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(kjuvi): `""`
- - channels(root): `"nixos-19.09pre182743.7815c86c104"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63158
+(It may be worth trawling some of these default configs at some point in the future to see if it would be beneficial enabling / allowing easy enablement of other flags)
