@@ -1,20 +1,26 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "boj" <boj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatpak: Preserve pixbuf path in validate-icon
-Date: Sat, 15 Jun 2019 01:24:51 +0000
-Message-ID: <63122.c502323520@nixpkgs.nixlore.dev>
-In-Reply-To: <63122@nixpkgs.nixlore.dev>
-References: <63122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] habitat: 0.32.2 -> 0.82.0
+Date: Sat, 15 Jun 2019 01:26:00 +0000
+Message-ID: <63105.rc294029898@nixpkgs.nixlore.dev>
+In-Reply-To: <63105.rc293629108@nixpkgs.nixlore.dev>
+References: <63105@nixpkgs.nixlore.dev> <63105.rc293629108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63122#issuecomment-502323520
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63105#discussion_r294029898
+X-GitHub-Login: boj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The environment will have the correct value since it's already set by the wrapper.
+> diff --git a/pkgs/applications/networking/cluster/habitat/default.nix b/pkgs/applications/networking/cluster/habitat/default.nix
+> @@ -1,24 +1,22 @@
+>  { lib, fetchFromGitHub, rustPlatform, pkgconfig
+> -, libsodium, libarchive, openssl }:
+> +, libsodium, libarchive, openssl, zeromq }:
+>  
+>  with rustPlatform;
+>  
+>  buildRustPackage rec {
+>    name = "habitat-${version}";
 
-```
-$ grep GDK_PIXBUF_MODULE_FILE ./result/libexec/flatpak-validate-icon
-export GDK_PIXBUF_MODULE_FILE='/nix/store/n26qkqmargjvb1pd0fdjp9qxh38g1zsr-librsvg-2.44.14/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache'
-```
+I’ve seen it either way here, so leaving it as it was unless someone else feels strongly about it.
