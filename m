@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 0.8.0 -> 0.8.1
-Date: Sat, 15 Jun 2019 08:59:13 +0000
-Message-ID: <62924.merged.1560589153@nixpkgs.nixlore.dev>
-In-Reply-To: <62924@nixpkgs.nixlore.dev>
-References: <62924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tables: 3.4.4 -> 3.5.2
+Date: Sat, 15 Jun 2019 09:00:20 +0000
+Message-ID: <62781.c502348601@nixpkgs.nixlore.dev>
+In-Reply-To: <62781@nixpkgs.nixlore.dev>
+References: <62781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62781#issuecomment-502348601
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dae3e46e16ba3ab3207aa6ea917e228c0e6d5a11.
+Included in https://github.com/NixOS/nixpkgs/pull/62245 and landed in `staging-next`.
