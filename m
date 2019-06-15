@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/prosody: update prosody tests
-Date: Sat, 15 Jun 2019 16:41:18 +0000
-Message-ID: <63150.c502381343@nixpkgs.nixlore.dev>
-In-Reply-To: <63150@nixpkgs.nixlore.dev>
-References: <63150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/idris: Fix install instructions
+Date: Sat, 15 Jun 2019 16:55:28 +0000
+Message-ID: <63163.c502382361@nixpkgs.nixlore.dev>
+In-Reply-To: <63163@nixpkgs.nixlore.dev>
+References: <63163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63150#issuecomment-502381343
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63163#issuecomment-502382361
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test prosody prosodyMysql
+@FRidh Yeah I'd be in favor of that
