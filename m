@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: 3.4.5 -> 3.4.6
-Date: Sat, 15 Jun 2019 16:33:25 +0000
-Message-ID: <63162.c502380785@nixpkgs.nixlore.dev>
-In-Reply-To: <63162@nixpkgs.nixlore.dev>
-References: <63162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: Skip inotify dir-recreate test
+Date: Sat, 15 Jun 2019 16:33:30 +0000
+Message-ID: <63059.c502380790@nixpkgs.nixlore.dev>
+In-Reply-To: <63059@nixpkgs.nixlore.dev>
+References: <63059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63162#issuecomment-502380785
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63059#issuecomment-502380790
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.opencv3 python2.pkgs.opencv3
+> Perhaps add a motivation in the code just above the line you've added?
+
+Sure, I added the comment as suggested.
