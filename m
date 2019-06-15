@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: provide nss modules globally instead of hacking them with nscd
-Date: Fri, 14 Jun 2019 12:47:49 +0000
-Message-ID: <55276.closed.1560516469@nixpkgs.nixlore.dev>
-In-Reply-To: <55276@nixpkgs.nixlore.dev>
-References: <55276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printers: declarative configuration
+Date: Sat, 15 Jun 2019 18:45:40 +0000
+Message-ID: <55510.c502390347@nixpkgs.nixlore.dev>
+In-Reply-To: <55510@nixpkgs.nixlore.dev>
+References: <55510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55510#issuecomment-502390347
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still alive, I'll write again when I found the time to integrate the feedback and resolve the issues.
