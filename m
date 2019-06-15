@@ -1,15 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Updated proj to 6.1.0
-Date: Sat, 15 Jun 2019 20:53:37 +0000
-Message-ID: <63134.c502398688@nixpkgs.nixlore.dev>
-In-Reply-To: <63134@nixpkgs.nixlore.dev>
-References: <63134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.azure-cosmos: init at 3.1.0
+Date: Sat, 15 Jun 2019 20:57:41 +0000
+Message-ID: <63176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63134#issuecomment-502398688
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63176
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.cartopy
+###### Motivation for this change
+follow up to #63175
+
+This is the currently maintained version of pydocumentdb. 
+
+not related to #60435 separate repo, just similar name.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+$ nix path-info -Sh ./result
+/nix/store/2j40nsvfj0ppx35k5lk9mifi4br0lh81-python3.6-azure-cosmos-3.1.0         104.7M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63176
+base-commit: 46ce40ba6a6f03d02d9ab7cad984c62baf488d6e
