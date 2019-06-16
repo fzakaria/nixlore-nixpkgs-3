@@ -1,21 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: 9.4.3 -> 9.4.4
-Date: Sun, 16 Jun 2019 15:40:34 +0000
-Message-ID: <63216.r250238152@nixpkgs.nixlore.dev>
-In-Reply-To: <63216@nixpkgs.nixlore.dev>
-References: <63216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: describe pname
+Date: Sun, 16 Jun 2019 15:52:42 +0000
+Message-ID: <63196.c502463836@nixpkgs.nixlore.dev>
+In-Reply-To: <63196@nixpkgs.nixlore.dev>
+References: <63196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63216#pullrequestreview-250238152
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63196#issuecomment-502463836
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-- [X] reviewed the diff and commit messages
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+https://discourse.nixos.org/t/the-papercut-thread-post-your-small-annoyances-confusions-here/3100/86
