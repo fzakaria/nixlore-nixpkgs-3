@@ -1,34 +1,66 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afew: 1.3.0 -> 2.0.0
-Date: Sun, 16 Jun 2019 10:04:09 +0000
-Message-ID: <63194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afew: 1.3.0 -> 2.0.0
+Date: Sun, 16 Jun 2019 10:04:10 +0000
+Message-ID: <63194.patch.dc1228d1b124@nixpkgs.nixlore.dev>
+In-Reply-To: <63194@nixpkgs.nixlore.dev>
+References: <63194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63194/commits/dc1228d1b124488fd557ba20834486a1aaac5d47
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/afew/default.nix   | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63194
-base-commit: aa2f3eb8b102ffed4258a7e7fbc0a7d17b7ba319
+diff --git a/pkgs/applications/networking/mailreaders/afew/default.nix b/pkgs/applications/networking/mailreaders/afew/default.nix
+index bdf39de0651c..29f44e53333a 100644
+--- a/pkgs/applications/networking/mailreaders/afew/default.nix
++++ b/pkgs/applications/networking/mailreaders/afew/default.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "afew";
+-  version = "1.3.0";
++  version = "2.0.0";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0105glmlkpkjqbz350dxxasvlfx9dk0him9vwbl86andzi106ygz";
++    sha256 = "0j60501nm242idf2ig0h7p6wrg58n5v2p6zfym56v9pbvnbmns0s";
+   };
+ 
+   nativeBuildInputs = with pythonPackages; [ sphinx setuptools_scm ];
+@@ -15,19 +15,22 @@ pythonPackages.buildPythonApplication rec {
+     pythonPackages.notmuch chardet dkimpy
+   ] ++ stdenv.lib.optional (!pythonPackages.isPy3k) subprocess32;
+ 
++  makeWrapperArgs = [
++    ''--prefix PATH ':' "${notmuch}/bin"''
++  ];
++
++  outputs = [ "out" "doc" ];
++
+   postBuild =  ''
+-    make -C docs man
++    python setup.py build_sphinx -b html,man
+   '';
+ 
+   postInstall = ''
+-    mandir="$out/share/man/man1"
+-    mkdir -p "$mandir"
+-    cp docs/build/man/* "$mandir"
++    install -D -v -t $out/share/man/man1 build/sphinx/man/*
++    mkdir -p $out/share/doc/afew
++    cp -R build/sphinx/html/* $out/share/doc/afew
+   '';
+ 
+-  makeWrapperArgs = [
+-    ''--prefix PATH ':' "${notmuch}/bin"''
+-  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/afewmail/afew;
