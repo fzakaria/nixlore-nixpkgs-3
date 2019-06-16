@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: describe pname
-Date: Sun, 16 Jun 2019 17:49:48 +0000
-Message-ID: <63196.merged.1560707388@nixpkgs.nixlore.dev>
-In-Reply-To: <63196@nixpkgs.nixlore.dev>
-References: <63196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfsm: init at 0.1pre1869_f70c3c5
+Date: Sun, 16 Jun 2019 17:50:21 +0000
+Message-ID: <63229.c502472195@nixpkgs.nixlore.dev>
+In-Reply-To: <63229@nixpkgs.nixlore.dev>
+References: <63229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63196
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63229#issuecomment-502472195
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 902952d3a3c1f579a6a68da54c4d1403f30ccfdc.
+@GrahamcOfBorg build libfsm
