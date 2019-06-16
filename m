@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.14.1 -> 1.14.2
-Date: Sun, 16 Jun 2019 21:15:58 +0000
-Message-ID: <62456.c502486421@nixpkgs.nixlore.dev>
-In-Reply-To: <62456@nixpkgs.nixlore.dev>
-References: <62456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sd-image: FAT free /boot
+Date: Sun, 16 Jun 2019 22:03:39 +0000
+Message-ID: <62462.c502489541@nixpkgs.nixlore.dev>
+In-Reply-To: <62462@nixpkgs.nixlore.dev>
+References: <62462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62456#issuecomment-502486421
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62462#issuecomment-502489541
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/kubernetes-broken-on-master-a-recurring-event/3191/8
+Added `mkRemovedOptionModule` so users of the now removed options will get a warning, and builds that are most likely right.
