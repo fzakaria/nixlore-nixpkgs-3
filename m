@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix typing-induced bugs
-Date: Thu, 13 Jun 2019 20:57:02 +0000
-Message-ID: <58702.c501875876@nixpkgs.nixlore.dev>
-In-Reply-To: <58702@nixpkgs.nixlore.dev>
-References: <58702@nixpkgs.nixlore.dev>
+Subject: Re: Update sysdig to 0.25 to support Linux 5.0
+Date: Sun, 16 Jun 2019 20:35:09 +0000
+Message-ID: <59007.c502483793@nixpkgs.nixlore.dev>
+In-Reply-To: <59007@nixpkgs.nixlore.dev>
+References: <59007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58702#issuecomment-501875876
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59007#issuecomment-502483793
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob no problem, fair enough.
+sysdig is updated on both master and release-19.03. Closing.
