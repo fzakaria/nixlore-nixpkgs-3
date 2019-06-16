@@ -1,34 +1,47 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hdbscan: fix build by applying upstream patch
-Date: Sun, 16 Jun 2019 18:37:50 +0000
-Message-ID: <63232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hdbscan: fix build by applying upstream patch
+Date: Sun, 16 Jun 2019 18:37:51 +0000
+Message-ID: <63232.patch.2be7ccf2a34c@nixpkgs.nixlore.dev>
+In-Reply-To: <63232@nixpkgs.nixlore.dev>
+References: <63232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63232/commits/2be7ccf2a34c68fa515f457fc5c1948ed35c368c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple missing import in one of the test modules
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+simple missing import in one of the test modules
 ---
+ pkgs/development/python-modules/hdbscan/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63232
-base-commit: 3b1c943d573818a125a06a71e1eb2a82565fad26
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index d20c43754fce..04cffbef78b0 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -6,6 +6,7 @@
+ , scipy
+ , scikitlearn
+ , fetchPypi
++, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,6 +18,15 @@ buildPythonPackage rec {
+     sha256 = "263e9f34db63eec217d50f2ca3e65049c065775dc4095b5ee817824cd2b5b51b";
+   };
+ 
++  patches = [
++    # Fix Tests. Drop in release >0.8.20
++    (fetchpatch {
++      name = "test-rsl-missing-import.patch";
++      url = https://github.com/scikit-learn-contrib/hdbscan/commit/e40ccef139e56e38adf7bd6912cd63efd97598f9.patch;
++      sha256 = "0cfq4ja7j61h2zwd1jw5gagcz2sg18kjnx29sb0bwa13wfw6fip0";
++    })
++  ];
++
+   checkInputs = [ nose ];
+ 
+   propagatedBuildInputs = [ cython numpy scipy scikitlearn ];
