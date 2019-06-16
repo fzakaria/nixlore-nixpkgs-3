@@ -1,40 +1,47 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librime: 1.5.0 -> 1.5.3
-Date: Sun, 16 Jun 2019 14:55:50 +0000
-Message-ID: <63220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librime: 1.5.0 -> 1.5.3
+Date: Sun, 16 Jun 2019 14:55:51 +0000
+Message-ID: <63220.patch.8f45108517ca@nixpkgs.nixlore.dev>
+In-Reply-To: <63220@nixpkgs.nixlore.dev>
+References: <63220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63220/commits/8f45108517ca8f41dbec5c0b47bde8796b949aa3
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `librime` to the latest release.
-https://github.com/rime/librime/releases/tag/1.5.3
-
-**Note**: for reviewer, it is suggested that we can use `@GrahamcOfBorg build librime fcitx-engines.rime brise` to build this library.
-
-Thank you!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/librime/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63220
-base-commit: f38fbf853f7043ba9cb7b25785f3bf3c221be019
+diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
+index 71362fd7ef7b..e1d0a51a6685 100644
+--- a/pkgs/development/libraries/librime/default.nix
++++ b/pkgs/development/libraries/librime/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "librime";
+-  version = "1.5.0";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rime";
+     repo = "librime";
+     rev = "${version}";
+-    sha256 = "10wvh1l4317yzcys4rzlkw42i6cj5p8g62r1xzyjw32ky2d0ndxl";
++    sha256 = "0xskhdhk7dgpc71r39pfzxi5vrlzy90aqj1gzv8nnapq91p2awhv";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+-    homepage    = https://rime.im/;
++    homepage    = "https://rime.im/";
+     description = "Rime Input Method Engine, the core library";
+     license     = licenses.bsd3;
+     maintainers = with maintainers; [ sifmelcara ];
