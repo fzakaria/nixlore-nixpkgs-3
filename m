@@ -1,23 +1,27 @@
 From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-mpv: 0.13 -> 0.16
-Date: Sun, 16 Jun 2019 01:35:24 +0000
-Message-ID: <63179.c502411853@nixpkgs.nixlore.dev>
-In-Reply-To: <63179@nixpkgs.nixlore.dev>
-References: <63179@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2019 01:36:19 +0000
+Message-ID: <63179.rc294064364@nixpkgs.nixlore.dev>
+In-Reply-To: <63179.rc294062648@nixpkgs.nixlore.dev>
+References: <63179@nixpkgs.nixlore.dev> <63179.rc294062648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63179#issuecomment-502411853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63179#discussion_r294064364
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was just checking this out a few hours ago. No significant changes except the repo rename:
-> 
->     * https://github.com/celluloid-player/celluloid/releases/tag/v0.14
-> 
->     * https://github.com/celluloid-player/celluloid/releases/tag/v0.15
-> 
->     * https://github.com/celluloid-player/celluloid/releases/tag/v0.16
+> diff --git a/pkgs/applications/video/gnome-mpv/default.nix b/pkgs/applications/video/gnome-mpv/default.nix
+> @@ -5,21 +5,24 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1fj5mr1dwd07jpnigk7z85xdm6yaf7spbvf60aj3mz12m05b1b2w";
+>    };
+>  
+>    nativeBuildInputs = [ meson ninja python3 appstream-glib gettext pkgconfig desktop-file-utils wrapGAppsHook ];
+>    buildInputs = [ epoxy glib gtk3 mpv ];
+>  
+>    enableParallelBuilding = true;
 
-There is a significant bug in 0.13 where the config directory `$HOME/.config/gnome-mpv` is created with 0600 permissions, preventing saving the video position on exit (Shift + q). See https://github.com/celluloid-player/celluloid/commit/0f3c23f0d752af1eff7dec7ca95143e4b4f1eb97
+Ah, makes sense. I'll clean that up.
