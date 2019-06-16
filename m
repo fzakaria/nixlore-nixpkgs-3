@@ -1,15 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] waybar: 0.6.7 -> 0.7.0
-Date: Sun, 16 Jun 2019 15:45:11 +0000
-Message-ID: <62947.c502463272@nixpkgs.nixlore.dev>
-In-Reply-To: <62947@nixpkgs.nixlore.dev>
-References: <62947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: init at 0.8.3
+Date: Sun, 16 Jun 2019 16:04:33 +0000
+Message-ID: <63012.c502464756@nixpkgs.nixlore.dev>
+In-Reply-To: <63012@nixpkgs.nixlore.dev>
+References: <63012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62947#issuecomment-502463272
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63012#issuecomment-502464756
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson Done!
+trying Darin again.
+
+@GrahamcOfBorg build tflint
