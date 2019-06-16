@@ -1,35 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: CVE-2019-5435
-Date: Sun, 16 Jun 2019 11:40:41 +0000
-Message-ID: <63203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: CVE-2019-5435
+Date: Sun, 16 Jun 2019 11:40:42 +0000
+Message-ID: <63203.patch.9eb583131093@nixpkgs.nixlore.dev>
+In-Reply-To: <63203@nixpkgs.nixlore.dev>
+References: <63203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63203/commits/9eb583131093b038b59ac4d7847322c8ce2adbb9
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #63063.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/curl/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63203
-base-commit: 2df2efc52668497e1523687dc5c9042ad2a27cdc
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index b165142d85a4..630efbea358f 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -34,6 +34,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1szj9ia1snbfqzfcsk6hx1j7jhbqsy0f9k5d7x9xiy8w5lfblwym";
+   };
+ 
++  patches = [
++    (fetchurl {
++      url = "https://github.com/curl/curl/commit/5fc28510a4664f4.patch";
++      name = "CVE-2019-5435.patch";
++      sha256 = "00w12yhq8q260n91i1xrynz3vn4w3lypgl19cm893s35pbvg7y17";
++    })
++  ];
++
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+   separateDebugInfo = stdenv.isLinux;
+ 
