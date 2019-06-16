@@ -1,35 +1,49 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwinfo: 21.64 -> 21.66
-Date: Sun, 16 Jun 2019 11:13:07 +0000
-Message-ID: <63202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwinfo: 21.64 -> 21.66
+Date: Sun, 16 Jun 2019 11:13:08 +0000
+Message-ID: <63202.patch.d15fa0944d6d@nixpkgs.nixlore.dev>
+In-Reply-To: <63202@nixpkgs.nixlore.dev>
+References: <63202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63202/commits/d15fa0944d6df3e68bdcb0b11d220a70858b972c
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of hwinfo. This version now requires libuuid (includes header uuid/uuid.h).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/hwinfo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63202
-base-commit: 636f1f08b0a1d26b6530a45a0b33ed1c3a081c02
+diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
+index 4b0150735e8f..ff9376380569 100644
+--- a/pkgs/tools/system/hwinfo/default.nix
++++ b/pkgs/tools/system/hwinfo/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub, libx86emu, flex, perl }:
++{ stdenv, fetchFromGitHub, libx86emu, flex, perl, libuuid }:
+ 
+ stdenv.mkDerivation rec {
+   name = "hwinfo-${version}";
+-  version = "21.64";
++  version = "21.66";
+ 
+   src = fetchFromGitHub {
+     owner = "opensuse";
+     repo = "hwinfo";
+     rev = "${version}";
+-    sha256 = "0jdwd6xvcsyyk03hv0kyz6pn4nzmgn2ynj8gqai1fxh3l8hv48w8";
++    sha256 = "1f841hzh9ik02690h9b1k3ysqv91avsb0zir2ykqz8qj39c5qsxz";
+   };
+ 
+   patchPhase = ''
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ flex ];
+-  buildInputs = [ libx86emu perl ];
++  buildInputs = [ libx86emu perl libuuid ];
+ 
+   makeFlags = [ "LIBDIR=/lib" ];
+   #enableParallelBuilding = true;
