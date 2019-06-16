@@ -1,46 +1,37 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "justinwoo" <justinwoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-broker: 17 -> 21
-Date: Sun, 16 Jun 2019 09:30:39 +0000
-Message-ID: <63192.patch.e05eeb41248c@nixpkgs.nixlore.dev>
-In-Reply-To: <63192@nixpkgs.nixlore.dev>
-References: <63192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add polybarFull to all-packages
+Date: Sun, 16 Jun 2019 09:40:32 +0000
+Message-ID: <63193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63192/commits/e05eeb41248c9de34910226e0e92c3fd59e51ca0
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63193
+X-GitHub-Login: justinwoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dbus-broker/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
-index 880b620d87cf..82b0bb2f3565 100644
---- a/pkgs/os-specific/linux/dbus-broker/default.nix
-+++ b/pkgs/os-specific/linux/dbus-broker/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbus-broker-${version}";
--  version = "17";
-+  version = "21";
- 
-   src = fetchFromGitHub {
-     owner  = "bus1";
-     repo   = "dbus-broker";
-     rev    = "v${version}";
--    sha256 = "19q5f1c658jdxvr2k2rb2xsnspybqjii4rifnlkzi1qzh0r152md";
-+    sha256 = "14lgjv0gxvfa1h5hsarh9nwpxns6jb2861nd7mcanpkm2jlxh5vm";
-     fetchSubmodules = true;
-   };
- 
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
- 
-   PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
-   PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
-+  PKG_CONFIG_SYSTEMD_CATALOGDIR = "${placeholder "out"}/lib/systemd/catalog";
- 
-   postInstall = ''
-     install -Dm644 $src/README.md $out/share/doc/dbus-broker/README
+It would be very nice if I did not have to compile polybar on my machine :))
+
+I could not find any existing discussion about this searching via "Polybar i3"
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63193
+base-commit: c7a4a0c852e73615be5cf75ba067547b00048174
