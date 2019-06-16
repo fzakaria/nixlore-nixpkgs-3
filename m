@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] zabbix: adding zabbix proxy support
-Date: Sun, 16 Jun 2019 00:10:46 +0000
-Message-ID: <63130.c502408677@nixpkgs.nixlore.dev>
-In-Reply-To: <63130@nixpkgs.nixlore.dev>
-References: <63130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.geary: add libunity
+Date: Sun, 16 Jun 2019 00:18:54 +0000
+Message-ID: <63161.c502409000@nixpkgs.nixlore.dev>
+In-Reply-To: <63161@nixpkgs.nixlore.dev>
+References: <63161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130#issuecomment-502408677
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63161#issuecomment-502409000
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was looking into the configuration on the zabbix site and realized that most the versions we ship are badly out of date and unsupported upstream. We shouldn't be shipping software that isn't supported upstream.
+Can't wait until the badges and progress support in libunity is rewrote into a not abandoned library :rofl:
