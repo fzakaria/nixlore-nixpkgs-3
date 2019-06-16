@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuild causes sudo to be required to adjust screen brightness
-Date: Tue, 30 Apr 2019 17:19:02 +0000
-Message-ID: <14168.closed.1556644742@nixpkgs.nixlore.dev>
-In-Reply-To: <14168@nixpkgs.nixlore.dev>
-References: <14168@nixpkgs.nixlore.dev>
+Subject: Re: running tinc via systemd does not seem to able to use dns
+Date: Sun, 16 Jun 2019 19:22:00 +0000
+Message-ID: <14433.c502478684@nixpkgs.nixlore.dev>
+In-Reply-To: <14433@nixpkgs.nixlore.dev>
+References: <14433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14168
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-502478684
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I can confirm that even with today's version - 19.03, I need to set `chroot = false;` in order for DNS to work. I wonder if it's an upstream issue but I don't mind it.
