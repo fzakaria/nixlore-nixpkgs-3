@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] patchShebangs and cross: what tools to use?
-Date: Tue, 11 Jun 2019 19:21:36 +0000
-Message-ID: <33956.closed.1560280896@nixpkgs.nixlore.dev>
-In-Reply-To: <33956@nixpkgs.nixlore.dev>
-References: <33956@nixpkgs.nixlore.dev>
+Subject: Re: Add "dm-snapshot" to kernelModules?
+Date: Sun, 16 Jun 2019 13:30:55 +0000
+Message-ID: <33646.closed.1560691855@nixpkgs.nixlore.dev>
+In-Reply-To: <33646@nixpkgs.nixlore.dev>
+References: <33646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33646
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
