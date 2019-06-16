@@ -1,34 +1,52 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.django_appconf, pythonPackages.django_compressor: fix build
-Date: Sun, 16 Jun 2019 17:03:57 +0000
-Message-ID: <63226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.appconf: fix build, enable tests
+Date: Sun, 16 Jun 2019 17:03:58 +0000
+Message-ID: <63226.patch.e7653682bd34@nixpkgs.nixlore.dev>
+In-Reply-To: <63226@nixpkgs.nixlore.dev>
+References: <63226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63226/commits/e7653682bd34e1236679ba2ac30378c50312e6f1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`pythonPackages.django_appconf` needed `django` at install-time, `django_compressor` was being overly strict about its dependency versions. Couldn't enable the test suites unfortunately, but have left better explanations why.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django_appconf/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63226
-base-commit: 3b1c943d573818a125a06a71e1eb2a82565fad26
+diff --git a/pkgs/development/python-modules/django_appconf/default.nix b/pkgs/development/python-modules/django_appconf/default.nix
+index 1ce86daf9925..67345cd8d6af 100644
+--- a/pkgs/development/python-modules/django_appconf/default.nix
++++ b/pkgs/development/python-modules/django_appconf/default.nix
+@@ -1,17 +1,22 @@
+-{ stdenv, buildPythonPackage, fetchPypi, six }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, six, django }:
+ buildPythonPackage rec {
+   pname = "django-appconf";
+   version = "1.0.3";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "35f13ca4d567f132b960e2cd4c832c2d03cb6543452d34e29b7ba10371ba80e3";
++  src = fetchFromGitHub {
++    owner = "django-compressor";
++    repo = "django-appconf";
++    rev = version;
++    sha256 = "06hwbz7362y0la9np3df25mms235fcqgpd2vn0mnf8dri9spzy1h";
+   };
+ 
+-  # No tests in archive
+-  doCheck = false;
++  propagatedBuildInputs = [ six django ];
+ 
+-  propagatedBuildInputs = [ six ];
++  checkPhase = ''
++    # prove we're running tests against installed package, not build dir
++    rm -r appconf
++    python -m django test --settings="tests.test_settings"
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "A helper class for handling configuration defaults of packaged apps gracefully";
