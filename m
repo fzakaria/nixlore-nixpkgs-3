@@ -1,29 +1,40 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Could an interrupted nixos-rebuild fail to release locks, preventing future rebuilds?
-Date: Sun, 16 Jun 2019 05:01:11 +0000
-Message-ID: <63183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.vsts: init at 0.1.25
+Date: Sun, 16 Jun 2019 05:10:36 +0000
+Message-ID: <63184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63183
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63184
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Another dependency for for the `azure-cli` package.
 
-I ran `nixos-rebuild switch --upgrade` and it seemingly hung for hours at "created 16760 symlinks in user environment", late in the rebuild process, until I interrupted it with Control-C. I then tried to run it again, and it hung much earlier in the process, with the message "waiting for locks or build slots...", just after printing a list of the derivations that would be built. I interrupted and re-ran it again, and I get the same result: seemingly hanging at "waiting for locks or build slots...".
+This is the final version for the `vsts` package as it has been rebranded to `azure-devops` for future development.
 
-Is it plausible that my interrupting the first invocation of `nixos-rebuild` caused it to exit without releasing necessary locks, thereby preventing future rebuilds from succeeding? If so, how could I fix the locks in question so that I can rebuild?
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.33-hardened, NixOS, 19.09pre182256.168d1031af4 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre182743.7815c86c104"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63183
+$ nix path-info -Sh ./result
+/nix/store/njn49gjkdi0c18x48bd9qnfq22rs755i-python3.6-vsts-0.1.25        125.7M
+
+It is a big boi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63184
+base-commit: aa2f3eb8b102ffed4258a7e7fbc0a7d17b7ba319
