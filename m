@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] pythonPackages.pytest-watch: init at 4.2.0
-Date: Sun, 16 Jun 2019 08:08:36 +0000
-Message-ID: <63007.rc294072804@nixpkgs.nixlore.dev>
-In-Reply-To: <63007.patch.04b7c8f571bd@nixpkgs.nixlore.dev>
-References: <63007@nixpkgs.nixlore.dev> <63007.patch.04b7c8f571bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: init at 0.8.3
+Date: Sun, 16 Jun 2019 12:12:45 +0000
+Message-ID: <63012.c502446737@nixpkgs.nixlore.dev>
+In-Reply-To: <63012@nixpkgs.nixlore.dev>
+References: <63012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r294072804
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63012#issuecomment-502446737
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-> @@ -0,0 +1,33 @@
-> +{ pkgs
-
-Don't need this one either
+@marsam given tflint seems to reach out to various terraform providers to determine whether a configuration is valid, how does it discover those?
