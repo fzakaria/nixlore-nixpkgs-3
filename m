@@ -1,33 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowsocks-libev: 3.2.5 -> 3.3.0
-Date: Sun, 16 Jun 2019 05:36:14 +0000
-Message-ID: <63185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowsocks-libev: 3.2.5 -> 3.3.0
+Date: Sun, 16 Jun 2019 05:36:15 +0000
+Message-ID: <63185.patch.f87183ad8554@nixpkgs.nixlore.dev>
+In-Reply-To: <63185@nixpkgs.nixlore.dev>
+References: <63185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63185/commits/f87183ad85548bfdd0743e0e0d28b2f0e1739da0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/shadowsocks-libev/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63185
-base-commit: 453cc362c89162e6143cf6bfe4210565c61f4aa7
+diff --git a/pkgs/tools/networking/shadowsocks-libev/default.nix b/pkgs/tools/networking/shadowsocks-libev/default.nix
+index a51f911b40bf..f4ede05047a1 100644
+--- a/pkgs/tools/networking/shadowsocks-libev/default.nix
++++ b/pkgs/tools/networking/shadowsocks-libev/default.nix
+@@ -5,14 +5,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shadowsocks-libev";
+-  version = "3.2.5";
++  version = "3.3.0";
+ 
+   # Git tag includes CMake build files which are much more convenient.
+   src = fetchFromGitHub {
+     owner = "shadowsocks";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "09z20y35zjzsx5fd5cnnxxgbfcrh2bp0z7m15l59wlmlsfp7r2pw";
++    sha256 = "0f6fk7p49b1m78v4ipacbl522nma9b3qzrvihzp2mmsa6j3cysgr";
+     fetchSubmodules = true;
+   };
+ 
+@@ -22,12 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DWITH_STATIC=OFF"  "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON" ];
+ 
+-  postInstall = ''
+-    cp lib/* $out/lib
+-    chmod +x $out/bin/*
+-    mv $out/pkgconfig $out/lib
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "A lightweight secured SOCKS5 proxy";
+     longDescription = ''
