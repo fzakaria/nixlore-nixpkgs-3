@@ -1,37 +1,34 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfsm: init at 0.1pre1869_f70c3c5
-Date: Sun, 16 Jun 2019 18:35:39 +0000
-Message-ID: <63229.c502475417@nixpkgs.nixlore.dev>
-In-Reply-To: <63229@nixpkgs.nixlore.dev>
-References: <63229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hdbscan: fix build by applying upstream patch
+Date: Sun, 16 Jun 2019 18:37:50 +0000
+Message-ID: <63232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63229#issuecomment-502475417
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63232
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, nice! I should have made a pull request for the local recipe I wrote a while back, but I think you've covered everything I had, as well as stuff I missed. Just in case, though, here's what I was using:
-```
-with import <nixpkgs> {};
+###### Motivation for this change
+Simple missing import in one of the test modules
 
-let
-  # local bmake recipe elided, I'll post that in a separate issue
-in stdenv.mkDerivation rec {
-  name = "libfsm";
+###### Things done
 
-  src = fetchFromGitHub {
-    owner = "katef";
-    repo = "libfsm";
-    rev = "caf1a0d664d404b5fe06b77fa8372f3262444c4f";
-    fetchSubmodules = true;
-    sha256 = "1rabwqy07d1vs0pf1nq5cshcg6ip11yl660cr4hynsaraq47h8gs";
-  };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  nativeBuildInputs = [ bmake ];
+---
 
-  buildPhase = "bmake -r";
-  installPhase = "bmake PREFIX=$out install";
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63232
+base-commit: 3b1c943d573818a125a06a71e1eb2a82565fad26
