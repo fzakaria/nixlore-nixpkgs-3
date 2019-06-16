@@ -1,21 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-mpv: 0.13 -> 0.16
-Date: Sun, 16 Jun 2019 10:32:19 +0000
-Message-ID: <63179.rc294077550@nixpkgs.nixlore.dev>
-In-Reply-To: <63179.rc294062610@nixpkgs.nixlore.dev>
-References: <63179@nixpkgs.nixlore.dev> <63179.rc294062610@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 69: libgit2-0.26.6: 2 advisories
+Date: Sun, 16 Jun 2019 10:38:18 +0000
+Message-ID: <63069.c502440519@nixpkgs.nixlore.dev>
+In-Reply-To: <63069@nixpkgs.nixlore.dev>
+References: <63069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63179#discussion_r294077550
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63069#issuecomment-502440519
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gnome-mpv/default.nix b/pkgs/applications/video/gnome-mpv/default.nix
-> @@ -5,21 +5,24 @@
->  
->  stdenv.mkDerivation rec {
->    name = "gnome-mpv-${version}";
+CVE-2018-10887 affects version before 0.27.3.
+CVE-2018-10888 affects version before 0.27.3 as well.
 
-Opened a PR for `pname` documentation https://github.com/NixOS/nixpkgs/pull/63196
+We have 0.27.8 in nixos-19.03 and 0.28.0.1 in unstable.
