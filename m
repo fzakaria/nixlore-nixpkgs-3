@@ -1,41 +1,24 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qemu unexpectedly closed
-Date: Sun, 16 Jun 2019 04:53:45 +0000
-Message-ID: <63182@nixpkgs.nixlore.dev>
+Subject: Could an interrupted nixos-rebuild fail to release locks, preventing future rebuilds?
+Date: Sun, 16 Jun 2019 05:01:11 +0000
+Message-ID: <63183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63182
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63183
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I have a server with several guest VMs. Upon using latest unstable, none of them are able to start anymore.
+I ran `nixos-rebuild switch --upgrade` and it seemingly hung for hours at "created 16760 symlinks in user environment", late in the rebuild process, until I interrupted it with Control-C. I then tried to run it again, and it hung much earlier in the process, with the message "waiting for locks or build slots...", just after printing a list of the derivations that would be built. I interrupted and re-ran it again, and I get the same result: seemingly hanging at "waiting for locks or build slots...".
 
-### Steps to reproduce
-
-```
-root@h-b:~# virsh start mail
-error: Failed to start domain mail
-error: internal error: qemu unexpectedly closed the monitor: 2019-06-16 04:50:50.126+0000: Domain id=2 is tainted: high-privileges
-2019-06-16T04:50:53.160896Z qemu-system-x86_64: get_pci_config_device: Bad config data: i=0x10 read: 21 device: 1 cmask: ff wmask: c0 w1cmask:0
-2019-06-16T04:50:53.160908Z qemu-system-x86_64: Failed to load PCIDevice:config
-2019-06-16T04:50:53.160912Z qemu-system-x86_64: Failed to load virtio-balloon:virtio
-2019-06-16T04:50:53.160914Z qemu-system-x86_64: error while loading state for instance 0x0 of device '0000:00:08.0/virtio-balloon'
-2019-06-16T04:50:53.161065Z qemu-system-x86_64: load of migration failed: Invalid argument
-```
-
-However, using 2019-06-07 - 19.09pre181346.b3dd39ca0e9 still works fine.
+Is it plausible that my interrupting the first invocation of `nixos-rebuild` caused it to exit without releasing necessary locks, thereby preventing future rebuilds from succeeding? If so, how could I fix the locks in question so that I can rebuild?
 
 ## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
  - system: `"x86_64-linux"`
- - host os: `Linux 4.19.50, NixOS, 19.09pre182743.7815c86c104 (Loris)`
+ - host os: `Linux 4.19.33-hardened, NixOS, 19.09pre182256.168d1031af4 (Loris)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.2.2`
@@ -43,4 +26,4 @@ results.
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63182
+GitHub: https://github.com/NixOS/nixpkgs/issues/63183
