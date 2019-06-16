@@ -1,15 +1,36 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: 1.7.2 -> 1.7.3 Security, 19.03
-Date: Sun, 16 Jun 2019 10:28:46 +0000
-Message-ID: <63141.merged.1560680926@nixpkgs.nixlore.dev>
-In-Reply-To: <63141@nixpkgs.nixlore.dev>
-References: <63141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: describe pname
+Date: Sun, 16 Jun 2019 10:30:16 +0000
+Message-ID: <63196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63141
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63196
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 250988109b295ea91e7ba2606de5eb69569241ce.
+###### Motivation for this change
+Addresses a common papercut https://discourse.nixos.org/t/the-papercut-thread-post-your-small-annoyances-confusions-here/3100/65?u=jtojnar
+
+This was missed in https://github.com/NixOS/nixpkgs/pull/49398
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63196
+base-commit: 3aa8f9448cfdf24d6322b31805a969af5b9cfdcd
