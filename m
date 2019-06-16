@@ -1,13 +1,13 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: describe pname
-Date: Sun, 16 Jun 2019 18:23:20 +0000
-Message-ID: <63196.rc294095040@nixpkgs.nixlore.dev>
-In-Reply-To: <63196.patch.eebd61c4e1be@nixpkgs.nixlore.dev>
-References: <63196@nixpkgs.nixlore.dev> <63196.patch.eebd61c4e1be@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2019 18:24:01 +0000
+Message-ID: <63196.rc294095063@nixpkgs.nixlore.dev>
+In-Reply-To: <63196.rc294095040@nixpkgs.nixlore.dev>
+References: <63196@nixpkgs.nixlore.dev> <63196.rc294095040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63196#discussion_r294095040
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63196#discussion_r294095063
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  name = "libfoo";
 
-Shouldn't this be `pname`?
+Indeed, it should.
