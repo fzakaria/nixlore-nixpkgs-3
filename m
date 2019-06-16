@@ -1,55 +1,81 @@
 From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] localtime: install systemd serice and polkit rules
-Date: Sun, 16 Jun 2019 11:57:59 +0000
-Message-ID: <63204.patch.66da10e80f92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] localtime: use upstream unit and fix polkit rule installation
+Date: Sun, 16 Jun 2019 11:58:00 +0000
+Message-ID: <63204.patch.0073c1fb0b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <63204@nixpkgs.nixlore.dev>
 References: <63204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204/commits/66da10e80f92b7bde048a566e3bf97cc6b349d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204/commits/0073c1fb0b4d230a305f703f2e2056b432c64cf6
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use the right variables and `make install` to ensure all products are
-installed.
-- Remove unneeded build inputs: we don't need systemd or polkit to
-install the service or polkit rules.
+Also don't allocate a user - the upstream unit uses DynamicUser.
 ---
- pkgs/tools/system/localtime/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ nixos/modules/services/system/localtime.nix | 31 +++++----------------
+ pkgs/tools/system/localtime/default.nix     |  5 +++-
+ 2 files changed, 11 insertions(+), 25 deletions(-)
 
+diff --git a/nixos/modules/services/system/localtime.nix b/nixos/modules/services/system/localtime.nix
+index c7e897c96448..266b3121c132 100644
+--- a/nixos/modules/services/system/localtime.nix
++++ b/nixos/modules/services/system/localtime.nix
+@@ -22,33 +22,16 @@ in {
+   config = mkIf cfg.enable {
+     services.geoclue2.enable = true;
+ 
+-    # so polkit will pick up the rules
+-    environment.systemPackages = [ pkgs.localtime ];
+-
+-    users.users = [{
+-      name = "localtimed";
+-      description = "Taskserver user";
+-    }];
++    # We use the 'out' output, since localtime has its 'bin' output
++    # first, so that is what we get if we use the derivation bare.
++    # Install the polkit rules.
++    environment.systemPackages = [ pkgs.localtime.out ];
++    # Install the systemd unit.
++    systemd.packages = [ pkgs.localtime.out ];
+ 
+     systemd.services.localtime = {
+-      description = "localtime service";
+       wantedBy = [ "multi-user.target" ];
+-      partOf = [ "geoclue.service "];
+-
+-      serviceConfig = {
+-        Restart                 = "on-failure";
+-        # TODO: make it work with dbus
+-        #DynamicUser             = true;
+-        Nice                    = 10;
+-        User                    = "localtimed";
+-        PrivateTmp              = "yes";
+-        PrivateDevices          = true;
+-        PrivateNetwork          = "yes";
+-        NoNewPrivileges         = "yes";
+-        ProtectSystem           = "strict";
+-        ProtectHome             = true;
+-        ExecStart               = "${pkgs.localtime}/bin/localtimed";
+-      };
++      serviceConfig.Restart = "on-failure";
+     };
+   };
+ }
 diff --git a/pkgs/tools/system/localtime/default.nix b/pkgs/tools/system/localtime/default.nix
-index 45cf378a14ed..56346548f005 100644
+index 56346548f005..39e1bc7b6e7d 100644
 --- a/pkgs/tools/system/localtime/default.nix
 +++ b/pkgs/tools/system/localtime/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, systemd, polkit, fetchFromGitHub, buildGoPackage, m4}:
-+{ stdenv, fetchFromGitHub, buildGoPackage, m4 }:
+@@ -13,7 +13,10 @@ buildGoPackage rec {
  
- buildGoPackage rec {
-   name = "localtime-2017-11-07";
-@@ -11,18 +11,17 @@ buildGoPackage rec {
-   };
-   goPackagePath = "github.com/Stebalien/localtime";
+   buildInputs = [ m4 ];
  
--  buildInputs = [ systemd polkit m4 ];
-+  buildInputs = [ m4 ];
- 
--  makeFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [ "PREFIX=$(out)" "BINDIR=$(bin)/bin" ];
+-  makeFlags = [ "PREFIX=$(out)" "BINDIR=$(bin)/bin" ];
++  makeFlags = [ 
++    "PREFIX=${placeholder "out"}" 
++    "BINDIR=${placeholder "bin"}/bin" 
++  ];
  
    buildPhase = ''
      cd go/src/${goPackagePath}
--    make localtimed
-+    make $makeFlags
-   '';
- 
-   installPhase = ''
--    mkdir -p $bin/bin
--    install -Dm555 localtimed $bin/bin
-+    make install $makeFlags
-   '';
- 
-   meta = with stdenv.lib; {
