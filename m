@@ -1,33 +1,39 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3-wk-switch: 2019-06-14 -> 2019-05-10
-Date: Sun, 16 Jun 2019 19:09:17 +0000
-Message-ID: <63233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3-wk-switch: 2019-06-14 -> 2019-05-10
+Date: Sun, 16 Jun 2019 19:09:18 +0000
+Message-ID: <63233.patch.4770602dbdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <63233@nixpkgs.nixlore.dev>
+References: <63233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63233/commits/4770602dbdd3729c68da03a8a97a9de596861bbf
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/i3/wk-switch.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63233
-base-commit: 486626bd70a6aa0542f27996b009281f1d6929dc
+diff --git a/pkgs/applications/window-managers/i3/wk-switch.nix b/pkgs/applications/window-managers/i3/wk-switch.nix
+index 5b1cdbe05f5d..8f8d29cc4199 100644
+--- a/pkgs/applications/window-managers/i3/wk-switch.nix
++++ b/pkgs/applications/window-managers/i3/wk-switch.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "i3-wk-switch";
+-  version = "2019-05-10";
++  version = "2019-06-14";
+ 
+   src = fetchFromGitHub {
+     owner = "tmfink";
+     repo = pname;
+-    rev = "05a2d5d35e9841d2a26630f1866fc0a0e8e708eb";
+-    sha256 = "0ln192abdqrrs7rdazp9acbji2y6pf68z2d1by4nf2q529dh24dc";
++    rev = "522b63f6d265e0b7108a7f26fb0ce76810a2f480";
++    sha256 = "0m9zdj7w9z93lcrdgpflrqn1cnp91ann3jf1l4ipjl1nzz2kin13";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [ i3ipc ];
