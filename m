@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazelisk: 0.0.4 -> 0.0.7
-Date: Sun, 16 Jun 2019 16:07:13 +0000
-Message-ID: <63217.c502464955@nixpkgs.nixlore.dev>
-In-Reply-To: <63217@nixpkgs.nixlore.dev>
-References: <63217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: CVE-2019-5435
+Date: Sun, 16 Jun 2019 16:07:16 +0000
+Message-ID: <63203.c502464960@nixpkgs.nixlore.dev>
+In-Reply-To: <63203@nixpkgs.nixlore.dev>
+References: <63203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63217#issuecomment-502464955
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63203#issuecomment-502464960
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut can you please test this out for me? Thx!
+Well, hopefully it will last long enough.  The point of using `fetchpatch` is that from time to time the patches generated dynamically change in insignificant details.  (When they upgrade git or something.)
