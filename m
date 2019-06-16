@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] pythonPackages.pytest-watch: init at 4.2.0
-Date: Sun, 16 Jun 2019 08:06:39 +0000
-Message-ID: <63007.rc294072725@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2019 08:06:48 +0000
+Message-ID: <63007.rc294072731@nixpkgs.nixlore.dev>
 In-Reply-To: <63007.patch.cfd470dc5f88@nixpkgs.nixlore.dev>
 References: <63007@nixpkgs.nixlore.dev> <63007.patch.cfd470dc5f88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r294072725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r294072731
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,6 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,33 @@
 > +{ lib
 > +, pkgs
-> +, pythonPackages
 
 ```suggestion
 ```
