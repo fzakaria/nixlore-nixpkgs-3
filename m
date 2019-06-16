@@ -1,39 +1,45 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perlPackages.CatalystPluginSmartURI: init at 0.041
-Date: Sun, 16 Jun 2019 18:06:18 +0000
-Message-ID: <63230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.URISmartURI: init at 0.032
+Date: Sun, 16 Jun 2019 18:06:19 +0000
+Message-ID: <63230.patch.c6302d4083aa@nixpkgs.nixlore.dev>
+In-Reply-To: <63230@nixpkgs.nixlore.dev>
+References: <63230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63230/commits/c6302d4083aa20ac27a2707c86d0f050a1fb2186
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package allows Catalyst web projects to use relative URLs instead of absolute URLs. This is specifically interesting to me for Hydra, because using relative URLs allows using Hydra behind a proxy without extra configuration. I've tested Hydra with this package and it works well.
-
-Once this package has been merged for a while, I'll send PRs to both the Hydra repo and to Nixpkgs to add this package as a dependency.
-
-Pinging @volth for review of Perl, @grahamc and @edolstra for relevance to Hydra
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63230
-base-commit: 4b7ee5561390dadb5786b0a3fc5cd818ddb12379
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 338e4b61ff48..b83e721168b7 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14851,6 +14851,22 @@ let
+     };
+   };
+ 
++  URISmartURI = buildPerlPackage rec {
++    pname = "URI-SmartURI";
++    version = "0.032";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/R/RK/RKITOVER/${pname}-${version}.tar.gz";
++      sha256 = "0b2grkmkbnp37q85wj7jpj5zr93vdbisgxlls2vl5q928rwln5zb";
++    };
++    checkInputs = [ TestNoWarnings TestFatal ];
++    propagatedBuildInputs = [ URI FileFindRule ListMoreUtils
++      ClassC3Componentised ClassLoad Moose ScalarListUtils namespaceclean ];
++    meta = {
++      description = "File storage backend for session data";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   SnowballNorwegian = buildPerlModule {
+      pname = "Snowball-Norwegian";
+      version = "1.2";
