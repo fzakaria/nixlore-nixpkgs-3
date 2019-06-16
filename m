@@ -1,27 +1,27 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: 7.4.909 -> 8.1.1517
-Date: Sun, 16 Jun 2019 22:10:06 +0000
-Message-ID: <62934.rc294102406@nixpkgs.nixlore.dev>
-In-Reply-To: <62934.rc294097068@nixpkgs.nixlore.dev>
-References: <62934@nixpkgs.nixlore.dev> <62934.rc294097068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] pythonPackages.pytest-watch: init at 4.2.0
+Date: Sun, 16 Jun 2019 22:11:19 +0000
+Message-ID: <63007.rc294102442@nixpkgs.nixlore.dev>
+In-Reply-To: <63007.rc294072710@nixpkgs.nixlore.dev>
+References: <63007@nixpkgs.nixlore.dev> <63007.rc294072710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62934#discussion_r294102406
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63007#discussion_r294102442
+X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-> @@ -1,55 +1,73 @@
+> diff --git a/pkgs/development/python-modules/pytest-watch/default.nix b/pkgs/development/python-modules/pytest-watch/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> -    # Don't create custom icons.
-> -    substituteInPlace src/MacVim/icons/Makefile --replace '$(MAKE) -C makeicns' ""
-> -    substituteInPlace src/MacVim/icons/make_icons.py --replace "dont_create = False" "dont_create = True"
-> -
-> -    # Full path to xcodebuild
-> -    substituteInPlace src/Makefile --replace "xcodebuild" "/usr/bin/xcodebuild"
-> +    for nib in MainMenu Preferences; do
-> +      /usr/bin/ibtool --compile src/MacVim/English.lproj/$nib.nib/keyedobjects.nib src/MacVim/English.lproj/$nib.nib
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "06136f03d5b361718b8d0d234042f7b2f203910d8568f63df2f866b547b3d4b9";
+> +  };
+> +
+> +  # No Tests
+> +  doCheck = false;
+> +  buildInputs = [ pytest ];
 
-What version of macOS does Hydra run on, and what's the minimum version of macOS that Nix supports? `/usr/bin/ibtool` should exist on any version of macOS from the past few years at least. I suppose this could be `/usr/bin/xcrun ibtool` instead if we need to support a version of macOS that predates the introduction of the full set of build tools into `/usr/bin`.
+Does not build without `pytest`. I could use `nativeBuildInputs`, but it would be pointless to have `pytest-watch` without `pytest`, right?
