@@ -1,27 +1,22 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-mpv: 0.13 -> 0.16
-Date: Sun, 16 Jun 2019 03:02:30 +0000
-Message-ID: <63179.rc294065746@nixpkgs.nixlore.dev>
-In-Reply-To: <63179.rc294064343@nixpkgs.nixlore.dev>
-References: <63179@nixpkgs.nixlore.dev> <63179.rc294064343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmake: init at 20121212
+Date: Sun, 16 Jun 2019 03:53:01 +0000
+Message-ID: <63181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63179#discussion_r294065746
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63181
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gnome-mpv/default.nix b/pkgs/applications/video/gnome-mpv/default.nix
-> @@ -4,22 +4,25 @@
-> [...]
->  
->    src = fetchFromGitHub {
-> -    owner = "gnome-mpv";
-> -    repo = "gnome-mpv";
-> -    rev = "0d73b33d60050fd32bf8fae77d831548970a0b69"; # upstream forgot to update appdata
-> -    # rev = "v${version}";
-> -    sha256 = "1cjhw3kz163iwj2japhnv354i1lr112xyyfkxw82cwy2554cfim4";
-> +    owner = pname;
+###### Things done
 
-Done.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63181
+base-commit: b1ee53d87bd369293db68051b67de6286acbb510
