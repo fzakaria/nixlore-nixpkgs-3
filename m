@@ -1,16 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyo3-pack: 0.5.0 -> 0.6.1
-Date: Mon, 17 Jun 2019 12:20:29 +0000
-Message-ID: <63321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyo3-pack: 0.5.0 -> 0.6.1
+Date: Mon, 17 Jun 2019 12:20:30 +0000
+Message-ID: <63321.patch.2cc2ccdec1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <63321@nixpkgs.nixlore.dev>
+References: <63321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63321/commits/2cc2ccdec1d9b5f8af0e9785f034847ebe08749d
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changes:
 
@@ -19,23 +19,31 @@ Changes:
 - Removes custom progress bar.
 
 https://github.com/PyO3/pyo3-pack/releases/tag/v0.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/pyo3-pack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63321
-base-commit: 069f2235af96aa5af939f1badfee90ca2a9f42ff
+diff --git a/pkgs/development/tools/rust/pyo3-pack/default.nix b/pkgs/development/tools/rust/pyo3-pack/default.nix
+index 91d25fe68071..a17d50262a0e 100644
+--- a/pkgs/development/tools/rust/pyo3-pack/default.nix
++++ b/pkgs/development/tools/rust/pyo3-pack/default.nix
+@@ -5,16 +5,16 @@ let
+   inherit (darwin.apple_sdk.frameworks) Security;
+ in rustPlatform.buildRustPackage rec {
+   name = "pyo3-pack-${version}";
+-  version = "0.5.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "pyo3-pack";
+     rev = "v${version}";
+-    sha256 = "0577v8nqjbb7l7fqvac706bg9zrcp8fbh9ca1mkj44db12v02kgb";
++    sha256 = "0zk0jhr7lnl9z6c8pbk7si3wa8b1kqzj3wrslc1n5fjla7xx8fzn";
+   };
+ 
+-  cargoSha256 = "1prwgkgvg11cbpx086irrafg59mfvnykadagcp3qgyry6d82blsv";
++  cargoSha256 = "13gycipxc17baxg8nvjzkw96i1pxgncx7qjcrm9aab7p9vi2vrih";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
