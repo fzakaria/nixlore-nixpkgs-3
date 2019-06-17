@@ -1,15 +1,15 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang can't be used to cross-build packages.
-Date: Fri, 31 May 2019 05:01:25 +0000
-Message-ID: <40934.c497576104@nixpkgs.nixlore.dev>
-In-Reply-To: <40934@nixpkgs.nixlore.dev>
-References: <40934@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 42 (master)
+Date: Mon, 17 Jun 2019 09:28:21 +0000
+Message-ID: <40765.c502607336@nixpkgs.nixlore.dev>
+In-Reply-To: <40765@nixpkgs.nixlore.dev>
+References: <40765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40934#issuecomment-497576104
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40765#issuecomment-502607336
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Is there any way to get a working cc-wrapper that uses `buildPlatform.clang` yet?
+18.09 is EOL
