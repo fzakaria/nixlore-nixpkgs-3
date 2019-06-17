@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects: 4.6.2 -> 4.6.3
-Date: Mon, 17 Jun 2019 18:18:29 +0000
-Message-ID: <63338.merged.1560795509@nixpkgs.nixlore.dev>
-In-Reply-To: <63338@nixpkgs.nixlore.dev>
-References: <63338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial vdr plugin xineliboutput-2.1.0
+Date: Mon, 17 Jun 2019 18:23:19 +0000
+Message-ID: <63113.r250669471@nixpkgs.nixlore.dev>
+In-Reply-To: <63113@nixpkgs.nixlore.dev>
+References: <63113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63338
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63113#pullrequestreview-250669471
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed63124f7337652aebafeb9877b75535d401fd90.
+Approved.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
