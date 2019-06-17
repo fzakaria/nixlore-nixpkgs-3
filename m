@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel.nix: boot.vesa implies nomodeset
-Date: Mon, 17 Jun 2019 19:23:58 +0000
-Message-ID: <63090.r250698538@nixpkgs.nixlore.dev>
-In-Reply-To: <63090@nixpkgs.nixlore.dev>
-References: <63090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.django_2_2: 2.2.1 -> 2.2.2
+Date: Mon, 17 Jun 2019 19:25:55 +0000
+Message-ID: <63354.merged.1560799555@nixpkgs.nixlore.dev>
+In-Reply-To: <63354@nixpkgs.nixlore.dev>
+References: <63354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63090#pullrequestreview-250698538
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63354
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Merged into master as 994a2319a17a5ef8d0f05f3171814df405b2ec60.
