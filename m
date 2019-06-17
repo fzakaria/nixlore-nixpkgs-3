@@ -1,17 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 9.400.4 -> 9.500.2
-Date: Mon, 17 Jun 2019 05:12:12 +0000
-Message-ID: <63213.r250294273@nixpkgs.nixlore.dev>
-In-Reply-To: <63213@nixpkgs.nixlore.dev>
-References: <63213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] givaro: 4.1.0 -> 4.1.1
+Date: Mon, 17 Jun 2019 05:23:14 +0000
+Message-ID: <63256.c502538550@nixpkgs.nixlore.dev>
+In-Reply-To: <63256@nixpkgs.nixlore.dev>
+References: <63256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63213#pullrequestreview-250294273
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63256#issuecomment-502538550
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>
+@GrahamcOfBorg build ffpack
