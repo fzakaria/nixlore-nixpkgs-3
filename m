@@ -1,81 +1,48 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] freecad: python3, qt5, occt7
-Date: Mon, 17 Jun 2019 16:36:44 +0000
-Message-ID: <63348.patch.ad409cead6f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] soxt: 1.3.0 -> unstable-2019-06-14
+Date: Mon, 17 Jun 2019 16:36:45 +0000
+Message-ID: <63348.patch.d8392958f720@nixpkgs.nixlore.dev>
 In-Reply-To: <63348@nixpkgs.nixlore.dev>
 References: <63348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348/commits/ad409cead6f9e51943daf5f02f1b78c7699ce728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348/commits/d8392958f7204b5afe1d6c8e75c7bb826d9c931a
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/graphics/freecad/default.nix | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/soxt/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index 130e8255aa36..8fc39ded6383 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchurl, cmake, coin3d, xercesc, ode, eigen, qt4, opencascade, gts
--, hdf5, vtk, medfile, zlib, python27Packages, swig, gfortran
--, soqt, libf2c, makeWrapper
-+{ stdenv, fetchurl, cmake, ninja, coin3d, xercesc, ode, eigen, qt5, opencascade-occt, gts
-+, hdf5, vtk, medfile, zlib, python3Packages, swig, gfortran, libXmu
-+, soqt, libf2c, libGLU, makeWrapper, pkgconfig
- , mpi ? null }:
+diff --git a/pkgs/development/libraries/soxt/default.nix b/pkgs/development/libraries/soxt/default.nix
+index c219d5bfb362..50ba9c944ab5 100644
+--- a/pkgs/development/libraries/soxt/default.nix
++++ b/pkgs/development/libraries/soxt/default.nix
+@@ -1,15 +1,18 @@
+-{ fetchurl, stdenv, coin3d, motif, xlibsWrapper, libGLU_combined }:
++{ fetchhg, stdenv, cmake, coin3d, motif, xlibsWrapper, libXmu, libGLU_combined }:
  
- assert mpi != null;
+ stdenv.mkDerivation rec {
+-  name = "soxt-${version}";
+-  version = "1.3.0";
++  pname = "soxt";
++  version = "unstable-2019-06-14";
  
- let
--  pythonPackages = python27Packages;
-+  pythonPackages = python3Packages;
- in stdenv.mkDerivation rec {
-   name = "freecad-${version}";
-   version = "0.18.2";
-@@ -16,13 +16,27 @@ in stdenv.mkDerivation rec {
-     sha256 = "1r5rhaiq22yhrfpmcmzx6bflqj6q9asbyjyfja4x4rzfy9yh0a4v";
+-  src = fetchurl {
+-    url = "https://bitbucket.org/Coin3D/coin/downloads/SoXt-${version}.tar.gz";
+-    sha256= "f5443aadafe8e2222b9b5a23d1f228bb0f3e7d98949b8ea8676171b7ea5bf013";
++  src = fetchhg {
++    url = "https://bitbucket.org/Coin3D/soxt";
++    rev = "85e135bb266fbb17e47fc336b876a576a239c15c";
++    sha256 = "0vk5cgn53yqf7csqdnlnyyhi4mbgx4wlsq70613p5fgxlvxzhcym";
++    fetchSubrepos = true;
    };
  
--  buildInputs = [ cmake coin3d xercesc ode eigen qt4 opencascade gts
--    zlib  swig gfortran soqt libf2c makeWrapper  mpi vtk hdf5 medfile
--  ] ++ (with pythonPackages; [
--    matplotlib pycollada pyside pysideShiboken pysideTools pivy python boost
-+  nativeBuildInputs = [ cmake ninja pkgconfig pythonPackages.pyside2-tools ];
-+  buildInputs = [ cmake coin3d xercesc ode eigen opencascade-occt gts
-+    zlib swig gfortran soqt libf2c makeWrapper mpi vtk hdf5 medfile
-+    libGLU libXmu
-+  ] ++ (with qt5; [
-+    qtbase qttools qtwebkit
-+  ]) ++ (with pythonPackages; [
-+    matplotlib pycollada shiboken2 pyside2 pyside2-tools pivy python boost
-   ]);
+-  buildInputs = [ coin3d motif xlibsWrapper libGLU_combined ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ coin3d motif xlibsWrapper libGLU_combined libXmu ];
  
--  enableParallelBuilding = true;
-+  cmakeFlags = [
-+    "-DBUILD_QT5=ON"
-+    "-DSHIBOKEN_INCLUDE_DIR=${pythonPackages.shiboken2}/include"
-+    "-DSHIBOKEN_LIBRARY=Shiboken2::libshiboken"
-+    ("-DPYSIDE_INCLUDE_DIR=${pythonPackages.pyside2}/include"
-+      + ";${pythonPackages.pyside2}/include/PySide2/QtCore"
-+      + ";${pythonPackages.pyside2}/include/PySide2/QtWidgets"
-+      + ";${pythonPackages.pyside2}/include/PySide2/QtGui"
-+      )
-+    "-DPYSIDE_LIBRARY=PySide2::pyside2"
-+  ];
- 
-   # This should work on both x86_64, and i686 linux
-   preBuild = ''
-@@ -42,7 +56,7 @@ in stdenv.mkDerivation rec {
-   postFixup = ''
-     mv $out/share/doc $out
-   '';
--    
-+
    meta = with stdenv.lib; {
-     description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";
-     homepage = https://www.freecadweb.org/;
+     homepage = https://bitbucket.org/Coin3D/coin/wiki/Home;
