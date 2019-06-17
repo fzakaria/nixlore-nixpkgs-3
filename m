@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r18.09] exim: add patch for CVE-2019-10149
-Date: Mon, 17 Jun 2019 12:52:56 +0000
-Message-ID: <62861.merged.1560775976@nixpkgs.nixlore.dev>
-In-Reply-To: <62861@nixpkgs.nixlore.dev>
-References: <62861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waf: Added support for optional extra tools
+Date: Mon, 17 Jun 2019 14:23:53 +0000
+Message-ID: <63042.merged.1560781433@nixpkgs.nixlore.dev>
+In-Reply-To: <63042@nixpkgs.nixlore.dev>
+References: <63042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62861
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63042
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as bce378d215b6891b0c504867cee376274b021af6.
+Merged into master as 2b51328002dd38ff706cecd3855cd502d08c76a1.
