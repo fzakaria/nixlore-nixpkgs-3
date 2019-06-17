@@ -1,22 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial vdr plugin xineliboutput-2.1.0
-Date: Mon, 17 Jun 2019 16:54:13 +0000
-Message-ID: <63113.rc294393614@nixpkgs.nixlore.dev>
-In-Reply-To: <63113.rc293744921@nixpkgs.nixlore.dev>
-References: <63113@nixpkgs.nixlore.dev> <63113.rc293744921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: document that nix will not support derivations in meta
+Date: Mon, 17 Jun 2019 17:09:42 +0000
+Message-ID: <63351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63113#discussion_r294393614
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63351
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-> @@ -11,6 +12,8 @@ let
->    };
->  in {
->  
-> +  xineliboutput = callPackage ./xineliboutput {};
+That's sad to me, but… https://github.com/NixOS/nix/issues/2532
 
-I think also, this file should be splitted.
+cc @flokli @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63351
+base-commit: b7d2f37680080b6dd0b835af7d3bb8a6292fc430
