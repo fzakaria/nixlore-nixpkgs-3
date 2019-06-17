@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] freecad: python3, qt5, occt7
-Date: Mon, 17 Jun 2019 16:43:11 +0000
-Message-ID: <63348.c502761289@nixpkgs.nixlore.dev>
-In-Reply-To: <63348@nixpkgs.nixlore.dev>
-References: <63348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial vdr plugin xineliboutput-2.1.0
+Date: Mon, 17 Jun 2019 16:50:33 +0000
+Message-ID: <63113.c502763788@nixpkgs.nixlore.dev>
+In-Reply-To: <63113@nixpkgs.nixlore.dev>
+References: <63113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348#issuecomment-502761289
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63113#issuecomment-502763788
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Thanks a lot for the valuable comments. I could take every hint into account.
