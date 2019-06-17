@@ -1,77 +1,64 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] pythonPackages.pivy: 20101207 -> 0.6.5a2
-Date: Mon, 17 Jun 2019 16:36:42 +0000
-Message-ID: <63348.patch.611717602b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] opencascade-occt: remove unused depdendencies
+Date: Mon, 17 Jun 2019 16:36:43 +0000
+Message-ID: <63348.patch.9a40e48d87a0@nixpkgs.nixlore.dev>
 In-Reply-To: <63348@nixpkgs.nixlore.dev>
 References: <63348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348/commits/611717602b876a36ad762a565b999267487d4db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348/commits/9a40e48d87a07da2d7770e31caf475ea64c161d2
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pivy/default.nix           | 37 ++++++++++++-------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ .../libraries/opencascade-occt/default.nix    | 30 +++++--------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
-index 37c999e86b4c..9ff1094aec13 100644
---- a/pkgs/development/python-modules/pivy/default.nix
-+++ b/pkgs/development/python-modules/pivy/default.nix
-@@ -1,31 +1,40 @@
+diff --git a/pkgs/development/libraries/opencascade-occt/default.nix b/pkgs/development/libraries/opencascade-occt/default.nix
+index 2d1e0ffb2005..83b1cfc2addf 100644
+--- a/pkgs/development/libraries/opencascade-occt/default.nix
++++ b/pkgs/development/libraries/opencascade-occt/default.nix
+@@ -1,22 +1,10 @@
 -{ stdenv
--, buildPythonPackage
--, fetchhg
--, pkgs
--, isPy3k
+-, fetchurl
+-, cmake
+-, tcl
+-, tk
+-, vtk
+-, mesa_glu
+-, libXext
+-, libXmu
+-, libXi
+-, doxygen
 -}:
-+{ stdenv, buildPythonPackage, fetchFromGitHub, pkgs }:
++{ stdenv, fetchurl, fetchpatch, cmake, ninja, tcl, tk,
++  libGL, libGLU, libXext, libXmu, libXi }:
  
- buildPythonPackage rec {
--  version = "20101207";
-   pname = "pivy";
--  disabled = isPy3k; # Judging from SyntaxError
-+  version = "0.6.5a2";
+-let version = "7.3.0p3";
+-    commit = "V${builtins.replaceStrings ["."] ["_"] version}";
+-
+-in stdenv.mkDerivation {
+-
+-  name = "opencascade-occt-${version}";
++stdenv.mkDerivation rec {
++  pname = "opencascade-occt";
++  version = "7.3.0p3";
++  commit = "V${builtins.replaceStrings ["."] ["_"] version}";
  
--  src = fetchhg {
--    url = "https://bitbucket.org/Coin3D/pivy";
--    rev = "8eab90908f2a3adcc414347566f4434636202344";
--    sha256 = "18n14ha2d3j3ghg2f2aqnf2mks94nn7ma9ii7vkiwcay93zm82cf";
-+  src = fetchFromGitHub {
-+    owner = "FreeCAD";
-+    repo = "pivy";
-+    rev = version;
-+    sha256 = "1w03jaha36bjyfaz8hchnv8yrkm5715w15crhd3qrlagz8fs38hm";
+   src = fetchurl {
+     name = "occt-${commit}.tar.gz";
+@@ -24,10 +12,8 @@ in stdenv.mkDerivation {
+     sha256 = "0k9c3ypcnjcilq1dhsf6xxbd52gyq4h5rchvp30k3c8ph4ris5pz";
    };
  
-   nativeBuildInputs = with pkgs; [
--    swig1 coin3d soqt
-+    swig qt5.qmake cmake
-   ];
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ tcl tk vtk mesa_glu libXext libXmu libXi doxygen ];
+-
+-  enableParallelBuilding = true;
++  nativeBuildInputs = [ cmake ninja ];
++  buildInputs = [ tcl tk libGL libGLU libXext libXmu libXi ];
  
-   buildInputs = with pkgs; with xorg; [
--    coin3d soqt
-+    coin3d soqt qt5.qtbase
-     libGLU_combined
-     libXi libXext libSM libICE libX11
-   ];
- 
-+  NIX_CFLAGS_COMPILE = [
-+    "-I${pkgs.qt5.qtbase.dev}/include/QtCore"
-+    "-I${pkgs.qt5.qtbase.dev}/include/QtGui"
-+    "-I${pkgs.qt5.qtbase.dev}/include/QtOpenGL"
-+    "-I${pkgs.qt5.qtbase.dev}/include/QtWidgets"
-+  ];
-+
-+  doCheck = false;
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace \$'{SoQt_INCLUDE_DIRS}' \
-+      \$'{Coin_INCLUDE_DIR}'\;\$'{SoQt_INCLUDE_DIRS}'
-+  '';
-+
    meta = with stdenv.lib; {
-     homepage = http://pivy.coin3d.org/;
-     description = "A Python binding for Coin";
+     description = "Open CASCADE Technology, libraries for 3D modeling and numerical simulation";
