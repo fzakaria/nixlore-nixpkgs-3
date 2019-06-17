@@ -1,17 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial vdr plugin xineliboutput-2.1.0
-Date: Mon, 17 Jun 2019 18:23:19 +0000
-Message-ID: <63113.r250669471@nixpkgs.nixlore.dev>
-In-Reply-To: <63113@nixpkgs.nixlore.dev>
-References: <63113@nixpkgs.nixlore.dev>
+Subject: cups service is restarted when no configuration changes
+Date: Mon, 17 Jun 2019 18:29:31 +0000
+Message-ID: <63362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63113#pullrequestreview-250669471
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63362
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+```nixos-rebuild switch``` seems to always think cups needs to be restarted. I always get this when running it:
+
+```
+the following new units were started: cups-browsed.service, cups.service
+````
+
+My relevant configuration looks like this:
+
+```
+  services.printing = {
+    enable = true;
+    webInterface = false;
+  };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63362
