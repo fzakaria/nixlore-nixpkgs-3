@@ -1,44 +1,34 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgsStatic.gcc8 fails to build on unstable
-Date: Mon, 17 Jun 2019 07:45:07 +0000
-Message-ID: <63293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgit2: remove 0.26, default to 0.27
+Date: Mon, 17 Jun 2019 07:51:16 +0000
+Message-ID: <63294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63293
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63294
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-gcc -c -DHAVE_CONFIG_H -O2 -g -I/nix/store/637r9rfg768z29sqa9ppajjnkskszrja-glibc-2.27-dev/include -B/nix/store/db2fz1d8hka8xcyw4755ks081ljxwgac-glibc-2.27/lib/ -idirafter /nix/store/637r9rfg768z29sqa9ppajjnkskszrja-glibc-2.27-dev/include -idirafter /nix/store/d8k7bv2w9g669dv7r9z4wrr9cnzdncdv-gcc-7.4.0/lib/gcc/x86_64-unknown-linux-gnu/7.4.0/include-fixed  -Wl,-L/nix/store/db2fz1d8hka8xcyw4755ks081ljxwgac-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/db2fz1d8hka8xcyw4755ks081ljxwgac-glibc-2.27/lib -Wl,-L/nix/store/db2fz1d8hka8xcyw4755ks081ljxwgac-glibc-2.27/lib  -I. -I../../../gcc-8.3.0/libiberty/../include  -W -Wall -Wwrite-strings -Wc++-compat -Wstrict-prototypes -Wshadow=local -pedantic  -D_GNU_SOURCE ../../../gcc-8.3.0/libiberty/simple-object-elf.c -o simple-object-elf.o
-/nix/store/xv4daxyqasmaxd5q09gk2lr4l7kwg7v2-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/zd29705kj5wny2hnnl67zxpgxbm6fwzz-x86_64-unknown-linux-musl-stage-final-gcc-debug-7.4.0/lib/gcc/x86_64-unknown-linux-musl/7.4.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
-/nix/store/xv4daxyqasmaxd5q09gk2lr4l7kwg7v2-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/zd29705kj5wny2hnnl67zxpgxbm6fwzz-x86_64-unknown-linux-musl-stage-final-gcc-debug-7.4.0/lib/gcc/x86_64-unknown-linux-musl/7.4.0/crtend.o: relocation R_X86_64_32 against `.ctors' can not be used when making a shared object; recompile with -fPIC
-/nix/store/xv4daxyqasmaxd5q09gk2lr4l7kwg7v2-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: final link failed: nonrepresentable section on output
-collect2: error: ld returned 1 exit status
-make[3]: *** [Makefile:377: liblto_plugin.la] Error 1
-make[3]: Leaving directory '/build/build/lto-plugin'
-make[2]: *** [Makefile:291: all] Error 2
-make[2]: Leaving directory '/build/build/lto-plugin'
-make[1]: *** [Makefile:9623: all-lto-plugin] Error 2
-make[1]: *** Waiting for unfinished jobs....
-```
-### Steps to reproduce
-```
-nix-build '<nixpkgs>' -A pkgsStatic.gcc8
-```
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.50, NixOS, 19.09pre182743.7815c86c104 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre182743.7815c86c104"`
- - channels(tobim): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Motivation for this change
+All packages depending on libgit2 seem to support at least 0.27 now.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63293
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63294
+base-commit: 9de9a15b8603ab4bcef83b90ffe4b8841e3440dc
