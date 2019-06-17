@@ -1,15 +1,35 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.toggl-cli: init at 2.1.0 (and its dependencies)
-Date: Mon, 17 Jun 2019 19:45:35 +0000
-Message-ID: <63092.c502824137@nixpkgs.nixlore.dev>
-In-Reply-To: <63092@nixpkgs.nixlore.dev>
-References: <63092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] linux: multiple TCP-based remote denial of service vulnerabilities
+Date: Mon, 17 Jun 2019 19:46:38 +0000
+Message-ID: <63373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092#issuecomment-502824137
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63373
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace you are amazing - thank you for your review! Pushed the new changes.
+###### Motivation for this change
+
+https://github.com/Netflix/security-bulletins/blob/master/advisories/third-party/2019-001.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63373
+base-commit: 97b78363e35b1c91279a11ddceb6656083e9ee12
