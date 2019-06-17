@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: enable systemd-tmpfiles-setup and -clean for user sessions
-Date: Mon, 17 Jun 2019 02:37:55 +0000
-Message-ID: <62813.c502514811@nixpkgs.nixlore.dev>
-In-Reply-To: <62813@nixpkgs.nixlore.dev>
-References: <62813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: init at 0.8.3
+Date: Mon, 17 Jun 2019 03:01:52 +0000
+Message-ID: <63012.r250275802@nixpkgs.nixlore.dev>
+In-Reply-To: <63012@nixpkgs.nixlore.dev>
+References: <63012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62813#issuecomment-502514811
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63012#pullrequestreview-250275802
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They get activated for me automatically on login. The ``--setup``` unit cannot be activated manually.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
