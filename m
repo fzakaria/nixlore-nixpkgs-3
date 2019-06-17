@@ -1,27 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
-Date: Sun, 16 Jun 2019 22:03:46 +0000
-Message-ID: <57608.rc294102169@nixpkgs.nixlore.dev>
-In-Reply-To: <57608.rc294062620@nixpkgs.nixlore.dev>
-References: <57608@nixpkgs.nixlore.dev> <57608.rc294062620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.49.1_=E2=86=92_0.50.1?=
+Date: Mon, 17 Jun 2019 12:47:26 +0000
+Message-ID: <57767.c502668075@nixpkgs.nixlore.dev>
+In-Reply-To: <57767@nixpkgs.nixlore.dev>
+References: <57767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#discussion_r294102169
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57767#issuecomment-502668075
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-> @@ -1,148 +1,151 @@
-> [...]
-> -
->  let
-> -  opt = stdenv.lib.optional;
-> -  mkFlag = c: f: if c then "--enable-${f}" else "--disable-${f}";
-> -  major = "0.20";
-> -  minor = "23";
-> +  major = "0.21";
-> +  minor = "9";
-
-@Ekleog is correct about the version needing to be contiguous.
+http://mesonbuild.com/Release-notes-for-0-51-0.html
