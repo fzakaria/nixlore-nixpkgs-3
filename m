@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Fix Cassandra, improve config and tests
-Date: Sun, 16 Jun 2019 15:10:28 +0000
-Message-ID: <59179.r250236669@nixpkgs.nixlore.dev>
-In-Reply-To: <59179@nixpkgs.nixlore.dev>
-References: <59179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.pytest-watch: init at 4.2.0
+Date: Mon, 17 Jun 2019 06:00:59 +0000
+Message-ID: <59295.c502545539@nixpkgs.nixlore.dev>
+In-Reply-To: <59295@nixpkgs.nixlore.dev>
+References: <59295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179#pullrequestreview-250236669
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59295#issuecomment-502545539
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just some minor improvement comments, but I can't say I understand nix well enough to judge completely.
+This is now in nixpkgs
