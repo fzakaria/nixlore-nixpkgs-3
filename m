@@ -1,15 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ghasshee" <ghasshee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 6.6.8 -> 6.7.6
-Date: Mon, 17 Jun 2019 07:33:33 +0000
-Message-ID: <62727.merged.1560756813@nixpkgs.nixlore.dev>
-In-Reply-To: <62727@nixpkgs.nixlore.dev>
-References: <62727@nixpkgs.nixlore.dev>
+Subject: Re: sagemath8.6 inotebook cannot load jmol
+Date: Mon, 17 Jun 2019 07:39:41 +0000
+Message-ID: <62736.c502570211@nixpkgs.nixlore.dev>
+In-Reply-To: <62736@nixpkgs.nixlore.dev>
+References: <62736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62727
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62736#issuecomment-502570211
+X-GitHub-Login: ghasshee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac8d2d01b2acb27d76df0a1a8ffc4cafcbb22ef.
+@timokau 
+Thank you for the clarification. 
+Would you give me the way how to install threejs into /nix/store/ as the sage environment?
