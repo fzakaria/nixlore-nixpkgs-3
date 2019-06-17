@@ -1,38 +1,45 @@
 From: "avitex" <theavitex@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add avitex
-Date: Mon, 17 Jun 2019 12:35:40 +0000
-Message-ID: <63324.patch.f05ac9ee150d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] caffe: fix python build
+Date: Mon, 17 Jun 2019 12:35:41 +0000
+Message-ID: <63324.patch.2dc3e0162035@nixpkgs.nixlore.dev>
 In-Reply-To: <63324@nixpkgs.nixlore.dev>
 References: <63324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324/commits/f05ac9ee150d5db39a9ba17c24200c25dc1be01c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324/commits/2dc3e0162035ed372002ecf457dca9d6e2745d14
 X-GitHub-Login: avitex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/science/math/caffe/default.nix  | 2 +-
+ pkgs/applications/science/math/caffe/python.patch | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d9508ed7337e..f4fe79670ecf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -537,6 +537,15 @@
-     github = "averelld";
-     name = "averelld";
-   };
-+  avitex = {
-+    email = "theavitex@gmail.com";
-+    github = "avitex";
-+    name = "avitex";
-+    keys = [{
-+      longkeyid = "rsa4096/0x8B366C443CABE942";
-+      fingerprint = "271E 136C 178E 06FA EA4E  B854 8B36 6C44 3CAB E942";
-+    }];
-+  };
-   avnik = {
-     email = "avn@avnik.info";
-     github = "avnik";
+diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+index 3367fa87422b..2a736d3d398e 100644
+--- a/pkgs/applications/science/math/caffe/default.nix
++++ b/pkgs/applications/science/math/caffe/default.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags =
+     # It's important that caffe is passed the major and minor version only because that's what
+     # boost_python expects
+-    [ (if pythonSupport then "-Dpython_version=3${python.pythonVersion}" else "-DBUILD_python=OFF")
++    [ (if pythonSupport then "-Dpython_version=${python.pythonVersion}" else "-DBUILD_python=OFF")
+       "-DBLAS=open"
+     ] ++ (if cudaSupport then [
+            "-DCUDA_ARCH_NAME=All"
+diff --git a/pkgs/applications/science/math/caffe/python.patch b/pkgs/applications/science/math/caffe/python.patch
+index b1bed6c174b8..dac5071aa08c 100644
+--- a/pkgs/applications/science/math/caffe/python.patch
++++ b/pkgs/applications/science/math/caffe/python.patch
+@@ -64,7 +64,7 @@ index 4a5bac47..be026d43 100644
+ -  if(PYTHONLIBS_FOUND AND NUMPY_FOUND AND Boost_PYTHON_FOUND)
+ +  find_package(NumPy 1.7.1)
+ +  find_package(Boost 1.46 REQUIRED COMPONENTS python@major@@minor@)
+-+  if(PYTHONLIBS_FOUND AND NUMPY_FOUND AND BOOST_PYTHON@major@@minor@_FOUND)
+++  if(PYTHONLIBS_FOUND AND NUMPY_FOUND AND Boost_PYTHON@major@@minor@_FOUND)
+      set(HAVE_PYTHON TRUE)
+      if(BUILD_python_layer)
+        list(APPEND Caffe_DEFINITIONS PRIVATE -DWITH_PYTHON_LAYER)
