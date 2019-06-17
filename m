@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linux: multiple TCP-based remote denial of service vulnerabilities
-Date: Mon, 17 Jun 2019 20:41:18 +0000
-Message-ID: <63373.c502842791@nixpkgs.nixlore.dev>
-In-Reply-To: <63373@nixpkgs.nixlore.dev>
-References: <63373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.toggl-cli: init at 2.1.0 (and its dependencies)
+Date: Mon, 17 Jun 2019 20:43:53 +0000
+Message-ID: <63092.c502843652@nixpkgs.nixlore.dev>
+In-Reply-To: <63092@nixpkgs.nixlore.dev>
+References: <63092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63373#issuecomment-502842791
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092#issuecomment-502843652
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to 19.03.
+Great work here @mmahut :sparkles: 
+
+I think this is complete, can you squash the commits?
