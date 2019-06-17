@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos containers: containers/*/var/empty not removable, even by root
-Date: Mon, 17 Jun 2019 14:32:16 +0000
-Message-ID: <63028.c502708000@nixpkgs.nixlore.dev>
-In-Reply-To: <63028@nixpkgs.nixlore.dev>
-References: <63028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: add link to nixos test in passthru.tests
+Date: Mon, 17 Jun 2019 14:34:43 +0000
+Message-ID: <63048.c502709079@nixpkgs.nixlore.dev>
+In-Reply-To: <63048@nixpkgs.nixlore.dev>
+References: <63048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63028#issuecomment-502708000
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63048#issuecomment-502709079
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it already does: https://github.com/NixOS/nixpkgs/blob/be1c03ddaf867e9a58499cd790d5cd72cffc6fca/pkgs/tools/virtualization/nixos-container/nixos-container.pl#L293
+LGTM. Did grok through [the documentation of this attribute](https://github.com/NixOS/nixpkgs/commit/2986ce16a8012e90f0066b7bc9ccea1543644a4b) (thanks for that!) - while at it, can we also update the documentation there with the result of the discussion from https://github.com/NixOS/nix/issues/2532?
