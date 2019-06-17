@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime3: fix gksu support
-Date: Mon, 17 Jun 2019 10:35:24 +0000
-Message-ID: <63236.c502629138@nixpkgs.nixlore.dev>
-In-Reply-To: <63236@nixpkgs.nixlore.dev>
-References: <63236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtensorflow: 1.9 -> 1.14.0
+Date: Mon, 17 Jun 2019 10:40:21 +0000
+Message-ID: <63208.c502630542@nixpkgs.nixlore.dev>
+In-Reply-To: <63208@nixpkgs.nixlore.dev>
+References: <63208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63236#issuecomment-502629138
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63208#issuecomment-502630542
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At minimum, you will need `security.polkit.enable = true;` and then some polkit agent. Maybe `polkit_gnome` as documented in [Xfce section](https://nixos.org/nixos/manual/index.html#sec-xfce-polkit) of the manual.
+I'm working on upgrading the haskell package: https://github.com/tensorflow/haskell/pull/244
