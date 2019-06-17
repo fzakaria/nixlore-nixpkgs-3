@@ -1,15 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.vsts: init at 0.1.25
-Date: Mon, 17 Jun 2019 16:40:00 +0000
-Message-ID: <63184.c502760108@nixpkgs.nixlore.dev>
-In-Reply-To: <63184@nixpkgs.nixlore.dev>
-References: <63184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-prefetch-github: 2.2 -> 2.3
+Date: Mon, 17 Jun 2019 16:40:49 +0000
+Message-ID: <63349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63184#issuecomment-502760108
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63349
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to mention that `azure-devops` is still unstable, so these are the latest stable bindings.
+###### Motivation for this change
+The software had a new release upstream.  This PR updates the nix-prefetch-github in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63349
+base-commit: 8ce3def3d80d30e641576c9380acd65c7ec6a9fe
