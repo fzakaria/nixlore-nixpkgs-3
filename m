@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 69: bubblewrap-0.3.1: 1 advisory
-Date: Mon, 17 Jun 2019 05:36:13 +0000
-Message-ID: <63062.closed.1560749773@nixpkgs.nixlore.dev>
-In-Reply-To: <63062@nixpkgs.nixlore.dev>
-References: <63062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: 0.8.0 -> 0.8.1
+Date: Mon, 17 Jun 2019 05:43:31 +0000
+Message-ID: <63171.r250299850@nixpkgs.nixlore.dev>
+In-Reply-To: <63171@nixpkgs.nixlore.dev>
+References: <63171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63171#pullrequestreview-250299850
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
