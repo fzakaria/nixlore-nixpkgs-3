@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.11.384 -> 0.11.420
-Date: Mon, 17 Jun 2019 06:16:39 +0000
-Message-ID: <63274.c502548865@nixpkgs.nixlore.dev>
-In-Reply-To: <63274@nixpkgs.nixlore.dev>
-References: <63274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] phpfpm: do not run anything as root
+Date: Mon, 17 Jun 2019 06:16:50 +0000
+Message-ID: <63156.c502548904@nixpkgs.nixlore.dev>
+In-Reply-To: <63156@nixpkgs.nixlore.dev>
+References: <63156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63274#issuecomment-502548865
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63156#issuecomment-502548904
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test jackett
+сс @etu
