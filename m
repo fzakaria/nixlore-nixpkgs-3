@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winePackages.fonts: init at 4.0
-Date: Mon, 17 Jun 2019 15:46:48 +0000
-Message-ID: <63044.c502739882@nixpkgs.nixlore.dev>
-In-Reply-To: <63044@nixpkgs.nixlore.dev>
-References: <63044@nixpkgs.nixlore.dev>
+Subject: Re: nixos containers: containers/*/var/empty not removable, even by root
+Date: Mon, 17 Jun 2019 15:57:13 +0000
+Message-ID: <63028.c502744006@nixpkgs.nixlore.dev>
+In-Reply-To: <63028@nixpkgs.nixlore.dev>
+References: <63028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63044#issuecomment-502739882
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63028#issuecomment-502744006
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overhead of performing two separate builds instead of one with an output seems to be quite small here. Considering one build is much faster compared to the other, I think it is fine to have them separated.
+It seems like it. I couldn't figure out how the (declarative) container state is cleared by looking at the containers.nix module, though.
