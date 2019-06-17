@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mlgmpidl: 1.2.8 -> 1.2.10
-Date: Mon, 17 Jun 2019 06:32:35 +0000
-Message-ID: <62944.merged.1560753155@nixpkgs.nixlore.dev>
-In-Reply-To: <62944@nixpkgs.nixlore.dev>
-References: <62944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 6.6.8 -> 6.7.6
+Date: Mon, 17 Jun 2019 07:33:33 +0000
+Message-ID: <62727.merged.1560756813@nixpkgs.nixlore.dev>
+In-Reply-To: <62727@nixpkgs.nixlore.dev>
+References: <62727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62944
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62727
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b00a5f55576536dbc7563fa20ebe3cfbea8c865b.
+Merged into master as fac8d2d01b2acb27d76df0a1a8ffc4cafcbb22ef.
