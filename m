@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.releases: init at 1.6.1
-Date: Mon, 17 Jun 2019 20:11:23 +0000
-Message-ID: <63237.c502832717@nixpkgs.nixlore.dev>
-In-Reply-To: <63237@nixpkgs.nixlore.dev>
-References: <63237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: fix threejs integration [19.03]
+Date: Mon, 17 Jun 2019 20:14:12 +0000
+Message-ID: <63376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63237#issuecomment-502832717
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63376
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pausing progress on this PR until I upstream some dependency fixes in targeted repos
+Backport of the bugfix in https://github.com/NixOS/nixpkgs/pull/63375.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63376
+base-commit: 07103a2a297987b3f22115696f7532997db0971e
