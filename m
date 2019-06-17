@@ -1,112 +1,98 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pythonPackages.shiboken2: init at 5.12.3
-Date: Mon, 17 Jun 2019 16:36:37 +0000
-Message-ID: <63348.patch.b0aab3026f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] pythonPackages.pyside2: init at 5.12.3
+Date: Mon, 17 Jun 2019 16:36:38 +0000
+Message-ID: <63348.patch.be4d04de473d@nixpkgs.nixlore.dev>
 In-Reply-To: <63348@nixpkgs.nixlore.dev>
 References: <63348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348/commits/b0aab3026f10421992168a2c1be1dd498b18b406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348/commits/be4d04de473d48353aa582885a98d9fb70c4eae6
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shiboken2/default.nix      | 36 +++++++++++++++++++
- .../shiboken2/nix_compile_cflags.patch        | 27 ++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 3 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/shiboken2/default.nix
- create mode 100644 pkgs/development/python-modules/shiboken2/nix_compile_cflags.patch
+ .../python-modules/pyside2/default.nix        | 38 +++++++++++++++++++
+ .../dont_ignore_optional_modules.patch        | 11 ++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyside2/default.nix
+ create mode 100644 pkgs/development/python-modules/pyside2/dont_ignore_optional_modules.patch
 
-diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
+diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
 new file mode 100644
-index 000000000000..82dfa3c4ea2a
+index 000000000000..afa48569e2ac
 --- /dev/null
-+++ b/pkgs/development/python-modules/shiboken2/default.nix
-@@ -0,0 +1,36 @@
-+{ buildPythonPackage, python, fetchurl, stdenv, pyside2,
-+  cmake, qt5, llvmPackages }:
++++ b/pkgs/development/python-modules/pyside2/default.nix
+@@ -0,0 +1,38 @@
++{ buildPythonPackage, python, fetchurl, stdenv,
++  cmake, ninja, qt5, shiboken2 }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "shiboken2";
++  pname = "pyside2";
++  version = "5.12.3";
 +
-+  inherit (pyside2) version src;
++  src = fetchurl {
++    url = "https://download.qt.io/official_releases/QtForPython/pyside2/PySide2-${version}-src/pyside-setup-everywhere-src-${version}.tar.xz";
++    sha256 = "0hk89jm8pa0q6kifask5rrffa3bvx02dg2f97ibv7wds9dysnyjg";
++  };
 +
 +  patches = [
-+    ./nix_compile_cflags.patch
++    ./dont_ignore_optional_modules.patch
 +  ];
 +
 +  postPatch = ''
-+    cd sources/shiboken2
++    cd sources/pyside2
 +  '';
-+
-+  CLANG_INSTALL_DIR = "${llvmPackages.libclang.out}";
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ llvmPackages.libclang python qt5.qtbase qt5.qtxmlpatterns ];
 +
 +  cmakeFlags = [
 +    "-DBUILD_TESTS=OFF"
++    "-DPYTHON_EXECUTABLE=${python.interpreter}"
 +  ];
 +
-+  postInstall = ''
-+    rm $out/bin/shiboken_tool.py
-+  '';
++  nativeBuildInputs = [ cmake ninja qt5.qmake shiboken2 python ];
++  buildInputs = with qt5; [
++    qtbase qtxmlpatterns qtmultimedia qttools qtx11extras qtlocation qtscript
++    qtwebsockets qtwebengine qtwebchannel qtcharts qtsensors qtsvg
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Generator for the PySide2 Qt bindings";
-+    license = with licenses; [ gpl2 lgpl21 ];
++    description = "LGPL-licensed Python bindings for Qt";
++    license = licenses.lgpl21;
 +    homepage = "https://wiki.qt.io/Qt_for_Python";
 +    maintainers = with maintainers; [ gebner ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/shiboken2/nix_compile_cflags.patch b/pkgs/development/python-modules/shiboken2/nix_compile_cflags.patch
+diff --git a/pkgs/development/python-modules/pyside2/dont_ignore_optional_modules.patch b/pkgs/development/python-modules/pyside2/dont_ignore_optional_modules.patch
 new file mode 100644
-index 000000000000..0884c020e832
+index 000000000000..681e16a2bfd3
 --- /dev/null
-+++ b/pkgs/development/python-modules/shiboken2/nix_compile_cflags.patch
-@@ -0,0 +1,27 @@
-+--- pyside-setup-everywhere-src-5.12.3/sources/shiboken2/ApiExtractor/clangparser/compilersupport.cpp~	2019-06-15 10:31:04.712949189 +0200
-++++ pyside-setup-everywhere-src-5.12.3/sources/shiboken2/ApiExtractor/clangparser/compilersupport.cpp	2019-06-15 11:52:52.894987343 +0200
-+@@ -317,15 +317,15 @@
-+     }
-+ #endif // NEED_CLANG_BUILTIN_INCLUDES
-+ 
-+-    // Append the c++ include paths since Clang is unable to find <list> etc
-+-    // on RHEL 7 with g++ 6.3 or CentOS 7.2.
-+-    // A fix for this has been added to Clang 5.0, so, the code can be removed
-+-    // once Clang 5.0 is the minimum version.
-+-    if (needsGppInternalHeaders()) {
-+-        const HeaderPaths gppPaths = gppInternalIncludePaths(QStringLiteral("g++"));
-+-        for (const HeaderPath &h : gppPaths) {
-+-            if (h.path.contains("c++"))
-+-                headerPaths.append(h);
-++    const HeaderPaths gppPaths = gppInternalIncludePaths(QStringLiteral("g++"));
-++    for (const HeaderPath &h : gppPaths) {
-++        // PySide2 requires that Qt headers are not -isystem
-++        // https://bugreports.qt.io/browse/PYSIDE-787
-++        if (!h.path.contains("-qt")) {
-++            // add using -isystem
-++            headerPaths.append(h);
-++        } else {
-++            headerPaths.append({h.path, HeaderType::Standard});
-+         }
-+     }
-+ #else
++++ b/pkgs/development/python-modules/pyside2/dont_ignore_optional_modules.patch
+@@ -0,0 +1,11 @@
++--- pyside-setup-everywhere-src-5.12.3/sources/pyside2/CMakeLists.txt~	2019-06-15 19:07:48.368704430 +0200
+++++ pyside-setup-everywhere-src-5.12.3/sources/pyside2/CMakeLists.txt	2019-06-15 19:08:04.429489908 +0200
++@@ -219,7 +219,7 @@
++     # If the module was found, and also the module path is the same as the
++     # Qt5Core base path, we will generate the list with the modules to be installed
++     set(looked_in_message ". Looked in: ${${_name_dir}}")
++-    if("${${_name_found}}" AND (("${found_basepath}" GREATER "0") OR ("${found_basepath}" EQUAL "0")))
+++    if("${${_name_found}}")
++         message(STATUS "${module_state} module ${name} found (${ARGN})${looked_in_message}")
++         # record the shortnames for the tests
++         list(APPEND all_module_shortnames ${shortname})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d9cfbbccdaa..7a331ad79143 100644
+index 7a331ad79143..4ab6261c2299 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -801,6 +801,10 @@ in {
  
    pysideTools = callPackage ../development/python-modules/pyside/tools.nix { };
  
-+  shiboken2 = toPythonModule (callPackage ../development/python-modules/shiboken2 {
-+    inherit (pkgs) cmake qt5 llvmPackages;
++  pyside2 = toPythonModule (callPackage ../development/python-modules/pyside2 {
++    inherit (pkgs) cmake qt5 ninja;
 +  });
 +
-   pyslurm = callPackage ../development/python-modules/pyslurm {
-     slurm = pkgs.slurm;
-   };
+   shiboken2 = toPythonModule (callPackage ../development/python-modules/shiboken2 {
+     inherit (pkgs) cmake qt5 llvmPackages;
+   });
