@@ -1,988 +1,774 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/doc: Fix spurious indentation
-Date: Mon, 17 Jun 2019 11:27:49 +0000
-Message-ID: <63316.patch.11cb382a4c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc: fix spurious whitespace
+Date: Mon, 17 Jun 2019 11:27:50 +0000
+Message-ID: <63316.patch.3c14bda7f5a0@nixpkgs.nixlore.dev>
 In-Reply-To: <63316@nixpkgs.nixlore.dev>
 References: <63316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63316/commits/11cb382a4c095656463117390baf5b03e029d8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63316/commits/3c14bda7f5a065d3d290399db2ef15457af3906b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/java.xml             |   2 +-
- nixos/doc/manual/configuration/matrix.xml     | 186 +++++++++---------
- nixos/doc/manual/configuration/modularity.xml |  18 +-
- nixos/doc/manual/configuration/profiles.xml   |   2 +-
- nixos/doc/manual/configuration/user-mgmt.xml  |   2 +-
- nixos/doc/manual/configuration/xfce.xml       |  10 +-
- .../development/writing-nixos-tests.xml       |  14 +-
- .../manual/installation/changing-config.xml   |  23 ++-
- .../installing-from-other-distro.xml          |  45 ++---
- nixos/doc/manual/installation/installing.xml  |   4 +-
- nixos/doc/manual/release-notes/rl-1703.xml    |  16 +-
- nixos/modules/services/desktops/flatpak.xml   |  22 +--
- .../monitoring/prometheus/exporters.xml       | 110 +++++------
- .../services/network-filesystems/samba.nix    |   8 +-
- .../services/networking/dnscrypt-proxy.xml    |   8 +-
- .../modules/services/networking/smokeping.nix |  22 +--
- .../modules/services/web-apps/matomo-doc.xml  |  22 +--
- 17 files changed, 260 insertions(+), 254 deletions(-)
+ doc/contributing.xml                  |  14 +-
+ doc/functions/appimagetools.xml       |   2 +-
+ doc/functions/dockertools.xml         |   2 +-
+ doc/functions/prefer-remote-fetch.xml |  18 +-
+ doc/functions/trivial-builders.xml    |  26 +--
+ doc/languages-frameworks/beam.xml     | 246 +++++++++++++-------------
+ doc/languages-frameworks/go.xml       |   8 +-
+ doc/languages-frameworks/lua.xml      |   2 +-
+ doc/languages-frameworks/ocaml.xml    |   4 +-
+ doc/languages-frameworks/texlive.xml  |   4 +-
+ doc/platform-notes.xml                |  70 ++++----
+ doc/stdenv.xml                        |  26 +--
+ doc/submitting-changes.xml            |   2 +-
+ 13 files changed, 212 insertions(+), 212 deletions(-)
 
-diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
-index 667a795a8d3a..287f63e685c4 100644
---- a/doc/languages-frameworks/java.xml
-+++ b/doc/languages-frameworks/java.xml
-@@ -68,7 +68,7 @@ installPhase =
-   can be done in a generic fashion with the <literal>--set</literal> argument
-   of <literal>makeWrapper</literal>:
- <programlisting>
--  --set JAVA_HOME ${jdk.home}
-+--set JAVA_HOME ${jdk.home}
- </programlisting>
+diff --git a/doc/contributing.xml b/doc/contributing.xml
+index d28442b7a2c6..523c1c9c8f03 100644
+--- a/doc/contributing.xml
++++ b/doc/contributing.xml
+@@ -12,9 +12,9 @@ xlink:href="https://github.com/NixOS/nixpkgs/tree/master/doc">doc</filename>
+   You can quickly check your edits with <command>make</command>:
   </para>
+ <screen>
+-  $ cd /path/to/nixpkgs/doc
+-  $ nix-shell
+-  [nix-shell]$ make
++<prompt>$ </prompt>cd /path/to/nixpkgs/doc
++<prompt>$ </prompt>nix-shell
++<prompt>[nix-shell]$ </prompt>make
+ </screen>
+  <para>
+   If you experience problems, run <command>make debug</command> to help
+@@ -24,10 +24,10 @@ xlink:href="https://github.com/NixOS/nixpkgs/tree/master/doc">doc</filename>
+   After making modifications to the manual, it's important to build it before
+   committing. You can do that as follows:
+ <screen>
+-  $ cd /path/to/nixpkgs/doc
+-  $ nix-shell
+-  [nix-shell]$ make clean
+-  [nix-shell]$ nix-build .
++<prompt>$ </prompt>cd /path/to/nixpkgs/doc
++<prompt>$ </prompt>nix-shell
++<prompt>[nix-shell]$ </prompt>make clean
++<prompt>[nix-shell]$ </prompt>nix-build .
+ </screen>
+   If the build succeeds, the manual will be in
+   <filename>./result/share/doc/nixpkgs/manual.html</filename>.
+diff --git a/doc/functions/appimagetools.xml b/doc/functions/appimagetools.xml
+index 4205c6da3851..e6dbc22f48dd 100644
+--- a/doc/functions/appimagetools.xml
++++ b/doc/functions/appimagetools.xml
+@@ -52,7 +52,7 @@ spot sensor temperature 0.000000, unit celsius, color scheme 0, calibration: off
  
-diff --git a/nixos/doc/manual/configuration/matrix.xml b/nixos/doc/manual/configuration/matrix.xml
-index 66965460a15d..e43b70faf7ac 100644
---- a/nixos/doc/manual/configuration/matrix.xml
-+++ b/nixos/doc/manual/configuration/matrix.xml
-@@ -33,91 +33,91 @@
-    <link xlink:href="https://github.com/matrix-org/synapse#synapse-installation">
-    installation instructions of Synapse </link>.
- <programlisting>
-+let
-+  fqdn =
-     let
--      fqdn =
--        let
--          join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
--        in join config.networking.hostName config.networking.domain;
--    in {
--      networking = {
--        hostName = "myhostname";
--        domain = "example.org";
--      };
--      networking.firewall.allowedTCPPorts = [ 80 443 ];
-+      join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
-+    in join config.networking.hostName config.networking.domain;
-+in {
-+  networking = {
-+    hostName = "myhostname";
-+    domain = "example.org";
-+  };
-+  networking.firewall.allowedTCPPorts = [ 80 443 ];
- 
--      services.nginx = {
--        enable = true;
--        # only recommendedProxySettings and recommendedGzipSettings are strictly required,
--        # but the rest make sense as well
--        recommendedTlsSettings = true;
--        recommendedOptimisation = true;
--        recommendedGzipSettings = true;
--        recommendedProxySettings = true;
-+  services.nginx = {
-+    enable = true;
-+    # only recommendedProxySettings and recommendedGzipSettings are strictly required,
-+    # but the rest make sense as well
-+    recommendedTlsSettings = true;
-+    recommendedOptimisation = true;
-+    recommendedGzipSettings = true;
-+    recommendedProxySettings = true;
- 
--        virtualHosts = {
--          # This host section can be placed on a different host than the rest,
--          # i.e. to delegate from the host being accessible as ${config.networking.domain}
--          # to another host actually running the Matrix homeserver.
--          "${config.networking.domain}" = {
--            locations."= /.well-known/matrix/server".extraConfig =
--              let
--                # use 443 instead of the default 8448 port to unite
--                # the client-server and server-server port for simplicity
--                server = { "m.server" = "${fqdn}:443"; };
--              in ''
--                add_header Content-Type application/json;
--                return 200 '${builtins.toJSON server}';
--              '';
--            locations."= /.well-known/matrix/client".extraConfig =
--              let
--                client = {
--                  "m.homeserver" =  { "base_url" = "https://${fqdn}"; };
--                  "m.identity_server" =  { "base_url" = "https://vector.im"; };
--                };
--              # ACAO required to allow riot-web on any URL to request this json file
--              in ''
--                add_header Content-Type application/json;
--                add_header Access-Control-Allow-Origin *;
--                return 200 '${builtins.toJSON client}';
--              '';
--          };
-+    virtualHosts = {
-+      # This host section can be placed on a different host than the rest,
-+      # i.e. to delegate from the host being accessible as ${config.networking.domain}
-+      # to another host actually running the Matrix homeserver.
-+      "${config.networking.domain}" = {
-+        locations."= /.well-known/matrix/server".extraConfig =
-+          let
-+            # use 443 instead of the default 8448 port to unite
-+            # the client-server and server-server port for simplicity
-+            server = { "m.server" = "${fqdn}:443"; };
-+          in ''
-+            add_header Content-Type application/json;
-+            return 200 '${builtins.toJSON server}';
-+          '';
-+        locations."= /.well-known/matrix/client".extraConfig =
-+          let
-+            client = {
-+              "m.homeserver" =  { "base_url" = "https://${fqdn}"; };
-+              "m.identity_server" =  { "base_url" = "https://vector.im"; };
-+            };
-+          # ACAO required to allow riot-web on any URL to request this json file
-+          in ''
-+            add_header Content-Type application/json;
-+            add_header Access-Control-Allow-Origin *;
-+            return 200 '${builtins.toJSON client}';
-+          '';
-+      };
- 
--          # Reverse proxy for Matrix client-server and server-server communication
--          ${fqdn} = {
--            enableACME = true;
--            forceSSL = true;
-+      # Reverse proxy for Matrix client-server and server-server communication
-+      ${fqdn} = {
-+        enableACME = true;
-+        forceSSL = true;
- 
--            # Or do a redirect instead of the 404, or whatever is appropriate for you.
--            # But do not put a Matrix Web client here! See the Riot Web section below.
--            locations."/".extraConfig = ''
--              return 404;
--            '';
-+        # Or do a redirect instead of the 404, or whatever is appropriate for you.
-+        # But do not put a Matrix Web client here! See the Riot Web section below.
-+        locations."/".extraConfig = ''
-+          return 404;
-+        '';
- 
--            # forward all Matrix API calls to the synapse Matrix homeserver
--            locations."/_matrix" = {
--              proxyPass = "http://[::1]:8008";
--            };
--          };
-+        # forward all Matrix API calls to the synapse Matrix homeserver
-+        locations."/_matrix" = {
-+          proxyPass = "http://[::1]:8008";
-         };
-       };
--      services.matrix-synapse = {
--        enable = true;
--        server_name = config.networking.domain;
--        listeners = [
--          {
--            port = 8008;
--            bind_address = "::1";
--            type = "http";
--            tls = false;
--            x_forwarded = true;
--            resources = [
--              { names = [ "client" "federation" ]; compress = false; }
--            ];
--          }
--        ];
--      };
-     };
--   </programlisting>
-+  };
-+  services.matrix-synapse = {
-+    enable = true;
-+    server_name = config.networking.domain;
-+    listeners = [
-+      {
-+        port = 8008;
-+        bind_address = "::1";
-+        type = "http";
-+        tls = false;
-+        x_forwarded = true;
-+        resources = [
-+          { names = [ "client" "federation" ]; compress = false; }
-+        ];
-+      }
-+    ];
-+  };
-+};
-+</programlisting>
-   </para>
- 
-   <para>
-@@ -142,14 +142,14 @@
-    create a new user or admin, run the following after you have set the secret
-    and have rebuilt NixOS:
- <programlisting>
--    $ nix run nixpkgs.matrix-synapse
--    $ register_new_matrix_user -k &lt;your-registration-shared-secret&gt; http://localhost:8008
--    New user localpart: &lt;your-username&gt;
--    Password:
--    Confirm password:
--    Make admin [no]:
--    Success!
--   </programlisting>
-+$ nix run nixpkgs.matrix-synapse
-+$ register_new_matrix_user -k &lt;your-registration-shared-secret&gt; http://localhost:8008
-+New user localpart: &lt;your-username&gt;
-+Password:
-+Confirm password:
-+Make admin [no]:
-+Success!
-+</programlisting>
-    In the example, this would create a user with the Matrix Identifier
-    <literal>@your-username:example.org</literal>. Note that the registration
-    secret ends up in the nix store and therefore is world-readable by any user
-@@ -177,16 +177,16 @@
-    Matrix Now!</link> for a list of existing clients and their supported
-    featureset.
- <programlisting>
--     services.nginx.virtualHosts."riot.${fqdn}" = {
--       enableACME = true;
--       forceSSL = true;
--       serverAliases = [
--        "riot.${config.networking.domain}"
--       ];
-+services.nginx.virtualHosts."riot.${fqdn}" = {
-+  enableACME = true;
-+  forceSSL = true;
-+  serverAliases = [
-+    "riot.${config.networking.domain}"
-+  ];
- 
--       root = pkgs.riot-web;
--     };
--   </programlisting>
-+  root = pkgs.riot-web;
-+};
-+</programlisting>
-   </para>
- 
-   <para>
-diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
-index 724abd31ca4e..67bb5a47d729 100644
---- a/nixos/doc/manual/configuration/modularity.xml
-+++ b/nixos/doc/manual/configuration/modularity.xml
-@@ -129,17 +129,17 @@ nix-repl> map (x: x.hostName) config.<xref linkend="opt-services.httpd.virtualHo
-   While abstracting your configuration, you may find it useful to generate
-   modules using code, instead of writing files. The example below would have
-   the same effect as importing a file which sets those options.
--<screen>
--     { config, pkgs, ... }:
-+<programlisting>
-+{ config, pkgs, ... }:
- 
--     let netConfig = { hostName }: {
--       networking.hostName = hostName;
--       networking.useDHCP = false;
--    };
-+let netConfig = { hostName }: {
-+  networking.hostName = hostName;
-+  networking.useDHCP = false;
-+};
- 
--    in
-+in
- 
--    { imports = [ (netConfig "nixos.localdomain") ]; }
+ <prompt>$ </prompt>file -k type2.AppImage
+ type2.AppImage: ELF 64-bit LSB executable, x86-64, version 1 (SYSV) (Lepton 3.x), scale 232-60668, spot sensor temperature -4.187500, color scheme 15, show scale bar, calibration: offset -0.000000, slope 0.000000 (Lepton 2.x), scale 4111-45000, spot sensor temperature 412442.250000, color scheme 3, minimum point enabled, calibration: offset -75402534979642766821519867692934234112.000000, slope 5815371847733706829839455140374904832.000000, dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.18, BuildID[sha1]=79dcc4e55a61c293c5e19edbd8d65b202842579f, stripped\012- data
 -  </screen>
-+{ imports = [ (netConfig "nixos.localdomain") ]; }
-+</programlisting>
-  </para>
- </section>
-diff --git a/nixos/doc/manual/configuration/profiles.xml b/nixos/doc/manual/configuration/profiles.xml
-index c0a8f55785fc..9d08f7f7bed2 100644
---- a/nixos/doc/manual/configuration/profiles.xml
-+++ b/nixos/doc/manual/configuration/profiles.xml
-@@ -16,7 +16,7 @@
-   imports = [
-    &lt;nixpkgs/nixos/modules/profiles/profile-name.nix&gt;
-   ];
-- </programlisting>
-+</programlisting>
-  <para>
-   Even if some of these profiles seem only useful in the context of install
-   media, many are actually intended to be used in real installs.
-diff --git a/nixos/doc/manual/configuration/user-mgmt.xml b/nixos/doc/manual/configuration/user-mgmt.xml
-index 66c1c6eb3a11..4b1710f3a2b1 100644
---- a/nixos/doc/manual/configuration/user-mgmt.xml
-+++ b/nixos/doc/manual/configuration/user-mgmt.xml
-@@ -44,7 +44,7 @@
-   A user ID (uid) is assigned automatically. You can also specify a uid
-   manually by adding
- <programlisting>
--    uid = 1000;
-+uid = 1000;
- </programlisting>
-   to the user specification.
-  </para>
-diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-index 77d5d9632792..f2967fa3b10a 100644
---- a/nixos/doc/manual/configuration/xfce.xml
-+++ b/nixos/doc/manual/configuration/xfce.xml
-@@ -11,7 +11,7 @@
-   <link linkend="opt-services.xserver.desktopManager.xfce.enable">xfce.enable</link> = true;
-   <link linkend="opt-services.xserver.desktopManager.default">default</link> = "xfce";
- };
--        </programlisting>
-+</programlisting>
-  </para>
-  <para>
-   Optionally, <emphasis>compton</emphasis> can be enabled for nice graphical
-@@ -24,7 +24,7 @@
-   <link linkend="opt-services.compton.shadow">shadow</link>          = true;
-   <link linkend="opt-services.compton.fadeDelta">fadeDelta</link>       = 4;
- };
--        </programlisting>
-+</programlisting>
-  </para>
-  <para>
-   Some Xfce programs are not installed automatically. To install them manually
-@@ -37,7 +37,7 @@
-    To enable <emphasis>Thunar</emphasis> volume support, put
- <programlisting>
- <xref linkend="opt-services.xserver.desktopManager.xfce.enable"/> = true;
--            </programlisting>
-+</programlisting>
-    into your <emphasis>configuration.nix</emphasis>.
-   </para>
-  </simplesect>
-@@ -58,14 +58,14 @@
-    on start (look at <command>journalctl --user -b</command>).
- <programlisting>
- Thunar:2410): GVFS-RemoteVolumeMonitor-WARNING **: remote volume monitor with dbus name org.gtk.Private.UDisks2VolumeMonitor is not supported
--            </programlisting>
-+</programlisting>
-    This is caused by some needed GNOME services not running. This is all fixed
-    by enabling "Launch GNOME services on startup" in the Advanced tab of the
-    Session and Startup settings panel. Alternatively, you can run this command
-    to do the same thing.
- <programlisting>
- $ xfconf-query -c xfce4-session -p /compat/LaunchGNOME -s true
--            </programlisting>
-+</programlisting>
-    A log-out and re-log will be needed for this to take effect.
-   </para>
-  </simplesect>
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
-index 4a2615c9407b..6be2d0a4d231 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.xml
-+++ b/nixos/doc/manual/development/writing-nixos-tests.xml
-@@ -397,9 +397,9 @@ startAll;
-      </para>
-      <para>
- <programlisting>
--        $machine->systemctl("list-jobs --no-pager"); // runs `systemctl list-jobs --no-pager`
--        $machine->systemctl("list-jobs --no-pager", "any-user"); // spawns a shell for `any-user` and runs `systemctl --user list-jobs --no-pager`
--      </programlisting>
-+$machine->systemctl("list-jobs --no-pager"); // runs `systemctl list-jobs --no-pager`
-+$machine->systemctl("list-jobs --no-pager", "any-user"); // spawns a shell for `any-user` and runs `systemctl --user list-jobs --no-pager`
-+</programlisting>
-      </para>
-     </listitem>
-    </varlistentry>
-@@ -410,10 +410,10 @@ startAll;
-   To test user units declared by <literal>systemd.user.services</literal> the
-   optional <literal>$user</literal> argument can be used:
- <programlisting>
--    $machine->start;
--    $machine->waitForX;
--    $machine->waitForUnit("xautolock.service", "x-session-user");
--  </programlisting>
-+$machine->start;
-+$machine->waitForX;
-+$machine->waitForUnit("xautolock.service", "x-session-user");
-+</programlisting>
-   This applies to <literal>systemctl</literal>, <literal>getUnitInfo</literal>,
-   <literal>waitForUnit</literal>, <literal>startJob</literal> and
-   <literal>stopJob</literal>.
-diff --git a/nixos/doc/manual/installation/changing-config.xml b/nixos/doc/manual/installation/changing-config.xml
-index 1a116ec0b655..b77d71389a9d 100644
---- a/nixos/doc/manual/installation/changing-config.xml
-+++ b/nixos/doc/manual/installation/changing-config.xml
-@@ -9,7 +9,8 @@
-   <link linkend="ch-configuration">changed something</link> in that file, you
-   should do
- <screen>
--# nixos-rebuild switch</screen>
-+<prompt># </prompt>nixos-rebuild switch
 +</screen>
-   to build the new configuration, make it the default configuration for
-   booting, and try to realise the configuration in the running system (e.g., by
-   restarting system services).
-@@ -23,7 +24,8 @@
-  <para>
-   You can also do
- <screen>
--# nixos-rebuild test</screen>
-+<prompt># </prompt>nixos-rebuild test
-+</screen>
-   to build the configuration and switch the running system to it, but without
-   making it the boot default. So if (say) the configuration locks up your
-   machine, you can just reboot to get back to a working configuration.
-@@ -31,7 +33,8 @@
-  <para>
-   There is also
- <screen>
--# nixos-rebuild boot</screen>
-+<prompt># </prompt>nixos-rebuild boot
-+</screen>
-   to build the configuration and make it the boot default, but not switch to it
-   now (so it will only take effect after the next reboot).
-  </para>
-@@ -39,7 +42,8 @@
-   You can make your configuration show up in a different submenu of the GRUB 2
-   boot screen by giving it a different <emphasis>profile name</emphasis>, e.g.
- <screen>
--# nixos-rebuild switch -p test </screen>
-+<prompt># </prompt>nixos-rebuild switch -p test
-+</screen>
-   which causes the new configuration (and previous ones created using
-   <literal>-p test</literal>) to show up in the GRUB submenu “NixOS - Profile
-   'test'”. This can be useful to separate test configurations from
-@@ -48,7 +52,8 @@
-  <para>
-   Finally, you can do
- <screen>
--$ nixos-rebuild build</screen>
-+<prompt>$ </prompt>nixos-rebuild build
-+</screen>
-   to build the configuration but nothing more. This is useful to see whether
-   everything compiles cleanly.
-  </para>
-@@ -58,8 +63,8 @@ $ nixos-rebuild build</screen>
-   <emphasis>virtual machine</emphasis> that contains the desired configuration.
-   Just do
- <screen>
--$ nixos-rebuild build-vm
--$ ./result/bin/run-*-vm
-+<prompt>$ </prompt>nixos-rebuild build-vm
-+<prompt>$ </prompt>./result/bin/run-*-vm
- </screen>
-   The VM does not have any data from your host system, so your existing user
-   accounts and home directories will not be available unless you have set
-@@ -74,12 +79,12 @@ $ ./result/bin/run-*-vm
-   guest. For instance, the following will forward host port 2222 to guest port
-   22 (SSH):
- <screen>
--$ QEMU_NET_OPTS="hostfwd=tcp::2222-:22" ./result/bin/run-*-vm
-+<prompt>$ </prompt>QEMU_NET_OPTS="hostfwd=tcp::2222-:22" ./result/bin/run-*-vm
- </screen>
-   allowing you to log in via SSH (assuming you have set the appropriate
-   passwords or SSH authorized keys):
- <screen>
--$ ssh -p 2222 localhost
-+<prompt>$ </prompt>ssh -p 2222 localhost
- </screen>
-  </para>
- </chapter>
-diff --git a/nixos/doc/manual/installation/installing-from-other-distro.xml b/nixos/doc/manual/installation/installing-from-other-distro.xml
-index d1e49a2a1597..8ed45899fd7f 100644
---- a/nixos/doc/manual/installation/installing-from-other-distro.xml
-+++ b/nixos/doc/manual/installation/installing-from-other-distro.xml
-@@ -47,8 +47,8 @@
-     Short version:
-    </para>
- <screen>
--$ curl https://nixos.org/nix/install | sh
--$ . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell</screen>
-+<prompt>$ </prompt>curl https://nixos.org/nix/install | sh
-+<prompt>$ </prompt>. $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell</screen>
-    <para>
-     More details in the
-     <link
-@@ -65,14 +65,14 @@ $ . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell</screen>
-     the <literal>nixpkgs</literal> channel by default.
-    </para>
- <screen>
--$ nix-channel --list
-+<prompt>$ </prompt>nix-channel --list
- nixpkgs https://nixos.org/channels/nixpkgs-unstable</screen>
-    <para>
-     As that channel gets released without running the NixOS tests, it will be
-     safer to use the <literal>nixos-*</literal> channels instead:
-    </para>
- <screen>
--$ nix-channel --add https://nixos.org/channels/nixos-<replaceable>version</replaceable> nixpkgs</screen>
-+<prompt>$ </prompt>nix-channel --add https://nixos.org/channels/nixos-<replaceable>version</replaceable> nixpkgs</screen>
-    <para>
-     You may want to throw in a <literal>nix-channel --update</literal> for good
-     measure.
-@@ -89,7 +89,7 @@ $ nix-channel --add https://nixos.org/channels/nixos-<replaceable>version</repla
-     NixOS partition. They are installed by default on NixOS, but you don't have
-     NixOS yet..
-    </para>
--<screen>$ nix-env -iE "_: with import &lt;nixpkgs/nixos&gt; { configuration = {}; }; with config.system.build; [ nixos-generate-config nixos-install nixos-enter manual.manpages ]"</screen>
-+<screen><prompt>$ </prompt>nix-env -iE "_: with import &lt;nixpkgs/nixos&gt; { configuration = {}; }; with config.system.build; [ nixos-generate-config nixos-install nixos-enter manual.manpages ]"</screen>
-   </listitem>
-   <listitem>
-    <note>
-@@ -116,7 +116,7 @@ $ nix-channel --add https://nixos.org/channels/nixos-<replaceable>version</repla
-    <para>
-     Generate your NixOS configuration:
-    </para>
--<screen>$ sudo `which nixos-generate-config` --root /mnt</screen>
-+<screen><prompt>$ </prompt>sudo `which nixos-generate-config` --root /mnt</screen>
-    <para>
-     You'll probably want to edit the configuration files. Refer to the
-     <literal>nixos-generate-config</literal> step in
-@@ -148,8 +148,8 @@ $ nix-channel --add https://nixos.org/channels/nixos-<replaceable>version</repla
-     distribution:
-    </para>
- <screen>
--$ sudo groupadd -g 30000 nixbld
--$ sudo useradd -u 30000 -g nixbld -G nixbld nixbld</screen>
-+<prompt>$ </prompt>sudo groupadd -g 30000 nixbld
-+<prompt>$ </prompt>sudo useradd -u 30000 -g nixbld -G nixbld nixbld</screen>
-   </listitem>
-   <listitem>
-    <para>
-@@ -161,7 +161,7 @@ $ sudo useradd -u 30000 -g nixbld -G nixbld nixbld</screen>
-      existing systems without the help of a rescue USB drive or similar.
-     </para>
-    </warning>
--<screen>$ sudo PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /mnt</screen>
-+<screen><prompt>$ </prompt>sudo PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /mnt</screen>
-    <para>
-     Again, please refer to the <literal>nixos-install</literal> step in
-     <xref linkend="sec-installation" /> for more information.
-@@ -175,8 +175,8 @@ $ sudo useradd -u 30000 -g nixbld -G nixbld nixbld</screen>
-     Optionally, you may want to clean up your non-NixOS distribution:
-    </para>
- <screen>
--$ sudo userdel nixbld
--$ sudo groupdel nixbld</screen>
-+<prompt>$ </prompt>sudo userdel nixbld
-+<prompt>$ </prompt>sudo groupdel nixbld</screen>
-    <para>
-     If you do not wish to keep the Nix package manager installed either, run
-     something like <literal>sudo rm -rv ~/.nix-* /nix</literal> and remove the
-@@ -193,7 +193,7 @@ $ sudo groupdel nixbld</screen>
-    <para>
-     Generate your NixOS configuration:
-    </para>
--<screen>$ sudo `which nixos-generate-config` --root /</screen>
-+<screen><prompt>$ </prompt>sudo `which nixos-generate-config` --root /</screen>
-    <para>
-     Note that this will place the generated configuration files in
-     <literal>/etc/nixos</literal>. You'll probably want to edit the
-@@ -212,21 +212,21 @@ $ sudo groupdel nixbld</screen>
-    </para>
- <programlisting>
- <link linkend="opt-users.users._name__.initialHashedPassword">users.users.root.initialHashedPassword</link> = "";
--              </programlisting>
-+</programlisting>
-   </listitem>
-   <listitem>
-    <para>
-     Build the NixOS closure and install it in the <literal>system</literal>
-     profile:
-    </para>
--<screen>$ nix-env -p /nix/var/nix/profiles/system -f '&lt;nixpkgs/nixos&gt;' -I nixos-config=/etc/nixos/configuration.nix -iA system</screen>
-+<screen><prompt>$ </prompt>nix-env -p /nix/var/nix/profiles/system -f '&lt;nixpkgs/nixos&gt;' -I nixos-config=/etc/nixos/configuration.nix -iA system</screen>
-   </listitem>
-   <listitem>
-    <para>
-     Change ownership of the <literal>/nix</literal> tree to root (since your
-     Nix install was probably single user):
-    </para>
--<screen>$ sudo chown -R 0.0 /nix</screen>
-+<screen><prompt>$ </prompt>sudo chown -R 0.0 /nix</screen>
-   </listitem>
-   <listitem>
-    <para>
-@@ -284,16 +284,16 @@ $ sudo groupdel nixbld</screen>
-     Let's create the files:
-    </para>
- <screen>
--$ sudo touch /etc/NIXOS
--$ sudo touch /etc/NIXOS_LUSTRATE
--            </screen>
-+<prompt>$ </prompt>sudo touch /etc/NIXOS
-+<prompt>$ </prompt>sudo touch /etc/NIXOS_LUSTRATE
-+</screen>
-    <para>
-     Let's also make sure the NixOS configuration files are kept once we reboot
-     on NixOS:
-    </para>
- <screen>
--$ echo etc/nixos | sudo tee -a /etc/NIXOS_LUSTRATE
--            </screen>
-+<prompt>$ </prompt>echo etc/nixos | sudo tee -a /etc/NIXOS_LUSTRATE
-+</screen>
-   </listitem>
-   <listitem>
-    <para>
-@@ -312,8 +312,9 @@ $ echo etc/nixos | sudo tee -a /etc/NIXOS_LUSTRATE
-     </para>
-    </warning>
- <screen>
--$ sudo mv -v /boot /boot.bak &amp;&amp;
--    sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot</screen>
-+<prompt>$ </prompt>sudo mv -v /boot /boot.bak &amp;&amp;
-+sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
-+</screen>
-    <para>
-     Cross your fingers, reboot, hopefully you should get a NixOS prompt!
-    </para>
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 9687c21a01e6..cc5420794aff 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -525,7 +525,7 @@ $ nix-env -i w3m</screen>
  
-   <example xml:id='ex-config'>
-    <title>NixOS Configuration</title>
--<screen>
-+<programlisting>
- { config, pkgs, ... }: {
-   imports = [
-     # Include the results of the hardware scan.
-@@ -543,7 +543,7 @@ $ nix-env -i w3m</screen>
-   # Enable the OpenSSH server.
-   services.sshd.enable = true;
+   <para>
+    Note how the type 1 AppImage is described as an <literal>ISO 9660 CD-ROM
+diff --git a/doc/functions/dockertools.xml b/doc/functions/dockertools.xml
+index e95ce1979ded..a042013b8e70 100644
+--- a/doc/functions/dockertools.xml
++++ b/doc/functions/dockertools.xml
+@@ -537,7 +537,7 @@ exportImage {
+ 
+   name = someLayeredImage.name;
  }
--  </screen>
+-  </programlisting>
 +</programlisting>
    </example>
-  </section>
-  <section xml:id="sec-installation-additional-notes">
-diff --git a/nixos/doc/manual/release-notes/rl-1703.xml b/nixos/doc/manual/release-notes/rl-1703.xml
-index 6ca79e2bc00d..86f4a1ccfb78 100644
---- a/nixos/doc/manual/release-notes/rl-1703.xml
-+++ b/nixos/doc/manual/release-notes/rl-1703.xml
-@@ -626,17 +626,17 @@
-     xlink:href="https://nixos.org/nixpkgs/manual/#sec-overlays-install">
-      overlays</link>. For example, the following code:
+ 
+   <para>
+diff --git a/doc/functions/prefer-remote-fetch.xml b/doc/functions/prefer-remote-fetch.xml
+index 2ccad9218062..3e43fd28ade8 100644
+--- a/doc/functions/prefer-remote-fetch.xml
++++ b/doc/functions/prefer-remote-fetch.xml
+@@ -10,16 +10,16 @@
+   upload while the builder can fetch faster directly from the source. To use
+   it, put the following snippet as a new overlay:
  <programlisting>
--  let
--    pkgs = import &lt;nixpkgs&gt; {};
--  in
--    pkgs.overridePackages (self: super: ...)
-+let
-+  pkgs = import &lt;nixpkgs&gt; {};
-+in
-+  pkgs.overridePackages (self: super: ...)
- </programlisting>
-      should be replaced by:
- <programlisting>
--  let
--    pkgs = import &lt;nixpkgs&gt; {};
--  in
--    import pkgs.path { overlays = [(self: super: ...)]; }
-+let
-+  pkgs = import &lt;nixpkgs&gt; {};
-+in
-+  import pkgs.path { overlays = [(self: super: ...)]; }
- </programlisting>
+-    self: super:
+-      (super.prefer-remote-fetch self super)
+-  </programlisting>
++self: super:
++  (super.prefer-remote-fetch self super)
++</programlisting>
+   A full configuration example for that sets the overlay up for your own
+   account, could look like this
+-<programlisting>
+-    $ mkdir ~/.config/nixpkgs/overlays/
+-    $ cat &gt; ~/.config/nixpkgs/overlays/prefer-remote-fetch.nix &lt;&lt;EOF
+-      self: super: super.prefer-remote-fetch self super
+-    EOF
+-  </programlisting>
++<screen>
++<prompt>$ </prompt>mkdir ~/.config/nixpkgs/overlays/
++<prompt>$ </prompt>cat &gt; ~/.config/nixpkgs/overlays/prefer-remote-fetch.nix &lt;&lt;EOF
++  self: super: super.prefer-remote-fetch self super
++EOF
++</screen>
+  </para>
+ </section>
+diff --git a/doc/functions/trivial-builders.xml b/doc/functions/trivial-builders.xml
+index 1fd92ecfe262..0211a4f31728 100644
+--- a/doc/functions/trivial-builders.xml
++++ b/doc/functions/trivial-builders.xml
+@@ -35,25 +35,25 @@
+      An example of using <literal>runCommand</literal> is provided below.
      </para>
+ <programlisting>
+-       (import &lt;nixpkgs&gt; {}).runCommand "my-example" {} ''
+-         echo My example command is running
++(import &lt;nixpkgs&gt; {}).runCommand "my-example" {} ''
++  echo My example command is running
+ 
+-         mkdir $out
++  mkdir $out
+ 
+-         echo I can write data to the Nix store > $out/message
++  echo I can write data to the Nix store > $out/message
+ 
+-         echo I can also run basic commands like:
++  echo I can also run basic commands like:
+ 
+-         echo ls
+-         ls
++  echo ls
++  ls
+ 
+-         echo whoami
+-         whoami
++  echo whoami
++  whoami
+ 
+-         echo date
+-         date
+-       ''
+-     </programlisting>
++  echo date
++  date
++''
++</programlisting>
     </listitem>
-diff --git a/nixos/modules/services/desktops/flatpak.xml b/nixos/modules/services/desktops/flatpak.xml
-index 8045d5fa14f8..fb27bd1f62b2 100644
---- a/nixos/modules/services/desktops/flatpak.xml
-+++ b/nixos/modules/services/desktops/flatpak.xml
-@@ -21,7 +21,7 @@
-   <filename>configuration.nix</filename>:
- <programlisting>
-   <xref linkend="opt-services.flatpak.enable"/> = true;
+   </varlistentry>
+   <varlistentry>
+diff --git a/doc/languages-frameworks/beam.xml b/doc/languages-frameworks/beam.xml
+index ac7a83ed4265..b896b564fb7c 100644
+--- a/doc/languages-frameworks/beam.xml
++++ b/doc/languages-frameworks/beam.xml
+@@ -140,7 +140,7 @@ beamPackages.jiffy      jiffy-0.14.5
+ beamPackages.lager      lager-3.0.2
+ beamPackages.meck       meck-0.8.3
+ beamPackages.rebar3-pc  pc-1.1.0
 -  </programlisting>
 +</programlisting>
-  </para>
-  <para>
-   For the sandboxed apps to work correctly, desktop integration portals need to
-@@ -30,27 +30,27 @@
-   <filename>configuration.nix</filename>:
+ 
+   <para>
+    To install any of those packages into your profile, refer to them by their
+@@ -149,7 +149,7 @@ beamPackages.rebar3-pc  pc-1.1.0
+ 
  <programlisting>
-   <xref linkend="opt-services.flatpak.extraPortals"/> = [ pkgs.xdg-desktop-portal-gtk ];
+ $ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA beamPackages.ibrowse
 -  </programlisting>
 +</programlisting>
-  </para>
-  <para>
-   Then, you will need to add a repository, for example,
-   <link xlink:href="https://github.com/flatpak/flatpak/wiki">Flathub</link>,
-   either using the following commands:
--<programlisting>
--  flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
--  flatpak update
--  </programlisting>
-+<screen>
-+<prompt>$ </prompt>flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-+<prompt>$ </prompt>flatpak update
-+</screen>
-   or by opening the
-   <link xlink:href="https://flathub.org/repo/flathub.flatpakrepo">repository
-   file</link> in GNOME Software.
-  </para>
-  <para>
-   Finally, you can search and install programs:
--<programlisting>
--  flatpak search bustle
--  flatpak install flathub org.freedesktop.Bustle
--  flatpak run org.freedesktop.Bustle
--  </programlisting>
-+<screen>
-+<prompt>$ </prompt>flatpak search bustle
-+<prompt>$ </prompt>flatpak install flathub org.freedesktop.Bustle
-+<prompt>$ </prompt>flatpak run org.freedesktop.Bustle
-+</screen>
-   Again, GNOME Software offers graphical interface for these tasks.
-  </para>
- </chapter>
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.xml b/nixos/modules/services/monitoring/prometheus/exporters.xml
-index 7a0a1bdf2c14..81ac998729be 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.xml
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.xml
-@@ -112,65 +112,65 @@
-      directory, which will be called postfix.nix and contains all exporter
-      specific options and configuration:
+ 
+   <para>
+    The attribute path of any BEAM package corresponds to the name of that
+@@ -178,22 +178,22 @@ $ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA beamPackages.ibrowse
+     </para>
+ 
  <programlisting>
--        # nixpgs/nixos/modules/services/prometheus/exporters/postfix.nix
--        { config, lib, pkgs }:
-+# nixpgs/nixos/modules/services/prometheus/exporters/postfix.nix
-+{ config, lib, pkgs }:
+-        { stdenv, fetchFromGitHub, buildRebar3, ibrowse, jsx, erlware_commons }:
++{ stdenv, fetchFromGitHub, buildRebar3, ibrowse, jsx, erlware_commons }:
  
--        with lib;
-+with lib;
+-        buildRebar3 rec {
+-          name = "hex2nix";
+-          version = "0.0.1";
++buildRebar3 rec {
++  name = "hex2nix";
++  version = "0.0.1";
  
--        let
--          # for convenience we define cfg here
--          cfg = config.services.prometheus.exporters.postfix;
--        in
--        {
--          port = 9154; # The postfix exporter listens on this port by default
-+let
-+  # for convenience we define cfg here
-+  cfg = config.services.prometheus.exporters.postfix;
-+in
-+{
-+  port = 9154; # The postfix exporter listens on this port by default
- 
--          # `extraOpts` is an attribute set which contains additional options
--          # (and optional overrides for default options).
--          # Note that this attribute is optional.
--          extraOpts = {
--            telemetryPath = mkOption {
--              type = types.str;
--              default = "/metrics";
--              description = ''
--                Path under which to expose metrics.
--              '';
--            };
--            logfilePath = mkOption {
--              type = types.path;
--              default = /var/log/postfix_exporter_input.log;
--              example = /var/log/mail.log;
--              description = ''
--                Path where Postfix writes log entries.
--                This file will be truncated by this exporter!
--              '';
--            };
--            showqPath = mkOption {
--              type = types.path;
--              default = /var/spool/postfix/public/showq;
--              example = /var/lib/postfix/queue/public/showq;
--              description = ''
--                Path at which Postfix places its showq socket.
--              '';
--            };
+-          src = fetchFromGitHub {
+-            owner = "ericbmerritt";
+-            repo = "hex2nix";
+-            rev = "${version}";
+-            sha256 = "1w7xjidz1l5yjmhlplfx7kphmnpvqm67w99hd2m7kdixwdxq0zqg";
 -          };
-+  # `extraOpts` is an attribute set which contains additional options
-+  # (and optional overrides for default options).
-+  # Note that this attribute is optional.
-+  extraOpts = {
-+    telemetryPath = mkOption {
-+      type = types.str;
-+      default = "/metrics";
-+      description = ''
-+        Path under which to expose metrics.
-+      '';
-+    };
-+    logfilePath = mkOption {
-+      type = types.path;
-+      default = /var/log/postfix_exporter_input.log;
-+      example = /var/log/mail.log;
-+      description = ''
-+        Path where Postfix writes log entries.
-+        This file will be truncated by this exporter!
-+      '';
-+    };
-+    showqPath = mkOption {
-+      type = types.path;
-+      default = /var/spool/postfix/public/showq;
-+      example = /var/lib/postfix/queue/public/showq;
-+      description = ''
-+        Path at which Postfix places its showq socket.
-+      '';
-+    };
++  src = fetchFromGitHub {
++    owner = "ericbmerritt";
++    repo = "hex2nix";
++    rev = "${version}";
++    sha256 = "1w7xjidz1l5yjmhlplfx7kphmnpvqm67w99hd2m7kdixwdxq0zqg";
 +  };
  
--          # `serviceOpts` is an attribute set which contains configuration
--          # for the exporter's systemd service. One of
--          # `serviceOpts.script` and `serviceOpts.serviceConfig.ExecStart`
--          # has to be specified here. This will be merged with the default
--          # service confiuration.
--          serviceOpts = {
--            serviceConfig = {
--              ExecStart = ''
--                ${pkgs.prometheus-postfix-exporter}/bin/postfix_exporter \
--                  --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
--                  --web.telemetry-path ${cfg.telemetryPath} \
--                  ${concatStringsSep " \\\n  " cfg.extraFlags}
--              '';
--            };
+-          beamDeps = [ ibrowse jsx erlware_commons ];
+-        }
+-      </programlisting>
++  beamDeps = [ ibrowse jsx erlware_commons ];
++}
++</programlisting>
+ 
+     <para>
+      Such derivations are callable with
+@@ -228,29 +228,29 @@ $ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA beamPackages.ibrowse
+     </para>
+ 
+ <programlisting>
+-        { buildErlangMk, fetchHex, cowlib, ranch }:
+-
+-        buildErlangMk {
+-          name = "cowboy";
+-          version = "1.0.4";
+-
+-          src = fetchHex {
+-            pkg = "cowboy";
+-            version = "1.0.4";
+-            sha256 = "6a0edee96885fae3a8dd0ac1f333538a42e807db638a9453064ccfdaa6b9fdac";
+-          };
+-
+-          beamDeps = [ cowlib ranch ];
+-
+-          meta = {
+-            description = ''
+-              Small, fast, modular HTTP server written in Erlang
+-            '';
+-            license = stdenv.lib.licenses.isc;
+-            homepage = https://github.com/ninenines/cowboy;
 -          };
 -        }
 -      </programlisting>
-+  # `serviceOpts` is an attribute set which contains configuration
-+  # for the exporter's systemd service. One of
-+  # `serviceOpts.script` and `serviceOpts.serviceConfig.ExecStart`
-+  # has to be specified here. This will be merged with the default
-+  # service confiuration.
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = ''
-+        ${pkgs.prometheus-postfix-exporter}/bin/postfix_exporter \
-+          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          --web.telemetry-path ${cfg.telemetryPath} \
-+          ${concatStringsSep " \\\n  " cfg.extraFlags}
-+      '';
-+    };
++{ buildErlangMk, fetchHex, cowlib, ranch }:
++
++buildErlangMk {
++  name = "cowboy";
++  version = "1.0.4";
++
++  src = fetchHex {
++    pkg = "cowboy";
++    version = "1.0.4";
++    sha256 = "6a0edee96885fae3a8dd0ac1f333538a42e807db638a9453064ccfdaa6b9fdac";
++  };
++
++  beamDeps = [ cowlib ranch ];
++
++  meta = {
++    description = ''
++      Small, fast, modular HTTP server written in Erlang
++    '';
++    license = stdenv.lib.licenses.isc;
++    homepage = https://github.com/ninenines/cowboy;
 +  };
 +}
++</programlisting>
+    </section>
+ 
+    <section xml:id="mix-packages">
+@@ -262,56 +262,56 @@ $ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA beamPackages.ibrowse
+     </para>
+ 
+ <programlisting>
+-        { buildMix, fetchHex, plug, absinthe }:
+-
+-        buildMix {
+-          name = "absinthe_plug";
+-          version = "1.0.0";
+-
+-          src = fetchHex {
+-            pkg = "absinthe_plug";
+-            version = "1.0.0";
+-            sha256 = "08459823fe1fd4f0325a8bf0c937a4520583a5a26d73b193040ab30a1dfc0b33";
+-          };
+-
+-          beamDeps = [ plug absinthe ];
+-
+-          meta = {
+-            description = ''
+-              A plug for Absinthe, an experimental GraphQL toolkit
+-            '';
+-            license = stdenv.lib.licenses.bsd3;
+-            homepage = https://github.com/CargoSense/absinthe_plug;
+-          };
+-        }
+-      </programlisting>
++{ buildMix, fetchHex, plug, absinthe }:
++
++buildMix {
++  name = "absinthe_plug";
++  version = "1.0.0";
++
++  src = fetchHex {
++    pkg = "absinthe_plug";
++    version = "1.0.0";
++    sha256 = "08459823fe1fd4f0325a8bf0c937a4520583a5a26d73b193040ab30a1dfc0b33";
++  };
++
++  beamDeps = [ plug absinthe ];
++
++  meta = {
++    description = ''
++      A plug for Absinthe, an experimental GraphQL toolkit
++    '';
++    license = stdenv.lib.licenses.bsd3;
++    homepage = https://github.com/CargoSense/absinthe_plug;
++  };
++}
++</programlisting>
+ 
+     <para>
+      Alternatively, we can use <literal>buildHex</literal> as a shortcut:
+     </para>
+ 
+ <programlisting>
+-        { buildHex, buildMix, plug, absinthe }:
++{ buildHex, buildMix, plug, absinthe }:
+ 
+-        buildHex {
+-          name = "absinthe_plug";
+-          version = "1.0.0";
++buildHex {
++  name = "absinthe_plug";
++  version = "1.0.0";
+ 
+-          sha256 = "08459823fe1fd4f0325a8bf0c937a4520583a5a26d73b193040ab30a1dfc0b33";
++  sha256 = "08459823fe1fd4f0325a8bf0c937a4520583a5a26d73b193040ab30a1dfc0b33";
+ 
+-          builder = buildMix;
++  builder = buildMix;
+ 
+-          beamDeps = [ plug absinthe ];
++  beamDeps = [ plug absinthe ];
+ 
+-          meta = {
+-            description = ''
+-              A plug for Absinthe, an experimental GraphQL toolkit
+-            '';
+-            license = stdenv.lib.licenses.bsd3;
+-            homepage = https://github.com/CargoSense/absinthe_plug;
+-         };
+-       }
+-      </programlisting>
++  meta = {
++    description = ''
++      A plug for Absinthe, an experimental GraphQL toolkit
++    '';
++    license = stdenv.lib.licenses.bsd3;
++    homepage = https://github.com/CargoSense/absinthe_plug;
++ };
++}
++</programlisting>
+    </section>
+   </section>
+  </section>
+@@ -330,47 +330,47 @@ $ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA beamPackages.ibrowse
+     could do the following:
+    </para>
+ 
+-<programlisting>
+-      $ nix-shell -A beamPackages.ibrowse.env --run "erl"
+-      Erlang/OTP 18 [erts-7.0] [source] [64-bit] [smp:4:4] [async-threads:10] [hipe] [kernel-poll:false]
+-
+-      Eshell V7.0  (abort with ^G)
+-      1> m(ibrowse).
+-      Module: ibrowse
+-      MD5: 3b3e0137d0cbb28070146978a3392945
+-      Compiled: January 10 2016, 23:34
+-      Object file: /nix/store/g1rlf65rdgjs4abbyj4grp37ry7ywivj-ibrowse-4.2.2/lib/erlang/lib/ibrowse-4.2.2/ebin/ibrowse.beam
+-      Compiler options:  [{outdir,"/tmp/nix-build-ibrowse-4.2.2.drv-0/hex-source-ibrowse-4.2.2/_build/default/lib/ibrowse/ebin"},
+-      debug_info,debug_info,nowarn_shadow_vars,
+-      warn_unused_import,warn_unused_vars,warnings_as_errors,
+-      {i,"/tmp/nix-build-ibrowse-4.2.2.drv-0/hex-source-ibrowse-4.2.2/_build/default/lib/ibrowse/include"}]
+-      Exports:
+-      add_config/1                  send_req_direct/7
+-      all_trace_off/0               set_dest/3
+-      code_change/3                 set_max_attempts/3
+-      get_config_value/1            set_max_pipeline_size/3
+-      get_config_value/2            set_max_sessions/3
+-      get_metrics/0                 show_dest_status/0
+-      get_metrics/2                 show_dest_status/1
+-      handle_call/3                 show_dest_status/2
+-      handle_cast/2                 spawn_link_worker_process/1
+-      handle_info/2                 spawn_link_worker_process/2
+-      init/1                        spawn_worker_process/1
+-      module_info/0                 spawn_worker_process/2
+-      module_info/1                 start/0
+-      rescan_config/0               start_link/0
+-      rescan_config/1               stop/0
+-      send_req/3                    stop_worker_process/1
+-      send_req/4                    stream_close/1
+-      send_req/5                    stream_next/1
+-      send_req/6                    terminate/2
+-      send_req_direct/4             trace_off/0
+-      send_req_direct/5             trace_off/2
+-      send_req_direct/6             trace_on/0
+-      trace_on/2
+-      ok
+-      2>
+-    </programlisting>
++<screen>
++<prompt>$ </prompt><userinput>nix-shell -A beamPackages.ibrowse.env --run "erl"</userinput>
++<computeroutput>Erlang/OTP 18 [erts-7.0] [source] [64-bit] [smp:4:4] [async-threads:10] [hipe] [kernel-poll:false]
++
++Eshell V7.0  (abort with ^G)</computeroutput>
++<prompt>1> </prompt><userinput>m(ibrowse).</userinput>
++<computeroutput>Module: ibrowse
++MD5: 3b3e0137d0cbb28070146978a3392945
++Compiled: January 10 2016, 23:34
++Object file: /nix/store/g1rlf65rdgjs4abbyj4grp37ry7ywivj-ibrowse-4.2.2/lib/erlang/lib/ibrowse-4.2.2/ebin/ibrowse.beam
++Compiler options:  [{outdir,"/tmp/nix-build-ibrowse-4.2.2.drv-0/hex-source-ibrowse-4.2.2/_build/default/lib/ibrowse/ebin"},
++debug_info,debug_info,nowarn_shadow_vars,
++warn_unused_import,warn_unused_vars,warnings_as_errors,
++{i,"/tmp/nix-build-ibrowse-4.2.2.drv-0/hex-source-ibrowse-4.2.2/_build/default/lib/ibrowse/include"}]
++Exports:
++add_config/1                  send_req_direct/7
++all_trace_off/0               set_dest/3
++code_change/3                 set_max_attempts/3
++get_config_value/1            set_max_pipeline_size/3
++get_config_value/2            set_max_sessions/3
++get_metrics/0                 show_dest_status/0
++get_metrics/2                 show_dest_status/1
++handle_call/3                 show_dest_status/2
++handle_cast/2                 spawn_link_worker_process/1
++handle_info/2                 spawn_link_worker_process/2
++init/1                        spawn_worker_process/1
++module_info/0                 spawn_worker_process/2
++module_info/1                 start/0
++rescan_config/0               start_link/0
++rescan_config/1               stop/0
++send_req/3                    stop_worker_process/1
++send_req/4                    stream_close/1
++send_req/5                    stream_next/1
++send_req/6                    terminate/2
++send_req_direct/4             trace_off/0
++send_req_direct/5             trace_off/2
++send_req_direct/6             trace_on/0
++trace_on/2
++ok</computeroutput>
++<prompt>2></prompt>
++</screen>
+ 
+    <para>
+     Notice the <literal>-A beamPackages.ibrowse.env</literal>. That is the key
+@@ -408,7 +408,7 @@ let
+ in
+ 
+   drv
+-    </programlisting>
++</programlisting>
+ 
+    <section xml:id="building-in-a-shell">
+     <title>Building in a Shell (for Mix Projects)</title>
+@@ -474,7 +474,7 @@ plt:
+ analyze: build plt
+         $(NIX_SHELL) --run "mix dialyzer --no-compile"
+ 
+-    </programlisting>
++</programlisting>
+ 
+     <para>
+      Using a <literal>shell.nix</literal> as described (see
+@@ -513,9 +513,9 @@ analyze: build plt
+    <literal>nixpkgs</literal> repository:
+   </para>
+ 
+-<programlisting>
+-$ nix-build -A beamPackages
+-    </programlisting>
++<screen>
++<prompt>$ </prompt>nix-build -A beamPackages
++</screen>
+ 
+   <para>
+    That will attempt to build every package in <literal>beamPackages</literal>.
+diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+index 6f6e7925a1b5..b2b4962cb5f6 100644
+--- a/doc/languages-frameworks/go.xml
++++ b/doc/languages-frameworks/go.xml
+@@ -218,12 +218,12 @@ deis = buildGoPackage rec {
+    <varname>bin</varname> includes program binaries. You can test build a Go
+    binary as follows:
+ <screen>
+-    $ nix-build -A deis.bin
+-  </screen>
++<prompt>$ </prompt>nix-build -A deis.bin
++</screen>
+    or build all outputs with:
+ <screen>
+-    $ nix-build -A deis.all
+-  </screen>
++<prompt>$ </prompt>nix-build -A deis.all
++</screen>
+    <varname>bin</varname> output will be installed by default with
+    <varname>nix-env -i</varname> or <varname>systemPackages</varname>.
+   </para>
+diff --git a/doc/languages-frameworks/lua.xml b/doc/languages-frameworks/lua.xml
+index 210140299960..5144bb24ff6e 100644
+--- a/doc/languages-frameworks/lua.xml
++++ b/doc/languages-frameworks/lua.xml
+@@ -29,7 +29,7 @@ fileSystem = buildLuaPackage {
+     maintainers = with maintainers; [ flosse ];
+   };
+ };
+-  </programlisting>
++</programlisting>
+  </para>
+ 
+  <para>
+diff --git a/doc/languages-frameworks/ocaml.xml b/doc/languages-frameworks/ocaml.xml
+index 0deadf2edd03..b7006ecba998 100644
+--- a/doc/languages-frameworks/ocaml.xml
++++ b/doc/languages-frameworks/ocaml.xml
+@@ -62,7 +62,7 @@ buildDunePackage rec {
+     maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
+   };
+ }
+- </programlisting>
++</programlisting>
+ 
+  <para>
+   Here is a second example, this time using a source archive generated with
+@@ -93,5 +93,5 @@ buildDunePackage rec {
+     maintainers = [ maintainers.eqyiel ];
+   };
+ }
+- </programlisting>
++</programlisting>
+ </section>
+diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
+index 5792a16963a9..97f274933bef 100644
+--- a/doc/languages-frameworks/texlive.xml
++++ b/doc/languages-frameworks/texlive.xml
+@@ -26,7 +26,7 @@
+ texlive.combine {
+   inherit (texlive) scheme-small collection-langkorean algorithms cm-super;
+ }
+-      </programlisting>
++</programlisting>
+      There are all the schemes, collections and a few thousand packages, as
+      defined upstream (perhaps with tiny differences).
+     </para>
+@@ -44,7 +44,7 @@ texlive.combine {
+   # elem tlType [ "run" "bin" "doc" "source" ]
+   # there are also other attributes: version, name
+ }
+-      </programlisting>
 +</programlisting>
      </para>
     </listitem>
     <listitem>
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index 10dc58311212..69368441c62c 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -86,10 +86,10 @@ in
- 
-           <note>
-             <para>If you use the firewall consider adding the following:</para>
--            <programlisting>
--              networking.firewall.allowedTCPPorts = [ 139 445 ];
--              networking.firewall.allowedUDPPorts = [ 137 138 ];
--            </programlisting>
-+          <programlisting>
-+            networking.firewall.allowedTCPPorts = [ 139 445 ];
-+            networking.firewall.allowedUDPPorts = [ 137 138 ];
-+          </programlisting>
-           </note>
-         '';
-       };
-diff --git a/nixos/modules/services/networking/dnscrypt-proxy.xml b/nixos/modules/services/networking/dnscrypt-proxy.xml
-index f90eef69848c..afc7880392a1 100644
---- a/nixos/modules/services/networking/dnscrypt-proxy.xml
-+++ b/nixos/modules/services/networking/dnscrypt-proxy.xml
-@@ -18,7 +18,7 @@
-    To enable the client proxy, set
+diff --git a/doc/platform-notes.xml b/doc/platform-notes.xml
+index b75b50dbb962..157d3fe2fcdd 100644
+--- a/doc/platform-notes.xml
++++ b/doc/platform-notes.xml
+@@ -20,14 +20,14 @@
+      scripts.
+     </para>
  <programlisting>
- <xref linkend="opt-services.dnscrypt-proxy.enable"/> = true;
+-      stdenv.mkDerivation {
+-        name = "libfoo-1.2.3";
+-        # ...
+-        buildPhase = ''
+-          $CC -o hello hello.c
+-        '';
+-      }
 -    </programlisting>
++stdenv.mkDerivation {
++  name = "libfoo-1.2.3";
++  # ...
++  buildPhase = ''
++    $CC -o hello hello.c
++  '';
++}
++</programlisting>
+    </listitem>
+    <listitem>
+     <para>
+@@ -39,12 +39,12 @@
+      <function>fixupPhase</function>.
+     </para>
+ <programlisting>
+-      stdenv.mkDerivation {
+-        name = "libfoo-1.2.3";
+-        # ...
+-        makeFlags = stdenv.lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/libfoo.dylib";
+-      }
+-    </programlisting>
++stdenv.mkDerivation {
++  name = "libfoo-1.2.3";
++  # ...
++  makeFlags = stdenv.lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/libfoo.dylib";
++}
++</programlisting>
+    </listitem>
+    <listitem>
+     <para>
+@@ -62,19 +62,19 @@
+      <manvolnum>1</manvolnum></citerefentry> manpage.
+     </para>
+ <programlisting>
+-      dyld: Library not loaded: /nix/store/7hnmbscpayxzxrixrgxvvlifzlxdsdir-jq-1.5-lib/lib/libjq.1.dylib
+-      Referenced from: /private/tmp/nix-build-jq-1.5.drv-0/jq-1.5/tests/../jq
+-      Reason: image not found
+-      ./tests/jqtest: line 5: 75779 Abort trap: 6
+-    </programlisting>
++dyld: Library not loaded: /nix/store/7hnmbscpayxzxrixrgxvvlifzlxdsdir-jq-1.5-lib/lib/libjq.1.dylib
++Referenced from: /private/tmp/nix-build-jq-1.5.drv-0/jq-1.5/tests/../jq
++Reason: image not found
++./tests/jqtest: line 5: 75779 Abort trap: 6
++</programlisting>
+ <programlisting>
+-      stdenv.mkDerivation {
+-        name = "libfoo-1.2.3";
+-        # ...
+-        doInstallCheck = true;
+-        installCheckTarget = "check";
+-      }
+-    </programlisting>
++stdenv.mkDerivation {
++  name = "libfoo-1.2.3";
++  # ...
++  doInstallCheck = true;
++  installCheckTarget = "check";
++}
++</programlisting>
+    </listitem>
+    <listitem>
+     <para>
+@@ -85,15 +85,15 @@
+      on xcode.
+     </para>
+ <programlisting>
+-      stdenv.mkDerivation {
+-        name = "libfoo-1.2.3";
+-        # ...
+-        prePatch = ''
+-          substituteInPlace Makefile \
+-              --replace '/usr/bin/xcrun clang' clang
+-        '';
+-      }
+-    </programlisting>
++stdenv.mkDerivation {
++  name = "libfoo-1.2.3";
++  # ...
++  prePatch = ''
++    substituteInPlace Makefile \
++        --replace '/usr/bin/xcrun clang' clang
++  '';
++}
++</programlisting>
+     <para>
+      The package <literal>xcbuild</literal> can be used to build projects that
+      really depend on Xcode. However, this replacement is not 100% compatible
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 2447dc451301..dbffdad9fdee 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -343,7 +343,7 @@ let f(h, t, i) = i + (if i &lt;= 0 then h else t - 1)
+ let f(h, h + 1, i) = i + (if i &lt;= 0 then h else (h + 1) - 1)
+ let f(h, h + 1, i) = i + (if i &lt;= 0 then h else h)
+ let f(h, h + 1, i) = i + h
+-  </programlisting>
++</programlisting>
+    This is where "sum-like" comes in from above: We can just sum all of the
+    host offsets to get the host offset of the transitive dependency. The target
+    offset is the transitive dependency is simply the host offset + 1, just as
+@@ -2229,7 +2229,7 @@ someVar=$(stripHash $name)
+    array by doing something like
+ <programlisting language="bash">
+ addEnvHooks "$hostOffset" myBashFunction
+-  </programlisting>
 +</programlisting>
    </para>
  
    <para>
-@@ -36,7 +36,7 @@
-    the other client to it:
+@@ -2667,8 +2667,8 @@ addEnvHooks "$hostOffset" myBashFunction
+        that is supposed to be inspected, add <literal>breakpointHook</literal>
+        to <literal>nativeBuildInputs</literal>.
  <programlisting>
- <xref linkend="opt-services.dnscrypt-proxy.localPort"/> = 43;
+-         nativeBuildInputs = [ breakpointHook ];
+-       </programlisting>
++nativeBuildInputs = [ breakpointHook ];
++</programlisting>
+        When a build failure happens there will be an instruction printed that
+        shows how to attach with <literal>cntr</literal> to the build sandbox.
+       </para>
+@@ -2863,7 +2863,7 @@ addEnvHooks "$hostOffset" myBashFunction
+          printf(help_message);
+                             ^
+ cc1plus: some warnings being treated as errors
 -    </programlisting>
 +</programlisting>
-   </para>
- 
-   <sect2 xml:id="sec-dnscrypt-proxy-forwarder-dsnmasq">
-@@ -47,7 +47,7 @@
-   <xref linkend="opt-services.dnsmasq.enable"/> = true;
-   <xref linkend="opt-services.dnsmasq.servers"/> = [ "127.0.0.1#43" ];
- }
--    </programlisting>
-+</programlisting>
-    </para>
-   </sect2>
- 
-@@ -59,7 +59,7 @@
-   <xref linkend="opt-services.unbound.enable"/> = true;
-   <xref linkend="opt-services.unbound.forwardAddresses"/> = [ "127.0.0.1@43" ];
- }
--    </programlisting>
-+</programlisting>
-    </para>
-   </sect2>
-  </sect1>
-diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-index fab3ed5bb39d..c41d0edaf17f 100644
---- a/nixos/modules/services/networking/smokeping.nix
-+++ b/nixos/modules/services/networking/smokeping.nix
-@@ -101,17 +101,17 @@ in
-         '';
-         example = literalExample ''
-           # near constant pings.
--					step     = 30
--					pings    = 20
--					# consfn mrhb steps total
--					AVERAGE  0.5   1  10080
--					AVERAGE  0.5  12  43200
--							MIN  0.5  12  43200
--							MAX  0.5  12  43200
--					AVERAGE  0.5 144   7200
--							MAX  0.5 144   7200
--							MIN  0.5 144   7200
--				'';
-+          step     = 30
-+          pings    = 20
-+          # consfn mrhb steps total
-+          AVERAGE  0.5   1  10080
-+          AVERAGE  0.5  12  43200
-+              MIN  0.5  12  43200
-+              MAX  0.5  12  43200
-+          AVERAGE  0.5 144   7200
-+              MAX  0.5 144   7200
-+              MIN  0.5 144   7200
-+        '';
-         description = ''Configure the ping frequency and retention of the rrd files.
-           Once set, changing the interval will require deletion or migration of all
-           the collected data.'';
-diff --git a/nixos/modules/services/web-apps/matomo-doc.xml b/nixos/modules/services/web-apps/matomo-doc.xml
-index 021a89be3f63..8485492c51c7 100644
---- a/nixos/modules/services/web-apps/matomo-doc.xml
-+++ b/nixos/modules/services/web-apps/matomo-doc.xml
-@@ -21,18 +21,18 @@
-    passwordless database authentication via the UNIX_SOCKET authentication
-    plugin with the following SQL commands:
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+@@ -2885,7 +2885,7 @@ cc1plus: some warnings being treated as errors
  <programlisting>
--        # For MariaDB
--        INSTALL PLUGIN unix_socket SONAME 'auth_socket';
--        CREATE DATABASE matomo;
--        CREATE USER 'matomo'@'localhost' IDENTIFIED WITH unix_socket;
--        GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
-+# For MariaDB
-+INSTALL PLUGIN unix_socket SONAME 'auth_socket';
-+CREATE DATABASE matomo;
-+CREATE USER 'matomo'@'localhost' IDENTIFIED WITH unix_socket;
-+GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
- 
--        # For MySQL
--        INSTALL PLUGIN auth_socket SONAME 'auth_socket.so';
--        CREATE DATABASE matomo;
--        CREATE USER 'matomo'@'localhost' IDENTIFIED WITH auth_socket;
--        GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
--   </programlisting>
-+# For MySQL
-+INSTALL PLUGIN auth_socket SONAME 'auth_socket.so';
-+CREATE DATABASE matomo;
-+CREATE USER 'matomo'@'localhost' IDENTIFIED WITH auth_socket;
-+GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
+ bin/blib.a(bios_console.o): In function `bios_handle_cup':
+ /tmp/nix-build-ipxe-20141124-5cbdc41.drv-0/ipxe-5cbdc41/src/arch/i386/firmware/pcbios/bios_console.c:86: undefined reference to `__stack_chk_fail'
+-    </programlisting>
 +</programlisting>
-    Then fill in <literal>matomo</literal> as database user and database name,
-    and leave the password field blank. This authentication works by allowing
-    only the <literal>matomo</literal> unix user to authenticate as the
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+@@ -2914,19 +2914,19 @@ bin/blib.a(bios_console.o): In function `bios_handle_cup':
+ <programlisting>
+ malloc.c:404:15: error: return type is an incomplete type
+ malloc.c:410:19: error: storage size of 'ms' isn't known
+-    </programlisting>
++</programlisting>
+ <programlisting>
+ strdup.h:22:1: error: expected identifier or '(' before '__extension__'
+-    </programlisting>
++</programlisting>
+ <programlisting>
+ strsep.c:65:23: error: register name not specified for 'delim'
+-    </programlisting>
++</programlisting>
+ <programlisting>
+ installwatch.c:3751:5: error: conflicting types for '__open_2'
+-    </programlisting>
++</programlisting>
+ <programlisting>
+ fcntl2.h:50:4: error: call to '__open_missing_mode' declared with attribute error: open with O_CREAT or O_TMPFILE in second argument needs 3 arguments
+-    </programlisting>
++</programlisting>
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+@@ -2951,7 +2951,7 @@ fcntl2.h:50:4: error: call to '__open_missing_mode' declared with attribute erro
+ <programlisting>
+ ccbLfRgg.s: Assembler messages:
+ ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_len@GOTOFF'
+-    </programlisting>
++</programlisting>
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+@@ -3015,7 +3015,7 @@ ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_le
+      </para>
+ <programlisting>
+ intel_drv.so: undefined symbol: vgaHWFreeHWRec
+-    </programlisting>
++</programlisting>
+     </listitem>
+    </varlistentry>
+   </variablelist>
+diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+index bc090fd757ce..bf9e290fa2f7 100644
+--- a/doc/submitting-changes.xml
++++ b/doc/submitting-changes.xml
+@@ -514,7 +514,7 @@ The original commit message describing the reason why the world was torn apart.
+ (cherry picked from commit abcdef)
+ Reason: I just had a gut feeling that this would also be wanted by people from
+ the stone age.
+-      </screen>
++</screen>
+     </listitem>
+    </itemizedlist>
+   </section>
