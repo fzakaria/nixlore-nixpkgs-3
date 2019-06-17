@@ -1,56 +1,50 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] mariadb: remove c++11 narrowing error patch
-Date: Mon, 17 Jun 2019 17:32:18 +0000
-Message-ID: <63355.patch.12f95f75726d@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] mariadb: fix build in Darwin
+Date: Mon, 17 Jun 2019 17:32:19 +0000
+Message-ID: <63355.patch.21e891efd1aa@nixpkgs.nixlore.dev>
 In-Reply-To: <63355@nixpkgs.nixlore.dev>
 References: <63355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355/commits/12f95f75726ded0807d0184b3b55084fcddca5ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355/commits/21e891efd1aa158ad8de07fbb0b2f61780428711
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix                |  6 +-----
- .../sql/mariadb/fix-c++11-narrowing-error.patch     | 13 -------------
- 2 files changed, 1 insertion(+), 18 deletions(-)
- delete mode 100644 pkgs/servers/sql/mariadb/fix-c++11-narrowing-error.patch
+ pkgs/servers/sql/mariadb/cmake-fix-crypt-libs.patch | 12 ++++++++++++
+ pkgs/servers/sql/mariadb/default.nix                |  1 +
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/servers/sql/mariadb/cmake-fix-crypt-libs.patch
 
+diff --git a/pkgs/servers/sql/mariadb/cmake-fix-crypt-libs.patch b/pkgs/servers/sql/mariadb/cmake-fix-crypt-libs.patch
+new file mode 100644
+index 000000000000..64652c08c19c
+--- /dev/null
++++ b/pkgs/servers/sql/mariadb/cmake-fix-crypt-libs.patch
+@@ -0,0 +1,12 @@
++diff --git a/libmariadb/plugins/auth/CMakeLists.txt b/libmariadb/plugins/auth/CMakeLists.txt
++index aa599418..7a51f73b 100644
++--- a/libmariadb/plugins/auth/CMakeLists.txt
+++++ b/libmariadb/plugins/auth/CMakeLists.txt
++@@ -50,6 +50,7 @@ IF(WITH_SSL)
++                         ${REF10_SOURCES}
++                         ${CRYPT_SOURCE}
++                 INCLUDES ${REF10_DIR}
+++                LIBRARIES ${ED25519_LIBS}
++                 COMPILE_OPTIONS -DMYSQL_CLIENT=1)
++   IF(MSVC)
++      # Silence conversion (integer truncantion) warnings from reference code
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index d10b0fbc37b0..2f923116b2bf 100644
+index 2f923116b2bf..7d34dd8d63be 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -53,11 +53,7 @@ common = rec { # attributes common to both builds
+@@ -53,6 +53,7 @@ common = rec { # attributes common to both builds
    patches = [
      ./cmake-includedir.patch
      ./cmake-libmariadb-includedir.patch
--  ] ++ optionals stdenv.isDarwin [
--      # Derived from "Fixed c++11 narrowing error"
--      # https://github.com/MariaDB/server/commit/a0dfefb0f8a47145e599a5f1b0dc576fa7634b92
--      ./fix-c++11-narrowing-error.patch
--    ];
-+  ];
++    ./cmake-fix-crypt-libs.patch
+   ];
  
    cmakeFlags = [
-     "-DBUILD_CONFIG=mysql_release"
-diff --git a/pkgs/servers/sql/mariadb/fix-c++11-narrowing-error.patch b/pkgs/servers/sql/mariadb/fix-c++11-narrowing-error.patch
-deleted file mode 100644
-index 7399d8e39275..000000000000
---- a/pkgs/servers/sql/mariadb/fix-c++11-narrowing-error.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/sql/table.cc b/sql/table.cc
--index e46af771507..9bef21a1da2 100644
----- a/sql/table.cc
--+++ b/sql/table.cc
--@@ -8814,7 +8814,7 @@ bool TR_table::update(ulonglong start_id, ulonglong end_id)
-- 
--   store(FLD_BEGIN_TS, thd->transaction_time());
--   thd->set_time();
---  timeval end_time= {thd->query_start(), long(thd->query_start_sec_part())};
--+  timeval end_time= {thd->query_start(), int(thd->query_start_sec_part())};
--   store(FLD_TRX_ID, start_id);
--   store(FLD_COMMIT_ID, end_id);
--   store(FLD_COMMIT_TS, end_time);
