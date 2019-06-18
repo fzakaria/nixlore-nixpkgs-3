@@ -1,51 +1,85 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libredirect: add posix_spawnp support
-Date: Tue, 18 Jun 2019 14:41:38 +0000
-Message-ID: <63447.patch.a3667ee6be57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] sublime-merge: remove GTK 2 support
+Date: Tue, 18 Jun 2019 14:41:39 +0000
+Message-ID: <63447.patch.9819cc2ca623@nixpkgs.nixlore.dev>
 In-Reply-To: <63447@nixpkgs.nixlore.dev>
 References: <63447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63447/commits/a3667ee6be57c9dd51a692aba6be94eef4f2d6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63447/commits/9819cc2ca623920680423c52160f67b734afa804
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After bumping sublime3 in #61636 we realized that saving files as root
-doesn’t work anymore and somehow the paths weren’t patched by
-`libredirect`.
+Sublime Merge does not support GTK 2 from build 1092 so we do not need this anymore.
 
-After some debugging it came out that Sublime switched from `posix_spawn(3)`
-to `posix_spawnp(3)` to start new processes internally. Since `libredirect`
-only handled the former, `/usr/bin/pkexec` stopped being redirected.
-
-Wrapping `posix_spawnp` fixes the problem.
+Also brings the expression in sync with Sublime Text.
 ---
- pkgs/build-support/libredirect/libredirect.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../sublime-merge/common.nix                  | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
-index 655399af58f5..8e8da00b02a2 100644
---- a/pkgs/build-support/libredirect/libredirect.c
-+++ b/pkgs/build-support/libredirect/libredirect.c
-@@ -160,6 +160,19 @@ int posix_spawn(pid_t * pid, const char * path,
-     return posix_spawn_real(pid, rewrite(path, buf), file_actions, attrp, argv, envp);
- }
+diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+index a232b78aacfd..67be180e08cd 100644
+--- a/pkgs/applications/version-management/sublime-merge/common.nix
++++ b/pkgs/applications/version-management/sublime-merge/common.nix
+@@ -1,12 +1,10 @@
+ { buildVersion, sha256, dev ? false }:
  
-+int posix_spawnp(pid_t * pid, const char * file,
-+    const posix_spawn_file_actions_t * file_actions,
-+    const posix_spawnattr_t * attrp,
-+    char * const argv[], char * const envp[])
-+{
-+    int (*posix_spawnp_real) (pid_t *, const char *,
-+        const posix_spawn_file_actions_t *,
-+        const posix_spawnattr_t *,
-+        char * const argv[], char * const envp[]) = dlsym(RTLD_NEXT, "posix_spawnp");
-+    char buf[PATH_MAX];
-+    return posix_spawnp_real(pid, rewrite(file, buf), file_actions, attrp, argv, envp);
-+}
-+
- int execv(const char *path, char *const argv[])
- {
-     int (*execv_real) (const char *path, char *const argv[]) = dlsym(RTLD_NEXT, "execv");
+-{ fetchurl, stdenv, xorg, glib, glibcLocales, gtk2, gtk3, cairo, pango, libredirect, makeWrapper, wrapGAppsHook
+-, pkexecPath ? "/run/wrappers/bin/pkexec", gksuSupport ? false, gksu
++{ fetchurl, stdenv, xorg, glib, glibcLocales, gtk3, cairo, pango, libredirect, makeWrapper, wrapGAppsHook
++, pkexecPath ? "/run/wrappers/bin/pkexec"
+ , writeScript, common-updater-scripts, curl, gnugrep
+ }:
+ 
+-assert gksuSupport -> gksu != null;
+-
+ let
+   pname = "sublime-merge";
+   packageAttribute = "sublime-merge${stdenv.lib.optionalString dev "-dev"}";
+@@ -17,13 +15,11 @@ let
+   downloadArchiveType = "tar.xz";
+   versionUrl = "https://www.sublimemerge.com/${if dev then "dev" else "download"}";
+   versionFile = "pkgs/applications/version-management/sublime-merge/default.nix";
+-  usesGtk2 = false;
+   archSha256 = sha256;
+   arch = "x64";
+ 
+-  libPath = stdenv.lib.makeLibraryPath [ xorg.libX11 glib (if usesGtk2 then gtk2 else gtk3) cairo pango ];
+-  redirects = [ "/usr/bin/pkexec=${pkexecPath}" ]
+-    ++ stdenv.lib.optional gksuSupport "/usr/bin/gksudo=${gksu}/bin/gksudo";
++  libPath = stdenv.lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango ];
++  redirects = [ "/usr/bin/pkexec=${pkexecPath}" ];
+ in let
+   binaryPackage = stdenv.mkDerivation {
+     pname = "${pname}-bin";
+@@ -37,8 +33,8 @@ in let
+ 
+     dontStrip = true;
+     dontPatchELF = true;
+-    buildInputs = stdenv.lib.optionals (!usesGtk2) [ glib gtk3 ]; # for GSETTINGS_SCHEMAS_PATH
+-    nativeBuildInputs = [ makeWrapper ] ++ stdenv.lib.optional (!usesGtk2) wrapGAppsHook;
++    buildInputs = [ glib gtk3 ]; # for GSETTINGS_SCHEMAS_PATH
++    nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
+ 
+     buildPhase = ''
+       runHook preBuild
+@@ -50,7 +46,7 @@ in let
+           $binary
+       done
+ 
+-      # Rewrite pkexec|gksudo argument. Note that we can't delete bytes in binary.
++      # Rewrite pkexec argument. Note that we cannot delete bytes in binary.
+       sed -i -e 's,/bin/cp\x00,cp\x00\x00\x00\x00\x00\x00,g' ${primaryBinary}
+ 
+       runHook postBuild
+@@ -72,7 +68,7 @@ in let
+         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+         --set NIX_REDIRECTS ${builtins.concatStringsSep ":" redirects} \
+         --set LOCALE_ARCHIVE "${glibcLocales.out}/lib/locale/locale-archive" \
+-        ${stdenv.lib.optionalString (!usesGtk2) ''"''${gappsWrapperArgs[@]}"''}
++        "''${gappsWrapperArgs[@]}"
+     '';
+   };
+ in stdenv.mkDerivation (rec {
