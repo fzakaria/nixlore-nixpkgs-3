@@ -1,17 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-github: 2.2 -> 2.3
-Date: Tue, 18 Jun 2019 21:39:07 +0000
-Message-ID: <63349.r251376860@nixpkgs.nixlore.dev>
-In-Reply-To: <63349@nixpkgs.nixlore.dev>
-References: <63349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: 2.60.2 -> 2.60.3
+Date: Tue, 18 Jun 2019 21:40:47 +0000
+Message-ID: <63257.merged.1560894047@nixpkgs.nixlore.dev>
+In-Reply-To: <63257@nixpkgs.nixlore.dev>
+References: <63257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63349#pullrequestreview-251376860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63257
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Doesn't look like you need requests anymore https://github.com/seppeljordan/nix-prefetch-github/commit/199e981b245dd7a4c7e58f0160af1159c3f24fb9
+Merged into staging as 467fdb3a8ec701db2638f563a4eb274c8bf406be.
