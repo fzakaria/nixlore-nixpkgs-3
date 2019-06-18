@@ -1,15 +1,27 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel: building java targets fails because bazel downloads ijar binary
-Date: Tue, 18 Jun 2019 14:51:26 +0000
-Message-ID: <63096.c503171419@nixpkgs.nixlore.dev>
-In-Reply-To: <63096@nixpkgs.nixlore.dev>
-References: <63096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: add update script to update srcDeps from WORKSPACE file
+Date: Tue, 18 Jun 2019 15:04:45 +0000
+Message-ID: <63077.rc294873981@nixpkgs.nixlore.dev>
+In-Reply-To: <63077.rc293523615@nixpkgs.nixlore.dev>
+References: <63077@nixpkgs.nixlore.dev> <63077.rc293523615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63096#issuecomment-503171419
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63077#discussion_r294873981
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit I'm on it.
+> diff --git a/pkgs/development/tools/build-managers/bazel/update-srcDeps.py b/pkgs/development/tools/build-managers/bazel/update-srcDeps.py
+> @@ -0,0 +1,52 @@
+> [...]
+> +def new_local_repository(**kw): pass
+> +def local_repository(**kw): pass
+> +DOC_VERSIONS = []
+> +def skydoc_repositories(**kw): pass
+> +def rules_sass_dependencies(**kw): pass
+> +def node_repositories(**kw): pass
+> +def sass_repositories(**kw): pass
+> +def register_execution_platforms(*args): pass
+
+Fair enough, approved.
