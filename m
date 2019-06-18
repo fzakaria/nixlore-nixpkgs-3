@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.toggl-cli: init at 2.1.0 (and its dependencies)
-Date: Tue, 18 Jun 2019 18:53:48 +0000
-Message-ID: <63092.merged.1560884028@nixpkgs.nixlore.dev>
-In-Reply-To: <63092@nixpkgs.nixlore.dev>
-References: <63092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: bump versions
+Date: Tue, 18 Jun 2019 18:55:06 +0000
+Message-ID: <63463.r251295277@nixpkgs.nixlore.dev>
+In-Reply-To: <63463@nixpkgs.nixlore.dev>
+References: <63463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63092
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63463#pullrequestreview-251295277
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5fd79aebd385cf9e7fe865d032b9b4070785032.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
