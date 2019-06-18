@@ -1,30 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grsync: init at 1.2.6
-Date: Tue, 18 Jun 2019 11:11:19 +0000
-Message-ID: <63164.rc294735402@nixpkgs.nixlore.dev>
-In-Reply-To: <63164.patch.5672a51a805c@nixpkgs.nixlore.dev>
-References: <63164@nixpkgs.nixlore.dev> <63164.patch.5672a51a805c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rasterio: 1.0.23 -> 1.0.24
+Date: Tue, 18 Jun 2019 11:14:31 +0000
+Message-ID: <63391.merged.1560856471@nixpkgs.nixlore.dev>
+In-Reply-To: <63391@nixpkgs.nixlore.dev>
+References: <63391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63164#discussion_r294735402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63391
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/grsync/default.nix b/pkgs/applications/misc/grsync/default.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, fetchurl, dee, gtk2, intltool, libdbusmenu-gtk2, libunity, pkg-config, rsync }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "1.2.6";
-> +  pname = "grsync";
-> +
-> +  src = fetchurl {
-> +    url = "https://kent.dl.sourceforge.net/project/grsync/grsync-${version}.tar.gz";
-
-Please use the mirror url
-```suggestion
-    url = "mirror://sourceforge/grsync/grsync-${version}.tar.gz";
-```
-besides that, LGTM
+Merged into master as 9d221d868ebe733b6da7c95441abad0eac6d3bb9.
