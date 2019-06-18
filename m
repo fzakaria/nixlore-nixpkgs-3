@@ -1,19 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
-Date: Sun, 16 Jun 2019 13:11:31 +0000
-Message-ID: <57429.c502451034@nixpkgs.nixlore.dev>
-In-Reply-To: <57429@nixpkgs.nixlore.dev>
-References: <57429@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 63: lua-5.1.5: 1 advisory
+Date: Tue, 18 Jun 2019 12:38:43 +0000
+Message-ID: <57161.c503085427@nixpkgs.nixlore.dev>
+In-Reply-To: <57161@nixpkgs.nixlore.dev>
+References: <57161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-502451034
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57161#issuecomment-503085427
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens This is more of pragmatic approach. Configuring Nginx via Nix language is fun and nice, but there is a big problem that one can't see the generated result. I had to look into generated config several times, and it is a pain to do when `nginx.conf` is only in nix store.
+This vulnerability has been fixed in commit 15cb79e48ed6056af542ced6cc41e6b32664c05b few years ago.
 
-The main reason I did this in `/etc` is because `/etc` changes are transactional and rollbackable out of box.
-
-Config check is not required for this usecase: if config has problem, reload will fail, and old config will be used by Nginx internally. You'll still get a warning on rebuild-switch that nginx reload failed. But I'm not against it in separate PR
+Lua 5.2.4 is not vulnerable.
