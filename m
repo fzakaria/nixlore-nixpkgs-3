@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/58] Merge master into staging-next
-Date: Tue, 18 Jun 2019 09:29:53 +0000
-Message-ID: <63423.patch.d843e16cb876@nixpkgs.nixlore.dev>
-In-Reply-To: <63423@nixpkgs.nixlore.dev>
-References: <63423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffado: prevent build tools from leaking into closure
+Date: Tue, 18 Jun 2019 09:39:39 +0000
+Message-ID: <63393.merged.1560850779@nixpkgs.nixlore.dev>
+In-Reply-To: <63393@nixpkgs.nixlore.dev>
+References: <63393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/d843e16cb8760fd1c95690c4fba6ad6dfb48d1aa
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63393
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d843e16cb8760fd1c95690c4fba6ad6dfb48d1aa is a merge and has no patch of its own.]
+Merged into master as 8cef6ec5fe5164b3bfe891e310757def58c8077a.
