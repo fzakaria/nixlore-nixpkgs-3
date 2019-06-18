@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localtime: use upstream unit, fix polkit rules
-Date: Tue, 18 Jun 2019 22:27:57 +0000
-Message-ID: <63204.c503335325@nixpkgs.nixlore.dev>
-In-Reply-To: <63204@nixpkgs.nixlore.dev>
-References: <63204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2019_U7 -> 2019_U8
+Date: Tue, 18 Jun 2019 22:33:03 +0000
+Message-ID: <63442.merged.1560897183@nixpkgs.nixlore.dev>
+In-Reply-To: <63442@nixpkgs.nixlore.dev>
+References: <63442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204#issuecomment-503335325
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63442
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested that at least the services would start in a vm.
+Merged into master as ef3d467d3d1543bfd9004ef136ba74031beba332.
