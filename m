@@ -1,27 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] darwin-frameworks: remove CF references
-Date: Tue, 18 Jun 2019 21:47:06 +0000
-Message-ID: <63381.rc295042899@nixpkgs.nixlore.dev>
-In-Reply-To: <63381.rc294527279@nixpkgs.nixlore.dev>
-References: <63381@nixpkgs.nixlore.dev> <63381.rc294527279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Merge pull request #63447 from jtojnar/sublime-cleanup
+Date: Tue, 18 Jun 2019 22:02:58 +0000
+Message-ID: <63447.c503329058@nixpkgs.nixlore.dev>
+In-Reply-To: <63447@nixpkgs.nixlore.dev>
+References: <63447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63381#discussion_r295042899
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63447#issuecomment-503329058
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-> @@ -2,79 +2,79 @@
-> [...]
->    DiscRecordingUI         = [];
-> -  DiskArbitration         = [ CF IOKit ];
-> +  DiskArbitration         = [ IOKit ];
->    EventKit                = [];
->    ExceptionHandling       = [];
->    FWAUserLib              = [];
-> -  ForceFeedback           = [ CF IOKit ];
-> -  Foundation              = [ cf-private libobjc Security ApplicationServices SystemConfiguration ];
+> No, sublime switched to posix_spawnp so we still need the patch.
 
-I think CoreServices or one of it's parts might also need it, was there a specific reason you determined this or was it just based on the various usages in nixpkgs?
+Ack. I mainly asked because I didn't test the `pkexec` case on my PR as mentioned there and I wanted to ensure that this is still relevant then :)
+
+The patch itself seems fine, I'd test my branch with this PR (or master if this gets merged before I get to testing :D) by the end of the week.
