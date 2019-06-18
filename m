@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localtime: use upstream unit, fix polkit rules
-Date: Tue, 18 Jun 2019 22:05:18 +0000
-Message-ID: <63204.rc295048523@nixpkgs.nixlore.dev>
-In-Reply-To: <63204.patch.0073c1fb0b4d@nixpkgs.nixlore.dev>
-References: <63204@nixpkgs.nixlore.dev> <63204.patch.0073c1fb0b4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Merge pull request #63447 from jtojnar/sublime-cleanup
+Date: Tue, 18 Jun 2019 22:07:44 +0000
+Message-ID: <63447.c503330246@nixpkgs.nixlore.dev>
+In-Reply-To: <63447@nixpkgs.nixlore.dev>
+References: <63447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204#discussion_r295048523
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63447#issuecomment-503330246
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/localtime/default.nix b/pkgs/tools/system/localtime/default.nix
-> @@ -11,18 +11,17 @@ buildGoPackage rec {
->    };
->    goPackagePath = "github.com/Stebalien/localtime";
->  
-> -  buildInputs = [ systemd polkit m4 ];
-> +  buildInputs = [ m4 ];
->  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  makeFlags = [ "PREFIX=$(out)" "BINDIR=$(bin)/bin" ];
-
-```suggestion
-  makeFlags = [ 
-    "PREFIX=${placeholder ''out''}"
-    "BINDIR=${placeholder ''bin''}/bin"
-  ];
-```
+Looking at the binaries with `objdump` they appear to have switched from `posix_spawn` to `posix_spawnp` for all programs. I verified that pkexec works so this should be good to merge.
