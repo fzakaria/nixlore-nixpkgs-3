@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.srsly: 0.0.5 -> 0.0.7
-Date: Tue, 18 Jun 2019 06:26:05 +0000
-Message-ID: <63400.c502965433@nixpkgs.nixlore.dev>
-In-Reply-To: <63400@nixpkgs.nixlore.dev>
-References: <63400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Erlang/OTP 22
+Date: Tue, 18 Jun 2019 06:29:23 +0000
+Message-ID: <63296.c502966265@nixpkgs.nixlore.dev>
+In-Reply-To: <63296@nixpkgs.nixlore.dev>
+References: <63296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63400#issuecomment-502965433
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63296#issuecomment-502966265
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently testing with spaCy. Will post results ASAP.
+Thank you for your PRs to add Erlang 22.
