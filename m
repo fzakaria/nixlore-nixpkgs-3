@@ -1,15 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bumblebee: allow legacy nvidia drivers
-Date: Tue, 18 Jun 2019 12:13:58 +0000
-Message-ID: <59780.c503077503@nixpkgs.nixlore.dev>
-In-Reply-To: <59780@nixpkgs.nixlore.dev>
-References: <59780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Performance improvements
+Date: Tue, 18 Jun 2019 16:02:47 +0000
+Message-ID: <59756.c503201820@nixpkgs.nixlore.dev>
+In-Reply-To: <59756@nixpkgs.nixlore.dev>
+References: <59756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59780#issuecomment-503077503
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59756#issuecomment-503201820
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm now that I think about it this pr is probably useless since one can just do `boot.kernelPackages = pkgs: pkgs.linuxPackages.override (old: { nvidia_x11 = old.nvidia_x11_legacy390; })` and it will be picked up by bumblebee... I'm not so sure anymore if adding a separate option for this is a good idea
+@grahamc A question for you on the performance report:
+
+Is it comparing performance results against the previous commit or the master branch? For instance I am trying to figure out the difference between these two results:
+
+- https://github.com/NixOS/nixpkgs/pull/59756/checks?sha=a06b702afe77b961ef01e6c1664609991bbb6933
+- https://github.com/NixOS/nixpkgs/pull/59756/checks?sha=a1dcb889fb17726f15956f24c92b653d85f3ee0d
