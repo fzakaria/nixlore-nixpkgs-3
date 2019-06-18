@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnschain: disable DNSSEC for namecoin TLDs
-Date: Mon, 17 Jun 2019 12:21:41 +0000
-Message-ID: <58204.c502659928@nixpkgs.nixlore.dev>
-In-Reply-To: <58204@nixpkgs.nixlore.dev>
-References: <58204@nixpkgs.nixlore.dev>
+Subject: Re: Slack new release available
+Date: Tue, 18 Jun 2019 07:42:28 +0000
+Message-ID: <58124.c502987400@nixpkgs.nixlore.dev>
+In-Reply-To: <58124@nixpkgs.nixlore.dev>
+References: <58124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58204#issuecomment-502659928
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58124#issuecomment-502987400
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @Infinisil
+Is this still relevant?
+I am on NixOS unstable and have the version 3.4.2, the file selector seams to work.
