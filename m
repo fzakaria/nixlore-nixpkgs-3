@@ -1,30 +1,20 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-vpn: init at 2019.5
-Date: Tue, 18 Jun 2019 21:18:44 +0000
-Message-ID: <63420.rc295033090@nixpkgs.nixlore.dev>
-In-Reply-To: <63420.r251308863@nixpkgs.nixlore.dev>
-References: <63420@nixpkgs.nixlore.dev> <63420.r251308863@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2019 21:20:43 +0000
+Message-ID: <63420.r251308863@nixpkgs.nixlore.dev>
+In-Reply-To: <63420@nixpkgs.nixlore.dev>
+References: <63420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63420#discussion_r295033090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63420#pullrequestreview-251308863
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mullvad/default.nix b/pkgs/applications/networking/mullvad/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    patchelf \
-> +       --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +       --set-rpath $rpath $out/share/mullvad/mullvad-vpn
-> +
-> +    librarypath="${stdenv.lib.makeLibraryPath deps}:$libdir"
-> +
-> +    wrapProgram $out/share/mullvad/mullvad-vpn \
-> +        --prefix LD_LIBRARY_PATH : "$librarypath" \
+Changes requested.
 
-I think you can get rid of this completely by doing 
-```nix
-runtimeDependencies = [ systemd.lib libnotify ];
-```
+Hi, thanks for writing the expression @lambdaloop.
+The following comments should be clarified or changes should be implemented to reflect them.
+
+Also there might be some confusion on the package name here, in AUR it's [mullvad-vpn](https://repology.org/project/mullvad-vpn/versions) and the actual executable for the GUI is that. So I'm thinking we should go with that name.
