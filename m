@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib-networking: 2.60.2 -> 2.60.3
-Date: Tue, 18 Jun 2019 21:40:47 +0000
-Message-ID: <63257.merged.1560894047@nixpkgs.nixlore.dev>
-In-Reply-To: <63257@nixpkgs.nixlore.dev>
-References: <63257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] chromium: 75.0.3770.80 -> 75.0.3770.90 (backport)
+Date: Tue, 18 Jun 2019 21:45:35 +0000
+Message-ID: <63137.merged.1560894335@nixpkgs.nixlore.dev>
+In-Reply-To: <63137@nixpkgs.nixlore.dev>
+References: <63137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63257
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63137
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 467fdb3a8ec701db2638f563a4eb274c8bf406be.
+Merged into release-19.03 as d6da20c194936066c94fb0c3e1a8c97f884d8129.
