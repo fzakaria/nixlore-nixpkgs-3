@@ -1,53 +1,36 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/58] pythonPackages.apipkg: fix pytest 4 support
-Date: Tue, 18 Jun 2019 09:29:13 +0000
-Message-ID: <63423.patch.50ccd6b32d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/58] pythonPackages.pytest-xdist: 1.26.1 -> 1.28.0
+Date: Tue, 18 Jun 2019 09:29:14 +0000
+Message-ID: <63423.patch.3f9e3810f917@nixpkgs.nixlore.dev>
 In-Reply-To: <63423@nixpkgs.nixlore.dev>
 References: <63423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/50ccd6b32d60464ba963d3e28b9d1d2ade76ca21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/3f9e3810f9176a12c882abfe050c28645ebe9910
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apipkg/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apipkg/default.nix b/pkgs/development/python-modules/apipkg/default.nix
-index bd535a972d15..a2a026e74d5b 100644
---- a/pkgs/development/python-modules/apipkg/default.nix
-+++ b/pkgs/development/python-modules/apipkg/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPythonPackage, fetchPypi
--, pytest_3, setuptools_scm }:
-+, pytest, setuptools_scm }:
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index 614a5348bceb..b61bc8d5fa50 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "apipkg";
-@@ -11,7 +11,13 @@ buildPythonPackage rec {
+   pname = "pytest-xdist";
+-  version = "1.26.1";
++  version = "1.28.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d03d1ff1b008458ed04fa73e642d840ac69b4107c168e06b71037c62d7813dd4";
++    sha256 = "f83a485293e81fd57c8a5a85a3f12473a532c5ca7dec518857cbb72766bb526c";
    };
  
-   nativeBuildInputs = [ setuptools_scm ];
--  checkInputs = [ pytest_3 ];
-+  checkInputs = [ pytest ];
-+
-+  # Fix pytest 4 support. See: https://github.com/pytest-dev/apipkg/issues/14
-+  postPatch = ''
-+    substituteInPlace "test_apipkg.py" \
-+      --replace "py.test.ensuretemp('test_apipkg')" "py.path.local('test_apipkg')"
-+  '';
- 
-   checkPhase = ''
-     py.test
-@@ -19,7 +25,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Namespace control and lazy-import mechanism";
--    homepage = https://bitbucket.org/hpk42/apipkg;
-+    homepage = "https://github.com/pytest-dev/apipkg";
-     license = licenses.mit;
-   };
- }
+   nativeBuildInputs = [ setuptools_scm pytest ];
