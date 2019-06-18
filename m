@@ -1,15 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skype: 8.46.0.60 -> 8.47.0.59
-Date: Tue, 18 Jun 2019 02:00:20 +0000
-Message-ID: <63017.merged.1560823220@nixpkgs.nixlore.dev>
-In-Reply-To: <63017@nixpkgs.nixlore.dev>
-References: <63017@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager: Error opening Spice console, SpiceClientGtk missing
+Date: Tue, 18 Jun 2019 08:25:17 +0000
+Message-ID: <62647.c503001838@nixpkgs.nixlore.dev>
+In-Reply-To: <62647@nixpkgs.nixlore.dev>
+References: <62647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63017
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62647#issuecomment-503001838
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12a008350318c7dfaf14c6b530e30f309d7c67cf.
+I have the same problem on unstable (`nixos-19.09pre182429.98e3b90b6c8`).
+As a workaround I connect using virt-viewer.
