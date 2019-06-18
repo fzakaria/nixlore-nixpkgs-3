@@ -1,35 +1,34 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite: disable parallel building
-Date: Tue, 18 Jun 2019 01:44:14 +0000
-Message-ID: <63398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: disable parallel building
+Date: Tue, 18 Jun 2019 01:44:15 +0000
+Message-ID: <63398.patch.5ffa2313c1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <63398@nixpkgs.nixlore.dev>
+References: <63398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63398/commits/5ffa2313c1c650dc6a23c798020e81147118008f
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #63157
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/sqlite/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63398
-base-commit: 4d6f65b81fca657a137954050874e8816c032882
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index b2351a32fa63..0b144984f63d 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -71,7 +71,9 @@ stdenv.mkDerivation rec {
+     sed -i $out/lib/libsqlite3.la -e "s/dependency_libs=.*/dependency_libs='''/"
+   '';
+ 
+-  enableParallelBuilding = true;
++  # Parallel building fails on 6c/12t Ryzen: https://github.com/NixOS/nixpkgs/issues/63157
++  enableParallelBuilding = false;
++
+   doCheck = false; # fails to link against tcl
+ 
+   meta = {
