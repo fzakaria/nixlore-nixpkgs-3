@@ -1,51 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] less: 530 -> 551
-Date: Tue, 18 Jun 2019 09:29:02 +0000
-Message-ID: <63423.patch.4f9631663f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] bison: 3.3.2 -> 3.4.1
+Date: Tue, 18 Jun 2019 09:29:03 +0000
+Message-ID: <63423.patch.f1bf93eb8e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <63423@nixpkgs.nixlore.dev>
 References: <63423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/4f9631663f3e2f08f62ef03a62fdcf65b0f36ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/f1bf93eb8e3db9054e40d5b02015bd5e009efdc6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At long last! \o/
-
-pname-ify while visiting.
-
-http://greenwoodsoftware.com/less/news.551.html
 ---
- pkgs/tools/misc/less/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
-index c961ea938bab..e98b085c78d5 100644
---- a/pkgs/tools/misc/less/default.nix
-+++ b/pkgs/tools/misc/less/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, ncurses, lessSecure ? false }:
+diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
+index 57fed5c9e8d1..bbcecae8f04f 100644
+--- a/pkgs/development/tools/parsing/bison/3.x.nix
++++ b/pkgs/development/tools/parsing/bison/3.x.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  name = "less-530";
-+  pname = "less";
-+  version = "551";
+   pname = "bison";
+-  version = "3.3.2";
++  version = "3.4.1";
  
    src = fetchurl {
--    url = "http://www.greenwoodsoftware.com/less/${name}.tar.gz";
--    sha256 = "1qpj2z38c53qmvqn8jaa0kq26q989cfbfjj4y0s6z17l1amr2gsh";
-+    url = "http://www.greenwoodsoftware.com/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "0ggyjl3yzn7c450zk1rixi9ls6asdhgqynhk34zsd0ckhmsm45pz";
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "1lfvns1f6xamz9905fakzkxh4zmk1wa9w33vxcq78fc5841ivnhg";
++    sha256 = "15ah05gharrzcxs8q5pm9mli5dp5lw19nd95apzzmyqnqa4zq1vh";
    };
  
-   configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
-@@ -18,6 +19,6 @@ stdenv.mkDerivation rec {
-     description = "A more advanced file pager than ‘more’";
-     platforms = platforms.unix;
-     license = licenses.gpl3;
--    maintainers = [ maintainers.eelco ];
-+    maintainers = with maintainers; [ eelco dtzWill ];
-   };
- }
+   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
