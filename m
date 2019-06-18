@@ -1,40 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.merlin: 3.3.0 -> 3.3.1
-Date: Tue, 18 Jun 2019 05:51:42 +0000
-Message-ID: <63412.patch.4f7a080f48cc@nixpkgs.nixlore.dev>
-In-Reply-To: <63412@nixpkgs.nixlore.dev>
-References: <63412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitea: 1.8.2 -> 1.8.3
+Date: Tue, 18 Jun 2019 05:59:32 +0000
+Message-ID: <63413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63412/commits/4f7a080f48cc9259776bcf7419b6be546b535716
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63413
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/merlin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.8.3
 
-diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
-index ca98daa8c28c..3b176541f517 100644
---- a/pkgs/development/tools/ocaml/merlin/default.nix
-+++ b/pkgs/development/tools/ocaml/merlin/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "merlin";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   minimumOCamlVersion = "4.02.1";
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner = "ocaml";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1s4y7jz581hj4gqv4pkk3980khw4lm0qzcj416b4ckji40q7nf9d";
-+    sha256 = "1z2m6jykgn3nylh4bfirhxlb0bwamifv4fgml6j34ggk1drs8xrl";
-   };
- 
-   buildInputs = [ yojson ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63413
+base-commit: afd0817677a0fffc7ff80ce8f5d2c970d57d2446
