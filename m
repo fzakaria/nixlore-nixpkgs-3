@@ -1,108 +1,86 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bazel: remove srcDeps from the build
-Date: Tue, 18 Jun 2019 15:54:42 +0000
-Message-ID: <63451.patch.13165f521dc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bazel: 0.26.1 -> 0.27.0
+Date: Tue, 18 Jun 2019 15:54:43 +0000
+Message-ID: <63451.patch.e45d27686002@nixpkgs.nixlore.dev>
 In-Reply-To: <63451@nixpkgs.nixlore.dev>
 References: <63451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63451/commits/13165f521dc58d97fc4297682d509dc1b659b4d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63451/commits/e45d2768600242c811bb98811f452bad9a45a488
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are not needed for the pure build, but are still relevant for
-running the tests in the future.
 ---
- .../tools/build-managers/bazel/default.nix    | 59 ++++++++++---------
- 1 file changed, 32 insertions(+), 27 deletions(-)
+ .../tools/build-managers/bazel/default.nix     | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index f8ed157e693b..a142c54159a2 100644
+index a142c54159a2..949f715d92b5 100644
 --- a/pkgs/development/tools/build-managers/bazel/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -24,33 +24,38 @@ let
-     sha256 = "000ny51hwnjyizm1md4w8q7m832jhf3c767pgbvg6nc7h67lzsf0";
+@@ -2,9 +2,9 @@
+ # this package (through the fixpoint glass)
+ , bazel
+ , lr, xe, zip, unzip, bash, writeCBin, coreutils
+-, which, python, gawk, gnused, gnutar, gnugrep, gzip, findutils
++, which, python3, gawk, gnused, gnutar, gnugrep, gzip, findutils
+ # updater
+-, python3, writeScript
++, writeScript
+ # Apple dependencies
+ , cctools, libcxx, CoreFoundation, CoreServices, Foundation
+ # Allow to independently override the jdks used to build and run respectively
+@@ -17,11 +17,11 @@
+ }:
+ 
+ let
+-  version = "0.26.1";
++  version = "0.27.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    sha256 = "000ny51hwnjyizm1md4w8q7m832jhf3c767pgbvg6nc7h67lzsf0";
++    sha256 = "0yn662dzgfr8ls4avfl12k5sr4f210bab12wml18bh4sjlxhs263";
    };
  
-+  # TODO: turn those into a test and turn them back on
-+  # srcDeps is only needed for the tests, not for the main
-+  # build, and since we disabled the tests for now, we don’t
-+  # use them.
-+
-   # Update with `eval $(nix-build -A bazel.updater)`,
-   # then add new dependencies from the dict in ./src-deps.json as required.
--  srcDeps =
--    let
--      srcs = (builtins.fromJSON (builtins.readFile ./src-deps.json));
--      toFetchurl = d: fetchurl {
--        name = d.name;
--        urls = d.urls;
--        sha256 = d.sha256;
--      };
--    in map toFetchurl [
--      srcs.desugar_jdk_libs
--      srcs.io_bazel_skydoc
--      srcs.bazel_skylib
--      srcs.io_bazel_rules_sass
--      (if stdenv.hostPlatform.isDarwin
--       then srcs.${"java_tools_javac10_darwin-v3.2.zip"}
--       else srcs.${"java_tools_javac10_linux-v3.2.zip"})
--      srcs.${"coverage_output_generator-v1.0.zip"}
--      srcs.build_bazel_rules_nodejs
--      srcs.${"android_tools_pkg-0.2.tar.gz"}
--    ];
--
--  distDir = runCommand "bazel-deps" {} ''
--    mkdir -p $out
--    for i in ${builtins.toString srcDeps}; do cp $i $out/$(stripHash $i); done
--  '';
-+  # srcDeps =
-+  #   let
-+  #     srcs = (builtins.fromJSON (builtins.readFile ./src-deps.json));
-+  #     toFetchurl = d: fetchurl {
-+  #       name = d.name;
-+  #       urls = d.urls;
-+  #       sha256 = d.sha256;
-+  #     };
-+  #   in map toFetchurl [
-+  #     srcs.desugar_jdk_libs
-+  #     srcs.io_bazel_skydoc
-+  #     srcs.bazel_skylib
-+  #     srcs.io_bazel_rules_sass
-+  #     (if stdenv.hostPlatform.isDarwin
-+  #      then srcs.${"java_tools_javac10_darwin-v3.2.zip"}
-+  #      else srcs.${"java_tools_javac10_linux-v3.2.zip"})
-+  #     srcs.${"coverage_output_generator-v1.0.zip"}
-+  #     srcs.build_bazel_rules_nodejs
-+  #     srcs.${"android_tools_pkg-0.2.tar.gz"}
-+  #   ];
-+
-+  # distDir = runCommand "bazel-deps" {} ''
-+  #   mkdir -p $out
-+  #   for i in ${builtins.toString srcDeps}; do cp $i $out/$(stripHash $i); done
-+  # '';
+   # TODO: turn those into a test and turn them back on
+@@ -85,7 +85,7 @@ let
+     #        ],
+     #     )
+     #
+-    [ bash coreutils findutils gawk gnugrep gnutar gnused gzip which unzip ];
++    [ bash coreutils findutils gawk gnugrep gnutar gnused gzip which unzip python3 ];
  
-   defaultShellPath = lib.makeBinPath
-     # Keep this list conservative. For more exotic tools, prefer to use
-@@ -281,8 +286,6 @@ stdenv.mkDerivation rec {
+   # Java toolchain used for the build and tests
+   javaToolchain = "@bazel_tools//tools/jdk:toolchain_host${buildJdkName}";
+@@ -263,8 +263,8 @@ stdenv.mkDerivation rec {
+       # Substitute python's stub shebang to plain python path. (see TODO add pr URL)
+       # See also `postFixup` where python is added to $out/nix-support
+       substituteInPlace src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt\
+-          --replace "/usr/bin/env python" "${python}/bin/python" \
+-          --replace "NIX_STORE_PYTHON_PATH" "${python}/bin/python" \
++          --replace "/usr/bin/env python" "${python3}/bin/python" \
++          --replace "NIX_STORE_PYTHON_PATH" "${python3}/bin/python" \
  
-       # add nix environment vars to .bazelrc
-       cat >> .bazelrc <<EOF
--      build --experimental_distdir=${distDir}
--      fetch --experimental_distdir=${distDir}
-       build --copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt="/g')"
-       build --host_copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt="/g')"
-       build --linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt="-Wl,/g')"
-@@ -381,8 +384,10 @@ stdenv.mkDerivation rec {
-     cp ./bazel_src/scripts/zsh_completion/_bazel $out/share/zsh/site-functions/
+       # md5sum is part of coreutils
+       sed -i 's|/sbin/md5|md5sum|' \
+@@ -338,7 +338,7 @@ stdenv.mkDerivation rec {
+   # need to add it to `defaultShellPath`.
+   nativeBuildInputs = [
+     zip
+-    python
++    python3
+     unzip
+     makeWrapper
+     which
+@@ -429,7 +429,7 @@ stdenv.mkDerivation rec {
+     echo "${customBash} ${defaultShellPath}" >> $out/nix-support/depends
+     # The templates get tar’d up into a .jar,
+     # so nix can’t detect python is needed in the runtime closure
+-    echo "${python}" >> $out/nix-support/depends
++    echo "${python3}" >> $out/nix-support/depends
    '';
  
-+  # TODO
-   # Temporarily disabling for now. A new approach is needed for this derivation as Bazel
-   # accesses the internet during the tests which fails in a sandbox.
-+  # See sourceDeps above.
-   doInstallCheck = false;
-   installCheckPhase = ''
-     export TEST_TMPDIR=$(pwd)
+   dontStrip = true;
