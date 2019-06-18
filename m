@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
-Date: Tue, 18 Jun 2019 20:12:05 +0000
-Message-ID: <37326.rc295006446@nixpkgs.nixlore.dev>
-In-Reply-To: <37326.patch.5632cb9f6232@nixpkgs.nixlore.dev>
-References: <37326@nixpkgs.nixlore.dev> <37326.patch.5632cb9f6232@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2019 20:23:46 +0000
+Message-ID: <37326.rc295011283@nixpkgs.nixlore.dev>
+In-Reply-To: <37326.rc295006446@nixpkgs.nixlore.dev>
+References: <37326@nixpkgs.nixlore.dev> <37326.rc295006446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#discussion_r295006446
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#discussion_r295011283
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  name = "OpenOrienteering-Mapper-${version}";
 
-@mpickering
-
-[13.2. Package naming](https://nixos.org/nixpkgs/manual/#sec-package-naming):
-
-> The name attribute must not contain uppercase letters — e.g., "mplayer-1.0rc2" instead of "MPlayer-1.0rc2".
+The rules are still evolving and I feel like this one is being phased out these days.
