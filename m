@@ -1,47 +1,45 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/58] pythonPackages.pytest-shutil: 1.6.0 -> 1.7.0
-Date: Tue, 18 Jun 2019 09:29:23 +0000
-Message-ID: <63423.patch.ec4f4c965e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/58] pythonPackages.pytest-fixture-config: 1.4.0 -> 1.7.0
+Date: Tue, 18 Jun 2019 09:29:24 +0000
+Message-ID: <63423.patch.9f446bd8d009@nixpkgs.nixlore.dev>
 In-Reply-To: <63423@nixpkgs.nixlore.dev>
 References: <63423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/ec4f4c965e8551d5f43a08fe7ded6cd222b4b97e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/9f446bd8d0099d224d46b093231f972c0640bdf3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-shutil/default.nix           | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/pytest-fixture-config/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-shutil/default.nix b/pkgs/development/python-modules/pytest-shutil/default.nix
-index c5444708be87..6bc7047866ee 100644
---- a/pkgs/development/python-modules/pytest-shutil/default.nix
-+++ b/pkgs/development/python-modules/pytest-shutil/default.nix
-@@ -1,19 +1,19 @@
- { stdenv, lib, isPyPy, buildPythonPackage, fetchPypi
--, pytest_3, cmdline, pytestcov, coverage, setuptools-git, mock, pathpy, execnet
-+, pytest, cmdline, pytestcov, coverage, setuptools-git, mock, pathpy, execnet
- , contextlib2, termcolor }:
+diff --git a/pkgs/development/python-modules/pytest-fixture-config/default.nix b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+index e9ae311d496c..7fc3d4e951fb 100644
+--- a/pkgs/development/python-modules/pytest-fixture-config/default.nix
++++ b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, setuptools-git, pytest_3 }:
++, setuptools-git, pytest }:
  
  buildPythonPackage rec {
-   pname = "pytest-shutil";
--  version = "1.6.0";
+   pname = "pytest-fixture-config";
+-  version = "1.4.0";
 +  version = "1.7.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "efe615b7709637ec8828abebee7fc2ad033ae0f1fc54145f769a8b5e8cc3b4ca";
-+    sha256 = "0q8j0ayzmnvlraml6i977ybdq4xi096djhf30n2m1rvnvrhm45nq";
+-    sha256 = "839d70343c87d6dda5bca88e3ab06e7b2027998dc1ec452c14d50be5725180a3";
++    sha256 = "13i1qpz22w3x4dmw8vih5jdnbqfqvl7jiqs0dg764s0zf8bp98a1";
    };
  
--  checkInputs = [ cmdline pytest_3 ];
-+  checkInputs = [ cmdline pytest ];
-   propagatedBuildInputs = [ pytestcov coverage setuptools-git mock pathpy execnet contextlib2 termcolor ];
--  nativeBuildInputs = [ pytest_3 ];
-+  nativeBuildInputs = [ pytest ];
+   nativeBuildInputs = [ setuptools-git ];
  
-   checkPhase = ''
-     py.test ${lib.optionalString isPyPy "-k'not (test_run or test_run_integration)'"}
+-  buildInputs = [ pytest_3 ];
++  buildInputs = [ pytest ];
+ 
+   doCheck = false;
+ 
