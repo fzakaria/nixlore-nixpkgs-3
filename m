@@ -1,40 +1,73 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.docker: 3.7.2 -> 4.0.2
-Date: Tue, 18 Jun 2019 22:56:41 +0000
-Message-ID: <63480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.docker: 3.7.2 -> 4.0.1
+Date: Tue, 18 Jun 2019 22:56:42 +0000
+Message-ID: <63480.patch.7b6ef636abe4@nixpkgs.nixlore.dev>
+In-Reply-To: <63480@nixpkgs.nixlore.dev>
+References: <63480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63480/commits/7b6ef636abe4bec258caacfdda1e40dbf3de1edc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Just scraping repology at this point, updating packages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/docker/default.nix         | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-$ nix path-info -Sh ./result
-/nix/store/k3qp6r21m4663yb6vwsa02dphqbqnv60-python3.6-docker-3.7.2       105.3M
-
-$ nix path-info -Sh ./result
-/nix/store/n6qyv9yfbhjnk2zc00rv1akj641lg5qc-python3.6-docker-4.0.1       107.4M
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63480
-base-commit: 71b7116f12356338c42e000f8e2f2aa992787f50
+diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
+index fc6169f1b136..74274bea9887 100644
+--- a/pkgs/development/python-modules/docker/default.nix
++++ b/pkgs/development/python-modules/docker/default.nix
+@@ -1,33 +1,38 @@
+-{ stdenv, buildPythonPackage, fetchPypi
+-, six, requests, websocket_client
+-, ipaddress, backports_ssl_match_hostname, docker_pycreds
++{ stdenv, buildPythonPackage, fetchPypi, isPy27
++, six, requests, websocket_client, mock, pytest
++, paramiko, backports_ssl_match_hostname
+ }:
++
+ buildPythonPackage rec {
+-  version = "3.7.2";
++  version = "4.0.1";
+   pname = "docker";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c456ded5420af5860441219ff8e51cdec531d65f4a9e948ccd4133e063b72f50";
++    sha256 = "1284sqy3r6nxyz43vrpzqf25hsidpr0v4cgnbvavg2dl47bkf77n";
+   };
+ 
+   propagatedBuildInputs = [
+     six
+     requests
+     websocket_client
+-    ipaddress
+-    backports_ssl_match_hostname
+-    docker_pycreds
++    paramiko
++  ] ++ stdenv.lib.optional isPy27 backports_ssl_match_hostname;
++
++  checkInputs = [
++    mock
++    pytest
+   ];
+ 
+-  # Flake8 version conflict
+-  doCheck = false;
++  # Other tests touch network
++  checkPhase = ''
++    ${pytest}/bin/pytest tests/unit/
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "An API client for docker written in Python";
+     homepage = https://github.com/docker/docker-py;
+     license = licenses.asl20;
+-    maintainers = with maintainers; [
+-    ];
++    maintainers = with maintainers; [ jonringer ];
+   };
+ }
