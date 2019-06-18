@@ -1,31 +1,34 @@
-From: "allowthere" <31812983+allowthere@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] caddy is in ${caddy}/bin/caddy
-Date: Tue, 18 Jun 2019 23:42:27 +0000
-Message-ID: <63485.patch.90486a94589e@nixpkgs.nixlore.dev>
-In-Reply-To: <63485@nixpkgs.nixlore.dev>
-References: <63485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gvfs: security fixes
+Date: Tue, 18 Jun 2019 23:50:47 +0000
+Message-ID: <63486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63485/commits/90486a94589e4066e71fcdedcb25092f800f14ab
-X-GitHub-Login: allowthere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63486
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/styx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+See commits
 
-diff --git a/pkgs/applications/misc/styx/default.nix b/pkgs/applications/misc/styx/default.nix
-index f9779beec0f4..d545447cb130 100644
---- a/pkgs/applications/misc/styx/default.nix
-+++ b/pkgs/applications/misc/styx/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "01lklz7l9klqmmsncikwjnk3glzyz15c30118s82yd1chwpwhpfl";
-   };
- 
--  server = "${caddy.bin}/bin/caddy";
-+  server = "${caddy}/bin/caddy";
-   linkcheck = "${linkchecker}/bin/linkchecker";
- 
-   nativeBuildInputs = [ asciidoctor ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63486
+base-commit: adaf148273f023acc90f6991864aeddad7c8470d
