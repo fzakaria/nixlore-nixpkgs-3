@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.sphinxcontrib_plantuml: 0.15 -> 0.16.1
-Date: Tue, 18 Jun 2019 03:27:01 +0000
-Message-ID: <63399.merged.1560828421@nixpkgs.nixlore.dev>
-In-Reply-To: <63399@nixpkgs.nixlore.dev>
-References: <63399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb: disable telemetry
+Date: Tue, 18 Jun 2019 03:31:45 +0000
+Message-ID: <63144.c502931793@nixpkgs.nixlore.dev>
+In-Reply-To: <63144@nixpkgs.nixlore.dev>
+References: <63144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63144#issuecomment-502931793
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45976dbfc1afd639fa6cf422ef86e5dc870e1746.
+@GrahamcOfBorg build postgresqlPackages.timescaledb
