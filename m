@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosegarden: 18.12 -> 19.06
-Date: Tue, 18 Jun 2019 09:40:11 +0000
-Message-ID: <63416.r250974505@nixpkgs.nixlore.dev>
-In-Reply-To: <63416@nixpkgs.nixlore.dev>
-References: <63416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpi-server: 4.4.0 -> 4.9.0
+Date: Tue, 18 Jun 2019 09:41:25 +0000
+Message-ID: <63394.c503030075@nixpkgs.nixlore.dev>
+In-Reply-To: <63394@nixpkgs.nixlore.dev>
+References: <63394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63416#pullrequestreview-250974505
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63394#issuecomment-503030075
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for most of the platforms (darwin is stuck!)
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+@FRidh sorry, i forgot to edit the title. The package is listed as devpi-server.
