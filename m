@@ -1,32 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/58] pythonPackages.packaging: disable tests
-Date: Tue, 18 Jun 2019 09:29:19 +0000
-Message-ID: <63423.patch.912b763fd90a@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/58] pythonPackages.zipp: disable tests
+Date: Tue, 18 Jun 2019 09:29:20 +0000
+Message-ID: <63423.patch.93e5a9341998@nixpkgs.nixlore.dev>
 In-Reply-To: <63423@nixpkgs.nixlore.dev>
 References: <63423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/912b763fd90a5b856346d95e2fd205bad572fba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63423/commits/93e5a9341998cf7d3a9f783e4a571bfb6350ce84
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/packaging/default.nix | 3 +++
+ pkgs/development/python-modules/zipp/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-index 2a3302aea387..2d12b32b438c 100644
---- a/pkgs/development/python-modules/packaging/default.nix
-+++ b/pkgs/development/python-modules/packaging/default.nix
-@@ -18,6 +18,9 @@ buildPythonPackage rec {
-     py.test tests
+diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
+index 2c060c9881c0..bd2e97f4f68e 100644
+--- a/pkgs/development/python-modules/zipp/default.nix
++++ b/pkgs/development/python-modules/zipp/default.nix
+@@ -23,6 +23,9 @@ buildPythonPackage rec {
+     pytest
    '';
  
-+  # Prevent circular dependency
++  # Prevent infinite recursion with pytest
 +  doCheck = false;
 +
-   meta = with stdenv.lib; {
-     description = "Core utilities for Python packages";
-     homepage = https://github.com/pypa/packaging;
+   meta = with lib; {
+     description = "Pathlib-compatible object wrapper for zip files";
+     homepage = https://github.com/jaraco/zipp;
