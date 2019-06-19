@@ -1,56 +1,68 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.msrest: 0.6.4 -> 0.6.7
-Date: Wed, 19 Jun 2019 22:40:20 +0000
-Message-ID: <63542.patch.7607be67cfb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.msrestazure: 0.6.0 -> 0.6.1
+Date: Wed, 19 Jun 2019 22:40:21 +0000
+Message-ID: <63542.patch.d26b3aec7deb@nixpkgs.nixlore.dev>
 In-Reply-To: <63542@nixpkgs.nixlore.dev>
 References: <63542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63542/commits/7607be67cfb6e397d439110fee22c643eb8d279f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63542/commits/d26b3aec7debbaf6ccbe312924d0344fb2c7de33
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/msrest/default.nix            | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ .../python-modules/msrestazure/default.nix    | 29 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
-index e44d65e5cbe3..77a3e22f75c3 100644
---- a/pkgs/development/python-modules/msrest/default.nix
-+++ b/pkgs/development/python-modules/msrest/default.nix
-@@ -1,6 +1,6 @@
- { lib
+diff --git a/pkgs/development/python-modules/msrestazure/default.nix b/pkgs/development/python-modules/msrestazure/default.nix
+index a494bbfff07e..0ef06cd8fb15 100644
+--- a/pkgs/development/python-modules/msrestazure/default.nix
++++ b/pkgs/development/python-modules/msrestazure/default.nix
+@@ -1,25 +1,42 @@
+ { pkgs
++, lib
  , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- , isPy3k
- , requests
- , requests_oauthlib
-@@ -18,16 +18,12 @@
+-, fetchPypi
++, fetchFromGitHub
++, isPy3k
+ , adal
+ , msrest
++, mock
++, httpretty
++, pytest
++, pytest-asyncio
  }:
  
  buildPythonPackage rec {
--  version = "0.6.4";
-+  version = "0.6.7";
-   pname = "msrest";
+-  version = "0.6.0";
++  version = "0.6.1";
+   pname = "msrestazure";
  
--  # no tests in PyPI tarball
--  # see https://github.com/Azure/msrest-for-python/pull/152
--  src = fetchFromGitHub {
--    owner = "Azure";
--    repo = "msrest-for-python";
--    rev = "v${version}";
--    sha256 = "0ilrc06qq0dw4qqzq1dq2vs6nymc39h19w52dwcyawwfalalnjzi";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "07136g3j7zgcvkxki4v6q1p2dm1nzzc28181s8dwic0y4ml8qlq5";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "06s04f6nng4na2663kc12a3skiaqb631nscjfwpsrx4lzkf8bccr";
++  # Pypi tarball doesnt include tests
++  # see https://github.com/Azure/msrestazure-for-python/pull/133
++  src = fetchFromGitHub {
++    owner = "Azure";
++    repo = "msrestazure-for-python";
++    rev = "v${version}";
++    sha256 = "09swndz57131b8x57mzibnsr1sv0l80pk62p89q99gsd6mvc389c";
    };
  
-   propagatedBuildInputs = [
-@@ -48,6 +44,6 @@ buildPythonPackage rec {
-     description = "The runtime library 'msrest' for AutoRest generated Python clients.";
+   propagatedBuildInputs = [ adal msrest ];
+ 
++  checkInputs = [ httpretty mock pytest ]
++                ++ lib.optional isPy3k [ pytest-asyncio ];
++
++  checkPhase = ''
++    pytest tests/
++  '';
++
+   meta = with pkgs.lib; {
+     description = "The runtime library 'msrestazure' for AutoRest generated Python clients.";
      homepage = "https://azure.microsoft.com/en-us/develop/python/";
      license = licenses.mit;
 -    maintainers = with maintainers; [ bendlas ];
