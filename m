@@ -1,59 +1,29 @@
-From: "BadDecisionsAlex" <alex.ameen.tx@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.redis-py: add maintainer.
-Date: Wed, 19 Jun 2019 20:44:26 +0000
-Message-ID: <63534.patch.53a64f8e32ce@nixpkgs.nixlore.dev>
-In-Reply-To: <63534@nixpkgs.nixlore.dev>
-References: <63534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-filter: init at 2.1.0
+Date: Wed, 19 Jun 2019 20:45:53 +0000
+Message-ID: <63504.rc295516289@nixpkgs.nixlore.dev>
+In-Reply-To: <63504.rc295503889@nixpkgs.nixlore.dev>
+References: <63504@nixpkgs.nixlore.dev> <63504.rc295503889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63534/commits/53a64f8e32cecd0644cf858f28d04645c9ce0983
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63504#discussion_r295516289
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                      | 10 +++++-----
- pkgs/development/python-modules/redis-py/default.nix |  1 +
- 2 files changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "2.1.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "3dafb7d2810790498895c22a1f31b2375795910680ac9c1432821cbedb1e176d";
+> +  };
+> +
+> +  doCheck = false;
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 79c844ce7476..2d396dd69cab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1985,6 +1985,11 @@
-     github = "gridaphobe";
-     name = "Eric Seidel";
-   };
-+  BadDecisionsAlex = {
-+    email = "Alex.Ameen.TX@gmail.com";
-+    github = "BadDecisionsAlex";
-+    name = "Alex Ameen";
-+  };
-   guibert = {
-     email = "david.guibert@gmail.com";
-     github = "dguibert";
-@@ -3016,11 +3021,6 @@
-     github = "MarcFontaine";
-     name = "Marc Fontaine";
-   };
--  magenbluten = {
--    email = "magenbluten@codemonkey.cc";
--    github = "magenbluten";
--    name = "magenbluten";
--  };
-   magnetophon = {
-     email = "bart@magnetophon.nl";
-     github = "magnetophon";
-diff --git a/pkgs/development/python-modules/redis-py/default.nix b/pkgs/development/python-modules/redis-py/default.nix
-index 514bf9678616..375a31f0505b 100644
---- a/pkgs/development/python-modules/redis-py/default.nix
-+++ b/pkgs/development/python-modules/redis-py/default.nix
-@@ -26,6 +26,7 @@ buildPythonPackage rec {
-     description = "Python client for Redis key-value store";
-     homepage = "https://pypi.python.org/pypi/redis/";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ BadDecisionsAlex ];
-   };
- 
- }
+Oh hold on https://github.com/NixOS/nixpkgs/pull/63502
+
+Didn't see that. It might be better to combine this series of PRs into one...
