@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: 1.8.2 -> 1.8.3
-Date: Wed, 19 Jun 2019 05:47:27 +0000
-Message-ID: <63413.c503415872@nixpkgs.nixlore.dev>
-In-Reply-To: <63413@nixpkgs.nixlore.dev>
-References: <63413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapTools.makeSnap: init
+Date: Wed, 19 Jun 2019 06:04:35 +0000
+Message-ID: <63457.c503419569@nixpkgs.nixlore.dev>
+In-Reply-To: <63457@nixpkgs.nixlore.dev>
+References: <63457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63413#issuecomment-503415872
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63457#issuecomment-503419569
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Thanks for looking into it, I've added that rule now. Guessing that commit won't need backporting :)
-
-@GrahamcOfBorg test gitea
+This is actually blocked on upstream support (cc @jdstrand). Snap's store validates every path in the package exists, and thinks `/nix/store/foo` does not exist when it does.
