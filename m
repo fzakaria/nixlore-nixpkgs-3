@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "jdstrand" <jdstrand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode{,ium}: 1.35.1
-Date: Wed, 19 Jun 2019 13:26:07 +0000
-Message-ID: <63107.c503559764@nixpkgs.nixlore.dev>
-In-Reply-To: <63107@nixpkgs.nixlore.dev>
-References: <63107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapTools.makeSnap: init
+Date: Wed, 19 Jun 2019 13:27:56 +0000
+Message-ID: <63457.c503560477@nixpkgs.nixlore.dev>
+In-Reply-To: <63457@nixpkgs.nixlore.dev>
+References: <63457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63107#issuecomment-503559764
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63457#issuecomment-503560477
+X-GitHub-Login: jdstrand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace: #63522
+FYI, this is fixed in the review-tools of the store but it isn't in production yet. Feel free to upload to the store and request a manual review and we can manually approve it in the meantime.
