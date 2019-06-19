@@ -1,33 +1,73 @@
-From: "talkara" <talkara@users.noreply.github.com>
+From: "Taito Horiuchi" <taito.horiuchi@relexsolutions.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.z3c_checkversions: init at 1.1
-Date: Wed, 19 Jun 2019 11:05:59 +0000
-Message-ID: <63514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.z3c_checkversions: init at 1.1
+Date: Wed, 19 Jun 2019 11:06:00 +0000
+Message-ID: <63514.patch.3f0a0de2eb97@nixpkgs.nixlore.dev>
+In-Reply-To: <63514@nixpkgs.nixlore.dev>
+References: <63514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63514/commits/3f0a0de2eb97842b090b53837a4930405a6f06f7
 X-GitHub-Login: talkara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+pythonPackages.z3c-checkversions: normalize attribute name and pname
+z3c_checkversions -> z3c-checkversions
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+pythonPackages.z3c-checkversions: init at 1.1
 ---
+ .../z3c-checkversions/default.nix             | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/z3c-checkversions/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63514
-base-commit: 5784f9beb5bf297b051e81c31468876031092dcc
+diff --git a/pkgs/development/python-modules/z3c-checkversions/default.nix b/pkgs/development/python-modules/z3c-checkversions/default.nix
+new file mode 100644
+index 000000000000..41b7fb5c5206
+--- /dev/null
++++ b/pkgs/development/python-modules/z3c-checkversions/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, python
++, zc_buildout
++, zope_testrunner
++}:
++
++buildPythonPackage rec {
++  pname = "z3c-checkversions";
++  version = "1.1";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "z3c.checkversions";
++    sha256 = "b45bd22ae01ed60933694fb5abede1ff71fe8ffa79b37082b2fcf38a2f0dec9d";
++  };
++
++  propagatedBuildInputs = [ zc_buildout ];
++  checkInputs = [ zope_testrunner ];
++  checkPhase = ''
++    ${python.interpreter} -m zope.testrunner --test-path=src []
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/zopefoundation/z3c.checkversions;
++    description = "Find newer package versions on PyPI";
++    license = licenses.zpl21;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b693d5578cf3..b011a0e18ae7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1454,6 +1454,8 @@ in {
+ 
+   zc_buildout221 = callPackage ../development/python-modules/buildout { };
+ 
++  z3c-checkversions = callPackage ../development/python-modules/z3c-checkversions { };
++
+   bunch = callPackage ../development/python-modules/bunch { };
+ 
+   can = callPackage ../development/python-modules/can {};
