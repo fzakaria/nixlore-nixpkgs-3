@@ -1,47 +1,35 @@
-From: "BadDecisionsAlex" <alex.ameen.tx@gmail.com>
+From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.django-crispy-forms: add maintainer
-Date: Wed, 19 Jun 2019 06:51:58 +0000
-Message-ID: <63502.patch.fe2d76f7f5e9@nixpkgs.nixlore.dev>
-In-Reply-To: <63502@nixpkgs.nixlore.dev>
-References: <63502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pycategories: init at 1.2.0
+Date: Wed, 19 Jun 2019 06:54:48 +0000
+Message-ID: <63503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63502/commits/fe2d76f7f5e9069747a8cbc6ff4247c8ffa22206
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63503
+X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                              | 5 +++++
- .../python-modules/django-crispy-forms/default.nix           | 1 +
- 2 files changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d9508ed7337e..2d396dd69cab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1985,6 +1985,11 @@
-     github = "gridaphobe";
-     name = "Eric Seidel";
-   };
-+  BadDecisionsAlex = {
-+    email = "Alex.Ameen.TX@gmail.com";
-+    github = "BadDecisionsAlex";
-+    name = "Alex Ameen";
-+  };
-   guibert = {
-     email = "david.guibert@gmail.com";
-     github = "dguibert";
-diff --git a/pkgs/development/python-modules/django-crispy-forms/default.nix b/pkgs/development/python-modules/django-crispy-forms/default.nix
-index ab09569d44e6..e865e9e0cb3c 100644
---- a/pkgs/development/python-modules/django-crispy-forms/default.nix
-+++ b/pkgs/development/python-modules/django-crispy-forms/default.nix
-@@ -18,6 +18,7 @@ buildPythonPackage rec {
-     homepage = "http://github.com/maraujop/django-crispy-forms";
-     license = licenses.mit;
-     description = "Best way to have Django DRY forms";
-+    maintainers = with maintainers; [ BadDecisionsAlex ];
-   };
- 
- }
+Add new package.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63503
+base-commit: 6ecce7167a34bac9ab49679b76073899b35c046d
