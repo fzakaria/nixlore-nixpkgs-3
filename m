@@ -1,18 +1,15 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CVE-2019-11477: kernel TCP SACK Overflow DoS
-Date: Wed, 19 Jun 2019 12:38:09 +0000
-Message-ID: <63516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localtime: use upstream unit, fix polkit rules
+Date: Wed, 19 Jun 2019 12:38:30 +0000
+Message-ID: <63204.c503542696@nixpkgs.nixlore.dev>
+In-Reply-To: <63204@nixpkgs.nixlore.dev>
+References: <63204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63516
-X-GitHub-Login: mkgvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204#issuecomment-503542696
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-See https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-11477
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63516
+Thanks for fixing this @michaelpj, it's a great improvement.
