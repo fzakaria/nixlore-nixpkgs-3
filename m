@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.13 -> 4.1.14
-Date: Wed, 19 Jun 2019 08:03:16 +0000
-Message-ID: <63329.c503453078@nixpkgs.nixlore.dev>
-In-Reply-To: <63329@nixpkgs.nixlore.dev>
-References: <63329@nixpkgs.nixlore.dev>
+Subject: terraform-providers: support dependencies
+Date: Wed, 19 Jun 2019 08:04:10 +0000
+Message-ID: <63510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63329#issuecomment-503453078
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63510
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test pdns-recursor
+## Issue description
+> I think the update script needs updating as it currently assumes that providers do not have dependencies.
+
+from: https://github.com/NixOS/nixpkgs/pull/63463#issuecomment-503266614
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63510
