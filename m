@@ -1,22 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-release: 0.6.2 -> 0.7.2
-Date: Wed, 19 Jun 2019 12:32:53 +0000
-Message-ID: <63459.r251665458@nixpkgs.nixlore.dev>
-In-Reply-To: <63459@nixpkgs.nixlore.dev>
-References: <63459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
+Date: Wed, 19 Jun 2019 12:33:19 +0000
+Message-ID: <63324.rc295271389@nixpkgs.nixlore.dev>
+In-Reply-To: <63324.patch.fa5817760dd7@nixpkgs.nixlore.dev>
+References: <63324@nixpkgs.nixlore.dev> <63324.patch.fa5817760dd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63459#pullrequestreview-251665458
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295271389
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
+> [...]
+>                  ;
+>  
+> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
+> -
+> -  outputs = [ "bin" "out"];
+> +  propagatedBuildInputs = lib.optionals pythonSupport (
+> +    # requirements.txt
+> +    let pp = python.pkgs; in ([
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+Why not `with python.pkgs [ numpy scipy ... ]`?
