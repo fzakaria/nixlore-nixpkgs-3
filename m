@@ -1,15 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update kernels 4.14 and 5.1
-Date: Wed, 19 Jun 2019 13:19:28 +0000
-Message-ID: <63505.c503557166@nixpkgs.nixlore.dev>
-In-Reply-To: <63505@nixpkgs.nixlore.dev>
-References: <63505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
+Date: Wed, 19 Jun 2019 13:20:45 +0000
+Message-ID: <63324.rc295292553@nixpkgs.nixlore.dev>
+In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
+References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63505#issuecomment-503557166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295292553
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, no problem with that. :heart:
+> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
+> [...]
+>                  ;
+>  
+> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
+> -
+> -  outputs = [ "bin" "out"];
+> +  propagatedBuildInputs = lib.optionals pythonSupport (
+> +    # requirements.txt
+> +    let pp = python.pkgs; in ([
+
+How do you even import this, the package seems to provide only binaries, no libraries... or am I completely missing something here?
