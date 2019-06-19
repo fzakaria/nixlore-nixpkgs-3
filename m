@@ -1,15 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localtime: use upstream unit, fix polkit rules
-Date: Wed, 19 Jun 2019 12:38:30 +0000
-Message-ID: <63204.c503542696@nixpkgs.nixlore.dev>
-In-Reply-To: <63204@nixpkgs.nixlore.dev>
-References: <63204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-filter: init at 2.1.0
+Date: Wed, 19 Jun 2019 12:38:31 +0000
+Message-ID: <63504.rc295273562@nixpkgs.nixlore.dev>
+In-Reply-To: <63504.patch.1cad1ecddb37@nixpkgs.nixlore.dev>
+References: <63504@nixpkgs.nixlore.dev> <63504.patch.1cad1ecddb37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204#issuecomment-503542696
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63504#discussion_r295273562
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this @michaelpj, it's a great improvement.
+> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib
+> +, fetchPypi
+> +, django
+> +, buildPythonPackage
+> +}:
+> +buildPythonPackage rec {
+
+Not sure whether you need `rec` here...
