@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "avitex" <avitex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
-Date: Wed, 19 Jun 2019 14:45:08 +0000
-Message-ID: <63324.rc295338804@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jun 2019 14:59:44 +0000
+Message-ID: <63324.rc295347084@nixpkgs.nixlore.dev>
 In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
 References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295338804
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295347084
+X-GitHub-Login: avitex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # requirements.txt
 > +    let pp = python.pkgs; in ([
 
-```
-$ nix-shell -p python3Packages.caffe --pure --run "python"
-```
-
-And then importing `caffe` works for me, I'm on centos7 on my testing machine. Fun things... maybe someone can explain why this works for me...
+If you're running centos 7, do you have python bindings `protobuf` elsewhere in the env? `rpm -q protobuf-python` perhaps? Maybe try importing `google` and `print(google.__file__)`. Aside from that, I have no idea
