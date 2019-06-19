@@ -1,141 +1,53 @@
-From: "Jamey Sharp" <jamey@minilop.net>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/networking: global networking enable/disable
-Date: Wed, 19 Jun 2019 22:37:23 +0000
-Message-ID: <63541.patch.66a9d2023902@nixpkgs.nixlore.dev>
-In-Reply-To: <63541@nixpkgs.nixlore.dev>
-References: <63541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.msrestazure: 0.6.0 -> 0.6.1
+Date: Wed, 19 Jun 2019 22:40:19 +0000
+Message-ID: <63542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63541/commits/66a9d20239023fc6390a3df347a845420ad12245
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63542
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to be able to turn off all services which require a network.
-Some of them had existing configuration options, but several core
-modules did not, so it wasn't possible to turn networking off
-completely.
----
- nixos/modules/config/networking.nix                 | 12 +++++++++++-
- nixos/modules/system/boot/networkd.nix              |  2 +-
- nixos/modules/system/boot/resolved.nix              |  2 +-
- nixos/modules/system/boot/timesyncd.nix             |  2 +-
- nixos/modules/tasks/network-interfaces-scripted.nix |  4 ++--
- nixos/modules/tasks/network-interfaces-systemd.nix  |  2 +-
- nixos/modules/tasks/network-interfaces.nix          |  2 +-
- 7 files changed, 18 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Noticed it was out of date
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index e675a9ecd51a..84ef4a08fd45 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -25,6 +25,16 @@ in
- 
-   options = {
- 
-+    networking.enable = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description =
-+        ''
-+          Whether to enable networking.  Disabling this option
-+          also disables all services which require network access.
-+        '';
-+    };
-+
-     networking.hosts = lib.mkOption {
-       type = types.attrsOf (types.listOf types.str);
-       example = literalExample ''
-@@ -150,7 +160,7 @@ in
-     };
-   };
- 
--  config = {
-+  config = mkIf cfg.enable {
- 
-     assertions = [{
-       assertion = localhostMapped4;
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index f1aa9064bef4..cca8d905b37c 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -834,7 +834,7 @@ in
- 
-   };
- 
--  config = mkIf config.systemd.network.enable {
-+  config = mkIf (config.networking.enable && config.systemd.network.enable) {
- 
-     systemd.additionalUpstreamSystemUnits = [
-       "systemd-networkd.service" "systemd-networkd-wait-online.service"
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 3ea96f8e4645..9e4f5255cbba 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -128,7 +128,7 @@ in
- 
-   };
- 
--  config = mkIf cfg.enable {
-+  config = mkIf (config.networking.enable && cfg.enable) {
- 
-     assertions = [
-       { assertion = !config.networking.useHostResolvConf;
-diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
-index 8282cdd6f3aa..98385549f47e 100644
---- a/nixos/modules/system/boot/timesyncd.nix
-+++ b/nixos/modules/system/boot/timesyncd.nix
-@@ -23,7 +23,7 @@ with lib;
-     };
-   };
- 
--  config = mkIf config.services.timesyncd.enable {
-+  config = mkIf (config.networking.enable && config.services.timesyncd.enable) {
- 
-     systemd.additionalUpstreamSystemUnits = [ "systemd-timesyncd.service" ];
- 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 2b8a7944dc36..bd5e872b3ffc 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -513,11 +513,11 @@ let
- in
- 
- {
--  config = mkMerge [
-+  config = mkIf cfg.enable (mkMerge [
-     bondWarnings
-     (mkIf (!cfg.useNetworkd) normalConfig)
-     { # Ensure slave interfaces are brought up
-       networking.interfaces = genAttrs slaves (i: {});
-     }
--  ];
-+  ]);
- }
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 857aaf1e6e30..6db01da1c511 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -24,7 +24,7 @@ in
- 
- {
- 
--  config = mkIf cfg.useNetworkd {
-+  config = mkIf (cfg.enable && cfg.useNetworkd) {
- 
-     assertions = [ {
-       assertion = cfg.defaultGatewayWindowSize == null;
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 2149fdbe02d0..9acaf91c548a 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -920,7 +920,7 @@ in
- 
-   ###### implementation
- 
--  config = {
-+  config = mkIf cfg.enable {
- 
-     warnings = concatMap (i: i.warnings) interfaces;
- 
+Added myself as a maintainer because my day job is working on AzureML now, so I have a reason to keep this up to date. (This package is fundamental to `azure-sdk` and `azure-cli`)
+
+Both packages now run tests. (msrestazure was just collecting `0 tests` before)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+```
+$ nix-shell -p nix-review --command "nix-review wip"
+...
+[17 built, 0.0 MiB DL]
+15 package were build:
+nixops_1_6_1 python27Packages.azure-mgmt-common python27Packages.azure-mgmt-compute python27Packages.azure-mgmt-network python27Packages.azure-mgmt-resource python27Packages.azure-mgmt-storage python27Packages.msrest python27Packages.msrestazure python37Packages.azure-mgmt-common python37Packages.azure-mgmt-compute python37Packages.azure-mgmt-network python37Packages.azure-mgmt-resource python37Packages.azure-mgmt-storage python37Packages.msrest python37Packages.msrestazure
+```
+```
+$ nix path-info -Sh ./result
+/nix/store/xxk7gbny0dh67av8lv3hc6jrh41kngrl-python3.7-msrest-0.6.7       113.1M
+```
+```
+$ nix path-info -Sh ./result
+/nix/store/bnczfr25ysqibway86qj6v8gdpf0yx46-python3.6-msrestazure-0.6.1  113.3M
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63542
+base-commit: f399f890dd4f8b79840cbf59f2b7e7577980ee18
