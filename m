@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.azure-mgmt-storage: 3.1.1 -> 3.3.0
-Date: Wed, 19 Jun 2019 12:06:59 +0000
-Message-ID: <61015.c503532713@nixpkgs.nixlore.dev>
-In-Reply-To: <61015@nixpkgs.nixlore.dev>
-References: <61015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.telethon: 1.6.2 -> 1.7.2
+Date: Wed, 19 Jun 2019 12:07:30 +0000
+Message-ID: <60746.c503532871@nixpkgs.nixlore.dev>
+In-Reply-To: <60746@nixpkgs.nixlore.dev>
+References: <60746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61015#issuecomment-503532713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60746#issuecomment-503532871
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
