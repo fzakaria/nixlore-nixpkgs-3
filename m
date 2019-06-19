@@ -1,35 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] setup.sh: add dontConfigure
-Date: Wed, 19 Jun 2019 13:07:25 +0000
-Message-ID: <63520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] setup.sh: add dontConfigure
+Date: Wed, 19 Jun 2019 13:07:26 +0000
+Message-ID: <63520.patch.0197c05786be@nixpkgs.nixlore.dev>
+In-Reply-To: <63520@nixpkgs.nixlore.dev>
+References: <63520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520/commits/0197c05786be1ce37c694abb3f9f150bfbf818a5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-People have been using `dontConfigure` in expressions expecting that it would disable the `configurePhase`.
-Let's make this actually do something.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+There's already 21 occurences of this and I've
+expected this to exist without knowing it had no affect for a while.
 ---
+ pkgs/stdenv/generic/setup.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63520
-base-commit: 0daecd2d7ae7f98e331c38f520b827e671ac1f74
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index dcccdaa50ae5..38453aa61bb0 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1283,6 +1283,7 @@ genericBuild() {
+     fi
+ 
+     for curPhase in $phases; do
++        if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
+         if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
+         if [[ "$curPhase" = checkPhase && -z "${doCheck:-}" ]]; then continue; fi
+         if [[ "$curPhase" = installPhase && -n "${dontInstall:-}" ]]; then continue; fi
