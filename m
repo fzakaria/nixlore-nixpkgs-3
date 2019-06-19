@@ -1,39 +1,30 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] meson: enable auto_features by default
-Date: Wed, 19 Jun 2019 01:26:08 +0000
-Message-ID: <63493.patch.e529ec326338@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] meson: do not download wraps
+Date: Wed, 19 Jun 2019 01:26:09 +0000
+Message-ID: <63493.patch.0fd5abb213bd@nixpkgs.nixlore.dev>
 In-Reply-To: <63493@nixpkgs.nixlore.dev>
 References: <63493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63493/commits/e529ec326338f660d14fa220b8440d5613d464a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63493/commits/0fd5abb213bd334214ae8145e35e19c3a65d46c5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We disabled them by default when they were introduced in
-
-https://github.com/NixOS/nixpkgs/pull/42994
-
-but enabling them probably makes more sense:
-
-https://github.com/NixOS/nixpkgs/pull/54398
-https://github.com/NixOS/nixpkgs/pull/63491
 ---
- pkgs/development/tools/build-managers/meson/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/build-managers/meson/setup-hook.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-index 06375c1528e0..7e2da2077e37 100644
+index 7e2da2077e37..ab4b27e3bf6f 100644
 --- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
 +++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-@@ -17,7 +17,7 @@ mesonConfigurePhase() {
-         --includedir=${!outputInclude}/include \
+@@ -18,6 +18,7 @@ mesonConfigurePhase() {
          --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
          --localedir=${!outputLib}/share/locale \
--        -Dauto_features=disabled \
-+        -Dauto_features=${mesonAutoFeatures:-enabled} \
+         -Dauto_features=${mesonAutoFeatures:-enabled} \
++        -Dwrap_mode=${mesonWrapMode:-nodownload} \
          $mesonFlags"
  
      mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-release} $mesonFlags"
