@@ -1,30 +1,27 @@
-From: "avitex" <avitex@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
-Date: Wed, 19 Jun 2019 15:16:50 +0000
-Message-ID: <63324.rc295356296@nixpkgs.nixlore.dev>
-In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
-References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] setup.sh: add dontConfigure
+Date: Wed, 19 Jun 2019 15:28:43 +0000
+Message-ID: <63520.rc295362505@nixpkgs.nixlore.dev>
+In-Reply-To: <63520.rc295348685@nixpkgs.nixlore.dev>
+References: <63520@nixpkgs.nixlore.dev> <63520.rc295348685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295356296
-X-GitHub-Login: avitex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520#discussion_r295362505
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
-> [...]
->                  ;
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1283,6 +1283,7 @@ genericBuild() {
+>      fi
 >  
-> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
-> -
-> -  outputs = [ "bin" "out"];
-> +  propagatedBuildInputs = lib.optionals pythonSupport (
-> +    # requirements.txt
-> +    let pp = python.pkgs; in ([
+>      for curPhase in $phases; do
+> +        if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
+>          if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
 
-> If this flag is specified, the environment is almost entirely cleared before the interactive shell is started, so you get an environment that more closely corresponds to the “real” Nix build. A few variables, in particular HOME, USER and DISPLAY, are retained. Note that ~/.bashrc and (depending on your Bash installation) /etc/bashrc are still sourced, so any variables set there will affect the interactive shell.
+Well we have `doCheck` so there's this interesting use of polarities here.
+I'm under the impression that `doCheck` exists to enable because it's default skipped.
+Other phases should not be skipped and be explicitly disabled otherwise.
 
-AKA, if `PYTHONPATH` is leaking in somehow, that might explain why.
-I'm off to sleep now friend. G'night
+So I'd think `dontUnpack` would be the only other one to complete this.
