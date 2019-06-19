@@ -1,35 +1,50 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luarocks: 3.0.4 -> 3.1.3
-Date: Wed, 19 Jun 2019 13:51:30 +0000
-Message-ID: <63523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luarocks: 3.0.4 -> 3.1.3
+Date: Wed, 19 Jun 2019 13:51:31 +0000
+Message-ID: <63523.patch.014cead773e9@nixpkgs.nixlore.dev>
+In-Reply-To: <63523@nixpkgs.nixlore.dev>
+References: <63523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63523/commits/014cead773e9a394b03c40290fd8537a73bbf73e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`- I ran this command but I don't think all Lua packages were rebuild so I'm not sure about this one.
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Also: Updated `darwin.patch` for new version of the patched file.
-
+Update darwin.patch for new version of the file.
 ---
+ .../tools/misc/luarocks/darwin-3.0.x.patch        | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63523
-base-commit: b54b5f9ad88b5138e4e4ca4a49cbd2d89559e897
+diff --git a/pkgs/development/tools/misc/luarocks/darwin-3.0.x.patch b/pkgs/development/tools/misc/luarocks/darwin-3.0.x.patch
+index a5e4ac461b48..d67867584fe5 100644
+--- a/pkgs/development/tools/misc/luarocks/darwin-3.0.x.patch
++++ b/pkgs/development/tools/misc/luarocks/darwin-3.0.x.patch
+@@ -1,20 +1,17 @@
+-diff --git a/src/luarocks/core/cfg.lua b/src/luarocks/core/cfg.lua
+-index f93e67a..2eb2db9 100644
+---- a/src/luarocks/core/cfg.lua
+-+++ b/src/luarocks/core/cfg.lua
+-@@ -425,9 +425,9 @@ local function make_defaults(lua_version, target_cpu, platforms, home)
++diff --git i/src/luarocks/core/cfg.lua w/src/luarocks/core/cfg.lua
++index c5af5a2..1949fdc 100644
++--- i/src/luarocks/core/cfg.lua
+++++ w/src/luarocks/core/cfg.lua
++@@ -425,7 +425,7 @@ local function make_defaults(lua_version, target_cpu, platforms, home)
+        defaults.external_lib_extension = "dylib"
+        defaults.arch = "macosx-"..target_cpu
+        defaults.variables.LIBFLAG = "-bundle -undefined dynamic_lookup -all_load"
+--      defaults.variables.STAT = "/usr/bin/stat"
+-+      defaults.variables.STAT = "stat"
+-       defaults.variables.STATFLAG = "-f '%A'"
+ -      local version = util.popen_read("sw_vers -productVersion")
+ +      local version = "10.10"
+        version = tonumber(version and version:match("^[^.]+%.([^.]+)")) or 3
+        if version >= 10 then
+           version = 8
+-@@ -436,8 +436,8 @@ local function make_defaults(lua_version, target_cpu, platforms, home)
++@@ -434,8 +434,8 @@ local function make_defaults(lua_version, target_cpu, platforms, home)
+        else
+           defaults.gcc_rpath = false
+        end
