@@ -1,27 +1,17 @@
-From: "jamtrott" <jamtrott@users.noreply.github.com>
+From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] petsc: 3.8.4 -> 3.10.3
-Date: Mon, 17 Jun 2019 12:48:17 +0000
-Message-ID: <55358.rc294280025@nixpkgs.nixlore.dev>
-In-Reply-To: <55358.rc258841178@nixpkgs.nixlore.dev>
-References: <55358@nixpkgs.nixlore.dev> <55358.rc258841178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix electron crash when using file chooser dialog
+Date: Wed, 19 Jun 2019 07:32:47 +0000
+Message-ID: <55057.c503443535@nixpkgs.nixlore.dev>
+In-Reply-To: <55057@nixpkgs.nixlore.dev>
+References: <55057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55358#discussion_r294280025
-X-GitHub-Login: jamtrott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55057#issuecomment-503443535
+X-GitHub-Login: svalaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/petsc4py/default.nix b/pkgs/development/python-modules/petsc4py/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    numpy
-> +    openssh
-> +    mpi4py
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    petsc
-> +    openmpi
+Right.. Lots of checkboxes to tick to merge this... I'll see when I have a chance.. 
 
-I moved `openmpi` to `nativeBuildInputs` and removed `petsc`.  The package doesn't build without `openmpi`.
+Unless anyone could help ticking them on? :)
