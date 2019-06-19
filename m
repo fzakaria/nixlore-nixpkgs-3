@@ -1,17 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.buildbot-plugins: update hashes
-Date: Wed, 19 Jun 2019 10:06:04 +0000
-Message-ID: <63483.c503496186@nixpkgs.nixlore.dev>
-In-Reply-To: <63483@nixpkgs.nixlore.dev>
-References: <63483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localtime: use upstream unit, fix polkit rules
+Date: Wed, 19 Jun 2019 10:08:07 +0000
+Message-ID: <63204.rc295220884@nixpkgs.nixlore.dev>
+In-Reply-To: <63204.rc295048523@nixpkgs.nixlore.dev>
+References: <63204@nixpkgs.nixlore.dev> <63204.rc295048523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63483#issuecomment-503496186
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204#discussion_r295220884
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh PR located here :) https://github.com/NixOS/ofborg/pull/371
+> diff --git a/pkgs/tools/system/localtime/default.nix b/pkgs/tools/system/localtime/default.nix
+> @@ -11,18 +11,17 @@ buildGoPackage rec {
+>    };
+>    goPackagePath = "github.com/Stebalien/localtime";
+>  
+> -  buildInputs = [ systemd polkit m4 ];
+> +  buildInputs = [ m4 ];
+>  
+> -  makeFlags = [ "PREFIX=$(out)" ];
+> +  makeFlags = [ "PREFIX=$(out)" "BINDIR=$(bin)/bin" ];
 
-EDIT: forgot github automatically cross-references links from other repos. Oh well :)
+Done, thanks.
