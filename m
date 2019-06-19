@@ -1,19 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add ruby.withPackages
-Date: Tue, 18 Jun 2019 22:53:27 +0000
-Message-ID: <61114.r251400876@nixpkgs.nixlore.dev>
-In-Reply-To: <61114@nixpkgs.nixlore.dev>
-References: <61114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Don't order systemd-user-sessions.service after network.target
+Date: Wed, 19 Jun 2019 00:20:00 +0000
+Message-ID: <61098.c503358479@nixpkgs.nixlore.dev>
+In-Reply-To: <61098@nixpkgs.nixlore.dev>
+References: <61098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61114#pullrequestreview-251400876
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61098#issuecomment-503358479
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Rebased and tested locally using `systemd.package` again. I got hit by https://github.com/NixOS/nixpkgs/issues/31540, but that appears to be unrelated to this change. Otherwise everything seems OK!
 
-These docs are amazing. Some of the best I’ve seen for nixpkgs.
+@flokli I haven't contacted upstream yet, I'll try to get that done in the next couple of days.
 
-In addition to these comments, it looks like a couple of mine from previous reviews are still outstanding.
+I realised why the overrideDerivation in `boot/systemd.nix` didn't work - I was doing `-I ~/nixpkgs` instead of `-I nixpkgs=~/nixpkgs`. Oops! I'll look into it again. Would it make sense to add some foolproofing around that, i.e. warn if the added path is a nixpkgs tree?
