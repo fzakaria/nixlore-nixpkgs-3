@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/idris: Fix install instructions
-Date: Wed, 19 Jun 2019 15:10:22 +0000
-Message-ID: <63163.merged.1560957022@nixpkgs.nixlore.dev>
-In-Reply-To: <63163@nixpkgs.nixlore.dev>
-References: <63163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
+Date: Wed, 19 Jun 2019 15:11:24 +0000
+Message-ID: <63324.rc295353260@nixpkgs.nixlore.dev>
+In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
+References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63163
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295353260
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba3a834b759b9fa0dc455ed35d6e6e028531648a.
+> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
+> [...]
+>                  ;
+>  
+> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
+> -
+> -  outputs = [ "bin" "out"];
+> +  propagatedBuildInputs = lib.optionals pythonSupport (
+> +    # requirements.txt
+> +    let pp = python.pkgs; in ([
+
+Nope, none of that. Also, `--pure` would prevent leaking stuff into the environment, right?
