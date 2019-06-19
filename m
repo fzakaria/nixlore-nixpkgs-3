@@ -1,37 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
-Date: Wed, 19 Jun 2019 13:41:53 +0000
-Message-ID: <63324.rc295303251@nixpkgs.nixlore.dev>
-In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
-References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luarocks: 3.0.4 -> 3.1.3
+Date: Wed, 19 Jun 2019 13:51:30 +0000
+Message-ID: <63523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295303251
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63523
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
-> [...]
->                  ;
->  
-> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
-> -
-> -  outputs = [ "bin" "out"];
-> +  propagatedBuildInputs = lib.optionals pythonSupport (
-> +    # requirements.txt
-> +    let pp = python.pkgs; in ([
+###### Motivation for this change
 
-in nixpkgs tree:
+###### Things done
 
-```
-$ nix-shell -p python3Packages.caffe -p python3
-$ which python
-/nix/store/gbwx5sc4w0i0ipnmsa0nsk88svs983vl-python3-3.7.2/bin/python
-$ python
-import caffe
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`- I ran this command but I don't think all Lua packages were rebuild so I'm not sure about this one.
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-works as expected for me (including my patch, on a centos VM).
+Also: Updated `darwin.patch` for new version of the patched file.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63523
+base-commit: b54b5f9ad88b5138e4e4ca4a49cbd2d89559e897
