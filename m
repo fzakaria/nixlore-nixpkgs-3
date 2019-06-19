@@ -1,27 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] setup.sh: add dontConfigure
-Date: Wed, 19 Jun 2019 15:28:43 +0000
-Message-ID: <63520.rc295362505@nixpkgs.nixlore.dev>
-In-Reply-To: <63520.rc295348685@nixpkgs.nixlore.dev>
-References: <63520@nixpkgs.nixlore.dev> <63520.rc295348685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcetrail: 2019.1.11 -> 2019.2.39
+Date: Wed, 19 Jun 2019 15:29:54 +0000
+Message-ID: <63525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520#discussion_r295362505
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63525
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1283,6 +1283,7 @@ genericBuild() {
->      fi
->  
->      for curPhase in $phases; do
-> +        if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
->          if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
+###### Motivation for this change
+- update to newer version
+- enable python indexing
 
-Well we have `doCheck` so there's this interesting use of polarities here.
-I'm under the impression that `doCheck` exists to enable because it's default skipped.
-Other phases should not be skipped and be explicitly disabled otherwise.
+###### Things done
 
-So I'd think `dontUnpack` would be the only other one to complete this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63525
+base-commit: 52b3ae8cb8e73d04d293a6181b9975bd0c0b2bcb
