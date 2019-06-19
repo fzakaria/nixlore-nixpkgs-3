@@ -1,27 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-filter: init at 2.1.0
-Date: Wed, 19 Jun 2019 23:02:40 +0000
-Message-ID: <63504.rc295557756@nixpkgs.nixlore.dev>
-In-Reply-To: <63504.rc295503889@nixpkgs.nixlore.dev>
-References: <63504@nixpkgs.nixlore.dev> <63504.rc295503889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastlane: 2.107.0 -> 2.128.1
+Date: Wed, 19 Jun 2019 23:06:40 +0000
+Message-ID: <63543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63504#discussion_r295557756
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63543
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "2.1.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "3dafb7d2810790498895c22a1f31b2375795910680ac9c1432821cbedb1e176d";
-> +  };
-> +
-> +  doCheck = false;
+###### Things done
 
-(the tests for `django-crispy-forms` are looking pretty tricky and might be beyond hope)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- ~[ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63543
+base-commit: 6016ec50c3fe5da7d629daba1e05e438cce1af34
