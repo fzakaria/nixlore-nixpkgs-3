@@ -1,24 +1,20 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framac: 18 -> 19 and update why3
-Date: Wed, 19 Jun 2019 18:31:35 +0000
-Message-ID: <63494.rc295444783@nixpkgs.nixlore.dev>
-In-Reply-To: <63494.rc295435643@nixpkgs.nixlore.dev>
-References: <63494@nixpkgs.nixlore.dev> <63494.rc295435643@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2019-11479: kernel Small MSS DoS
+Date: Wed, 19 Jun 2019 18:31:39 +0000
+Message-ID: <63518.c503678031@nixpkgs.nixlore.dev>
+In-Reply-To: <63518@nixpkgs.nixlore.dev>
+References: <63518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63494#discussion_r295444783
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63518#issuecomment-503678031
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/why3/with_provers.nix b/pkgs/applications/science/logic/why3/with_provers.nix
-> @@ -0,0 +1,19 @@
-> +{ stdenv, makeWrapper, why3 }:
-> +solvers:
-
-The way I was thinking of it is that this produces the function that you call later. So I can say
-```shell
-nix-env -i $(nix-build -E "with import <nixpkgs> {}; why3WithProvers [alt-ergo coq cvc4 metis spass yices z3]")
-```
-What I have now works for that. I feel like `solvers` shouldn't be an ordinary argument in the attrset because it isn't really a dependency of a derivation, it's wrapping up some derivations. I was trying to emulate `ghc.withPackages` or `python.withPackages`. Do you think it would be better to include it as an argument in the attrset?
+Should be already fixed (thanks @alyssais) for all active kernel version
+73e0f13bac20c7ef99391ce759ff1261425b51ca
+d5bf0ae8040e1020c7deaf414692bd00056a50d1
+84de6aed790f546b9dc9a4a7190a0c055eae8c9f
+9ccdf3c9f546e29df5745950fc1be601214c0320
+48108096250ee491f4171d95270ef8aa5d020b84
