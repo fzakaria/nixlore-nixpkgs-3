@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sagemath8.6 inotebook cannot load jmol
-Date: Wed, 19 Jun 2019 08:59:09 +0000
-Message-ID: <62736.c503472478@nixpkgs.nixlore.dev>
-In-Reply-To: <62736@nixpkgs.nixlore.dev>
-References: <62736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: init at 0.1.7
+Date: Wed, 19 Jun 2019 12:22:08 +0000
+Message-ID: <63050.merged.1560946928@nixpkgs.nixlore.dev>
+In-Reply-To: <63050@nixpkgs.nixlore.dev>
+References: <63050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62736#issuecomment-503472478
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63050
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how it should behave. @paulmasson as you know much more about the threejs backend, would you mind commenting? Does this sound like correct behaviour?
+Merged into master as 56cc1e3aca3d877c3cab4f2d5b170245470deb46.
