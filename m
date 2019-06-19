@@ -1,47 +1,71 @@
 From: "BadDecisionsAlex" <alex.ameen.tx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.hiredis-py: added maintainer.
-Date: Wed, 19 Jun 2019 21:22:40 +0000
-Message-ID: <63537.patch.c004ea685ac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.aioredis: init at 1.2.0
+Date: Wed, 19 Jun 2019 21:22:41 +0000
+Message-ID: <63537.patch.d2ffa72ceb98@nixpkgs.nixlore.dev>
 In-Reply-To: <63537@nixpkgs.nixlore.dev>
 References: <63537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63537/commits/c004ea685ac945aade120a0c582bd7dbeec5fa5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63537/commits/d2ffa72ceb982c97dc3cde28e73ad2d5153cd63b
 X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                        | 5 +++++
- pkgs/development/python-modules/hiredis-py/default.nix | 1 +
- 2 files changed, 6 insertions(+)
+ .../python-modules/aioredis/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioredis/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d9508ed7337e..2d396dd69cab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1985,6 +1985,11 @@
-     github = "gridaphobe";
-     name = "Eric Seidel";
-   };
-+  BadDecisionsAlex = {
-+    email = "Alex.Ameen.TX@gmail.com";
-+    github = "BadDecisionsAlex";
-+    name = "Alex Ameen";
+diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
+new file mode 100644
+index 000000000000..d2bf7469037f
+--- /dev/null
++++ b/pkgs/development/python-modules/aioredis/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, hiredis-py, hiredis, async-timeout
++}:
++buildPythonPackage rec {
++
++  pname = "aioredis";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "84d62be729beb87118cf126c20b0e3f52d7a42bb7373dc5bcdd874f26f1f251a";
 +  };
-   guibert = {
-     email = "david.guibert@gmail.com";
-     github = "dguibert";
-diff --git a/pkgs/development/python-modules/hiredis-py/default.nix b/pkgs/development/python-modules/hiredis-py/default.nix
-index ccb00706fec9..661e7c7adacb 100644
---- a/pkgs/development/python-modules/hiredis-py/default.nix
-+++ b/pkgs/development/python-modules/hiredis-py/default.nix
-@@ -18,6 +18,7 @@ buildPythonPackage {
-     homepage = "http://github.com/redis/hiredis-py";
-     license = licenses.bsdOriginal;
-     description = "Python extension that wraps protocol parsing code in hiredis. It primarily speeds up parsing of multi bulk replies.";
-+    maintainers = with maintainers; [ BadDecisionsAlex ];
-   };
++
++  buildInputs = [
++    hiredis
++  ];
++
++  propagatedBuildInputs = [
++    hiredis-py
++    async-timeout
++  ];
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "http://github.com/django/channels_redis";
++    license = licenses.mit;
++    description = "asyncio (PEP 3156) Redis client library.";
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b693d5578cf3..a84608cb9f1e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -177,6 +177,8 @@ in {
  
- }
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
+ 
++  aioredis = callPackage ../development/python-modules/aioredis { };
++
+   ansicolor = callPackage ../development/python-modules/ansicolor { };
+ 
+   anytree = callPackage ../development/python-modules/anytree {
