@@ -1,19 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-i18n-address: 2.3.4 -> 2.3.5
-Date: Wed, 19 Jun 2019 12:34:11 +0000
-Message-ID: <63363.r251666140@nixpkgs.nixlore.dev>
-In-Reply-To: <63363@nixpkgs.nixlore.dev>
-References: <63363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgetpaste: 2.28 -> 2.29
+Date: Wed, 19 Jun 2019 12:34:18 +0000
+Message-ID: <63461.r251666202@nixpkgs.nixlore.dev>
+In-Reply-To: <63461@nixpkgs.nixlore.dev>
+References: <63461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63363#pullrequestreview-251666140
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63461#pullrequestreview-251666202
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks good to me.
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
