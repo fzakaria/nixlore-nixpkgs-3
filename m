@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.9.0 -> 1.10.0
-Date: Wed, 19 Jun 2019 09:19:25 +0000
-Message-ID: <63320.merged.1560935965@nixpkgs.nixlore.dev>
-In-Reply-To: <63320@nixpkgs.nixlore.dev>
-References: <63320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.faker: lift restrictive dependencies
+Date: Wed, 19 Jun 2019 09:21:26 +0000
+Message-ID: <63512.c503480531@nixpkgs.nixlore.dev>
+In-Reply-To: <63512@nixpkgs.nixlore.dev>
+References: <63512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63320
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63512#issuecomment-503480531
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85c551a1ed721e7159faa4fc20244b7be732ba05.
+`nix-review` shows two unrelated failures, probably also caused by the recent python package set update (`paperless` and `python37Packages.rl-coach`). No time to look into these right now, may do it as a followup.
