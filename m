@@ -1,24 +1,17 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-filter: init at 2.1.0
-Date: Wed, 19 Jun 2019 19:37:32 +0000
-Message-ID: <63504.rc295489792@nixpkgs.nixlore.dev>
-In-Reply-To: <63504.rc295273562@nixpkgs.nixlore.dev>
-References: <63504@nixpkgs.nixlore.dev> <63504.rc295273562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
+Date: Wed, 19 Jun 2019 19:52:11 +0000
+Message-ID: <63532.c503721995@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63504#discussion_r295489792
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-503721995
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib
-> +, fetchPypi
-> +, django
-> +, buildPythonPackage
-> +}:
-> +buildPythonPackage rec {
+~~Please, wait before merging. I'm having a regression in rules haskell and I'd like to understand if it comes from this change or not.~~
 
-Removing `rec` builds fine for me but the bots here keep complaining about output paths.
+That's OK. I screwed stuff by a last minute refactoring, but that's OK now.
