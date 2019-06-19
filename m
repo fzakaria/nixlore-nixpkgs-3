@@ -1,22 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: Symlink backwards-compabible `vscodium` executable
-Date: Wed, 19 Jun 2019 14:00:20 +0000
-Message-ID: <63522.rc295313345@nixpkgs.nixlore.dev>
-In-Reply-To: <63522@nixpkgs.nixlore.dev>
-References: <63522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: 1.47.0 -> 1.48.0
+Date: Wed, 19 Jun 2019 14:03:45 +0000
+Message-ID: <63524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63522#discussion_r295313345
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63524
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -376,5 +376,4 @@ rec {
->  
->    # Copy a list of paths to the Nix store.
->    copyPathsToStore = builtins.map copyPathToStore;
-> -
+###### Motivation for this change
 
-Probably should undo that
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` - non depend.
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63524
+base-commit: b54b5f9ad88b5138e4e4ca4a49cbd2d89559e897
