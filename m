@@ -1,26 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localtime: use upstream unit, fix polkit rules
-Date: Wed, 19 Jun 2019 10:08:07 +0000
-Message-ID: <63204.rc295220884@nixpkgs.nixlore.dev>
-In-Reply-To: <63204.rc295048523@nixpkgs.nixlore.dev>
-References: <63204@nixpkgs.nixlore.dev> <63204.rc295048523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcm2niix: 1.0.20170130 -> 1.0.20190410
+Date: Wed, 19 Jun 2019 10:12:03 +0000
+Message-ID: <63479.c503498130@nixpkgs.nixlore.dev>
+In-Reply-To: <63479@nixpkgs.nixlore.dev>
+References: <63479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63204#discussion_r295220884
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63479#issuecomment-503498130
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/localtime/default.nix b/pkgs/tools/system/localtime/default.nix
-> @@ -11,18 +11,17 @@ buildGoPackage rec {
->    };
->    goPackagePath = "github.com/Stebalien/localtime";
->  
-> -  buildInputs = [ systemd polkit m4 ];
-> +  buildInputs = [ m4 ];
->  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  makeFlags = [ "PREFIX=$(out)" "BINDIR=$(bin)/bin" ];
-
-Done, thanks.
+A bit late, but cc @ashgillman fyi
