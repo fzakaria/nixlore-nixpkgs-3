@@ -1,30 +1,31 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-hakyll-images: unbreak
-Date: Wed, 19 Jun 2019 17:57:04 +0000
-Message-ID: <63530.patch.28015d2cf308@nixpkgs.nixlore.dev>
-In-Reply-To: <63530@nixpkgs.nixlore.dev>
-References: <63530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Lua/luarocks packaging improvements
+Date: Wed, 19 Jun 2019 18:01:19 +0000
+Message-ID: <63108.c503667274@nixpkgs.nixlore.dev>
+In-Reply-To: <63108@nixpkgs.nixlore.dev>
+References: <63108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63530/commits/28015d2cf308ca9d818cda5dc579265340c34c2f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63108#issuecomment-503667274
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index cb11bb6f4b93..ba946ba1ea45 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5130,7 +5130,6 @@ broken-packages:
-   - hakyll-dir-list
-   - hakyll-favicon
-   - hakyll-filestore
--  - hakyll-images
-   - hakyll-ogmarkup
-   - hakyll-R
-   - hakyll-sass
+With this PR error work luadbi
+```
+prosody[1399]: sql: Error in SQL transaction: ...j29z9mdhbm4j-lua5.2-luadbi-0.7.2-1/share/lua/5.2/DBI.lua:53: Cannot load driver MySQL. Available drivers are: (None)
+prosody[1399]: storage_sql: Unable to read from database accounts store for lafiel: ...j29z9mdhbm4j-lua5.2-luadbi-0.7.2-1/share/lua/5.2/DBI.lua:53: Cannot load driver MySQL. Available drivers are: (None)
+```
+Variant with 
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      prosody = super.prosody.override {
+        withDBI = true;
+        withExtraLibs = [ pkgs.luaPackages.luadbi-mysql ];
+      };
+    })
+  ];
+```
+not worked
