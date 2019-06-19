@@ -1,27 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
-Date: Wed, 19 Jun 2019 13:20:45 +0000
-Message-ID: <63324.rc295292553@nixpkgs.nixlore.dev>
-In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
-References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: Symlink backwards-compabible `vscodium` executable
+Date: Wed, 19 Jun 2019 13:25:42 +0000
+Message-ID: <63522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295292553
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63522
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
-> [...]
->                  ;
->  
-> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
-> -
-> -  outputs = [ "bin" "out"];
-> +  propagatedBuildInputs = lib.optionals pythonSupport (
-> +    # requirements.txt
-> +    let pp = python.pkgs; in ([
+###### Motivation for this change
 
-How do you even import this, the package seems to provide only binaries, no libraries... or am I completely missing something here?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63522
+base-commit: 0e405474d13102a5b29ac69e9437607f29ea6a42
