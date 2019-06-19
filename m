@@ -1,18 +1,15 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CVE-2019-11479: kernel Small MSS DoS
-Date: Wed, 19 Jun 2019 12:41:07 +0000
-Message-ID: <63518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] now-cli: 15.3.0 -> 15.5.0
+Date: Wed, 19 Jun 2019 12:42:13 +0000
+Message-ID: <63314.merged.1560948133@nixpkgs.nixlore.dev>
+In-Reply-To: <63314@nixpkgs.nixlore.dev>
+References: <63314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63518
-X-GitHub-Login: mkgvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63314
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-See https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-11479
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63518
+Merged into master as 195d2cd708b2bc8cbd1cffe42bf1445569a41a2d.
