@@ -1,33 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: 1.8.2 -> 1.8.3
-Date: Wed, 19 Jun 2019 00:59:23 +0000
-Message-ID: <63413.c503365058@nixpkgs.nixlore.dev>
-In-Reply-To: <63413@nixpkgs.nixlore.dev>
-References: <63413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] freecad: python3, qt5, occt7
+Date: Wed, 19 Jun 2019 01:10:45 +0000
+Message-ID: <63348.c503367060@nixpkgs.nixlore.dev>
+In-Reply-To: <63348@nixpkgs.nixlore.dev>
+References: <63348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63413#issuecomment-503365058
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63348#issuecomment-503367060
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu this fixes it:
-```
-~/nixpkgs> git diff
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 7daa2dd0d4c..d1807a90619 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -307,6 +307,7 @@ in
-     systemd.tmpfiles.rules = [
-       "d '${cfg.stateDir}' - ${cfg.user} gitea - -"
-       "d '${cfg.stateDir}/conf' - ${cfg.user} gitea - -"
-+      "d '${cfg.stateDir}/custom' - ${cfg.user} gitea - -"
-       "d '${cfg.stateDir}/custom/conf' - ${cfg.user} gitea - -"
-       "d '${cfg.repositoryRoot}' - ${cfg.user} gitea - -"
-       "Z '${cfg.stateDir}' - ${cfg.user} gitea - -"
-```
-If I had to take a wild guess... the systemd-tmpfiles application has changed ever so slightly between the version of systemd in 19.03 and master and this is causing the difference?
+Awesome! Thanks for your work @gebner. I'd like to invite you and the other maintainers (@viric @Tmplt @amiloradovsky) to the [FreeCAD packaging subforum](https://forum.freecadweb.org/viewforum.php?f=42). We're really trying to get out of the py2/py3 qt4/qt5 dependency hell (which also includes vtk, opencascade, netgen, cmake... ad nauseum). 
 
-@flokli or @andir might know off the top of their head... but I'm not going to dig through changelogs at this point.
+We just created the subforum recently and would like to have more of a rapport with packagers from different distros/platforms. Please drop in, create a thread for NixOS and keep the lines of communication open. Cheers!
+
+Edit: NixOS FreeCAD Packaging subforum dedicate thread: https://forum.freecadweb.org/viewtopic.php?f=42&t=37126
