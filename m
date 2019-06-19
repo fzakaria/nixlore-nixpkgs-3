@@ -1,47 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] gnome3.gnome-desktop: add libudev
-Date: Wed, 19 Jun 2019 01:26:11 +0000
-Message-ID: <63493.patch.76d85e4a6fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] gnome3.tracker-miners: do not add auto_features=enabled
+Date: Wed, 19 Jun 2019 01:26:12 +0000
+Message-ID: <63493.patch.4fa19ba151e4@nixpkgs.nixlore.dev>
 In-Reply-To: <63493@nixpkgs.nixlore.dev>
 References: <63493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63493/commits/76d85e4a6fdcacf9fd4b299b189cad84e9f6bdc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63493/commits/4fa19ba151e475f289c00d2c2f034e4e512dc064
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Meson setup hook now defaults to this.
 ---
- pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/core/tracker-miners/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index 2e6bb44b874f..4beeb190f025 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, substituteAll, pkgconfig, libxslt, ninja, libX11, gnome3, gtk3, glib
- , gettext, libxml2, xkeyboard_config, isocodes, meson, wayland
--, libseccomp, bubblewrap, gobject-introspection, gtk-doc, docbook_xsl, gsettings-desktop-schemas }:
-+, libseccomp, systemd, bubblewrap, gobject-introspection, gtk-doc, docbook_xsl, gsettings-desktop-schemas }:
- 
- stdenv.mkDerivation rec {
-   name = "gnome-desktop-${version}";
-@@ -13,15 +13,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0bidx4626x7k2myv6f64qv4fzmxv8v475wibiz19kj8hjfr737q9";
-   };
- 
--  enableParallelBuilding = true;
--
-   nativeBuildInputs = [
-     pkgconfig meson ninja gettext libxslt libxml2 gobject-introspection
-     gtk-doc docbook_xsl
-   ];
-   buildInputs = [
-     libX11 bubblewrap xkeyboard_config isocodes wayland
--    gtk3 glib libseccomp
-+    gtk3 glib libseccomp systemd
+diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
+index 66aeff1bf4de..eaa3ab3c089b 100644
+--- a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
++++ b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
+@@ -104,7 +104,6 @@ stdenv.mkDerivation rec {
+     "-Dfunctional_tests=false"
+     "-Ddbus_services=${placeholder "out"}/share/dbus-1/services"
+     "-Dsystemd_user_services=${placeholder "out"}/lib/systemd/user"
+-    "-Dauto_features=enabled"
    ];
  
-   propagatedBuildInputs = [ gsettings-desktop-schemas ];
+   patches = [
