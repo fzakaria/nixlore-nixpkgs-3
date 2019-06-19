@@ -1,15 +1,19 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt 5.12.0 -> 5.12.3 WIP
-Date: Tue, 18 Jun 2019 20:58:37 +0000
-Message-ID: <60119.c503309259@nixpkgs.nixlore.dev>
-In-Reply-To: <60119@nixpkgs.nixlore.dev>
-References: <60119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python: 2018.12.1 -> 2019.4.11987
+Date: Wed, 19 Jun 2019 12:08:31 +0000
+Message-ID: <60428.r251653304@nixpkgs.nixlore.dev>
+In-Reply-To: <60428@nixpkgs.nixlore.dev>
+References: <60428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60119#issuecomment-503309259
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60428#pullrequestreview-251653304
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime qt 5.12.4 has been released.
+Approved.
+
+Diff looks good to me.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
