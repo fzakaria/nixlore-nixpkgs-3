@@ -1,41 +1,35 @@
-From: "avitex" <avitex@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.caffe: fix caffe python bindings
-Date: Wed, 19 Jun 2019 13:05:29 +0000
-Message-ID: <63324.rc295285325@nixpkgs.nixlore.dev>
-In-Reply-To: <63324.rc295271389@nixpkgs.nixlore.dev>
-References: <63324@nixpkgs.nixlore.dev> <63324.rc295271389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] setup.sh: add dontConfigure
+Date: Wed, 19 Jun 2019 13:07:25 +0000
+Message-ID: <63520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63324#discussion_r295285325
-X-GitHub-Login: avitex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-> @@ -73,9 +73,17 @@ stdenv.mkDerivation rec {
-> [...]
->                  ;
->  
-> -  propagatedBuildInputs = lib.optional pythonSupport python.pkgs.protobuf;
-> -
-> -  outputs = [ "bin" "out"];
-> +  propagatedBuildInputs = lib.optionals pythonSupport (
-> +    # requirements.txt
-> +    let pp = python.pkgs; in ([
+###### Motivation for this change
+People have been using `dontConfigure` in expressions expecting that it would disable the `configurePhase`.
+Let's make this actually do something.
 
-The build works regardless of the clash, simply start up python and `import caffe`.
-```
-Python 3.7.3 (default, Mar 25 2019, 20:59:09)
-[GCC 7.4.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import caffe
-Failed to include caffe_pb2, things might go wrong!
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/30n7msvdrqhj4ab9151rp402j50vdsck-caffe-1.0/lib/python3.7/site-packages/caffe/__init__.py", line 4, in <module>
-    from .proto.caffe_pb2 import TRAIN, TEST
-  File "/nix/store/30n7msvdrqhj4ab9151rp402j50vdsck-caffe-1.0/lib/python3.7/site-packages/caffe/proto/caffe_pb2.py", line 7, in <module>
-    from google.protobuf.internal import enum_type_wrapper
-ModuleNotFoundError: No module named 'google'
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63520
+base-commit: 0daecd2d7ae7f98e331c38f520b827e671ac1f74
