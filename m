@@ -1,31 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.mdx: init at 1.4.0; ocamlPackages.printbox: init at 0.2
-Date: Wed, 19 Jun 2019 07:04:30 +0000
-Message-ID: <63446.rc295148002@nixpkgs.nixlore.dev>
-In-Reply-To: <63446.patch.a6fd6642460c@nixpkgs.nixlore.dev>
-References: <63446@nixpkgs.nixlore.dev> <63446.patch.a6fd6642460c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django-filter: init at 2.1.0
+Date: Wed, 19 Jun 2019 07:06:32 +0000
+Message-ID: <63504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63446#discussion_r295148002
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63504
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, buildDunePackage, astring, cmdliner, cppo, fmt, logs, lwt4, ocaml-migrate-parsetree, pandoc, re }:
-> +
-> +buildDunePackage rec {
-> +  pname = "mdx";
-> +  version = "1.4.0";
-> +
-> +  minimumOCamlVersion = "4.02.3";
+###### Motivation for this change
 
-Something is wrong with OCaml 4.04:
+Required package for a project.
 
-> /nix/store/cnd05hmvxdvrj5fcl54868nn24b2q815-ocaml4.04.2-mdx-1.4.0/bin/ocaml-mdx-test not found or is not a bytecode executable file
+###### Things done
 
-Maybe this lower-bound should be raised.
+Added and tested "Django Filter" Python Package.
 
-It works well with 4.03 though…
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63504
+base-commit: 7cb82ca2d369018bf488c06f15e8336b8d07c39f
