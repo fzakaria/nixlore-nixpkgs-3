@@ -1,68 +1,43 @@
-From: "BadDecisionsAlex" <alex.ameen.tx@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.google-appengine: init at 1.5.1
-Date: Wed, 19 Jun 2019 21:31:27 +0000
-Message-ID: <63538.patch.24f1e199c485@nixpkgs.nixlore.dev>
-In-Reply-To: <63538@nixpkgs.nixlore.dev>
-References: <63538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usbguard-nox: init at 0.7.4
+Date: Wed, 19 Jun 2019 21:31:42 +0000
+Message-ID: <63539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63538/commits/24f1e199c485b167cf4b2cc8dffdec565eee2838
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63539
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-appengine/default.nix              | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-appengine/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/google-appengine/default.nix b/pkgs/development/python-modules/google-appengine/default.nix
-new file mode 100644
-index 000000000000..aec1a7557863
---- /dev/null
-+++ b/pkgs/development/python-modules/google-appengine/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv
-+, fetchPypi
-+, buildPythonPackage
-+, ez_setup, setuptools
-+}:
-+buildPythonPackage rec {
-+
-+  pname = "google-appengine";
-+  version = "1.5.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "d4e8205d0e00036b36db67e2ade44f155aa31eaba0f8fefdccccb528bfbc0b00";
-+  };
-+
-+  doCheck = false;
-+  propagatedBuildInputs = [
-+    ez_setup
-+    setuptools
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://pypi.org/project/google-appengine";
-+    license = licenses.bsdOriginal;
-+    description = "Google's AppEngine SDK to be run outside of virtualenv.";
-+    maintainer = with maintainers; [ BadDecisionsAlex ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e05558349441..14a4bc961682 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2897,6 +2897,8 @@ in {
-       };
-     });
- 
-+  google-appengine = callPackage ../development/python-modules/google-appengine { };
-+
-   google_apputils = callPackage ../development/python-modules/google_apputils { };
- 
-   google_auth = callPackage ../development/python-modules/google_auth { };
+I wanted to use usbguard on a server that doesn't need Qt.
+
+This adds usbguard-nox, which is just usbguard without the Qt GUI that brings in Qt dependencies.
+
+Also add an option to the module to select which package to use.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I confirmed that `usbguard` and `usbguard-nox` build, and that the service works with both `usbguard` and `usbguard-nox`.
+
+cc maintainer @tnias
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63539
+base-commit: ac28607a039eb8d04f756265d6ead55efea4c27f
