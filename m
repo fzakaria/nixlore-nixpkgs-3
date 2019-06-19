@@ -1,38 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycategories: init at 1.2.0
-Date: Wed, 19 Jun 2019 20:43:21 +0000
-Message-ID: <63503.rc295515248@nixpkgs.nixlore.dev>
-In-Reply-To: <63503.rc295504701@nixpkgs.nixlore.dev>
-References: <63503@nixpkgs.nixlore.dev> <63503.rc295504701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.redis-py: init at 3.1.0
+Date: Wed, 19 Jun 2019 20:44:24 +0000
+Message-ID: <63534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63503#discussion_r295515248
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63534
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycategories/default.nix b/pkgs/development/python-modules/pycategories/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1vkza285jr2qzzq6bnyas93xx6my8rn3smc3vsdwa6kxx660l96w";
-> +  };
-> +
-> +  nativeBuildInputs = [ pytestrunner ];
-> +  buildInputs = [ (import ./infix.nix { inherit buildPythonPackage lib fetchPypi; }) ];
-> +  checkInputs = [ pytest pytestcov ];
-> +  # Python packages don't have a checkPhase, only an installCheckPhase
+###### Motivation for this change
 
-The problem you're having with the tests is because this author doesn't include the tests in the pypi package. In situations like this you can instead grab the source straight from the repo, in this case:
+Required for a project.
+This is a nearly identical copy of `pythonPackages.redis` which uses a different module name "redis-py". There seems to have been disagreement among users of the module, some of whom believed that the name "redis" did not properly distinguish itself from the actual application "redis". In any case other modules that I required need the module to use "redis-py" as it's name.
 
-```
-  src = fetchFromGitLab {
-    owner = "danielhones";
-    repo = pname;
-    rev = "v${version}";
-    sha256 = "1payrvy3diiv05dvwjf17vrf1ipl1ddx17fanksc5xd221l9qggl";
-  };
-```
+###### Things done
 
-remove the `doCheck = false;` and it all works for me.
+A copy of 'pythonPackages.redis' was made and renamed. The proper license was also added.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63534
+base-commit: 7cb82ca2d369018bf488c06f15e8336b8d07c39f
