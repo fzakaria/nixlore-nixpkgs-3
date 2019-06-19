@@ -1,19 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyo3-pack: 0.5.0 -> 0.6.1
-Date: Wed, 19 Jun 2019 12:32:21 +0000
-Message-ID: <63321.r251665192@nixpkgs.nixlore.dev>
-In-Reply-To: <63321@nixpkgs.nixlore.dev>
-References: <63321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-release: 0.6.2 -> 0.7.2
+Date: Wed, 19 Jun 2019 12:32:53 +0000
+Message-ID: <63459.r251665458@nixpkgs.nixlore.dev>
+In-Reply-To: <63459@nixpkgs.nixlore.dev>
+References: <63459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63321#pullrequestreview-251665192
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63459#pullrequestreview-251665458
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks good to me.
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
