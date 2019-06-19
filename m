@@ -1,23 +1,42 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hiredis-py: init at 1.0.0
-Date: Wed, 19 Jun 2019 16:55:20 +0000
-Message-ID: <63509.rc295403762@nixpkgs.nixlore.dev>
-In-Reply-To: <63509.rc295273761@nixpkgs.nixlore.dev>
-References: <63509@nixpkgs.nixlore.dev> <63509.rc295273761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser: remove --no-remote option
+Date: Wed, 19 Jun 2019 16:58:59 +0000
+Message-ID: <63527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63509#discussion_r295403762
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63527
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hiredis-py/default.nix b/pkgs/development/python-modules/hiredis-py/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv
-> +, fetchurl
-> +, buildPythonPackage
-> +}:
-> +buildPythonPackage rec {
 
-I had removed `rec` and split adding myself to maintainers into another commit.
+###### Motivation for this change
+The `-no-remote` option prevents opening new tabs in an running
+tor-browser session. E.g. executing `tor-browser https://example.com`
+from the command line always starts a new session regardless of a
+running instance
+
+Please note, I have no clue what the original reason was to add the
+option `-no-remote`. Maybe this has severe security implications, I
+simply don't know.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63527
+base-commit: cd2cab45a3958bf3ce3f0fffc2476dc8734f794b
