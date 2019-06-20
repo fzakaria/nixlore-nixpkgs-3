@@ -1,36 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.imgaug: mark as broken
-Date: Thu, 20 Jun 2019 01:29:29 +0000
-Message-ID: <63548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.imgaug: mark as broken
+Date: Thu, 20 Jun 2019 01:29:30 +0000
+Message-ID: <63548.patch.2da248e040ce@nixpkgs.nixlore.dev>
+In-Reply-To: <63548@nixpkgs.nixlore.dev>
+References: <63548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63548/commits/2da248e040cebd5e453fc7cfcae91fddd4b0d48d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I was trying to fix this build, then gave up when i saw what it would take to implement `opencv-python` bindings. [take a look if you are curious/crazy](https://github.com/skvark/opencv-python/blob/master/setup.py)
-
-Felt like just marking it as broken was the more correct thing to do than leaving it a false-positive.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/imgaug/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63548
-base-commit: 7792ba912784f45ec14980affca2930dbcdf5d5e
+diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
+index d950036ec484..3946c0df6bc2 100644
+--- a/pkgs/development/python-modules/imgaug/default.nix
++++ b/pkgs/development/python-modules/imgaug/default.nix
+@@ -25,5 +25,6 @@ buildPythonPackage rec {
+     description = "Image augmentation for machine learning experiments";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cmcdragonkai ];
++    broken = true; # opencv-python bindings aren't available yet, and look non-trivial
+   };
+ }
