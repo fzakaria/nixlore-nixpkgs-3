@@ -1,61 +1,34 @@
-From: "Alexei Robyn" <shados@shados.net>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.bit32: Tiny patch to fix a LuaJIT-incompatible declaration
-Date: Thu, 20 Jun 2019 13:52:58 +0000
-Message-ID: <63569.patch.4cdbc771fd42@nixpkgs.nixlore.dev>
-In-Reply-To: <63569@nixpkgs.nixlore.dev>
-References: <63569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luajitPackages: Improve derivation names
+Date: Thu, 20 Jun 2019 14:04:08 +0000
+Message-ID: <63570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63569/commits/4cdbc771fd42442893cdfbd8b09892ece37d822c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63570
 X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/bit32.patch   | 14 ++++++++++++++
- pkgs/development/lua-modules/overrides.nix | 10 ++++++----
- 2 files changed, 20 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/lua-modules/bit32.patch
+###### Motivation for this change
+`"lua" + lua.luaversion + "-"` resolves to `"lua51-"` for both Lua 5.1 and LuaJIT packages. With this, LuaJIT packages instead get `lua.name + "-"`, which currently resolves to `"luajit-2.1.0-beta3-"`. This makes it easy to distinguish the two package sets in store paths, etc.
 
-diff --git a/pkgs/development/lua-modules/bit32.patch b/pkgs/development/lua-modules/bit32.patch
-new file mode 100644
-index 000000000000..544c4d423981
---- /dev/null
-+++ b/pkgs/development/lua-modules/bit32.patch
-@@ -0,0 +1,14 @@
-+diff -Naur lua-compat-5.2/c-api/compat-5.2.h lua-compat-5.2-patched/c-api/compat-5.2.h
-+--- lua-compat-5.2/c-api/compat-5.2.h	2015-02-19 09:23:42.000000000 +1100
-++++ lua-compat-5.2-patched/c-api/compat-5.2.h	2019-06-17 17:58:13.585361793 +1000
-+@@ -146,8 +146,10 @@
-+ #define lua_pushglobaltable(L) \
-+   lua_pushvalue(L, LUA_GLOBALSINDEX)
-+ 
-++#if !defined(luaL_newlib)
-+ #define luaL_newlib(L, l) \
-+   (lua_newtable((L)),luaL_setfuncs((L), (l), 0))
-++#endif
-+ 
-+ void luaL_checkversion (lua_State *L);
-+ 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 1967668b1a75..1ce2dc809e5b 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -6,10 +6,12 @@ with super;
-   #### manual fixes for generated packages
-   ##########################################3
-   bit32 = super.bit32.override({
--    disabled = !isLua51;
--    # Theoretically works with luajit, but it does redefine at least one Lua
--    # 5.2 function that Luajit 2.1 provides, see:
--    # https://github.com/LuaJIT/LuaJIT/issues/325
-+    # Small patch in order to no longer redefine a Lua 5.2 function that Luajit
-+    # 2.1 also provides, see https://github.com/LuaJIT/LuaJIT/issues/325 for
-+    # more
-+    patches = [
-+      ./bit32.patch
-+    ];
-   });
- 
-   busted = super.busted.override({
+###### Things done
+
+- [x Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63570
+base-commit: ac28607a039eb8d04f756265d6ead55efea4c27f
