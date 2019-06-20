@@ -1,27 +1,17 @@
-From: "duckfullstop" <duckfullstop@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] docker-containers: More container options, and tweaks to launch logic
-Date: Thu, 20 Jun 2019 15:10:16 +0000
-Message-ID: <63241.rc295855239@nixpkgs.nixlore.dev>
-In-Reply-To: <63241.rc295852732@nixpkgs.nixlore.dev>
-References: <63241@nixpkgs.nixlore.dev> <63241.rc295852732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 1.13.0 -> 1.13.1
+Date: Thu, 20 Jun 2019 15:19:01 +0000
+Message-ID: <63260.c504067773@nixpkgs.nixlore.dev>
+In-Reply-To: <63260@nixpkgs.nixlore.dev>
+References: <63260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63241#discussion_r295855239
-X-GitHub-Login: duckfullstop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63260#issuecomment-504067773
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
-> @@ -24,6 +24,26 @@ let
-> [...]
-> +            There are also some mount options available
-> +            as a third field; please refer to the
-> +            <link xlink:href="https://docs.docker.com/engine/reference/commandline/run/#add-host-device-to-container---device">
-> +            docker engine documentation</link> for details.
-> +          '';
-> +          example = literalExample ''
-> +            [
-> +              "/dev/dvb:/dev/dvb"
+> is this software still relevant or should we remove it?
 
-Good call (that's something that I've never used due to volumes doing the total opposite of that!), committed in 4e64f35
+I think we can remove it.
