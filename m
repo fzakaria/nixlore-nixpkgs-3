@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: CVE-2019-11708
-Date: Thu, 20 Jun 2019 19:30:59 +0000
-Message-ID: <63586.merged.1561059059@nixpkgs.nixlore.dev>
-In-Reply-To: <63586@nixpkgs.nixlore.dev>
-References: <63586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: use ssh-keysign from PATH
+Date: Thu, 20 Jun 2019 19:31:36 +0000
+Message-ID: <63585.c504153582@nixpkgs.nixlore.dev>
+In-Reply-To: <63585@nixpkgs.nixlore.dev>
+References: <63585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63586
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585#issuecomment-504153582
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c154646f5df5a825d3e7a8a2b4b1b9046650094a.
+@GrahamcOfBorg eval
