@@ -1,20 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Performance improvements
-Date: Tue, 18 Jun 2019 16:02:47 +0000
-Message-ID: <59756.c503201820@nixpkgs.nixlore.dev>
-In-Reply-To: <59756@nixpkgs.nixlore.dev>
-References: <59756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssh: 7.9p1 -> 8.1p1
+Date: Thu, 20 Jun 2019 04:12:24 +0000
+Message-ID: <59806.c503834359@nixpkgs.nixlore.dev>
+In-Reply-To: <59806@nixpkgs.nixlore.dev>
+References: <59806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59756#issuecomment-503201820
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59806#issuecomment-503834359
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc A question for you on the performance report:
-
-Is it comparing performance results against the previous commit or the master branch? For instance I am trying to figure out the difference between these two results:
-
-- https://github.com/NixOS/nixpkgs/pull/59756/checks?sha=a06b702afe77b961ef01e6c1664609991bbb6933
-- https://github.com/NixOS/nixpkgs/pull/59756/checks?sha=a1dcb889fb17726f15956f24c92b653d85f3ee0d
+Thanks for this! I will try to test this in the next few days.
+Can you also bump the debian GSSAPI patch? I don't use it myself but I know there are some folks who do. https://salsa.debian.org/ssh-team/openssh/raw/d7e7059a085282da470bd0a4b40b60f01c16806d/debian/patches/gssapi.patch should work.
