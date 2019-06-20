@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "duckfullstop" <duckfullstop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] docker-containers: More container options, and tweaks to launch logic
-Date: Thu, 20 Jun 2019 15:05:25 +0000
-Message-ID: <63241.rc295852732@nixpkgs.nixlore.dev>
-In-Reply-To: <63241.patch.4e64f359700e@nixpkgs.nixlore.dev>
-References: <63241@nixpkgs.nixlore.dev> <63241.patch.4e64f359700e@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2019 15:10:16 +0000
+Message-ID: <63241.rc295855239@nixpkgs.nixlore.dev>
+In-Reply-To: <63241.rc295852732@nixpkgs.nixlore.dev>
+References: <63241@nixpkgs.nixlore.dev> <63241.rc295852732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63241#discussion_r295852732
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63241#discussion_r295855239
+X-GitHub-Login: duckfullstop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            [
 > +              "/dev/dvb:/dev/dvb"
 
-nitpick: if you're mapping it to the same location, you don't have to mention the destination path. Might be nice to change this for completeness of documentation.
-
-```suggestion
-              "/dev/dvb"
-              "/dev/sdc:/dev/xvdc"
-```
+Good call (that's something that I've never used due to volumes doing the total opposite of that!), committed in 4e64f35
