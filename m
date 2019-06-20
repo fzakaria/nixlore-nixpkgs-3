@@ -1,15 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Archive fetched by fetchFromGitHub is unpacked regardless of hash check
-Date: Thu, 20 Jun 2019 13:40:21 +0000
-Message-ID: <63564.c504029993@nixpkgs.nixlore.dev>
-In-Reply-To: <63564@nixpkgs.nixlore.dev>
-References: <63564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.bit32: Tiny patch to fix a LuaJIT-incompatible declaration
+Date: Thu, 20 Jun 2019 13:52:57 +0000
+Message-ID: <63569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63564#issuecomment-504029993
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63569
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as "uses of `fetchFromGitHub` outside Nixpkgs" goes, perhaps a notice where applicable to let users know of such a change, and to replace the hash might suffice.
+###### Motivation for this change
+Makes it build cleanly against LuaJIT.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63569
+base-commit: ac28607a039eb8d04f756265d6ead55efea4c27f
