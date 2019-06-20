@@ -1,40 +1,59 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Nikola Knezevic" <nikola@knezevic.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] (backport) fswatch: Enable FSEvents API on Darwin
-Date: Thu, 20 Jun 2019 13:14:49 +0000
-Message-ID: <63567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fswatch: Enable FSEvents API on Darwin
+Date: Thu, 20 Jun 2019 13:14:50 +0000
+Message-ID: <63567.patch.04f800ebb69d@nixpkgs.nixlore.dev>
+In-Reply-To: <63567@nixpkgs.nixlore.dev>
+References: <63567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63567/commits/04f800ebb69d72f7ee4291715f8c441055a7100f
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This brings a fix from master.
-
 On Darwin we can benefit from FSEvents API (that fswatch supports) in order to
 have better monitoring of file system changes.
 
 (cherry picked from commit a0bbe1aa27f7a0d97813e87087baf16e069c8067)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/fswatch/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63567
-base-commit: 774d39092e71f29de5b99058cf769e156167c362
+diff --git a/pkgs/development/tools/misc/fswatch/default.nix b/pkgs/development/tools/misc/fswatch/default.nix
+index 0e4af1348902..73de8eb8cb61 100644
+--- a/pkgs/development/tools/misc/fswatch/default.nix
++++ b/pkgs/development/tools/misc/fswatch/default.nix
+@@ -6,6 +6,7 @@
+ , libtool
+ , makeWrapper
+ , texinfo
++, CoreServices
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -19,7 +20,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1d1fvm36qgh6a5j9v24wai61d297pvzxr14jngjlhh4i474ff21i";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+   buildInputs = [ gettext libtool makeWrapper texinfo ];
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 952e536b0e6b..2cf70d5da561 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8790,7 +8790,9 @@ in
+ 
+   fsatrace = callPackage ../development/tools/misc/fsatrace { };
+ 
+-  fswatch = callPackage ../development/tools/misc/fswatch { };
++  fswatch = callPackage ../development/tools/misc/fswatch {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
+ 
+   funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
+ 
