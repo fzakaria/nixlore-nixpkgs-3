@@ -1,64 +1,70 @@
 From: "BadDecisionsAlex" <alex.ameen.tx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.hiredis: init at 1.0.0
-Date: Thu, 20 Jun 2019 00:17:49 +0000
-Message-ID: <63545.patch.301df7db2d0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.aioredis: init at 1.2.0
+Date: Thu, 20 Jun 2019 00:17:50 +0000
+Message-ID: <63545.patch.b3bfcfc99529@nixpkgs.nixlore.dev>
 In-Reply-To: <63545@nixpkgs.nixlore.dev>
 References: <63545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545/commits/301df7db2d0eb91872996ef5be5fc1df13290123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545/commits/b3bfcfc9952939b40f5f19be97cde9316c75373b
 X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hiredis/default.nix        | 25 +++++++++++++++++++
+ .../python-modules/aioredis/default.nix       | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/hiredis/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioredis/default.nix
 
-diff --git a/pkgs/development/python-modules/hiredis/default.nix b/pkgs/development/python-modules/hiredis/default.nix
+diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
 new file mode 100644
-index 000000000000..cd0b567660a0
+index 000000000000..97b8a3ffa554
 --- /dev/null
-+++ b/pkgs/development/python-modules/hiredis/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/aioredis/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, fetchPypi
 +, buildPythonPackage
-+, python
++, hiredis, async-timeout
 +}:
 +buildPythonPackage rec {
 +
-+  pname = "hiredis";
-+  version = "1.0.0";
++  pname = "aioredis";
++  version = "1.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e97c953f08729900a5e740f1760305434d62db9f281ac351108d6c4b5bf51795";
++    sha256 = "84d62be729beb87118cf126c20b0e3f52d7a42bb7373dc5bcdd874f26f1f251a";
 +  };
-+  
-+  checkPhase = "${python.interpreter} test.py";
++
++  propagatedBuildInputs = [
++    hiredis
++    async-timeout
++  ];
++
++  # Tests rely on the presence of a redis server.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://github.com/redis/hiredis-py";
-+    license = licenses.bsdOriginal;
-+    description = "Python extension that wraps protocol parsing code in hiredis. It primarily speeds up parsing of multi bulk replies.";
++    homepage = "http://github.com/django/channels_redis";
++    license = licenses.mit;
++    description = "asyncio (PEP 3156) Redis client library.";
 +    maintainers = with maintainers; [ BadDecisionsAlex ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b693d5578cf3..66dff20c89ee 100644
+index 66dff20c89ee..767a0ac04303 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -482,6 +482,8 @@ in {
+@@ -177,6 +177,8 @@ in {
  
-   histbook = callPackage ../development/python-modules/histbook { };
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
  
-+  hiredis = callPackage ../development/python-modules/hiredis { };
++  aioredis = callPackage ../development/python-modules/aioredis { };
 +
-   hdmedians = callPackage ../development/python-modules/hdmedians { };
+   ansicolor = callPackage ../development/python-modules/ansicolor { };
  
-   holoviews = callPackage ../development/python-modules/holoviews { };
+   anytree = callPackage ../development/python-modules/anytree {
