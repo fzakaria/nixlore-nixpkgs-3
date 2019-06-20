@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xtrace: 1.3.1 -> 1.4.0
-Date: Thu, 20 Jun 2019 21:46:45 +0000
-Message-ID: <63592.c504211857@nixpkgs.nixlore.dev>
-In-Reply-To: <63592@nixpkgs.nixlore.dev>
-References: <63592@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2019 21:59:01 +0000
+Message-ID: <63592.rc296029951@nixpkgs.nixlore.dev>
+In-Reply-To: <63592.patch.9472a2ea4585@nixpkgs.nixlore.dev>
+References: <63592@nixpkgs.nixlore.dev> <63592.patch.9472a2ea4585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63592#issuecomment-504211857
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63592#discussion_r296029951
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> diff --git a/pkgs/tools/X11/xtrace/default.nix b/pkgs/tools/X11/xtrace/default.nix
+> @@ -1,28 +1,23 @@
+> [...]
+> +let version = "1.4.0";
+> +in stdenv.mkDerivation {
+>    name = "xtrace-${version}";
+> -  src = fetchgit {
+> -    url = "git://git.debian.org/xtrace/xtrace.git";
+> -    rev = "refs/tags/xtrace-1.3.1";
+> -    sha256 = "1g26hr6rl7bbb9cwqk606nbbapslq3wnsy8j28azrgi8hgfqhjfi";
+> +  src = fetchurl {
 
-https://discourse.nixos.org/t/nixpkgs-update-r-ryantm-logs/1464/28
+Please use `fetchFromGitLab` for downloading generated tarballs.
