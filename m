@@ -1,31 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sd-image-aarch64 shouldn't import profiles/installation-device.nix
-Date: Thu, 20 Jun 2019 15:35:01 +0000
-Message-ID: <63576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3lock-pixeled: 1.2.0 -> 1.2.1
+Date: Thu, 20 Jun 2019 16:02:25 +0000
+Message-ID: <63577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63576
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When downloading the aarch64 sdcard image, the `/etc/nixos/configuration.nix` provided there imports `nixos/modules/installer/cd-dvd/sd-image-aarch64.nix`, which imports `nixos/modules/profiles/installation-device.nix`, which (among others) enables the nixos manual on tty8, force-enables the documentation, disabes sudo and udisks, disables sshd on bootup and enables automatic login as root without password.
+###### Motivation for this change
 
-We probably want to provide a different configuration.nix in `/etc/nixos/configuration.nix` not importing installer-related things (or at least make it easy to disable them). 
+https://gitlab.com/Ma27/i3lock-pixeled/-/tags/1.2.1
 
-### Steps to reproduce
- - Download the aarch64 sdcard image
- - flash it to a raspberry pi3
- - edit /etc/nixos/configuration.nix (add `services.openssh.enable = true` for example)
- - call `nixos-rebuild switch`
- - wonder why it's not started
+###### Things done
 
-## Technical details
-`nixos-sd-image-19.09pre183392.83ba5afcc96-aarch64-linux.img`
-
-cc @NinjaTrappeur
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63576
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63577
+base-commit: fb6ecef1cc04b860650bdde391548bd4b6ac0fa1
