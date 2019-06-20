@@ -1,17 +1,28 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.13.0 -> 1.13.1
-Date: Thu, 20 Jun 2019 15:19:01 +0000
-Message-ID: <63260.c504067773@nixpkgs.nixlore.dev>
-In-Reply-To: <63260@nixpkgs.nixlore.dev>
-References: <63260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfcpu: init at 0.1.25
+Date: Thu, 20 Jun 2019 15:20:26 +0000
+Message-ID: <63552.rc295860206@nixpkgs.nixlore.dev>
+In-Reply-To: <63552.patch.60f11a668009@nixpkgs.nixlore.dev>
+References: <63552@nixpkgs.nixlore.dev> <63552.patch.60f11a668009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63260#issuecomment-504067773
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63552#discussion_r295860206
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this software still relevant or should we remove it?
+> diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    sha256 = "0vmmc7nnvpvsf92yi69rvqif1irkpya2shqyz49sa3s42jh1446b";
+> +  };
+> +
+> +  modSha256 = "0cz4gs88s9z2yv1gc9ap92vv2j93ab6kr25zjgl2r7z6clbl5fzp";
+> +
+> +  subPackages = [ "cmd/pdfcpu" ];
+> +
+> +  outputs = [ "out" ];
 
-I think we can remove it.
+```suggestion
+```
