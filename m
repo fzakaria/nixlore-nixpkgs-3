@@ -1,27 +1,19 @@
 From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
-Date: Thu, 20 Jun 2019 15:22:30 +0000
-Message-ID: <63532.rc295861181@nixpkgs.nixlore.dev>
-In-Reply-To: <63532.rc295775802@nixpkgs.nixlore.dev>
-References: <63532@nixpkgs.nixlore.dev> <63532.rc295775802@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2019 15:27:32 +0000
+Message-ID: <63532.c504071296@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#discussion_r295861181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504071296
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -323,12 +360,20 @@ stdenv.mkDerivation rec {
-> [...]
->      '';
->      in lib.optionalString stdenv.hostPlatform.isDarwin darwinPatches
->       + genericPatches;
->  
->    buildInputs = [
->      buildJdk
-> +    python3 # bazel build requires python3. However we still use python2 for most of the other tasks
-> +            # This will have to be refactored later.
+@Profpatsch I've pushed the repair of the `installCheck` and the python3 update. I'm currently running the `bazel.passthru.tests` I was unaware of.
 
-Switch to python3 done.
+Offline you suggested that I refactor the `installCheck` to move it to the `baze.passthru.tests`. I suggest to postpone this refactor, because I think that the important task is to get a working bazel back in nixpkgs.
+
+But I totally agree that later we may move all the tests in `bazel.passthru.tests`, set it as an always run / fixed output derivation. This will enable network access and allows us to get ride of most hacks.
