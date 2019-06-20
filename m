@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] firefox: 67.0.3 -> 67.0.4
-Date: Thu, 20 Jun 2019 19:25:09 +0000
-Message-ID: <63586.patch.5f69dc425c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] firefox-esr: 60.7.1esr -> 60.7.2esr
+Date: Thu, 20 Jun 2019 19:25:10 +0000
+Message-ID: <63586.patch.2e8da9d6ec3b@nixpkgs.nixlore.dev>
 In-Reply-To: <63586@nixpkgs.nixlore.dev>
 References: <63586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63586/commits/5f69dc425c58e041e2afb88e7d97ef61c3259a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63586/commits/2e8da9d6ec3b799aee168dad5669d21eb2bc1f19
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ CVE-2019-11708
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 7c3d8ffc0688..7e97f9e4006f 100644
+index 7e97f9e4006f..e2bb187b3313 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -17,10 +17,10 @@ rec {
+@@ -72,10 +72,10 @@ rec {
  
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "67.0.3";
-+    ffversion = "67.0.4";
+   firefox-esr-60 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "60.7.1esr";
++    ffversion = "60.7.2esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "218d699mpnb8h6h24l79ar9b2gg0scqj4xwbk7p45x2arhjbhn3wq4pkzq434gcn3a1ybfkqpyifnnpv787kj4mqbdfq3cminj7al67";
-+      sha512 = "3krwkc90m320a74vjyzlrxs4jc63cykbmpgisac9kv8m9n0bis5i1yf0dl9n14d9p4p541wvzhqygx7byj6mnvkhbk5b2l0nlvwias2";
+-      sha512 = "23l1sxg50w78zf93296szpyg5mksh18y3ihb4fgdw5qmpxvqsn0aiwwik903gf5fsgbjk0w0gynsy6xdbav862xjkq5j6gvyrr2hzjr";
++      sha512 = "0mw5dgrxd5vj6cngd9v3dy6hzdsg82s0cs9fabhrzrl1dy3pqdkccqqnj9r0hxwmcrdgca3s35i5lwwmlljagq6nyb5q6qv4fzv0n0j";
      };
  
      patches = [
