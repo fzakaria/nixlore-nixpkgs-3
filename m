@@ -1,37 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.10.4 -> 4.10.5
-Date: Thu, 20 Jun 2019 23:11:00 +0000
-Message-ID: <63594.patch.cd24ce1c0fab@nixpkgs.nixlore.dev>
-In-Reply-To: <63594@nixpkgs.nixlore.dev>
-References: <63594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxGTK31: 3.1.0 -> 3.1.2; use a real derivation
+Date: Thu, 20 Jun 2019 23:44:14 +0000
+Message-ID: <63595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63594/commits/cd24ce1c0fab8f2b7a6419e19690e85eee739b1d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63595
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security release fixing CVE-2019-12435 & CVE-2019-12436
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index dbda33a1f196..4a6ef57bba77 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -20,11 +20,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "samba-${version}";
--  version = "4.10.4";
-+  version = "4.10.5";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
--    sha256 = "0xhfbh42dihccc85ffx243lyhf3jnphhi6xfcsr3a6mhsm7w1p26";
-+    sha256 = "0xb3mz38hcayqxchk0ws9mxn10vswsn97jbxl4gcwi4cbrnjc43c";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+- Uses a real derivation for `wxGTK31`, instead of overriding `wxGTK30` because some configure options for both packages diverge, and the way `wxGTK31` is currently defined does not allow overriding it. Fixes https://github.com/NixOS/nixpkgs/issues/63579.
+
+- Update to version [3.1.2](https://www.wxwidgets.org/downloads/)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63595
+base-commit: e0a1c8f003e294cc096de3cd3a0bc52c28204d32
