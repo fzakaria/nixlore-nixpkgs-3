@@ -1,23 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sd-image-aarch64 shouldn't import profiles/installation-device.nix
-Date: Thu, 20 Jun 2019 19:37:26 +0000
-Message-ID: <63576.c504155240@nixpkgs.nixlore.dev>
-In-Reply-To: <63576@nixpkgs.nixlore.dev>
-References: <63576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] firefox: CVE-2019-11708
+Date: Thu, 20 Jun 2019 19:44:05 +0000
+Message-ID: <63588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63576#issuecomment-504155240
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63588
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea here is that a `nixos-rebuild switch` using that `/etc/nixos/configuration.nix` would be identical from the first generation, since it's expected that a system is installed in-place.
+###### Motivation for this change
 
-The end-user *should* `nixos-generate-config` as one would from the installation media.
+CVE-2019-11708
 
-Though, I guess that shipping *no configuration* might be better in that optic; would not make it likely that users consider that line as being needed for their system to work.
+Backport of #63586.
 
-Probably, also, the motd should better explain that `sshd` is already installed, merely disabled by default. That would be an improvement for the installer iso too.
+###### Things done
 
-Thoughts?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63588
+base-commit: b0eba669ed89c124c87e89d0f4ec51d912ba8227
