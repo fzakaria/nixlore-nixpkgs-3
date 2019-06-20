@@ -1,51 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdfcpu: init at 0.1.25
-Date: Thu, 20 Jun 2019 05:25:36 +0000
-Message-ID: <63552.patch.60f11a668009@nixpkgs.nixlore.dev>
-In-Reply-To: <63552@nixpkgs.nixlore.dev>
-References: <63552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
+Date: Thu, 20 Jun 2019 05:28:39 +0000
+Message-ID: <63553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63552/commits/60f11a668009bc234b31c35279a45e090b45c87a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pdfcpu/default.nix | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/applications/graphics/pdfcpu/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-new file mode 100644
-index 000000000000..f13e36ce99e7
---- /dev/null
-+++ b/pkgs/applications/graphics/pdfcpu/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "pdfcpu";
-+  version = "0.1.25";
-+
-+  src = fetchFromGitHub {
-+    owner = "hhrutter";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0vmmc7nnvpvsf92yi69rvqif1irkpya2shqyz49sa3s42jh1446b";
-+  };
-+
-+  modSha256 = "0cz4gs88s9z2yv1gc9ap92vv2j93ab6kr25zjgl2r7z6clbl5fzp";
-+
-+  subPackages = [ "cmd/pdfcpu" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A PDF processor written in Go";
-+    homepage = https://pdfcpu.io;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ doronbehar ];
-+    platforms = platforms.all;
-+  };
-+}
-+
+Using only `mkForce`/`mkOverride`, a module or configuration has no way
+of removing an attribute specified elsewhere; the best you could do is
+to replace that attribute with a null, empty set, or similar. This may
+result in undesired behavior, if a module implementation takes some
+action for every attribute in a set, for example.
+
+`mkOverrideUnset` is a function intended to be used like `mkOverride`: a
+`config.some.attribute.path = lib.mkOverrideUnset p` means that, if `p`
+is the winning priority among all definitions of `some.attribute.path`,
+then `some.attribute.path` will not exist at all in the final
+configuration values.
+
+`mkUnset` is a shorthand for `mkOverrideUnset 50`, analogous to
+`mkForce`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63553
+base-commit: c2c77e7824b5cde369e9bfb9db1f4f68a88f02aa
