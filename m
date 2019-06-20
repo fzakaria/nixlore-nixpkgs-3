@@ -1,17 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set taffybar version for now
-Date: Thu, 20 Jun 2019 09:10:24 +0000
-Message-ID: <63558.c503946123@nixpkgs.nixlore.dev>
-In-Reply-To: <63558@nixpkgs.nixlore.dev>
-References: <63558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 3.5.0 -> 3.5.1
+Date: Thu, 20 Jun 2019 09:25:41 +0000
+Message-ID: <63559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63558#issuecomment-503946123
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wasn't really sure how to test this since I think something needs to get executed to regenerate hackage-packages.
+###### Motivation for this change
 
-You'll have to run `hackage2nix` to re-generate that file. The script https://github.com/NixOS/cabal2nix/blob/master/update-nixpkgs.sh should get you started; that is the script I'm running via cron every night for the automatic updates in `haskell-updates`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63559
+base-commit: 10f2815230f48de580f7ff5616ce54a5109e155e
