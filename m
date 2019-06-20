@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] meson: enable auto_features by default
-Date: Thu, 20 Jun 2019 18:47:21 +0000
-Message-ID: <63493.c504139689@nixpkgs.nixlore.dev>
-In-Reply-To: <63493@nixpkgs.nixlore.dev>
-References: <63493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
+Date: Thu, 20 Jun 2019 18:50:04 +0000
+Message-ID: <63553.c504140545@nixpkgs.nixlore.dev>
+In-Reply-To: <63553@nixpkgs.nixlore.dev>
+References: <63553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63493#issuecomment-504139689
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553#issuecomment-504140545
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evaluation compared to one from a jobset building a commit this PR is based on: https://hydra.nixos.org/eval/1526405?compare=1525113
+Can't say anything about the implementation, but the API seems good to me :)
+
+Very much like to have this feature as well!
