@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysstat: 12.1.4 -> 12.1.5
-Date: Thu, 20 Jun 2019 00:41:21 +0000
-Message-ID: <63441.merged.1560991281@nixpkgs.nixlore.dev>
-In-Reply-To: <63441@nixpkgs.nixlore.dev>
-References: <63441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.docker: 3.7.2 -> 4.0.2
+Date: Thu, 20 Jun 2019 00:45:14 +0000
+Message-ID: <63480.c503797098@nixpkgs.nixlore.dev>
+In-Reply-To: <63480@nixpkgs.nixlore.dev>
+References: <63480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63441
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63480#issuecomment-503797098
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71b7116f12356338c42e000f8e2f2aa992787f50.
+Noticed it didnt build on python2, so I updated it.
