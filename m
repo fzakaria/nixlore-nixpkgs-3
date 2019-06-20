@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/prosody: update prosody tests
-Date: Thu, 20 Jun 2019 07:48:53 +0000
-Message-ID: <63150.r252138331@nixpkgs.nixlore.dev>
-In-Reply-To: <63150@nixpkgs.nixlore.dev>
-References: <63150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel 0.27.0
+Date: Thu, 20 Jun 2019 07:55:35 +0000
+Message-ID: <63451.c503919567@nixpkgs.nixlore.dev>
+In-Reply-To: <63451@nixpkgs.nixlore.dev>
+References: <63451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63150#pullrequestreview-252138331
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63451#issuecomment-503919567
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> bazel now uses python3 by default, and it didn’t build without adding python3 to the custom bash. I’m not sure this is the right thing to do.
 
-it tests more in-depth the xmpp prosody server.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Sounds fine.
