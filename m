@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -i openshift # no derivations - on non NixOS system (ubuntu 16.04 LTS)
-Date: Thu, 20 Jun 2019 16:42:38 +0000
-Message-ID: <60609.c504098675@nixpkgs.nixlore.dev>
-In-Reply-To: <60609@nixpkgs.nixlore.dev>
-References: <60609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Warn on deprecated /var/run in shell paths
+Date: Thu, 20 Jun 2019 19:35:58 +0000
+Message-ID: <60996.c504154846@nixpkgs.nixlore.dev>
+In-Reply-To: <60996@nixpkgs.nixlore.dev>
+References: <60996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60609#issuecomment-504098675
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60996#issuecomment-504154846
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I think it might be better to name the package just `openshift` as the upstream project is no longer called "Openshift Origin" but "OKD" now. So just naming it `openshift` might be less confusing.
+@layus for now you can post these in Discourse: https://discourse.nixos.org/
+
+but an "announcements" mailing list could definitely be useful.
