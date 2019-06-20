@@ -1,46 +1,44 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wxGTK31 cannot be overriden
-Date: Thu, 20 Jun 2019 16:36:10 +0000
-Message-ID: <63579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildBazelPackage: fix directory symlink handling, disable multithreaded fetching
+Date: Thu, 20 Jun 2019 16:38:29 +0000
+Message-ID: <63580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63579
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63580
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
 
-I am trying to package [codelite](https://codelite.org/)-13.0.0, which depends on wxWidgets 3.1 or later. I am putting the following in `/alt/nixpkgs/pkgs/top-level/all-packages.nix`:
+###### Motivation for this change
 
-``` nix
-  codelite = callPackage ../applications/editors/codelite {
-    wxGTK = wxGTK31.override { withGtk2 = false; withWebKit = true; };
-  };
-```
+The previous behaviour would work fine as long as `symlink` is a link to
+a file. If is a link to a directory though, the new `ln` wouldn't
+overwrite it but would create a new link *in that directory* (with the
+name of the link source).
 
-But it does not work:
+Instead, we can precompute the target location, then first remove the
+symlink and write the new one in its place.
 
-```
-$ nix-build --option sandbox true -K -A codelite
-error: anonymous function at /alt/nixpkgs/pkgs/development/libraries/wxwidgets/3.1/default.nix:1:1 called with unexpected argument 'withGtk2', at /alt/nixpkgs/lib/customisation.nix:69:12
-(use '--show-trace' to show detailed location information)
-```
+CC @uri-canva
 
-Currently [`wxGTK31`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/wxwidgets/3.1/default.nix#L7) is defined using `overrideAttribs`
+###### Things done
 
-cc @volth 
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.11, NixOS, 19.09pre183392.83ba5afcc96 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre183392.83ba5afcc96"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63579
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63580
+base-commit: fb6ecef1cc04b860650bdde391548bd4b6ac0fa1
