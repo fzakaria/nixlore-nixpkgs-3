@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-i18n-address: 2.3.4 -> 2.3.5
-Date: Thu, 20 Jun 2019 11:37:19 +0000
-Message-ID: <63363.r252237103@nixpkgs.nixlore.dev>
-In-Reply-To: <63363@nixpkgs.nixlore.dev>
-References: <63363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial vdr plugin xineliboutput-2.1.0
+Date: Thu, 20 Jun 2019 11:37:37 +0000
+Message-ID: <63113.merged.1561030657@nixpkgs.nixlore.dev>
+In-Reply-To: <63113@nixpkgs.nixlore.dev>
+References: <63113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63363#pullrequestreview-252237103
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63113
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good to me.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 02128a8bb505c424b50a55559a4095027be90937.
