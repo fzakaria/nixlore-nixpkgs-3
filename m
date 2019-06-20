@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocksdb: 5.11.3 -> 6.1.2
-Date: Wed, 19 Jun 2019 13:01:29 +0000
-Message-ID: <58834.merged.1560949289@nixpkgs.nixlore.dev>
-In-Reply-To: <58834@nixpkgs.nixlore.dev>
-References: <58834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rednotebook: 2.8 -> 2.10
+Date: Thu, 20 Jun 2019 21:48:59 +0000
+Message-ID: <58869.c504212481@nixpkgs.nixlore.dev>
+In-Reply-To: <58869@nixpkgs.nixlore.dev>
+References: <58869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58834
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58869#issuecomment-504212481
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b54b5f9ad88b5138e4e4ca4a49cbd2d89559e897.
+This is out of date https://github.com/jendrikseipp/rednotebook/releases/tag/v2.11.1.
+
+The issue at runtime can probably be fixed by disabling `strictDeps` https://github.com/NixOS/nixpkgs/issues/56943
