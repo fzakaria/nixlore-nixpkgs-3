@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imgaug: mark as broken
-Date: Thu, 20 Jun 2019 21:56:32 +0000
-Message-ID: <63548.c504214418@nixpkgs.nixlore.dev>
-In-Reply-To: <63548@nixpkgs.nixlore.dev>
-References: <63548@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 70: samba-4.10.4: 2 advisories
+Date: Thu, 20 Jun 2019 22:01:57 +0000
+Message-ID: <63306.c504215773@nixpkgs.nixlore.dev>
+In-Reply-To: <63306@nixpkgs.nixlore.dev>
+References: <63306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63548#issuecomment-504214418
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63306#issuecomment-504215773
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just removed the work i did, it didnt amount to much anyway.
+4.10.4 is not vulnerable to these.
