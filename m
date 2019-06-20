@@ -1,23 +1,19 @@
 From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Taffybar/Haskell GI packages broken
-Date: Thu, 20 Jun 2019 07:16:17 +0000
-Message-ID: <63500.c503907586@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2019 07:19:42 +0000
+Message-ID: <63500.c503908636@nixpkgs.nixlore.dev>
 In-Reply-To: <63500@nixpkgs.nixlore.dev>
 References: <63500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63500#issuecomment-503907586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63500#issuecomment-503908636
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes. The latest version is always included in Nixpkgs, and for non-Stackage packages that is also the default version.
+> I suppose we could add an `overrideScope` for `taffybar` specifically that contains those version in a local build scope. It's very unpleasant (and brittle) to maintain that kind of override, but it would probably work.
 
-> Yes, that seems like a good idea.
+I am also open to volunteer to help maintain this, though as I understand it all of the haskell stuff goes through you so I might not be able to actually do all that much.
 
-It's not clear to me from this comment whether it is possible/normal to use an old version of a package (not included in stackage) in nixpkgs because the first comment seems to indicate that the answer is no but the second seems to indicate the answer is yes. Can you clarify?
-
-In any case, I have opened https://github.com/commercialhaskell/stackage/pull/4630 to get taffybar in to stackage, but that will only work once stackage moves their the version of haskell-gi to 0.22.6 in lts which is likely to be a while, I think.
-
-That is obviously the long term fix, but I would like to resolve this before then because this breakage seems to be causing quite a bit of confusion.
+I am already maintaining the an overlay over the current nixpkgs that does work though, so you should be able to lift all the version numbers from there if we do go that route https://github.com/taffybar/taffybar/blob/b3ca25b0f6656f2da97c8701247519f9300a28c3/environment.nix#L17
