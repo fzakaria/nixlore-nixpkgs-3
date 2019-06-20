@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imgaug: mark as broken
-Date: Thu, 20 Jun 2019 14:41:44 +0000
-Message-ID: <63548.c504053206@nixpkgs.nixlore.dev>
-In-Reply-To: <63548@nixpkgs.nixlore.dev>
-References: <63548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 3.0.1 -> 3.2.1
+Date: Thu, 20 Jun 2019 15:00:31 +0000
+Message-ID: <63409.merged.1561042831@nixpkgs.nixlore.dev>
+In-Reply-To: <63409@nixpkgs.nixlore.dev>
+References: <63409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63548#issuecomment-504053206
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63409
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. But please not in the same commit because ppl cannot easily revert the patch then.
+Merged into master as b8c47693602b6c0544fc626f1c918784cfde0938.
