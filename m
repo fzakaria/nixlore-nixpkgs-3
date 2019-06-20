@@ -1,16 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bobot" <bobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Lua/luarocks packaging improvements
-Date: Thu, 20 Jun 2019 08:12:04 +0000
-Message-ID: <63108.c503925023@nixpkgs.nixlore.dev>
-In-Reply-To: <63108@nixpkgs.nixlore.dev>
-References: <63108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framac: 18 -> 19 and update why3
+Date: Thu, 20 Jun 2019 08:44:53 +0000
+Message-ID: <63494.c503937309@nixpkgs.nixlore.dev>
+In-Reply-To: <63494@nixpkgs.nixlore.dev>
+References: <63494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63108#issuecomment-503925023
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63494#issuecomment-503937309
+X-GitHub-Login: bobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found new error in Prosody
-`general error The version of LuaExpat on your system does not support stanza size limits, which may leave servers on untrusted networks (e.g. the internet) vulnerable to denial-of-service attacks. You should upgrade to LuaExpat 1.3.0 or higher as soon as possible. See https://prosody.im/doc/depends#luaexpat for more information.`
+I can give you an empty plugin, but I'm checking if we have a real plugin ready to be released for the new version of Frama-C. It could more interesting.
+
+Just a question: Is the path to external programs such as coq, coqide and why3 hard-coded in the compiled frama-c for nix? Should it be?
