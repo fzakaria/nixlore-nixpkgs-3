@@ -1,29 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darwin.adv_cmds.x86_64-darwin
-Date: Thu, 20 Jun 2019 00:22:03 +0000
-Message-ID: <63546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.merlin: 3.3.0 -> 3.3.1
+Date: Thu, 20 Jun 2019 00:22:41 +0000
+Message-ID: <63412.merged.1560990161@nixpkgs.nixlore.dev>
+In-Reply-To: <63412@nixpkgs.nixlore.dev>
+References: <63412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63546
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63412
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-This was broken recently:
-
-https://hydra.nixos.org/job/nixpkgs/trunk/darwin.adv_cmds.x86_64-darwin
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63546
+Merged into master as 0e1bd6ee703729dc87b70447aae11ea3c4b765ac.
