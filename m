@@ -1,29 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "bobot" <bobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbguard-nox: init at 0.7.4
-Date: Thu, 20 Jun 2019 11:52:20 +0000
-Message-ID: <63539.rc295769785@nixpkgs.nixlore.dev>
-In-Reply-To: <63539.patch.f2ea45461767@nixpkgs.nixlore.dev>
-References: <63539@nixpkgs.nixlore.dev> <63539.patch.f2ea45461767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framac: 18 -> 19 and update why3
+Date: Thu, 20 Jun 2019 11:57:07 +0000
+Message-ID: <63494.c503997037@nixpkgs.nixlore.dev>
+In-Reply-To: <63494@nixpkgs.nixlore.dev>
+References: <63494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63539#discussion_r295769785
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63494#issuecomment-503997037
+X-GitHub-Login: bobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
-> @@ -39,6 +39,16 @@ in {
-> [...]
->  
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.usbguard;
-> +        defaultText = "pkgs.usbguard";
-> +        description = ''
-> +          The usbguard package to use. If you do not need the Qt GUI, use
-> +          `pkgs.usbguard-nox` to save disk space.
-
-```suggestion
-          <literal>pkgs.usbguard-nox</literal> to save disk space.
-```
+We can hard-code their path in `why3 config` so that they are found even if they are not in the path.
