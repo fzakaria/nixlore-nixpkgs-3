@@ -1,25 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
-Date: Thu, 20 Jun 2019 12:12:35 +0000
-Message-ID: <63532.rc295776064@nixpkgs.nixlore.dev>
-In-Reply-To: <63532.patch.d086d4595214@nixpkgs.nixlore.dev>
-References: <63532@nixpkgs.nixlore.dev> <63532.patch.d086d4595214@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2019 12:12:39 +0000
+Message-ID: <63532.r252250870@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#discussion_r295776064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#pullrequestreview-252250870
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -375,6 +420,11 @@ stdenv.mkDerivation rec {
->  
->      wrapProgram "$out/bin/bazel" --add-flags --server_javabase="${runJdk}"
->  
-> +    # generates the system bazelrc
-> +    # warning: the name of the repository depends on the system, hence
-> +    # the reference to .name
-> +    echo "build --override_repository=${remote_java_tools.name}=${remote_java_tools}" > $out/bazelrc
-
-Where does the system bazelrc end up?
+Changes requested.
