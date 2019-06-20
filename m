@@ -1,34 +1,18 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.gcc8 fails to build on unstable
-Date: Thu, 20 Jun 2019 06:10:32 +0000
-Message-ID: <63293.c503889738@nixpkgs.nixlore.dev>
-In-Reply-To: <63293@nixpkgs.nixlore.dev>
-References: <63293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumeric: try fixing darwin build by upstream patch
+Date: Thu, 20 Jun 2019 06:13:26 +0000
+Message-ID: <63555.c503890410@nixpkgs.nixlore.dev>
+In-Reply-To: <63555@nixpkgs.nixlore.dev>
+References: <63555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63293#issuecomment-503889738
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63555#issuecomment-503890410
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer for the actual problem I can't "just use gcc8".
+@LnL7: it seems your borg machine has a bad combination of `--max-jobs` and the number of users.
+> error: all build users are currently in use; consider creating additional users and adding them to the 'nixbld' group
 
-Lets assume we have a package that requires gcc8 to build:
-```
-let
-  pkgs = import <nixpkgs> {
-    overlays = [
-      (self: super:
-      {
-      hello = super.hello.override {
-        stdenv = super.overrideCC super.stdenv super.gcc8;
-      };})
-    ];
-  };
-in pkgs.hello
-```
-Building this works as expected: `nix-build minimal.nix` completes without error.
-Changing the expression to return `pkgs.pkgsStatic.hello` breaks the build.
-
-My understanding is that we get this build chain: `gcc` -> `pkgsStatic.gcc` -> `pkgsStatic.gcc8` while we actually want `gcc` -> `gcc8` -> `pkgsStatic.gcc8`.
+In any case, testing stuff like this will be hard until the darwin part of Hydra.nixos.org works well again.  ATM it seems even unable to run a single build step (for days at least).
