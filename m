@@ -1,15 +1,27 @@
-From: "ktf" <ktf@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boost 1.70 cmake config broken
-Date: Thu, 20 Jun 2019 13:42:13 +0000
-Message-ID: <63104.c504030628@nixpkgs.nixlore.dev>
-In-Reply-To: <63104@nixpkgs.nixlore.dev>
-References: <63104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbguard-nox: init at 0.7.4
+Date: Thu, 20 Jun 2019 13:50:27 +0000
+Message-ID: <63539.rc295815145@nixpkgs.nixlore.dev>
+In-Reply-To: <63539.rc295769785@nixpkgs.nixlore.dev>
+References: <63539@nixpkgs.nixlore.dev> <63539.rc295769785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63104#issuecomment-504030628
-X-GitHub-Login: ktf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63539#discussion_r295815145
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen other packages with a similar issue (e.g. `fmt`). Any suggestion on how to work this around?
+> diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+> @@ -39,6 +39,16 @@ in {
+> [...]
+>  
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.usbguard;
+> +        defaultText = "pkgs.usbguard";
+> +        description = ''
+> +          The usbguard package to use. If you do not need the Qt GUI, use
+> +          `pkgs.usbguard-nox` to save disk space.
+
+Thanks! Fixed.
