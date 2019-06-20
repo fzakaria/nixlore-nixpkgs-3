@@ -1,29 +1,17 @@
 From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
-Date: Thu, 20 Jun 2019 13:37:43 +0000
-Message-ID: <63532.rc295809339@nixpkgs.nixlore.dev>
-In-Reply-To: <63532.rc295775802@nixpkgs.nixlore.dev>
-References: <63532@nixpkgs.nixlore.dev> <63532.rc295775802@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2019 13:38:24 +0000
+Message-ID: <63532.c504029278@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#discussion_r295809339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504029278
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -323,12 +360,20 @@ stdenv.mkDerivation rec {
-> [...]
->      '';
->      in lib.optionalString stdenv.hostPlatform.isDarwin darwinPatches
->       + genericPatches;
->  
->    buildInputs = [
->      buildJdk
-> +    python3 # bazel build requires python3. However we still use python2 for most of the other tasks
-> +            # This will have to be refactored later.
+> Ah, can you cherry pick the first commit of #63451?
 
-@Profpatsch but actually, bazel 0.27 deprecates the usage of an implicit python toolchain, so user must now explicitly set their python toolchain.
-
-I can switch to python3 if you want.
+I rather prefer fixing the test instead. I'll push that in a few minutes.
