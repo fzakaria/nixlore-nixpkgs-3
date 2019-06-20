@@ -1,33 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pdfcpu: init at 0.1.25
-Date: Thu, 20 Jun 2019 05:25:34 +0000
-Message-ID: <63552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add maintainer @doronbehar
+Date: Thu, 20 Jun 2019 05:25:35 +0000
+Message-ID: <63552.patch.f07813f02d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <63552@nixpkgs.nixlore.dev>
+References: <63552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63552/commits/f07813f02d9b435dac5146249f607c7e1eba1ae0
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` - non depend upon it.
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ pkgs/top-level/all-packages.nix | 1 +
+ 2 files changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63552
-base-commit: 3d86336dca69c414e9570fd77c2d845f36cd70e9
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 79c844ce7476..17c93a5a1125 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1353,6 +1353,11 @@
+     github = "domenkozar";
+     name = "Domen Kozar";
+   };
++  doronbehar = {
++    email = "me@doronbehar.com";
++    github = "doronbehar";
++    name = "Doron Behar";
++  };
+   dotlambda = {
+     email = "rschuetz17@gmail.com";
+     github = "dotlambda";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fca009a43387..d2018770f307 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19567,6 +19567,7 @@ in
+     inherit (gnome2) libgnomecanvas;
+   };
+ 
++  pdfcpu = callPackage ../applications/graphics/pdfcpu { };
+   pdftk = callPackage ../tools/typesetting/pdftk { };
+   pdfgrep  = callPackage ../tools/typesetting/pdfgrep { };
+ 
