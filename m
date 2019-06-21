@@ -1,34 +1,37 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zfs: Remove requestEncryptionCredentials assertion
-Date: Fri, 21 Jun 2019 01:36:11 +0000
-Message-ID: <63598.patch.852fe410fc11@nixpkgs.nixlore.dev>
-In-Reply-To: <63598@nixpkgs.nixlore.dev>
-References: <63598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openvpn: support setting IP forwarding
+Date: Fri, 21 Jun 2019 03:23:41 +0000
+Message-ID: <63599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63598/commits/852fe410fc11eb7f8ad36cd2eb048a08668d8035
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63599
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zfs >= 0.8 supporting encryption is now stable
----
- nixos/modules/tasks/filesystems/zfs.nix | 4 ----
- 1 file changed, 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 93bbd141284d..22578b012608 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -314,10 +314,6 @@ in
-           assertion = !cfgZfs.forceImportAll || cfgZfs.forceImportRoot;
-           message = "If you enable boot.zfs.forceImportAll, you must also enable boot.zfs.forceImportRoot";
-         }
--        {
--          assertion = cfgZfs.requestEncryptionCredentials -> cfgZfs.enableUnstable;
--          message = "This feature is only available for zfs unstable. Set the NixOS option boot.zfs.enableUnstable.";
--        }
-       ];
- 
-       virtualisation.lxd.zfsSupport = true;
+IP forwarding is needed for many of the OpenVPN use cases, so make it configurable through the openvpn module.
+
+Been using this for ages here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63599
+base-commit: fcf2d5745e80b3dd01a80084afceb1a44929ea6e
