@@ -1,23 +1,36 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev: change error message if RUN entry is not executable
-Date: Fri, 21 Jun 2019 16:05:57 +0000
-Message-ID: <63609.rc296299510@nixpkgs.nixlore.dev>
-In-Reply-To: <63609.rc296296746@nixpkgs.nixlore.dev>
-References: <63609@nixpkgs.nixlore.dev> <63609.rc296296746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2019.06.08 -> 2019.06.21
+Date: Fri, 21 Jun 2019 16:36:41 +0000
+Message-ID: <63624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63609#discussion_r296299510
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63624
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -85,7 +85,7 @@ let
->        for i in $import_progs $run_progs; do
->          if [[ ! -x $i ]]; then
->            echo "FAIL"
-> -          echo "$i is called in udev rules but not installed by udev"
-> +          echo "$i is called in udev rules but is not executable"
 
-I'll leave "is not executable" first, as that's what is being checked here.
+###### Motivation for this change
+
+Fixes yet another youtube issue.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63624
+base-commit: 5a21a5207423953f2cadf88332a603c1a9f01598
