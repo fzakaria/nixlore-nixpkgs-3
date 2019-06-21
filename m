@@ -1,31 +1,17 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] udev: be more verbose about the error
-Date: Fri, 21 Jun 2019 09:30:56 +0000
-Message-ID: <63609.patch.b40a38fe8a12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udev: change error message if RUN entry is not executable
+Date: Fri, 21 Jun 2019 09:32:09 +0000
+Message-ID: <63609.c504360728@nixpkgs.nixlore.dev>
 In-Reply-To: <63609@nixpkgs.nixlore.dev>
 References: <63609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63609/commits/b40a38fe8a1203d8a3eedc61ddda4be315171dd7
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63609#issuecomment-504360728
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/udev.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index b80f4491ceda..83ab93bd7cfc 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -85,7 +85,7 @@ let
-       for i in $import_progs $run_progs; do
-         if [[ ! -x $i ]]; then
-           echo "FAIL"
--          echo "$i is called in udev rules but is not executable"
-+          echo "$i is called in udev rules but is not executable or does not exist"
-           exit 1
-         fi
-       done
+https://discourse.nixos.org/t/udev-extrarules-with-external-script/3229/4
