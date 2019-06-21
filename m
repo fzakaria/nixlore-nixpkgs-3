@@ -1,22 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: fix darwin build
-Date: Fri, 21 Jun 2019 22:54:34 +0000
-Message-ID: <63627.rc296415844@nixpkgs.nixlore.dev>
-In-Reply-To: <63627.patch.2962730b88aa@nixpkgs.nixlore.dev>
-References: <63627@nixpkgs.nixlore.dev> <63627.patch.2962730b88aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gstreamer: re-enable auto_features
+Date: Fri, 21 Jun 2019 23:07:37 +0000
+Message-ID: <63637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63627#discussion_r296415844
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63637
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
-> @@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
->    outputs = [ "out" "dev" ];
->  
->    nativeBuildInputs = [ autoreconfHook flex perl pkgconfig libintl bison2 glib ];
-> +  buildInputs = stdenv.lib.optional stdenv.isDarwin libunwind;
+###### Things done
 
-Is this intentional, or just a result of confusion of `gst_all_1.gstreamer` with `gstreamer`?
+/cc @jtojnar
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63637
+base-commit: 9983820e9302d0899c6ce6224d2afa4e0854ca28
