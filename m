@@ -1,47 +1,74 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] Add buildAzureMgmtPythonPackage function
-Date: Fri, 21 Jun 2019 11:38:19 +0000
-Message-ID: <63612.patch.a48f20b770be@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] pythonPackages.azure-mgmt-compute: 4.4.0 -> 5.0.0
+Date: Fri, 21 Jun 2019 11:38:20 +0000
+Message-ID: <63612.patch.aa877dd14a44@nixpkgs.nixlore.dev>
 In-Reply-To: <63612@nixpkgs.nixlore.dev>
 References: <63612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/a48f20b770befdc1a52f3cdc8dceb65b54fed2cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/aa877dd14a441465d81731854572c08fcfd8ca73
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .../azure-mgmt-compute/default.nix            | 32 ++++++++-----------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3b62273844d3..a464af680a48 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -251,6 +251,24 @@ in {
-     in
-       attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
+diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+index 3df307242cf4..ceef26cc5317 100644
+--- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+@@ -1,37 +1,33 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, python
+-, azure-mgmt-common
+-, isPy3k
++{ lib, buildAzureMgmtPythonPackage, fetchPypi, isPy3k, python
++, azure-common
++, azure-mgmt-nspkg
++, msrest
++, msrestazure
+ }:
  
-+  buildAzureMgmtPythonPackage =
-+    let
-+      # remove python2 vs python3 namespace workarounds
-+      # use GNU+BSD safe sed replacement
-+      postPatch = ''
-+        sed '/azure-namespace-package/d' setup.cfg > setup.cfg
-+        rm -f azure_bdist_wheel.py
-+      '';
-+      postInstall = (if isPy3k then ''
-+        rm -f "$out/${python.sitePackages}"/azure{,/mgmt}/__init__.py
-+      '' else ''
-+        echo "__path__ = __import__('pkgutil').extend_path(__path__, __name__)" \
-+            | tee "$out/${python.sitePackages}"/azure/__init__.py \
-+             > "$out/${python.sitePackages}"/azure/mgmt/__init__.py
-+      '');
-+    in
-+      attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
-+
-   azure = callPackage ../development/python-modules/azure { };
+-buildPythonPackage rec {
+-  version = "5.0.0";
++buildAzureMgmtPythonPackage rec {
++  version = "6.0.0";
+   pname = "azure-mgmt-compute";
  
-   azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "1zdypc8f825n60341ai2482rwgsc7l8dpr691j8hqz571l80y85w";
++    sha256 = "1j9zxvpi33y40cq1hlhkc89qwsvbjh9307w903rbdmi2nxr92gk0";
+   };
+ 
+-  postInstall = if isPy3k then "" else ''
+-    echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
+-    echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/mgmt/__init__.py
+-  '';
+-
+   propagatedBuildInputs = [
+-    azure-mgmt-common
+-  ];
++    azure-common
++    msrest
++    msrestazure
++  ] ++ lib.optional (!isPy3k) azure-mgmt-nspkg;
+ 
+   # has no tests
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Compute Management Client Library";
+-    homepage = https://github.com/Azure/azure-sdk-for-python/tree/master/azure-mgmt-compute;
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/master/sdk/compute/azure-mgmt-compute";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ olcai mwilsoninsight ];
++    maintainers = with maintainers; [ olcai mwilsoninsight jonringer ];
+   };
+ }
