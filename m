@@ -1,50 +1,31 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/bluetooth: don't install obex tools by default
-Date: Fri, 21 Jun 2019 09:26:29 +0000
-Message-ID: <63607.patch.1598f3d257f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/plasma5: install obex tools when bluetooth is enabled
+Date: Fri, 21 Jun 2019 09:26:30 +0000
+Message-ID: <63607.patch.40d4c3c93e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <63607@nixpkgs.nixlore.dev>
 References: <63607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63607/commits/1598f3d257f1101fcb32f08923dd8706616086b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63607/commits/40d4c3c93e2a02efa79c00e9efbdf94d9e11cc38
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2003.xml    | 7 +++++++
- nixos/modules/services/hardware/bluetooth.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 2a5064c71b0f..b13aa1ba3dc2 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -199,6 +199,13 @@
-       This has led to drastically reduced closed sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The packages <literal>openobex</literal> and <literal>obexftp</literal>
-+     are no loger installed when enabling bluetooth via
-+     <option>hardware.bluetooth.enable</option>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index da8bdcb78c43..56015874723c 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -169,7 +169,7 @@ in
+         ++ lib.optional (cfg.phononBackend == "vlc") libsForQt5.phonon-backend-vlc
  
-diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
-index 7b13beea1ca9..11d67418a31e 100644
---- a/nixos/modules/services/hardware/bluetooth.nix
-+++ b/nixos/modules/services/hardware/bluetooth.nix
-@@ -72,7 +72,7 @@ in {
-       };
-     };
- 
--    environment.systemPackages = [ bluez-bluetooth pkgs.openobex pkgs.obexftp ];
-+    environment.systemPackages = [ bluez-bluetooth ];
- 
-     environment.etc = singleton {
-       source = pkgs.writeText "main.conf" (generators.toINI { } cfg.config + optionalString (cfg.extraConfig != null) cfg.extraConfig);
+         # Optional hardware support features
+-        ++ lib.optionals config.hardware.bluetooth.enable [ bluedevil bluez-qt ]
++        ++ lib.optionals config.hardware.bluetooth.enable [ bluedevil bluez-qt openobex obexftp ]
+         ++ lib.optional config.networking.networkmanager.enable plasma-nm
+         ++ lib.optional config.hardware.pulseaudio.enable plasma-pa
+         ++ lib.optional config.powerManagement.enable powerdevil
