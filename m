@@ -1,27 +1,27 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] pythonPackages.azure-mgmt-resource: 2.1.0 -> 2.2.0
-Date: Fri, 21 Jun 2019 11:38:22 +0000
-Message-ID: <63612.patch.a410df433862@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] pythonPackages.azure-mgmt-storage: 3.1.1 -> 4.0.0
+Date: Fri, 21 Jun 2019 11:38:23 +0000
+Message-ID: <63612.patch.0e80a36a910f@nixpkgs.nixlore.dev>
 In-Reply-To: <63612@nixpkgs.nixlore.dev>
 References: <63612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/a410df4338625e793b0efa7ab5a6847abc74ed7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/0e80a36a910f5ab3e966209993beaf58a86352e3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-resource/default.nix           | 36 +++++++++----------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ .../azure-mgmt-storage/default.nix            | 31 +++++++++----------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-resource/default.nix b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-index 3689f85f2250..487c12ae4878 100644
---- a/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-@@ -1,36 +1,34 @@
--{ pkgs
+diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
+index 0f4c6b101e04..e8fba0da5cc3 100644
+--- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
+@@ -1,35 +1,34 @@
+-{ lib
 -, buildPythonPackage
 -, fetchPypi
 -, python
@@ -34,18 +34,17 @@ index 3689f85f2250..487c12ae4878 100644
 +, msrestazure
  }:
  
--
 -buildPythonPackage rec {
--  version = "2.1.0";
+-  version = "3.3.0";
 +buildAzureMgmtPythonPackage rec {
-+  version = "2.2.0";
-   pname = "azure-mgmt-resource";
++  version = "4.0.0";
+   pname = "azure-mgmt-storage";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "aef8573066026db04ed3e7c5e727904e42f6462b6421c2e8a3646e4c4f8128be";
-+    sha256 = "173pxgly95dwblp4nj4l70zb0gasibgcjmcynxwa5282plynhgdw";
+-    sha256 = "1kffay8hr8h3hf78wb1kisvffpwxsxy6lixbgh9dbv0p781sgyh6";
++    sha256 = "1kxd30s2axn3g4qx3v7q3d5l744a29xlfk3q06ra0rqm1p6prvgv";
    };
  
 -  postInstall = if isPy3k then "" else ''
@@ -63,12 +62,10 @@ index 3689f85f2250..487c12ae4878 100644
    # has no tests
    doCheck = false;
  
--  meta = with pkgs.lib; {
--    description = "Microsoft Azure SDK for Python";
--    homepage = https://docs.microsoft.com/en-us/python/api/overview/azure/resources?view=azure-python;
-+  meta = with lib; {
-+    description = "Microsoft Azure Resource Management Client Library";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/master/sdk/resources/azure-mgmt-resource";
+   meta = with lib; {
+     description = "This is the Microsoft Azure Storage Management Client Library";
+-    homepage = https://docs.microsoft.com/en-us/python/api/overview/azure/storage?view=azure-python;
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/master/sdk/storage/azure-mgmt-storage";
      license = licenses.mit;
 -    maintainers = with maintainers; [ olcai mwilsoninsight ];
 +    maintainers = with maintainers; [ olcai mwilsoninsight jonringer ];
