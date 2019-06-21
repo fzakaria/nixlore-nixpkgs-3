@@ -1,46 +1,67 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] Add python azure convience function
-Date: Fri, 21 Jun 2019 11:38:13 +0000
-Message-ID: <63612.patch.5c83e61240b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] python3Packages.azure-common: fix namespace
+Date: Fri, 21 Jun 2019 11:38:14 +0000
+Message-ID: <63612.patch.ceed696c0735@nixpkgs.nixlore.dev>
 In-Reply-To: <63612@nixpkgs.nixlore.dev>
 References: <63612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/5c83e61240b1e1a7987966b90da80f9058b3e351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/ceed696c073567490c789dcc42787bd7c95551f6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../python-modules/azure-common/default.nix   | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68718fe9f6bc..3b62273844d3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -234,6 +234,23 @@ in {
-     withPython = true;
-   });
+diff --git a/pkgs/development/python-modules/azure-common/default.nix b/pkgs/development/python-modules/azure-common/default.nix
+index 3b25ce6bcfbd..4113e224b249 100644
+--- a/pkgs/development/python-modules/azure-common/default.nix
++++ b/pkgs/development/python-modules/azure-common/default.nix
+@@ -1,13 +1,13 @@
+-{ pkgs
+-, buildPythonPackage
++{ buildAzurePythonPackage
+ , fetchPypi
+-, azure-nspkg
++, lib
++, isPy3k
+ , isPyPy
+ , python
+-, isPy3k
++, azure-nspkg
+ }:
  
-+  buildAzurePythonPackage =
-+    let
-+      # remove python2 vs python3 namespace workarounds
-+      # use GNU+BSD safe sed replacement
-+      postPatch = ''
-+        sed '/azure-namespace-package/d' setup.cfg > setup.cfg
-+        rm -f azure_bdist_wheel.py
-+      '';
-+      postInstall = (if isPy3k then ''
-+        rm -f "$out/${python.sitePackages}"/azure/__init__.py
-+      '' else ''
-+        echo "__path__ = __import__('pkgutil').extend_path(__path__, __name__)" \
-+             > "$out/${python.sitePackages}"/azure/__init__.py
-+      '');
-+    in
-+      attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
-+
-   azure = callPackage ../development/python-modules/azure { };
+-buildPythonPackage rec {
++buildAzurePythonPackage rec {
+   version = "1.1.21";
+   pname = "azure-common";
+   disabled = isPyPy;
+@@ -18,20 +18,15 @@ buildPythonPackage rec {
+     sha256 = "25d696d2affbf5fe9b13aebe66271fce545e673e7e1eeaaec2d73599ba639d63";
+   };
  
-   azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
+-  propagatedBuildInputs = [
+-    azure-nspkg
+-  ];
++  propagatedBuildInputs = lib.optionals (!isPy3k) [ azure-nspkg ];
+ 
+-  postInstall = if isPy3k then "" else ''
+-    echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
+-  '';
+ 
+-  doCheck = false;
++  checkPhase = "python -c 'import azure.common; print(azure.common.__version__)'";
+ 
+-  meta = with pkgs.lib; {
++  meta = with lib; {
+     description = "This is the Microsoft Azure common code";
+-    homepage = https://github.com/Azure/azure-sdk-for-python/tree/master/azure-common;
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/master/sdk/core/azure-common";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ olcai mwilsoninsight ];
++    maintainers = with maintainers; [ olcai mwilsoninsight jonringer ];
+   };
+ }
