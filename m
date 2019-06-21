@@ -1,15 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/acme: switch to lego and support DNS challenge
-Date: Fri, 21 Jun 2019 12:37:29 +0000
-Message-ID: <63613.c504410276@nixpkgs.nixlore.dev>
-In-Reply-To: <63613@nixpkgs.nixlore.dev>
-References: <63613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-fresh: 6.2.3.2 -> 6.2.4.2
+Date: Fri, 21 Jun 2019 12:43:29 +0000
+Message-ID: <63614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63613#issuecomment-504410276
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63614
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @abbradar @fpletz  @globin
+###### Motivation for this change
+
+###### Things done
+
+Tested on top of NixOS cd5da0d166d9b5c02d2be70a60a88dc167286798.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63614
+base-commit: b6be4a44d89b562aedbf7b9aaeefa130922035e2
