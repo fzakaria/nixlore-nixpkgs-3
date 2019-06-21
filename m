@@ -1,31 +1,37 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add NodeJS v10 to nixos-small channel
-Date: Fri, 21 Jun 2019 08:59:17 +0000
-Message-ID: <63605.patch.2084c45da46e@nixpkgs.nixlore.dev>
-In-Reply-To: <63605@nixpkgs.nixlore.dev>
-References: <63605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] elixir_1_9: init at 1.9.0
+Date: Fri, 21 Jun 2019 09:11:52 +0000
+Message-ID: <63606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63605/commits/2084c45da46e7bd49bed98ae03a030565697ee0b
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v10 is the LTS but it is a breaking change to make it the default on 18.03 so it would be good to add it as build.
----
- nixos/release-small.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index 4bfb9a423f7d..ff47f9c6c808 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -71,6 +71,7 @@ in rec {
-       mysql
-       nginx
-       nodejs
-+      nodejs-10_x
-       openssh
-       php
-       postgresql
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I just prepared this PR.
+The use of `C.UTF-8` instead of `glibcLocales - en_US.UTF-8` needs to be tested if it doesn't have any side affects on Elixir.
+Should only be merged when Elixir `v1.9.0` is released, as I removed the then deprecated `v1.4`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63606
+base-commit: d3157cbede7a1cc11a864ac8597b46765498ee9e
