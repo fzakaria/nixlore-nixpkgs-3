@@ -1,36 +1,31 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] udev: change error message if RUN entry is not executable
-Date: Fri, 21 Jun 2019 09:30:54 +0000
-Message-ID: <63609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] udev: change error message if RUN entry is not executable
+Date: Fri, 21 Jun 2019 09:30:55 +0000
+Message-ID: <63609.patch.f8cf9de7cead@nixpkgs.nixlore.dev>
+In-Reply-To: <63609@nixpkgs.nixlore.dev>
+References: <63609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63609/commits/f8cf9de7cead42a28dd1ed0c60726c01febf9f88
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current error message leads to confusion as seen for example here (https://discourse.nixos.org/t/udev-extrarules-with-external-script/3229).
-As the check explicitely checks if the entry is executable, it should be reflected in the error message.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/udev.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63609
-base-commit: d3157cbede7a1cc11a864ac8597b46765498ee9e
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index cb2f1e6621ae..b80f4491ceda 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -85,7 +85,7 @@ let
+       for i in $import_progs $run_progs; do
+         if [[ ! -x $i ]]; then
+           echo "FAIL"
+-          echo "$i is called in udev rules but not installed by udev"
++          echo "$i is called in udev rules but is not executable"
+           exit 1
+         fi
+       done
