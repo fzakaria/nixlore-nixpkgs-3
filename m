@@ -1,61 +1,67 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] buildBazelPackage: add flags for build and fetch
-Date: Fri, 21 Jun 2019 12:56:05 +0000
-Message-ID: <63616.patch.843c54d44253@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python.pkgs.tensorflow: fix optimization flags
+Date: Fri, 21 Jun 2019 12:56:06 +0000
+Message-ID: <63616.patch.0c3db9a5e613@nixpkgs.nixlore.dev>
 In-Reply-To: <63616@nixpkgs.nixlore.dev>
 References: <63616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63616/commits/843c54d44253394655f6f16fa176f85add5f86e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63616/commits/0c3db9a5e61382c945b07b5344ecace0f2a871d7
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They sometimes take separate flags.
+Now need to be passed in the configure phase.
 ---
- pkgs/build-support/build-bazel-package/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/tensorflow/default.nix        | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-index 4e19b244f3cb..69427cc9acbc 100644
---- a/pkgs/build-support/build-bazel-package/default.nix
-+++ b/pkgs/build-support/build-bazel-package/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, bazel, cacert }:
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index d2d8d50fda46..e6616c7b02d3 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -219,7 +219,12 @@ let
+       sed -i '/tensorboard >=/d' tensorflow/tools/pip_package/setup.py
+     '';
  
--args@{ name, bazelFlags ? [], bazelTarget, buildAttrs, fetchAttrs, ... }:
-+args@{ name, bazelFlags ? [], bazelBuildFlags ? [], bazelFetchFlags ? [], bazelTarget, buildAttrs, fetchAttrs, ... }:
+-    preConfigure = ''
++    preConfigure = let
++      opt_flags = []
++        ++ lib.optionals sse42Support ["-msse4.2"]
++        ++ lib.optionals avx2Support ["-mavx2"]
++        ++ lib.optionals fmaSupport ["-mfma"];
++    in ''
+       patchShebangs configure
  
- let
-   fArgs = removeAttrs args [ "buildAttrs" "fetchAttrs" ];
-@@ -8,11 +8,11 @@ let
-   fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "sha256" ];
+       # dummy ldconfig
+@@ -229,6 +234,7 @@ let
+       export PATH="$PWD/dummy-ldconfig:$PATH"
  
- in stdenv.mkDerivation (fBuildAttrs // {
--  inherit name bazelFlags bazelTarget;
-+  inherit name bazelFlags bazelBuildFlags bazelFetchFlags bazelTarget;
+       export PYTHON_LIB_PATH="$NIX_BUILD_TOP/site-packages"
++      export CC_OPT_FLAGS="${lib.concatStringsSep " " opt_flags}"
+       mkdir -p "$PYTHON_LIB_PATH"
+     '';
  
-   deps = stdenv.mkDerivation (fFetchAttrs // {
-     name = "${name}-deps";
--    inherit bazelFlags bazelTarget;
-+    inherit bazelFlags bazelBuildFlags bazelFetchFlags bazelTarget;
+@@ -247,9 +253,10 @@ let
+     bazelFlags = [
+       # temporary fixes to make the build work with bazel 0.27
+       "--incompatible_no_support_tools_in_action_inputs=false"
+-    ] ++ lib.optional sse42Support "--copt=-msse4.2"
+-      ++ lib.optional avx2Support "--copt=-mavx2"
+-      ++ lib.optional fmaSupport "--copt=-mfma";
++    ];
++    bazelBuildFlags = [
++      "--config=opt" # optimize using the flags set in the configure phase
++    ];
  
-     nativeBuildInputs = fFetchAttrs.nativeBuildInputs or [] ++ [ bazel ];
+     bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
  
-@@ -45,6 +45,7 @@ in stdenv.mkDerivation (fBuildAttrs // {
-         fetch \
-         --loading_phase_threads=1 \
-         $bazelFlags \
-+        $bazelFetchFlags \
-         $bazelTarget
- 
-       runHook postBuild
-@@ -117,6 +118,7 @@ in stdenv.mkDerivation (fBuildAttrs // {
-       build \
-       -j $NIX_BUILD_CORES \
-       $bazelFlags \
-+      $bazelBuildFlags \
-       $bazelTarget
- 
-     runHook postBuild
+@@ -261,6 +268,7 @@ let
+       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
+       sha256 = if cudaSupport then
+         "0gmwwcld8hm1nfxmx2w2gqxjxq5b5ln7vbxn0x63x9yy7avs3dkp"
++        "0000000000000000000000000000000000000000000000000000"
+       else
+         "1d67h0n461cyfimzlsj6bv9p95iv9jhglr0izdc6y0n6w09z8pw0";
+     };
