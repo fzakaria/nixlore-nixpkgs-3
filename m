@@ -1,32 +1,32 @@
-From: =?utf-8?q?Chris_W=C3=B6gi?= <789@c-w.li>
+From: "cw" <cw@polycular.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Delete Elixir v1.4.nix
-Date: Fri, 21 Jun 2019 09:11:55 +0000
-Message-ID: <63606.patch.85bfec90aab2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] elixir_1_9: 1.9.0-rc.0 -> 1.9.0
+Date: Fri, 21 Jun 2019 09:11:56 +0000
+Message-ID: <63606.patch.056ba630ddf8@nixpkgs.nixlore.dev>
 In-Reply-To: <63606@nixpkgs.nixlore.dev>
 References: <63606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606/commits/85bfec90aab268d28b698a10715b40103f0c9add
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606/commits/056ba630ddf8a0005c9342baded9499906e0de21
 X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/elixir/1.4.nix | 7 -------
- 1 file changed, 7 deletions(-)
- delete mode 100644 pkgs/development/interpreters/elixir/1.4.nix
+ pkgs/development/interpreters/elixir/1.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/elixir/1.4.nix b/pkgs/development/interpreters/elixir/1.4.nix
-deleted file mode 100644
-index 9ddd9062acd9..000000000000
---- a/pkgs/development/interpreters/elixir/1.4.nix
-+++ /dev/null
-@@ -1,7 +0,0 @@
--{ mkDerivation }:
--
--mkDerivation rec {
--  version = "1.4.5";
--  sha256 = "18ivcxmh5bak13k3rjy7jjzin57rgb2nffhwnqb2wl7bpi8mrarw";
--  minimumOTPVersion = "18";
--}
+diff --git a/pkgs/development/interpreters/elixir/1.9.nix b/pkgs/development/interpreters/elixir/1.9.nix
+index 728b7b123196..622f2343c6e1 100644
+--- a/pkgs/development/interpreters/elixir/1.9.nix
++++ b/pkgs/development/interpreters/elixir/1.9.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation }:
+ 
+ mkDerivation rec {
+-  version = "1.9.0-rc.0";
+-  sha256 = "0pid607xbgqghljz2mcgqbjxkxsyq16c60kvnmkq680wk8g5ni72";
++  version = "1.9.0";
++  sha256 = "0yfqh07wjgm10v6acn5pw8l8jndjly5kpzgw4harlj81wcaymlsw";
+   minimumOTPVersion = "20";
+ }
