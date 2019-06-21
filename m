@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dejavu-fonts failing to build when cross-compiling
-Date: Fri, 21 Jun 2019 13:55:42 +0000
-Message-ID: <61212.closed.1561125342@nixpkgs.nixlore.dev>
-In-Reply-To: <61212@nixpkgs.nixlore.dev>
-References: <61212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] graalvm: rc15->19.0.0
+Date: Fri, 21 Jun 2019 18:12:31 +0000
+Message-ID: <61475.r252963310@nixpkgs.nixlore.dev>
+In-Reply-To: <61475@nixpkgs.nixlore.dev>
+References: <61475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61212
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61475#pullrequestreview-252963310
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
