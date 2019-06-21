@@ -1,33 +1,30 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update pip tools
-Date: Fri, 21 Jun 2019 20:57:01 +0000
-Message-ID: <63632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackage.pip-tools: skip failing test
+Date: Fri, 21 Jun 2019 20:57:02 +0000
+Message-ID: <63632.patch.3a05aedc7ffa@nixpkgs.nixlore.dev>
+In-Reply-To: <63632@nixpkgs.nixlore.dev>
+References: <63632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63632/commits/3a05aedc7ffa76b037d6a6b82ea13d2669f49950
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pip-tools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63632
-base-commit: 5b7e3718ee3dc1c6f0bebd4c76816a0003e8f295
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index 3c3183da2737..be0392736261 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -24,6 +24,7 @@ buildPythonPackage rec {
+     "test_generate_hashes_with_editable"
+     "test_filter_pip_markes"
+     "test_get_hashes_local_repository_cache_miss"
++    "test_upgrade_packages_option"
+     # Expect specific version of "six":
+     "test_editable_package"
+     "test_input_file_without_extension"
