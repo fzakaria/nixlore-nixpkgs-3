@@ -1,23 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "clayrat" <clayrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev: change error message if RUN entry is not executable
-Date: Fri, 21 Jun 2019 15:57:57 +0000
-Message-ID: <63609.rc296296746@nixpkgs.nixlore.dev>
-In-Reply-To: <63609.patch.b40a38fe8a12@nixpkgs.nixlore.dev>
-References: <63609@nixpkgs.nixlore.dev> <63609.patch.b40a38fe8a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idrisPackages.tparsec: 2018-12-21 -> 2019-06-18
+Date: Fri, 21 Jun 2019 15:58:59 +0000
+Message-ID: <63623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63609#discussion_r296296746
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63623
+X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -85,7 +85,7 @@ let
->        for i in $import_progs $run_progs; do
->          if [[ ! -x $i ]]; then
->            echo "FAIL"
-> -          echo "$i is called in udev rules but not installed by udev"
-> +          echo "$i is called in udev rules but is not executable"
+###### Motivation for this change
 
-I think it could be either so something like ```is called in udev rules but does not exist or is not executable```
+update idrisPackages.tparsec to latest rev
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63623
+base-commit: 5a21a5207423953f2cadf88332a603c1a9f01598
