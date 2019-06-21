@@ -1,48 +1,47 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] pythonPackages.azure-mgmt-nspkg: update metadata
-Date: Fri, 21 Jun 2019 11:38:18 +0000
-Message-ID: <63612.patch.e1dc6cdc734f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] Add buildAzureMgmtPythonPackage function
+Date: Fri, 21 Jun 2019 11:38:19 +0000
+Message-ID: <63612.patch.a48f20b770be@nixpkgs.nixlore.dev>
 In-Reply-To: <63612@nixpkgs.nixlore.dev>
 References: <63612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/e1dc6cdc734fbee1b67d2ca675c8e27a4d7a668d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/a48f20b770befdc1a52f3cdc8dceb65b54fed2cd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-nspkg/default.nix       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-nspkg/default.nix b/pkgs/development/python-modules/azure-mgmt-nspkg/default.nix
-index 8adb60e99aae..f05144e6afb3 100644
---- a/pkgs/development/python-modules/azure-mgmt-nspkg/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-nspkg/default.nix
-@@ -1,6 +1,6 @@
--{ pkgs
--, buildPythonPackage
-+{ buildPythonPackage
- , fetchPypi
-+, lib
- , azure-nspkg
- , python
- , isPy3k
-@@ -18,12 +18,13 @@ buildPythonPackage rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3b62273844d3..a464af680a48 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -251,6 +251,24 @@ in {
+     in
+       attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
  
-   propagatedBuildInputs = [ azure-nspkg ];
++  buildAzureMgmtPythonPackage =
++    let
++      # remove python2 vs python3 namespace workarounds
++      # use GNU+BSD safe sed replacement
++      postPatch = ''
++        sed '/azure-namespace-package/d' setup.cfg > setup.cfg
++        rm -f azure_bdist_wheel.py
++      '';
++      postInstall = (if isPy3k then ''
++        rm -f "$out/${python.sitePackages}"/azure{,/mgmt}/__init__.py
++      '' else ''
++        echo "__path__ = __import__('pkgutil').extend_path(__path__, __name__)" \
++            | tee "$out/${python.sitePackages}"/azure/__init__.py \
++             > "$out/${python.sitePackages}"/azure/mgmt/__init__.py
++      '');
++    in
++      attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
++
+   azure = callPackage ../development/python-modules/azure { };
  
-+  # no tests
-   doCheck = false;
- 
--  meta = with pkgs.lib; {
-+  meta = with lib; {
-     description = "Microsoft Azure SDK for Python";
--    homepage = https://github.com/Azure/azure-sdk-for-python;
-+    homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = licenses.mit;
--    maintainers = with maintainers; [ olcai mwilsoninsight ];
-+    maintainers = with maintainers; [ olcai jonringer mwilsoninsight ];
-   };
- }
+   azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
