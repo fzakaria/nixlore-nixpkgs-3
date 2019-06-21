@@ -1,15 +1,17 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
-Date: Fri, 21 Jun 2019 16:03:55 +0000
-Message-ID: <63532.c504479930@nixpkgs.nixlore.dev>
-In-Reply-To: <63532@nixpkgs.nixlore.dev>
-References: <63532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.1.35 -> 0.1.38
+Date: Fri, 21 Jun 2019 16:52:49 +0000
+Message-ID: <63526.c504495224@nixpkgs.nixlore.dev>
+In-Reply-To: <63526@nixpkgs.nixlore.dev>
+References: <63526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504479930
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63526#issuecomment-504495224
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel.tests
+@marsam I think that this PR gets stuck.
+Could you review this PR?
+Thank you!!
