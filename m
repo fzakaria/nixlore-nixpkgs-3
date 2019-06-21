@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: re-enable auto_features
-Date: Fri, 21 Jun 2019 23:17:48 +0000
-Message-ID: <63637.c504601422@nixpkgs.nixlore.dev>
-In-Reply-To: <63637@nixpkgs.nixlore.dev>
-References: <63637@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: intel/compute-runtime
+Date: Fri, 21 Jun 2019 23:40:04 +0000
+Message-ID: <63568.c504604590@nixpkgs.nixlore.dev>
+In-Reply-To: <63568@nixpkgs.nixlore.dev>
+References: <63568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63637#issuecomment-504601422
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63568#issuecomment-504604590
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that needed though?
+I've been working on this for a couple of weeks now. I'll land a WIP soon but it's not building yet
