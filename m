@@ -1,202 +1,73 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] Refactor pythonPackages.buildAzure*PythonPackage
-Date: Fri, 21 Jun 2019 11:38:27 +0000
-Message-ID: <63612.patch.f632221c6d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] pythonPackages.azure-cosmosdb-nspkg: init at 2.0.2
+Date: Fri, 21 Jun 2019 11:38:28 +0000
+Message-ID: <63612.patch.4a241a4ad9d5@nixpkgs.nixlore.dev>
 In-Reply-To: <63612@nixpkgs.nixlore.dev>
 References: <63612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/f632221c6d8257113f5fdc8f8aa35accfb8d8cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/4a241a4ad9d56f978127be4b478931d56b5aca83
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 121 ++++++++++++++---------------
- 1 file changed, 60 insertions(+), 61 deletions(-)
+ .../azure-cosmosdb-nspkg/default.nix          | 19 +++++++------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 7 insertions(+), 14 deletions(-)
 
+diff --git a/pkgs/development/python-modules/azure-cosmosdb-nspkg/default.nix b/pkgs/development/python-modules/azure-cosmosdb-nspkg/default.nix
+index fef2614e1aed..e90109499a95 100644
+--- a/pkgs/development/python-modules/azure-cosmosdb-nspkg/default.nix
++++ b/pkgs/development/python-modules/azure-cosmosdb-nspkg/default.nix
+@@ -1,29 +1,24 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
++{ lib, buildAzureCosmosdbPythonPackage, fetchPypi
+ , azure-nspkg
+ }:
+ 
+-buildPythonPackage rec {
+-  pname = "azure-cosmosdb-nspkg";
++buildAzureCosmosdbPythonPackage rec {
+   version = "2.0.2";
++  pname = "azure-cosmosdb-nspkg";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "acf691e692818d9a65c653c7a3485eb8e35c0bdc496bba652e5ea3905ba09cd8";
++    sha256 = "1n4wl1dr18sy5rjvlss9vh5mrqxqbr4a7iskqrjrm3c1jbk93xmc";
+   };
+ 
+-  propagatedBuildInputs = [
+-    azure-nspkg
+-  ];
++  propagatedBuildInputs = [ azure-nspkg ];
+ 
+-  # has no tests
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure CosmosDB namespace package";
+-    homepage = https://github.com/Azure/azure-cosmos-table-python/tree/master/azure-cosmosdb-nspkg;
++    homepage = "https://github.com/Azure/azure-sdk-for-python";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mwilsoninsight ];
++    maintainers = with maintainers; [ mwilsoninsight jonringer ];
+   };
+ }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1aad719433f5..5413b92bb517 100644
+index 5413b92bb517..2f13ea811850 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -234,49 +234,44 @@ in {
-     withPython = true;
-   });
- 
--  buildAzurePythonPackage =
-+  buildAzureNamespacePythonPackage =
-     let
--      # remove python2 vs python3 namespace workarounds
--      # use GNU+BSD safe sed replacement
--      postPatch = ''
--        sed '/azure-namespace-package/d' setup.cfg > setup.cfg
--        rm -f azure_bdist_wheel.py
--      '';
--      postInstall = (if isPy3k then ''
--        rm -f "$out/${python.sitePackages}"/azure/__init__.py
--      '' else ''
--        echo "__path__ = __import__('pkgutil').extend_path(__path__, __name__)" \
--             > "$out/${python.sitePackages}"/azure/__init__.py
--      '');
-+      # namespaceDirs [ "azure" "cli" "mgmt" ] -> [ "azure" "azure/cli" "azure/cli/mgmt"]
-+      # would be cleaner if we had lib.foldl1
-+      namespaceDirs = namespaces: (pkgs.lib.foldl (accum: namespace:
-+      ( let next = if accum.fst == "" then namespace else accum.fst + "/" + namespace;
-+        in { fst = next; snd = accum.snd ++ [ next ]; })
-+      ) { fst = ""; snd = []; } namespaces).snd;
-     in
--      attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
--
--  buildAzureMgmtPythonPackage =
--    let
--      # remove python2 vs python3 namespace workarounds
--      # use GNU+BSD safe sed replacement
--      postPatch = ''
--        sed '/azure-namespace-package/d' setup.cfg > setup.cfg
--        rm -f azure_bdist_wheel.py
--      '';
--      postInstall = (if isPy3k then ''
--        rm -f "$out/${python.sitePackages}"/azure{,/mgmt}/__init__.py
--      '' else ''
--        echo "__path__ = __import__('pkgutil').extend_path(__path__, __name__)" \
--            | tee "$out/${python.sitePackages}"/azure/__init__.py \
--             > "$out/${python.sitePackages}"/azure/mgmt/__init__.py
--      '');
--    in
--      attrs: buildPythonPackage (attrs // { inherit postPatch postInstall; });
--
--  azure = callPackage ../development/python-modules/azure { };
--
--  azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
-+      namespaces: attrs: buildPythonPackage (attrs // {
-+        # GNU+BSD sed friendly inplace command
-+        postPatch = ''
-+          sed '/namespace-package/d' setup.cfg > setup.cfg
-+          rm -f azure_bdist_wheel.py
-+        '';
-+      postInstall =
-+        if isPy3k then pkgs.lib.concatMapStrings
-+          (namespace: ''rm -f "$out/${python.sitePackages}/${namespace}/__init__.py"'')
-+          (namespaceDirs namespaces)
-+        else pkgs.lib.concatMapStrings
-+          (namespace: ''
-+            echo "__path__ = __import__('pkgutil').extend_path(__path__, __name__)" \
-+              > "$out/${python.sitePackages}/${namespace}/__init__.py"; '')
-+          (namespaceDirs namespaces);
-+      });
-+
-+  buildAzurePythonPackage         = self.buildAzureNamespacePythonPackage [ "azure" ];
-+
-+  buildAzureCosmosdbPythonPackage = self.buildAzureNamespacePythonPackage [ "azure" "cosmosdb" ];
-+
-+  buildAzureMgmtPythonPackage     = self.buildAzureNamespacePythonPackage [ "azure" "mgmt" ];
- 
-   azure-applicationinsights = callPackage ../development/python-modules/azure-applicationinsights { };
- 
-   azure-batch = callPackage ../development/python-modules/azure-batch { };
- 
-+  azure = callPackage ../development/python-modules/azure { };
-+
-   azure-cli-core = callPackage ../development/python-modules/azure-cli-core { };
- 
-   azure-cli-telemetry = callPackage ../development/python-modules/azure-cli-telemetry { };
-@@ -299,27 +294,7 @@ in {
- 
-   azure-loganalytics = callPackage ../development/python-modules/azure-loganalytics { };
- 
--  azure-servicebus = callPackage ../development/python-modules/azure-servicebus { };
--
--  azure-servicefabric = callPackage ../development/python-modules/azure-servicefabric { };
--
--  azure-servicemanagement-legacy = callPackage ../development/python-modules/azure-servicemanagement-legacy { };
--
--  azure-storage-nspkg = callPackage ../development/python-modules/azure-storage-nspkg { };
--
--  azure-storage-common = callPackage ../development/python-modules/azure-storage-common { };
--
--  azure-storage = callPackage ../development/python-modules/azure-storage { };
--
--  azure-storage-blob = callPackage ../development/python-modules/azure-storage-blob { };
--
--  azure-storage-file = callPackage ../development/python-modules/azure-storage-file { };
--
--  azure-storage-queue = callPackage ../development/python-modules/azure-storage-queue { };
--
--  azure-mgmt-nspkg = callPackage ../development/python-modules/azure-mgmt-nspkg { };
--
--  azure-mgmt-common = callPackage ../development/python-modules/azure-mgmt-common { };
-+  azure-mgmt-advisor = callPackage ../development/python-modules/azure-mgmt-advisor { };
+@@ -296,8 +296,6 @@ in {
  
    azure-mgmt-advisor = callPackage ../development/python-modules/azure-mgmt-advisor { };
  
-@@ -327,10 +302,10 @@ in {
+-  azure-mgmt-advisor = callPackage ../development/python-modules/azure-mgmt-advisor { };
+-
+   azure-mgmt-applicationinsights = callPackage ../development/python-modules/azure-mgmt-applicationinsights { };
  
    azure-mgmt-authorization = callPackage ../development/python-modules/azure-mgmt-authorization { };
- 
--  azure-mgmt-batch = callPackage ../development/python-modules/azure-mgmt-batch { };
--
-   azure-mgmt-batchai = callPackage ../development/python-modules/azure-mgmt-batchai { };
- 
-+  azure-mgmt-batch = callPackage ../development/python-modules/azure-mgmt-batch { };
-+
-   azure-mgmt-billing = callPackage ../development/python-modules/azure-mgmt-billing { };
- 
-   azure-mgmt-cdn = callPackage ../development/python-modules/azure-mgmt-cdn { };
-@@ -339,6 +314,8 @@ in {
- 
-   azure-mgmt-commerce = callPackage ../development/python-modules/azure-mgmt-commerce { };
- 
-+  azure-mgmt-common = callPackage ../development/python-modules/azure-mgmt-common { };
-+
-   azure-mgmt-compute = callPackage ../development/python-modules/azure-mgmt-compute { };
- 
-   azure-mgmt-consumption = callPackage ../development/python-modules/azure-mgmt-consumption { };
-@@ -403,16 +380,18 @@ in {
- 
-   azure-mgmt-notificationhubs = callPackage ../development/python-modules/azure-mgmt-notificationhubs { };
- 
-+  azure-mgmt-nspkg = callPackage ../development/python-modules/azure-mgmt-nspkg { };
-+
-   azure-mgmt-policyinsights = callPackage ../development/python-modules/azure-mgmt-policyinsights { };
- 
-   azure-mgmt-powerbiembedded = callPackage ../development/python-modules/azure-mgmt-powerbiembedded { };
- 
-   azure-mgmt-rdbms = callPackage ../development/python-modules/azure-mgmt-rdbms { };
- 
--  azure-mgmt-recoveryservices = callPackage ../development/python-modules/azure-mgmt-recoveryservices { };
--
-   azure-mgmt-recoveryservicesbackup = callPackage ../development/python-modules/azure-mgmt-recoveryservicesbackup { };
- 
-+  azure-mgmt-recoveryservices = callPackage ../development/python-modules/azure-mgmt-recoveryservices { };
-+
-   azure-mgmt-redis = callPackage ../development/python-modules/azure-mgmt-redis { };
- 
-   azure-mgmt-relay = callPackage ../development/python-modules/azure-mgmt-relay { };
-@@ -441,6 +420,26 @@ in {
- 
-   azure-mgmt-web = callPackage ../development/python-modules/azure-mgmt-web { };
- 
-+  azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
-+
-+  azure-servicebus = callPackage ../development/python-modules/azure-servicebus { };
-+
-+  azure-servicefabric = callPackage ../development/python-modules/azure-servicefabric { };
-+
-+  azure-servicemanagement-legacy = callPackage ../development/python-modules/azure-servicemanagement-legacy { };
-+
-+  azure-storage-blob = callPackage ../development/python-modules/azure-storage-blob { };
-+
-+  azure-storage = callPackage ../development/python-modules/azure-storage { };
-+
-+  azure-storage-common = callPackage ../development/python-modules/azure-storage-common { };
-+
-+  azure-storage-file = callPackage ../development/python-modules/azure-storage-file { };
-+
-+  azure-storage-nspkg = callPackage ../development/python-modules/azure-storage-nspkg { };
-+
-+  azure-storage-queue = callPackage ../development/python-modules/azure-storage-queue { };
-+
-   backports_csv = callPackage ../development/python-modules/backports_csv {};
- 
-   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
