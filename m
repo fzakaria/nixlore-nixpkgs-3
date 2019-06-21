@@ -1,63 +1,53 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] pythonPackages.azure-eventgrid: init at 1.3.0
-Date: Fri, 21 Jun 2019 11:38:33 +0000
-Message-ID: <63612.patch.07e8a6aa75f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] pythonPackages.azure-graphrbac: init at 0.61.1
+Date: Fri, 21 Jun 2019 11:38:34 +0000
+Message-ID: <63612.patch.6d255608136c@nixpkgs.nixlore.dev>
 In-Reply-To: <63612@nixpkgs.nixlore.dev>
 References: <63612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/07e8a6aa75f319048393a099020fd9f8fd7066e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63612/commits/6d255608136c9830f8104dae3c020465a9da62ce
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-eventgrid/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../python-modules/azure-graphrbac/default.nix     | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
-index 79449c328b0d..31ec8c4020c1 100644
---- a/pkgs/development/python-modules/azure-eventgrid/default.nix
-+++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
-@@ -1,25 +1,23 @@
+diff --git a/pkgs/development/python-modules/azure-graphrbac/default.nix b/pkgs/development/python-modules/azure-graphrbac/default.nix
+index c47c10f1418d..8cc52503546d 100644
+--- a/pkgs/development/python-modules/azure-graphrbac/default.nix
++++ b/pkgs/development/python-modules/azure-graphrbac/default.nix
+@@ -1,19 +1,17 @@
 -{ lib
 -, buildPythonPackage
 -, fetchPypi
--, msrest
 +{ lib, buildAzurePythonPackage, fetchPypi
- , azure-common
-+, msrest
++, azure-common
+ , msrest
  , msrestazure
+-, azure-common
  }:
  
 -buildPythonPackage rec {
+-  version = "0.61.0";
 +buildAzurePythonPackage rec {
-+  version = "1.3.0";
-   pname = "azure-eventgrid";
--  version = "1.2.0";
++  version = "0.61.1";
+   pname = "azure-graphrbac";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "7ebbe1c4266ba176aa4969d9755c08f10b89848ad50fb0bfd16fa82e29234f95";
-+    sha256 = "0vn8d1hq1ln9d5k0bssahwrxgipdljvg35cgrrlyrbjrxbv4nb68";
+-    sha256 = "4ab27db29d730e4d35f420466500f8ee60a26a8151dbd121a6c353ccd9d4ee55";
++    sha256 = "1qmjhpqw0sgy406ij5xyzkffisjah9m1pfz9x54v66bwrbi8msak";
    };
  
    propagatedBuildInputs = [
-+    azure-common
-     msrest
-     msrestazure
--    azure-common
-   ];
- 
-   # has no tests
-@@ -27,8 +25,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "A fully-managed intelligent event routing service that allows for uniform event consumption using a publish-subscribe model";
--    homepage = https://docs.microsoft.com/en-us/python/api/overview/azure/event-grid?view=azure-python;
-+    homepage = "https://docs.microsoft.com/en-us/python/api/overview/azure/event-grid";
+@@ -29,6 +27,6 @@ buildPythonPackage rec {
+     description = "This is the Microsoft Azure Graph RBAC Client Library";
+     homepage = https://github.com/Azure/azure-sdk-for-python/tree/master/azure-graphrbac;
      license = licenses.mit;
 -    maintainers = with maintainers; [ mwilsoninsight ];
 +    maintainers = with maintainers; [ mwilsoninsight jonringer ];
