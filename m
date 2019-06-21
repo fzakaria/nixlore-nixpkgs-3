@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cassandra-driver: 3.17.1 -> 3.18.0
-Date: Fri, 21 Jun 2019 21:34:24 +0000
-Message-ID: <63350.r253041464@nixpkgs.nixlore.dev>
-In-Reply-To: <63350@nixpkgs.nixlore.dev>
-References: <63350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyo3-pack: 0.5.0 -> 0.6.1
+Date: Fri, 21 Jun 2019 22:43:57 +0000
+Message-ID: <63321.r253058184@nixpkgs.nixlore.dev>
+In-Reply-To: <63321@nixpkgs.nixlore.dev>
+References: <63321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63350#pullrequestreview-253041464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63321#pullrequestreview-253058184
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-nix-review passed
+`nix-review pr 63321` passed
 diff LGTM
 
 ```
-$ nix-shell -p nix-review --run "nix-review pr 63350"
-...
-[4 built, 2 copied (24.4 MiB), 5.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/63350
-2 package were build:
-python27Packages.cassandra-driver python37Packages.cassandra-driver
+$ nix-review pr 63321
+....
+[4 built, 9 copied (302.3 MiB), 99.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/63321
+1 package were build:
+pyo3-pack
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
