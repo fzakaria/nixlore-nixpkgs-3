@@ -1,16 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: 10.3.15 -> 10.3.17
-Date: Fri, 21 Jun 2019 19:21:16 +0000
-Message-ID: <63355.c504543797@nixpkgs.nixlore.dev>
-In-Reply-To: <63355@nixpkgs.nixlore.dev>
-References: <63355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Erlang/OTP 22
+Date: Fri, 21 Jun 2019 19:35:03 +0000
+Message-ID: <63296.c504547945@nixpkgs.nixlore.dev>
+In-Reply-To: <63296@nixpkgs.nixlore.dev>
+References: <63296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355#issuecomment-504543797
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63296#issuecomment-504547945
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mariadb.client mariadb.server
-@GrahamcOfBorg test mysql mysqlBackup
+@GrahamcOfBorg build beam.packages.erlangR22.erlang beam.packages.erlangR22.elixir
