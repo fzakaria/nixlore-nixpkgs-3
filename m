@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gstreamer: fix darwin build
-Date: Fri, 21 Jun 2019 22:25:43 +0000
-Message-ID: <63627.rc296411356@nixpkgs.nixlore.dev>
-In-Reply-To: <63627.patch.2962730b88aa@nixpkgs.nixlore.dev>
-References: <63627@nixpkgs.nixlore.dev> <63627.patch.2962730b88aa@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2019 22:26:58 +0000
+Message-ID: <63627.rc296411545@nixpkgs.nixlore.dev>
+In-Reply-To: <63627.rc296411356@nixpkgs.nixlore.dev>
+References: <63627@nixpkgs.nixlore.dev> <63627.rc296411356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63627#discussion_r296411356
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63627#discussion_r296411545
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    "-Dauto_features=enabled"
 > +    # "-Dauto_features=enabled"
 
-Could you disable just the feature you do not want on darwin?
+I'm not sure how, but my changes are all darwin only.
