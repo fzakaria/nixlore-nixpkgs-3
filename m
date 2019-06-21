@@ -1,16 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.11.1->1.12.1
-Date: Fri, 21 Jun 2019 08:13:19 +0000
-Message-ID: <63562.c504335845@nixpkgs.nixlore.dev>
-In-Reply-To: <63562@nixpkgs.nixlore.dev>
-References: <63562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport "cargo-graph: init at 0.2.0-d895af1" to 19.03
+Date: Fri, 21 Jun 2019 08:41:13 +0000
+Message-ID: <63556.merged.1561106473@nixpkgs.nixlore.dev>
+In-Reply-To: <63556@nixpkgs.nixlore.dev>
+References: <63556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63562#issuecomment-504335845
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63556
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review pr 63562` passed
-diff LGTM :+1:
+Merged into release-19.03 as 303729afa024a8bbf2b72ff9ee17cf7acf8cdbb3.
