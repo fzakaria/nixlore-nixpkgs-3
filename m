@@ -1,46 +1,174 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?b?TWlsYW4gUMOkc3NsZXIgKHdvcmsp?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] nixos/acme: switch to lego and support DNS challenge
-Date: Fri, 21 Jun 2019 11:56:49 +0000
-Message-ID: <63613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: switch to lego and support DNS challenge
+Date: Fri, 21 Jun 2019 11:56:50 +0000
+Message-ID: <63613.patch.5ea566dbddc8@nixpkgs.nixlore.dev>
+In-Reply-To: <63613@nixpkgs.nixlore.dev>
+References: <63613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63613/commits/5ea566dbddc8533ee391a8dabd5054088e388f4c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We use Let's Encrypt with DNS-based ACME challenges at work, so I needed this. I have seen multiple other people request DNS challenge support (#34941, #35168).
-
-- I have not tested if HTTP challenge still works with this at all
-- Todo: Is anything else needed to support wildcard certificates?
-- Todo: Documentation on how to use DNS challenge
-
-The following changes would be breaking:
-
-- As far as I could see, lego requires an email address to create an account
-- I could not see any possibility to specify different webroots when requesting one certificate for multiple domains
-- The plugin system that was used with simp_le is not supported. Some common files are generated in the post run script.
-- The remaining validity before renewal is now specified in days instead of minutes
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/acme.nix | 79 ++++++++++++++++++++-------------
+ 1 file changed, 48 insertions(+), 31 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63613
-base-commit: b6be4a44d89b562aedbf7b9aaeefa130922035e2
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 092704c6fc3f..cf900605b827 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -27,8 +27,7 @@ let
+       };
+ 
+       email = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
++        type = types.str;
+         description = "Contact email address for the CA to be able to reach you.";
+       };
+ 
+@@ -66,20 +65,6 @@ let
+         '';
+       };
+ 
+-      plugins = mkOption {
+-        type = types.listOf (types.enum [
+-          "cert.der" "cert.pem" "chain.pem" "external.sh"
+-          "fullchain.pem" "full.pem" "key.der" "key.pem" "account_key.json"
+-        ]);
+-        default = [ "fullchain.pem" "full.pem" "key.pem" "account_key.json" ];
+-        description = ''
+-          Plugins to enable. With default settings simp_le will
+-          store public certificate bundle in <filename>fullchain.pem</filename>,
+-          private key in <filename>key.pem</filename> and those two previous
+-          files combined in <filename>full.pem</filename> in its state directory.
+-        '';
+-      };
+-
+       activationDelay = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -115,13 +100,28 @@ let
+           own server roots if needed.
+         '';
+       };
++
++      dnsProvider = mkOption {
++        type = types.nullOr types.str;
++        example = "route53";
++        default = null;
++        description = "DNS Challenge provider";
++      };
++
++      credentialsFile = mkOption {
++        type = types.str;
++        description = ''
++          File containing DNS provider credentials passed as environment variables.
++          See https://go-acme.github.io/lego/dns/ for more information.
++        '';
++        example = "/var/src/secrets/example.org-route53-api-token";
++      };
+     };
+   };
+ 
+ in
+ 
+ {
+-
+   ###### interface
+ 
+   options = {
+@@ -136,8 +136,8 @@ in
+ 
+       validMin = mkOption {
+         type = types.int;
+-        default = 30 * 24 * 3600;
+-        description = "Minimum remaining validity before renewal in seconds.";
++        default = 30;
++        description = "Minimum remaining validity before renewal in days.";
+       };
+ 
+       renewInterval = mkOption {
+@@ -212,11 +212,14 @@ in
+                 cpath = lpath + optionalString (data.activationDelay != null) ".staging";
+                 lpath = "${cfg.directory}/${cert}";
+                 rights = if data.allowKeysForGroup then "750" else "700";
+-                cmdline = [ "-v" "-d" data.domain "--default_root" data.webroot "--valid_min" cfg.validMin ]
+-                          ++ optionals (data.email != null) [ "--email" data.email ]
+-                          ++ concatMap (p: [ "-f" p ]) data.plugins
+-                          ++ concatLists (mapAttrsToList (name: root: [ "-d" (if root == null then name else "${name}:${root}")]) data.extraDomains)
+-                          ++ optionals (!cfg.production) ["--server" "https://acme-staging.api.letsencrypt.org/directory"];
++                renewHook = pkgs.writeScript "lego-renew-hook" ''
++                  touch /tmp/success
++                '';
++                globalOpts = optionals (!cfg.production) ["--server" "https://acme-staging-v02.api.letsencrypt.org/directory"]
++                          ++ concatLists (mapAttrsToList (name: root: [ "--domains" name ]) data.extraDomains)
++                          ++ [ "--domains" data.domain "--email" data.email "--accept-tos" ]
++                          ++ (if data.dnsProvider != null then [ "--dns" data.dnsProvider ] else [ "--http.webroot" data.webroot ]);
++                renewOpts = [ "renew" "--renew-hook" renewHook "--days" (toString cfg.validMin) ];
+                 acmeService = {
+                   description = "Renew ACME Certificate for ${cert}";
+                   after = [ "network.target" "network-online.target" ];
+@@ -228,8 +231,9 @@ in
+                     User = data.user;
+                     Group = data.group;
+                     PrivateTmp = true;
++                    EnvironmentFile = data.credentialsFile;
+                   };
+-                  path = with pkgs; [ simp_le systemd ];
++                  path = with pkgs; [ lego systemd ];
+                   preStart = ''
+                     mkdir -p '${cfg.directory}'
+                     chown 'root:root' '${cfg.directory}'
+@@ -239,22 +243,34 @@ in
+                     fi
+                     chmod ${rights} '${cpath}'
+                     chown -R '${data.user}:${data.group}' '${cpath}'
+-                    mkdir -p '${data.webroot}/.well-known/acme-challenge'
+-                    chown -R '${data.user}:${data.group}' '${data.webroot}/.well-known/acme-challenge'
++                    ${optionalString (data.dnsProvider != null) ''
++                      mkdir -p '${data.webroot}/.well-known/acme-challenge'
++                      chown -R '${data.user}:${data.group}' '${data.webroot}/.well-known/acme-challenge'
++                    ''}
+                   '';
+                   script = ''
+                     cd '${cpath}'
+                     set +e
+-                    simp_le ${escapeShellArgs cmdline}
++                    lego ${escapeShellArgs (globalOpts ++ renewOpts)}
+                     EXITCODE=$?
+                     set -e
+-                    echo "$EXITCODE" > /tmp/lastExitCode
+-                    exit "$EXITCODE"
++                    if [ "$EXITCODE" != "0" ]; then
++                      echo "initial lego certificate query"
++                      lego ${escapeShellArgs (globalOpts ++ [ "run" ])} && ${renewHook}
++                    fi
+                   '';
+                   postStop = ''
+                     cd '${cpath}'
+ 
+-                    if [ -e /tmp/lastExitCode ] && [ "$(cat /tmp/lastExitCode)" = "0" ]; then
++                    if [ -e /tmp/success ]; then
++                      cp .lego/certificates/${data.domain}.crt cert.pem
++                      cp .lego/certificates/${data.domain}.issuer.crt chain.pem
++                      cp .lego/certificates/${data.domain}.key key.pem
++                      cat .lego/certificates/${data.domain}.crt .lego/certificates/${data.domain}.issuer.crt > fullchain.pem
++                      cat .lego/certificates/${data.domain}.key .lego/certificates/${data.domain}.crt .lego/certificates/${data.domain}.issuer.crt > full.pem
++                      chmod ${rights} "${cpath}/"{key,fullchain,full,chain,cert}.pem
++                      chown '${data.user}:${data.group}' "${cpath}/"{key,fullchain,full,chain,cert}.pem
++
+                       ${if data.activationDelay != null then ''
+ 
+                       ${data.preDelay}
+@@ -270,6 +286,7 @@ in
+                       # activationDelay == null and postRun == ""
+                       true
+                     fi
++                    exit 0
+                   '';
+ 
+                   before = [ "acme-certificates.target" ];
