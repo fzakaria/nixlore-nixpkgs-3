@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
-Date: Fri, 21 Jun 2019 11:28:04 +0000
-Message-ID: <63532.c504392554@nixpkgs.nixlore.dev>
-In-Reply-To: <63532@nixpkgs.nixlore.dev>
-References: <63532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rubymarshal: 1.0.3 -> 1.2.6
+Date: Fri, 21 Jun 2019 12:28:31 +0000
+Message-ID: <63396.c504407741@nixpkgs.nixlore.dev>
+In-Reply-To: <63396@nixpkgs.nixlore.dev>
+References: <63396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504392554
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63396#issuecomment-504407741
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel.tests
+I tested this update and it looks like it works.
