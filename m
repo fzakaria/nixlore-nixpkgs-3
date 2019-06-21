@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.1.35 -> 0.1.38
-Date: Fri, 21 Jun 2019 18:20:42 +0000
-Message-ID: <63526.merged.1561141242@nixpkgs.nixlore.dev>
-In-Reply-To: <63526@nixpkgs.nixlore.dev>
-References: <63526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
+Date: Fri, 21 Jun 2019 18:39:04 +0000
+Message-ID: <63532.c504529930@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63526
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504529930
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac5952b69b8385da1aa245270852dcf5d7a71add.
+I amended some style only changes to match nixpkgs style guide, based on recommendations by @flokli.
