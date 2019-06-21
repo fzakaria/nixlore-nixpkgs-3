@@ -1,17 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
-Date: Fri, 21 Jun 2019 14:16:00 +0000
-Message-ID: <63532.c504442068@nixpkgs.nixlore.dev>
-In-Reply-To: <63532@nixpkgs.nixlore.dev>
-References: <63532@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.gcc8 fails to build on unstable
+Date: Fri, 21 Jun 2019 15:20:15 +0000
+Message-ID: <63293.c504464858@nixpkgs.nixlore.dev>
+In-Reply-To: <63293@nixpkgs.nixlore.dev>
+References: <63293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504442068
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63293#issuecomment-504464858
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel.tests
-
-I've rebased on master and fixed the deps sha256 to fix the darwin build failure.
+Currently, yes. But lots of places don't do that, so those need to be fixed.
