@@ -1,32 +1,67 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conftest: init at 0.7.0
-Date: Fri, 21 Jun 2019 10:20:51 +0000
-Message-ID: <63610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conftest: init at 0.7.0
+Date: Fri, 21 Jun 2019 10:20:52 +0000
+Message-ID: <63610.patch.81c2b2a3c5cd@nixpkgs.nixlore.dev>
+In-Reply-To: <63610@nixpkgs.nixlore.dev>
+References: <63610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63610/commits/81c2b2a3c5cde39f91dd3ae03d1c18a5d7919d16
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [conftest](https://github.com/instrumenta/conftest).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/63610
-base-commit: baa75f0c25a26ba7423d46ae2b9e89b62dc149e3
+ pkgs/development/tools/conftest/default.nix | 28 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/conftest/default.nix
+
+diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+new file mode 100644
+index 000000000000..192938473e05
+--- /dev/null
++++ b/pkgs/development/tools/conftest/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "conftest";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "instrumenta";
++    repo = "conftest";
++    rev = "v${version}";
++    sha256 = "0qq2kp9h91rirlhml5vyzmi7rd4v3pkqjk2bn7mvdn578jnwww24";
++  };
++
++  buildFlagsArray = ''
++    -ldflags=
++        -X main.version=${version}
++  '';
++
++  modSha256 = "0c9phka7n2cfi8lf0a3prks2pjna5dgf5lj6az82iklnq4p7177y";
++
++  meta = with lib; {
++    description = "Write tests against structured configuration data";
++    homepage = https://github.com/instrumenta/conftest;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ yurrriq ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e9fe1528a01..16667485ae9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -151,6 +151,8 @@ in
+ 
+   cmark = callPackage ../development/libraries/cmark { };
+ 
++  conftest = callPackage ../development/tools/conftest {};
++
+   corgi = callPackage ../development/tools/corgi { };
+ 
+   dhallToNix = callPackage ../build-support/dhall-to-nix.nix {
