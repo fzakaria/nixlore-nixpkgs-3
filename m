@@ -1,12 +1,12 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gstreamer: fix darwin build
-Date: Fri, 21 Jun 2019 22:28:47 +0000
-Message-ID: <63627.rc296411823@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2019 22:35:41 +0000
+Message-ID: <63627.rc296412872@nixpkgs.nixlore.dev>
 In-Reply-To: <63627.rc296411356@nixpkgs.nixlore.dev>
 References: <63627@nixpkgs.nixlore.dev> <63627.rc296411356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63627#discussion_r296411823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63627#discussion_r296412872
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    "-Dauto_features=enabled"
 > +    # "-Dauto_features=enabled"
 
-Oh, whoops. I didn't mean to include that.
+Do you know if there's a way to disable the pkgconfig checks for a dependency? The other part didn't do anything.
