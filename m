@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.rubymarshal: 1.0.3 -> 1.2.6
-Date: Fri, 21 Jun 2019 12:28:31 +0000
-Message-ID: <63396.c504407741@nixpkgs.nixlore.dev>
-In-Reply-To: <63396@nixpkgs.nixlore.dev>
-References: <63396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
+Date: Fri, 21 Jun 2019 12:48:55 +0000
+Message-ID: <63532.c504413415@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63396#issuecomment-504407741
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504413415
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this update and it looks like it works.
+> Yeah, but for that we need to turn the installCheck phase off completely. I just don’t want to have bazel builds that fail at the last possible moment anymore.
+
+I'm not sure I understand this sentence. Is there something I need to do to close this PR?
