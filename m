@@ -1,33 +1,36 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tomcat85: 8.5.35 -> 8.5.42
-Date: Fri, 21 Jun 2019 13:58:16 +0000
-Message-ID: <63618.patch.1fd9ac6ff672@nixpkgs.nixlore.dev>
-In-Reply-To: <63618@nixpkgs.nixlore.dev>
-References: <63618@nixpkgs.nixlore.dev>
+Subject: cool-retro-term doesn't start
+Date: Fri, 21 Jun 2019 14:07:38 +0000
+Message-ID: <63619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63618/commits/1fd9ac6ff67239e939d26d7381b3f5b3fa4838cb
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63619
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index bc737bf7f40f..fded6bdfafba 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -44,8 +44,8 @@ in {
- 
-   tomcat85 = common {
-     versionMajor = "8";
--    versionMinor = "5.35";
--    sha256 = "0n6agr2wn8m5mv0asz73hy2194n9rk7mh5wsp2pz7aq0andbhh5s";
-+    versionMinor = "5.42";
-+    sha256 = "1d90abwwvl0ghr0g0drk48j37wr2zgw74vws9z2rshyzrwgbvgp3";
-   };
- 
-   tomcat9 = common {
+```
+nix-shell -p cool-retro-term --run cool-retro-term
+
+QQmlApplicationEngine failed to load component
+qrc:/main.qml:24 module "QtGraphicalEffects" is not installed
+
+Cannot load QML interface
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.51, NixOS, 19.09pre182971.a1dd419c1ff (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(philipp): `""`
+ - channels(root): `"nixos-19.09pre182971.a1dd419c1ff"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63619
