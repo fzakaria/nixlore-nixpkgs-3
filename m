@@ -1,79 +1,381 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] moodle: init at 3.7.1
-Date: Fri, 21 Jun 2019 21:05:04 +0000
-Message-ID: <63634.patch.95b3b635553d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/moodle: init service
+Date: Fri, 21 Jun 2019 21:05:05 +0000
+Message-ID: <63634.patch.3bd03d2c0aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <63634@nixpkgs.nixlore.dev>
 References: <63634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634/commits/95b3b635553d48032a45092714c9acbc401a56ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634/commits/3bd03d2c0aa46036019d257f710b54c3e628ab7e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/moodle/default.nix | 40 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/servers/web-apps/moodle/default.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/web-apps/moodle.nix | 300 +++++++++++++++++++++
+ nixos/tests/all-tests.nix                  |   1 +
+ nixos/tests/moodle.nix                     |  22 ++
+ 4 files changed, 324 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/moodle.nix
+ create mode 100644 nixos/tests/moodle.nix
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 388f4788b59e..9da9e0970ff5 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -790,6 +790,7 @@
+   ./services/web-apps/mattermost.nix
+   ./services/web-apps/mediawiki.nix
+   ./services/web-apps/miniflux.nix
++  ./services/web-apps/moodle.nix
+   ./services/web-apps/nextcloud.nix
+   ./services/web-apps/nexus.nix
+   ./services/web-apps/pgpkeyserver-lite.nix
+diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
 new file mode 100644
-index 000000000000..4f47890cc87a
+index 000000000000..f2516c67c6b3
 --- /dev/null
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl, writeText }:
++++ b/nixos/modules/services/web-apps/moodle.nix
+@@ -0,0 +1,300 @@
++{ config, lib, pkgs, ... }:
 +
 +let
-+  version = "3.7.1";
-+  stableVersion = builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
++  inherit (lib) mkDefault mkEnableOption mkForce mkIf mkMerge mkOption types;
++  inherit (lib) concatStringsSep literalExample mapAttrsToList optional optionalString;
++
++  cfg = config.services.moodle;
++  fpm = config.services.phpfpm.pools.moodle;
++
++  user = "moodle";
++  group = config.services.httpd.group;
++  stateDir = "/var/lib/moodle";
++
++  moodleConfig = pkgs.writeText "config.php" ''
++  <?php  // Moodle configuration file
++
++  unset($CFG);
++  global $CFG;
++  $CFG = new stdClass();
++
++  $CFG->dbtype    = '${ { "mysql" = "mariadb"; "pgsql" = "pgsql"; }.${cfg.database.type} }';
++  $CFG->dblibrary = 'native';
++  $CFG->dbhost    = '${cfg.database.host}';
++  $CFG->dbname    = '${cfg.database.name}';
++  $CFG->dbuser    = '${cfg.database.user}';
++  ${optionalString (cfg.database.passwordFile != null) "$CFG->dbpass = file_get_contents('${cfg.database.passwordFile}');"}
++  $CFG->prefix    = 'mdl_';
++  $CFG->dboptions = array (
++    'dbpersist' => 0,
++    'dbport' => '${toString cfg.database.port}',
++    ${optionalString (cfg.database.socket != null) "'dbsocket' => '${cfg.database.socket}',"}
++    'dbcollation' => 'utf8mb4_unicode_ci',
++  );
++
++  $CFG->wwwroot   = '${if cfg.virtualHost.enableSSL then "https" else "http"}://${cfg.virtualHost.hostName}';
++  $CFG->dataroot  = '${stateDir}';
++  $CFG->admin     = 'admin';
++
++  $CFG->directorypermissions = 02777;
++  $CFG->disableupdateautodeploy = true;
++
++  $CFG->pathtogs = '${pkgs.ghostscript}/bin/gs';
++  $CFG->pathtophp = '${pkgs.php}/bin/php';
++  $CFG->pathtodu = '${pkgs.coreutils}/bin/du';
++  $CFG->aspellpath = '${pkgs.aspell}/bin/aspell';
++  $CFG->pathtodot = '${pkgs.graphviz}/bin/dot';
++
++  require_once('${cfg.package}/share/moodle/lib/setup.php');
++
++  // There is no php closing tag in this file,
++  // it is intentional because it prevents trailing whitespace problems!
++  '';
++
++  mysqlLocal = cfg.database.createLocally && cfg.database.type == "mysql";
++  pgsqlLocal = cfg.database.createLocally && cfg.database.type == "pgsql";
 +in
++{
++  # interface
++  options.services.moodle = {
++    enable = mkEnableOption "Moodle web application";
 +
-+stdenv.mkDerivation rec {
-+  pname = "moodle";
-+  inherit version;
++    package = mkOption {
++      type = types.package;
++      default = pkgs.moodle;
++      defaultText = "pkgs.moodle";
++      description = "The Moodle package to use.";
++    };
 +
-+  src = fetchurl {
-+    url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
-+    sha256 = "0xfriw0nfaf9hlcjviwg2acwpd192jf2ahw8sw3s6bj3pr1isxmd";
++    initialPassword = mkOption {
++      type = types.str;
++      example = "correcthorsebatterystaple";
++      description = ''
++        Specifies the initial password for the admin, i.e. the password assigned if the user does not already exist.
++        The password specified here is world-readable in the Nix store, so it should be changed promptly.
++      '';
++    };
++
++    database = {
++      type = mkOption {
++        type = types.enum [ "mysql" "pgsql" ];
++        default = "mysql";
++        description = ''Database engine to use.'';
++      };
++
++      host = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = "Database host address.";
++      };
++
++      port = mkOption {
++        type = types.int;
++        description = "Database host port.";
++        default = {
++          "mysql" = 3306;
++          "pgsql" = 5432;
++        }.${cfg.database.type};
++        defaultText = "3306";
++      };
++
++      name = mkOption {
++        type = types.str;
++        default = "moodle";
++        description = "Database name.";
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "moodle";
++        description = "Database user.";
++      };
++
++      passwordFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/run/keys/moodle-dbpassword";
++        description = ''
++          A file containing the password corresponding to
++          <option>database.user</option>.
++        '';
++      };
++
++      socket = mkOption {
++        type = types.nullOr types.path;
++        default =
++          if mysqlLocal then "/run/mysqld/mysqld.sock"
++          else if pgsqlLocal then "/run/postgresql"
++          else null;
++        defaultText = "/run/mysqld/mysqld.sock";
++        description = "Path to the unix socket file to use for authentication.";
++      };
++
++      createLocally = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Create the database and database user locally.";
++      };
++    };
++
++    virtualHost = mkOption {
++      type = types.submodule ({
++        options = import ../web-servers/apache-httpd/per-server-options.nix {
++          inherit lib;
++          forMainServer = false;
++        };
++      });
++      example = {
++        hostName = "moodle.example.org";
++        enableSSL = true;
++        adminAddr = "webmaster@example.org";
++        sslServerCert = "/var/lib/acme/moodle.example.org/full.pem";
++        sslServerKey = "/var/lib/acme/moodle.example.org/key.pem";
++      };
++      description = ''
++        Apache configuration can be done by adapting <option>services.httpd.virtualHosts</option>.
++        See <xref linkend="opt-services.httpd.virtualHosts"/> for further information.
++      '';
++    };
++
++    poolConfig = mkOption {
++      type = with types; attrsOf (oneOf [ str int bool ]);
++      default = {
++        "pm" = "dynamic";
++        "pm.max_children" = 32;
++        "pm.start_servers" = 2;
++        "pm.min_spare_servers" = 2;
++        "pm.max_spare_servers" = 4;
++        "pm.max_requests" = 500;
++      };
++      description = ''
++        Options for the Moodle PHP pool. See the documentation on <literal>php-fpm.conf</literal>
++        for details on configuration directives.
++      '';
++    };
 +  };
 +
-+  phpConfig = writeText "config.php" ''
-+  <?php
-+    return require(getenv('MOODLE_CONFIG'));
-+  ?>
-+  '';
++  # implementation
++  config = mkIf cfg.enable {
 +
-+  installPhase = ''
-+    runHook preInstall
++    assertions = [
++      { assertion = cfg.database.createLocally -> cfg.database.user == user;
++        message = "services.moodle.database.user must be set to ${user} if services.moodle.database.createLocally is set true";
++      }
++      { assertion = cfg.database.createLocally -> cfg.database.passwordFile == null;
++        message = "a password cannot be specified if services.moodle.database.createLocally is set to true";
++      }
++    ];
 +
-+    mkdir -p $out/share/moodle
-+    cp -r . $out/share/moodle
-+    cp ${phpConfig} $out/share/moodle/config.php
++    services.mysql = mkIf mysqlLocal {
++      enable = true;
++      package = mkDefault pkgs.mariadb;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        { name = cfg.database.user;
++          ensurePermissions = {
++            "${cfg.database.name}.*" = "SELECT, INSERT, UPDATE, DELETE, CREATE, CREATE TEMPORARY TABLES, DROP, INDEX, ALTER";
++          };
++        }
++      ];
++    };
 +
-+    runHook postInstall
-+  '';
++    services.postgresql = mkIf pgsqlLocal {
++      enable = true;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        { name = cfg.database.user;
++          ensurePermissions = { "DATABASE ${cfg.database.name}" = "ALL PRIVILEGES"; };
++        }
++      ];
++    };
 +
-+  meta = with stdenv.lib; {
-+    description = "Free and open-source learning management system (LMS) written in PHP";
-+    license = licenses.gpl3Plus;
-+    homepage = "https://moodle.org/";
-+    maintainers = with maintainers; [ aanderse ];
-+    platforms = platforms.all;
++    services.phpfpm.pools.moodle = {
++      inherit user group;
++      phpEnv.MOODLE_CONFIG = "${moodleConfig}";
++      phpOptions = ''
++        zend_extension = opcache.so
++        opcache.enable = 1
++      '';
++      settings = {
++        "listen.owner" = config.services.httpd.user;
++        "listen.group" = config.services.httpd.group;
++      } // cfg.poolConfig;
++    };
++
++    services.httpd = {
++      enable = true;
++      adminAddr = mkDefault cfg.virtualHost.adminAddr;
++      extraModules = [ "proxy_fcgi" ];
++      virtualHosts = [ (mkMerge [
++        cfg.virtualHost {
++          documentRoot = mkForce "${cfg.package}/share/moodle";
++          extraConfig = ''
++            <Directory "${cfg.package}/share/moodle">
++              <FilesMatch "\.php$">
++                <If "-f %{REQUEST_FILENAME}">
++                  SetHandler "proxy:unix:${fpm.socket}|fcgi://localhost/"
++                </If>
++              </FilesMatch>
++              Options -Indexes
++              DirectoryIndex index.php
++            </Directory>
++          '';
++        }
++      ]) ];
++    };
++
++    systemd.tmpfiles.rules = [
++      "d '${stateDir}' 0750 ${user} ${group} - -"
++    ];
++
++    systemd.services.moodle-init = {
++      wantedBy = [ "multi-user.target" ];
++      before = [ "phpfpm-moodle.service" ];
++      after = optional mysqlLocal "mysql.service" ++ optional pgsqlLocal "postgresql.service";
++      environment.MOODLE_CONFIG = moodleConfig;
++      script = ''
++        ${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/check_database_schema.php && rc=$? || rc=$?
++
++        [ "$rc" == 1 ] && ${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/upgrade.php \
++          --non-interactive \
++          --allow-unstable
++
++        [ "$rc" == 2 ] && ${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/install_database.php \
++          --agree-license \
++          --adminpass=${cfg.initialPassword}
++
++        true
++      '';
++      serviceConfig = {
++        User = user;
++        Group = group;
++        Type = "oneshot";
++      };
++    };
++
++    systemd.services.moodle-cron = {
++      description = "Moodle cron service";
++      after = [ "moodle-init.service" ];
++      environment.MOODLE_CONFIG = moodleConfig;
++      serviceConfig = {
++        User = user;
++        Group = group;
++        ExecStart = "${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/cron.php";
++      };
++    };
++
++    systemd.timers.moodle-cron = {
++      description = "Moodle cron timer";
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = "minutely";
++      };
++    };
++
++    systemd.services.httpd.after = optional mysqlLocal "mysql.service" ++ optional pgsqlLocal "postgresql.service";
++
++    users.users."${user}".group = group;
++
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ec34dab22b1..7e7f3c3ca092 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14715,6 +14715,8 @@ in
- 
-   mlmmj = callPackage ../servers/mail/mlmmj { };
- 
-+  moodle = callPackage ../servers/web-apps/moodle { };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 36a053e8e6bd..e3e4ddab72c6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -161,6 +161,7 @@ in
+   minio = handleTest ./minio.nix {};
+   misc = handleTest ./misc.nix {};
+   mongodb = handleTest ./mongodb.nix {};
++  moodle = handleTest ./moodle.nix {};
+   morty = handleTest ./morty.nix {};
+   mosquitto = handleTest ./mosquitto.nix {};
+   mpd = handleTest ./mpd.nix {};
+diff --git a/nixos/tests/moodle.nix b/nixos/tests/moodle.nix
+new file mode 100644
+index 000000000000..565a6b636949
+--- /dev/null
++++ b/nixos/tests/moodle.nix
+@@ -0,0 +1,22 @@
++import ./make-test.nix ({ pkgs, lib, ... }: {
++  name = "moodle";
++  meta.maintainers = [ lib.maintainers.aanderse ];
 +
-   morty = callPackage ../servers/web-apps/morty { };
- 
-   mullvad-vpn = callPackage ../applications/networking/mullvad-vpn { };
++  machine =
++    { ... }:
++    { services.moodle.enable = true;
++      services.moodle.virtualHost.hostName = "localhost";
++      services.moodle.virtualHost.adminAddr = "root@example.com";
++      services.moodle.initialPassword = "correcthorsebatterystaple";
++
++      # Ensure the virtual machine has enough memory to avoid errors like:
++      # Fatal error: Out of memory (allocated 152047616) (tried to allocate 33554440 bytes)
++      virtualisation.memorySize = 2000;
++    };
++
++  testScript = ''
++    startAll;
++    $machine->waitForUnit('phpfpm-moodle.service');
++    $machine->succeed('curl http://localhost/') =~ /You are not logged in/ or die;
++  '';
++})
