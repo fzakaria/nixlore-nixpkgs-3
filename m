@@ -1,29 +1,35 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtrace: 1.3.1 -> 1.4.0
-Date: Thu, 20 Jun 2019 23:50:46 +0000
-Message-ID: <63592.rc296053380@nixpkgs.nixlore.dev>
-In-Reply-To: <63592.rc296029951@nixpkgs.nixlore.dev>
-References: <63592@nixpkgs.nixlore.dev> <63592.rc296029951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffsend: 0.2.46 -> 0.2.48
+Date: Fri, 21 Jun 2019 00:04:42 +0000
+Message-ID: <63597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63592#discussion_r296053380
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63597
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xtrace/default.nix b/pkgs/tools/X11/xtrace/default.nix
-> @@ -1,28 +1,23 @@
-> [...]
-> +let version = "1.4.0";
-> +in stdenv.mkDerivation {
->    name = "xtrace-${version}";
-> -  src = fetchgit {
-> -    url = "git://git.debian.org/xtrace/xtrace.git";
-> -    rev = "refs/tags/xtrace-1.3.1";
-> -    sha256 = "1g26hr6rl7bbb9cwqk606nbbapslq3wnsy8j28azrgi8hgfqhjfi";
-> +  src = fetchurl {
+###### Motivation for this change
+https://github.com/timvisee/ffsend/releases/tag/v0.2.47
+https://github.com/timvisee/ffsend/releases/tag/v0.2.48
 
-Oh, we have that too now ! I wonder what is the point of turning a simple url into five different attributes, but... Here is the updated PR ;-).
+###### Things done
 
-PS: May I suggest https://github.com/NixOS/nixpkgs/pull/63596 in the meantime ?
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS (with sandboxing)
+   - [X] macOS (without sandboxing)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63597
+base-commit: e0a1c8f003e294cc096de3cd3a0bc52c28204d32
