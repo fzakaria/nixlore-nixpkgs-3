@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 0.17.14 -> 0.17.17
-Date: Fri, 21 Jun 2019 00:08:34 +0000
-Message-ID: <63340.merged.1561075714@nixpkgs.nixlore.dev>
-In-Reply-To: <63340@nixpkgs.nixlore.dev>
-References: <63340@nixpkgs.nixlore.dev>
+Subject: Re: Zoneminder doesn't start mysql
+Date: Fri, 21 Jun 2019 02:23:29 +0000
+Message-ID: <63152.c504264430@nixpkgs.nixlore.dev>
+In-Reply-To: <63152@nixpkgs.nixlore.dev>
+References: <63152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63340
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63152#issuecomment-504264430
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282041fb7b2cc0fcc031cedfd66b2fbf880fa6ee.
+>   This is what I typically do:
+
+Looks good - PR? ;-)
