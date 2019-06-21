@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoneminder doesn't start mysql
-Date: Fri, 21 Jun 2019 15:59:35 +0000
-Message-ID: <63152.closed.1561132775@nixpkgs.nixlore.dev>
-In-Reply-To: <63152@nixpkgs.nixlore.dev>
-References: <63152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel: 0.26.1 -> 0.27.0
+Date: Fri, 21 Jun 2019 16:03:55 +0000
+Message-ID: <63532.c504479930@nixpkgs.nixlore.dev>
+In-Reply-To: <63532@nixpkgs.nixlore.dev>
+References: <63532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63152
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63532#issuecomment-504479930
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build bazel.tests
