@@ -1,31 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/plasma5: install obex tools when bluetooth is enabled
-Date: Fri, 21 Jun 2019 09:26:30 +0000
-Message-ID: <63607.patch.40d4c3c93e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <63607@nixpkgs.nixlore.dev>
-References: <63607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL_gpu: init at 20190124
+Date: Fri, 21 Jun 2019 09:28:09 +0000
+Message-ID: <63608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63607/commits/40d4c3c93e2a02efa79c00e9efbdf94d9e11cc38
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63608
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index da8bdcb78c43..56015874723c 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -169,7 +169,7 @@ in
-         ++ lib.optional (cfg.phononBackend == "vlc") libsForQt5.phonon-backend-vlc
- 
-         # Optional hardware support features
--        ++ lib.optionals config.hardware.bluetooth.enable [ bluedevil bluez-qt ]
-+        ++ lib.optionals config.hardware.bluetooth.enable [ bluedevil bluez-qt openobex obexftp ]
-         ++ lib.optional config.networking.networkmanager.enable plasma-nm
-         ++ lib.optional config.hardware.pulseaudio.enable plasma-pa
-         ++ lib.optional config.powerManagement.enable powerdevil
+I'm using this package with SDL2.
+
+Notes:
+
+  - The library is supposed to work with SDL1 and SDL2. I've only packaged the SDL2 version right now. I'm hoping if somebody still uses SDL1, the derivation will be extended accordingly.
+  - I'm aware of the strange `sed` command in the `patchPhase`. Replacing all of the `OUTPUT_DIR` variables isn't necessary and would have broken the build as far as I can ascertain.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63608
+base-commit: 874f735a6fda6225b03918005be9e73057183399
