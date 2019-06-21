@@ -1,19 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sd-image-aarch64 shouldn't import profiles/installation-device.nix
-Date: Fri, 21 Jun 2019 00:14:19 +0000
-Message-ID: <63576.c504242833@nixpkgs.nixlore.dev>
-In-Reply-To: <63576@nixpkgs.nixlore.dev>
-References: <63576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: Remove requestEncryptionCredentials assertion
+Date: Fri, 21 Jun 2019 01:36:10 +0000
+Message-ID: <63598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63576#issuecomment-504242833
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63598
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`nixos-generate-config` seems sufficient](https://github.com/NixOS/nixpkgs/blob/e0a1c8f003e294cc096de3cd3a0bc52c28204d32/nixos/modules/installer/tools/nixos-generate-config.pl#L589-L595).
+zfs >= 0.8 supporting encryption is now stable
 
-The [manual is mentioned in the helpLine](https://github.com/NixOS/nixpkgs/blob/282041fb7b2cc0fcc031cedfd66b2fbf880fa6ee/nixos/modules/misc/documentation.nix#L204-L207) just as [is the fact that the root account has an empty password](https://github.com/NixOS/nixpkgs/blob/282041fb7b2cc0fcc031cedfd66b2fbf880fa6ee/nixos/modules/profiles/installation-device.nix#L41-L48).
+Ping @Mic92 @petabyteboy
 
-Looks like we're not far off :).
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63598
+base-commit: 282041fb7b2cc0fcc031cedfd66b2fbf880fa6ee
