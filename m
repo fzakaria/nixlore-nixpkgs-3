@@ -1,40 +1,33 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VLC needs libaacs for encrypted Blu Ray
-Date: Sat, 22 Jun 2019 02:53:26 +0000
-Message-ID: <63641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgcat: 2.3.0 -> 2.3.1
+Date: Sat, 22 Jun 2019 03:03:01 +0000
+Message-ID: <63642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63641
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63642
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I think all it needs is libaacs in its buildInputs. I tried doing this myself, but ran into multiple build errors, which are seemingly not caused by the change... even just trying to rebuild it with no substantial changes (at 83ba5afcc9682b52b39a9a958f730b966cc369c5) gives me build errors. How is this building and why can't I build it??
+###### Things done
 
-```
-configuring
-fixing libtool script ./autotools/ltmain.sh
-no configure script, doing nothing
-sed: can't read config.h: No such file or directory
-builder for '/nix/store/db0fcyq3f005549ksxwx7jrx4hz5jcbh-vlc-3.0.7.1.drv' failed with exit code 2
-```
-
-### Steps to reproduce
-
-Try to rebuild VLC on your own.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.11, NixOS, 19.09pre183392.83ba5afcc96 (Loris)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre183392.83ba5afcc96"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs` (overridden during rebuild)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63641
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63642
+base-commit: 6f40e5d9a296af6ea2d919f06c07102fae0386e2
