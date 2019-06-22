@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccache: init at 0.2.8
-Date: Sat, 22 Jun 2019 13:52:16 +0000
-Message-ID: <63648.c504667494@nixpkgs.nixlore.dev>
-In-Reply-To: <63648@nixpkgs.nixlore.dev>
-References: <63648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.scikitlearn: 0.20.3 -> 0.21.2
+Date: Sat, 22 Jun 2019 13:54:05 +0000
+Message-ID: <63591.c504667622@nixpkgs.nixlore.dev>
+In-Reply-To: <63591@nixpkgs.nixlore.dev>
+References: <63591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63648#issuecomment-504667494
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63591#issuecomment-504667622
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> As I say, it also passes on my macos 10.13 machine if I give it `llvmPackages.openmp`.
 
-https://discourse.nixos.org/t/use-sccache-for-rust-compilation-cache/3228/5
+Oh, I thought I had already pushed that. Now I have.
