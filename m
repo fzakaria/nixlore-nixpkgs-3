@@ -1,49 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] deepin.dde-polkit-agent: 0.2.6 -> 0.2.10
-Date: Sat, 22 Jun 2019 13:34:10 +0000
-Message-ID: <63652.patch.83457f12691f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] deepin.dde-qt-dbus-factory: 1.1.1 -> 1.1.5
+Date: Sat, 22 Jun 2019 13:34:11 +0000
+Message-ID: <63652.patch.938b213ed9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <63652@nixpkgs.nixlore.dev>
 References: <63652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63652/commits/83457f12691fed6face714ad850e814855abdac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63652/commits/938b213ed9e96627706be8e4fa58b064a7da820b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-polkit-agent/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dde-polkit-agent/default.nix b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
-index da54fcdb64d8..8e58ae2f684c 100644
---- a/pkgs/desktops/deepin/dde-polkit-agent/default.nix
-+++ b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix b/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
+index 39bb5c503611..0d063cbd8485 100644
+--- a/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
++++ b/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
+@@ -3,13 +3,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "dde-polkit-agent";
--  version = "0.2.6";
-+  version = "0.2.10";
+   pname = "dde-qt-dbus-factory";
+-  version = "1.1.1";
++  version = "1.1.5";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "1ih78sxhnn6hbx9mzhalx95dk18f217mjbvymf8dky2vkmw8vnmx";
-+    sha256 = "0syg121slpd6d9xpifgcf85lg9ca0k96cl1g3rjvsmczs2d2ffgf";
+-    sha256 = "1b2i5m6fzkga72hbl85v2rng3qq53di39p7jj2f119wmlfbyp2vg";
++    sha256 = "1jzfblsmnfpgym95mmbd8mjkk8wqqfb0kz6n6fy742hmqlzrpsj7";
    };
  
    nativeBuildInputs = [
-@@ -27,10 +27,6 @@ stdenv.mkDerivation rec {
-     polkit-qt
-   ];
- 
--  patches = [
--    ./dde-polkit-agent.plugins-dir.patch
--  ];
--
-   postPatch = ''
-     searchHardCodedPaths
-     patchShebangs translate_generation.sh
