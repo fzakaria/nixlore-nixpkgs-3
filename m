@@ -1,40 +1,38 @@
-From: "mtrsk" <marcos.schonfinkel@gmail.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-sdk: 2.2.203 -> 2.2.300 (core 2.2.4 -> 2.2.5)
-Date: Sat, 22 Jun 2019 14:18:20 +0000
-Message-ID: <63654.patch.ef0438b8ef64@nixpkgs.nixlore.dev>
-In-Reply-To: <63654@nixpkgs.nixlore.dev>
-References: <63654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia-tool: init at 0.9.0
+Date: Sat, 22 Jun 2019 14:39:47 +0000
+Message-ID: <63655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63654/commits/ef0438b8ef6470ecde27c63079735257bf2871e1
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63655
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
-index b4f35b1c4c01..91f53a314f99 100644
---- a/pkgs/development/compilers/dotnet/sdk/default.nix
-+++ b/pkgs/development/compilers/dotnet/sdk/default.nix
-@@ -12,14 +12,14 @@ let
-   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
- in
-   stdenv.mkDerivation rec {
--    version = "2.2.203";
--    netCoreVersion = "2.2.4";
-+    version = "2.2.300";
-+    netCoreVersion = "2.2.5";
-     pname = "dotnet-sdk";
- 
-     src = fetchurl {
-       url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/${pname}-${version}-linux-x64.tar.gz";
-       # use sha512 from the download page
--      sha512 = "8DA955FA0AEEBB6513A6E8C4C23472286ED78BD5533AF37D79A4F2C42060E736FDA5FD48B61BF5AEC10BBA96EB2610FACC0F8A458823D374E1D437B26BA61A5C";
-+      sha512 = "1D660A323180DF3DA8C6E0EA3F439D6BBEC29670D498AC884F38BF3CDFFBB041C7AFFF66171CDFD24C82394B845B135B057404DEF1FCE9F206853726382BC42B";
-     };
- 
-     sourceRoot = ".";
+A user-friendly PGP tool: https://sequoia-pgp.org/
+
+- The command-line program is actually called "sq" but the Rust package is called "sequoia-tool". I wasn't sure which to choose so I went with the one with the least chance of collision.
+- ~~I didn't manage to build it entirely on my laptop because it kept running out of memory / space, so if someone would like to test it locally, or trigger ofborg, I would really appreciate it ^^~~
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63655
+base-commit: 13b815603077abd0bcfcf412f9fbb28df2320ff3
