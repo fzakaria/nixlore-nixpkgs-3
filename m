@@ -1,16 +1,35 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
-Date: Sat, 22 Jun 2019 21:21:41 +0000
-Message-ID: <63622.c504699146@nixpkgs.nixlore.dev>
-In-Reply-To: <63622@nixpkgs.nixlore.dev>
-References: <63622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.dde-launcher: init at 4.6.13
+Date: Sat, 22 Jun 2019 21:26:39 +0000
+Message-ID: <63675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#issuecomment-504699146
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great, thanks!
-But I don't quite understand what the problem with `mysql.initialDatabases` is. Can you please explain?
+###### Motivation for this change
+
+Add [dde-launcher](https://github.com/linuxdeepin/dde-launcher), the launcher of Deepin Desktop Environment.
+
+About packaging deepin for NixOS: #59023
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63675
+base-commit: 52ffec321aa3290993f80f0237d60e99ee708466
