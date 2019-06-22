@@ -1,17 +1,31 @@
 From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VLC needs libaacs for encrypted Blu Ray
-Date: Sat, 22 Jun 2019 04:59:16 +0000
-Message-ID: <63641.c504630145@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2019 05:12:50 +0000
+Message-ID: <63641.c504631235@nixpkgs.nixlore.dev>
 In-Reply-To: <63641@nixpkgs.nixlore.dev>
 References: <63641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63641#issuecomment-504630145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63641#issuecomment-504631235
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Er, never mind about the build errors. I updated to 93580a122e8 and I can build.
+I found that the following is actually all that is needed:
 
-But just adding libaacs to the buildInputs does not seem to fix the problem... VLC still complains about not having an AACs parsing library. (I do have the keys as well in ~/.config/aacs.)
+``` nix
+{
+  nixpkgs.overlays = [
+    (
+      self: super: {
+        libbluray = super.libbluray.override {
+          withAACS = true;
+          withBDplus = true;
+        };
+      }
+    )
+  ];
+}
+```
+Found that in @jluttine's config (via some IRC log stalking.) I'm curious how `withAACS` and `withBDPlus` are supposed to work [here](https://github.com/NixOS/nixpkgs/blob/6f40e5d9a296af6ea2d919f06c07102fae0386e2/pkgs/development/libraries/libbluray/default.nix#L12)... my naive assumption was that just having libaacs and libbdplus in your packages would do it, but that wasn't it. Is an override the "correct" way? With a satisfactory answer, this issue can be closed.
