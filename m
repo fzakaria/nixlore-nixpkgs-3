@@ -1,79 +1,50 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codespell: init at 1.15.0
-Date: Sat, 22 Jun 2019 20:46:16 +0000
-Message-ID: <63673.patch.2b8db09be6d7@nixpkgs.nixlore.dev>
-In-Reply-To: <63673@nixpkgs.nixlore.dev>
-References: <63673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microcodeIntel: 20190514 -> 20190618
+Date: Sat, 22 Jun 2019 20:46:21 +0000
+Message-ID: <63674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63673/commits/2b8db09be6d794952d5868033118fa83511e7a33
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63674
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/codespell/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/codespell/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/codespell/default.nix b/pkgs/development/python-modules/codespell/default.nix
-new file mode 100644
-index 000000000000..dfd0be09fab4
---- /dev/null
-+++ b/pkgs/development/python-modules/codespell/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonApplication, fetchPypi, pytest, chardet }:
-+buildPythonApplication rec {
-+  pname = "codespell";
-+  version = "1.15.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0c211rzfgmwls8ab8fj21xp9bhxk6ys3xw8w7chp4arjlifc26wg";
-+  };
-+
-+  checkInputs = [ pytest chardet ];
-+  checkPhase = ''
-+    # We don't want to be affected by the presence of these
-+    rm -r codespell_lib setup.cfg
-+    # test_command assumes too much about the execution environment
-+    pytest --pyargs codespell_lib.tests -k "not test_command"
-+  '';
-+
-+  meta = {
-+    description = "Fix common misspellings in source code";
-+    homepage = "https://github.com/codespell-project/codespell";
-+    license = with lib.licenses; [ gpl2 cc-by-sa-30 ];
-+    maintainers = with lib.maintainers; [ johnazoidberg ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b322520c28e9..90a58cce342f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -744,6 +744,8 @@ in
- 
-   chkcrontab = callPackage ../tools/admin/chkcrontab { };
- 
-+  codespell = with python3Packages; toPythonApplication codespell;
-+
-   cozy = callPackage ../applications/audio/cozy-audiobooks { };
- 
-   ctrtool = callPackage ../tools/archivers/ctrtool { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be6a291b7c70..3c7b5df11472 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -474,6 +474,8 @@ in {
- 
-   cozy = callPackage ../development/python-modules/cozy { };
- 
-+  codespell = callPackage ../development/python-modules/codespell { };
-+
-   curio = callPackage ../development/python-modules/curio { };
- 
-   dendropy = callPackage ../development/python-modules/dendropy { };
+The upstream release tag (https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/microcode-20190618) doesn't feature release notes, but e.g. Debian has a changelog entry that reads like this:
+```
+intel-microcode (3.20190618.1) unstable; urgency=medium
+
+  * New upstream microcode datafile 20190618
+    + SECURITY UPDATE
+      Implements MDS mitigation (RIDL, Fallout, Zombieload), INTEL-SA-00223
+      CVE-2018-12126, CVE-2018-12127, CVE-2018-12130, CVE-2019-11091
+      for Sandybridge server and Core-X processors
+    + Updated Microcodes:
+      sig 0x000206d6, pf_mask 0x6d, 2019-05-21, rev 0x061f, size 18432
+      sig 0x000206d7, pf_mask 0x6d, 2019-05-21, rev 0x0718, size 19456
+  * Add some missing (minor) changelog entries to 3.20190514.1
+  * Reformat 3.20190514.1 changelog entry to match rest of changelog
+
+ -- Henrique de Moraes Holschuh <hmh@debian.org>  Wed, 19 Jun 2019 09:05:54 -0300
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63674
+base-commit: a1c31d5e2065d4c9b60e7062c56405e310e90327
