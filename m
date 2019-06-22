@@ -1,35 +1,35 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bazel: disable dm-sonnet downstream test
-Date: Sat, 22 Jun 2019 08:33:53 +0000
-Message-ID: <63645.patch.aba1bdd06481@nixpkgs.nixlore.dev>
-In-Reply-To: <63645@nixpkgs.nixlore.dev>
-References: <63645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.r2pipe: 1.3.1 -> 1.4.1
+Date: Sat, 22 Jun 2019 08:42:05 +0000
+Message-ID: <63646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63645/commits/aba1bdd0648139961b6abd58ab18378f8f6ca5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63646
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bazel/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 3a94b335522d..8c19c0021d10 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -235,9 +235,10 @@ stdenv.mkDerivation rec {
-       downstream = recurseIntoAttrs ({
-         inherit bazel-watcher;
-       }
--      // (lib.optionalAttrs stdenv.isLinux {
-           # dm-sonnet is only packaged for linux
--          dm-sonnet-linux = python3.pkgs.dm-sonnet;
-+      // (lib.optionalAttrs stdenv.isLinux {
-+          # TODO(timokau) dm-sonnet is broken currently
-+          # dm-sonnet-linux = python3.pkgs.dm-sonnet;
-       }));
-     };
- 
+Version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63646
+base-commit: 426028047db79f1ec567a0f60dcebc0b8ef1ddab
