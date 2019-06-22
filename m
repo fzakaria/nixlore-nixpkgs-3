@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "royneary" <royneary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noah: init at 0.5.1
-Date: Sat, 22 Jun 2019 18:18:45 +0000
-Message-ID: <63051.merged.1561227525@nixpkgs.nixlore.dev>
-In-Reply-To: <63051@nixpkgs.nixlore.dev>
-References: <63051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nim: 0.19.4 -> 0.20.0
+Date: Sat, 22 Jun 2019 20:44:17 +0000
+Message-ID: <62845.rc296456864@nixpkgs.nixlore.dev>
+In-Reply-To: <62845.rc296082488@nixpkgs.nixlore.dev>
+References: <62845@nixpkgs.nixlore.dev> <62845.rc296082488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63051
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62845#discussion_r296456864
+X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2932be89af72430888ca4bc5b549bc467f218549.
+> diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+> @@ -48,35 +47,53 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  installPhase = ''
+> -    install -Dt $out/bin bin/* koch
+> -    ./koch install $out
+> -    mv $out/nim/bin/* $out/bin/ && rmdir $out/nim/bin
+> -    mv $out/nim/*     $out/     && rmdir $out/nim
+> -    wrapProgram $out/bin/nim \
+> -      --suffix PATH : ${lib.makeBinPath [ stdenv.cc ]}
+
+No, it doesnt, you are right. I fixed it.
