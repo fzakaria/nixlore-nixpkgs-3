@@ -1,44 +1,71 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unp: remove unfree unrar from the default backend list
-Date: Sat, 22 Jun 2019 12:22:49 +0000
-Message-ID: <63649.patch.6fd70901f3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <63649@nixpkgs.nixlore.dev>
-References: <63649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
+Date: Sat, 22 Jun 2019 12:28:01 +0000
+Message-ID: <63643.rc296444393@nixpkgs.nixlore.dev>
+In-Reply-To: <63643.patch.765cd8c2edb8@nixpkgs.nixlore.dev>
+References: <63643@nixpkgs.nixlore.dev> <63643.patch.765cd8c2edb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63649/commits/6fd70901f3d1662c86994910076dd16e31cdfe7c
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#discussion_r296444393
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`unrar` is unfree, meaning `unp` cannot be built by default if `unrar`
-is in its dependencies.
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -14,20 +14,31 @@
+> [...]
+> +  # Darwin-specific
+> +  AudioToolbox ? null,
+> +  Foundation ? null,
+> +  libobjc ? null,
+> +  VideoToolbox ? null,
+> +  # GTK. This is not available on Darwin, since libappindicator-gtk3 is not
+> +  # supported there.
+> +  useGtk ? !stdenv.isDarwin, wrapGAppsHook ? null,
 
-A simple
+Explanation in Pull Request message is quite, sends in a different direction, that it is in the code.
 
-  env NIXPKGS_ALLOW_UNFREE=1 nix-shell -p unrar
+Can you explain adding ```!stdenv.isDarwin``` here.
 
-will make `unp` work with .rar files.
----
- pkgs/tools/archivers/unp/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+If I understand correctly, code now says if system is Darwin - then ```!stdenv.isDarwin``` equals ```false```, which disables derivation dependencies:
+```nix
+{
+buildInputs = []
+  ++ lib.optionals useGtk [
+    glib gtk3 libappindicator-gtk3 libnotify
+    gst_all_1.gstreamer gst_all_1.gst-plugins-base dbus-glib udev
+    libgudev hicolor-icon-theme
+  ];
+}
+```
 
-diff --git a/pkgs/tools/archivers/unp/default.nix b/pkgs/tools/archivers/unp/default.nix
-index 106f75ab3769..6880a49b4db7 100644
---- a/pkgs/tools/archivers/unp/default.nix
-+++ b/pkgs/tools/archivers/unp/default.nix
-@@ -1,7 +1,11 @@
--{ stdenv, lib, fetchurl, makeWrapper, perl, unrar, unzip, gzip, file, extraBackends ? [] }:
-+{ stdenv, lib, fetchurl, makeWrapper, perl
-+, unzip, gzip, file
-+# extractors which are added to unp’s PATH
-+, extraBackends ? []
-+}:
- 
- let
--  runtime_bins =  [ file unrar unzip gzip ] ++ extraBackends;
-+  runtime_bins =  [ file unzip gzip ] ++ extraBackends;
- 
- in stdenv.mkDerivation rec {
-   name = "unp-${version}";
+And disables GTK:
+```nix
+(if useGtk          then "--disable-gtk-update-checks" else "--disable-gtk")
+```
+during build.
+
+Do you want to make Handbrake on macOS headless (in favour of this shows
+```nix
+(if stdenv.isDarwin then "--disable-xcode"             else ""
+```
+, which disables GUI build). Or it _somehow_ uses a different GUI toolkit?
+
+You stated that this "Fix handbrake build by adding a dependency on lzma (for all platforms) and adding some Darwin-specific libraries and patches.", it seems quite misleading.
+
+Did you tried to work-around lack of `libappindicator-gtk3` and what were the results?
+
+AFAIR `libappindicator-gtk3` is a tiny functionality and an optional dependency that I kept in closure, I only work in the Linux space. Are you positive that because of GTK build on macOS is not possible and we required to throw away baby with bathwater (of course I also refer to [official build documentation](https://handbrake.fr/docs/en/1.2.0/developer/build-mac.html)?
+
+Sorry for such a long list of remarks and questions, try to provide closer description to changes.
+
+Also:
+```nix
+# GTK. This is not available on Darwin, since libappindicator-gtk3 is not supported there.
+```
+Does it mean that this code block is not available, or GTK is not available?
+
+To sum-up:
+1. Is `libappindicator-gtk3` is really major required dependency of build on macOS, then we required to make only headless build?
+2. Maybe I missed or do not know some information - then please provide more information.
