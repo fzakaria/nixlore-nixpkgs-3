@@ -1,21 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cassandra: use cassandra's default cluster name "Test Cluster"
-Date: Sat, 22 Jun 2019 21:17:14 +0000
-Message-ID: <63392.r253108409@nixpkgs.nixlore.dev>
-In-Reply-To: <63392@nixpkgs.nixlore.dev>
-References: <63392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] darwin-frameworks: remove CF references
+Date: Sat, 22 Jun 2019 21:54:37 +0000
+Message-ID: <63381.c504701055@nixpkgs.nixlore.dev>
+In-Reply-To: <63381@nixpkgs.nixlore.dev>
+References: <63381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63392#pullrequestreview-253108409
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63381#issuecomment-504701055
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the ping, I forgot about it.
-
-Yeah it's fine.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+I think this is ready now, all the cleanup are cf-private references that are now not required anymore.
