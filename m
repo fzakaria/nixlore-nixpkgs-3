@@ -1,39 +1,33 @@
-From: "Sascha Grunert" <mail@saschagrunert.de>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conmon: 0.2.0 -> 0.3.0
-Date: Sat, 22 Jun 2019 14:56:08 +0000
-Message-ID: <63657.patch.e952dc58985b@nixpkgs.nixlore.dev>
-In-Reply-To: <63657@nixpkgs.nixlore.dev>
-References: <63657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 1.3.2 -> 1.4.4
+Date: Sat, 22 Jun 2019 14:59:05 +0000
+Message-ID: <63658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63657/commits/e952dc58985be62f0b7c36e9306a243f9edc8f1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63658
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <mail@saschagrunert.de>
----
- pkgs/applications/virtualization/conmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update podman to the latest version
+###### Things done
 
-diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
-index 4ef02af106e3..eb143412bd40 100644
---- a/pkgs/applications/virtualization/conmon/default.nix
-+++ b/pkgs/applications/virtualization/conmon/default.nix
-@@ -9,13 +9,13 @@
- stdenv.mkDerivation rec {
-   project = "conmon";
-   name = "${project}-${version}";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = project;
-     rev = "v${version}";
--    sha256 = "08fgkbv7hq62lcq39za9pm2s2j92ismgrkvfm7acwbvajqh9syjb";
-+    sha256 = "0s23gm0cq4mylv882dr1n8bqql42674vny3z58yy77lwzmifc6id";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63658
+base-commit: 872b55a8c1c7fa110f26d5f29a8dc45f43bb267d
