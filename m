@@ -1,20 +1,31 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel: 0.24.0 -> 0.26.0
-Date: Sat, 22 Jun 2019 13:07:51 +0000
-Message-ID: <62336.c504664422@nixpkgs.nixlore.dev>
-In-Reply-To: <62336@nixpkgs.nixlore.dev>
-References: <62336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordpress: create module to replace the httpd subservice
+Date: Sat, 22 Jun 2019 16:42:43 +0000
+Message-ID: <62175.c504680696@nixpkgs.nixlore.dev>
+In-Reply-To: <62175@nixpkgs.nixlore.dev>
+References: <62175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62336#issuecomment-504664422
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62175#issuecomment-504680696
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah Bazel is really really biased towards monorepos with full vendoring.
-
-I think something good integration-wise can be done with resolved workspaces and provided external repositories, but both mechanisms are very much in their infancy and it's unclear how well supported they are:
-
-https://blog.bazel.build/2018/07/09/bazel-sync-and-resolved-file.html
-https://github.com/bazelbuild/bazel/issues/5252
+@FPtje Thanks to @Infinisil I have revised the code and I think it should be acceptable for your needs now. Basic example:
+```
+services.wordpress = {
+  "site1.com" = {
+    database.name = "site1";
+    virtualHost.adminAddr = "admin@site1.com";
+  };
+  "site2.com" = {
+    database.name = "site2";
+    virtualHost.adminAddr = "admin@site2.com";
+    extraConfig = ''
+      define('WP_MEMORY_LIMIT', 'xxxM');
+    '';
+  };
+};
+```
+Can you please take a look and if everything is acceptable test it out and let me know how it works for you?
