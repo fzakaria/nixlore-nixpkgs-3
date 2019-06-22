@@ -1,48 +1,35 @@
-From: "Sascha Grunert" <mail@saschagrunert.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 1.3.2 -> 1.4.4
-Date: Sat, 22 Jun 2019 14:59:06 +0000
-Message-ID: <63658.patch.31feec6b5f37@nixpkgs.nixlore.dev>
-In-Reply-To: <63658@nixpkgs.nixlore.dev>
-References: <63658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hdbscan: fix build
+Date: Sat, 22 Jun 2019 15:15:15 +0000
+Message-ID: <63659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63658/commits/31feec6b5f37e47bda83af974d4d40538c7ff69a
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63659
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <mail@saschagrunert.de>
----
- pkgs/applications/virtualization/podman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Newer `hdbscan` came sooner than I was expecting. don't need the upstream patch anymore. Also seems to need `joblib`, added for the benefit of the py27 version, whose `scikitlearn` doesn't include it.
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index b07365a5ca11..8d264f3062cd 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   name = "podman-${version}";
--  version = "1.3.2";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "libpod";
-     rev    = "v${version}";
--    sha256 = "1j5n08273igj6wm9rrwks9nnklv91060bn1yv3ak78csxc05whs3";
-+    sha256 = "13qgrvqawrrz4apdcds4amkljyjzx056545962wk8p0d291hqv5a";
-   };
- 
-   goPackagePath = "github.com/containers/libpod";
-@@ -39,7 +39,7 @@ buildGoPackage rec {
-     homepage = https://podman.io/;
-     description = "A program for managing pods, containers and container images";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ vdemeester ];
-+    maintainers = with maintainers; [ vdemeester saschagrunert ];
-     platforms = platforms.linux;
-   };
- }
+~Won't build until https://github.com/NixOS/nixpkgs/issues/63573 is fixed, hence draft.~
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63659
+base-commit: 8b7c42032ea563d545712272cfa7d10fd9b60681
