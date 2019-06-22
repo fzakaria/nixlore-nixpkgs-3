@@ -1,39 +1,76 @@
-From: "bake" <bake@users.noreply.github.com>
+From: "bake" <bake@192k.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Gitolite: Make directory readable for the group
-Date: Sat, 22 Jun 2019 19:59:18 +0000
-Message-ID: <63668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitolite: dataDir group-readable
+Date: Sat, 22 Jun 2019 19:59:19 +0000
+Message-ID: <63668.patch.4aea5c34abf8@nixpkgs.nixlore.dev>
+In-Reply-To: <63668@nixpkgs.nixlore.dev>
+References: <63668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63668/commits/4aea5c34abf8e0a541f4dae1eca010ee2935e299
 X-GitHub-Login: bake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using a frontend like GitWeb or cgit together with Gitolite requires the HTTPD serving the UI and Gitolite sharing a group and [setting UMASK](https://nixos.org/nixos/options.html#services.gitolite.extragitoliterc) to [something like `0027`](https://gitolite.com/gitolite/rc.html#specific-variables). This however does not modify permissions on [Gitolites directory](https://nixos.org/nixos/options.html#services.gitolite.datadir) in which it stores repositories.
-
-Is this usecase common enough to change the permissions by default?
-
-###### Things done
-
-Setting the directory permissions to allow users in the same group as Gitolite to read its directory. This should be enough if it is in an already readable directory like `/var/lib` or `/home`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitolite.nix | 29 ++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63668
-base-commit: 92e1376cc3e37ee72f1417df05032556d39853c1
+diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
+index c7f2a168f8ab..cbe2c06ab651 100644
+--- a/nixos/modules/services/misc/gitolite.nix
++++ b/nixos/modules/services/misc/gitolite.nix
+@@ -143,21 +143,37 @@ in
+     users.users.${cfg.user} = {
+       description     = "Gitolite user";
+       home            = cfg.dataDir;
+-      createHome      = true;
+       uid             = config.ids.uids.gitolite;
+       group           = cfg.group;
+       useDefaultShell = true;
+     };
+     users.groups."${cfg.group}".gid = config.ids.gids.gitolite;
+ 
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' 0750 ${cfg.user} ${cfg.group} - -"
++      "d '${cfg.dataDir}'/.gitolite - ${cfg.user} ${cfg.group} - -"
++      "d '${cfg.dataDir}'/.gitolite/logs - ${cfg.user} ${cfg.group} - -"
++
++      "Z ${cfg.dataDir} 0750 ${cfg.user} ${cfg.group} - -"
++    ];
++
+     systemd.services."gitolite-init" = {
+       description = "Gitolite initialization";
+       wantedBy    = [ "multi-user.target" ];
+       unitConfig.RequiresMountsFor = cfg.dataDir;
+ 
+-      serviceConfig.User = "${cfg.user}";
+-      serviceConfig.Type = "oneshot";
+-      serviceConfig.RemainAfterExit = true;
++      environment = {
++        GITOLITE_RC = ".gitolite.rc";
++        GITOLITE_RC_DEFAULT = "${rcDir}/gitolite.rc.default";
++      };
++
++      serviceConfig = {
++        Type = "oneshot";
++        User = cfg.user;
++        Group = cfg.group;
++        WorkingDirectory = "~";
++        RemainAfterExit = true;
++      };
+ 
+       path = [ pkgs.gitolite pkgs.git pkgs.perl pkgs.bash pkgs.diffutils config.programs.ssh.package ];
+       script =
+@@ -187,11 +203,6 @@ in
+           '';
+       in
+         ''
+-          cd ${cfg.dataDir}
+-          mkdir -p .gitolite/logs
+-
+-          GITOLITE_RC=.gitolite.rc
+-          GITOLITE_RC_DEFAULT=${rcDir}/gitolite.rc.default
+           if ( [[ ! -e "$GITOLITE_RC" ]] && [[ ! -L "$GITOLITE_RC" ]] ) ||
+              ( [[ -f "$GITOLITE_RC" ]] && diff -q "$GITOLITE_RC" "$GITOLITE_RC_DEFAULT" >/dev/null ) ||
+              ( [[ -L "$GITOLITE_RC" ]] && [[ "$(readlink "$GITOLITE_RC")" =~ ^/nix/store/ ]] )
