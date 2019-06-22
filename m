@@ -1,36 +1,40 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 60.7.1 -> 60.7.2
-Date: Sat, 22 Jun 2019 01:37:16 +0000
-Message-ID: <63640.patch.54b64daf14a7@nixpkgs.nixlore.dev>
-In-Reply-To: <63640@nixpkgs.nixlore.dev>
-References: <63640@nixpkgs.nixlore.dev>
+Subject: VLC needs libaacs for encrypted Blu Ray
+Date: Sat, 22 Jun 2019 02:53:26 +0000
+Message-ID: <63641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63640/commits/54b64daf14a7fc0d3799c5ae8fd5d1497ed03106
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63641
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 7fc94d43457a..36eb46e5ef72 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -24,11 +24,11 @@ let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in stdenv.mkDerivation rec {
-   name = "thunderbird-${version}";
--  version = "60.7.1";
-+  version = "60.7.2";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "25dgbshgfmalxyah9rrgrxi4n0bmj0agcllz2hzv37w7makkl7qpf4wr859ykymmmvawcs8n747ppq9x73gn32bw88bjyxv2bn4l78q";
-+    sha512 = "09fg8rzbg0nl5b7p3s6pnai3xgsnga1wcxii2rjnky4p96di94jby9whrjidnj2ixxmjqwysnaif6lj5mq9pr7l48qhd9vjbb3vp2g8";
-   };
- 
-   # from firefox, but without sound libraries
+I think all it needs is libaacs in its buildInputs. I tried doing this myself, but ran into multiple build errors, which are seemingly not caused by the change... even just trying to rebuild it with no substantial changes (at 83ba5afcc9682b52b39a9a958f730b966cc369c5) gives me build errors. How is this building and why can't I build it??
+
+```
+configuring
+fixing libtool script ./autotools/ltmain.sh
+no configure script, doing nothing
+sed: can't read config.h: No such file or directory
+builder for '/nix/store/db0fcyq3f005549ksxwx7jrx4hz5jcbh-vlc-3.0.7.1.drv' failed with exit code 2
+```
+
+### Steps to reproduce
+
+Try to rebuild VLC on your own.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.11, NixOS, 19.09pre183392.83ba5afcc96 (Loris)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre183392.83ba5afcc96"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs` (overridden during rebuild)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63641
