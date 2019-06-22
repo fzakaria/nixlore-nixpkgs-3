@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve-connect: 0.89 -> 0.90
-Date: Sat, 22 Jun 2019 01:07:29 +0000
-Message-ID: <63428.merged.1561165649@nixpkgs.nixlore.dev>
-In-Reply-To: <63428@nixpkgs.nixlore.dev>
-References: <63428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: init at 2019.5
+Date: Sat, 22 Jun 2019 01:08:21 +0000
+Message-ID: <63420.c504613976@nixpkgs.nixlore.dev>
+In-Reply-To: <63420@nixpkgs.nixlore.dev>
+References: <63420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63428
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63420#issuecomment-504613976
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f40e5d9a296af6ea2d919f06c07102fae0386e2.
+Thank you @lambdaloop and @worldofpeace.
