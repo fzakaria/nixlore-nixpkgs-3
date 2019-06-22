@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.dde-launcher: init at 4.6.13
-Date: Sat, 22 Jun 2019 21:33:29 +0000
-Message-ID: <63675.c504699879@nixpkgs.nixlore.dev>
-In-Reply-To: <63675@nixpkgs.nixlore.dev>
-References: <63675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_4_{14,19}: restore __kernel_fpu_{begin,restore}
+Date: Sat, 22 Jun 2019 21:34:11 +0000
+Message-ID: <63665.c504699929@nixpkgs.nixlore.dev>
+In-Reply-To: <63665@nixpkgs.nixlore.dev>
+References: <63665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675#issuecomment-504699879
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63665#issuecomment-504699929
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build deepin.dde-launcher
+@Mic92 Both build, merge this one too?
