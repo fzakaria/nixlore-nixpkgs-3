@@ -1,17 +1,15 @@
-From: "smithtim" <smithtim@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing: remote devices lost on reboot
-Date: Sat, 22 Jun 2019 22:05:34 +0000
-Message-ID: <63662.c504701639@nixpkgs.nixlore.dev>
-In-Reply-To: <63662@nixpkgs.nixlore.dev>
-References: <63662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeIntel: 20190514 -> 20190618
+Date: Sat, 22 Jun 2019 22:13:32 +0000
+Message-ID: <63674.c504702116@nixpkgs.nixlore.dev>
+In-Reply-To: <63674@nixpkgs.nixlore.dev>
+References: <63674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63662#issuecomment-504701639
-X-GitHub-Login: smithtim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63674#issuecomment-504702116
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That worked, thanks!
-
-Maybe these options should default to `false`?  I did not even know about the accompanying options `services.syncthing.declarative.devices` and `services.syncthing.declarative.folders`, and had not set them.
+@ofborg build microcodeIntel
