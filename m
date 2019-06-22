@@ -1,24 +1,37 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elixir_1_9: init at 1.9.0
-Date: Sat, 22 Jun 2019 18:32:59 +0000
-Message-ID: <63606.rc296453559@nixpkgs.nixlore.dev>
-In-Reply-To: <63606.patch.24a2ee8fac09@nixpkgs.nixlore.dev>
-References: <63606@nixpkgs.nixlore.dev> <63606.patch.24a2ee8fac09@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] protobuf: remove 3.4 and 3.5
+Date: Sat, 22 Jun 2019 18:43:09 +0000
+Message-ID: <63663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606#discussion_r296453559
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63663
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-> @@ -22,10 +22,8 @@ in
->  
->      buildInputs = [ erlang rebar makeWrapper ];
->  
-> -    LOCALE_ARCHIVE = stdenv.lib.optionalString stdenv.isLinux
+###### Motivation for this change
 
-Are you sure this isn't necessary anymore? It as added to fix #30047.
+Unless I missed something, protobuf 3.4 and 3.5 are not used in nixpkgs anymore and can be removed.
 
-/cc @gleber
+###### Things done
+
+Remove protobuf 3.4 and 3.5.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63663
+base-commit: c687da89401659990de17ddabfce68cfaa26498c
