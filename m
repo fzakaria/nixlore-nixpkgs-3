@@ -1,15 +1,19 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Staging next
-Date: Sun, 23 Jun 2019 07:30:23 +0000
-Message-ID: <62209.c504727563@nixpkgs.nixlore.dev>
-In-Reply-To: <62209@nixpkgs.nixlore.dev>
-References: <62209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.0.8 -> 1.0.12
+Date: Sun, 23 Jun 2019 08:44:06 +0000
+Message-ID: <62280.rc296471093@nixpkgs.nixlore.dev>
+In-Reply-To: <62280.rc291849867@nixpkgs.nixlore.dev>
+References: <62280@nixpkgs.nixlore.dev> <62280.rc291849867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62209#issuecomment-504727563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62280#discussion_r296471093
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, sqlite is discussed on https://github.com/NixOS/nixpkgs/issues/63157 and linked places.  I still can't see what to do about this kernel trace, I'm afraid.
+> diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+> @@ -22,31 +22,20 @@
+>  # Plugins don't appear to be working in this version, so disable them by not
+
+I did that and merged.  The last report doesn't show any worsening, so I didn't see any reason for waiting further with this.
