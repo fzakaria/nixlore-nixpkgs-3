@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd: add noscan mode
-Date: Sun, 23 Jun 2019 20:57:07 +0000
-Message-ID: <63699.c504786360@nixpkgs.nixlore.dev>
-In-Reply-To: <63699@nixpkgs.nixlore.dev>
-References: <63699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ksonnet: remove package
+Date: Sun, 23 Jun 2019 21:12:52 +0000
+Message-ID: <63702.c504787620@nixpkgs.nixlore.dev>
+In-Reply-To: <63702@nixpkgs.nixlore.dev>
+References: <63702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63699#issuecomment-504786360
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63702#issuecomment-504787620
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add yourself as maintainer?
+I'm pretty sure this is going to be forked, ksonnet is quite popular in some circles.
+
+since you're the maintainer I think the decision should be up to you
