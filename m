@@ -1,37 +1,44 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hidapi: enable on darwin
-Date: Sun, 23 Jun 2019 17:17:58 +0000
-Message-ID: <63695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hidapi: enable on darwin
+Date: Sun, 23 Jun 2019 17:17:59 +0000
+Message-ID: <63695.patch.2933681be0e0@nixpkgs.nixlore.dev>
+In-Reply-To: <63695@nixpkgs.nixlore.dev>
+References: <63695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63695/commits/2933681be0e04e3ef87b3977b41e423cba6249b3
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package is cross-platform, and only uses libusb on linux and bsd.
-
-Is the `with` too messy?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/hidapi/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63695
-base-commit: 73d5c7e547773fa67361b567218772dc0e6b8705
+diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
+index d06cc89ff1f6..2d78a45da8c0 100644
+--- a/pkgs/development/python-modules/hidapi/default.nix
++++ b/pkgs/development/python-modules/hidapi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, libusb1, udev, fetchPypi, buildPythonPackage, cython }:
++{ stdenv, libusb1, udev, darwin, fetchPypi, buildPythonPackage, cython }:
+ 
+ buildPythonPackage rec {
+   pname = "hidapi";
+@@ -9,10 +9,13 @@ buildPythonPackage rec {
+     sha256 = "e0be1aa6566979266a8fc845ab0e18613f4918cf2c977fe67050f5dc7e2a9a97";
+   };
+ 
+-  propagatedBuildInputs = [ libusb1 udev cython ];
++  propagatedBuildInputs =
++    stdenv.lib.optionals stdenv.isLinux [ libusb1 udev ] ++
++    stdenv.lib.optionals stdenv.isDarwin [ darwin.IOKit darwin.apple_sdk.frameworks.CoreFoundation ] ++
++    [ cython ];
+ 
+   # Fix the USB backend library lookup
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString stdenv.isLinux ''
+     libusb=${libusb1.dev}/include/libusb-1.0
+     test -d $libusb || { echo "ERROR: $libusb doesn't exist, please update/fix this build expression."; exit 1; }
+     sed -i -e "s|/usr/include/libusb-1.0|$libusb|" setup.py
