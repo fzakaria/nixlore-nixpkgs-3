@@ -1,27 +1,54 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx11: init at 11.0.3+1
-Date: Sun, 23 Jun 2019 13:19:11 +0000
-Message-ID: <63574.c504751499@nixpkgs.nixlore.dev>
-In-Reply-To: <63574@nixpkgs.nixlore.dev>
-References: <63574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
+Date: Sun, 23 Jun 2019 13:35:19 +0000
+Message-ID: <63622.c504752959@nixpkgs.nixlore.dev>
+In-Reply-To: <63622@nixpkgs.nixlore.dev>
+References: <63622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63574#issuecomment-504751499
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#issuecomment-504752959
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm this seems to be causing an evaluation failure on darwin?
+Ahh, I do understand what you mean now!
 
+I'd also apply this:
+```diff
+--- i/nixos/modules/services/misc/zoneminder.nix
++++ w/nixos/modules/services/misc/zoneminder.nix
+@@ -147,6 +147,7 @@ in {
+           default = "zmuser";
+           description = ''
+             Username for accessing the database.
++            Not used if <literal>createLocally</literal> is set.
+           '';
+         };
+ 
+@@ -155,6 +156,7 @@ in {
+           default = "zmpass";
+           description = ''
+             Username for accessing the database.
++            Not used if <literal>createLocally</literal> is set.
+           '';
+         };
+       };
+@@ -208,7 +210,7 @@ in {
+         package = lib.mkDefault pkgs.mariadb;
+         ensureDatabases = [ cfg.database.name ];
+         ensureUsers = [{
+-          name = cfg.database.username;
++          name = user;
+           ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
+         }];
+       };
 ```
-error: while querying the derivation named 'openjfx-modular-sdk-11.0.3-11.0.3+1':
-while evaluating 'assertValidity' at /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:246:20, called from /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/make-derivation.nix:278:18:
-while evaluating 'checkValidity' at /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:227:19, called from /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:247:18:
-while evaluating 'hasDeniedUnfreeLicense' at /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:63:28, called from /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:228:8:
-while evaluating 'isUnfree' at /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:49:14, called from /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:66:5:
-while evaluating 'toList' at /Users/r/code/nixpkgs-devel/lib/lists.nix:270:12, called from /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/check-meta.nix:66:15:
-while evaluating the attribute 'meta.license' at /Users/r/code/nixpkgs-devel/pkgs/development/compilers/openjdk/openjfx/11.nix:105:5:
-while evaluating the attribute 'meta.license' at /Users/r/code/nixpkgs-devel/pkgs/stdenv/generic/make-derivation.nix:319:19:
-attribute 'license' missing, at /Users/r/code/nixpkgs-devel/pkgs/development/compilers/openjdk/openjfx/11.nix:105:15
+Because when used locally the Linux user is used for socket authentication as seen in this line:
 ```
+     ZM_DB_USER=${if cfg.database.createLocally then user else cfg.database.username}
+```
+Also the nginx config validator issues a warning on `location /cache {` that there should be a trailing slash.
+You, @aanderse seem to have a lot of experience with nginx. Could adding a slash there have negative consequences?
+
+I built and am running these changes and it looks okay. I have never really fully used this service so I'm not sure if everything is working. I just discovered the issue while trying to make it run for a friend.
