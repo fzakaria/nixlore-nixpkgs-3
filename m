@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] roon-server: init at 100600401
-Date: Sun, 23 Jun 2019 23:24:10 +0000
-Message-ID: <63551.rc296502776@nixpkgs.nixlore.dev>
-In-Reply-To: <63551.patch.725e2793dd1c@nixpkgs.nixlore.dev>
-References: <63551@nixpkgs.nixlore.dev> <63551.patch.725e2793dd1c@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2019 23:26:15 +0000
+Message-ID: <63551.rc296502860@nixpkgs.nixlore.dev>
+In-Reply-To: <63551.rc296502776@nixpkgs.nixlore.dev>
+References: <63551@nixpkgs.nixlore.dev> <63551.rc296502776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63551#discussion_r296502776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63551#discussion_r296502860
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Check script
 > +    sed -i '3i PATH=$PATH:${cifs-utils}/bin:${ffmpeg}/bin:${libav}/bin' check.sh
 
-You can do this instead: ```PATH=$PATH:${lib.makeBinPath [ cifs-utils ffmpeg libav ]}```
+And alternative (it really depends on what's easier to maintain), is to use ```wrapProgram``` on the script as sed statements can be a real pain when things change upstream.
