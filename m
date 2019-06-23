@@ -1,22 +1,35 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python packages
-Date: Sun, 23 Jun 2019 17:18:33 +0000
-Message-ID: <63692.rc296490398@nixpkgs.nixlore.dev>
-In-Reply-To: <63692.rc296489850@nixpkgs.nixlore.dev>
-References: <63692@nixpkgs.nixlore.dev> <63692.rc296489850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: remove leftover of virtualisation.qemu.program
+Date: Sun, 23 Jun 2019 17:22:06 +0000
+Message-ID: <63696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692#discussion_r296490398
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63696
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django_tables2/default.nix b/pkgs/development/python-modules/django_tables2/default.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, django }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "django-tables2";
+###### Motivation for this change
+Fix #63299
 
-The package is called django-tables2, see https://pypi.org/project/django-tables2/
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63696
+base-commit: 8d1510abfb592339e13ce8f6db6f29c1f8b72924
