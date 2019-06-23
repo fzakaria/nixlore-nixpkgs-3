@@ -1,15 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-tool: init at 0.9.0
-Date: Sun, 23 Jun 2019 11:32:38 +0000
-Message-ID: <63655.c504743144@nixpkgs.nixlore.dev>
-In-Reply-To: <63655@nixpkgs.nixlore.dev>
-References: <63655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccache: init at 0.2.8
+Date: Sun, 23 Jun 2019 11:47:22 +0000
+Message-ID: <63648.rc296477558@nixpkgs.nixlore.dev>
+In-Reply-To: <63648.rc296460855@nixpkgs.nixlore.dev>
+References: <63648@nixpkgs.nixlore.dev> <63648.rc296460855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63655#issuecomment-504743144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63648#discussion_r296477558
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me on non-nixos linux x86_64 too. I've pushed the resultant closure of `/nix/store/yfgbng5kkp68kghq48l2925cklhqkidd-sequoia-tool-0.8.0` up to https://ris.cachix.org/ if you want to inspect it.
+> diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  cargoSha256 = "1lafzin92h1hb1hqmbrsxja44nj8mpbsxhwcjr6rf5yrclgwmcxj";
+> +  cargoBuildFlags = [ "--features=all" ];
+> +  nativeBuildInputs = [
+> +    pkgconfig cargo rustc
+> +  ];
+> +  buildInputs = [
+> +    openssl
+> +  ];
+
+Perfect.
