@@ -1,39 +1,101 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Qt5 + Darwin fixes
-Date: Sun, 23 Jun 2019 22:33:10 +0000
-Message-ID: <63707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qttools: patch qmlimportscanner for darwin builds
+Date: Sun, 23 Jun 2019 22:33:11 +0000
+Message-ID: <63707.patch.79c0e740a7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <63707@nixpkgs.nixlore.dev>
+References: <63707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63707/commits/79c0e740a7f90eb8e0e1c621ea7f50d54bbeb069
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing qt5 and darwin building.
+This needs to be the full path for qtmacdeploy to work. We add
+${qt5.qttools.dev}/bin/qmlimportscanner as the default.
 
-- Support qt5.12
-- patch for missing qmlimportscanner in macdeployqt
-- add MetalKit
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #63093
 ---
+ .../development/libraries/qt-5/5.11/qttools.patch | 15 +++++++++++++++
+ pkgs/development/libraries/qt-5/5.12/default.nix  |  1 +
+ .../development/libraries/qt-5/5.12/qttools.patch | 15 +++++++++++++++
+ .../libraries/qt-5/modules/qttools.nix            |  5 ++++-
+ 4 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.12/qttools.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63707
-base-commit: 852d81d6077df5e642bf41825ac7cb5c799a13b9
+diff --git a/pkgs/development/libraries/qt-5/5.11/qttools.patch b/pkgs/development/libraries/qt-5/5.11/qttools.patch
+index fbba439ef7a5..622efc35b6b6 100644
+--- a/pkgs/development/libraries/qt-5/5.11/qttools.patch
++++ b/pkgs/development/libraries/qt-5/5.11/qttools.patch
+@@ -69,3 +69,18 @@ index 4318b16f..d60db4ff 100644
+      _qt5_LinguistTools_check_file_exists(${imported_location})
+  
+      set_target_properties(Qt5::lconvert PROPERTIES
++--- a/src/macdeployqt/shared/shared.cpp
+++++ b/src/macdeployqt/shared/shared.cpp
++@@ -1241,6 +1241,12 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
++     if (!QFile(qmlImportScannerPath).exists())
++         qmlImportScannerPath = QCoreApplication::applicationDirPath() + "/qmlimportscanner";
++ 
+++#ifdef NIXPKGS_QMLIMPORTSCANNER
+++    // Fallback: Nixpkgs hardcoded path
+++    if (!QFile(qmlImportScannerPath).exists())
+++        qmlImportScannerPath = NIXPKGS_QMLIMPORTSCANNER;
+++#endif
+++
++     // Verify that we found a qmlimportscanner binary
++     if (!QFile(qmlImportScannerPath).exists()) {
++         LogError() << "qmlimportscanner not found at" << qmlImportScannerPath;
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index ef0cf97a428d..2aa7d0f71ee0 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -66,6 +66,7 @@ let
+         ./qtwebkit-darwin-no-readline.patch
+         ./qtwebkit-darwin-no-qos-classes.patch
+       ];
++    qttools = [ ./qttools.patch ];
+   };
+ 
+   mkDerivation =
+diff --git a/pkgs/development/libraries/qt-5/5.12/qttools.patch b/pkgs/development/libraries/qt-5/5.12/qttools.patch
+new file mode 100644
+index 000000000000..8ae12198ca25
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.12/qttools.patch
+@@ -0,0 +1,15 @@
++--- a/src/macdeployqt/shared/shared.cpp
+++++ b/src/macdeployqt/shared/shared.cpp
++@@ -1241,6 +1241,12 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
++     if (!QFile(qmlImportScannerPath).exists())
++         qmlImportScannerPath = QCoreApplication::applicationDirPath() + "/qmlimportscanner";
++ 
+++#ifdef NIXPKGS_QMLIMPORTSCANNER
+++    // Fallback: Nixpkgs hardcoded path
+++    if (!QFile(qmlImportScannerPath).exists())
+++        qmlImportScannerPath = NIXPKGS_QMLIMPORTSCANNER;
+++#endif
+++
++     // Verify that we found a qmlimportscanner binary
++     if (!QFile(qmlImportScannerPath).exists()) {
++         LogError() << "qmlimportscanner not found at" << qmlImportScannerPath;
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+index 622d841b4051..573472a8b5ab 100644
+--- a/pkgs/development/libraries/qt-5/modules/qttools.nix
++++ b/pkgs/development/libraries/qt-5/modules/qttools.nix
+@@ -1,4 +1,4 @@
+-{ qtModule, stdenv, lib, qtbase }:
++{ qtModule, stdenv, lib, qtbase, qtdeclarative }:
+ 
+ with lib;
+ 
+@@ -32,5 +32,8 @@ qtModule {
+     "bin/macdeployqt"
+   ];
+ 
++  NIX_CFLAGS_COMPILE =
++    lib.optional stdenv.isDarwin ''-DNIXPKGS_QMLIMPORTSCANNER="${qtdeclarative.dev}/bin/qmlimportscanner"'';
++
+   setupHook = ../hooks/qttools-setup-hook.sh;
+ }
