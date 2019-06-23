@@ -1,17 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
-Date: Sun, 23 Jun 2019 13:39:09 +0000
-Message-ID: <63622.c504753344@nixpkgs.nixlore.dev>
-In-Reply-To: <63622@nixpkgs.nixlore.dev>
-References: <63622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] asciidoctor: add rouge to dependencies
+Date: Sun, 23 Jun 2019 13:46:01 +0000
+Message-ID: <63689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#issuecomment-504753344
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63689
+X-GitHub-Login: svalaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You, @aanderse seem to have a lot of experience with nginx. Could adding a slash there have negative consequences?
+###### Motivation for this change
 
-@JohnAZoidberg You must be confusing me with someone else. I have never used `nginx` before.
+Add syntax highlighting support via rouge.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63689
+base-commit: 6ea5cf34b211b9ddcdb8a30cead68ee461b65c13
