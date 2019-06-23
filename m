@@ -1,65 +1,68 @@
 From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pythonPackages.pyscreenshot: init at 0.5.1
-Date: Sun, 23 Jun 2019 15:42:53 +0000
-Message-ID: <63692.patch.f945d76394c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pythonPackages.pyvirtualdisplay: init at 0.2.3
+Date: Sun, 23 Jun 2019 15:42:54 +0000
+Message-ID: <63692.patch.43a1ed0415e0@nixpkgs.nixlore.dev>
 In-Reply-To: <63692@nixpkgs.nixlore.dev>
 References: <63692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/f945d76394c8ca9ca95a3ecbad0882f33d5d2550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/43a1ed0415e0901a081d3762c845f76d2c052e27
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyscreenshot/default.nix   | 26 +++++++++++++++++++
+ .../pyvirtualdisplay/default.nix              | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscreenshot/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyvirtualdisplay/default.nix
 
-diff --git a/pkgs/development/python-modules/pyscreenshot/default.nix b/pkgs/development/python-modules/pyscreenshot/default.nix
+diff --git a/pkgs/development/python-modules/pyvirtualdisplay/default.nix b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
 new file mode 100644
-index 000000000000..65846760627a
+index 000000000000..ad8081f28ec1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscreenshot/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, fetchPypi, EasyProcess }:
++++ b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchPypi, EasyProcess, entrypoint2, pathpy
++, pillow, pyscreenshot, nose
++}:
 +
 +buildPythonPackage rec {
-+  pname = "pyscreenshot";
-+  version = "0.5.1";
++  pname = "PyVirtualDisplay";
++  version = "0.2.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "171mpyvxqxjzrj9m6xc1qwyvam4ab62jdazkzkkx830wlqbnvv0r";
++    sha256 = "1ankzn4d3akm3dkbsl1w988kjgad07lp3brh1kkwn9v75pm073b5";
 +  };
 +
 +  propagatedBuildInputs = [ EasyProcess ];
++  checkInputs = [ entrypoint2 nose pathpy pillow pyscreenshot ];
 +
-+  # disabled test because of cyclic dependency with pyvirtualdisplay
-+  doCheck = false;
-+
-+  #checkInputs = [ nose pillow pyvirtualdisplay ];
-+  #checkPhase = "nosetests -v easy test_scrot.py test_imagemagick.py";
++  checkPhase = ''
++    runHook preCheck
++    nosetests -v .
++    runHook postCheck
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python screenshot utility";
-+    homepage = https://github.com/ponty/pyscreenshot;
++    description = "Python wrapper for Xvfb, Xephyr and Xvnc";
++    homepage = https://github.com/ponty/pyvirtualdisplay;
 +    license = licenses.bsd2;
 +    maintainers = with maintainers; [ gerschtli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 078429f2ab7a..58da4127f59b 100644
+index 58da4127f59b..6d1060c6e784 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2732,6 +2732,8 @@ in {
+@@ -1136,6 +1136,8 @@ in {
  
-   pyroute2 = callPackage ../development/python-modules/pyroute2 { };
+   pyvcd = callPackage ../development/python-modules/pyvcd { };
  
-+  pyscreenshot = callPackage ../development/python-modules/pyscreenshot { };
++  pyvirtualdisplay = callPackage ../development/python-modules/pyvirtualdisplay { };
 +
-   pyspf = callPackage ../development/python-modules/pyspf { };
+   pyvoro = callPackage ../development/python-modules/pyvoro { };
  
-   pysptk = callPackage ../development/python-modules/pysptk { };
+   relatorio = callPackage ../development/python-modules/relatorio { };
