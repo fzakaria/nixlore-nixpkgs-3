@@ -1,62 +1,65 @@
 From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pythonPackages.django-tables2: init at 2.0.6
-Date: Sun, 23 Jun 2019 15:42:50 +0000
-Message-ID: <63692.patch.9d215aa62df1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.pylint-django: init at 2.0.9
+Date: Sun, 23 Jun 2019 15:42:51 +0000
+Message-ID: <63692.patch.ebc7951c27c7@nixpkgs.nixlore.dev>
 In-Reply-To: <63692@nixpkgs.nixlore.dev>
 References: <63692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/9d215aa62df13e3f3ec4a90a5da3deca26a42073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/ebc7951c27c797cd912061fa7e557766e8e5e9d4
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-tables2/default.nix | 23 +++++++++++++++++++
+ .../python-modules/pylint-django/default.nix  | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-tables2/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylint-django/default.nix
 
-diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
+diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
 new file mode 100644
-index 000000000000..a5fb9c9d815d
+index 000000000000..a098b041adcc
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-tables2/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, django }:
++++ b/pkgs/development/python-modules/pylint-django/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildPythonPackage, fetchPypi, pylint-plugin-utils, pylint
++, django-tables2, factory_boy, pytest, python, isPy27 }:
 +
 +buildPythonPackage rec {
-+  pname = "django-tables2";
-+  version = "2.0.6";
++  pname = "pylint-django";
++  version = "2.0.9";
++
++  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1bm022gbm3l4ngamjb6icg25047js64yar3mpdwpn59sc038c0wq";
++    sha256 = "1xbnmsh3d820am2blrpc5cl371il66182z80dni9gp7vpxi2amn0";
 +  };
 +
-+  propagatedBuildInputs = [ django ];
++  propagatedBuildInputs = [ pylint-plugin-utils pylint ];
++  checkInputs = [ django-tables2 factory_boy pytest ];
 +
-+  # test files not included in package
-+  doCheck = false;
++  checkPhase = "${python.interpreter} pylint_django/tests/test_func.py";
 +
 +  meta = with stdenv.lib; {
-+    description = "An app for creating HTML tables";
-+    homepage = "https://django-tables2.readthedocs.io/en/latest/";
-+    license = licenses.bsd2;
++    description = "Pylint plugin for improving code analysis for when using Django";
++    homepage = https://github.com/PyCQA/pylint-django;
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [ gerschtli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df0da2c23bcc..f8e23f621e7b 100644
+index f8e23f621e7b..37bff28c18f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2979,6 +2979,8 @@ in {
+@@ -4415,6 +4415,8 @@ in {
+   pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
+            else callPackage ../development/python-modules/pylint/1.9.nix { };
  
-   django_silk = callPackage ../development/python-modules/django_silk { };
- 
-+  django-tables2 = callPackage ../development/python-modules/django-tables2 { };
++  pylint-django = callPackage ../development/python-modules/pylint-django { };
 +
-   django_taggit = callPackage ../development/python-modules/django_taggit { };
+   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
  
-   django_treebeard = callPackage ../development/python-modules/django_treebeard { };
+   pyomo = callPackage ../development/python-modules/pyomo { };
