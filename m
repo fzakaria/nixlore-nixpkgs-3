@@ -1,59 +1,62 @@
 From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pythonPackages.pylint-plugin-utils: init at 0.5
-Date: Sun, 23 Jun 2019 15:42:49 +0000
-Message-ID: <63692.patch.99228255a09b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.django-tables2: init at 2.0.6
+Date: Sun, 23 Jun 2019 15:42:50 +0000
+Message-ID: <63692.patch.9d215aa62df1@nixpkgs.nixlore.dev>
 In-Reply-To: <63692@nixpkgs.nixlore.dev>
 References: <63692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/99228255a09b94cbd5ba548080a17a4df7758267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/9d215aa62df13e3f3ec4a90a5da3deca26a42073
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pylint-plugin-utils/default.nix           | 20 +++++++++++++++++++
+ .../python-modules/django-tables2/default.nix | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylint-plugin-utils/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-tables2/default.nix
 
-diff --git a/pkgs/development/python-modules/pylint-plugin-utils/default.nix b/pkgs/development/python-modules/pylint-plugin-utils/default.nix
+diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
 new file mode 100644
-index 000000000000..1adf2e533e31
+index 000000000000..a5fb9c9d815d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylint-plugin-utils/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pylint }:
++++ b/pkgs/development/python-modules/django-tables2/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, django }:
 +
 +buildPythonPackage rec {
-+  pname = "pylint-plugin-utils";
-+  version = "0.5";
++  pname = "django-tables2";
++  version = "2.0.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0x0bpbvfjhqixz15nz7469m8jdaj9as3dwghw41h0ywbxbak37ld";
++    sha256 = "1bm022gbm3l4ngamjb6icg25047js64yar3mpdwpn59sc038c0wq";
 +  };
 +
-+  propagatedBuildInputs = [ pylint ];
++  propagatedBuildInputs = [ django ];
++
++  # test files not included in package
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Utilities and helpers for writing Pylint plugins";
-+    homepage = https://github.com/PyCQA/pylint-plugin-utils;
-+    license = licenses.gpl2;
++    description = "An app for creating HTML tables";
++    homepage = "https://django-tables2.readthedocs.io/en/latest/";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ gerschtli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59b0819eb362..df0da2c23bcc 100644
+index df0da2c23bcc..f8e23f621e7b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4413,6 +4413,8 @@ in {
-   pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
-            else callPackage ../development/python-modules/pylint/1.9.nix { };
+@@ -2979,6 +2979,8 @@ in {
  
-+  pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
+   django_silk = callPackage ../development/python-modules/django_silk { };
+ 
++  django-tables2 = callPackage ../development/python-modules/django-tables2 { };
 +
-   pyomo = callPackage ../development/python-modules/pyomo { };
+   django_taggit = callPackage ../development/python-modules/django_taggit { };
  
-   pyopencl = callPackage ../development/python-modules/pyopencl { };
+   django_treebeard = callPackage ../development/python-modules/django_treebeard { };
