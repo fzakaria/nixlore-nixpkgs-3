@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf: remove 3.4 and 3.5
-Date: Sun, 23 Jun 2019 08:09:25 +0000
-Message-ID: <63663.closed.1561277365@nixpkgs.nixlore.dev>
-In-Reply-To: <63663@nixpkgs.nixlore.dev>
-References: <63663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecfg: 0.9.1 -> 0.12.0
+Date: Sun, 23 Jun 2019 08:11:01 +0000
+Message-ID: <63681.rc296470026@nixpkgs.nixlore.dev>
+In-Reply-To: <63681.patch.e9defe374365@nixpkgs.nixlore.dev>
+References: <63681@nixpkgs.nixlore.dev> <63681.patch.e9defe374365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63663
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63681#discussion_r296470026
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
+> @@ -1,22 +1,22 @@
+> [...]
+> -let version = "0.9.1"; in
+> +let version = "0.12.0"; in
+>  
+>  buildGoPackage {
+>    name = "kubecfg-${version}";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "ksonnet";
+
+Why change owner? This is something worth mentioning in the commit message.
