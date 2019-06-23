@@ -1,15 +1,29 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt 5.12.0 -> 5.12.3 WIP
-Date: Thu, 20 Jun 2019 01:00:46 +0000
-Message-ID: <60119.c503799845@nixpkgs.nixlore.dev>
-In-Reply-To: <60119@nixpkgs.nixlore.dev>
-References: <60119@nixpkgs.nixlore.dev>
+Subject: Re: Android-Studio cannot GPG sign
+Date: Sun, 23 Jun 2019 16:16:12 +0000
+Message-ID: <60433.c504766083@nixpkgs.nixlore.dev>
+In-Reply-To: <60433@nixpkgs.nixlore.dev>
+References: <60433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60119#issuecomment-503799845
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60433#issuecomment-504766083
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure we would be able to move to it piecemeal, but notably qt 5.12.4 supports openssl 1.1 which might motivate sorting these things out eventually :).
+Excellent, this seems to have fixed the issue.  Many thanks.
+
+On Mon, May 27, 2019 at 9:26 PM Michael Weiss <notifications@github.com>
+wrote:
+
+> Closed #60433 <https://github.com/NixOS/nixpkgs/issues/60433>.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/60433?email_source=notifications&email_token=ACXCXNSGPEUGWWYMSUZG4LLPXQ7WPA5CNFSM4HJF53TKYY3PNVWWK3TUL52HS4DFWZEXG43VMVCXMZLOORHG65DJMZUWGYLUNFXW5KTDN5WW2ZLOORPWSZGORVCS5SY#event-2370121419>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/ACXCXNXJLGSDMLWMG47AQKLPXQ7WPANCNFSM4HJF53TA>
+> .
+>
