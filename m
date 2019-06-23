@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoPackage: keep string context
-Date: Sun, 23 Jun 2019 01:21:17 +0000
-Message-ID: <63680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoPackage: keep string context
+Date: Sun, 23 Jun 2019 01:21:18 +0000
+Message-ID: <63680.patch.fe357fa80f18@nixpkgs.nixlore.dev>
+In-Reply-To: <63680@nixpkgs.nixlore.dev>
+References: <63680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63680/commits/fe357fa80f18124ced3f56e1ec85c022a25b336e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,25 +21,36 @@ the string was set in lib/attrsets.nix and reporting that as the
 source file. Using removeAttrs avoids this problem.
 
 Fixes #63679
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/go-packages/generic/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63680
-base-commit: e0c8a45d5d476954c0b593f031af8e8c33d5d279
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index eb45f446dc9d..8e016fadface 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -35,14 +35,12 @@
+ # IE: programs coupled with the compiler
+ , allowGoReference ? false
+ 
+-, meta ? {}, ... } @ args':
++, meta ? {}, ... } @ args:
+ 
+ 
+ with builtins;
+ 
+ let
+-  args = lib.filterAttrs (name: _: name != "extraSrcs") args';
+-
+   removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
+ 
+   removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
+@@ -75,7 +73,7 @@ let
+   goPath = if goDeps != null then importGodeps { depsFile = goDeps; } ++ extraSrcs
+                              else extraSrcs;
+   package = go.stdenv.mkDerivation (
+-    (builtins.removeAttrs args [ "goPackageAliases" "disabled" ]) // {
++    (builtins.removeAttrs args [ "goPackageAliases" "disabled" "extraSrcs"]) // {
+ 
+     nativeBuildInputs = [ removeReferencesTo go ]
+       ++ (lib.optional (!dontRenameImports) govers) ++ nativeBuildInputs;
