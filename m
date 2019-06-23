@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve composability of mkShell
-Date: Sun, 23 Jun 2019 22:39:54 +0000
-Message-ID: <63701.merged.1561329594@nixpkgs.nixlore.dev>
-In-Reply-To: <63701@nixpkgs.nixlore.dev>
-References: <63701@nixpkgs.nixlore.dev>
+Subject: Re: stack2nix build broken
+Date: Sun, 23 Jun 2019 22:40:59 +0000
+Message-ID: <63691.c504794024@nixpkgs.nixlore.dev>
+In-Reply-To: <63691@nixpkgs.nixlore.dev>
+References: <63691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63701
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63691#issuecomment-504794024
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f7687e79f4237fd405b97641c4d860a7190e46b.
+Ah, sorry -- and thanks for taking a look.  I had not see an error like this before w/ a haskell build.  Not sure what "the `new-build` stuff" is ...
