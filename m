@@ -1,27 +1,19 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elixir_1_9: init at 1.9.0
-Date: Sun, 23 Jun 2019 18:29:20 +0000
-Message-ID: <63606.rc296493105@nixpkgs.nixlore.dev>
-In-Reply-To: <63606.rc296453462@nixpkgs.nixlore.dev>
-References: <63606@nixpkgs.nixlore.dev> <63606.rc296453462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documize-community: 2.5.1 -> 3.0.0
+Date: Sun, 23 Jun 2019 18:38:48 +0000
+Message-ID: <63685.r253144733@nixpkgs.nixlore.dev>
+In-Reply-To: <63685@nixpkgs.nixlore.dev>
+References: <63685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606#discussion_r296493105
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63685#pullrequestreview-253144733
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-> @@ -43,27 +43,27 @@ let
-> [...]
-> -        elixir_1_5 = lib.callElixir ../interpreters/elixir/1.5.nix {
-> +        elixir_1_6 = lib.callElixir ../interpreters/elixir/1.6.nix {
->            inherit rebar erlang;
->            debugInfo = true;
->          };
->  
-> -        elixir_1_4 = lib.callElixir ../interpreters/elixir/1.4.nix {
-> +        elixir_1_5 = lib.callElixir ../interpreters/elixir/1.5.nix {
+Approved.
 
-I've deleted also 1.4.nix now.
+@Ma27 thanks, i deployed and tested it. couldn't find any problems!
+
+Reviewed-by: elseym <elseym@users.noreply.github.com>
