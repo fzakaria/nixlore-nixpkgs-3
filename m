@@ -1,26 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: Symlink backwards-compabible `vscodium` executable
-Date: Sun, 23 Jun 2019 12:42:56 +0000
-Message-ID: <63522.rc296479545@nixpkgs.nixlore.dev>
-In-Reply-To: <63522.rc296479523@nixpkgs.nixlore.dev>
-References: <63522@nixpkgs.nixlore.dev> <63522.rc296479523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasm-bin: 1.73.11 -> 1.73.12
+Date: Sun, 23 Jun 2019 12:54:04 +0000
+Message-ID: <63245.merged.1561294444@nixpkgs.nixlore.dev>
+In-Reply-To: <63245@nixpkgs.nixlore.dev>
+References: <63245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63522#discussion_r296479545
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63245
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -69,6 +70,8 @@ in
->  
->      installPhase =
->        if system == "x86_64-darwin" then ''
-> +        runHook preInstall
-> +
->          mkdir -p $out/lib/vscode $out/bin
->          cp -r ./* $out/lib/vscode
->          ln -s $out/lib/vscode/Contents/Resources/app/bin/${executableName} $out/bin
-
-You'll need `preInstall` after the `else` too.
+Merged into master as 7278a22f20382414fa7f5ca4628d49a81378813d.
