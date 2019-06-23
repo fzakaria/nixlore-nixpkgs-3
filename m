@@ -1,18 +1,23 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hidapi: enable on darwin
-Date: Sun, 23 Jun 2019 20:37:24 +0000
-Message-ID: <63695.c504784937@nixpkgs.nixlore.dev>
-In-Reply-To: <63695@nixpkgs.nixlore.dev>
-References: <63695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hostapd: add noscan mode
+Date: Sun, 23 Jun 2019 20:37:25 +0000
+Message-ID: <63699.rc296497197@nixpkgs.nixlore.dev>
+In-Reply-To: <63699.patch.98deb873545d@nixpkgs.nixlore.dev>
+References: <63699@nixpkgs.nixlore.dev> <63699.patch.98deb873545d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63695#issuecomment-504784937
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63699#discussion_r296497197
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is no reason for using it, so yes.
+> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+> @@ -1,7 +1,11 @@
+>  { stdenv, fetchurl, pkgconfig, libnl, openssl, sqlite ? null }:
+>  
+>  with stdenv.lib;
+> -stdenv.mkDerivation rec {
+> +let noScanPatch = fetchurl {
 
-Assuming this was in response to `with`, so changed.
-(is there ever actually a "reason" to use it though, beyond conventions or personal taste thresholds of line length and brevity?)
+please inline that into patches = …
