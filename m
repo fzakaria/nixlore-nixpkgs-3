@@ -1,65 +1,72 @@
 From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.pylint-django: init at 2.0.9
-Date: Sun, 23 Jun 2019 15:42:51 +0000
-Message-ID: <63692.patch.ebc7951c27c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythonPackages.entrypoint2: init at 0.0.6
+Date: Sun, 23 Jun 2019 15:42:52 +0000
+Message-ID: <63692.patch.e2e80a141ced@nixpkgs.nixlore.dev>
 In-Reply-To: <63692@nixpkgs.nixlore.dev>
 References: <63692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/ebc7951c27c797cd912061fa7e557766e8e5e9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692/commits/e2e80a141ced3874350fc1203463a866eb62ab2a
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint-django/default.nix  | 26 +++++++++++++++++++
+ .../python-modules/entrypoint2/default.nix    | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylint-django/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/entrypoint2/default.nix
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
+diff --git a/pkgs/development/python-modules/entrypoint2/default.nix b/pkgs/development/python-modules/entrypoint2/default.nix
 new file mode 100644
-index 000000000000..a098b041adcc
+index 000000000000..a09a6b0105d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pylint-plugin-utils, pylint
-+, django-tables2, factory_boy, pytest, python, isPy27 }:
++++ b/pkgs/development/python-modules/entrypoint2/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, buildPythonPackage, fetchPypi, decorator, EasyProcess, nose, pathpy }:
 +
 +buildPythonPackage rec {
-+  pname = "pylint-django";
-+  version = "2.0.9";
-+
-+  disabled = isPy27;
++  pname = "entrypoint2";
++  version = "0.0.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1xbnmsh3d820am2blrpc5cl371il66182z80dni9gp7vpxi2amn0";
++    sha256 = "1vpqqc4nff6658nyvzz3hr0mvdwr97x1wbvndjn78n54y91s4wms";
 +  };
 +
-+  propagatedBuildInputs = [ pylint-plugin-utils pylint ];
-+  checkInputs = [ django-tables2 factory_boy pytest ];
++  postPatch = ''
++    substituteInPlace requirements.txt --replace "argparse" ""
++    substituteInPlace ./entrypoint2/__init__.py \
++      --replace "except UsageError, e:" "except UsageError as e:"
++  '';
 +
-+  checkPhase = "${python.interpreter} pylint_django/tests/test_func.py";
++  propagatedBuildInputs = [ decorator ];
++  checkInputs = [ EasyProcess nose pathpy ];
++
++  checkPhase = ''
++    runHook preCheck
++    nosetests
++    runHook postCheck
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Pylint plugin for improving code analysis for when using Django";
-+    homepage = https://github.com/PyCQA/pylint-django;
-+    license = licenses.gpl2;
++    description = "Easy to use command-line interface for python modules, fork of entrypoint";
++    homepage = https://github.com/ponty/entrypoint2;
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ gerschtli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8e23f621e7b..37bff28c18f7 100644
+index 37bff28c18f7..078429f2ab7a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4415,6 +4415,8 @@ in {
-   pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
-            else callPackage ../development/python-modules/pylint/1.9.nix { };
+@@ -2276,6 +2276,8 @@ in {
  
-+  pylint-django = callPackage ../development/python-modules/pylint-django { };
+   elementpath = callPackage ../development/python-modules/elementpath { };
+ 
++  entrypoint2 = callPackage ../development/python-modules/entrypoint2 { };
 +
-   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
+   entrypoints = callPackage ../development/python-modules/entrypoints { };
  
-   pyomo = callPackage ../development/python-modules/pyomo { };
+   enzyme = callPackage ../development/python-modules/enzyme {};
