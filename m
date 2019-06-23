@@ -1,29 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python packages
-Date: Sun, 23 Jun 2019 17:02:59 +0000
-Message-ID: <63692.rc296489869@nixpkgs.nixlore.dev>
-In-Reply-To: <63692@nixpkgs.nixlore.dev>
-References: <63692@nixpkgs.nixlore.dev>
+Subject: Re: syncthing: remote devices lost on reboot
+Date: Sun, 23 Jun 2019 17:03:27 +0000
+Message-ID: <63662.c504769643@nixpkgs.nixlore.dev>
+In-Reply-To: <63662@nixpkgs.nixlore.dev>
+References: <63662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692#discussion_r296489869
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63662#issuecomment-504769643
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django_tables2/default.nix b/pkgs/development/python-modules/django_tables2/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ django ];
-> +
-> +  # test files not included in package
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "django-tables2 - An app for creating HTML tables";
-
-```suggestion
-    description = "An app for creating HTML tables";
-```
+ping @Lassulus
+I think this should be disabled by default or mentioned in the release changes.
