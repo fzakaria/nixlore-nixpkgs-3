@@ -1,72 +1,79 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mkShell: compose shellHooks
-Date: Sun, 23 Jun 2019 20:22:09 +0000
-Message-ID: <63701.patch.76ef802d3d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mkshell: improve mergeInputs
+Date: Sun, 23 Jun 2019 20:22:10 +0000
+Message-ID: <63701.patch.cee35739ff08@nixpkgs.nixlore.dev>
 In-Reply-To: <63701@nixpkgs.nixlore.dev>
 References: <63701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63701/commits/76ef802d3d60cc4d199f19ba69e8bcfe63b88e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63701/commits/cee35739ff0800f5738ecbedb43c356a2f06c96f
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the following expression with nix-shell:
+mergeInputs is now simply defined in terms of `concatLists` and
+`catAttrs` instead of a more complicated `foldr`.
+
+Note that the order of PATH has also changed. For example running the
+following with nix-shell:
 
   let
     pkgs = import <nixpkgs> {};
 
     shell1 = pkgs.mkShell {
-      shellHook = ''
-        echo shell1
-      '';
+      buildInputs = [ pkgs.htop ];
     };
 
     shell2 = pkgs.mkShell {
-      shellHook = ''
-        echo shell2
-      '';
+      buildInputs = [ pkgs.hello ];
     };
 
     shell3 = pkgs.mkShell {
       inputsFrom = [ shell1 shell2 ];
-      shellHook = ''
-        echo shell3
-      '';
+      buildInputs = [ pkgs.tree ];
     };
+
   in shell3
 
-Will now results in:
-shell2
-shell1
-shell3
+Results in the following PATH:
 
-Note that packages in the front of inputsFrom have precedence over
-packages in the back. The outermost mkShell has precedence over all.
+$ echo $PATH
+...
+/nix/store/yifq4bikf7m07160bpia7z48ciqddbfi-tree-1.8.0/bin:
+/nix/store/vhxqk81234ivqw1a7j200a1c69k8mywi-htop-2.2.0/bin:
+/nix/store/n9vm3m58y1n3rg3mlll17wanc9hln58k-hello-2.10/bin
+...
+
+Previously the order was:
+
+/nix/store/n9vm3m58y1n3rg3mlll17wanc9hln58k-hello-2.10/bin
+/nix/store/vhxqk81234ivqw1a7j200a1c69k8mywi-htop-2.2.0/bin:
+/nix/store/yifq4bikf7m07160bpia7z48ciqddbfi-tree-1.8.0/bin:
+
+I think the new order makes more sense because it allows to override
+the PATH in the outermost mkShell.
 ---
- pkgs/build-support/mkshell/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/build-support/mkshell/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
-index a98b4affacba..698974590880 100644
+index 698974590880..a70dc0390cb5 100644
 --- a/pkgs/build-support/mkshell/default.nix
 +++ b/pkgs/build-support/mkshell/default.nix
-@@ -25,6 +25,7 @@ let
-     "nativeBuildInputs"
-     "propagatedBuildInputs"
-     "propagatedNativeBuildInputs"
-+    "shellHook"
-   ];
- in
+@@ -11,13 +11,8 @@
+   ...
+ }@attrs:
+ let
+-  mergeInputs = name:
+-    let
+-      op = item: sum: sum ++ item."${name}" or [];
+-      nul = [];
+-      list = [attrs] ++ inputsFrom;
+-    in
+-      lib.foldr op nul list;
++  mergeInputs = name: lib.concatLists (lib.catAttrs name
++    ([attrs] ++ inputsFrom));
  
-@@ -37,6 +38,9 @@ stdenv.mkDerivation ({
-   propagatedBuildInputs = mergeInputs "propagatedBuildInputs";
-   propagatedNativeBuildInputs = mergeInputs "propagatedNativeBuildInputs";
- 
-+  shellHook = lib.concatStringsSep "\n" (lib.catAttrs "shellHook"
-+    (lib.reverseList inputsFrom ++ [attrs]));
-+
-   nobuildPhase = ''
-     echo
-     echo "This derivation is not meant to be built, aborting";
+   rest = builtins.removeAttrs attrs [
+     "inputsFrom"
