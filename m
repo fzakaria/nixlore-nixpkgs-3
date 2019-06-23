@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix misuses of overrideCC
-Date: Sun, 23 Jun 2019 22:19:19 +0000
-Message-ID: <63698.merged.1561328359@nixpkgs.nixlore.dev>
-In-Reply-To: <63698@nixpkgs.nixlore.dev>
-References: <63698@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: intel/compute-runtime
+Date: Sun, 23 Jun 2019 22:21:14 +0000
+Message-ID: <63568.c504792702@nixpkgs.nixlore.dev>
+In-Reply-To: <63568@nixpkgs.nixlore.dev>
+References: <63568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63698
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63568#issuecomment-504792702
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 852d81d6077df5e642bf41825ac7cb5c799a13b9.
+Draft PR at https://github.com/NixOS/nixpkgs/pull/63705
