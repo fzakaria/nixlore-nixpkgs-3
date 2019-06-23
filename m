@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python packages
-Date: Sun, 23 Jun 2019 17:11:37 +0000
-Message-ID: <63692.c504770177@nixpkgs.nixlore.dev>
-In-Reply-To: <63692@nixpkgs.nixlore.dev>
-References: <63692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.bit32: Tiny patch to fix a LuaJIT-incompatible declaration
+Date: Sun, 23 Jun 2019 17:12:07 +0000
+Message-ID: <63569.c504770209@nixpkgs.nixlore.dev>
+In-Reply-To: <63569@nixpkgs.nixlore.dev>
+References: <63569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692#issuecomment-504770177
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63569#issuecomment-504770209
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I remove argparse, entrypoint2 won't build anymore
-
-Kind of hacky, but you could use `substituteInPlace setup.py --replace "argparse" ""`. Then it wont assert that a argparse is found on the pythonpath
+The patch is certainly fine, though that just avoids a warning without any real effect.  Have you tested in some way that the resulting package works well?
