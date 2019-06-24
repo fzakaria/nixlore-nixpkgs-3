@@ -1,23 +1,33 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable cross compilation on buildGoPackage
-Date: Mon, 24 Jun 2019 03:41:44 +0000
-Message-ID: <63603.rc296543677@nixpkgs.nixlore.dev>
-In-Reply-To: <63603.rc296177638@nixpkgs.nixlore.dev>
-References: <63603@nixpkgs.nixlore.dev> <63603.rc296177638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble_git: 2018-07-01 -> 2019-07-10
+Date: Mon, 24 Jun 2019 04:31:24 +0000
+Message-ID: <63714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63603#discussion_r296543677
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63714
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-> @@ -130,7 +137,7 @@ let
->          echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
->          [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
->          local OUT
-> -        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p $NIX_BUILD_CORES $d 2>&1)"; then
-> +        if ! OUT="$(CC=$CC_FOR_TARGET CXX=$CXX_FOR_TARGET go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p $NIX_BUILD_CORES $d 2>&1)"; then
+###### Motivation for this change
 
-True. I will add checking for this corner case.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63714
+base-commit: 0d1707c83468ba6b07d802e5ed097c1789585950
