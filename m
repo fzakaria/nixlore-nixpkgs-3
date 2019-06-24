@@ -1,19 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC needs libaacs for encrypted Blu Ray
-Date: Mon, 24 Jun 2019 03:07:31 +0000
-Message-ID: <63641.c504840250@nixpkgs.nixlore.dev>
-In-Reply-To: <63641@nixpkgs.nixlore.dev>
-References: <63641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Mptcp kernel updates
+Date: Mon, 24 Jun 2019 03:07:50 +0000
+Message-ID: <63713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63641#issuecomment-504840250
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63713
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, adding dependencies to `buildInputs` does it most of the time (though, here we also need to add some extra link flags).
+###### Motivation for this change
+0.94 was updated twice and 0.95 branch was released yesterday https://github.com/multipath-tcp/mptcp/releases/tag/v0.95
 
-The `withFoo` parameters are an idiom to allow easily disabling the inclusion of some dependencies because they are too big and would blow up the closure size, are unfree and would make the package unfree, or are legally questionable in some jurisdictions.
+I did some cleanup (added a shared structured config)
 
-Since we sometimes do not need those libraries, we default the parameters to `null` to allow not passing them when creating the package manually. The assert is there in case someone wants to enable a dependency and forgets to pass it in. Though since packages are usually created using `callPackage`, which will pass the dependencies anyway unless manually replaced by `null`, the assertion will usually succeed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63713
+base-commit: 0d1707c83468ba6b07d802e5ed097c1789585950
