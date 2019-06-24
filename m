@@ -1,15 +1,17 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unp fixes
-Date: Mon, 24 Jun 2019 14:18:24 +0000
-Message-ID: <63649.merged.1561385904@nixpkgs.nixlore.dev>
-In-Reply-To: <63649@nixpkgs.nixlore.dev>
-References: <63649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel: add fixed output test case
+Date: Mon, 24 Jun 2019 14:20:35 +0000
+Message-ID: <63645.c505031214@nixpkgs.nixlore.dev>
+In-Reply-To: <63645@nixpkgs.nixlore.dev>
+References: <63645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63645#issuecomment-505031214
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7251830bf1a472acafbe70506c49f6c594e642f7.
+> I just noticed that the `downstream` tests won't actually be run when running `nix build -f. bazel.tests`. Is that what you intended @Profpatsch?
+
+Oh, hm. Maybe we need to add `recurseIntoAttrs`.
