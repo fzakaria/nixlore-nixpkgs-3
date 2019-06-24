@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.black: fix tests in sandbox mode on Darwin
-Date: Mon, 24 Jun 2019 15:06:56 +0000
-Message-ID: <63733.merged.1561388816@nixpkgs.nixlore.dev>
-In-Reply-To: <63733@nixpkgs.nixlore.dev>
-References: <63733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport "cargo-license: init at 0.2.0" to release-19.03
+Date: Mon, 24 Jun 2019 15:12:52 +0000
+Message-ID: <63728.rc296774300@nixpkgs.nixlore.dev>
+In-Reply-To: <63728.patch.c46acba8b30a@nixpkgs.nixlore.dev>
+References: <63728@nixpkgs.nixlore.dev> <63728.patch.c46acba8b30a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63733
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63728#discussion_r296774300
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13702bd49198f274d727bc3b643824074bc1799a.
+> diff --git a/pkgs/tools/package-management/cargo-license/default.nix b/pkgs/tools/package-management/cargo-license/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "0xxgl9d695ncrxz29125wag285dwxpwc3fym0ixgj5fqbnkbx75g";
+> +  };
+> +
+> +  cargoPatches = [ ./add-Cargo.lock.patch ];
+> +
+> +  cargoSha256 = "0jc84v8fxzzyfkcnfr9vrdblw5vdk54nzpch5lcarzfsarncqxw7";
+> +
+> +  meta = with lib; {
+
+`homepage` please :)
+https://github.com/onur/cargo-license
