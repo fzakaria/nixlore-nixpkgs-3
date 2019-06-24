@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers with unified cgroup hierarchy are broken on 18.09
-Date: Sun, 23 Jun 2019 19:40:17 +0000
-Message-ID: <48749.c504780783@nixpkgs.nixlore.dev>
-In-Reply-To: <48749@nixpkgs.nixlore.dev>
-References: <48749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.gyp: add Xcode 10 support
+Date: Mon, 24 Jun 2019 08:41:38 +0000
+Message-ID: <48737.closed.1561365698@nixpkgs.nixlore.dev>
+In-Reply-To: <48737@nixpkgs.nixlore.dev>
+References: <48737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749#issuecomment-504780783
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48737
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uvNikita did you try if this is fixed with latest nixos upstream (systemd 242 - https://github.com/NixOS/nixpkgs/pull/61321)?
-
-If that's the case, we should backport #48771 and https://github.com/systemd/systemd/pull/10813 to 19.03.
+Closed without merging.
