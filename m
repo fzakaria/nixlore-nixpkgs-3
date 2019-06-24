@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rsoeldner" <rsoeldner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PythonPackages: add rig + sentinel
-Date: Mon, 24 Jun 2019 13:51:35 +0000
-Message-ID: <63729.merged.1561384295@nixpkgs.nixlore.dev>
-In-Reply-To: <63729@nixpkgs.nixlore.dev>
-References: <63729@nixpkgs.nixlore.dev>
+Subject: Re: Generate Tags file for all Haskell Libraries in scope
+Date: Mon, 24 Jun 2019 13:54:31 +0000
+Message-ID: <63563.c505020250@nixpkgs.nixlore.dev>
+In-Reply-To: <63563@nixpkgs.nixlore.dev>
+References: <63563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63729
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63563#issuecomment-505020250
+X-GitHub-Login: rsoeldner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e4633d2cd338a185005eda18a95c43e50116dcc.
+for all local avail.  packages ?
