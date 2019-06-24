@@ -1,45 +1,42 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] vscode: 1.28.0 -> 1.28.2
-Date: Mon, 24 Jun 2019 14:52:28 +0000
-Message-ID: <63734.patch.69a482f640c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] kvmgt module: add service restart on failure
+Date: Mon, 24 Jun 2019 14:52:29 +0000
+Message-ID: <63734.patch.d75b725497a6@nixpkgs.nixlore.dev>
 In-Reply-To: <63734@nixpkgs.nixlore.dev>
 References: <63734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63734/commits/69a482f640c5a0c0ac1ef293fac66876227fccee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63734/commits/d75b725497a685511943e42fa4c187d1221c51a0
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8861eca0962a42e9982b24a1e93a6122ab754262)
+(cherry picked from commit a6603fd8a8a058e957fd5cc17302f3efb6c9b839)
 ---
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/virtualisation/kvmgt.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index b8a717fc0e70..8d5dca0a3454 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -2,7 +2,7 @@
-   gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret }:
- 
- let
--  version = "1.28.0";
-+  version = "1.28.2";
-   channel = "stable";
- 
-   plat = {
-@@ -12,9 +12,9 @@ let
-   }.${stdenv.hostPlatform.system};
- 
-   sha256 = {
--    "i686-linux" = "0f54py00lmw96x47nk823gwxxc9kr9haaa821ggi974ycr54af0y";
--    "x86_64-linux" = "07bbzm1159k2gkajj6z7dsr0kmadd5gx721w92r252i5hcwg5sx4";
--    "x86_64-darwin" = "019cl2rswls3gwwa8y70cllc4jnd8xj0y2m9rvg2rz695snp6rcm";
-+    "i686-linux" = "13zgx80qzq1wvss3byh56rvp2bdxywc4xmhhljsqrxf17g86g2zr";
-+    "x86_64-linux" = "1z50hkr9mcf76hlr1jb80nbvpxbpm2bh0l63yh9yqpalmz66xbfy";
-+    "x86_64-darwin" = "0n7lavpylg1q89qa64z4z1v7pgmwb2kidc57cgpvjnhjg8idys33";
-   }.${stdenv.hostPlatform.system};
- 
-   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
+diff --git a/nixos/modules/virtualisation/kvmgt.nix b/nixos/modules/virtualisation/kvmgt.nix
+index fc0bedb68bd0..132815a0ad63 100644
+--- a/nixos/modules/virtualisation/kvmgt.nix
++++ b/nixos/modules/virtualisation/kvmgt.nix
+@@ -50,11 +50,17 @@ in {
+       nameValuePair "kvmgt-${name}" {
+         description = "KVMGT VGPU ${name}";
+         serviceConfig = {
+-          Type = "oneshot";
++          Type = "forking";
+           RemainAfterExit = true;
++          Restart = "on-failure";
++          RestartSec = 5;
+           ExecStart = "${pkgs.runtimeShell} -c 'echo ${value.uuid} > /sys/bus/pci/devices/${cfg.device}/mdev_supported_types/${name}/create'";
+           ExecStop = "${pkgs.runtimeShell} -c 'echo 1 > /sys/bus/pci/devices/${cfg.device}/${value.uuid}/remove'";
+         };
++        unitConfig = {
++          StartLimitBurst = 5;
++          StartLimitIntervalSec = 30;
++        };
+         wantedBy = [ "multi-user.target" ];
+       }
+     ) cfg.vgpus;
