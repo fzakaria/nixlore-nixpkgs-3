@@ -1,27 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.7.2 -> 0.8
-Date: Mon, 24 Jun 2019 13:12:54 +0000
-Message-ID: <63694.rc296714399@nixpkgs.nixlore.dev>
-In-Reply-To: <63694.rc296540097@nixpkgs.nixlore.dev>
-References: <63694@nixpkgs.nixlore.dev> <63694.rc296540097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 3.5.1 -> 3.6.0
+Date: Mon, 24 Jun 2019 13:16:15 +0000
+Message-ID: <63732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63694#discussion_r296714399
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63732
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-> @@ -1,27 +1,24 @@
-> [...]
-> -
->    meta = with stdenv.lib; {
-> -    inherit (src.meta) homepage;
->      description = "Simple terminal UI for git commands";
-> +    homepage = "https://github.com/jesseduffield/lazygit";
->      license = licenses.mit;
-> -    maintainers = with stdenv.lib.maintainers; [ fpletz ];
-> -    platforms = stdenv.lib.platforms.unix;
+###### Motivation for this change
 
-Seems to also work on windows, since is has [releases for it](https://github.com/jesseduffield/lazygit/releases/tag/v0.8.1); and [`buildGoPackage` defaults this to `plataform.all`](https://github.com/nixos/nixpkgs/blob/0d1707c83468ba6b07d802e5ed097c1789585950/pkgs/development/go-packages/generic/default.nix#L235)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63732
+base-commit: 57b1f5386289dbe4be14ac8960687c12334d6dfb
