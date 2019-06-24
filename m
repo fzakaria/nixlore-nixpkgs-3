@@ -1,22 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "q3k" <q3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.dde-launcher: init at 4.6.13
-Date: Mon, 24 Jun 2019 20:41:31 +0000
-Message-ID: <63675.rc296906281@nixpkgs.nixlore.dev>
-In-Reply-To: <63675.rc296843167@nixpkgs.nixlore.dev>
-References: <63675@nixpkgs.nixlore.dev> <63675.rc296843167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20190601_b -> 20190601_c
+Date: Mon, 24 Jun 2019 20:47:01 +0000
+Message-ID: <63743.r253649335@nixpkgs.nixlore.dev>
+In-Reply-To: <63743@nixpkgs.nixlore.dev>
+References: <63743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675#discussion_r296906281
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63743#pullrequestreview-253649335
+X-GitHub-Login: q3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-launcher/default.nix b/pkgs/desktops/deepin/dde-launcher/default.nix
-> @@ -0,0 +1,64 @@
-> +{ stdenv, fetchFromGitHub, pkgconfig, cmake, dde-qt-dbus-factory,
-> +  deepin, deepin-desktop-schemas, deepin-wallpapers, dtkcore,
-> +  dtkwidget, gsettings-qt, qtsvg, qttools, qtx11extras, wrapGAppsHook
-> +  }:
+Approved.
 
-Fixed.
+Reviewed-by: q3k <q3k@users.noreply.github.com>
