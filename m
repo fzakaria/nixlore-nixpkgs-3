@@ -1,20 +1,28 @@
 From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssh: use ssh-keysign from PATH
-Date: Mon, 24 Jun 2019 17:09:11 +0000
-Message-ID: <63585.c505097732@nixpkgs.nixlore.dev>
-In-Reply-To: <63585@nixpkgs.nixlore.dev>
-References: <63585@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2019 17:16:59 +0000
+Message-ID: <63585.rc296827479@nixpkgs.nixlore.dev>
+In-Reply-To: <63585.rc296031551@nixpkgs.nixlore.dev>
+References: <63585@nixpkgs.nixlore.dev> <63585.rc296031551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585#issuecomment-505097732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585#discussion_r296827479
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra
-> I'd prefer not adding setuid binaries unless it's absolutely necessary.
+> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+> @@ -87,6 +87,8 @@ stdenv.mkDerivation rec {
+>      ++ optional stdenv.isDarwin "--disable-libutil"
+>      ++ optional (!linkOpenssl) "--without-openssl";
+>  
+> +  buildFlags = [ "SSH_KEYSIGN=/run/wrappers/bin/ssh-keysign" ];
 
-I'm quite purposely not enabling the setuid wrapper by default, and unless we're committing to "host-based authentication doesn't work on NixOS", it is indeed necessary. If we're committing to making functionality unusable for the sake of decreasing the SUID binary count, I'd rather start with [gnome-keyring-daemon](https://github.com/NixOS/nixpkgs/blob/dce97daeda9ec110be55456fd2e3be57aed2ba71/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix#L55) than OpenSSH, and review [all the others](https://search.nix.gsc.io/?q=%2Frun%2Fwrappers&i=nope&files=^pkgs%2F.*&repos=NixOS-nixpkgs).
+> Can we just do SSH_KEYSIGN=ssh-keysign? Non-NixOS users will not have this directory
 
-It's also worth noting that even *with* the wrapper enabled, it is entirely inactive without `EnableSSHKeysign yes` in *global* `ssh_config`.
+Nope, not without patching [the code that uses that information](https://github.com/openssh/openssh-portable/blob/8de52eb224143783a49f9bddd9ab7800022a8276/sshconnect2.c#L1883). If we're picking that solution, I'm perfectly fine with it and I'll amend my patch to do that instead.
+
+> If not, at least make the path an argument to the derivation?
+
+I considered this, but wasn't sure what to name the parameter. Perhaps `sshKeySignPath`?
