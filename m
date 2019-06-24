@@ -1,40 +1,50 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Jeff Slight" <jeff@pololu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] linux: 4.18.15 -> 4.18.16
-Date: Mon, 24 Jun 2019 14:52:36 +0000
-Message-ID: <63734.patch.b62ae252fd49@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] mattermost: 5.1.0 -> 5.3.0
+Date: Mon, 24 Jun 2019 14:52:37 +0000
+Message-ID: <63734.patch.bbc3f425e365@nixpkgs.nixlore.dev>
 In-Reply-To: <63734@nixpkgs.nixlore.dev>
 References: <63734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63734/commits/b62ae252fd49c73e3ac2c0c8795f6739640d0386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63734/commits/bbc3f425e365f2d7a0dbf2dd099638037709e5cd
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 154f457bc3992eaa24617ab795c3d99dd3f69855)
+(cherry picked from commit 06eeeed171e53119ca6843fabfa2f490125e61c2)
 ---
- pkgs/os-specific/linux/kernel/linux-4.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mattermost/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.18.nix b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-index c694d4503ed2..d6c4b58b980a 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+index 0654da927769..91ca3219a826 100644
+--- a/pkgs/servers/mattermost/default.nix
++++ b/pkgs/servers/mattermost/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, fetchFromGitHub, buildGoPackage, buildEnv }:
  
- buildLinux (args // rec {
--  version = "4.18.15";
-+  version = "4.18.16";
+ let
+-  version = "5.1.0";
++  version = "5.3.0";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+   mattermost-server = buildGoPackage rec {
+     name = "mattermost-server-${version}";
+@@ -10,7 +10,7 @@ let
+       owner = "mattermost";
+       repo = "mattermost-server";
+       rev = "v${version}";
+-      sha256 = "069ihmfr6np991mbgg001y0kyafghn57nsv3kpyyvfmhv07p0qbc";
++      sha256 = "0hll62ad12drlqarr7y7zvjj0b12snqm8j5k923lj0064nlpc47z";
+     };
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0cr9ash165yimwf8742c9cshfnjvmnzibyfrii9cnfig9m8m3hwg";
-+    sha256 = "1rjjkhl8lz4y4sn7icy8mp6p1x7rvapybp51p92sanbjy3i19fmy";
-   };
- } // (args.argsOverride or {}))
+     goPackagePath = "github.com/mattermost/mattermost-server";
+@@ -27,7 +27,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
+-      sha256 = "1bm5nqnhk2w3sy8mvm81k7d65j6bgpvakgphgwqgnlm864i4253z";
++      sha256 = "1yzhy37frbhik6iq5z8bglpfcjlwnbgcf5iy1davkh7iqpcbxb0s";
+     };
+ 
+     installPhase = ''
