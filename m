@@ -1,21 +1,38 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddcci-driver: init at 0.3.2
-Date: Mon, 24 Jun 2019 11:15:41 +0000
-Message-ID: <61387.r253348376@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2019 11:41:52 +0000
+Message-ID: <61387.c504973959@nixpkgs.nixlore.dev>
 In-Reply-To: <61387@nixpkgs.nixlore.dev>
 References: <61387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61387#pullrequestreview-253348376
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61387#issuecomment-504973959
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it work for you?
-I'm having the same issues as many of the others: https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/issues
-I haven't tried the udev rules that people are proposing but doing `echo 'ddcci 0x37' | sudo tee /sys/bus/i2c/devices/i2c-<?>/new_device` doesn't seem to work for me.
+Yes, of course, I'm using it daily through `acpilight`. Note that I rarely disconnect or reconnect the monitor so I'm not sure if hot-plugging is fail-proof.
 
-I'm on Linux 5.1.8 with an HP ZR24w connected over an HDMI to DVI adapter and the Intel i915 driver.
+Following is the configuration I'm using currently:
+``` nix
+  boot.kernelModules = [
+    "i2c-dev" # For ddcutil
+    "ddcci"
+    "ddcci-backlight"
+  ];
 
-Your packaging seems fine, though.
+  users.groups = {
+    backlight = { };
+    i2c = { }; # For ddcutil
+  };
+
+  boot.extraModulePackages = [ pkgs.linuxPackages.ddcci-driver ];
+
+  services.udev.packages = with pkgs; [
+    ddcutil
+    acpilight
+  ];
+```
+
+My setup is Linux 4.19.47 with a Benq GW2765 connected over a DVI to HDMI adpater and the Intel i915 driver.
