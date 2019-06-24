@@ -1,38 +1,34 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl: add openssl license
-Date: Mon, 24 Jun 2019 08:19:54 +0000
-Message-ID: <63721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl: add openssl license
+Date: Mon, 24 Jun 2019 08:19:55 +0000
+Message-ID: <63721.patch.4099a9ad3866@nixpkgs.nixlore.dev>
+In-Reply-To: <63721@nixpkgs.nixlore.dev>
+References: <63721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63721/commits/4099a9ad3866f1624a5b0a3d419b66ff11494b83
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 LibreSSL is also licensed under the OpenSSL license. See:
 
 https://cvsweb.openbsd.org/cgi-bin/cvsweb/~checkout~/src/lib/libssl/LICENSE?rev=1.12&content-type=text/plain
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libressl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63721
-base-commit: 2307ac9fe24b48ddea5e5daa0b4ba57a7b17b14f
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index fb4b1ac54a9f..d710c41a97c1 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -39,7 +39,7 @@ let
+     meta = with lib; {
+       description = "Free TLS/SSL implementation";
+       homepage    = "https://www.libressl.org";
+-      license = with licenses; [ publicDomain bsdOriginal bsd0 bsd3 gpl3 isc ];
++      license = with licenses; [ publicDomain bsdOriginal bsd0 bsd3 gpl3 isc openssl ];
+       platforms   = platforms.all;
+       maintainers = with maintainers; [ thoughtpolice fpletz globin ];
+     };
