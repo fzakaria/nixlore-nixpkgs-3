@@ -1,19 +1,63 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
-Date: Mon, 24 Jun 2019 00:00:21 +0000
-Message-ID: <63622.c504799595@nixpkgs.nixlore.dev>
-In-Reply-To: <63622@nixpkgs.nixlore.dev>
-References: <63622@nixpkgs.nixlore.dev>
+Subject: Re: Adopt "clear linux" patches?
+Date: Mon, 24 Jun 2019 00:05:20 +0000
+Message-ID: <63708.c504800033@nixpkgs.nixlore.dev>
+In-Reply-To: <63708@nixpkgs.nixlore.dev>
+References: <63708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#issuecomment-504799595
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-504800033
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > List of database names and their initial schemas that should be used to create databases on the **first** startup of MySQL.
+I think having a NixOS profile or module to do this would be very useful! it would be interesting to see how close to Clear Linux performance we can get.
 
-Nicely caught. Wouldn't it be awesome if the mysql module actually did something similar to what you did manually? Cough, cough...
+/cc @volth
 
-By the way, I ripped out ZM some time ago, so I'm not able to test it, but maybe a nixos test for this would be good?
+I don't think it's a good idea to make this the default, however. There is always a good reason these things are not made the default for GCC, Linux, and other software. For instance, Clear Linux only supports Westmere and later Intel CPUs, as well as disabling. Based on the Phoronix article (https://www.phoronix.com/scan.php?page=article&item=ubuntu-clear-tweaks&num=1) and https://github.com/InBetweenNames/gentooLTO, here are some of the flags that could be useful:
+
+## GCC
+arch: westmere
+tune: haswell
+configure flags:
+
+```
+--enable-offload-targets=nvptx-none
+--disable-libunwind-exceptions
+--enable-lto
+```
+
+(possible) C flags:
+
+```
+-O3
+-feliminate-unused-debug-types
+--param=ssp-buffer-size=32
+-Wl--copy-dt-needed-entries-m64-fasynchronous-unwind-tables
+-fasynchronous-unwind-tables
+-fno-semantic-interposition
+-ffat-lto-objects
+-fno-signed-zeros
+-fno-trapping-math
+-fassociative-math
+-fexceptions
+-ftree-loop-distribute-patterns
+-Wl,-sort-common
+-fno-semantic-interposition
+-fipa-pta
+-fdevirtualize-at-ltrans
+```
+
+## Glibc
+
+```--enable-tunables=...```
+
+## Linux
+
+patches: https://github.com/clearlinux-pkgs/linux
+
+## Systemd
+
+patches: https://github.com/clearlinux-pkgs/systemd
