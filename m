@@ -1,15 +1,15 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unp fixes
-Date: Mon, 24 Jun 2019 13:38:24 +0000
-Message-ID: <63649.c505013625@nixpkgs.nixlore.dev>
-In-Reply-To: <63649@nixpkgs.nixlore.dev>
-References: <63649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PythonPackages: add rig + sentinel
+Date: Mon, 24 Jun 2019 13:51:35 +0000
+Message-ID: <63729.merged.1561384295@nixpkgs.nixlore.dev>
+In-Reply-To: <63729@nixpkgs.nixlore.dev>
+References: <63729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63649#issuecomment-505013625
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63729
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this via `nix-review pr --checkout commit 63649`, and was able to run `unp -U` on some random `tar.gz` archive successfully.
+Merged into master as 6e4633d2cd338a185005eda18a95c43e50116dcc.
