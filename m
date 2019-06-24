@@ -1,91 +1,43 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plata-theme: 0.8.3 -> 0.8.6
-Date: Mon, 24 Jun 2019 18:11:37 +0000
-Message-ID: <63739.patch.ff41b4780bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <63739@nixpkgs.nixlore.dev>
-References: <63739@nixpkgs.nixlore.dev>
+Subject: paraview fetch fails: git-lfs
+Date: Mon, 24 Jun 2019 18:12:29 +0000
+Message-ID: <63740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63739/commits/ff41b4780bb67aa8c63b75c8f2fbeb7ee5fb3541
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63740
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/plata/default.nix | 12 ++++++++----
- pkgs/top-level/all-packages.nix    |  4 +++-
- 2 files changed, 11 insertions(+), 5 deletions(-)
+## Issue description
 
-diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
-index df0201af3b86..558b5709717c 100644
---- a/pkgs/data/themes/plata/default.nix
-+++ b/pkgs/data/themes/plata/default.nix
-@@ -1,10 +1,11 @@
- { stdenv, fetchFromGitLab, autoreconfHook, pkgconfig, parallel
--, sassc, inkscape, libxml2, gnome2, gdk_pixbuf, librsvg, gtk-engine-murrine
-+, sassc, inkscape, libxml2, glib, gdk_pixbuf, librsvg, gtk-engine-murrine
- , cinnamonSupport ? true
- , gnomeFlashbackSupport ? true
- , gnomeShellSupport ? true
- , openboxSupport ? true
- , xfceSupport ? true
-+, mateSupport ? true, gtk3 ? null, marco ? null
- , gtkNextSupport ? false
- , plankSupport ? false
- , steamSupport ? false
-@@ -16,17 +17,18 @@
- , destructionColor ? null # Tertiary color for 'destructive' buttons (Default: #F44336 = Red500)
- }:
- 
-+assert mateSupport -> gtk3 != null && marco != null;
- assert telegramSupport -> zip != null;
- 
- stdenv.mkDerivation rec {
-   pname = "plata-theme";
--  version = "0.8.3";
-+  version = "0.8.6";
- 
-   src = fetchFromGitLab {
-     owner = "tista500";
-     repo = "plata-theme";
-     rev = version;
--    sha256 = "0ibgymdrw91lnng76lb0x55zg6nm9f2vap19wk7qsq3bcw6ny2zi";
-+    sha256 = "1iwz6lxnrsxkh3ivz8kilprwca3h8kf09rf33a5r6m7ysgiqvl7j";
-   };
- 
-   preferLocalBuild = true;
-@@ -38,8 +40,9 @@ stdenv.mkDerivation rec {
-     sassc
-     inkscape
-     libxml2
--    gnome2.glib.dev
-+    glib.dev
-   ]
-+  ++ stdenv.lib.optionals mateSupport [ gtk3 marco ]
-   ++ stdenv.lib.optional telegramSupport zip;
- 
-   buildInputs = [
-@@ -62,6 +65,7 @@ stdenv.mkDerivation rec {
-       (enableFeature gnomeShellSupport "gnome")
-       (enableFeature openboxSupport "openbox")
-       (enableFeature xfceSupport "xfce")
-+      (enableFeature mateSupport "mate")
-       (enableFeature gtkNextSupport "gtk_next")
-       (enableFeature plankSupport "plank")
-       (enableFeature steamSupport "airforsteam")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 764a94081479..4b053c157dd8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16572,7 +16572,9 @@ in
- 
-   plano-theme = callPackage ../data/themes/plano { };
- 
--  plata-theme = callPackage ../data/themes/plata {};
-+  plata-theme = callPackage ../data/themes/plata {
-+    inherit (mate) marco;
-+  };
- 
-   poly = callPackage ../data/fonts/poly { };
- 
+Trying to build paraview fails on fetch during submodule vtk-m of submodule VTK, which for some reason tries to run git-lfs. (Maybe something to do with https://gitlab.kitware.com/vtk/vtk-m/blob/master/.gitattributes ?)  Since this happens during fetch, just adding a dep on git-lfs is insufficient.
+
+### Steps to reproduce
+
+```
+nix-build -A paraview
+...
+Submodule 'VTK-m' (https://gitlab.kitware.com/vtk/vtk-m.git) registered for path 'ThirdParty/vtkm/vtk-m'
+Initialized empty Git repository in /mnt/home/sw/nix/store/0ai3rsy2158q2jp6sp0c8l7z6xz1jbj4-source/VTK/ThirdParty/vtkm/vtk-m/.git/
+remote: Enumerating objects: 52877, done.
+remote: Counting objects: 100% (52877/52877), done.
+remote: Compressing objects: 100% (15294/15294), done.
+remote: Total 52877 (delta 41556), reused 45937 (delta 37500)
+Receiving objects: 100% (52877/52877), 16.86 MiB | 15.16 MiB/s, done.
+Resolving deltas: 100% (41556/41556), done.
+From https://gitlab.kitware.com/vtk/vtk-m
+ * [new branch]      hooks      -> origin/hooks
+ * [new branch]      master     -> origin/master
+ * [new tag]         v1.0.0     -> v1.0.0
+ * [new tag]         v1.1.0     -> v1.1.0
+ * [new tag]         v1.2.0     -> v1.2.0
+ * [new tag]         v1.3.0     -> v1.3.0
+git-lfs filter-process: git-lfs: command not found
+fatal: the remote end hung up unexpectedly
+Unable to checkout a891e6d90a9f07a08ef4187a659c1f25c353668d from https://gitlab.kitware.com/vtk/vtk-m.git.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63740
