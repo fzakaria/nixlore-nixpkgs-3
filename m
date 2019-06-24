@@ -1,17 +1,17 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
-Date: Fri, 14 Jun 2019 02:38:23 +0000
-Message-ID: <47009.c501946305@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2019 15:44:49 +0000
+Message-ID: <47009.c505066998@nixpkgs.nixlore.dev>
 In-Reply-To: <47009@nixpkgs.nixlore.dev>
 References: <47009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#issuecomment-501946305
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#issuecomment-505066998
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed (per @FRidh) and rebased but I can't push :confused: 
-`ERROR: Permission to LumiGuide/nixpkgs.git denied to evanjs.`
-Unless I'm doing something wrong
+@evanjs You wouldn't be able to push to LumiGuide's repo - my advice if @roelvandijk has gone radio silent on this (which considering the amount of time this PR has been active wouldn't surprise me) would be to create another PR with your changes and mention this PR number (#47009) in the new PR.
+
+If you don't want to do that though I'm happy to take over this one since I just got a new Razer laptop myself and really need this merged ASAP.
