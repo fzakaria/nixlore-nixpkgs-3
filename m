@@ -1,23 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: add openssl license
-Date: Mon, 24 Jun 2019 08:34:25 +0000
-Message-ID: <63721.rc296608780@nixpkgs.nixlore.dev>
-In-Reply-To: <63721.patch.4099a9ad3866@nixpkgs.nixlore.dev>
-References: <63721@nixpkgs.nixlore.dev> <63721.patch.4099a9ad3866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improve composability of mkShell
+Date: Mon, 24 Jun 2019 08:48:05 +0000
+Message-ID: <63701.c504918891@nixpkgs.nixlore.dev>
+In-Reply-To: <63701@nixpkgs.nixlore.dev>
+References: <63701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63721#discussion_r296608780
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63701#issuecomment-504918891
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-> @@ -39,7 +39,7 @@ let
->      meta = with lib; {
->        description = "Free TLS/SSL implementation";
->        homepage    = "https://www.libressl.org";
-> -      license = with licenses; [ publicDomain bsdOriginal bsd0 bsd3 gpl3 isc ];
-> +      license = with licenses; [ publicDomain bsdOriginal bsd0 bsd3 gpl3 isc openssl ];
-
-Where are `bsdOriginal bsd0 bsd3 gpl3` coming from?
+Note I also backported this to `release-19.03` in https://github.com/NixOS/nixpkgs/pull/63718.
