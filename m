@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please change name of FreeCAD-0.17 to FreeCAD-0.17.13541 and update unstable to 0.18_pre
-Date: Sun, 23 Jun 2019 12:26:12 +0000
-Message-ID: <49127.c504746914@nixpkgs.nixlore.dev>
-In-Reply-To: <49127@nixpkgs.nixlore.dev>
-References: <49127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: hostapd: extend module to allow multiple APs.
+Date: Mon, 24 Jun 2019 06:21:41 +0000
+Message-ID: <49171.c504874332@nixpkgs.nixlore.dev>
+In-Reply-To: <49171@nixpkgs.nixlore.dev>
+References: <49171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49127#issuecomment-504746914
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49171#issuecomment-504874332
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, OK.
+@flokli, thanks for getting back to me! This sounds great. Please give me another day or two, I'm a bit swamped at the moment.
