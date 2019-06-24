@@ -1,27 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moodle: init at 3.7.1
-Date: Mon, 24 Jun 2019 21:52:37 +0000
-Message-ID: <63634.rc296931029@nixpkgs.nixlore.dev>
-In-Reply-To: <63634.rc296840305@nixpkgs.nixlore.dev>
-References: <63634@nixpkgs.nixlore.dev> <63634.rc296840305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport "Improve composability of mkShell" to release-19.03
+Date: Mon, 24 Jun 2019 21:56:43 +0000
+Message-ID: <63718.c505197087@nixpkgs.nixlore.dev>
+In-Reply-To: <63718@nixpkgs.nixlore.dev>
+References: <63718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634#discussion_r296931029
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63718#issuecomment-505197087
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +    systemd.services.moodle-init = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      before = [ "phpfpm-moodle.service" ];
-> +      after = optional cfg.database.createLocally "mysql.service";
-> +      environment.MOODLE_CONFIG = moodleConfig;
-> +      script = ''
-> +        ${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/check_database_schema.php || \
-> +        ${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/install_database.php \
+I actually expected `mkShell` to compose `shellHooks` like it composes build inputs (it's for shells after all) and got surprised when it didn't. So this could be considered a fix bringing `mkShell` to expected behaviour. However I know this is stretching it and I agree this has a risk of introducing a regression for someone relying on the old behaviour not adding more `shellHooks` to their nix-shell.
 
-Ohh, I didn't see the `||`.
+Shall I revert?
