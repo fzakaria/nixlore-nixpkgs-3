@@ -1,36 +1,47 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lidarr: allow specifying package
-Date: Mon, 24 Jun 2019 08:57:45 +0000
-Message-ID: <63726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lidarr: allow specifying package
+Date: Mon, 24 Jun 2019 08:57:46 +0000
+Message-ID: <63726.patch.7e38a64709d0@nixpkgs.nixlore.dev>
+In-Reply-To: <63726@nixpkgs.nixlore.dev>
+References: <63726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63726/commits/7e38a64709d026209cf5b02c654454aeffe7a506
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allows users of `services.lidarr` to specify the package that is used with `services.lidarr.package`. The current version of `lidarr` in the 19.03 channel is too old to fetch from the lidarr.audio API, so this provides users an easy way to change to the unstable package if they wish.
-
-cc @etu
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This commit allows users of `services.lidarr` to specify the package
+that is used with `services.lidarr.package`.
 ---
+ nixos/modules/services/misc/lidarr.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63726
-base-commit: 902dbe7a3e39bc94f083f049e99f87c31fa42ac4
+diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
+index f466402abfc7..92108ec55088 100644
+--- a/nixos/modules/services/misc/lidarr.nix
++++ b/nixos/modules/services/misc/lidarr.nix
+@@ -9,6 +9,13 @@ in
+   options = {
+     services.lidarr = {
+       enable = mkEnableOption "Lidarr";
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.lidarr;
++        defaultText = "pkgs.lidarr";
++        description = "The Lidarr package to use";
++      };
+     };
+   };
+ 
+@@ -22,7 +29,7 @@ in
+         Type = "simple";
+         User = "lidarr";
+         Group = "lidarr";
+-        ExecStart = "${pkgs.lidarr}/bin/Lidarr";
++        ExecStart = "${cfg.package}/bin/Lidarr";
+         Restart = "on-failure";
+ 
+         StateDirectory = "lidarr";
