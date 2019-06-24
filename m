@@ -1,33 +1,37 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Ben Challenor" <ben@challenor.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Angerman/align ghc865
-Date: Mon, 24 Jun 2019 14:51:04 +0000
-Message-ID: <63734@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] jenkins: 2.138.1 -> 2.138.2
+Date: Mon, 24 Jun 2019 14:51:05 +0000
+Message-ID: <63734.patch.a95db4c83e78@nixpkgs.nixlore.dev>
+In-Reply-To: <63734@nixpkgs.nixlore.dev>
+References: <63734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63734/commits/a95db4c83e78c934407e5071bbfd509d1d973206
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 88e7d7b350c4012f413c0a308e7248f15a6524ab)
 ---
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63734
-base-commit: bdc4d57ef74253d278e5ca4e78f3e85c38bbd8c1
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index a6a6e9a11054..0f7fc4804906 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.138.1";
++  version = "2.138.2";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "09svkqii9lv1br0al6wjn1l0fsqf6s7fdrfc0awmfsg8fmjlpf7c";
++    sha256 = "10qyr8izngnhlr1b03a9vdnbmwprbqsjnd55hjdalmxy6dq5mvfq";
+   };
+ 
+   buildCommand = ''
