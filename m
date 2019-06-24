@@ -1,17 +1,27 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpilight: fix build error
-Date: Mon, 24 Jun 2019 23:39:50 +0000
-Message-ID: <63670.c505221072@nixpkgs.nixlore.dev>
-In-Reply-To: <63670@nixpkgs.nixlore.dev>
-References: <63670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
+Date: Mon, 24 Jun 2019 23:49:48 +0000
+Message-ID: <63738.rc296958580@nixpkgs.nixlore.dev>
+In-Reply-To: <63738.rc296942656@nixpkgs.nixlore.dev>
+References: <63738@nixpkgs.nixlore.dev> <63738.rc296942656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63670#issuecomment-505221072
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#discussion_r296958580
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch is probably a better long-term solution yeah, though if I knew there was going to be a release made a few days ago I would've just submitted a change upstream to make it the default value of `POST_INSTALL` or something that could be easily overridden.
+> diff --git a/pkgs/development/compilers/v/default.nix b/pkgs/development/compilers/v/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +        mkdir -p $out/{bin,share}
+> +        ./vc -o $out/bin/v .
+> +        cp -r ../examples $out/share
+> +    '';
+> +
+> +    meta = with stdenv.lib; {
+> +        homepage = "https://vlang.io/";
+> +        description = "Simple, fast, safe, compiled language for developing maintainable software ";
 
-Alternatively, [do what arch does and ignore the Makefile entirely](https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/acpilight#n22)? It doesn't really do much.
+Oh, that's embarrassing.
