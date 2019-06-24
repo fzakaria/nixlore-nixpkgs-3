@@ -1,15 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update bloop to 1.3.2
-Date: Mon, 24 Jun 2019 18:23:40 +0000
-Message-ID: <63445.c505124227@nixpkgs.nixlore.dev>
-In-Reply-To: <63445@nixpkgs.nixlore.dev>
-References: <63445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aarch64: misc. graphical boot fixes
+Date: Mon, 24 Jun 2019 18:53:02 +0000
+Message-ID: <63147.merged.1561402382@nixpkgs.nixlore.dev>
+In-Reply-To: <63147@nixpkgs.nixlore.dev>
+References: <63147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63445#issuecomment-505124227
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63147
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey nice to see people using bloop on nixos ! I've already opened a PR (#62812), if you want to take a look. Yours is good too.
+Merged into master as 7c819989f99962d01aef9513f3a131ffe385ab38.
