@@ -1,51 +1,35 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: 0.49.0 -> 0.49.2
-Date: Mon, 24 Jun 2019 20:54:13 +0000
-Message-ID: <63745.patch.250b31dbfc1f@nixpkgs.nixlore.dev>
-In-Reply-To: <63745@nixpkgs.nixlore.dev>
-References: <63745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-expand: fix darwin build
+Date: Mon, 24 Jun 2019 21:00:20 +0000
+Message-ID: <63746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63745/commits/250b31dbfc1f3ae499e61a8a24b04f421e060729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63746
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update fixes a checkPhase test on darwin.
----
- pkgs/development/tools/rust/bindgen/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index d0cd28379d6c..cad237b9cbc9 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen";
--  version = "0.49.0";
-+  version = "0.49.2";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0i1lh8z0jpf8gcfqxig8kl6wzjrkwb3jkad5ghb6ppkdkpr94jq4";
-+    sha256 = "0m9c7zswp87yj7y972ghbx5z7lwbhdxb9qyws5cwiazkl582q0qj";
-   };
- 
--  cargoSha256 = "0v3slbah0s1w75s38x1akvshcxsi1s810yybd9faday7biwmdbmj";
-+  cargoSha256 = "1311d0wjjj99m59zd2n6r4aq6lwbbpyj54ha2z9g4yd1hn344r91";
- 
-   libclang = llvmPackages.libclang.lib; #for substituteAll
- 
-@@ -58,6 +58,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-     homepage = https://github.com/rust-lang/rust-bindgen;
-     license = with licenses; [ bsd3 ];
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.ralith ];
-   };
- }
+[Fix link error on darwin](https://hydra.nixos.org/build/94791128).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63746
+base-commit: 1dec0017c81c7e661a6c953184701e830f467962
