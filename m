@@ -1,17 +1,19 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt "clear linux" patches?
-Date: Sun, 23 Jun 2019 23:53:32 +0000
-Message-ID: <63708.c504799043@nixpkgs.nixlore.dev>
-In-Reply-To: <63708@nixpkgs.nixlore.dev>
-References: <63708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
+Date: Mon, 24 Jun 2019 00:00:21 +0000
+Message-ID: <63622.c504799595@nixpkgs.nixlore.dev>
+In-Reply-To: <63622@nixpkgs.nixlore.dev>
+References: <63622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-504799043
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#issuecomment-504799595
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a lot of valuable technology in Clear Linux (like the auto proxy stuff) that I'd love to see in NixOS. 
+> > List of database names and their initial schemas that should be used to create databases on the **first** startup of MySQL.
 
-One of the reasons Clear Linux is so fast is that the Clear Linux team at Intel does *tons* of profiling and optimization.
+Nicely caught. Wouldn't it be awesome if the mysql module actually did something similar to what you did manually? Cough, cough...
+
+By the way, I ripped out ZM some time ago, so I'm not able to test it, but maybe a nixos test for this would be good?
