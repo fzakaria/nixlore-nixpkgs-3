@@ -1,17 +1,22 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.{elm-test,elm-analyse..}: tooling additions and fixes
-Date: Mon, 24 Jun 2019 10:53:55 +0000
-Message-ID: <63477.c504960338@nixpkgs.nixlore.dev>
-In-Reply-To: <63477@nixpkgs.nixlore.dev>
-References: <63477@nixpkgs.nixlore.dev>
+Subject: Re: Qt macdeploytool complains about not finding qmlimportscanner
+Date: Mon, 24 Jun 2019 11:28:55 +0000
+Message-ID: <63093.c504970310@nixpkgs.nixlore.dev>
+In-Reply-To: <63093@nixpkgs.nixlore.dev>
+References: <63093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63477#issuecomment-504960338
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63093#issuecomment-504970310
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar sorry for bothering you again, but I think you're the best person to review this and provide feedback. Please let me know if there is something more I can do in order to get this accepted.
+Hi @matthewbauer! I tried withyour latestchanges from #63707. The fact that Qt 5.12 now works on Darwin again is great news! However, this issue seems to not be resolved. Now the `macdeploytool` does not bail out inmmediately as it did before. It does indeed do something for a while, but then later I get:
+```
+ERROR: qmlimportscanner not found at "/nix/store/664ndbhqpiniz6092i24kdf7wd09wrcr-qttools-5.11.3-dev/bin/qmlimportscanner"
+ERROR: Rebuild qtdeclarative/tools/qmlimportscanner
+```
+Maybe there is some other part of the code where it is missing the path correction?
 
-Also, @worldofpeace if you think there is someone else who can provide the feedback so we don't overload @domenkozar let me know. I can definitely wait but I would love to get this merged eventually.
+Thanks a lot!
