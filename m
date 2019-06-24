@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manual: remind to drop kernels that will get EOL'd
-Date: Mon, 24 Jun 2019 18:54:59 +0000
-Message-ID: <63735.r253596703@nixpkgs.nixlore.dev>
-In-Reply-To: <63735@nixpkgs.nixlore.dev>
-References: <63735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.10.4 -> 4.10.5 (security fix)
+Date: Mon, 24 Jun 2019 19:13:27 +0000
+Message-ID: <63594.c505141913@nixpkgs.nixlore.dev>
+In-Reply-To: <63594@nixpkgs.nixlore.dev>
+References: <63594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63735#pullrequestreview-253596703
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63594#issuecomment-505141913
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+@GrahamcOfBorg build samba
