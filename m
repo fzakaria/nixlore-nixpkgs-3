@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moodle: init at 3.7.1
-Date: Mon, 24 Jun 2019 21:09:57 +0000
-Message-ID: <63634.rc296916871@nixpkgs.nixlore.dev>
-In-Reply-To: <63634.rc296844790@nixpkgs.nixlore.dev>
-References: <63634@nixpkgs.nixlore.dev> <63634.rc296844790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjfx11: init at 11.0.3+1
+Date: Mon, 24 Jun 2019 21:14:34 +0000
+Message-ID: <63574.c505184016@nixpkgs.nixlore.dev>
+In-Reply-To: <63574@nixpkgs.nixlore.dev>
+References: <63574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634#discussion_r296916871
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63574#issuecomment-505184016
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +    };
-> +
-> +    services.phpfpm.pools.moodle = {
-> +      listen = "/run/phpfpm/moodle.sock";
-> +      extraConfig = ''
-> +        listen.owner = ${config.services.httpd.user};
-> +        listen.group = ${config.services.httpd.group};
-> +        user = ${user};
+Running it again and it _appears_ to be working this time :man_shrugging: 
 
-Yes this bypasses `mod_php` entirely and implements `php` like `nginx` does. Very desirable for sand boxing.
+(Edit: yes, `nox-review` was happy)
