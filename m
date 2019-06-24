@@ -1,94 +1,63 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fast-downward: init at 2019-05-13
-Date: Mon, 24 Jun 2019 12:56:17 +0000
-Message-ID: <63731.patch.3dd7d72e4302@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3.pkgs.mlrose: init at 1.2.0
+Date: Mon, 24 Jun 2019 12:56:18 +0000
+Message-ID: <63731.patch.255c4ae4e15f@nixpkgs.nixlore.dev>
 In-Reply-To: <63731@nixpkgs.nixlore.dev>
 References: <63731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63731/commits/3dd7d72e43027ddf316bf0e6fc27fbb33f888e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63731/commits/255c4ae4e15f8c761a74e85efc7b5a275c5cc210
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/fast-downward/default.nix   | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/applications/science/logic/fast-downward/default.nix
+ .../python-modules/mlrose/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mlrose/default.nix
 
-diff --git a/pkgs/applications/science/logic/fast-downward/default.nix b/pkgs/applications/science/logic/fast-downward/default.nix
+diff --git a/pkgs/development/python-modules/mlrose/default.nix b/pkgs/development/python-modules/mlrose/default.nix
 new file mode 100644
-index 000000000000..21ce6be3e6c1
+index 000000000000..f7d43115a1b5
 --- /dev/null
-+++ b/pkgs/applications/science/logic/fast-downward/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv, lib, fetchhg, cmake, which, python3, osi, cplex }:
++++ b/pkgs/development/python-modules/mlrose/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi, scikitlearn }:
 +
-+stdenv.mkDerivation rec {
-+  name = "fast-downward-2019-05-13";
++buildPythonPackage rec {
++  pname = "mlrose";
++  version = "1.2.0";
 +
-+  src = fetchhg {
-+    url = "http://hg.fast-downward.org/";
-+    rev = "090f5df5d84a";
-+    sha256 = "14pcjz0jfzx5269axg66iq8js7lm2w3cnqrrhhwmz833prjp945g";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0vsvqrf1wbbj8i198rqd87hf8rlq7fmv8mmibv8f9rhj0w8729p5";
 +  };
 +
-+  nativeBuildInputs = [ cmake which ];
-+  buildInputs = [ python3 python3.pkgs.wrapPython osi ];
-+
-+  cmakeFlags =
-+    lib.optional osi.withCplex [ "-DDOWNWARD_CPLEX_ROOT=${cplex}/cplex" ];
-+
-+  enableParallelBuilding = true;
++  propagatedBuildInputs = [ scikitlearn ];
 +
 +  postPatch = ''
-+    cd src
-+    # Needed because the package tries to be too smart.
-+    export CC="$(which $CC)"
-+    export CXX="$(which $CXX)"
-+  '';
-+
-+  installPhase = ''
-+    install -Dm755 bin/downward $out/libexec/fast-downward/downward
-+    cp -r ../translate $out/libexec/fast-downward/
-+    install -Dm755 ../../fast-downward.py $out/bin/fast-downward
-+    mkdir -p $out/${python3.sitePackages}
-+    cp -r ../../driver $out/${python3.sitePackages}
-+
-+    wrapPythonProgramsIn $out/bin "$out $pythonPath"
-+    wrapPythonProgramsIn $out/libexec/fast-downward/translate "$out $pythonPath"
-+    # Because fast-downward calls `python translate.py` we need to return wrapped scripts back.
-+    for i in $out/libexec/fast-downward/translate/.*-wrapped; do
-+      name="$(basename "$i")"
-+      name1="''${name#.}"
-+      name2="''${name1%-wrapped}"
-+      dir="$(dirname "$i")"
-+      dest="$dir/$name2"
-+      echo "Moving $i to $dest"
-+      mv "$i" "$dest"
-+    done
++    sed -i 's,sklearn,scikit-learn,g' setup.py
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A domain-independent planning system";
-+    homepage = "http://www.fast-downward.org/";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
++    description = "Machine Learning, Randomized Optimization and SEarch";
++    homepage    = "https://github.com/gkhayes/mlrose";
++    license     = licenses.bsd3;
 +    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcace250bdb5..79a31ca1d368 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22820,6 +22820,8 @@ in
-       else smlnj;
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9bef1b877096..5400438d7dc1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2242,6 +2242,8 @@ in {
  
-+  fast-downward = callPackage ../applications/science/logic/fast-downward { };
+   misaka = callPackage ../development/python-modules/misaka {};
+ 
++  mlrose = callPackage ../development/python-modules/mlrose { };
 +
-   twelf = callPackage ../applications/science/logic/twelf {
-     smlnj = if stdenv.isDarwin
-       then smlnjBootstrap
+   mt-940 = callPackage ../development/python-modules/mt-940 { };
+ 
+   mwlib = callPackage ../development/python-modules/mwlib { };
