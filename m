@@ -1,29 +1,37 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi: 1.5.2 -> 1.5.3
-Date: Mon, 24 Jun 2019 00:24:16 +0000
-Message-ID: <63710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi: 1.5.2 -> 1.5.3
+Date: Mon, 24 Jun 2019 00:24:17 +0000
+Message-ID: <63710.patch.b9f56163f36f@nixpkgs.nixlore.dev>
+In-Reply-To: <63710@nixpkgs.nixlore.dev>
+References: <63710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63710/commits/b9f56163f36fea25f1a37d9366d89e18d028dae2
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rofi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63710
-base-commit: b1fc54d059b32a6ed4d5844f3b0bed711c25f9ed
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index a8e82998c306..68fa5a6a2c9c 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -4,12 +4,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.2";
++  version = "1.5.3";
+   name = "rofi-unwrapped-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/rofi-${version}.tar.gz";
+-    sha256 = "1rczxz6l32vnclarzga1sm1d5iq9rfscb9j7f8ih185n59hf0517";
++    sha256 = "1mskknfnpgmaghplwcyc44qc8swb1f9qiyi67fz9i77jijjpj1lx";
+   };
+ 
+   preConfigure = ''
