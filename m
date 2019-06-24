@@ -1,25 +1,19 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libvirt: support proper networking in user session
-Date: Mon, 24 Jun 2019 03:24:11 +0000
-Message-ID: <53204.rc296541701@nixpkgs.nixlore.dev>
-In-Reply-To: <53204.patch.28563ef5cb83@nixpkgs.nixlore.dev>
-References: <53204@nixpkgs.nixlore.dev> <53204.patch.28563ef5cb83@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2019 03:25:42 +0000
+Message-ID: <53204.c504843132@nixpkgs.nixlore.dev>
+In-Reply-To: <53204@nixpkgs.nixlore.dev>
+References: <53204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53204#discussion_r296541701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53204#issuecomment-504843132
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -23,6 +23,9 @@ let
->      ''}
->      ${cfg.qemuVerbatimConfig}
->    '';
-> +  dir = "/var/lib/${dirName}";
-> +  dirName = "libvirt";
+> ah, it is already done in the code, I just answered to the obsolete description if the first post
 
-I'm sure I replied to this earlier. but clearly not. 
+Description updated. Any other concerns or are we good to go?
 
-I'm always having a hard time guessing when it's ```libvirt``` and when it's ```libvirtd```, so I thought to simply make things easier for the next person by moving into a variable.
+If you want the module fine-tuned, can we at least merge the change to derivation? I've been carrying this change on my side for a while and it causes a bunch of stuff to be rebuilt instead of just fetching from the cache.
