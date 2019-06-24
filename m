@@ -1,21 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
-Date: Mon, 24 Jun 2019 00:40:18 +0000
-Message-ID: <63622.c504803232@nixpkgs.nixlore.dev>
-In-Reply-To: <63622@nixpkgs.nixlore.dev>
-References: <63622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8: swtich darwin to adoptopenjdk8 at jdk8u212-b04
+Date: Mon, 24 Jun 2019 00:52:35 +0000
+Message-ID: <63667.c504804393@nixpkgs.nixlore.dev>
+In-Reply-To: <63667@nixpkgs.nixlore.dev>
+References: <63667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#issuecomment-504803232
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63667#issuecomment-504804393
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what did you replace it with?
-
-MotionEye. 
-
-https://gist.github.com/f9000a258afb8b73a6a427475cef9116
-
-*Far* less moving parts and a *way* more sane architecture.
+In fact more or less the same thing happens for `adoptopenjdk-bin-8`, along with a lot of downstream broken packages.
