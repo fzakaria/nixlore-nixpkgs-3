@@ -1,15 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox doesn't use a hash to verify its installer download
-Date: Mon, 24 Jun 2019 14:35:25 +0000
-Message-ID: <62108.c505037542@nixpkgs.nixlore.dev>
-In-Reply-To: <62108@nixpkgs.nixlore.dev>
-References: <62108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sd-image: FAT free /boot
+Date: Mon, 24 Jun 2019 18:53:49 +0000
+Message-ID: <62462.merged.1561402429@nixpkgs.nixlore.dev>
+In-Reply-To: <62462@nixpkgs.nixlore.dev>
+References: <62462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62108#issuecomment-505037542
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62462
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I dont understand what the self-updating has to do with whether or not we use a SHA256 hash to verify the installer download, can you expand on your comment?
+Merged into master as 6bc2d30ee3276fcfdc59f9ab028b4f4f046411c3.
