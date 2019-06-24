@@ -1,35 +1,59 @@
-From: "j-piecuch" <j-piecuch@users.noreply.github.com>
+From: "Jakub Piecuch" <j.piecuch96@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: add applyOptional field to options, use it in mkAliasOptionModule (fixes #63693)
-Date: Mon, 24 Jun 2019 07:30:42 +0000
-Message-ID: <63719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: add applyOptional field to options, use it in mkAliasOptionModule
+Date: Mon, 24 Jun 2019 07:30:43 +0000
+Message-ID: <63719.patch.18d4dc2d0c24@nixpkgs.nixlore.dev>
+In-Reply-To: <63719@nixpkgs.nixlore.dev>
+References: <63719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63719/commits/18d4dc2d0c24fb5cbd791c07a5a08cfb43ff2035
 X-GitHub-Login: j-piecuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This fixes #63693.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix | 5 ++++-
+ lib/options.nix | 5 +++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63719
-base-commit: 2307ac9fe24b48ddea5e5daa0b4ba57a7b17b14f
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 0869eae1982b..07b311ec9a25 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -327,7 +327,9 @@ rec {
+       # function to the merged value.  This allows options to yield a
+       # value computed from the definitions.
+       value =
+-        if !res.isDefined then
++        if opt.applyOptional or false then
++          opt.apply res.optionalValue
++        else if !res.isDefined then
+           throw "The option `${showOption loc}' is used but not defined."
+         else if opt ? apply then
+           opt.apply res.mergedValue
+@@ -719,6 +721,7 @@ rec {
+         inherit visible;
+         description = "Alias of <option>${showOption to}</option>.";
+         apply = x: use (toOf config);
++        applyOptional = true;
+       });
+       config = mkMerge [
+         {
+diff --git a/lib/options.nix b/lib/options.nix
+index d2eae3ae3a98..958b4b2a4d5c 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -42,6 +42,11 @@ rec {
+     type ? null,
+     # Function that converts the option value to something else.
+     apply ? null,
++    # Whether the apply function should be applied even if the option
++    # isn't defined. If `applyOptional' is true, the function is applied
++    # to an optional value, i.e. an empty attrset or an attrset with
++    # a single attribute `value'.
++    applyOptional ? false,
+     # Whether the option is for NixOS developers only.
+     internal ? null,
+     # Whether the option shows up in the manual.
