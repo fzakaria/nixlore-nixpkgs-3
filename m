@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel: 0.24.0 -> 0.26.0
-Date: Mon, 24 Jun 2019 14:22:17 +0000
-Message-ID: <62336.c505031973@nixpkgs.nixlore.dev>
-In-Reply-To: <62336@nixpkgs.nixlore.dev>
-References: <62336@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox doesn't use a hash to verify its installer download
+Date: Mon, 24 Jun 2019 14:35:25 +0000
+Message-ID: <62108.c505037542@nixpkgs.nixlore.dev>
+In-Reply-To: <62108@nixpkgs.nixlore.dev>
+References: <62108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62336#issuecomment-505031973
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62108#issuecomment-505037542
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yes, that’s the better way tbh. It’s a skylark file, so we should be able to cheat our way by evaling it in a python interpreter.
+@peterhoeg I dont understand what the self-updating has to do with whether or not we use a SHA256 hash to verify the installer download, can you expand on your comment?
