@@ -1,19 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mysql: don't run parts of mysqld.service as root
-Date: Mon, 24 Jun 2019 01:06:38 +0000
-Message-ID: <61589.c504805793@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2019 06:51:14 +0000
+Message-ID: <61589.c504881838@nixpkgs.nixlore.dev>
 In-Reply-To: <61589@nixpkgs.nixlore.dev>
 References: <61589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589#issuecomment-504805793
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61589#issuecomment-504881838
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or did i miss something?
+@aanderse you're right, I use a postStart script to secure access like mysql_secure_installation does and set up socket authentication for root:
 
-@thorstenweber83 Yes. The part you missed is that `mysql` on NixOS is insanely insecure out of the box and allows **anyone** to authenticate as the `root` `mysql` user. If you were to secure your `mysql` setup, which I hope you and everyone else has, this change will then likely (depending on how you secured) cause breakage for `ensureUsers` and `ensureDatabases` as you suggested.
+```nix
+systemd.services.mysql.postStart = ''
+    ( echo "ALTER USER root@localhost IDENTIFIED WITH unix_socket;"
+      echo "ALTER USER root@'127.0.0.1' IDENTIFIED WITH unix_socket;"
+      echo "ALTER USER root@'::1' IDENTIFIED WITH unix_socket;"
 
-I have been meaning to address the overall issue of an insecure `mysql` setup out of the box on NixOS for a while. I'll discuss with @flokli and will report back.
+      echo "DELETE FROM mysql.user WHERE User=''';"
+      echo "DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');"
+      echo "DROP DATABASE IF EXISTS test;"
+      echo "DELETE FROM mysql.db WHERE Db='test' OR Db='test\\_%';"
+      echo "FLUSH PRIVILEGES;"
+    ) | ${mysql}/bin/mysql -u root -N
+  '';
+```
