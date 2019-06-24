@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.bit32: Tiny patch to fix a LuaJIT-incompatible declaration
-Date: Mon, 24 Jun 2019 12:02:36 +0000
-Message-ID: <63569.c504980186@nixpkgs.nixlore.dev>
-In-Reply-To: <63569@nixpkgs.nixlore.dev>
-References: <63569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.2.0 -> 1.4.0
+Date: Mon, 24 Jun 2019 12:15:56 +0000
+Message-ID: <63727.c504984376@nixpkgs.nixlore.dev>
+In-Reply-To: <63727@nixpkgs.nixlore.dev>
+References: <63727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63569#issuecomment-504980186
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63727#issuecomment-504984376
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat also please note, the semantics of LuaJIT's `bit`/BitOP module are not *quite* the same as PUC Lua's `bit32`, unfortunately, so they're not always interchangeable (FWIR some of the overflow behaviour is different).
+@GrahamcOfBorg build ocamlPackages.elpi
