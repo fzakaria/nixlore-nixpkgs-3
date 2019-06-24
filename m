@@ -1,35 +1,36 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-expand: fix darwin build
-Date: Mon, 24 Jun 2019 21:00:20 +0000
-Message-ID: <63746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-expand: fix darwin build
+Date: Mon, 24 Jun 2019 21:00:21 +0000
+Message-ID: <63746.patch.8cd878c4a595@nixpkgs.nixlore.dev>
+In-Reply-To: <63746@nixpkgs.nixlore.dev>
+References: <63746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63746/commits/8cd878c4a595718d595627f3f85dbc142b8a0508
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Fix link error on darwin](https://hydra.nixos.org/build/94791128).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-expand/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63746
-base-commit: 1dec0017c81c7e661a6c953184701e830f467962
+diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
+index 3e2128ff0850..32cd368fb04d 100644
+--- a/pkgs/development/tools/rust/cargo-expand/default.nix
++++ b/pkgs/development/tools/rust/cargo-expand/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, rustPlatform, fetchFromGitHub }:
++{ stdenv, rustPlatform, fetchFromGitHub, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-expand";
+@@ -12,6 +12,7 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   cargoSha256 = "1wvqxj2w02d6zhyw3z5v0w4bfmbmldh63ygmvfxa3ngfb36gcacz";
++  buildInputs = stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+ 
+   meta = with stdenv.lib; {
+     description = "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
