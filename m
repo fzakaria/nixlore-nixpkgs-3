@@ -1,77 +1,50 @@
-From: "Jason Carr" <jcarr250@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lesspass-cli: init at 9.0.0
-Date: Tue, 25 Jun 2019 00:11:00 +0000
-Message-ID: <63753.patch.4e4a4461d85e@nixpkgs.nixlore.dev>
-In-Reply-To: <63753@nixpkgs.nixlore.dev>
-References: <63753@nixpkgs.nixlore.dev>
+Subject: DNS: regular problems again (unknown/captive APs)
+Date: Tue, 25 Jun 2019 00:18:49 +0000
+Message-ID: <63754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63753/commits/4e4a4461d85e378aa068653b0e56d7fef3903a88
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lesspass-cli/default.nix | 38 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/security/lesspass-cli/default.nix
+## Issue description
+I just can't seem to escape network/dns oddities in my NixOS laptop. I don't know exactly what's going on, so I'm going to try to coherently dump what I know and think is relevant:
 
-diff --git a/pkgs/tools/security/lesspass-cli/default.nix b/pkgs/tools/security/lesspass-cli/default.nix
-new file mode 100644
-index 000000000000..afcdf0c0a07a
---- /dev/null
-+++ b/pkgs/tools/security/lesspass-cli/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, python3, fetchFromGitHub }:
-+
-+let
-+  inherit (python3.pkgs) buildPythonApplication pytest mock pexpect;
-+in
-+buildPythonApplication rec {
-+  pname = "lesspass-cli";
-+  version = "9.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1mdv0c0fn4d72iigy8hz4s7kf7q3pg4gjjadxwxyjwsalapnsapk";
-+  };
-+  sourceRoot = "source/cli";
-+
-+  # some tests are designed to run against code in the source directory - adapt to run against
-+  # *installed* code
-+  postPatch = ''
-+    for f in tests/test_functional.py tests/test_interaction.py ; do
-+      substituteInPlace $f --replace "lesspass/core.py" "-m lesspass.core"
-+    done
-+  '';
-+
-+  checkInputs = [ pytest mock pexpect ];
-+  checkPhase = ''
-+    mv lesspass lesspass.hidden  # ensure we're testing against *installed* package
-+    pytest tests
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Stateless password manager";
-+    homepage = https://lesspass.com;
-+    maintainers = with maintainers; [ jasoncarr ];
-+    license = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 764a94081479..99593baa2855 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -810,6 +810,8 @@ in
- 
-   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
- 
-+  lesspass-cli = callPackage ../tools/security/lesspass-cli { };
-+
-   pacparser = callPackage ../tools/networking/pacparser { };
- 
-   pass = callPackage ../tools/security/pass { };
+0. I use NetworkManager.
+
+1. I started traveling two weeks ago. I noticed that my NixOS box was virtually unusable on most wifi networks I connected to.
+
+2. Sometimes *nothing* would work - couldn't trigger a captive portal (I know neverssl.com to trigger an http redirect), couldn't hit DNS on 1.1.1.1/8.8.8.8, etc.
+
+3. Mostly noticed that DNS would work JUST FINE when trying `dig @{router_ip} somehost.com` 
+
+4. Noticed that basically all of my problems would go away if I merely replaced the contents of /etc/resolv.conf to point at the router.
+
+5. I disabled `systemd-resolved` in my nixos config and basically all of these problems disappeared.
+
+BUT, now we're back to the original issue, somehow, sort of? The usual suspect (restart NSCD) has not helped, but I keep finding myself in this case:
+
+1. I have Firefox open, everything seems to be more or less working. I hadn't tried Github, but gmail, mozilla's bugtracker, riot, all worked fine. They weren't pre-existing tabs either, I opened them AFTER connecting to this current wifi network.  (It's also unlikely they were cached, this was a completely clean session/boot after having been in Windows)
+
+2. I can't `git pull` from github. Flat out can't, I get: `ssh: Could not resolve hostname github.com: Name or service not known`
+
+3. `nmtui` -> disconnect -> connect (same network)
+
+4. `git pull` works just fine
+
+I can't think of anything I'm doing that is abnormal. Does anyone have any debugging tips. I can live with this (weird dns issues -> check systemd-resolved OR check nscd OR try reconnecting == 100% unblock rate), but it's not ideal.
+
+## Questions
+
+1. Is `nm` + `systemd-resolved` a supported configuration, upstream? In NixOS?
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63754
