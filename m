@@ -1,65 +1,37 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "dysinger" <dysinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mysql: drop rootPassword option
-Date: Tue, 25 Jun 2019 21:17:38 +0000
-Message-ID: <63786.patch.fb918a9254b5@nixpkgs.nixlore.dev>
-In-Reply-To: <63786@nixpkgs.nixlore.dev>
-References: <63786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Release 19.03 with kexectools fixed [closes #56290]
+Date: Tue, 25 Jun 2019 21:24:25 +0000
+Message-ID: <63787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63786/commits/fb918a9254b5085d9bdb7eec36907da52a6cef70
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63787
+X-GitHub-Login: dysinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/rename.nix                   |  1 +
- nixos/modules/services/databases/mysql.nix | 16 ----------------
- 2 files changed, 1 insertion(+), 16 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index a424e86038e7..7fa76dc0c688 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -213,6 +213,7 @@ with lib;
-     (mkRemovedOptionModule [ "boot" "zfs" "enableLegacyCrypto" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "winstone" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "mysql" "pidDir" ] "Don't wait for pidfiles, describe dependencies through systemd")
-+    (mkRemovedOptionModule [ "services" "mysql" "rootPassword" ] "Use socket authentication or set the password outside of the nix store.")
- 
-     # ZSH
-     (mkRenamedOptionModule [ "programs" "zsh" "enableSyntaxHighlighting" ] [ "programs" "zsh" "syntaxHighlighting" "enable" ])
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 66d55b650a45..02f406833131 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -204,12 +204,6 @@ in
-         '';
-       };
- 
--      # FIXME: remove this option; it's a really bad idea.
--      rootPassword = mkOption {
--        default = null;
--        description = "Path to a file containing the root password, modified on the first startup. Not specifying a root password will leave the root password empty.";
--      };
--
-       replication = {
-         role = mkOption {
-           type = types.enum [ "master" "slave" "none" ];
-@@ -400,16 +394,6 @@ in
-                     cat ${toString cfg.initialScript} | ${mysql}/bin/mysql -u root -N
-                   ''}
- 
--                ${optionalString (cfg.rootPassword != null)
--                  ''
--                    # Change root password
--
--                    ( echo "use mysql;"
--                      echo "update user set Password=password('$(cat ${cfg.rootPassword})') where User='root';"
--                      echo "flush privileges;"
--                    ) | ${mysql}/bin/mysql -u root -N
--                  ''}
--
-               rm /tmp/mysql_init
-             fi
- 
+#56290
+
+###### Things done
+
+Compared master with release-19.03 when my armv7l-linux cross compilation failed on a aarch64 host.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63787
+base-commit: 20c15d4e0f81e097d879766cbb259ecd2cc6ee48
