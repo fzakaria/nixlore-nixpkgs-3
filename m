@@ -1,47 +1,15 @@
-From: "dwmw2" <dwmw2@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kexec-tools arch purity problem
-Date: Tue, 25 Jun 2019 11:59:22 +0000
-Message-ID: <56290.c505412952@nixpkgs.nixlore.dev>
-In-Reply-To: <56290@nixpkgs.nixlore.dev>
-References: <56290@nixpkgs.nixlore.dev>
+Subject: Re: aarch64: llvm 7 fails to build on `staging-next`
+Date: Tue, 25 Jun 2019 13:49:09 +0000
+Message-ID: <56245.c505453390@nixpkgs.nixlore.dev>
+In-Reply-To: <56245@nixpkgs.nixlore.dev>
+References: <56245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56290#issuecomment-505412952
-X-GitHub-Login: dwmw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56245#issuecomment-505453390
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you show precisely how kexec-tools's `configure` script is being invoked? It looks like it should do the right thing if both host and target are specified correctly...
-```dnl -- Compilation platform configuration
-dnl -- the host specifices the host machine for the kexec binary, the
-dnl -- the target specifies the architecture of the kernel to be kexeced.
-AC_CANONICAL_HOST
-AC_CANONICAL_TARGET
-
-dnl Compute ARCH from target cpu info
-case $target_cpu in
-        i?86 )
-                ARCH="i386"
-                ;;
-        powerpc )
-                ARCH="ppc"
-                SUBARCH="BE"
-                ;;
-        powerpc64 )
-                ARCH="ppc64"
-                SUBARCH="BE"
-                ;;
-        powerpc64le )
-                ARCH="ppc64"
-                SUBARCH="LE"
-                ;;
-        aarch64* )
-                ARCH="arm64"
-                ;;
-        arm* )
-                ARCH="arm"
-                ;;
-
-
-```
+It's still happening repeatedly, at least on Hydra's `packet-c2-large-arm`, [here](https://hydra.nixos.org/build/95375417#tabs-buildsteps) three instances on release-19.03 branch and llvm 7.0.1, [here](https://hydra.nixos.org/build/95139702#tabs-buildsteps) one instance on staging-next branch and llvm 7.1.0.
