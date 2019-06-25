@@ -1,22 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 1.3.1 -> 1.3.2
-Date: Tue, 25 Jun 2019 22:14:34 +0000
-Message-ID: <63750.r254298209@nixpkgs.nixlore.dev>
-In-Reply-To: <63750@nixpkgs.nixlore.dev>
-References: <63750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql: drop support for deprecated package & module option
+Date: Tue, 25 Jun 2019 22:28:44 +0000
+Message-ID: <63786.c505646473@nixpkgs.nixlore.dev>
+In-Reply-To: <63786@nixpkgs.nixlore.dev>
+References: <63786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63750#pullrequestreview-254298209
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63786#issuecomment-505646473
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Izorkin We shouldn't keep around EOL MySQL versions in nixpkgs.
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+You should try to get that application working with more recent MySQL versions, and if that's absolutely not possible, you can pin an older version of nixpkgs for your specific usecase.
