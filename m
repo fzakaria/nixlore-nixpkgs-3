@@ -1,32 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: use ssh-keysign from PATH
-Date: Tue, 25 Jun 2019 00:05:54 +0000
-Message-ID: <63585.rc296961465@nixpkgs.nixlore.dev>
-In-Reply-To: <63585.rc296031551@nixpkgs.nixlore.dev>
-References: <63585@nixpkgs.nixlore.dev> <63585.rc296031551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lesspass-cli: init at 9.0.0
+Date: Tue, 25 Jun 2019 00:10:58 +0000
+Message-ID: <63753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585#discussion_r296961465
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63753
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -87,6 +87,8 @@ stdenv.mkDerivation rec {
->      ++ optional stdenv.isDarwin "--disable-libutil"
->      ++ optional (!linkOpenssl) "--without-openssl";
->  
-> +  buildFlags = [ "SSH_KEYSIGN=/run/wrappers/bin/ssh-keysign" ];
+###### Motivation for this change
 
-> > Can we just do SSH_KEYSIGN=ssh-keysign? Non-NixOS users will not have this directory
-> 
-> Nope, not without patching [the code that uses that information](https://github.com/openssh/openssh-portable/blob/8de52eb224143783a49f9bddd9ab7800022a8276/sshconnect2.c#L1883). If we're picking that solution, I'm perfectly fine with it and I'll amend my patch to do that instead.
+Adding LessPass CLI tool
 
-Are there security implications to either approach? Nothing bad would happen if a malicious ssh-keysign was in PATH, right?
+###### Things done
 
-> > If not, at least make the path an argument to the derivation?
-> 
-> I considered this, but wasn't sure what to name the parameter. Perhaps `sshKeySignPath`?
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Nit: should be `sshKeysignPath` to match the build flag. Also should make sure to expose it as a passthru.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63753
+base-commit: 856dce77b726e8e4c848b5c3e50ee5893752a018
