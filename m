@@ -1,24 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
-Date: Tue, 25 Jun 2019 21:44:17 +0000
-Message-ID: <63738.c505634369@nixpkgs.nixlore.dev>
-In-Reply-To: <63738@nixpkgs.nixlore.dev>
-References: <63738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldh_client
+Date: Tue, 25 Jun 2019 21:46:14 +0000
+Message-ID: <63789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#issuecomment-505634369
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63789
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Get this problem with the bootstrapped V compiler, tested locally and it doesn't happen, will make issue both here and on the V repo, not sure which is at fault.
-```
-Looks like you are running V for the first time.
-Setting VROOT to "/build/source".
-time__ticks
-0
-pass=2 fn=`time__ticks`
-panic: time_lin.v:9
-undefined: `double`
-```
+###### Motivation for this change
+ldh_client is a setup helper for https://librem.one currently the program is only useful for auto configuring their vpn connection
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63789
+base-commit: 0be5740700f213c31dce6bb19bb4f1a845b456a3
