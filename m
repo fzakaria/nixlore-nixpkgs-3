@@ -1,24 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: FreeCAD segmentation fault
-Date: Tue, 25 Jun 2019 09:42:37 +0000
-Message-ID: <42790.c505369671@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2019 14:11:41 +0000
+Message-ID: <42790.c505463012@nixpkgs.nixlore.dev>
 In-Reply-To: <42790@nixpkgs.nixlore.dev>
 References: <42790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-505369671
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-505463012
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, now it even refuses to launch (latest unstable):
-
-```
-./FreeCAD: error while loading shared libraries: libFreeCADGui.so: cannot open shared object file: No such file or directory
-
-$ ldd ./.FreeCAD-wrapped | grep --color=no not
-        libFreeCADGui.so => not found
-        libFreeCADApp.so => not found
-        libFreeCADBase.so => not found
-```
+I can't reproduce that: it starts fine, `ldd` reports no problems.  Current nixos-unstable (20b993ef2c) on x86_64-linux -> `/nix/store/8kibqvk2g58dxvil2ignwjf7088lz7di-freecad-0.18.2`
