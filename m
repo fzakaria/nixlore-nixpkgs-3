@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: 0.49.0 -> 0.49.2
-Date: Tue, 25 Jun 2019 14:41:18 +0000
-Message-ID: <63745.c505476164@nixpkgs.nixlore.dev>
-In-Reply-To: <63745@nixpkgs.nixlore.dev>
-References: <63745@nixpkgs.nixlore.dev>
+Subject: Re: paraview fetch fails: git-lfs
+Date: Tue, 25 Jun 2019 14:41:34 +0000
+Message-ID: <63740.c505476275@nixpkgs.nixlore.dev>
+In-Reply-To: <63740@nixpkgs.nixlore.dev>
+References: <63740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63745#issuecomment-505476164
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63740#issuecomment-505476275
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rust-bindgen
+closing this in favor of #63774
