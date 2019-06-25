@@ -1,17 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice needs update
-Date: Tue, 25 Jun 2019 05:28:31 +0000
-Message-ID: <63736.c505288777@nixpkgs.nixlore.dev>
-In-Reply-To: <63736@nixpkgs.nixlore.dev>
-References: <63736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeciv_qt: init at 2.6.0
+Date: Tue, 25 Jun 2019 06:14:57 +0000
+Message-ID: <63760.c505300308@nixpkgs.nixlore.dev>
+In-Reply-To: <63760@nixpkgs.nixlore.dev>
+References: <63760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63736#issuecomment-505288777
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63760#issuecomment-505300308
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/office/wpsoffice/default.nix that package currently has no maintainer. 
-
-If you're feeling up to taking a stab at it, feel free to ping me or @worldofpeace if you get stuck.
+All three clients are giving me an error when trying to build on NixOS:
+```./generate_specenum.py: /usr/bin/env: bad interpreter: No such file or directory```
