@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotifyd: init at 0.2.4
-Date: Tue, 25 Jun 2019 10:41:22 +0000
-Message-ID: <55923.closed.1561459282@nixpkgs.nixlore.dev>
-In-Reply-To: <55923@nixpkgs.nixlore.dev>
-References: <55923@nixpkgs.nixlore.dev>
+Subject: Re: KDAB GammaRay package (WIP)
+Date: Tue, 25 Jun 2019 15:15:53 +0000
+Message-ID: <55682.c505491054@nixpkgs.nixlore.dev>
+In-Reply-To: <55682@nixpkgs.nixlore.dev>
+References: <55682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55682#issuecomment-505491054
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No, I haven't had time to work on this at all. I would be delighted if you would take it up!
