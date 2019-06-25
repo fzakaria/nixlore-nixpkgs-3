@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
-Date: Tue, 25 Jun 2019 02:06:12 +0000
-Message-ID: <63622.rc296980565@nixpkgs.nixlore.dev>
-In-Reply-To: <63622.rc296786572@nixpkgs.nixlore.dev>
-References: <63622@nixpkgs.nixlore.dev> <63622.rc296786572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megasync: init at 4.1.1.0
+Date: Tue, 25 Jun 2019 02:27:13 +0000
+Message-ID: <63690.rc296983875@nixpkgs.nixlore.dev>
+In-Reply-To: <63690.rc296755673@nixpkgs.nixlore.dev>
+References: <63690@nixpkgs.nixlore.dev> <63690.rc296755673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#discussion_r296980565
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63690#discussion_r296983875
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
-> @@ -204,10 +206,9 @@ in {
+> diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+> @@ -0,0 +1,125 @@
 > [...]
-> +        enable = true;
-> +        package = lib.mkDefault pkgs.mariadb;
->          ensureDatabases = [ cfg.database.name ];
-> -        initialDatabases = [{
-> -          inherit (cfg.database) name; schema = "${pkg}/share/zoneminder/db/zm_create.sql";
-> -        }];
->          ensureUsers = [{
->            name = cfg.database.username;
+> +      DESKTOP_DESTDIR="$out" qmake PREFIX="$out" -o Makefile MEGASync.pro CONFIG+=release
+> +    popd
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Easy automated syncing between your computers and your MEGA Cloud Drive";
+> +    homepage    = https://mega.nz/;
+> +    license     = licenses.free;
 
-@JohnAZoidberg I have taken care of this with an assertion instead.
+Changed to `unfree`.
