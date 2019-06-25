@@ -1,59 +1,23 @@
-From: "B YI" <uuuuuu@protonmail.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] franz: use wrapGAppsHook
-Date: Tue, 25 Jun 2019 06:32:57 +0000
-Message-ID: <63761.patch.5fff5efea23e@nixpkgs.nixlore.dev>
-In-Reply-To: <63761@nixpkgs.nixlore.dev>
-References: <63761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable cross compilation on buildGoPackage
+Date: Tue, 25 Jun 2019 06:35:40 +0000
+Message-ID: <63603.rc297026139@nixpkgs.nixlore.dev>
+In-Reply-To: <63603.rc296177638@nixpkgs.nixlore.dev>
+References: <63603@nixpkgs.nixlore.dev> <63603.rc296177638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63761/commits/5fff5efea23e69ecc892b200582489a3c0df94d9
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63603#discussion_r297026139
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered crashes while opening the file selection dialog.
+> diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+> @@ -130,7 +137,7 @@ let
+>          echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
+>          [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
+>          local OUT
+> -        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p $NIX_BUILD_CORES $d 2>&1)"; then
+> +        if ! OUT="$(CC=$CC_FOR_TARGET CXX=$CXX_FOR_TARGET go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p $NIX_BUILD_CORES $d 2>&1)"; then
 
-```
-(franz:11597): GLib-GIO-ERROR **: 14:08:20.102: No GSettings schemas are installed on the system
-[1]    11597 trace trap  franz
-```
-
-This error is also presented in various other gtk applications (e.g. https://github.com/NixOS/nixpkgs/issues/45286). I used the same trick to fix this error.
----
- .../networking/instant-messengers/franz/default.nix    | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
-index 2c692055f9ae..63624146aeb8 100644
---- a/pkgs/applications/networking/instant-messengers/franz/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeWrapper, autoPatchelfHook, dpkg
-+{ stdenv, fetchurl, makeWrapper, wrapGAppsHook, autoPatchelfHook, dpkg
- , xorg, atk, glib, pango, gdk_pixbuf, cairo, freetype, fontconfig, gtk3
- , gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify, xdg_utils }:
- 
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
-   # don't remove runtime deps
-   dontPatchELF = true;
- 
--  nativeBuildInputs = [ autoPatchelfHook makeWrapper dpkg ];
-+  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapGAppsHook dpkg ];
-   buildInputs = (with xorg; [
-     libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
-     libXrender libX11 libXtst libXScrnSaver
-@@ -37,8 +37,12 @@ in stdenv.mkDerivation rec {
-       --replace Exec=\"/opt/Franz/franz\" Exec=franz
-   '';
- 
-+  dontWrapGApps = true;
-+
-   postFixup = ''
--    wrapProgram $out/opt/Franz/franz --prefix PATH : ${xdg_utils}/bin
-+    wrapProgram $out/opt/Franz/franz \
-+      --prefix PATH : ${xdg_utils}/bin \
-+      "''${gappsWrapperArgs[@]}"
-   '';
- 
-   meta = with stdenv.lib; {
+@Mic92 I notice the following. Take `pkgsCross.aarch64-multiplatform.ws` as an example. If you inspect `pkgsCross.aarch64-multiplatform.ws.stdenv.hostPlatform.config`, you get `x86_64-unknown-linux-gnu` on a Linux machine. This platform triple looks wrong. The reason could be cause `buildGoPackage` actually uses `go.stdenv.mkDerivation` instead of just `stdenv`.
