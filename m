@@ -1,35 +1,34 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "Jason Carr" <jcarr250@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lesspass-cli: init at 9.0.0
-Date: Tue, 25 Jun 2019 00:10:58 +0000
-Message-ID: <63753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jasoncarr
+Date: Tue, 25 Jun 2019 00:10:59 +0000
+Message-ID: <63753.patch.26dc4cd263ed@nixpkgs.nixlore.dev>
+In-Reply-To: <63753@nixpkgs.nixlore.dev>
+References: <63753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63753/commits/26dc4cd263ed49d56de50fde0655388240718b11
 X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding LessPass CLI tool
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63753
-base-commit: 856dce77b726e8e4c848b5c3e50ee5893752a018
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c8c936d93ac..62f533d3d911 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2237,6 +2237,11 @@
+     github = "izorkin";
+     name = "Yurii Izorkin";
+   };
++  jasoncarr = {
++    email = "jcarr250@gmail.com";
++    github = "jasoncarr0";
++    name = "Jason Carr";
++  };
+   j-keck = {
+     email = "jhyphenkeck@gmail.com";
+     github = "j-keck";
