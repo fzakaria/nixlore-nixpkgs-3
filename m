@@ -1,13 +1,13 @@
-From: "Steell" <Steell@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] roon-server: init at 100600401
-Date: Tue, 25 Jun 2019 13:34:23 +0000
-Message-ID: <63551.rc297190483@nixpkgs.nixlore.dev>
-In-Reply-To: <63551.rc296997830@nixpkgs.nixlore.dev>
-References: <63551@nixpkgs.nixlore.dev> <63551.rc296997830@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2019 13:45:08 +0000
+Message-ID: <63551.rc297195781@nixpkgs.nixlore.dev>
+In-Reply-To: <63551.rc297050691@nixpkgs.nixlore.dev>
+References: <63551@nixpkgs.nixlore.dev> <63551.rc297050691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63551#discussion_r297190483
-X-GitHub-Login: Steell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63551#discussion_r297195781
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
 > @@ -0,0 +1,64 @@
 > [...]
-> +    runHook preInstall
+> +    ln -sf $out/opt/RoonMono/bin/mono-sgen $out/opt/RoonMono/bin/RoonServer
+> +    ln -sf $out/opt/RoonMono/bin/mono-sgen $out/opt/RoonMono/bin/RoonAppliance
+> +    ln -sf $out/opt/RoonMono/bin/mono-sgen $out/opt/RoonMono/bin/RAATServer
 > +
-> +    # Check script
-> +    sed -i '3i PATH=$PATH:${lib.makeBinPath [ cifs-utils ffmpeg libav ]}' check.sh
-> +    sed -i '/check_ulimit$/d' check.sh
+> +    runHook postInstall
+> +  '';
 > +
-> +    # Start script
-> +    sed -i '3i PATH=$PATH:${lib.makeBinPath [ alsaUtils cifs-utils ffmpeg libav ]}' start.sh
+> +  preFixup = ''
 
-Done.
+You need to add the libraries it can't find as `buildInput`s. In this case for `libasound` you need the package `alsaLib`.
