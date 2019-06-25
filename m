@@ -1,27 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: disable telemetry
-Date: Tue, 25 Jun 2019 20:22:02 +0000
-Message-ID: <63697.rc297376262@nixpkgs.nixlore.dev>
-In-Reply-To: <63697.rc296718933@nixpkgs.nixlore.dev>
-References: <63697@nixpkgs.nixlore.dev> <63697.rc296718933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
+Date: Tue, 25 Jun 2019 20:33:33 +0000
+Message-ID: <63738.rc297380792@nixpkgs.nixlore.dev>
+In-Reply-To: <63738.rc296943345@nixpkgs.nixlore.dev>
+References: <63738@nixpkgs.nixlore.dev> <63738.rc296943345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63697#discussion_r297376262
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#discussion_r297380792
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-> @@ -16,9 +16,13 @@ buildGoModule rec {
+> diff --git a/pkgs/development/compilers/v/default.nix b/pkgs/development/compilers/v/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> -      -X github.com/mholt/caddy/caddy/caddymain.gitTag=v${version}
-> +  buildFlagsArray = [
-> +    "-ldflags=" "-w -s -X github.com/mholt/caddy/caddy/caddymain.gitTag=v${version}"
-> +  ];
+> +    };
 > +
-> +  preBuild = ''
-> +    substituteInPlace caddy/caddymain/run.go \
-> +      --replace "var EnableTelemetry = true" "var EnableTelemetry = false"
+> +    buildInputs = [ glfw freetype curl ];
+> +
+> +    buildPhase = ''
+> +        export HOME=`pwd`
+> +        mkdir -p code/v
+> +        cp -r `ls -A | grep -v "code"` code/v
 
-also nitpick: `var EnableTelemetry = false` is the same as `var EnableTelemetry bool`.
+No need for code directory anymore.
