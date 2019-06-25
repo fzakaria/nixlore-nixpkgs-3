@@ -1,25 +1,15 @@
-From: "dysinger" <dysinger@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kexec-tools arch purity problem
-Date: Tue, 25 Jun 2019 21:33:14 +0000
-Message-ID: <56290.c505631157@nixpkgs.nixlore.dev>
-In-Reply-To: <56290@nixpkgs.nixlore.dev>
-References: <56290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
+Date: Tue, 25 Jun 2019 22:04:18 +0000
+Message-ID: <56265.c505640221@nixpkgs.nixlore.dev>
+In-Reply-To: <56265@nixpkgs.nixlore.dev>
+References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56290#issuecomment-505631157
-X-GitHub-Login: dysinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-505640221
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope that didn't fix it.
-```
-admin@ip-172-31-7-187:~/src/nixpkgs$ nix-build '<nixpkgs>' -A kexectools --argstr system armv7l-linux
-...
-gcc -g -O2 -fno-strict-aliasing -Wall -Wstrict-prototypes -fno-zero-initialized-in-bss -mcmodel=large -fno-PIC -fno-stack-protector -fno-asynchronous-unwind-tables -Wundef -Werror-implicit-function-declaration -Wdeclaration-after-statement -Werror=implicit-int -Werror=strict-prototypes -Os -fno-builtin -ffreestanding -fno-zero-initialized-in-bss -fno-PIC -fno-PIE -fno-stack-protector -mcmodel=large -fno-PIC -fno-stack-protector -fno-asynchronous-unwind-tables -Wundef -Werror-implicit-function-declaration -Wdeclaration-after-statement -Werror=implicit-int -Werror=strict-prototypes -I./purgatory/include -I./purgatory/arch/arm64/include -I./util_lib/include -I./include -Iinclude -I/nix/store/a5x2k8n6yf77rwwdsncbnjfblyybkb3p-gcc-7.4.0/lib/gcc/armv7l-unknown-linux-gnueabihf/7.4.0/include  -c -MD -o purgatory/purgatory.o purgatory/purgatory.c
-gcc: error: unrecognized command line option '-mcmodel=large'
-gcc: error: unrecognized command line option '-mcmodel=large'
-make: *** [Makefile:114: purgatory/purgatory.o] Error 1
-builder for '/nix/store/d9k652wmshshxkn75r0k6pvc6zh8gjwq-kexec-tools-2.0.18.drv' failed with exit code 2
-error: build of '/nix/store/d9k652wmshshxkn75r0k6pvc6zh8gjwq-kexec-tools-2.0.18.drv' failed
-```
+Looks good, and looks ilke a ton of great work. Thank you a lot! Let's let this bake on unstable a bit.
