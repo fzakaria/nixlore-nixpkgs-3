@@ -1,26 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fully static Haskell executables - overview issue
-Date: Fri, 21 Jun 2019 02:32:53 +0000
-Message-ID: <43795.c504266116@nixpkgs.nixlore.dev>
-In-Reply-To: <43795@nixpkgs.nixlore.dev>
-References: <43795@nixpkgs.nixlore.dev>
+Subject: Re: Duplicati service user
+Date: Tue, 25 Jun 2019 12:29:17 +0000
+Message-ID: <43615.c505422703@nixpkgs.nixlore.dev>
+In-Reply-To: <43615@nixpkgs.nixlore.dev>
+References: <43615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-504266116
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43615#issuecomment-505422703
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, what a great response, I didn't expect that to go so quickly. Time to order the server!
+I've pushed e8916cc6af7daf2de5008f3063441c8b3f00e9ac and I'm using root to run the backup as I need to do cross-user backups.
 
-@nomeata @fosskers @domenkozar Thanks!
-
-> and hoping that eventually all this will become available upstream and not being its own big project
-
-@nomeata For sure, but we'll have to see to what extent Hydra / cache.nixos.org want to build and host multiple ghc builds (e.g. with and without `integer-simple`), and so on, so having some infrastructure that _guarantees_ those being built seems like a good idea.
-
-> 350€/year? Can you get a reasonably potent machine for that?
-> I’m sure there’s enough companies interested in that feature that you can go up to 1000€/year and we chip in some money.
-
-@Profpatsch Gotta start lean :) I just ordered a dedicated Xeon E3-1245V2 with 16 GB RAM and 2x3TB disk for 30,77 €/month from Hetzner.
+I believe duplicati should run the backup under root, but web under normal user, but that's an upstream issue.
