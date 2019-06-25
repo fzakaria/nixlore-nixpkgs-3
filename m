@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 68: sqlite-3.26.0: 1 advisory
-Date: Tue, 25 Jun 2019 15:31:39 +0000
-Message-ID: <61960.closed.1561476699@nixpkgs.nixlore.dev>
-In-Reply-To: <61960@nixpkgs.nixlore.dev>
-References: <61960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix mysqlReplication test
+Date: Tue, 25 Jun 2019 20:27:27 +0000
+Message-ID: <61671.c505609316@nixpkgs.nixlore.dev>
+In-Reply-To: <61671@nixpkgs.nixlore.dev>
+References: <61671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61960
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61671#issuecomment-505609316
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Izorkin is `CAP_SYS_RESOURCE` only required in replication case? Is this fixing a problem not really related to replication?
