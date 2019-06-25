@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-optimise doesn't run in a container of *any* host
-Date: Tue, 25 Jun 2019 12:47:45 +0000
-Message-ID: <63578.c505428988@nixpkgs.nixlore.dev>
-In-Reply-To: <63578@nixpkgs.nixlore.dev>
-References: <63578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix:1.8 -> 4.0 | remove old packages
+Date: Tue, 25 Jun 2019 12:50:32 +0000
+Message-ID: <63581.c505429971@nixpkgs.nixlore.dev>
+In-Reply-To: <63581@nixpkgs.nixlore.dev>
+References: <63581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63578#issuecomment-505428988
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63581#issuecomment-505429971
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it shouldn't be an option. What matters here is whether the container has its own Nix store. It should be possible to detect this automatically (e.g. by looking at whether `/nix/var/nix/daemon-socket` is a read-only bind mount) and make `nix-optimise` conditional on that.
-
-Or just add `systemd.services.nix-optimise.enable = false` to `modules/virtualisation/container-config.nix` (since that's the module for containers that share the host's Nix store).
+@matthewbauer can you please have a look
