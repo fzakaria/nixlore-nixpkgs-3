@@ -1,19 +1,27 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oclgrind: init at 18.3.
-Date: Tue, 25 Jun 2019 15:32:41 +0000
-Message-ID: <63159.r254090876@nixpkgs.nixlore.dev>
-In-Reply-To: <63159@nixpkgs.nixlore.dev>
-References: <63159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SPAdes: init at 3.13.1
+Date: Tue, 25 Jun 2019 16:00:50 +0000
+Message-ID: <63082.rc297267432@nixpkgs.nixlore.dev>
+In-Reply-To: <63082.patch.69e480b36c1c@nixpkgs.nixlore.dev>
+References: <63082@nixpkgs.nixlore.dev> <63082.patch.69e480b36c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63159#pullrequestreview-254090876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63082#discussion_r297267432
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  version = "3.13.1";
+> +
+> +  src = fetchurl {
+> +    url = "http://cab.spbu.ru/files/release${version}/${pname}-${version}.tar.gz";
+> +    sha256 = "0giayz197lmq2108filkn9izma3i803sb3iskv9hs5snzdr9p8ld";
+> +  };
+> +
+> +  buildInputs = [ zlib bzip2 cmake ];
 
-A minor nit about the inputs: I think at least `cmake` should go in `nativeBuildInputs` (and I'm not sure about llvm?) though this is only really relevant for cross-compilation, so LGTM.
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+cmake should go in `nativeBuildInputs`
