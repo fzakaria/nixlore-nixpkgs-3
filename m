@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardening: Lynis recommendations
-Date: Tue, 25 Jun 2019 19:33:08 +0000
-Message-ID: <63768.c505590162@nixpkgs.nixlore.dev>
-In-Reply-To: <63768@nixpkgs.nixlore.dev>
-References: <63768@nixpkgs.nixlore.dev>
+Subject: Re: python3.pkgs.scikitlearn build broken
+Date: Tue, 25 Jun 2019 19:42:18 +0000
+Message-ID: <63573.c505593494@nixpkgs.nixlore.dev>
+In-Reply-To: <63573@nixpkgs.nixlore.dev>
+References: <63573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63768#issuecomment-505590162
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63573#issuecomment-505593494
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kernel.sysrq` should not be enabled by default (only in a developer profile).
+The build is still broken for me. Seems to be some impurity. Only merged the PR above because it didn't make the situation worse and the build works for some.
