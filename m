@@ -1,39 +1,39 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Chris Rendle-Short" <chris@killred.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeciv_gtk: use gtk3
-Date: Tue, 25 Jun 2019 01:01:15 +0000
-Message-ID: <63755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeciv_gtk: use gtk3
+Date: Tue, 25 Jun 2019 01:01:16 +0000
+Message-ID: <63755.patch.770843b8c207@nixpkgs.nixlore.dev>
+In-Reply-To: <63755@nixpkgs.nixlore.dev>
+References: <63755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63755/commits/770843b8c207fd02c2b6ddaef2bdb511ff132625
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Switching from GTK2 to GTK3.
-
-* Improves the zoom handling on Linux/Wayland.
-* Fixes a segfault on MacOS.
-* Looks nicer (subjective).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/freeciv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63755
-base-commit: 1dec0017c81c7e661a6c953184701e830f467962
+diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+index 5d7883c18949..0957b27495d2 100644
+--- a/pkgs/games/freeciv/default.nix
++++ b/pkgs/games/freeciv/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, zlib, bzip2, pkgconfig, curl, lzma, gettext, libiconv
+ , sdlClient ? true, SDL, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, freetype, fluidsynth
+-, gtkClient ? false, gtk2
++, gtkClient ? false, gtk3
+ , server ? true, readline
+ , enableSqlite ? true, sqlite
+ }:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ zlib bzip2 curl lzma gettext libiconv ]
+     ++ optionals sdlClient [ SDL SDL_mixer SDL_image SDL_ttf SDL_gfx freetype fluidsynth ]
+-    ++ optionals gtkClient [ gtk2 ]
++    ++ optionals gtkClient [ gtk3 ]
+     ++ optional server readline
+     ++ optional enableSqlite sqlite;
+ 
