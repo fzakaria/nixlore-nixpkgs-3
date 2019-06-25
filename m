@@ -1,27 +1,17 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_configurationLimit_to_systemd-boot_to_preve?= =?utf-8?q?nt_running_out_of_disk=E2=80=A6?=
-Date: Tue, 25 Jun 2019 12:36:09 +0000
-Message-ID: <63766.rc297163467@nixpkgs.nixlore.dev>
-In-Reply-To: <63766.rc297135128@nixpkgs.nixlore.dev>
-References: <63766@nixpkgs.nixlore.dev> <63766.rc297135128@nixpkgs.nixlore.dev>
+Subject: Re: nix-optimise doesn't run in a container of *any* host
+Date: Tue, 25 Jun 2019 12:47:45 +0000
+Message-ID: <63578.c505428988@nixpkgs.nixlore.dev>
+In-Reply-To: <63578@nixpkgs.nixlore.dev>
+References: <63578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63766#discussion_r297163467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63578#issuecomment-505428988
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -55,6 +55,16 @@ in {
-> [...]
->  
-> +    configurationLimit = mkOption {
-> +      default = 0;
-> +      example = 120;
-> +      type = types.int;
-> +      description = ''
-> +        Maximum of configurations in boot menu. Otherwise boot partition could
-> +        run out of disk space.
+No, it shouldn't be an option. What matters here is whether the container has its own Nix store. It should be possible to detect this automatically (e.g. by looking at whether `/nix/var/nix/daemon-socket` is a read-only bind mount) and make `nix-optimise` conditional on that.
 
-"Maximum of configurations" should be "Maximum number of configurations".
+Or just add `systemd.services.nix-optimise.enable = false` to `modules/virtualisation/container-config.nix` (since that's the module for containers that share the host's Nix store).
