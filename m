@@ -1,15 +1,38 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardening: Lynis recommendations
-Date: Tue, 25 Jun 2019 19:00:52 +0000
-Message-ID: <63768.c505578281@nixpkgs.nixlore.dev>
-In-Reply-To: <63768@nixpkgs.nixlore.dev>
-References: <63768@nixpkgs.nixlore.dev>
+Subject: gildas: Gtk-WARNING **: cannot open display
+Date: Tue, 25 Jun 2019 19:04:44 +0000
+Message-ID: <63779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63768#issuecomment-505578281
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63779
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd disable ICMP redirects in the hardened profile, though arguably it makes sense to do so by default & only enable if actually needed ... for the others, I suppose you can open a PR to change defaults but there may be concerns over broken features. Perhaps there could be a "workstation/non-developer" profile of some sort, where breaking developer features is okay yet stopping short of outright wrecking performance and features like the hardened profile does.
+## Issue description
+
+On Darwin, `gildas-20190601_b` gives the following error at run time:
+```
+Gtk-WARNING **: 20:55:03.666: cannot open display
+``` 
+and then it hangs. The bug occurred for the first time around June, 19th. Older generations work fine. `gildas` version hasn't changed meanwhile, so I suspect a problem with one of it dependency (`gtk2-x11`?).
+
+### Steps to reproduce
+
+```
+% nix-shell -p gildas --run astro
+```
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.6.0, macOS 10.14.5`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(smaret): `"nixpkgs-19.03pre170546.0f43790d2ce"`
+ - nixpkgs: `/nix/store/yhgaaym5g59wf4b0dh453n9yw4i1xwhw-master.tar.gz`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63779
