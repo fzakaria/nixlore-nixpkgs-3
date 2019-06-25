@@ -1,27 +1,42 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bebehei" <bebehei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.dde-launcher: init at 4.6.13
-Date: Tue, 25 Jun 2019 14:52:13 +0000
-Message-ID: <63675.rc297231033@nixpkgs.nixlore.dev>
-In-Reply-To: <63675.rc297208140@nixpkgs.nixlore.dev>
-References: <63675@nixpkgs.nixlore.dev> <63675.rc297208140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.12 base: Add patch to fix QTBUG-73459
+Date: Tue, 25 Jun 2019 14:54:39 +0000
+Message-ID: <63775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675#discussion_r297231033
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63775
+X-GitHub-Login: bebehei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-launcher/default.nix b/pkgs/desktops/deepin/dde-launcher/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    substituteInPlace src/dbusservices/com.deepin.dde.Launcher.service --replace "/usr" "$out"
-> +
-> +    substituteInPlace src/historywidget.cpp --replace "xdg-open" "${xdg_utils}/bin/xdg-open"
-> +    substituteInPlace src/widgets/miniframebottombar.cpp --replace "dbus-send" "${dbus}/bin/dbus-send"
-> +    substituteInPlace src/widgets/miniframebottombar.cpp --replace "dde-shutdown" "${dde-session-ui}/bin/dde-shutdown"
-> +    substituteInPlace src/widgets/miniframenavigation.cpp --replace "dbus-send" "${dbus}/bin/dbus-send"
-> +    substituteInPlace src/widgets/miniframerightbar.cpp --replace "which" "${which}/bin/which"
-> +    substituteInPlace src/widgets/searchwidget.cpp --replace "dbus-send" "${dbus}/bin/dbus-send"
+###### Motivation for this change
 
-Yep that is what I meant :+1:
+QT 5.12 introduced a regression, where a QT program wouldn't show its
+tray icon, if there was no tray bar during program startup.
+
+It got fixed already in Qt 5.12.4, but according to #57042 and its
+sibling issues/PRs it doesn't seem to get fixed in near future for
+nixpkgs.
+
+The bug on the qt bugtracker: https://bugreports.qt.io/browse/QTBUG-73459
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63775
+base-commit: 20c15d4e0f81e097d879766cbb259ecd2cc6ee48
