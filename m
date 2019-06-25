@@ -1,27 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moodle: init at 3.7.1
-Date: Tue, 25 Jun 2019 01:52:24 +0000
-Message-ID: <63634.rc296978575@nixpkgs.nixlore.dev>
-In-Reply-To: <63634.patch.3bd03d2c0aa4@nixpkgs.nixlore.dev>
-References: <63634@nixpkgs.nixlore.dev> <63634.patch.3bd03d2c0aa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zoneminder: fix some issues with database.createLocally option
+Date: Tue, 25 Jun 2019 02:06:12 +0000
+Message-ID: <63622.rc296980565@nixpkgs.nixlore.dev>
+In-Reply-To: <63622.rc296786572@nixpkgs.nixlore.dev>
+References: <63622@nixpkgs.nixlore.dev> <63622.rc296786572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634#discussion_r296978575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63622#discussion_r296980565
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
-> @@ -0,0 +1,302 @@
+> diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+> @@ -204,10 +206,9 @@ in {
 > [...]
-> +
-> +    systemd.services.moodle-init = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      before = [ "phpfpm-moodle.service" ];
-> +      after = optional mysqlLocal "mysql.service" ++ optional pgsqlLocal "postgresql.service";
-> +      environment.MOODLE_CONFIG = moodleConfig;
-> +      script = ''
-> +        ${pkgs.php}/bin/php ${cfg.package}/share/moodle/admin/cli/check_database_schema.php && rc=$? || rc=$?
+> +        enable = true;
+> +        package = lib.mkDefault pkgs.mariadb;
+>          ensureDatabases = [ cfg.database.name ];
+> -        initialDatabases = [{
+> -          inherit (cfg.database) name; schema = "${pkg}/share/zoneminder/db/zm_create.sql";
+> -        }];
+>          ensureUsers = [{
+>            name = cfg.database.username;
 
-Just in case I ever wonder where I got this: https://superuser.com/a/1217786
+@JohnAZoidberg I have taken care of this with an assertion instead.
