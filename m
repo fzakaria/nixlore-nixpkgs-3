@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_configurationLimit_to_systemd-boot_to_preve?= =?utf-8?q?nt_running_out_of_disk=E2=80=A6?=
-Date: Tue, 25 Jun 2019 13:17:07 +0000
-Message-ID: <63766.c505440083@nixpkgs.nixlore.dev>
-In-Reply-To: <63766@nixpkgs.nixlore.dev>
-References: <63766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-license: init at 0.2.0
+Date: Tue, 25 Jun 2019 13:24:23 +0000
+Message-ID: <63706.rc297185493@nixpkgs.nixlore.dev>
+In-Reply-To: <63706.rc296755428@nixpkgs.nixlore.dev>
+References: <63706@nixpkgs.nixlore.dev> <63706.rc296755428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63766#issuecomment-505440083
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63706#discussion_r297185493
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer
+> diff --git a/pkgs/tools/package-management/cargo-license/default.nix b/pkgs/tools/package-management/cargo-license/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "0xxgl9d695ncrxz29125wag285dwxpwc3fym0ixgj5fqbnkbx75g";
+> +  };
+> +
+> +  cargoPatches = [ ./add-Cargo.lock.patch ];
+> +
+> +  cargoSha256 = "0jc84v8fxzzyfkcnfr9vrdblw5vdk54nzpch5lcarzfsarncqxw7";
+> +
+> +  meta = with lib; {
+
+Oh yes, I'll add one. Thanks for pointing this out.
