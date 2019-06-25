@@ -1,15 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 3.0.1 -> 3.2.1
-Date: Tue, 25 Jun 2019 07:13:40 +0000
-Message-ID: <63409.c505318193@nixpkgs.nixlore.dev>
-In-Reply-To: <63409@nixpkgs.nixlore.dev>
-References: <63409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roon-server: init at 100600401
+Date: Tue, 25 Jun 2019 07:51:00 +0000
+Message-ID: <63551.rc297050691@nixpkgs.nixlore.dev>
+In-Reply-To: <63551.patch.725e2793dd1c@nixpkgs.nixlore.dev>
+References: <63551@nixpkgs.nixlore.dev> <63551.patch.725e2793dd1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63409#issuecomment-505318193
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63551#discussion_r297050691
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'm not sure the bugs are severe enough to warrant backporting, maybe @bbarker can comment.
+> diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    ln -sf $out/opt/RoonMono/bin/mono-sgen $out/opt/RoonMono/bin/RoonServer
+> +    ln -sf $out/opt/RoonMono/bin/mono-sgen $out/opt/RoonMono/bin/RoonAppliance
+> +    ln -sf $out/opt/RoonMono/bin/mono-sgen $out/opt/RoonMono/bin/RAATServer
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  preFixup = ''
+
+Does it work with `nativeBuildInputs = [ autoPatchelfHook ];` instead?
