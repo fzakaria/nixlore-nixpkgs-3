@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deepin.dde-launcher: init at 4.6.13
-Date: Tue, 25 Jun 2019 14:43:34 +0000
-Message-ID: <63675.rc297226162@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2019 14:52:13 +0000
+Message-ID: <63675.rc297231033@nixpkgs.nixlore.dev>
 In-Reply-To: <63675.rc297208140@nixpkgs.nixlore.dev>
 References: <63675@nixpkgs.nixlore.dev> <63675.rc297208140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675#discussion_r297226162
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675#discussion_r297231033
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/widgets/miniframerightbar.cpp --replace "which" "${which}/bin/which"
 > +    substituteInPlace src/widgets/searchwidget.cpp --replace "dbus-send" "${dbus}/bin/dbus-send"
 
-`DTK_VERSION >= DTK_VERSION_CHECK(2, 0, 8, 0))`
-
-As dtkcore/dtkwidget current version is 2.0.14, this test is true,  `dbus-send` will not be explicitly run.
-Therefore `dbus-send` path does not need to be hard coded, right?
-I  am going to remove them from the nix expression.
+Yep that is what I meant :+1:
