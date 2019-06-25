@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "duckfullstop" <duckfullstop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: 0.49.0 -> 0.49.2
-Date: Tue, 25 Jun 2019 14:59:27 +0000
-Message-ID: <63745.merged.1561474767@nixpkgs.nixlore.dev>
-In-Reply-To: <63745@nixpkgs.nixlore.dev>
-References: <63745@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Tue, 25 Jun 2019 15:05:12 +0000
+Message-ID: <63720.c505486676@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63745
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-505486676
+X-GitHub-Login: duckfullstop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cc397c3a73d9467eb6d07f1b4e5ce895f70bf51.
+After a definitely-not-impulsive trek to Cambridge yesterday, myself and @nekomimiscience both have Pi 4 4GB's as of yesterday and we can spend some time writing / testing some stuff to get these working properly.
+
+From her experimentation yesterday night, the current kernel shipped with the aarch64 image does not boot, but fudging it by copying the kernel from the new official image (which is now based on debian/buster) at least gets the system to start.
+
+We'll probably need to bring over some of the kernel patches from their fork (see [here](https://github.com/raspberrypi/linux/search?q=BCM2711&unscoped_q=BCM2711) for a summary, though it'll probably involve quite a lot of the stuff committed on June 21st [here](https://github.com/raspberrypi/linux/commits/rpi-5.2.y?after=0fe83fe75e69ba9ddf8242b6cd8baec5cd928fe2+279)), then it will probably be a case of just pulling the firmware Pi3B+ style. Should we be mainlining these patches onto the main kernel tree here, or would it be saner to have a separate package?
