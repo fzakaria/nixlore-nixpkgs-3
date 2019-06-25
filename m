@@ -1,23 +1,17 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] franz: use wrapGAppsHook
-Date: Tue, 25 Jun 2019 09:28:06 +0000
-Message-ID: <63761.rc297092642@nixpkgs.nixlore.dev>
-In-Reply-To: <63761.rc297033973@nixpkgs.nixlore.dev>
-References: <63761@nixpkgs.nixlore.dev> <63761.rc297033973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mptcp kernel updates
+Date: Tue, 25 Jun 2019 10:00:06 +0000
+Message-ID: <63713.c505375868@nixpkgs.nixlore.dev>
+In-Reply-To: <63713@nixpkgs.nixlore.dev>
+References: <63713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63761#discussion_r297092642
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63713#issuecomment-505375868
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
-> @@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
->    # don't remove runtime deps
->    dontPatchELF = true;
->  
-> -  nativeBuildInputs = [ autoPatchelfHook makeWrapper dpkg ];
-> +  nativeBuildInputs = [ autoPatchelfHook wrapGAppsHook dpkg ];
+> curling ttp://amiusingmptcp.de might not be reliable enough as proxies/middleboxes can block MPTCP. That's maybe what happens in your case ? You could check your network with tracebox (a UCL software).
 
-I don't really understand what happens under the hood. Can you please elaborate on which build inputs can be removed? Feel free to open a new PR. I will close this one in that case.
+It already dropped all mptcp headers when reaching eth0. It is most probably linked to qemu netdev emulation. I know for sure that virtio does not work (obviously) but the commands have changed since my last test years ago.
