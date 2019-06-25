@@ -1,40 +1,19 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-node-exporter: 0.17.0 -> 0.18.1
-Date: Tue, 25 Jun 2019 07:21:36 +0000
-Message-ID: <63763.patch.a0836849f562@nixpkgs.nixlore.dev>
-In-Reply-To: <63763@nixpkgs.nixlore.dev>
-References: <63763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] elixir_1_9: init at 1.9.0
+Date: Tue, 25 Jun 2019 07:45:38 +0000
+Message-ID: <63606.c505328202@nixpkgs.nixlore.dev>
+In-Reply-To: <63606@nixpkgs.nixlore.dev>
+References: <63606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63763/commits/a0836849f562c929766422f8788fae2631f0c96b
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606#issuecomment-505328202
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/node-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On my side this is ready to merge now.
+Will be my first real `nixpkgs` contribution.
+I need to improve my contribution workflow for nixpkgs, but hope it won't be my last one.
 
-diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
-index 71e2dbfdbca2..4762c7bef44b 100644
---- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "node_exporter-${version}";
--  version = "0.17.0";
-+  version = "0.18.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/prometheus/node_exporter";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "node_exporter";
--    sha256 = "08g4dg6zcr95j88apsxp828jfyx4vq271w1mgkf77c46c16d2nh0";
-+    sha256 = "0s3sp1gj86p7npxl38hkgs6ymd3wjjmc5hydyg1b5wh0x3yvpx07";
-   };
- 
-   # FIXME: tests fail due to read-only nix store
+Thx, for merging. All the best, Chris
