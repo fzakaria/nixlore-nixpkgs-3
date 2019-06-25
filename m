@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 6.3.0 -> 7.2.0
-Date: Tue, 25 Jun 2019 07:07:34 +0000
-Message-ID: <63287.merged.1561446454@nixpkgs.nixlore.dev>
-In-Reply-To: <63287@nixpkgs.nixlore.dev>
-References: <63287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 3.0.1 -> 3.2.1
+Date: Tue, 25 Jun 2019 07:13:40 +0000
+Message-ID: <63409.c505318193@nixpkgs.nixlore.dev>
+In-Reply-To: <63409@nixpkgs.nixlore.dev>
+References: <63409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63287
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63409#issuecomment-505318193
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e478e6bdff2f8de59ecebd5e3377d03d5150e8a0.
+OK, I'm not sure the bugs are severe enough to warrant backporting, maybe @bbarker can comment.
