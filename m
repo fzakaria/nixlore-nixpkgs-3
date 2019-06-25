@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please also add opencascade alongside opencascade-oce
-Date: Tue, 18 Jun 2019 20:00:24 +0000
-Message-ID: <51174.closed.1560888024@nixpkgs.nixlore.dev>
-In-Reply-To: <51174@nixpkgs.nixlore.dev>
-References: <51174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: init 100500363
+Date: Tue, 25 Jun 2019 02:43:04 +0000
+Message-ID: <51308.c505256735@nixpkgs.nixlore.dev>
+In-Reply-To: <51308@nixpkgs.nixlore.dev>
+References: <51308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51174
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51308#issuecomment-505256735
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favour of #63551
