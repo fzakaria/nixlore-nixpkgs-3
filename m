@@ -1,27 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_configurationLimit_to_systemd-boot_to_preve?= =?utf-8?q?nt_running_out_of_disk=E2=80=A6?=
-Date: Tue, 25 Jun 2019 12:25:42 +0000
-Message-ID: <63766.rc297159295@nixpkgs.nixlore.dev>
-In-Reply-To: <63766.rc297135128@nixpkgs.nixlore.dev>
-References: <63766@nixpkgs.nixlore.dev> <63766.rc297135128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport "Improve composability of mkShell" to release-19.03
+Date: Tue, 25 Jun 2019 12:31:31 +0000
+Message-ID: <63718.c505423431@nixpkgs.nixlore.dev>
+In-Reply-To: <63718@nixpkgs.nixlore.dev>
+References: <63718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63766#discussion_r297159295
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63718#issuecomment-505423431
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -55,6 +55,16 @@ in {
-> [...]
->  
-> +    configurationLimit = mkOption {
-> +      default = 0;
-> +      example = 120;
-> +      type = types.int;
-> +      description = ''
-> +        Maximum of configurations in boot menu. Otherwise boot partition could
-> +        run out of disk space.
-
-Pushed doc update
+As long as it doesn't break back-compat it doesn't need to be reverted, but I agree with Eelco, it's a new feature
