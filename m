@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cassandra: use cassandra's default cluster name "Test Cluster"
-Date: Tue, 25 Jun 2019 11:18:30 +0000
-Message-ID: <63392.c505400165@nixpkgs.nixlore.dev>
-In-Reply-To: <63392@nixpkgs.nixlore.dev>
-References: <63392@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes: syntax error near unexpected token `done'
+Date: Tue, 25 Jun 2019 11:30:19 +0000
+Message-ID: <63544.c505403694@nixpkgs.nixlore.dev>
+In-Reply-To: <63544@nixpkgs.nixlore.dev>
+References: <63544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63392#issuecomment-505400165
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63544#issuecomment-505403694
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks all.
+Probably a duplicate of #60687
