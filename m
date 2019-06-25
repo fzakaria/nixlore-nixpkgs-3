@@ -1,27 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport "cargo-license: init at 0.2.0" to release-19.03
-Date: Tue, 25 Jun 2019 13:28:43 +0000
-Message-ID: <63728.rc297187621@nixpkgs.nixlore.dev>
-In-Reply-To: <63728.rc296774300@nixpkgs.nixlore.dev>
-References: <63728@nixpkgs.nixlore.dev> <63728.rc296774300@nixpkgs.nixlore.dev>
+Subject: Re: nix-optimise doesn't run in a container of *any* host
+Date: Tue, 25 Jun 2019 13:29:49 +0000
+Message-ID: <63578.c505445336@nixpkgs.nixlore.dev>
+In-Reply-To: <63578@nixpkgs.nixlore.dev>
+References: <63578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63728#discussion_r297187621
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63578#issuecomment-505445336
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/cargo-license/default.nix b/pkgs/tools/package-management/cargo-license/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    sha256 = "0xxgl9d695ncrxz29125wag285dwxpwc3fym0ixgj5fqbnkbx75g";
-> +  };
-> +
-> +  cargoPatches = [ ./add-Cargo.lock.patch ];
-> +
-> +  cargoSha256 = "0jc84v8fxzzyfkcnfr9vrdblw5vdk54nzpch5lcarzfsarncqxw7";
-> +
-> +  meta = with lib; {
-
-Thanks, will fix.
+Great idea. ```ConditionPathIsReadWrite = "/nix/var/nix/daemon-socket"``` should do the trick.
