@@ -1,15 +1,33 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [WIP] tensorflow: re-enable build from source
-Date: Tue, 25 Jun 2019 11:24:23 +0000
-Message-ID: <63616.c505401848@nixpkgs.nixlore.dev>
-In-Reply-To: <63616@nixpkgs.nixlore.dev>
-References: <63616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matcha: 2019_05_09 -> 2019-06-22
+Date: Tue, 25 Jun 2019 12:05:18 +0000
+Message-ID: <63770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63616#issuecomment-505401848
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63770
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, can you explain why you need `gcc` and `binutils` in the bazel derivation for this to work? What’s the errors you are getting otherwise?
+###### Motivation for this change
+
+Update to revision from 2019-06-22.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63770
+base-commit: 53ac12b25be037ef59e0fba34ac671bac01d7421
