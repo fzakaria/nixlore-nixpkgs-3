@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
-Date: Tue, 25 Jun 2019 20:33:33 +0000
-Message-ID: <63738.rc297380792@nixpkgs.nixlore.dev>
-In-Reply-To: <63738.rc296943345@nixpkgs.nixlore.dev>
-References: <63738@nixpkgs.nixlore.dev> <63738.rc296943345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 2019-05-24 -> 2019-06-25
+Date: Tue, 25 Jun 2019 20:34:24 +0000
+Message-ID: <63782.merged.1561494864@nixpkgs.nixlore.dev>
+In-Reply-To: <63782@nixpkgs.nixlore.dev>
+References: <63782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#discussion_r297380792
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63782
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/v/default.nix b/pkgs/development/compilers/v/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    };
-> +
-> +    buildInputs = [ glfw freetype curl ];
-> +
-> +    buildPhase = ''
-> +        export HOME=`pwd`
-> +        mkdir -p code/v
-> +        cp -r `ls -A | grep -v "code"` code/v
-
-No need for code directory anymore.
+Merged into master as c6078c77be3bdad23274650b31834dad052f15e6.
