@@ -1,19 +1,27 @@
-From: "duckfullstop" <duckfullstop@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Tue, 25 Jun 2019 15:05:12 +0000
-Message-ID: <63720.c505486676@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distgen: init at 1.3
+Date: Tue, 25 Jun 2019 15:05:52 +0000
+Message-ID: <63636.rc297238676@nixpkgs.nixlore.dev>
+In-Reply-To: <63636.patch.195e30b74a20@nixpkgs.nixlore.dev>
+References: <63636@nixpkgs.nixlore.dev> <63636.patch.195e30b74a20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-505486676
-X-GitHub-Login: duckfullstop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63636#discussion_r297238676
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a definitely-not-impulsive trek to Cambridge yesterday, myself and @nekomimiscience both have Pi 4 4GB's as of yesterday and we can spend some time writing / testing some stuff to get these working properly.
+> diff --git a/pkgs/development/tools/distgen/default.nix b/pkgs/development/tools/distgen/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    jinja2
+> +    six
+> +    pyyaml
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Templating system/generator for distributions";
+> +    license = licenses.gpl2Plus;
 
-From her experimentation yesterday night, the current kernel shipped with the aarch64 image does not boot, but fudging it by copying the kernel from the new official image (which is now based on debian/buster) at least gets the system to start.
-
-We'll probably need to bring over some of the kernel patches from their fork (see [here](https://github.com/raspberrypi/linux/search?q=BCM2711&unscoped_q=BCM2711) for a summary, though it'll probably involve quite a lot of the stuff committed on June 21st [here](https://github.com/raspberrypi/linux/commits/rpi-5.2.y?after=0fe83fe75e69ba9ddf8242b6cd8baec5cd928fe2+279)), then it will probably be a case of just pulling the firmware Pi3B+ style. Should we be mainlining these patches onto the main kernel tree here, or would it be saner to have a separate package?
+Homepage https://github.com/devexp-db/distgen ?
