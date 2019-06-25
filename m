@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plata-theme: 0.8.3 -> 0.8.6
-Date: Tue, 25 Jun 2019 14:58:08 +0000
-Message-ID: <63739.rc297234352@nixpkgs.nixlore.dev>
-In-Reply-To: <63739.patch.ff41b4780bb6@nixpkgs.nixlore.dev>
-References: <63739@nixpkgs.nixlore.dev> <63739.patch.ff41b4780bb6@nixpkgs.nixlore.dev>
+Subject: Re: gst-launch-1.0 prints printf usage on run
+Date: Tue, 25 Jun 2019 14:58:46 +0000
+Message-ID: <63751.c505483834@nixpkgs.nixlore.dev>
+In-Reply-To: <63751@nixpkgs.nixlore.dev>
+References: <63751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63739#discussion_r297234352
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63751#issuecomment-505483834
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
-> @@ -38,8 +40,9 @@ stdenv.mkDerivation rec {
-> [...]
->      libxml2
-> -    gnome2.glib.dev
-> +    glib.dev
->    ]
-> +  ++ stdenv.lib.optionals mateSupport [ gtk3 marco ]
->    ++ stdenv.lib.optional telegramSupport zip;
->  
->    buildInputs = [
-
-Why does a package that just produces images and gresources containing images have `buildInputs`?
+I always thought that nix shell setup code on non-NixOS should set NIX_PROFILES=$HOME/.nix-profile, but never got around to submitting a PR.
