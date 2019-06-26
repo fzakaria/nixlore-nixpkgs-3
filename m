@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: add autoSuspend option
-Date: Wed, 26 Jun 2019 06:40:37 +0000
-Message-ID: <63790.c505741917@nixpkgs.nixlore.dev>
-In-Reply-To: <63790@nixpkgs.nixlore.dev>
-References: <63790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetable: init at 1.0.6
+Date: Wed, 26 Jun 2019 06:40:44 +0000
+Message-ID: <63788.rc297504519@nixpkgs.nixlore.dev>
+In-Reply-To: <63788.rc297404022@nixpkgs.nixlore.dev>
+References: <63788@nixpkgs.nixlore.dev> <63788.rc297404022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63790#issuecomment-505741917
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63788#discussion_r297504519
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes https://github.com/NixOS/nixpkgs/issues/57616 and https://github.com/NixOS/nixpkgs/issues/42053
+> diff --git a/pkgs/applications/office/timetable/default.nix b/pkgs/applications/office/timetable/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  postPatch = ''
+> +    chmod +x meson/post_install.py
+> +    patchShebangs meson/post_install.py
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Plot out your own timetable for the week and organize it";
+> +    homepage = https://github.com/lainsce/timetable;
+
+I'm not sure to understand what do you mean by _quotes_ ?
