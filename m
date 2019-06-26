@@ -1,34 +1,63 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.dm-sonnet: fix build with bazel 0.27
-Date: Wed, 26 Jun 2019 10:29:43 +0000
-Message-ID: <63806.patch.1c11fe3dd5d3@nixpkgs.nixlore.dev>
-In-Reply-To: <63806@nixpkgs.nixlore.dev>
-References: <63806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciidoctor: add rouge to dependencies
+Date: Wed, 26 Jun 2019 10:46:58 +0000
+Message-ID: <63689.c505823162@nixpkgs.nixlore.dev>
+In-Reply-To: <63689@nixpkgs.nixlore.dev>
+References: <63689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63806/commits/1c11fe3dd5d33d97483fcf9d158711b971869fbb
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63689#issuecomment-505823162
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dm-sonnet/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/dm-sonnet/default.nix b/pkgs/development/python-modules/dm-sonnet/default.nix
-index a44453f778a1..9fc66214990d 100644
---- a/pkgs/development/python-modules/dm-sonnet/default.nix
-+++ b/pkgs/development/python-modules/dm-sonnet/default.nix
-@@ -38,6 +38,11 @@ let
-       sha256 = "0q7mz69nzng8i6pn3h0va79q4nh60jfjjj9crric8g6dmdwc3h1i";
-     };
+@svalaskevicius thanks! Makes sense. I found a way to remove duplication. Here's diff:
+```diff
+diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
+index 9508f3ff023..e46ebcf18ae 100644
+--- a/pkgs/tools/typesetting/asciidoctor/default.nix
++++ b/pkgs/tools/typesetting/asciidoctor/default.nix
+@@ -1,10 +1,10 @@
+-{ stdenv, lib, bundlerApp, ruby
++{ stdenv, lib, bundlerApp, ruby, bundix, mkShell
+   # Dependencies of the 'mathematical' package
+ , cmake, bison, flex, glib, pkgconfig, cairo
+ , pango, gdk_pixbuf, libxml2, python3, patchelf
+ }:
  
-+    bazelFlags = [
-+      # https://github.com/deepmind/sonnet/issues/134
-+      "--incompatible_disable_deprecated_attr_params=false"
+-bundlerApp {
++bundlerApp rec {
+   inherit ruby;
+   pname = "asciidoctor";
+   gemdir = ./.;
+@@ -43,6 +43,12 @@ bundlerApp {
+     };
+   };
+ 
++  passthru.updateShell = mkShell {
++    buildInputs = (gemConfig.mathematical {}).buildInputs ++ [
++      bundix
 +    ];
++  };
 +
-     buildAttrs = {
-       preBuild = ''
-         patchShebangs .
+   meta = with lib; {
+     description = "A faster Asciidoc processor written in Ruby";
+     homepage = http://asciidoctor.org/;
+diff --git a/pkgs/tools/typesetting/asciidoctor/update.sh b/pkgs/tools/typesetting/asciidoctor/update.sh
+new file mode 100755
+index 00000000000..10a053a847b
+--- /dev/null
++++ b/pkgs/tools/typesetting/asciidoctor/update.sh
+@@ -0,0 +1,6 @@
++#!/usr/bin/env bash
++rm gemset.nix Gemfile.lock
++nix-shell ../../../.. -A asciidoctor.updateShell --run '
++  bundix -m --bundle-pack-path $TMPDIR/asciidoctor-ruby-bundle
++'
++rm -r .bundle
+\ No newline at end of file
+```
+That can also remove the need for README, as `update.sh` is kinda standard way for package update scripts.
+
+If you like it, you may embed it into this PR. Otherwise I can push it separately.
