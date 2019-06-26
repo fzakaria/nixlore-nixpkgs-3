@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NTPSec
-Date: Wed, 26 Jun 2019 18:13:27 +0000
-Message-ID: <63821.r254788712@nixpkgs.nixlore.dev>
-In-Reply-To: <63821@nixpkgs.nixlore.dev>
-References: <63821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: enable networkmanagerapplet by default
+Date: Wed, 26 Jun 2019 18:15:00 +0000
+Message-ID: <63820.c505987691@nixpkgs.nixlore.dev>
+In-Reply-To: <63820@nixpkgs.nixlore.dev>
+References: <63820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#pullrequestreview-254788712
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63820#issuecomment-505987691
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To conform to CONTRIBUTING.md, you'll probably want to chagne your commit messages to similar to:
-```
-maintainers: add georgyo
-ntpsec: init at 1.1.4
-nixos/networking: add additional ntp options
-```
-I'm not 100% how to label nixos changes, but I think that would be more accurate and inline with CONTRIBUTING.md
+Good catch! I'll close this PR and open a new one where I update the gnome-control-panel patch instead.
