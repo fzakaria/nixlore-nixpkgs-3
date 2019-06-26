@@ -1,12 +1,12 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: init at 0.5.2
-Date: Wed, 26 Jun 2019 22:06:11 +0000
-Message-ID: <62744.c506062649@nixpkgs.nixlore.dev>
-In-Reply-To: <62744@nixpkgs.nixlore.dev>
-References: <62744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
+Date: Wed, 26 Jun 2019 22:10:22 +0000
+Message-ID: <62864.c506063726@nixpkgs.nixlore.dev>
+In-Reply-To: <62864@nixpkgs.nixlore.dev>
+References: <62864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62744#issuecomment-506062649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864#issuecomment-506063726
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +16,78 @@ Here's a configuration snippet that might be useful for reviewers:
 
 ```nix
 let
-  discordSnapshot = builtins.fetchTarball {
-    url = https://github.com/pacien/nixpkgs/archive/35d6ee8bf5f2197729bbc35509ffa9bf40b32103.tar.gz;
+  ircSnapshot = builtins.fetchTarball {
+    url = https://github.com/pacien/nixpkgs/archive/6e74d80d800d72cc0b90b4a42e96f67a44626003.tar.gz;
   };
-  discordPkgs = import discordSnapshot { };
+  ircPkgs = import ircSnapshot { };
 
 in {
   imports = [
-    "${discordSnapshot}/nixos/modules/services/misc/matrix-appservice-discord.nix"
+    "${ircSnapshot}/nixos/modules/services/misc/matrix-appservice-irc.nix"
   ];
 
   nixpkgs.config.packageOverrides = super: {
-    inherit (discordPkgs) matrix-appservice-discord;
+    inherit (ircPkgs) matrix-appservice-irc;
   };
 
   services.matrix-synapse = {
     enable = true;
     app_service_config_files = [
-      # The registration file is automatically generated after starting the appservice for the first time.
-      # cp /var/lib/matrix-appservice-discord/discord-registration.yaml /var/lib/matrix-synapse/
-      # chown matrix-synapse:matrix-synapse /var/lib/matrix-synapse/discord-registration.yaml
-      "/var/lib/matrix-synapse/discord-registration.yaml"
+      # generate and add appservice registration file
     ];
     # ...
   };
 
-  services.matrix-appservice-discord = {
+  services.matrix-appservice-irc = rec {
     enable = true;
-    environmentFile = /etc/keyring/matrix-appservice-discord/tokens.env;
+    registrationFile = /etc/matrix-appservice-irc/registration.yaml;
     settings = {
-      bridge = {
-        domain = "test.tld";
-        homeserverUrl = "https://public.endpoint.test.tld";
+      ident.enabled = false;
+      homeserver = {
+        url = "http://localhost:8008";
+        domain = "domain.tld";
+        media_url = "https://public.endpoint.domain.tld";
+      };
+      ircService.servers = {
+        "irc.freenode.net" = {
+          name = "Freenode";
+          port = 6697;
+          ssl = true;
+          sslselfsign = false;
+          sendConnectionMessages = true;
+          botConfig.enabled = false;
+          privateMessages = {
+            enabled = true;
+            federate = false;
+          };
+          dynamicChannels = {
+            enabled = true;
+            createAlias = true;
+            published = false;
+            joinRule = "invite";
+            federate = false;
+            aliasTemplate = "#_freenode_$CHANNEL";
+          };
+          membershipLists = {
+            enabled = true;
+            global = {
+              ircToMatrix = { initial = true; incremental = true; };
+              matrixToIrc = { initial = true; incremental = true; };
+            };
+          };
+          matrixClients = {
+            userTemplate = "@_freenode_$NICK";
+            displayName = "$NICK";
+          };
+          ircClients = {
+            nickTemplate = "$DISPLAY";
+            allowNickChanges = true;
+            maxClients = 30;
+            idleTimeout = 172800;
+            lineLimit = 10;
+            userModes = "iR";
+          };
+        };
       };
     };
   };
