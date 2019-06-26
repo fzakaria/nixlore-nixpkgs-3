@@ -1,22 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.2.4 -> 6.2.5
-Date: Wed, 26 Jun 2019 06:46:06 +0000
-Message-ID: <63785.r254409004@nixpkgs.nixlore.dev>
-In-Reply-To: <63785@nixpkgs.nixlore.dev>
-References: <63785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetable: init at 1.0.6
+Date: Wed, 26 Jun 2019 07:02:57 +0000
+Message-ID: <63788.rc297510931@nixpkgs.nixlore.dev>
+In-Reply-To: <63788.rc297404022@nixpkgs.nixlore.dev>
+References: <63788@nixpkgs.nixlore.dev> <63788.rc297404022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63785#pullrequestreview-254409004
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63788#discussion_r297510931
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/timetable/default.nix b/pkgs/applications/office/timetable/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  postPatch = ''
+> +    chmod +x meson/post_install.py
+> +    patchShebangs meson/post_install.py
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Plot out your own timetable for the week and organize it";
+> +    homepage = https://github.com/lainsce/timetable;
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+hmm I'm pretty sure any other package doesn't use quotes for the homepage link :thinking:
