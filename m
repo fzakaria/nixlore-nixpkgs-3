@@ -1,34 +1,130 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nitro_luks: init at 1.0.1
-Date: Wed, 26 Jun 2019 05:37:18 +0000
-Message-ID: <63800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nitro_luks: init at 1.0.1
+Date: Wed, 26 Jun 2019 05:37:19 +0000
+Message-ID: <63800.patch.b6ed75ef3f0d@nixpkgs.nixlore.dev>
+In-Reply-To: <63800@nixpkgs.nixlore.dev>
+References: <63800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63800/commits/b6ed75ef3f0d46926f977965272bd347b0f2e1e2
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to unlock my computer with my nitrokey. I don't know if this works as I am not sure of an easy way to build and test this. is there an easy way to build a nixos vm with luks encrypted image?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/luksroot.nix      |  5 ++++
+ pkgs/tools/security/libnitrokey/default.nix | 33 +++++++++++++++++++++
+ pkgs/tools/security/nitro_luks/default.nix  | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 4 files changed, 73 insertions(+)
+ create mode 100644 pkgs/tools/security/libnitrokey/default.nix
+ create mode 100644 pkgs/tools/security/nitro_luks/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63800
-base-commit: 40baa1f2de4abda35dc93d5dacedcccc2d72238a
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index b5c8d5241a3d..43b048178110 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -389,6 +389,11 @@ let
+ 
+     ${if (luks.yubikeySupport && (yubikey != null)) || (luks.gpgSupport && (gpgCard != null)) then ''
+     open_with_hardware
++    '' else ${if (luks.nitrokeySupport) then ''
++       ${nitro_luks} > ${keyFile}
++       if [$? -eq 1]; then
++         open_normally
++       fi
+     '' else ''
+     open_normally
+     ''}
+diff --git a/pkgs/tools/security/libnitrokey/default.nix b/pkgs/tools/security/libnitrokey/default.nix
+new file mode 100644
+index 000000000000..139813083534
+--- /dev/null
++++ b/pkgs/tools/security/libnitrokey/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, makeWrapper, cmake, fetchFromGitHub, hidapi, libusb1, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  name = "libnitrokey-${version}";
++  version = "3.5";
++
++  src = fetchFromGitHub {
++    owner = "Nitrokey";
++    repo = "libnitrokey";
++    rev = "v${version}";
++    sha256 = "1is7ncb19n2hf42vrklnyl1xg1gz2varnkbb16cac4bjjbsn3840";
++    fetchSubmodules = true;
++  };
++
++  buildInputs = [
++    hidapi
++    libusb1
++  ];
++  nativeBuildInputs = [
++    cmake
++    pkgconfig
++    makeWrapper
++  ];
++  cmakeFlags = "-DCMAKE_BUILD_TYPE=Release";
++
++  meta = with stdenv.lib; {
++    description      = "Communicate with Nitrokey devices in a clean and easy manner";
++    homepage         = https://github.com/Nitrokey/libnitrokey;
++    repositories.git = https://github.com/Nitrokey/libnitrokey.git;
++    license          = licenses.gpl3;
++    maintainers      = with maintainers; [ mog ];
++  };
++}
+diff --git a/pkgs/tools/security/nitro_luks/default.nix b/pkgs/tools/security/nitro_luks/default.nix
+new file mode 100644
+index 000000000000..90109cac6787
+--- /dev/null
++++ b/pkgs/tools/security/nitro_luks/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, makeWrapper, fetchFromGitHub, libnitrokey, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  name = "nitro_luks-${version}";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "mogorman";
++    repo = "nitroluks";
++    rev = "${version}";
++    sha256 ="0s5kgxadyv116iacbagnsp60mnizdavfysm5agqbms0nm7rmzlw9";
++  };
++
++  buildInputs = [
++    libnitrokey
++  ];
++
++  nativeBuildInputs = [
++    pkgconfig
++    makeWrapper
++  ];
++
++  installPhase = ''
++    install -D -m 0755 nitro_luks $out/bin/nitro_luks
++  '';
++
++  meta = with stdenv.lib; {
++    description      = "Use nitrokey to unlock your luks drive on boot";
++    homepage         = https://github.com/mogorman/nitroluks;
++    license          = licenses.gpl3;
++    maintainers      = with maintainers; [ mog ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b5bac38d3de..d9b7d2b8f944 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24211,6 +24211,8 @@ in
+ 
+   xrq = callPackage ../applications/misc/xrq { };
+ 
++  libnitrokey = callPackage ../tools/security/libnitrokey { };
++  nitro_luks = callPackage ../tools/security/nitro_luks { };
+   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
+   nitrokey-udev-rules = callPackage ../tools/security/nitrokey-app/udev-rules.nix { };
+ 
