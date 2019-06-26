@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NTPSec
-Date: Wed, 26 Jun 2019 18:16:18 +0000
-Message-ID: <63821.rc297802736@nixpkgs.nixlore.dev>
-In-Reply-To: <63821.patch.34709cb7b7be@nixpkgs.nixlore.dev>
-References: <63821@nixpkgs.nixlore.dev> <63821.patch.34709cb7b7be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: enable networkmanagerapplet by default
+Date: Wed, 26 Jun 2019 18:21:22 +0000
+Message-ID: <63820.c505989981@nixpkgs.nixlore.dev>
+In-Reply-To: <63820@nixpkgs.nixlore.dev>
+References: <63820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#discussion_r297802736
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63820#issuecomment-505989981
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntpsec/default.nix b/pkgs/tools/networking/ntpsec/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  nativeBuildInputs = [ pkgconfig wafHook gnum4
-> +    asciidoc docbook_xsl libxslt
-> +    python pythonPackages.wrapPython
-> +  ];
-> +
-> +  buildInputs = [ libbsd libcap bison openssl_1_1 python ]
-> +    ++ lib.optional withSeccomp libseccomp
-> +    ++ lib.optional stdenv.isLinux pps-tools;
-
-```suggestion
-    ++ lib.optionals stdenv.isLinux [ libcap pps-tools ];
-```
+Hm, I don't find any unpatched "nm-connection-editor" strings in gnome-control-center. Must... look... closer...
