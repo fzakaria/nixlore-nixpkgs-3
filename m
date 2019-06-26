@@ -1,27 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ScarletHg" <ScarletHg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxptp: init at 2.0
-Date: Wed, 26 Jun 2019 12:05:59 +0000
-Message-ID: <63803.rc297628684@nixpkgs.nixlore.dev>
-In-Reply-To: <63803.rc297619390@nixpkgs.nixlore.dev>
-References: <63803@nixpkgs.nixlore.dev> <63803.rc297619390@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Wed, 26 Jun 2019 12:20:11 +0000
+Message-ID: <63720.c505850676@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63803#discussion_r297628684
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-505850676
+X-GitHub-Login: ScarletHg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/linuxptp/makefile-no-prefix.patch b/pkgs/os-specific/linux/linuxptp/makefile-no-prefix.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/makefile
-> ++++ b/makefile
-> +@@ -38,7 +38,7 @@ incdefs := $(shell $(srcdir)/incdefs.sh)
-> + version := $(shell $(srcdir)/version.sh $(srcdir))
-> + VPATH	= $(srcdir)
-> + 
-> +-prefix	= /usr/local
-> ++prefix	=
+Most of the work in getting the Pi 4B to at least boot (without hacks) I've scoped out so far is upstream (U-Boot, Linux kernel).
 
-Setting prefix as [makeFlag](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=linuxptp) actually works and is more elegant than the patch.
+I'm going to see how far I can get in bringing up U-Boot in my spare time but I don't have too much time to devote to it until Sunday. No promises at this stage.
+
+Otherwise, version bumps on Raspberry Pi related packages seem to be the near-term way forwards (in particular, `raspberrypifw` and `linux_rpi`). Then until mainline Linux supports the Pi4B we can at least build images that boot by selecting the `linux_rpi` kernel.
+
+Extremely excited about the new OSS video firmware though.
