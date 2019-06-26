@@ -1,10 +1,12 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amiri: init at 0.111
-Date: Wed, 26 Jun 2019 05:40:31 +0000
-Message-ID: <63801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amiri: init at 0.111
+Date: Wed, 26 Jun 2019 05:40:32 +0000
+Message-ID: <63801.patch.85109b92cded@nixpkgs.nixlore.dev>
+In-Reply-To: <63801@nixpkgs.nixlore.dev>
+References: <63801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63801/commits/85109b92cded4c3a4b9128f3fd99e676143f2faf
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,55 @@ Amiri is a classical Arabic typeface in Naskh style for typesetting books and
 other running text.
 
 Homepage: https://www.amirifont.org/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/amiri/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/data/fonts/amiri/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63801
-base-commit: 4259498fe6579a8374d926d529e0fae17cef742b
+diff --git a/pkgs/data/fonts/amiri/default.nix b/pkgs/data/fonts/amiri/default.nix
+new file mode 100644
+index 000000000000..36d8ed3c6747
+--- /dev/null
++++ b/pkgs/data/fonts/amiri/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchzip }:
++
++let
++  version = "0.111";
++
++in fetchzip rec {
++  name = "Amiri-${version}";
++
++  url = "https://github.com/alif-type/amiri/releases/download/${version}/${name}.zip";
++
++  sha256 = "1w3a5na4mazspwy8j2hvpjha10sgd287kamm51p49jcr90cvwbdr";
++
++  postFetch = ''
++    unzip $downloadedFile
++    install -m444 -Dt $out/share/fonts/truetype ${name}/*.ttf
++    install -m444 -Dt $out/share/doc/${name}    ${name}/{*.txt,*.pdf}
++  '';
++
++  meta = with lib; {
++    description = "A classical Arabic typeface in Naskh style";
++    homepage = "https://www.amirifont.org/";
++    license = licenses.ofl;
++    maintainers = [ maintainers.vbgl ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f276e19fbd4..ace2dd383642 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16145,6 +16145,8 @@ in
+ 
+   aileron = callPackage ../data/fonts/aileron { };
+ 
++  amiri = callPackage ../data/fonts/amiri { };
++
+   andagii = callPackage ../data/fonts/andagii { };
+ 
+   andika = callPackage ../data/fonts/andika { };
