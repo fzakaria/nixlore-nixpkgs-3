@@ -1,37 +1,40 @@
-From: "letres" <letres@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KiCad 5 Simulator Fails to run
-Date: Wed, 26 Jun 2019 04:16:18 +0000
-Message-ID: <63798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postgresql-wal-receiver: add module
+Date: Wed, 26 Jun 2019 04:57:49 +0000
+Message-ID: <63799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63798
-X-GitHub-Login: letres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63799
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The simulator is unable to run and when attempted it has a segmentation fault.
-(ngspice is installed)
+###### Motivation for this change
 
-### Steps to reproduce
-Start kicad from terminal
-Open Eeschema under tools select simulate.
-It opens a kicad error window that says 
-"libngspice.so.0.0.0: cannot open shared 
-object file: No such file or directory"
-Click okay then open Eeschema which has a Warning window open that says
-"Missing ngspice shared library"
-After clicking Ok it closes and the terminal only has Segmentation Fault showing after the call.
+This PR adds a service module for `pg_receivewal`, a program which streams the transaction log from a PostgreSQL cluster into a local directory for PITR.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.6, NixOS, 19.03.172801.1a27474d474 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172801.1a27474d474"`
- - channels(emmer): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### To do
+
+- [x] ~~nixos test~~
+- [x] ~~use `postgres` user (blocked by https://github.com/NixOS/nixpkgs/pull/63799#issuecomment-515083470, #65380)~~
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63798
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63799
+base-commit: 4557b9f1f50aa813ae673fe6fcd30ca872968947
