@@ -1,38 +1,33 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "uHOOCCOOHu" <hooccooh1896@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowsocks-libev: fix shared libraries
-Date: Wed, 26 Jun 2019 18:42:17 +0000
-Message-ID: <63823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowsocks-libev: fix shared libraries
+Date: Wed, 26 Jun 2019 18:42:18 +0000
+Message-ID: <63823.patch.cc8152323dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <63823@nixpkgs.nixlore.dev>
+References: <63823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63823/commits/cc8152323dbcb2733f913f0d5483cea071ca2f8a
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Fix errors about shared libraries. Seems caused by #63185
-```
-ss-local: error while loading shared libraries: libipset.so: cannot open shared object file: No such file or directory
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `34693840 (33.09 MiB) -> 34882760 (33.27 MiB)`
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/shadowsocks-libev/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63823
-base-commit: b05870d2232729c823c0c8daac92bf608a2a2c95
+diff --git a/pkgs/tools/networking/shadowsocks-libev/default.nix b/pkgs/tools/networking/shadowsocks-libev/default.nix
+index f4ede05047a1..26e932fc5d5e 100644
+--- a/pkgs/tools/networking/shadowsocks-libev/default.nix
++++ b/pkgs/tools/networking/shadowsocks-libev/default.nix
+@@ -22,6 +22,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DWITH_STATIC=OFF"  "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON" ];
+ 
++  postInstall = ''
++    cp lib/* $out/lib
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A lightweight secured SOCKS5 proxy";
+     longDescription = ''
