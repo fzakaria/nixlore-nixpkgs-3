@@ -1,18 +1,23 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "georgyo" <georgyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package `guardian-agent`
-Date: Wed, 26 Jun 2019 22:22:51 +0000
-Message-ID: <63834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NTPSec
+Date: Wed, 26 Jun 2019 22:29:47 +0000
+Message-ID: <63821.rc297892075@nixpkgs.nixlore.dev>
+In-Reply-To: <63821.rc297866899@nixpkgs.nixlore.dev>
+References: <63821@nixpkgs.nixlore.dev> <63821.rc297866899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63834
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#discussion_r297892075
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Package Request**: [guardian-agent](https://github.com/StanfordSNR/guardian-agent)
+> diff --git a/nixos/modules/services/networking/ntpd.nix b/nixos/modules/services/networking/ntpd.nix
+> @@ -98,14 +116,21 @@ in
+>    config = mkIf config.services.ntp.enable {
+>  
+>      # Make tools such as ntpq available in the system path.
+> -    environment.systemPackages = [ pkgs.ntp ];
+> +    environment.systemPackages = [ config.services.ntp.package ];
 
-`guardian-agent` is a way of being able to do agent forwarding when using mosh. It also allows verifying commands being executed. I don't fully understand how it works, but it seems valuable, especially as I shift back to using `mosh` on high-latency links.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63834
+Good idea!
