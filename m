@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome3.gnome-user-docs: Add meta attributes
-Date: Wed, 26 Jun 2019 21:34:04 +0000
-Message-ID: <63825.rc297876217@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2019 21:34:21 +0000
+Message-ID: <63825.rc297876303@nixpkgs.nixlore.dev>
 In-Reply-To: <63825.patch.da4aac76cfb7@nixpkgs.nixlore.dev>
 References: <63825@nixpkgs.nixlore.dev> <63825.patch.da4aac76cfb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63825#discussion_r297876217
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63825#discussion_r297876303
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    license = stdenv.lib.licenses.cc-by-30;
 > +    maintainers = [];
 
-maybe add `gnome3.maintainers` to this
+```suggestion
+    maintainers = gnome3.maintainers;
+```
