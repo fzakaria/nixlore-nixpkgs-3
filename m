@@ -1,29 +1,27 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NTPSec
-Date: Wed, 26 Jun 2019 19:20:25 +0000
-Message-ID: <63821.rc297827728@nixpkgs.nixlore.dev>
-In-Reply-To: <63821.rc297802736@nixpkgs.nixlore.dev>
-References: <63821@nixpkgs.nixlore.dev> <63821.rc297802736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
+Date: Wed, 26 Jun 2019 19:21:06 +0000
+Message-ID: <63738.rc297827946@nixpkgs.nixlore.dev>
+In-Reply-To: <63738.patch.2ed179a7befc@nixpkgs.nixlore.dev>
+References: <63738@nixpkgs.nixlore.dev> <63738.patch.2ed179a7befc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#discussion_r297827728
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#discussion_r297827946
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntpsec/default.nix b/pkgs/tools/networking/ntpsec/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  nativeBuildInputs = [ pkgconfig wafHook gnum4
-> +    asciidoc docbook_xsl libxslt
-> +    python pythonPackages.wrapPython
-> +  ];
+> +        export HOME=`pwd`
+> +        cd compiler
+> +        cc -std=gnu11 -w -o v $vc/v.c
+> +    '';
 > +
-> +  buildInputs = [ libbsd libcap bison openssl_1_1 python ]
-> +    ++ lib.optional withSeccomp libseccomp
-> +    ++ lib.optional stdenv.isLinux pps-tools;
+> +    installPhase = ''
+> +        mkdir -p $out/{bin,share}
+> +        ./v -o $out/bin/v .
 
-This was copying the how it was done in ntp, the check is done in all-packages.nix. I am not sure why it was done this way, but indeed if I try doing it the way you suggest libcap does not get linked. I cannot explain why it does not get linked if configured this way.
-
-Commit 458c8381e03b is what changes where this gets checked for ntp. However it's commit message is lacking as it implies only a version bump.
+Technically, this is a part of the build phase.
