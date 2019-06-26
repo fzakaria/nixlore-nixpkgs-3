@@ -1,13 +1,13 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kitty: 0.13.3 -> 0.14.0
-Date: Wed, 26 Jun 2019 20:17:35 +0000
-Message-ID: <62095.rc297848351@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2019 20:46:50 +0000
+Message-ID: <62095.rc297859710@nixpkgs.nixlore.dev>
 In-Reply-To: <62095.rc287608684@nixpkgs.nixlore.dev>
 References: <62095@nixpkgs.nixlore.dev> <62095.rc287608684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62095#discussion_r297848351
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62095#discussion_r297859710
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    })
 > -    ./macos-10.11.patch
 
-This change was not merged. The pull request was rejected because kovidgoyal is not interested in providing support for more than 2-3 macOS versions. But I don't think anyone complained about this being broken on macOS 10.11 (I could be wrong though).
+Yes, I thought this was strange too. Anyway, we did an upgrade to 10.12 SDK, so the patch was to be removed.
