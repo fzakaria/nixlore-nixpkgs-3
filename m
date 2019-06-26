@@ -1,42 +1,65 @@
-From: "duck" <me@duck.me.uk>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_rpi: Update version to 20190620 / 4.19.50
-Date: Wed, 26 Jun 2019 22:15:19 +0000
-Message-ID: <63833.patch.f456b79f0563@nixpkgs.nixlore.dev>
-In-Reply-To: <63833@nixpkgs.nixlore.dev>
-References: <63833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
+Date: Wed, 26 Jun 2019 22:16:00 +0000
+Message-ID: <63589.c506065088@nixpkgs.nixlore.dev>
+In-Reply-To: <63589@nixpkgs.nixlore.dev>
+References: <63589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63833/commits/f456b79f056362e9e6e38039234c334ae49da837
-X-GitHub-Login: duckfullstop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#issuecomment-506065088
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Here's a configuration snippet that might be useful to reviewers:
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index d2e1a35cb2e6..5fdfb5db2a82 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, buildPackages, fetchFromGitHub, perl, buildLinux, ... } @ args:
- 
- let
--  modDirVersion = "4.14.98";
--  tag = "1.20190215";
-+  modDirVersion = "4.19.50";
-+  tag = "1.20190620";
- in
- lib.overrideDerivation (buildLinux (args // rec {
-   version = "${modDirVersion}-${tag}";
-@@ -12,7 +12,7 @@ lib.overrideDerivation (buildLinux (args // rec {
-     owner = "raspberrypi";
-     repo = "linux";
-     rev = "raspberrypi-kernel_${tag}-1";
--    sha256 = "1gc4x7p82m2v1jhahhyl7qfdkflj71ly6p0fpc1vf9sk13hbwgj2";
-+    sha256 = "1qvv4hnpbz5waj9cilk080yifvaywq1kblm36lrhfmcr8dw00xzb";
-   };
- 
-   defconfig = {
+```nix
+let
+  telegramSnapshot = builtins.fetchTarball {
+    url = https://github.com/pacien/nixpkgs/archive/fa7701925048ee78af792b274f4619d426c56561.tar.gz;
+  };
+
+in {
+  imports = [
+    "${telegramSnapshot}/nixos/modules/services/misc/mautrix-telegram.nix"
+  ];
+
+  services.matrix-synapse = {
+    enable = true;
+    app_service_config_files = [
+      # The registration file is automatically generated after starting the appservice for the first time.
+      # cp /var/lib/mautrix-telegram/telegram-registration.yaml /var/lib/matrix-synapse/
+      # chown matrix-synapse:matrix-synapse /var/lib/matrix-synapse/telegram-registration.yaml
+      "/var/lib/matrix-synapse/telegram-registration.yaml"
+    ];
+    # ...
+  };
+
+  services.mautrix-telegram = {
+    enable = true;
+    environmentFile = /etc/secrets/mautrix-telegram.env; # file containing the appservice and telegram tokens
+    settings = {
+      homeserver = {
+        address = "http://localhost:8008";
+        domain = "domain.tld";
+      };
+      appservice = {
+        provisioning.enabled = false;
+        id = "telegram";
+        public = {
+          enabled = true;
+          prefix = "/public";
+          external = "http://domain.tld:8080/public";
+        };
+      };
+      bridge = {
+        relaybot.authless_portals = false;
+        permissions = {
+          "@someadmin:domain.tld" = "admin";
+        };
+      };
+    };
+  };
+}
+```
