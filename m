@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
-Date: Wed, 26 Jun 2019 18:56:51 +0000
-Message-ID: <62864.c506002697@nixpkgs.nixlore.dev>
-In-Reply-To: <62864@nixpkgs.nixlore.dev>
-References: <62864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
+Date: Wed, 26 Jun 2019 21:53:30 +0000
+Message-ID: <62635.c506059325@nixpkgs.nixlore.dev>
+In-Reply-To: <62635@nixpkgs.nixlore.dev>
+References: <62635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864#issuecomment-506002697
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-506059325
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see :+1: 
+Note, if Azure uses grow partition, and if I recall my own work from 2 weeks ago, it does... then we should also push for this to be merged: https://github.com/NixOS/nixpkgs/pull/58471
 
-Unfortunately I lack time to spend much time hacking on my infra, I'll probably be able to go back to this at one of the next weekends. Unless somebody is faster than me and merges this, you'll probably need some more patience :sweat_smile:
+BTW: This branch isn't in a good state to be merged. I think I did a bunch of fixes on a VM and then blew away the machine without pushing the changes up. I'll have to to do it again and there are a few other things on the list first.
