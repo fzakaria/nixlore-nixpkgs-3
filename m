@@ -1,15 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "letres" <letres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.dde-launcher: init at 4.6.13
-Date: Wed, 26 Jun 2019 04:05:16 +0000
-Message-ID: <63675.merged.1561521916@nixpkgs.nixlore.dev>
-In-Reply-To: <63675@nixpkgs.nixlore.dev>
-References: <63675@nixpkgs.nixlore.dev>
+Subject: KiCad 5 Simulator Fails to run
+Date: Wed, 26 Jun 2019 04:16:18 +0000
+Message-ID: <63798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63675
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63798
+X-GitHub-Login: letres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40baa1f2de4abda35dc93d5dacedcccc2d72238a.
+## Issue description
+The simulator is unable to run and when attempted it has a segmentation fault.
+(ngspice is installed)
+
+### Steps to reproduce
+Start kicad from terminal
+Open Eeschema under tools select simulate.
+It opens a kicad error window that says 
+"libngspice.so.0.0.0: cannot open shared 
+object file: No such file or directory"
+Click okay then open Eeschema which has a Warning window open that says
+"Missing ngspice shared library"
+After clicking Ok it closes and the terminal only has Segmentation Fault showing after the call.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.6, NixOS, 19.03.172801.1a27474d474 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.172801.1a27474d474"`
+ - channels(emmer): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63798
