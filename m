@@ -1,15 +1,15 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor: add rouge to dependencies
-Date: Wed, 26 Jun 2019 16:54:04 +0000
-Message-ID: <63689.c505958408@nixpkgs.nixlore.dev>
-In-Reply-To: <63689@nixpkgs.nixlore.dev>
-References: <63689@nixpkgs.nixlore.dev>
+Subject: Re: Adopt "clear linux" patches?
+Date: Wed, 26 Jun 2019 16:56:23 +0000
+Message-ID: <63708.c505959204@nixpkgs.nixlore.dev>
+In-Reply-To: <63708@nixpkgs.nixlore.dev>
+References: <63708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63689#issuecomment-505958408
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-505959204
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll test and add it a bit later :)
+You don't really need to override stdenv for individual packages; you can e.g. override those packages directly to amend `CFLAGS` or `NIX_CFLAGS*` passed to `stdenv.mkDerivation`.
