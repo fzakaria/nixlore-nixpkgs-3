@@ -1,39 +1,38 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] NTPSec
-Date: Wed, 26 Jun 2019 18:02:26 +0000
-Message-ID: <63821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add georgyo
+Date: Wed, 26 Jun 2019 18:02:27 +0000
+Message-ID: <63821.patch.24af4a2162cd@nixpkgs.nixlore.dev>
+In-Reply-To: <63821@nixpkgs.nixlore.dev>
+References: <63821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821/commits/24af4a2162cd9c98de8a5f87a80cd31f0f6fa438
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-NTPSec is fork of ntpd, and there for a  drop in replacement of it. It includes numerous security fixes and improvements, as well as implementations of secure time protocols such as NTS.
-
-Instead of creating a new ntpsec service configuration, I decided it would be better to just reuse the existing ntp configuration, and add a few more customizations to that that one.
-
-This is my first time trying to upstream a nix package, please feel free to point out anything I can do better.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions (archlinux)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63821
-base-commit: 14cea2ffe0e5f442182564728f6a00f6f703c649
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 82100fe63af8..ed3389dc5568 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2384,6 +2384,15 @@
+     githubId = 1176131;
+     name = "George Whewell";
+   };
++  georgyo = {
++    email = "georgyo@gmail.com";
++    github = "georgyo";
++    name = "George Shammas";
++    keys = [{
++      longkeyid = "rsa4096/0x82BB70D541AE2DB4";
++      fingerprint = "D0CF 440A A703 E0F9 73CB  A078 82BB 70D5 41AE 2DB4";
++    }];
++  };
+   gerschtli = {
+     email = "tobias.happ@gmx.de";
+     github = "Gerschtli";
