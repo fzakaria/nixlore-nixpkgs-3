@@ -1,19 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pkgs.dm-sonnet: 1.30 -> 1.33
-Date: Wed, 26 Jun 2019 18:24:17 +0000
-Message-ID: <63809.c505991078@nixpkgs.nixlore.dev>
-In-Reply-To: <63809@nixpkgs.nixlore.dev>
-References: <63809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.dde-control-center: init at 4.10.11
+Date: Wed, 26 Jun 2019 18:24:40 +0000
+Message-ID: <63822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809#issuecomment-505991078
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63822
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I fixed the "no dist-info" problem. I unpacked the built wheel and noticed that the package is called `tensorflow-probability` (maybe picked up from `pname` somehow?) while the dist-info dir is called `tfp-nightly` because the setup.py wasn't [told](https://github.com/tensorflow/probability/blob/master/setup.py#L37) that it is a release.
+###### Motivation for this change
+Get #59023 going for 19.09 :fireworks:
 
-Unfortunately to fix it I had to patch the setup.py, because as far as I can see there is no way to pass flags to `pip install` using `buildPythonPackage`. Is that right?
+I've left the redshift functionality unpatched because it looked too impure for NixOS.
+###### Things done
 
-The attempt to install `tensorflow` was fixed by changing the dash in `pname` to an underscore. Not sure why, or what the canonical name is (I sometimes see dash, sometimes underscore with pip packages).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63822
+base-commit: 3062e9265724438c4a675bc80cba887206dd875f
