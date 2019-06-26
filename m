@@ -1,17 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python.pkgs.dm-sonnet: 1.30 -> 1.33
-Date: Wed, 26 Jun 2019 14:09:48 +0000
-Message-ID: <63809.c505892221@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2019 14:22:09 +0000
+Message-ID: <63809.c505897649@nixpkgs.nixlore.dev>
 In-Reply-To: <63809@nixpkgs.nixlore.dev>
 References: <63809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809#issuecomment-505892221
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809#issuecomment-505897649
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, there is no distutils folder. I noticed that upstream installation instructions of `tensorflow-probability` want me to build it with bazel (which is annoying). But even if I do that, the problem persists.
+Note it is actually the `dist-info` folder. This folder is created by the build-manager, so `setuptools`, or `pip`. In this case, Bazel should do that.
 
-Any idea why? How is that folder usually created?
+In the past I've encountered similar issues where upstream was using some other kind of build-system, thus not creating that folder. At the time they also provided a `setuptools` method for building, so I used that instead.
+
+In your case I suppose `bazel` must have a way to create such a folder when install the artifact (a `.whl`?) with `pip`.
