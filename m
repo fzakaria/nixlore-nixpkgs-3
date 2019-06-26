@@ -1,15 +1,35 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Wed, 26 Jun 2019 07:03:06 +0000
-Message-ID: <63589.c505748130@nixpkgs.nixlore.dev>
-In-Reply-To: <63589@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxptp: init at 2.0
+Date: Wed, 26 Jun 2019 07:10:33 +0000
+Message-ID: <63803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#issuecomment-505748130
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63803
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and approved :-)
+###### Motvation for this change
+Linux command line tools for the precision time protocol (PTP)
+
+###### Things done
+tested `ptp4l` and `phc2sys` on a pair of Xeon systems with HW timestamping.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63803
+base-commit: 6ee5152e711071c8936e39e37531338839deb601
