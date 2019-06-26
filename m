@@ -1,17 +1,26 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deepin.startdde: init at 5.0.1
-Date: Wed, 26 Jun 2019 14:35:34 +0000
-Message-ID: <63813.c505903576@nixpkgs.nixlore.dev>
-In-Reply-To: <63813@nixpkgs.nixlore.dev>
-References: <63813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 11.3 -> 12.0
+Date: Wed, 26 Jun 2019 14:44:31 +0000
+Message-ID: <63620.rc297706705@nixpkgs.nixlore.dev>
+In-Reply-To: <63620.rc296754397@nixpkgs.nixlore.dev>
+References: <63620@nixpkgs.nixlore.dev> <63620.rc296754397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63813#issuecomment-505903576
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63620#discussion_r297706705
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Screenshot from 2019-06-26 11-14-47](https://user-images.githubusercontent.com/1217934/60188896-6b5d1980-9806-11e9-938a-0ba0992b7a43.png)
-![Screenshot from 2019-06-26 11-15-25](https://user-images.githubusercontent.com/1217934/60188901-6dbf7380-9806-11e9-8d01-6e5224901b50.png)
-![Screenshot from 2019-06-26 11-19-41](https://user-images.githubusercontent.com/1217934/60188905-6f893700-9806-11e9-8ce0-c67717a9dcf9.png)
+> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+> @@ -99,8 +99,9 @@ stdenv.mkDerivation rec {
+>  
+>      # Fix xkeyboard config path for Qt
+>      for path in mathematica Mathematica; do
+> -      line=$(grep -n QT_PLUGIN_PATH $path | sed 's/:.*//')
+> -      sed -i -e "$line iexport QT_XKB_CONFIG_ROOT=\"${xkeyboard_config}/share/X11/xkb\"" $path
+> +      for line in $(grep -n QT_PLUGIN_PATH $path | sed 's/:.*//'); do
+
+@herberteuler Could you provide a PR for that? I guess, we might as well insert this export on the line 2 instead of matching by the regex.
+
+I don't mind keeping 11.3 if someone wants to use it and willing to maintain.
