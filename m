@@ -1,15 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrome-export: init at 2.0.2
-Date: Wed, 26 Jun 2019 21:33:44 +0000
-Message-ID: <63371.c506053787@nixpkgs.nixlore.dev>
-In-Reply-To: <63371@nixpkgs.nixlore.dev>
-References: <63371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtpbfimageplugin: init at 1.4
+Date: Wed, 26 Jun 2019 21:36:58 +0000
+Message-ID: <63506.c506054688@nixpkgs.nixlore.dev>
+In-Reply-To: <63506@nixpkgs.nixlore.dev>
+References: <63506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63371#issuecomment-506053787
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63506#issuecomment-506054688
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any other concerns with this PR or is it good to be merged?
+@jonringer Is there any more todos here? Otherwise, could we land this PR?
