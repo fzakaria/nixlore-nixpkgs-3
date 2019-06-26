@@ -1,33 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python.pkgs.dm-sonnet: 1.30 -> 1.33
-Date: Wed, 26 Jun 2019 12:00:00 +0000
-Message-ID: <63809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bzildBazelPackage: fix fetch with no markers
+Date: Wed, 26 Jun 2019 12:00:01 +0000
+Message-ID: <63809.patch.255686e8fc32@nixpkgs.nixlore.dev>
+In-Reply-To: <63809@nixpkgs.nixlore.dev>
+References: <63809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809/commits/255686e8fc327e9a56cbdb27f6d65f180cb168a8
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previously the installPhase of the fixed ouput derivation would fail for
+a package that has no markers, since `sed` would complain about having
+no input files. If we use `find` instead of bash globs, that problem
+goes away.
 ---
+ pkgs/build-support/build-bazel-package/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63809
-base-commit: cc588bd420c93d0ae722e5a1d9750dc24e822bff
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index 1004a7ce3f92..c0ad4a6a38ec 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -51,8 +51,10 @@ in stdenv.mkDerivation (fBuildAttrs // {
+       rm -rf $bazelOut/external/{local_*,\@local_*}
+ 
+       # Patching markers to make them deterministic
+-      sed -i 's, -\?[0-9][0-9]*$, 1,' $bazelOut/external/\@*.marker
+-      sed -i '/^ENV:TMP.*/d' $bazelOut/external/\@*.marker
++      find $bazelOut/external -name '@*\.marker' -exec sed -i \
++        -e 's, -\?[0-9][0-9]*$, 1,' \
++        -e '/^ENV:TMP.*/d' \
++        '{}' \;
+ 
+       # Remove all vcs files
+       rm -rf $(find $bazelOut/external -type d -name .git)
