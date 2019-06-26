@@ -1,30 +1,27 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NTPSec
-Date: Wed, 26 Jun 2019 21:02:41 +0000
-Message-ID: <63821.rc297865527@nixpkgs.nixlore.dev>
-In-Reply-To: <63821.rc297802736@nixpkgs.nixlore.dev>
-References: <63821@nixpkgs.nixlore.dev> <63821.rc297802736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetable: init at 1.0.6
+Date: Wed, 26 Jun 2019 21:02:46 +0000
+Message-ID: <63788.rc297865560@nixpkgs.nixlore.dev>
+In-Reply-To: <63788.rc297818226@nixpkgs.nixlore.dev>
+References: <63788@nixpkgs.nixlore.dev> <63788.rc297818226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#discussion_r297865527
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63788#discussion_r297865560
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntpsec/default.nix b/pkgs/tools/networking/ntpsec/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/applications/office/timetable/default.nix b/pkgs/applications/office/timetable/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  nativeBuildInputs = [ pkgconfig wafHook gnum4
-> +    asciidoc docbook_xsl libxslt
-> +    python pythonPackages.wrapPython
-> +  ];
+> +    patchShebangs meson/post_install.py
+> +  '';
 > +
-> +  buildInputs = [ libbsd libcap bison openssl_1_1 python ]
-> +    ++ lib.optional withSeccomp libseccomp
-> +    ++ lib.optional stdenv.isLinux pps-tools;
+> +  meta = with stdenv.lib; {
+> +    description = "Plot out your own timetable for the week and organize it";
+> +    homepage = "https://github.com/lainsce/timetable";
+> +    maintainers = [ maintainers.kjuvi ] ++ pantheon.maintainers;
+> +    license = licenses.gpl3Plus;
 
-`optionals` takes a list and returns either that list or the empty list.
-`optional` takes an element and returns either that element wrapped in a list or the empty list.
-
-Yes, I also think it's better to have all the logic in the package file, since it's not really a personal choice here but a platform choice that changes how to build the package.
+okay, that makes sens, thanks.
