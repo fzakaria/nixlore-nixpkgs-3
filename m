@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: allow overriding config of wrapped package
-Date: Wed, 26 Jun 2019 05:05:17 +0000
-Message-ID: <63783.r254383073@nixpkgs.nixlore.dev>
-In-Reply-To: <63783@nixpkgs.nixlore.dev>
-References: <63783@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: set GIT_CONFIG_NOSYSTEM
+Date: Wed, 26 Jun 2019 05:08:21 +0000
+Message-ID: <63774.c505720262@nixpkgs.nixlore.dev>
+In-Reply-To: <63774@nixpkgs.nixlore.dev>
+References: <63774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63783#pullrequestreview-254383073
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63774#issuecomment-505720262
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+FWIW, maybe enable sandbox build can avoid the issue? ( https://nixos.wiki/wiki/Nix#Sandboxing )
