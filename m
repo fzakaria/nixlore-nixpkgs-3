@@ -1,13 +1,13 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] timetable: init at 1.0.6
-Date: Wed, 26 Jun 2019 06:40:44 +0000
-Message-ID: <63788.rc297504519@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2019 06:42:22 +0000
+Message-ID: <63788.rc297504953@nixpkgs.nixlore.dev>
 In-Reply-To: <63788.rc297404022@nixpkgs.nixlore.dev>
 References: <63788@nixpkgs.nixlore.dev> <63788.rc297404022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63788#discussion_r297504519
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63788#discussion_r297504953
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Plot out your own timetable for the week and organize it";
 > +    homepage = https://github.com/lainsce/timetable;
 
-I'm not sure to understand what do you mean by _quotes_ ?
+```
+homepage = "https://github.com/lainsce/timetable";
+```
