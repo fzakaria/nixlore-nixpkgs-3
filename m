@@ -1,65 +1,31 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "georgyo" <georgyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Wed, 26 Jun 2019 22:16:00 +0000
-Message-ID: <63589.c506065088@nixpkgs.nixlore.dev>
-In-Reply-To: <63589@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NTPSec
+Date: Wed, 26 Jun 2019 22:20:42 +0000
+Message-ID: <63821.rc297889811@nixpkgs.nixlore.dev>
+In-Reply-To: <63821.rc297867638@nixpkgs.nixlore.dev>
+References: <63821@nixpkgs.nixlore.dev> <63821.rc297867638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#issuecomment-506065088
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#discussion_r297889811
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a configuration snippet that might be useful to reviewers:
+> diff --git a/pkgs/tools/networking/ntpsec/default.nix b/pkgs/tools/networking/ntpsec/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  hardeningEnable = [ "pie" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://www.ntpsec.org/;
+> +    description = "A secure, hardened, and improved implementation of Network Time Protocol derived from NTP Classic";
+> +    license = with licenses; [ cc-by-40 bsd2 bsd3 mit ntp ];
+> +    maintainers = [ maintainers.georgyo ];
+> +    platforms = platforms.linux;
 
-```nix
-let
-  telegramSnapshot = builtins.fetchTarball {
-    url = https://github.com/pacien/nixpkgs/archive/fa7701925048ee78af792b274f4619d426c56561.tar.gz;
-  };
+This is another thing copied from the [ntp package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/networking/ntp/default.nix). Which seemed like a good starting point for NTPsec.
 
-in {
-  imports = [
-    "${telegramSnapshot}/nixos/modules/services/misc/mautrix-telegram.nix"
-  ];
+As @jonringer said,  NTPsec is tested on a great many platforms, including macos and freebsd as well as both big endian and little endian systems. The full list of upstream tests can be found here: https://gitlab.com/NTPsec/ntpsec/blob/master/.gitlab-ci.yml
 
-  services.matrix-synapse = {
-    enable = true;
-    app_service_config_files = [
-      # The registration file is automatically generated after starting the appservice for the first time.
-      # cp /var/lib/mautrix-telegram/telegram-registration.yaml /var/lib/matrix-synapse/
-      # chown matrix-synapse:matrix-synapse /var/lib/matrix-synapse/telegram-registration.yaml
-      "/var/lib/matrix-synapse/telegram-registration.yaml"
-    ];
-    # ...
-  };
-
-  services.mautrix-telegram = {
-    enable = true;
-    environmentFile = /etc/secrets/mautrix-telegram.env; # file containing the appservice and telegram tokens
-    settings = {
-      homeserver = {
-        address = "http://localhost:8008";
-        domain = "domain.tld";
-      };
-      appservice = {
-        provisioning.enabled = false;
-        id = "telegram";
-        public = {
-          enabled = true;
-          prefix = "/public";
-          external = "http://domain.tld:8080/public";
-        };
-      };
-      bridge = {
-        relaybot.authless_portals = false;
-        permissions = {
-          "@someadmin:domain.tld" = "admin";
-        };
-      };
-    };
-  };
-}
-```
+So while it should work fine on other systems,  I only have the ability to test on linux.
