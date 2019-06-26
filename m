@@ -1,68 +1,35 @@
-From: "couchemar" <couchemar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broken PostgreSQL with plugins
-Date: Wed, 26 Jun 2019 09:25:11 +0000
-Message-ID: <63805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.dm-sonnet: fix build
+Date: Wed, 26 Jun 2019 10:29:42 +0000
+Message-ID: <63806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63805
-X-GitHub-Login: couchemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63806
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-This commit https://github.com/NixOS/nixpkgs/commit/f5e7e1c24b020e786053e852bb35d8df7ae0a097 (https://github.com/NixOS/nixpkgs/pull/62271, https://github.com/NixOS/nixpkgs/issues/62235) broke working of the postgresql with plugins https://github.com/NixOS/nixpkgs/blob/cdb032dff2229ae0dbe90541052a7e16fa5398d9/nixos/modules/services/databases/postgresql.nix#L12-L23
-Now extensions are located in different directories: `share/extension` for `extraPlugins` and `share/postgresql/extension` for builtin plugins.
+###### Motivation for this change
 
+Fix a build failure cause by the recent bazel update in https://github.com/NixOS/nixpkgs/pull/63532.
 
-### Steps to reproduce
-```
-$ cat test.nix 
-let pkgs = import (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/master.tar.gz) {};
-in
-with pkgs;
-buildEnv {
-  name = "test";
-  paths = [postgresql postgresql.lib postgis];
-  buildInputs = [ makeWrapper ];
-  postBuild =
-    ''
-          mkdir -p $out/bin
-          rm $out/bin/{pg_config,postgres,pg_ctl}
-          cp --target-directory=$out/bin ${postgresql}/bin/{postgres,pg_config,pg_ctl}
-          wrapProgram $out/bin/postgres --set NIX_PGLIBDIR $out/lib
-    '';
-}
+###### Things done
 
-$ nix-build test.nix
-/nix/store/h0r36qx8zy3n397lsw6ah9wd1myma6yr-test
-
-$ ls result/share/extension
-postgis--2.0.0--2.5.2.sql  postgis--2.4.4--2.5.2.sql
-...
-
-$ ls result/share/postgresql/extension
-adminpack--1.0--1.1.sql          dict_int.control                      isn--unpackaged--1.0.sql
-...
-```
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.52, NixOS, 19.03.172979.8634c3b6199 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172979.8634c3b6199"`
- - channels(andrey): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63805
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63806
+base-commit: 8df753c5983cdd4ca9b454570c7987feba8ebb2a
