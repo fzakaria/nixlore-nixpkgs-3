@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSConnect GNOME Shell extension unable to find typelib
-Date: Thu, 06 Jun 2019 08:43:02 +0000
-Message-ID: <40474.c499405018@nixpkgs.nixlore.dev>
-In-Reply-To: <40474@nixpkgs.nixlore.dev>
-References: <40474@nixpkgs.nixlore.dev>
+Subject: Re: Kitty doesn't work when installed via nix-env but works if installed via configuration.nix
+Date: Wed, 26 Jun 2019 19:25:43 +0000
+Message-ID: <40448.c506011990@nixpkgs.nixlore.dev>
+In-Reply-To: <40448@nixpkgs.nixlore.dev>
+References: <40448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40474#issuecomment-499405018
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40448#issuecomment-506011990
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please share a whole error message logged in the journal?
+Can this issue be closed?
