@@ -1,410 +1,197 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/openhab: introduce module
-Date: Wed, 26 Jun 2019 15:28:29 +0000
-Message-ID: <63814.patch.8c4f86e7fbca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openhab: init at 2.5.9
+Date: Wed, 26 Jun 2019 15:28:30 +0000
+Message-ID: <63814.patch.cd63cca51174@nixpkgs.nixlore.dev>
 In-Reply-To: <63814@nixpkgs.nixlore.dev>
 References: <63814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814/commits/8c4f86e7fbcafb7ba4d8e098f451e39bb82d0f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814/commits/cd63cca511746ede6788d23d867af91341212328
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/home-automation/openhab.nix      | 372 ++++++++++++++++++
- 2 files changed, 373 insertions(+)
- create mode 100644 nixos/modules/services/home-automation/openhab.nix
+ pkgs/servers/openhab/default.nix | 152 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |   8 ++
+ 2 files changed, 160 insertions(+)
+ create mode 100644 pkgs/servers/openhab/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ab191f2b0d6..76c000abe8a5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -781,6 +781,7 @@
-   ./services/home-automation/homebridge.nix
-   ./services/home-automation/matter-server.nix
-   ./services/home-automation/matterjs-server.nix
-+  ./services/home-automation/openhab.nix
-   ./services/home-automation/openthread-border-router.nix
-   ./services/home-automation/wyoming/faster-whisper.nix
-   ./services/home-automation/wyoming/openwakeword.nix
-diff --git a/nixos/modules/services/home-automation/openhab.nix b/nixos/modules/services/home-automation/openhab.nix
+diff --git a/pkgs/servers/openhab/default.nix b/pkgs/servers/openhab/default.nix
 new file mode 100644
-index 000000000000..19fd13a7cc79
+index 000000000000..fb22976c7a8b
 --- /dev/null
-+++ b/nixos/modules/services/home-automation/openhab.nix
-@@ -0,0 +1,372 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
++++ b/pkgs/servers/openhab/default.nix
+@@ -0,0 +1,152 @@
++{ stdenv
++, lib
++, fetchurl
++, crudini
++, makeWrapper
++, unzip
++, bluez
++, gawk
++, procps
++, udev
++, addons ? []
++}:
 +let
-+  cfg = config.services.openhab;
++  urls = { pname, version, ext }:
++    let
++      path = "org/openhab/distro/${pname}/${version}/${pname}-${version}.${ext}";
++    in
++      [
++        "https://bintray.com/openhab/mvn/download_file?file_path=${path}"
++        "https://openhab.jfrog.io/openhab/libs-milestone-local/${path}"
++      ];
 +
-+  libDir = "/var/lib/openhab";
++  addon = { pname, version, sha256 }: stdenv.mkDerivation rec {
++    inherit pname version;
 +
-+  fileExt = type:
-+    if type == "sitemaps" then "sitemap"
-+    else if type == "transform" then "map"
-+    else if type == "persistence" then "persist"
-+    else if type == "services" then "cfg"
-+    else type;
++    src = fetchurl {
++      urls = urls { inherit pname version; ext = "kar"; };
++      inherit sha256;
++    };
 +
-+  filePath = type: name:
-+    "${type}/${name}.${fileExt type}";
-+
-+  toText = value:
-+    if builtins.isList value
-+    then lib.concatStringsSep "," value
-+    else if builtins.isBool value
-+      then if value then "true" else "false"
-+      else toString value;
-+
-+  attrsToFile = attrs: name: (pkgs.writeText "openhab-${name}" ''
-+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (key: val:
-+      "${key}=${toText val}"
-+    ) attrs)}
-+  '');
-+
-+  cfgDrv = pkgs.stdenv.mkDerivation rec {
-+    name = "openhab-config";
 +    buildCommand = ''
-+      dir=$out/etc/openhab
-+
-+      # conf/
-+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (type: items: ''
-+        ${lib.concatStringsSep "\n" (lib.mapAttrsToList (item: contents:
-+          "install -Dm644 ${pkgs.writeText "${item}.${fileExt type}" contents} $dir/conf/${filePath type item}"
-+        ) items)}
-+      '') cfg.configFiles.conf)}
-+
-+      # conf/services/addons.cfg
-+      install -Dm644 ${attrsToFile cfg.initialAddons "addons.cfg"} $dir/conf/services/addons.cfg
-+
-+      # userdata/
-+      ${lib.concatStringsSep "\n" (map (e:
-+        "install -Dm644 ${pkgs.writeText (builtins.baseNameOf e.name) e.contents} $dir/userdata/${e.name}"
-+      ) cfg.configFiles.userData)}
++      install -Dm444 $src $out/share/java/${src.name}
 +    '';
 +  };
 +
-+in {
-+  meta.maintainers = with maintainers; [ peterhoeg ];
++  generic = { version, sha256 }: stdenv.mkDerivation rec {
++    pname = "openhab";
++    inherit version;
 +
-+  options.services.openhab = {
-+    enable = mkEnableOption "OpenHAB - home automation";
-+
-+    package = mkOption {
-+      default = pkgs.openhab;
-+      type = types.package;
-+      example = literalExample ''
-+        pkgs.openhab.override {
-+          withAddons = true;
-+          addons = with pkgs; [ someLocallyDefinedPackage geoipjava ];
-+        }
-+      '';
-+      description = ''
-+        OpenHAB package to use with overrides for additional addons.
-+        </para>
-+        <para>
-+        The addons parameter is a list of derivations with their jars in <screen>$out/share/java</screen>.
-+        </para>
-+        <para>
-+        You probably want to override this and least specify the withAddons
-+        parameter to avoid openHAB having to download a lot of libraries on
-+        first run.
-+      '';
++    src = fetchurl {
++      urls = urls { inherit pname version; ext = "zip"; };
++      inherit sha256;
 +    };
 +
-+    initialAddons = mkOption {
-+      default = {};
-+      type = types.attrs;
-+      example = literalExample ''
-+        {
-+          package = "standard";
-+          remote = true;
-+          action = [
-+            "mail"
-+          ];
-+          binding = [
-+            "airquality"
-+            "exec"
-+          ];
-+          misc = [
-+            "ruleengine"
-+          ];
-+          persistence = [
-+            "influxdb"
-+          ];
-+          transformation = [
-+            "exec"
-+          ];
-+          ui = [
-+            "basic"
-+            "paper"
-+          ];
-+          voice = [
-+            "picotts"
-+          ];
-+      '';
-+      description = ''
-+        The various types of addons to install and activate during the first
-+        run. Refer to the addons.cfg file distributed with openHAB for details.
-+        </para>
-+        <para>
-+        This list is only used on the first run of openHAB.
-+      '';
-+    };
++    sourceRoot = ".";
 +
-+    configFiles = {
++    nativeBuildInputs = [ crudini makeWrapper unzip ];
 +
-+      conf = mkOption {
-+        default = {};
-+        type = types.attrs;
-+        example = literalExample ''
-+        {
-+          services = {
-+            mail = \'\'
-+              hostname=smtp.example.com
-+              from=openHAB <openhab@example.com>
-+            \'\';
++    # log everything to stdout by default so we can use journalctl to query the logs
++    postPatch = lib.concatMapStringsSep "\n" (
++      e: ''
++        crudini --set --inplace userdata/etc/org.ops4j.pax.logging.cfg \
++          "" "${e.key}" "${e.value}"
++      ''
++    ) [
++      { key = "log4j2.rootLogger.level"; value = "INFO"; }
++      { key = "log4j2.rootLogger.appenderRefs"; value = "stdout"; }
++      { key = "log4j2.rootLogger.appenderRef.stdout.ref"; value = "STDOUT"; }
++      { key = "log4j2.appender.console.layout.pattern"; value = "<%level{FATAL=2, ERROR=3, WARN=4, INFO=5, DEBUG=6, TRACE=7}>[%-36.36c] - %m%n"; }
++    ];
 +
-+            runtime = \'\'
-+              org.eclipse.smarthome.inbox:autoApprove=true
-+              discovery.kodi:background=true
-+            \'\';
-+          };
++    dontConfigure = true;
 +
-+          things = {
-+            astro = \'\'
-+              Thing astro:moon:local "Moon" @ "Outside" [geolocation="123,123"]
-+              Thing astro:sun:local  "Sun" @ "Outside"  [geolocation="123,123"]
-+            \'\';
-+          };
-+        }
-+        '';
-+        description = ''
-+          TODO: document me
-+        '';
-+      };
++    dontBuild = true;
 +
-+      userData = mkOption {
-+        default = [];
-+        type = types.listOf types.attrs;
-+        example = literalExample ''
-+        [
-+          {
-+            name = "config/org/eclipse/smarthome/core/i18nprovider.config";
-+            contents = \'\'
-+              service.pid="org.eclipse.smarthome.core.i18nprovider"
-+              language="en"
-+              location="123.123,123.123"
-+              region="DK"
-+              timezone="''${config.time.timeZone}"
-+            \'\';
-+          }
-+        ]
-+        '';
-+        description = ''
-+          TODO: document me
-+        '';
-+      };
-+    };
++    installPhase = ''
++      runHook preInstall
 +
-+    java = {
-+      package = mkOption {
-+        default = pkgs.jre8;
-+        example = "pkgs.oraclejdk8";
-+        type = types.package;
-+        description = ''
-+          By default we are using OpenJDK as the Java run-time due to it being
-+          open source, but if you want to connect to an instance of OpenHAB
-+          cloud either self-hosted with Let's Encrypt certificates or
-+          myopenhab.org, you <emphasis>will</emphasis> need the Oracle JRE
-+          instead due to OpenJDK missing support for various encryption
-+          providers.
-+        '';
-+      };
++      dir=$out/share/openhab
 +
-+      elevatePermissions = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = ''
-+          Some bindings will require the java process to have additional
-+          permissions. Enabling this will configure a wrapper that does that.
-+        '';
-+      };
++      mkdir -p $out/bin $dir
 +
-+      additionalArguments = mkOption {
-+        default = [];
-+        type = types.listOf types.str;
-+        description = ''
-+          Additional arguments to pass to the java process.
-+        '';
-+      };
-+    };
++      cp -r * $dir/
 +
-+    ports = {
-+      http = mkOption {
-+        default = 8080;
-+        type = types.port;
-+        description = "The port on which to listen for HTTP.";
-+      };
++      ${lib.concatStringsSep "\n" (
++      map (
++        e: ''
++          for f in ${e}/share/java/* ; do
++            ln -s $f $dir/addons/
++          done
++        ''
++      ) addons
++    )}
 +
-+      https = mkOption {
-+        default = 8443;
-+        type = types.port;
-+        description = "The port on which to listen for HTTPS.";
-+      };
-+    };
++      makeWrapper $out/share/openhab/runtime/bin/karaf $out/bin/openhab \
++        --set-default OPENHAB_HOME $dir \
++        --set-default OPENHAB_CONF /var/lib/openhab/conf \
++        --set-default OPENHAB_USERDATA /var/lib/openhab/userdata \
++        --set-default OPENHAB_LOGDIR /var/log/openhab \
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ bluez udev ]} \
++        --prefix PATH : /run/wrappers/bin:${lib.makeBinPath [ gawk procps ]}
 +
-+    openFirewall = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = "Whether to open the firewall for the specified ports.";
++      chmod 555 $out/bin/*
++
++      runHook postInstall
++    '';
++
++    meta = with stdenv.lib; {
++      description = "OpenHAB - vendor and technology agnostic open source home automation software";
++      homepage = "https://www.openhab.org";
++      license = licenses.epl10;
++      maintainers = with maintainers; [ peterhoeg ];
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
-+    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall (with cfg.ports; [ http https ]);
-+
-+    security.wrappers = lib.mkIf cfg.java.elevatePermissions {
-+      java = {
-+        source = "${cfg.java.package}/bin/java";
-+        capabilities = "cap_net_raw,cap_net_admin=+eip cap_net_bind_service=+ep";
-+      };
-+    };
-+
-+    systemd.services = let
-+      documentation = [
-+        https://www.openhab.org/docs/
-+        https://community.openhab.org
-+      ];
-+
-+      environment = {
-+        JAVA = if cfg.java.elevatePermissions
-+          then "/run/wrappers/bin/java" # we need to make sure that we use the wrapper
-+          else "${cfg.java.package}/bin/java";
-+        JAVA_HOME = cfg.java.package;
-+        JAVA_OPTS = lib.concatStringsSep " " cfg.java.additionalArguments;
-+        KARAF_EXEC = "exec"; # upstream's launcher script doesn't use exec
-+                             # unless running in daemon mode so we force it here
-+        OPENHAB_CONF = "${libDir}/conf";
-+        OPENHAB_USERDATA = "${libDir}/userdata";
-+        OPENHAB_HTTP_PORT = toString cfg.ports.http;
-+        OPENHAB_HTTPS_PORT = toString cfg.ports.https;
-+      };
-+
-+      wantedBy = [ "multi-user.target" ];
-+
-+      dirName = builtins.baseNameOf libDir;
-+
-+      commonServiceConfig = {
-+        DynamicUser = true;
-+        User = "openhab";
-+        Group = "openhab";
-+        PrivateTmp = true;
-+        ProtectHome = "tmpfs";
-+        ProtectControlGroups = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        CacheDirectory = dirName;
-+        LogsDirectory  = dirName;
-+        StateDirectory = dirName;
-+        WorkingDirectory = libDir;
-+      };
-+
-+    in {
-+      openhab-setup = rec {
-+        description = "openHAB - copy and link config files into place";
-+        inherit documentation environment wantedBy;
-+        script = ''
-+          set -euo pipefail
-+
-+          args=(--no-preserve=mode --remove-destination -R)
-+
-+          wipe_config() {
-+            rm -rf ${libDir}/.reset \
-+              $OPENHAB_CONF \
-+              $OPENHAB_USERDATA
-+          }
-+
-+          wipe_cache() {
-+            rm -rf ${libDir}/.reset_cache \
-+              /var/cache/${dirName}/* \
-+              $OPENHAB_USERDATA/tmp/*
-+          }
-+
-+          if [ -f ${libDir}/.reset ]; then
-+            wipe_config
-+            wipe_cache
-+          fi
-+
-+          if [ -f ${libDir}/.reset_cache ]; then
-+            wipe_cache
-+          fi
-+
-+          # Copy in default configuration
-+          if [ ! -d $OPENHAB_CONF ]; then
-+            cp ''${args[@]} ${cfg.package}/share/openhab/conf $OPENHAB_CONF
-+          fi
-+
-+          if [ ! -d $OPENHAB_USERDATA ]; then
-+            cp ''${args[@]} ${cfg.package}/share/openhab/userdata $OPENHAB_USERDATA
-+          fi
-+
-+          rm -rf $OPENHAB_USERDATA/cache
-+          ln -s /var/cache/${dirName} $OPENHAB_USERDATA/cache
-+
-+          # recursively copy and symlink files into place
-+          cp ''${args[@]} -sf ${cfgDrv}/etc/openhab/* ${libDir}/
-+        '';
-+
-+        serviceConfig = commonServiceConfig // {
-+          Type = "oneshot";
-+          PrivateDevices = true;
-+          PrivateNetwork = true;
-+        };
-+      };
-+
-+      openhab = rec {
-+        description = "openHAB - empowering the smart home";
-+        inherit documentation environment wantedBy;
-+        wants = [ "network-online.target" ];
-+        requires = [ "openhab-setup.service" ];
-+        after = wants ++ requires;
-+        path = [
-+          "/run/wrappers"
-+          cfg.java.package
-+        ];
-+
-+        serviceConfig = commonServiceConfig // {
-+          Type = if (lib.versionAtLeast pkgs.systemd.version "240")
-+                 then "exec"
-+                 else "simple";
-+          SupplementaryGroups = [ "audio" "dialout" "tty" ];
-+          AmbientCapabilities = [
-+            "CAP_NET_ADMIN"
-+            "CAP_NET_BIND_SERVICE"
-+            "CAP_NET_RAW"
-+          ];
-+          ExecStart = "${cfg.package}/bin/openhab run";
-+          ExecStop = "${cfg.package}/bin/openhab stop";
-+          SuccessExitStatus="0 143";
-+          RestartSec = "5s";
-+          Restart = "on-failure";
-+          TimeoutStopSec = "120";
-+          LimitNOFILE = "102642";
-+        };
-+      };
-+    };
++  openhab = {
++    version = "2.5.9";
++    sha256 = "sha256-YQxsMW4lOY2O82Aj1PySPkZ8YMLnwQmBjRybCvr7LB4=";
 +  };
++
++  openhab-v1-addons = {
++    pname = "openhab-addons-legacy";
++    sha256 = "sha256-XH7fLsn2oANb+ppYVSetPfQRsEoEAW/EF1CuQSlmLDY=";
++    inherit (openhab) version;
++  };
++
++  openhab-v2-addons = {
++    pname = "openhab-addons";
++    sha256 = "sha256-XiJqhQ7gPQRHrQ4ozVSs7ssOTaLKYy8n2gQZjeSurjQ=";
++    inherit (openhab) version;
++  };
++
++  openhab-milestone = {
++    version = "2.5.2";
++    sha256 = "1m269ibz7ic2y7mhn67x17s6jcnhj474xrxlamm7qbgi1c5k0p4j";
++  };
++
++  openhab-milestone-v1-addons = {
++    pname = "openhab-addons-legacy";
++    sha256 = "0vywzm9iq5d7rsjpp63jc2fin52f2g3jmmibb3rxg039hr8fi0a6";
++    inherit (openhab-milestone) version;
++  };
++
++  openhab-milestone-v2-addons = {
++    pname = "openhab-addons";
++    sha256 = "1pg2g6y18ivjm370rdkn2i7jhr3wig68pqaaqigp1c3nk1lq59pd";
++    inherit (openhab-milestone) version;
++  };
++in
++{
++  openhab = generic openhab;
++  openhab-v1-addons = addon openhab-v1-addons;
++  openhab-v2-addons = addon openhab-v2-addons;
++
++  openhab-milestone = openhab;
++  openhab-milestone-v1-addons = openhab-v1-addons;
++  openhab-milestone-v2-addons = openhab-v2-addons;
++
++  # openhab-milestone = generic openhab-milestone;
++  # openhab-milestone-v1-addons = addon openhab-milestone-v1-addons;
++  # openhab-milestone-v2-addons = addon openhab-milestone-v2-addons;
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 615ca92cf9df..c659f2e39115 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6805,6 +6805,14 @@ with pkgs;
+     modules = [ ];
+   };
+ 
++  inherit (callPackages ../servers/openhab {})
++    openhab
++    openhab-v1-addons
++    openhab-v2-addons
++    openhab-milestone
++    openhab-milestone-v1-addons
++    openhab-milestone-v2-addons;
++
+   system-sendmail = lowPrio (callPackage ../servers/mail/system-sendmail { });
+ 
+   # PulseAudio daemons
