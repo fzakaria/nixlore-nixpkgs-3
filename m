@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
-Date: Wed, 19 Jun 2019 22:29:43 +0000
-Message-ID: <57957.closed.1560983383@nixpkgs.nixlore.dev>
-In-Reply-To: <57957@nixpkgs.nixlore.dev>
-References: <57957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: build with meson
+Date: Wed, 26 Jun 2019 21:45:54 +0000
+Message-ID: <57773.c506057311@nixpkgs.nixlore.dev>
+In-Reply-To: <57773@nixpkgs.nixlore.dev>
+References: <57773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773#issuecomment-506057311
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased on and re-pointed at staging. cc: @grahamc
