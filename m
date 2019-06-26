@@ -1,17 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pkgs.dm-sonnet: 1.30 -> 1.33
-Date: Wed, 26 Jun 2019 12:00:46 +0000
-Message-ID: <63809.c505844419@nixpkgs.nixlore.dev>
-In-Reply-To: <63809@nixpkgs.nixlore.dev>
-References: <63809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxptp: init at 2.0
+Date: Wed, 26 Jun 2019 12:05:59 +0000
+Message-ID: <63803.rc297628684@nixpkgs.nixlore.dev>
+In-Reply-To: <63803.rc297619390@nixpkgs.nixlore.dev>
+References: <63803@nixpkgs.nixlore.dev> <63803.rc297619390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809#issuecomment-505844419
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63803#discussion_r297628684
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh continuing the discussion from https://github.com/NixOS/nixpkgs/pull/63806#issuecomment-505835136:
+> diff --git a/pkgs/os-specific/linux/linuxptp/makefile-no-prefix.patch b/pkgs/os-specific/linux/linuxptp/makefile-no-prefix.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/makefile
+> ++++ b/makefile
+> +@@ -38,7 +38,7 @@ incdefs := $(shell $(srcdir)/incdefs.sh)
+> + version := $(shell $(srcdir)/version.sh $(srcdir))
+> + VPATH	= $(srcdir)
+> + 
+> +-prefix	= /usr/local
+> ++prefix	=
 
-Do you have any idea why pip fails to find any version of `tensorflow-probability`, even though it is in `propagatedBuildInputs`?
+Setting prefix as [makeFlag](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=linuxptp) actually works and is more elegant than the patch.
