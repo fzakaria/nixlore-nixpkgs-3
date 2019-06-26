@@ -1,17 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicati service user
-Date: Tue, 25 Jun 2019 12:29:17 +0000
-Message-ID: <43615.c505422703@nixpkgs.nixlore.dev>
-In-Reply-To: <43615@nixpkgs.nixlore.dev>
-References: <43615@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Wed, 26 Jun 2019 11:36:39 +0000
+Message-ID: <43795.c505837475@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43615#issuecomment-505422703
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-505837475
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed e8916cc6af7daf2de5008f3063441c8b3f00e9ac and I'm using root to run the backup as I need to do cross-user backups.
+Some semi-related news: Google is writing new libc targeted at static linking:
 
-I believe duplicati should run the backup under root, but web under normal user, but that's an upstream issue.
+https://lists.llvm.org/pipermail/llvm-dev/2019-June/133269.html
+
+> support static non-PIE and static-PIE linking
+>
+> There are also few areas which we do not intend to invest in at this point:
+> Implement dynamic loading and linking support.
+
+Looks like the [claims that static linking is dead on GNU systems](https://stackoverflow.com/questions/3430400/linux-static-linking-is-dead) are becoming more and more untrue (so I've posted my own [answer](https://stackoverflow.com/questions/3430400/linux-static-linking-is-dead/56771892#56771892) there now :slightly_smiling_face:).
