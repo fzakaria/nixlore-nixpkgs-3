@@ -1,34 +1,40 @@
-From: "ari-becker" <ari-becker@users.noreply.github.com>
+From: "Ari Becker" <ari@coralogix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: 1.12.1->1.12.2
-Date: Wed, 26 Jun 2019 07:28:30 +0000
-Message-ID: <63804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: 1.12.1->1.12.2
+Date: Wed, 26 Jun 2019 07:28:31 +0000
+Message-ID: <63804.patch.20dfc33b71eb@nixpkgs.nixlore.dev>
+In-Reply-To: <63804@nixpkgs.nixlore.dev>
+References: <63804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63804/commits/20dfc33b71ebc247a649866a9058d9339f882e3c
 X-GitHub-Login: ari-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Package update: https://github.com/kubernetes/kops/releases/tag/1.12.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63804
-base-commit: acba016400c018667804a18f0936a736265f46ed
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 96f3354023cf..9581f0f9dad1 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "kops-${version}";
+-  version = "1.12.1";
++  version = "1.12.2";
+ 
+   goPackagePath = "k8s.io/kops";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     rev = version;
+     owner = "kubernetes";
+     repo = "kops";
+-    sha256 = "09rmgazdrmnh1lqaayzfbn0ld7mbj9whihs9ijv5gf6si9p0ml9y";
++    sha256 = "0937crwifnld7r5pf5gvab9ibmf8k44dafr9y3hld2p01ijrari1";
+   };
+ 
+   buildInputs = [go-bindata];
