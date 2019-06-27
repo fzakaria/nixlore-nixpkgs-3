@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: add crypto options
-Date: Tue, 11 Jun 2019 10:19:18 +0000
-Message-ID: <41798.c500780420@nixpkgs.nixlore.dev>
-In-Reply-To: <41798@nixpkgs.nixlore.dev>
-References: <41798@nixpkgs.nixlore.dev>
+Subject: Re: GNOME keeps suspending on unstable
+Date: Thu, 27 Jun 2019 18:50:34 +0000
+Message-ID: <42053.c506467416@nixpkgs.nixlore.dev>
+In-Reply-To: <42053@nixpkgs.nixlore.dev>
+References: <42053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41798#issuecomment-500780420
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-506467416
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/15
+Here's the upstream bugtracker: https://bugzilla.gnome.org/show_bug.cgi?id=681869#c19
+It indeed was to comply with EU and Californian regulation.
