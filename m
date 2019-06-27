@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [WIP] tensorflow: re-enable build from source
-Date: Thu, 27 Jun 2019 20:39:48 +0000
-Message-ID: <63616.c506502451@nixpkgs.nixlore.dev>
-In-Reply-To: <63616@nixpkgs.nixlore.dev>
-References: <63616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
+Date: Thu, 27 Jun 2019 20:39:59 +0000
+Message-ID: <63738.c506502507@nixpkgs.nixlore.dev>
+In-Reply-To: <63738@nixpkgs.nixlore.dev>
+References: <63738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63616#issuecomment-506502451
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#issuecomment-506502507
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forked out the update to https://github.com/NixOS/nixpkgs/pull/63873, because that is ready for merge now.
+@srhb The "wait for upstream" tag is no longer needed, could you remove it please?
