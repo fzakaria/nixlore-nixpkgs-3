@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging the Deepin Desktop Environment
-Date: Wed, 26 Jun 2019 16:57:24 +0000
-Message-ID: <59023.c505959557@nixpkgs.nixlore.dev>
-In-Reply-To: <59023@nixpkgs.nixlore.dev>
-References: <59023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shadowsocks-libev: enable firewall ports
+Date: Thu, 27 Jun 2019 04:15:52 +0000
+Message-ID: <58649.r254998236@nixpkgs.nixlore.dev>
+In-Reply-To: <58649@nixpkgs.nixlore.dev>
+References: <58649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59023#issuecomment-505959557
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58649#pullrequestreview-254998236
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo I think this could be a very informative read for us https://github.com/linuxdeepin/developer-center/issues/1093 (particularly on there frequent releases)
+Approved.
 
-They seem to move at a very fast rate and I'm wondering how we can align this in our release process to get the best experience for the end user.
+I do not use `shadowsocks`, but I tried out this PR on my system and used `iptables -S` to verify that it opens the desired firewall ports.  I also read the checklist in the "Updating Modules" section of the Nixpkgs manual and did not see anything there that needs to be done for this PR, so I think it should be merged.
+
+Reviewed-by: gazally <gazally@users.noreply.github.com>
