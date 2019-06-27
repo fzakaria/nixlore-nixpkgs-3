@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtpbfimageplugin: init at 1.4
-Date: Thu, 27 Jun 2019 07:56:22 +0000
-Message-ID: <63506.rc298049866@nixpkgs.nixlore.dev>
-In-Reply-To: <63506.rc297907344@nixpkgs.nixlore.dev>
-References: <63506@nixpkgs.nixlore.dev> <63506.rc297907344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octopus: init 0.6.3-beta
+Date: Thu, 27 Jun 2019 10:43:26 +0000
+Message-ID: <63488.merged.1561632206@nixpkgs.nixlore.dev>
+In-Reply-To: <63488@nixpkgs.nixlore.dev>
+References: <63488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63506#discussion_r298049866
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63488
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtpbfimageplugin/default.nix b/pkgs/development/libraries/qtpbfimageplugin/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      QtPBFImagePlugin is a Qt image plugin that enables applications capable of
-> +      displaying raster MBTiles maps or raster XYZ online maps to also display PBF
-> +      vector tiles without (almost) any application modifications.
-> +    '';
-> +    homepage = https://github.com/tumic0/QtPBFImagePlugin;
-> +    license = licenses.lgpl3;
-> +    maintainers = [ maintainers.sikmir ];
-> +    platforms = platforms.linux;
-
-Fixed.
+Merged into master as a07d045b00a7cf962eca464f648c33ee409a92cf.
