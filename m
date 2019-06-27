@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Use_EnvironmentFile_instead_of_Environment_in_s?= =?utf-8?q?ystemd_units._Closes_#=E2=80=A6?=
-Date: Fri, 24 May 2019 10:02:05 +0000
-Message-ID: <23337.closed.1558692125@nixpkgs.nixlore.dev>
-In-Reply-To: <23337@nixpkgs.nixlore.dev>
-References: <23337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC] nixos-version: Add lsb_release compatibility
+Date: Thu, 27 Jun 2019 01:53:32 +0000
+Message-ID: <23175.c506107033@nixpkgs.nixlore.dev>
+In-Reply-To: <23175@nixpkgs.nixlore.dev>
+References: <23175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23337
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23175#issuecomment-506107033
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@primeos what's the status of this? this is still needed!
