@@ -1,27 +1,44 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pythonPackages.{hiredis,aioredis,channels_redis,django-crispy-forms,django-filter}: init; Added baddecisionsalex to maintainers.
-Date: Thu, 27 Jun 2019 18:16:28 +0000
-Message-ID: <63545.rc298306892@nixpkgs.nixlore.dev>
-In-Reply-To: <63545.patch.b3bfcfc99529@nixpkgs.nixlore.dev>
-References: <63545@nixpkgs.nixlore.dev> <63545.patch.b3bfcfc99529@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2019 18:30:04 +0000
+Message-ID: <63545.rc298312359@nixpkgs.nixlore.dev>
+In-Reply-To: <63545.patch.04e0eea3fea4@nixpkgs.nixlore.dev>
+References: <63545@nixpkgs.nixlore.dev> <63545.patch.04e0eea3fea4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r298306892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r298312359
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/channels_redis/default.nix b/pkgs/development/python-modules/channels_redis/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    sha256 = "84d62be729beb87118cf126c20b0e3f52d7a42bb7373dc5bcdd874f26f1f251a";
-> +  };
 > +
 > +  propagatedBuildInputs = [
-> +    hiredis
-> +    async-timeout
+> +    redis
+> +    aioredis
+> +    msgpack
+> +    channels
 > +  ];
 > +
 
-I would explicitly set `doCheck = false` with an explanatory comment that it relies on the presence of a redis server.
+To enable tests:
+
+```
+  src = fetchFromGitHub {
+    owner = "django";
+    repo = "channels_redis";
+    rev = version;
+    sha256 = "05niaqjv790mnrvca26kbnvb50fgnk2zh0k4np60cn6ilp4nl0kc";
+  };
+
+  checkInputs = [ pytest async_generator ];
+  checkPhase = ''
+    # ensure tests are running against installed package
+    mv channels_redis channels_redis.hidden
+    # test_double_receive expects a redis server running
+    pytest tests/ -k "not test_double_receive"
+  '';
+```
