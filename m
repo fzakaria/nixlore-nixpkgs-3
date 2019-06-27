@@ -1,15 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get in contact with Valve (Steam developers)
-Date: Thu, 27 Jun 2019 14:53:00 +0000
-Message-ID: <63837.c506380140@nixpkgs.nixlore.dev>
-In-Reply-To: <63837@nixpkgs.nixlore.dev>
-References: <63837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseaudio-modules-bt: Patch default settings for AAC encoding
+Date: Thu, 27 Jun 2019 15:00:06 +0000
+Message-ID: <63859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63837#issuecomment-506380140
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63859
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I composed and sent an e-mail describing our general approach and asking for feedback and help regarding breaking URLs. Let's see how this goes ;)
+###### Motivation for this change
+The upstream defaults result in audibly worse quality than simply
+relying on the builtin SBC codec, making it somewhat useless. Attempt
+to fix this by setting saner defaults.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63859
+base-commit: 5f78fa399da1cbca3591930d58e2c2a68c8c8a44
