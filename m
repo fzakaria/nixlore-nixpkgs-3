@@ -1,27 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
-Date: Thu, 27 Jun 2019 13:57:27 +0000
-Message-ID: <62718.rc298191114@nixpkgs.nixlore.dev>
-In-Reply-To: <62718.patch.7d099c1d9262@nixpkgs.nixlore.dev>
-References: <62718@nixpkgs.nixlore.dev> <62718.patch.7d099c1d9262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: Don't ignore old overrides
+Date: Thu, 27 Jun 2019 21:19:36 +0000
+Message-ID: <62742.rc298374594@nixpkgs.nixlore.dev>
+In-Reply-To: <62742.rc290961655@nixpkgs.nixlore.dev>
+References: <62742@nixpkgs.nixlore.dev> <62742.rc290961655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#discussion_r298191114
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62742#discussion_r298374594
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -54,20 +54,20 @@ let
-> [...]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7491,9 +7491,9 @@ in
 >  
->          mathcomp_1_8-finmap mathcomp_1_8-bigenough mathcomp_1_8-analysis
-> -        mathcomp_1_8-multinomials mathcomp_1_8-real-closed
-> +        mathcomp_1_8-multinomials mathcomp_1_8-real-closed mathcomp_1_8-coqeal
+>    haskell = callPackage ./haskell-packages.nix { };
 >  
->          mathcomp_1_9-finmap mathcomp_1_9-bigenough mathcomp_1_9-analysis
-> -        mathcomp_1_9-multinomials mathcomp_1_9-real-closed;
-> +        mathcomp_1_9-multinomials mathcomp_1_9-real-closed
+> -  haskellPackages = dontRecurseIntoAttrs (haskell.packages.ghc865.override {
+> -    overrides = haskell.packageOverrides;
+> -  });
+> +  haskellPackages = dontRecurseIntoAttrs (haskell.packages.ghc865.override (old: {
+> +    overrides = lib.composeExtensions (old.overrides or (self: super: {})) haskell.packageOverrides;
 
-missing semicolon?
+Yeah actually you're right, this is handled already, I'll remove the ugliness here
