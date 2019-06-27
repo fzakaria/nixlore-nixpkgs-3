@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: fix + add multinomials 1.3 + coqeal 1.0.0
-Date: Thu, 27 Jun 2019 08:18:45 +0000
-Message-ID: <62718.rc298058374@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2019 13:57:27 +0000
+Message-ID: <62718.rc298191114@nixpkgs.nixlore.dev>
 In-Reply-To: <62718.patch.7d099c1d9262@nixpkgs.nixlore.dev>
 References: <62718@nixpkgs.nixlore.dev> <62718.patch.7d099c1d9262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#discussion_r298058374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62718#discussion_r298191114
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 >  
 >          mathcomp_1_9-finmap mathcomp_1_9-bigenough mathcomp_1_9-analysis
 > -        mathcomp_1_9-multinomials mathcomp_1_9-real-closed;
-> +        mathcomp_1_9-multinomials mathcomp_1_9-real-closed  mathcomp_1_9-coqeal;
+> +        mathcomp_1_9-multinomials mathcomp_1_9-real-closed
 
-This one neither (mathcomp_1_9-coqeal).
+missing semicolon?
