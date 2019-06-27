@@ -1,151 +1,34 @@
-From: "Ding Xiang Fei" <dingxiangfei2009@gmail.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: use skopeo on the right platform
-Date: Thu, 27 Jun 2019 18:29:48 +0000
-Message-ID: <63865.patch.ceab72e21b98@nixpkgs.nixlore.dev>
-In-Reply-To: <63865@nixpkgs.nixlore.dev>
-References: <63865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alsa-firmware: enable cross compilation
+Date: Thu, 27 Jun 2019 18:34:56 +0000
+Message-ID: <63866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865/commits/ceab72e21b98e2c39cfc952aad8348a1a18d8efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63866
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix | 49 ++++++++++++++++-----------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 72d0a61887e6..ae3d93ff3db3 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -1,37 +1,41 @@
- {
--  symlinkJoin,
-+  cacert,
-+  callPackage,
-+  closureInfo,
-   coreutils,
-   docker,
-   e2fsprogs,
-   findutils,
-   go,
--  jshon,
-   jq,
-+  jshon,
-   lib,
--  pkgs,
--  pigz,
-+  moreutils,
-   nix,
--  runCommand,
-+  pigz,
-+  referencesByPopularity,
-   rsync,
-+  runCommand,
-+  runtimeShell,
-   shadow,
-+  skopeo,
-+  stdenv,
-   storeDir ? builtins.storeDir,
-+  substituteAll,
-+  symlinkJoin,
-   utillinux,
-   vmTools,
-   writeReferencesToFile,
--  referencesByPopularity,
-   writeScript,
-   writeText,
--  closureInfo,
--  substituteAll,
--  runtimeShell
- }:
- 
- # WARNING: this API is unstable and may be subject to backwards-incompatible changes in the future.
- 
- rec {
- 
--  examples = import ./examples.nix {
--    inherit pkgs buildImage pullImage shadowSetup buildImageWithNixDb;
-+  examples = callPackage ./examples.nix {
-+    inherit buildImage pullImage shadowSetup buildImageWithNixDb;
-   };
- 
-   pullImage = let
-@@ -57,13 +61,13 @@ rec {
-       inherit imageDigest;
-       imageName = finalImageName;
-       imageTag = finalImageTag;
--      impureEnvVars = pkgs.stdenv.lib.fetchers.proxyImpureEnvVars;
-+      impureEnvVars = stdenv.lib.fetchers.proxyImpureEnvVars;
-       outputHashMode = "flat";
-       outputHashAlgo = "sha256";
-       outputHash = sha256;
- 
--      nativeBuildInputs = lib.singleton (pkgs.skopeo);
--      SSL_CERT_FILE = "${pkgs.cacert.out}/etc/ssl/certs/ca-bundle.crt";
-+      nativeBuildInputs = lib.singleton skopeo;
-+      SSL_CERT_FILE = "${cacert.out}/etc/ssl/certs/ca-bundle.crt";
- 
-       sourceURL = "docker://${imageName}@${imageDigest}";
-       destNameTag = "${finalImageName}:${finalImageTag}";
-@@ -156,7 +160,8 @@ rec {
-     postMount ? "",
-     postUmount ? ""
-   }:
--    vmTools.runInLinuxVM (
-+  let
-+    result = vmTools.runInLinuxVM (
-       runCommand name {
-         preVM = vmTools.createEmptyImage {
-           size = diskSize;
-@@ -166,8 +171,6 @@ rec {
- 
-         nativeBuildInputs = [ utillinux e2fsprogs jshon rsync jq ];
-       } ''
--      rm -rf $out
--
-       mkdir disk
-       mkfs /dev/${vmTools.hd}
-       mount /dev/${vmTools.hd} disk
-@@ -250,6 +253,12 @@ rec {
- 
-       ${postUmount}
-       '');
-+    in
-+    runCommand name {} ''
-+      mkdir -p $out
-+      cd ${result}
-+      cp layer.tar json VERSION $out
-+    '';
- 
-   exportImage = { name ? fromImage.name, fromImage, fromImageName ? null, fromImageTag ? null, diskSize ? 1024 }:
-     runWithOverlay {
-@@ -489,7 +498,7 @@ rec {
-         (cd layer; ${extraCommandsScript})
- 
-         echo "Packing layer..."
--        mkdir $out
-+        mkdir -p $out
-         tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf $out/layer.tar .
- 
-         # Compute the tar checksum and add it to the output json.
-@@ -670,7 +679,7 @@ rec {
-                   extraCommands;
-         };
-       result = runCommand "docker-image-${baseName}.tar.gz" {
--        nativeBuildInputs = [ jshon pigz coreutils findutils jq ];
-+        nativeBuildInputs = [ jshon pigz coreutils findutils jq moreutils ];
-         # Image name and tag must be lowercase
-         imageName = lib.toLower name;
-         imageTag = if tag == null then "" else lib.toLower tag;
-@@ -784,7 +793,7 @@ rec {
-           # originally this used `sed -i "1i$layerID" layer-list`, but
-           # would fail if layer-list was completely empty.
-           echo "$layerID/layer.tar"
--        ) | ${pkgs.moreutils}/bin/sponge layer-list
-+        ) | sponge layer-list
- 
-         # Create image json and image manifest
-         imageJson=$(cat ${baseJson} | jq ". + {\"rootfs\": {\"diff_ids\": [], \"type\": \"layers\"}}")
+The Autoconf and Automake scripts in `alsa-firmware` incorrectly build the firmware writers to the host platform, which leads to incorrect Exec format if they are invoked by these scripts later to transform the firmware blobs. This PR will properly build the writers to the build platform instead.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63866
+base-commit: d472a3275236a4773f3ac87ac7ee088b6789668d
