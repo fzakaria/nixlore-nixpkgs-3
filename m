@@ -1,25 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mathematica: 11.3.0 -> 12.0.0
-Date: Thu, 27 Jun 2019 16:02:45 +0000
-Message-ID: <63843.rc298253753@nixpkgs.nixlore.dev>
-In-Reply-To: <63843.patch.fcd78072ef27@nixpkgs.nixlore.dev>
-References: <63843@nixpkgs.nixlore.dev> <63843.patch.fcd78072ef27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: init at 0.3.5
+Date: Thu, 27 Jun 2019 16:02:56 +0000
+Message-ID: <63855.rc298253844@nixpkgs.nixlore.dev>
+In-Reply-To: <63855.patch.7286cf1de5e7@nixpkgs.nixlore.dev>
+References: <63855@nixpkgs.nixlore.dev> <63855.patch.7286cf1de5e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63843#discussion_r298253753
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63855#discussion_r298253844
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22554,9 +22554,9 @@ in
->  
->    magma = callPackage ../development/libraries/science/math/magma { };
->  
-> -  mathematica = callPackage ../applications/science/math/mathematica { };
->    mathematica9 = callPackage ../applications/science/math/mathematica/9.nix { };
->    mathematica10 = callPackage ../applications/science/math/mathematica/10.nix { };
-> +  mathematica11 = callPackage ../applications/science/math/mathematica/11.nix { };
+> diff --git a/pkgs/tools/networking/yggdrasil/default.nix b/pkgs/tools/networking/yggdrasil/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  pname = "ygdrassil";
 
-Do you mind adding yourself to `mathematica11.meta.maintainers`?
+```suggestion
+  pname = "yggdrasil";
+```
