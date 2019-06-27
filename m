@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lidarr: allow specifying package
-Date: Thu, 27 Jun 2019 17:06:52 +0000
-Message-ID: <63726.merged.1561655212@nixpkgs.nixlore.dev>
-In-Reply-To: <63726@nixpkgs.nixlore.dev>
-References: <63726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plata-theme: 0.8.3 -> 0.8.6
+Date: Thu, 27 Jun 2019 17:14:45 +0000
+Message-ID: <63739.rc298281734@nixpkgs.nixlore.dev>
+In-Reply-To: <63739.rc297234352@nixpkgs.nixlore.dev>
+References: <63739@nixpkgs.nixlore.dev> <63739.rc297234352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63726
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63739#discussion_r298281734
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbb00bfcbfb291e79d4d2d512041656e6bcfcd9a.
+> diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
+> @@ -38,8 +40,9 @@ stdenv.mkDerivation rec {
+> [...]
+>      libxml2
+> -    gnome2.glib.dev
+> +    glib.dev
+>    ]
+> +  ++ stdenv.lib.optionals mateSupport [ gtk3 marco ]
+>    ++ stdenv.lib.optional telegramSupport zip;
+>  
+>    buildInputs = [
+
+@worldofpeace Is there anything I need to address here? This line isn't part of the PR.
