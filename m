@@ -1,32 +1,22 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add comment about backporting
-Date: Thu, 27 Jun 2019 20:14:01 +0000
-Message-ID: <63872.patch.52b913c34ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <63872@nixpkgs.nixlore.dev>
-References: <63872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galario: init at 1.2.1
+Date: Thu, 27 Jun 2019 20:14:18 +0000
+Message-ID: <63853.rc298350966@nixpkgs.nixlore.dev>
+In-Reply-To: <63853.patch.8b976dbdb1d4@nixpkgs.nixlore.dev>
+References: <63853@nixpkgs.nixlore.dev> <63853.patch.8b976dbdb1d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63872/commits/52b913c34ef8581e2e9e7b8e441bd0e3eaa19d00
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63853#discussion_r298350966
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clipgrab/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23028,6 +23028,8 @@ in
+>  
+>    fityk = callPackage ../applications/science/misc/fityk { };
+>  
+> +  galario = callPackage ../applications/science/astronomy/galario { };
 
-diff --git a/pkgs/applications/video/clipgrab/default.nix b/pkgs/applications/video/clipgrab/default.nix
-index 9b29e18d0bc4..974dbd83a038 100644
---- a/pkgs/applications/video/clipgrab/default.nix
-+++ b/pkgs/applications/video/clipgrab/default.nix
-@@ -5,6 +5,9 @@
- 
- stdenv.mkDerivation rec {
-   name = "clipgrab-${version}";
-+  # The websites clipgrab deals with are a very moving target. That means that
-+  # downloads break constantly. Because of that, updates should always be backported
-+  # to the latest stable release.
-   version = "3.8.3";
- 
-   src = fetchurl {
+This generally isn't done for python packages unless they have an executable binary. It's not particularly useful being able to request the installation of "some version of galario, built for some unspecified version of python" if you're going to want to import it as a python package from some other environment.
