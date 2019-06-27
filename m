@@ -1,53 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam unable to detect OS (NixOS)
-Date: Thu, 27 Jun 2019 01:03:45 +0000
-Message-ID: <63839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: Sandbox the systemd service
+Date: Thu, 27 Jun 2019 01:24:34 +0000
+Message-ID: <63840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63839
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63840
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-For visibility of our project it would be good if Steam can detect NixOS.
+###### Things done
 
-Then it might appear in their stats: https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam?platform=linux
-
-Error on console:
-
-`sh: lsb_release: command not found`
-
-Related to https://github.com/NixOS/nixpkgs/issues/22729
-
-Currently detected system informations:
-```
-Betriebssystem:
-    Linux 4.x (64 Bit)
-    Kernel-Name: Linux
-    Kernel-Version: 4.19.47
-    X-Server-Vendor: The X.Org Foundation
-    X-Server-Release: 12004000
-    X-Fenstermanager: Mutter(Gala)
-    Steam-Runtime-Version: <Runtime enabled>
-```
-### Steps to reproduce
-
-1. open steam
-2. view system informations
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.47, NixOS, 19.03.172783.a0b7a7913c4 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(davidak): `""`
- - channels(root): `"nixos-19.03.172783.a0b7a7913c4, nixos-hardware, nixos-unstable-19.09pre181392.4ab1c14714f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63839
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63840
+base-commit: 00ef72610c82dd0ea69f2bc3f70445483acca0d0
