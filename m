@@ -1,19 +1,16 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken PostgreSQL with plugins
-Date: Thu, 27 Jun 2019 04:00:32 +0000
-Message-ID: <63805.c506147294@nixpkgs.nixlore.dev>
-In-Reply-To: <63805@nixpkgs.nixlore.dev>
-References: <63805@nixpkgs.nixlore.dev>
+Subject: Re: Steam unable to detect OS (NixOS)
+Date: Thu, 27 Jun 2019 04:09:13 +0000
+Message-ID: <63839.c506148695@nixpkgs.nixlore.dev>
+In-Reply-To: <63839@nixpkgs.nixlore.dev>
+References: <63839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63805#issuecomment-506147294
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63839#issuecomment-506148695
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following change is sufficient to pass the test:
-
-* https://github.com/coreyoconnor/nixpkgs/commit/2d0eec7962a54cc221537f9b8f49501eda2b8c46
-
-that only changes postgis. Would other extensions require a similar change?
+NixOS isn't configured to have `/etc/lsb-release`. Kinda surprised they don't fallback to `lsb_release` in favor of
+`/etc/os-release`.
