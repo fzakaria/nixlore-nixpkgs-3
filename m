@@ -1,16 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yggdrasil: init at 0.3.5
-Date: Thu, 27 Jun 2019 16:17:28 +0000
-Message-ID: <63855.c506414094@nixpkgs.nixlore.dev>
-In-Reply-To: <63855@nixpkgs.nixlore.dev>
-References: <63855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 418.74 -> 430.26
+Date: Thu, 27 Jun 2019 16:25:51 +0000
+Message-ID: <63860.c506417305@nixpkgs.nixlore.dev>
+In-Reply-To: <63860@nixpkgs.nixlore.dev>
+References: <63860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63855#issuecomment-506414094
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63860#issuecomment-506417305
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gazally cool, do you want to rebase your service on this package or should we wait?
-I'm also not sure what buildGoModule does in this context.
+Looks good, I don't expect anything breaking. I will give it a try later..
+
+> The fix in this driver build is audio DisplayPort being broken for some configurations since the NVIDIA 415 series. 
+> 
+> The new product support in the NVIDIA 430.26 driver include the Quadro P520, Quadro RTX 3000, Quadro T1000, and Quadro T2000. 
+
+From  https://www.phoronix.com/scan.php?page=news_item&px=NVIDIA-430.26-Linux-Driver
