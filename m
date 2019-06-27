@@ -1,15 +1,18 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/loki: add module and test
-Date: Thu, 27 Jun 2019 22:49:02 +0000
-Message-ID: <63877.c506538510@nixpkgs.nixlore.dev>
-In-Reply-To: <63877@nixpkgs.nixlore.dev>
-References: <63877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix build Aarch64
+Date: Thu, 27 Jun 2019 22:50:34 +0000
+Message-ID: <63875.c506538854@nixpkgs.nixlore.dev>
+In-Reply-To: <63875@nixpkgs.nixlore.dev>
+References: <63875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63877#issuecomment-506538510
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63875#issuecomment-506538854
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test loki
+Thanks for filing an issue upstream @matthewbauer.
+I agree it's fine to leave it broken for darwin.
+
+Let's merge :sparkles:
