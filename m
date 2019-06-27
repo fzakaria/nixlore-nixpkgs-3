@@ -1,15 +1,26 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 63: lua-5.1.5: 1 advisory
-Date: Tue, 18 Jun 2019 13:46:59 +0000
-Message-ID: <57161.closed.1560865619@nixpkgs.nixlore.dev>
-In-Reply-To: <57161@nixpkgs.nixlore.dev>
-References: <57161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtbase: Fix paths returned by qmake -query
+Date: Thu, 27 Jun 2019 21:40:57 +0000
+Message-ID: <57097.rc298381292@nixpkgs.nixlore.dev>
+In-Reply-To: <57097.rc279163753@nixpkgs.nixlore.dev>
+References: <57097@nixpkgs.nixlore.dev> <57097.rc279163753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57161
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57097#discussion_r298381292
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -376,6 +376,18 @@ stdenv.mkDerivation {
+>        moveToOutput bin "$dev"
+>      ''
+> 
+> +    # Fix paths returned by qmake -query
+> +    + ''
+> +      cat > $dev/bin/qt.conf <<EOF
+
+> The `qt.conf` file should only really affect the binaries inside the derivations `bin` folder
+
+Installing it into a user environment will cause it to be symlinked into another directory with (symlinks to) other programs. I'm concerned that this will break other Qt programs if `QCoreApplication::applicationDirPath` is based on `argv[0]`. I will check...
