@@ -1,22 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't build clippy for rust development
-Date: Thu, 27 Jun 2019 20:35:06 +0000
-Message-ID: <63852.c506500950@nixpkgs.nixlore.dev>
-In-Reply-To: <63852@nixpkgs.nixlore.dev>
-References: <63852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tensorflow: 1.13.1 -> 1.14 + dependencies
+Date: Thu, 27 Jun 2019 20:39:29 +0000
+Message-ID: <63873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63852#issuecomment-506500950
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63873
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, clippy should go with mozilla overlay, if a particular version has it (you can check [there](https://rust-lang.github.io/rustup-components-history/))
+###### Motivation for this change
 
-```
-> which cargo-clippy
-/nix/store/q1qh2rdww92abl63hblsgcm2nqd0y6x0-rust-1.35.0-2019-05-20-3c235d560/bin/cargo-clippy
-```
+The upgrade part of https://github.com/NixOS/nixpkgs/pull/63616.
 
-Not sure what's wrong with `carnix`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63873
+base-commit: 576ffb1f32267a022efc0976c4b95b85b4b5d16d
