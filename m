@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Generate a JWT secret for git LFS
-Date: Thu, 27 Jun 2019 01:29:28 +0000
-Message-ID: <63101.c506102724@nixpkgs.nixlore.dev>
-In-Reply-To: <63101@nixpkgs.nixlore.dev>
-References: <63101@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GitHub Semantic
+Date: Thu, 27 Jun 2019 06:27:20 +0000
+Message-ID: <63098.c506210409@nixpkgs.nixlore.dev>
+In-Reply-To: <63098@nixpkgs.nixlore.dev>
+References: <63098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63101#issuecomment-506102724
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63098#issuecomment-506210409
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Done. I hope I get all bonus points :)
+maybe we should also package tree-sitter first ?
