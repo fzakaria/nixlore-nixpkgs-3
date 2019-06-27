@@ -1,150 +1,75 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/loki: add module
-Date: Thu, 27 Jun 2019 21:37:25 +0000
-Message-ID: <63877.patch.3f598c0faaf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests: add test for loki
+Date: Thu, 27 Jun 2019 21:37:26 +0000
+Message-ID: <63877.patch.d90242029047@nixpkgs.nixlore.dev>
 In-Reply-To: <63877@nixpkgs.nixlore.dev>
 References: <63877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63877/commits/3f598c0faaf2d0e113654d69809f93a8fd729bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63877/commits/d90242029047942bd159242417f2fda03c795582
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/services/monitoring/loki.nix | 112 +++++++++++++++++++++
- 2 files changed, 113 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/loki.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/loki.nix      | 37 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/tests/loki.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c4ee28a95930..1d1995eda25a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -492,6 +492,7 @@
-   ./services/monitoring/heapster.nix
-   ./services/monitoring/incron.nix
-   ./services/monitoring/kapacitor.nix
-+  ./services/monitoring/loki.nix
-   ./services/monitoring/longview.nix
-   ./services/monitoring/monit.nix
-   ./services/monitoring/munin.nix
-diff --git a/nixos/modules/services/monitoring/loki.nix b/nixos/modules/services/monitoring/loki.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 359f62751b99..2f527bfa090d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -139,6 +139,7 @@ in
+   #lightdm = handleTest ./lightdm.nix {};
+   limesurvey = handleTest ./limesurvey.nix {};
+   login = handleTest ./login.nix {};
++  loki = handleTest ./loki.nix {};
+   #logstash = handleTest ./logstash.nix {};
+   mailcatcher = handleTest ./mailcatcher.nix {};
+   mathics = handleTest ./mathics.nix {};
+diff --git a/nixos/tests/loki.nix b/nixos/tests/loki.nix
 new file mode 100644
-index 000000000000..4d11360d07e9
+index 000000000000..9c3058d02f84
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/loki.nix
-@@ -0,0 +1,112 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/loki.nix
+@@ -0,0 +1,37 @@
++import ./make-test.nix ({ lib, pkgs, ... }:
 +
-+let
-+  inherit (lib) escapeShellArgs literalExample mkEnableOption mkIf mkOption types;
++{
++  name = "loki";
 +
-+  cfg = config.services.loki;
-+
-+  prettyJSON = conf:
-+    pkgs.runCommand "loki-config.json" { } ''
-+      echo '${builtins.toJSON conf}' | ${pkgs.jq}/bin/jq 'del(._module)' > $out
-+    '';
-+
-+in {
-+  options.services.loki = {
-+    enable = mkEnableOption "loki";
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "loki";
-+      description = ''
-+        User under which the Loki service runs.
-+      '';
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = "loki";
-+      description = ''
-+        Group under which the Loki service runs.
-+      '';
-+    };
-+
-+    dataDir = mkOption {
-+      type = types.path;
-+      default = "/var/lib/loki";
-+      description = ''
-+        Specify the directory for Loki.
-+      '';
-+    };
-+
-+    configuration = mkOption {
-+      type = types.attrs;
-+      default = {};
-+      description = ''
-+        Specify the configuration for Loki in Nix.
-+      '';
-+    };
-+
-+    configFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = ''
-+        Specify a configuration file that Loki should use.
-+      '';
-+    };
-+
-+    extraFlags = mkOption {
-+      type = types.listOf types.str;
-+      default = [];
-+      example = literalExample [ "--server.http-listen-port=3101" ];
-+      description = ''
-+        Specify a list of additional command line flags,
-+        which get escaped and are then passed to Loki.
-+      '';
-+    };
++  meta = with lib.maintainers; {
++    maintainers = [ willibutz ];
 +  };
 +
-+  config = mkIf cfg.enable {
-+    assertions = [{
-+      assertion = (
-+        (cfg.configuration == {} -> cfg.configFile != null) &&
-+        (cfg.configFile != null -> cfg.configuration == {})
-+      );
-+      message  = ''
-+        Please specify either
-+        'services.loki.configuration' or
-+        'services.loki.configFile'.
-+      '';
-+    }];
-+
-+    users.groups.${cfg.group} = { };
-+    users.users.${cfg.user} = {
-+      description = "Loki Service User";
-+      group = cfg.group;
-+      home = cfg.dataDir;
-+      createHome = true;
-+      isSystemUser = true;
++  machine = { ... }: {
++    services.loki = {
++      enable = true;
++      configFile = "${pkgs.grafana-loki.src}/cmd/loki/loki-local-config.yaml";
 +    };
-+
-+    systemd.services.loki = {
-+      description = "Loki Service Daemon";
++    systemd.services.promtail = {
++      description = "Promtail service for Loki test";
 +      wantedBy = [ "multi-user.target" ];
 +
-+      serviceConfig = let
-+        conf = if cfg.configFile == null
-+               then prettyJSON cfg.configuration
-+               else cfg.configFile;
-+      in
-+      {
-+        ExecStart = "${pkgs.grafana-loki}/bin/loki --config.file=${conf} ${escapeShellArgs cfg.extraFlags}";
-+        User = cfg.user;
-+        Restart = "always";
-+        PrivateTmp = true;
-+        ProtectHome = true;
-+        ProtectSystem = "full";
-+        DecvicePolicy = "closed";
-+        NoNewPrivileges = true;
-+        WorkingDirectory = cfg.dataDir;
++      serviceConfig = {
++        ExecStart = ''
++          ${pkgs.grafana-loki}/bin/promtail --config.file ${pkgs.grafana-loki.src}/cmd/promtail/promtail-local-config.yaml
++        '';
++        DynamicUser = true;
 +      };
 +    };
 +  };
-+}
++
++  testScript = ''
++    $machine->start;
++    $machine->waitForUnit("loki.service");
++    $machine->waitForUnit("promtail.service");
++    $machine->waitForOpenPort(3100);
++    $machine->waitForOpenPort(9080);
++    $machine->succeed("echo 'Loki Ingestion Test' > /var/log/testlog");
++    $machine->waitUntilSucceeds("${pkgs.grafana-loki}/bin/logcli --addr='http://localhost:3100' query --no-labels '{job=\"varlogs\",filename=\"/var/log/testlog\"}' | grep -q 'Loki Ingestion Test'");
++  '';
++})
