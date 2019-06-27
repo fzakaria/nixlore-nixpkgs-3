@@ -1,27 +1,25 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxptp: init at 2.0
-Date: Thu, 27 Jun 2019 03:05:14 +0000
-Message-ID: <63803.rc297959662@nixpkgs.nixlore.dev>
-In-Reply-To: <63803.rc297619390@nixpkgs.nixlore.dev>
-References: <63803@nixpkgs.nixlore.dev> <63803.rc297619390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: support running the testsuite.
+Date: Thu, 27 Jun 2019 03:08:30 +0000
+Message-ID: <63808.rc297960147@nixpkgs.nixlore.dev>
+In-Reply-To: <63808.patch.3af8aeef5419@nixpkgs.nixlore.dev>
+References: <63808@nixpkgs.nixlore.dev> <63808.patch.3af8aeef5419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63803#discussion_r297959662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63808#discussion_r297960147
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/linuxptp/makefile-no-prefix.patch b/pkgs/os-specific/linux/linuxptp/makefile-no-prefix.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/makefile
-> ++++ b/makefile
-> +@@ -38,7 +38,7 @@ incdefs := $(shell $(srcdir)/incdefs.sh)
-> + version := $(shell $(srcdir)/version.sh $(srcdir))
-> + VPATH	= $(srcdir)
-> + 
-> +-prefix	= /usr/local
-> ++prefix	=
+> diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+> @@ -192,7 +194,9 @@ stdenv.mkDerivation ({
+>  
+>    depsBuildBuild = [ buildPackages.stdenv.cc ];
+>    nativeBuildInputs = [ texinfo which gettext ]
+> -    ++ (optional (perl != null) perl);
+> +    ++ (optional (perl != null) perl)
+> +    ++ (optional (expect != null) expect)
+> +    ++ (optional (expect != null) dejagnu);
 
-it would be even better if you didn't have to specify it, as pkgs/stdenv/generic/setup.sh already provides a value for it.
+should be dejagnu instead of expect. Maybe you could include them only when doCheck = true instead ? or add an assert to make sure expect/dejagnu are not null when doCheck is true.
