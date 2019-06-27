@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: enable networkmanagerapplet by default
-Date: Thu, 27 Jun 2019 05:27:49 +0000
-Message-ID: <63820.c506195689@nixpkgs.nixlore.dev>
-In-Reply-To: <63820@nixpkgs.nixlore.dev>
-References: <63820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: Set WINELOADER in wrapper, wrap also wine64.
+Date: Thu, 27 Jun 2019 06:19:21 +0000
+Message-ID: <63817.r255024529@nixpkgs.nixlore.dev>
+In-Reply-To: <63817@nixpkgs.nixlore.dev>
+References: <63817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63820#issuecomment-506195689
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63817#pullrequestreview-255024529
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't find it because it's fixed in the master branch: f18aaa1c9f0df75b0a5776a0ba51e694e302cab2.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
