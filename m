@@ -1,76 +1,34 @@
-From: "deliciouslytyped" <47436522+deliciouslytyped@users.noreply.github.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: add mapDir and mapDirFiles
-Date: Thu, 27 Jun 2019 20:11:48 +0000
-Message-ID: <63871.patch.be8467f7c709@nixpkgs.nixlore.dev>
-In-Reply-To: <63871@nixpkgs.nixlore.dev>
-References: <63871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clipgrab: 3.8.2 -> 3.8.3
+Date: Thu, 27 Jun 2019 20:13:59 +0000
+Message-ID: <63872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871/commits/be8467f7c709022824c500788f6d477962c12096
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63872
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/default.nix    |  1 +
- lib/filesystem.nix | 25 ++++++++++++++++++++++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
+###### Motivation for this change
+clipgrap 3.8.2 no longer works with Youtube
+###### Things done
+Update clipgrab from 3.8.2 to 3.8.3
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 3efaaf0f8f9e..3c736a493422 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -134,5 +134,6 @@ let
-       mergeAttrsByFuncDefaultsClean mergeAttrBy
-       fakeSha256 fakeSha512
-       nixType imap;
-+    inherit (filesystem) filterMapDir mapDirFiles;
-   });
- in lib
-diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index fc35a1a72c64..00dc92fe8173 100644
---- a/lib/filesystem.nix
-+++ b/lib/filesystem.nix
-@@ -1,5 +1,6 @@
- { lib }:
--{ # haskellPathsInDir : Path -> Map String Path
-+rec {
-+  # haskellPathsInDir : Path -> Map String Path
-   # A map of all haskell packages defined in the given path,
-   # identified by having a cabal file with the same name as the
-   # directory itself.
-@@ -17,6 +18,7 @@
-             builtins.pathExists (value + "/${name}.cabal")
-           ) root-files-with-paths;
-     in builtins.listToAttrs cabal-subdirs;
-+
-   # locateDominatingFile :  RegExp
-   #                      -> Path
-   #                      -> Nullable { path : Path;
-@@ -42,4 +44,25 @@
-               type = (builtins.readDir parent).${base} or null;
-           in file == /. || type == "directory";
-     in go (if isDir then file else parent);
-+
-+  # filterMapDir :  ( String -> String -> Bool )
-+  #              -> ( Path -> String -> a )
-+  #              -> Path
-+  #              -> { Path = a }
-+  # This maps a function `f` over the entries filtered by `filter` in a directory located at `path`. 
-+  # It doesn't recurse over subdirectories.
-+  filterMapDir = filter: f: path:
-+    #Sets are lexically sorted by key
-+    let files = builtins.readDir path;
-+        matches = lib.filterAttrs filter files;
-+    in
-+      builtins.mapAttrs (n: v: f (path + ("/" + n)) v) matches;
-+
-+  # mapDirFiles :  ( Path -> a )
-+  #             -> Path
-+  #             -> { Path = a }
-+  # This maps a function `f` over the "regular" files in a directory located at `path`.
-+  # It doesn't recurse over subdirectories.
-+  mapDirFiles = f: path:
-+    filterMapDir (n: v: v == "regular") (n: v: f n) path;
- }
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63872
+base-commit: 1fba584898b6e4ea963663c8a35910d7016d6ff0
