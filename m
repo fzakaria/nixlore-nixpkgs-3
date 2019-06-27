@@ -1,35 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tensorflow: 1.13.1 -> 1.14 + dependencies
-Date: Thu, 27 Jun 2019 20:39:29 +0000
-Message-ID: <63873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python.pkgs.dm-sonnet: add estimator dependency
+Date: Thu, 27 Jun 2019 20:39:30 +0000
+Message-ID: <63873.patch.c393b601797a@nixpkgs.nixlore.dev>
+In-Reply-To: <63873@nixpkgs.nixlore.dev>
+References: <63873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63873/commits/c393b601797ac5d5038ab45d9ce9bab47947ce10
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The upgrade part of https://github.com/NixOS/nixpkgs/pull/63616.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previously was implicitly included in the binary tensorflow release.
 ---
+ pkgs/development/python-modules/dm-sonnet/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63873
-base-commit: 576ffb1f32267a022efc0976c4b95b85b4b5d16d
+diff --git a/pkgs/development/python-modules/dm-sonnet/default.nix b/pkgs/development/python-modules/dm-sonnet/default.nix
+index 1c972cb2aa02..41dc30e47190 100644
+--- a/pkgs/development/python-modules/dm-sonnet/default.nix
++++ b/pkgs/development/python-modules/dm-sonnet/default.nix
+@@ -11,6 +11,7 @@
+ , wrapt
+ , tensorflow
+ , tensorflow-probability
++, tensorflow-estimator
+ }:
+ 
+ let
+@@ -73,6 +74,7 @@ in buildPythonPackage rec {
+     wrapt
+     tensorflow
+     tensorflow-probability
++    tensorflow-estimator
+   ];
+ 
+   # not sure how to properly run the real test suite -- through bazel?
