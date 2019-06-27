@@ -1,16 +1,50 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam unable to detect OS (NixOS)
-Date: Thu, 27 Jun 2019 04:09:13 +0000
-Message-ID: <63839.c506148695@nixpkgs.nixlore.dev>
-In-Reply-To: <63839@nixpkgs.nixlore.dev>
-References: <63839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-make: 0.20.0 -> 0.21.0
+Date: Thu, 27 Jun 2019 04:41:24 +0000
+Message-ID: <63846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63839#issuecomment-506148695
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63846
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS isn't configured to have `/etc/lsb-release`. Kinda surprised they don't fallback to `lsb_release` in favor of
-`/etc/os-release`.
+###### Motivation for this change
+
+Update `cargo-make` to the latest release.
+https://github.com/sagiegurari/cargo-make/releases/tag/0.21.0
+
+**Note**: `doCheck` is set as `false`.
+Some tests fail because they need network access. However, Travis-CI ensures a proper build.
+https://travis-ci.org/sagiegurari/cargo-make/jobs/550981829
+https://travis-ci.org/sagiegurari/cargo-make/jobs/550981830
+https://travis-ci.org/sagiegurari/cargo-make/jobs/550981831
+
+`cargo-make` is a subcommand for `cargo`. You need to invoke `cargo-make` via `cargo` command.
+To test the binary files in `./result/bin`, consider the following commands:
+```
+[john@nixos:~/result/bin] PATH=.:$PATH cargo make --version
+cargo-make 0.21.0
+[john@nixos:~/result/bin] makers --version
+makers 0.21.0
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63846
+base-commit: 67cca52fd99815e96dc5421282529e9707d88654
