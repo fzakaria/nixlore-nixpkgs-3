@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Breakage due to systemd 242 parsing of \ in ExecStart= & other options
-Date: Thu, 27 Jun 2019 13:37:27 +0000
-Message-ID: <63533.c506349336@nixpkgs.nixlore.dev>
-In-Reply-To: <63533@nixpkgs.nixlore.dev>
-References: <63533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Generate a JWT secret for git LFS
+Date: Thu, 27 Jun 2019 16:22:43 +0000
+Message-ID: <63101.c506416121@nixpkgs.nixlore.dev>
+In-Reply-To: <63101@nixpkgs.nixlore.dev>
+References: <63101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63533#issuecomment-506349336
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63101#issuecomment-506416121
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was just fixed upstream! https://github.com/systemd/systemd/pull/12890
+@dasJ **full** bonus points awarded! You're awesome. Thanks for fixing that :smile: 
 
-We should backport this to our v242 branch I suppose.
+@GrahamcOfBorg build nixosTests.gitea
