@@ -1,29 +1,29 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/loki: add module and test
-Date: Thu, 27 Jun 2019 23:55:53 +0000
-Message-ID: <63877.rc298411792@nixpkgs.nixlore.dev>
-In-Reply-To: <63877.patch.3f598c0faaf2@nixpkgs.nixlore.dev>
-References: <63877@nixpkgs.nixlore.dev> <63877.patch.3f598c0faaf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add python packages
+Date: Thu, 27 Jun 2019 23:59:10 +0000
+Message-ID: <63692.rc298412401@nixpkgs.nixlore.dev>
+In-Reply-To: <63692.patch.9d215aa62df1@nixpkgs.nixlore.dev>
+References: <63692@nixpkgs.nixlore.dev> <63692.patch.9d215aa62df1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63877#discussion_r298411792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692#discussion_r298412401
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/loki.nix b/nixos/modules/services/monitoring/loki.nix
-> @@ -0,0 +1,108 @@
+> diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
 > +
-> +      serviceConfig = let
-> +        conf = if cfg.configFile == null
-> +               then prettyJSON cfg.configuration
-> +               else cfg.configFile;
-> +      in
-> +      {
-> +        ExecStart = "${pkgs.grafana-loki}/bin/loki --config.file ${conf} ${concatStringsSep " " cfg.extraFlags}";
+> +  # test files not included in package
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "An app for creating HTML tables";
+> +    homepage = https://django-tables2.readthedocs.io/en/latest/;
+> +    license.url = https://github.com/jieter/django-tables2/blob/master/LICENSE;
 
 ```suggestion
-        ExecStart = "${pkgs.grafana-loki}/bin/loki --config.file ${conf} ${lib.escapeShellArgs cfg.extraFlags}";
+    license = licenses.bsd2;
 ```
