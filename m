@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.12 base: Add patch to fix QTBUG-73459
-Date: Thu, 27 Jun 2019 21:58:55 +0000
-Message-ID: <63775.c506526806@nixpkgs.nixlore.dev>
-In-Reply-To: <63775@nixpkgs.nixlore.dev>
-References: <63775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.12.3 -> 1.13.0
+Date: Thu, 27 Jun 2019 22:05:45 +0000
+Message-ID: <63830.c506528577@nixpkgs.nixlore.dev>
+In-Reply-To: <63830@nixpkgs.nixlore.dev>
+References: <63830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63775#issuecomment-506526806
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63830#issuecomment-506528577
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason to backport this _particular_ patch?
+@GrahamcOfBorg build qmapshack
