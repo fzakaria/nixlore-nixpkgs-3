@@ -1,19 +1,20 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Don't set LD_LIBRARY_PATH for graphics drivers that don't need it.
-Date: Wed, 26 Jun 2019 22:34:25 +0000
-Message-ID: <61981.c506069600@nixpkgs.nixlore.dev>
-In-Reply-To: <61981@nixpkgs.nixlore.dev>
-References: <61981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] exiv2: 0.26.2018.12.30 -> 0.27.1
+Date: Thu, 27 Jun 2019 07:22:45 +0000
+Message-ID: <61853.c506225813@nixpkgs.nixlore.dev>
+In-Reply-To: <61853@nixpkgs.nixlore.dev>
+References: <61853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61981#issuecomment-506069600
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61853#issuecomment-506225813
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested these drivers (`services.xserver.videoDrivers`) with master and this PR cherry-picked:
-- `ati`: glxinfo, es2_info, vdpauinfo (opencl and vulkan don't work here anyway).
-- `amdgpu`: glxinfo, es2_info, vdpauinfo, vulkaninfo (opencl don't work here anyway).
-- `intel`: glxinfo, es2_info, vulkanifo (opencl and vdpau don't work here anyway).
-Also everything works with NVidia driver (tested that earlier). I think this is ready.
+Last packages to fix (I think) are
+- cataract-unstable (not sure stable can be fixed)
+- ufraw
+- gimpPlugins.gimplensfun
+
+And I think maybe remove `gegl_0_3`.
