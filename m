@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crosvm: init at 77.0.3865.105
-Date: Thu, 16 May 2019 17:15:35 +0000
-Message-ID: <52352.c493155352@nixpkgs.nixlore.dev>
-In-Reply-To: <52352@nixpkgs.nixlore.dev>
-References: <52352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easystroke: init at unstable-2016-07-05
+Date: Thu, 27 Jun 2019 14:57:21 +0000
+Message-ID: <52424.c506381979@nixpkgs.nixlore.dev>
+In-Reply-To: <52424@nixpkgs.nixlore.dev>
+References: <52424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52352#issuecomment-493155352
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52424#issuecomment-506381979
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this is merged, I would like for the branch this is based on to turn stable and I would like to figure out how Chromium OS release candidates (tracked [here](https://chromium.googlesource.com/chromiumos/manifest-versions/+/master/paladin/buildspecs/)) are turned into actual Chromium OS releases so I can match them.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/26
