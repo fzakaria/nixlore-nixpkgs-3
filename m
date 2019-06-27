@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 1.3.1 -> 1.3.2
-Date: Thu, 27 Jun 2019 02:29:32 +0000
-Message-ID: <63750.merged.1561602572@nixpkgs.nixlore.dev>
-In-Reply-To: <63750@nixpkgs.nixlore.dev>
-References: <63750@nixpkgs.nixlore.dev>
+Subject: Re: DNS: regular problems again (unknown/captive APs)
+Date: Thu, 27 Jun 2019 02:30:58 +0000
+Message-ID: <63754.c506131669@nixpkgs.nixlore.dev>
+In-Reply-To: <63754@nixpkgs.nixlore.dev>
+References: <63754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63750
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-506131669
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca081ff91bc46e823a8da2203475a11737760c1a.
+I have too \o/ I believe restarting firefox usually fixes it ?
