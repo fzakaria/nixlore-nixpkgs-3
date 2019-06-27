@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GitHub Semantic
-Date: Thu, 27 Jun 2019 06:27:20 +0000
-Message-ID: <63098.c506210409@nixpkgs.nixlore.dev>
-In-Reply-To: <63098@nixpkgs.nixlore.dev>
-References: <63098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtpbfimageplugin: init at 1.4
+Date: Thu, 27 Jun 2019 07:56:22 +0000
+Message-ID: <63506.rc298049866@nixpkgs.nixlore.dev>
+In-Reply-To: <63506.rc297907344@nixpkgs.nixlore.dev>
+References: <63506@nixpkgs.nixlore.dev> <63506.rc297907344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63098#issuecomment-506210409
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63506#discussion_r298049866
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe we should also package tree-sitter first ?
+> diff --git a/pkgs/development/libraries/qtpbfimageplugin/default.nix b/pkgs/development/libraries/qtpbfimageplugin/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      QtPBFImagePlugin is a Qt image plugin that enables applications capable of
+> +      displaying raster MBTiles maps or raster XYZ online maps to also display PBF
+> +      vector tiles without (almost) any application modifications.
+> +    '';
+> +    homepage = https://github.com/tumic0/QtPBFImagePlugin;
+> +    license = licenses.lgpl3;
+> +    maintainers = [ maintainers.sikmir ];
+> +    platforms = platforms.linux;
+
+Fixed.
