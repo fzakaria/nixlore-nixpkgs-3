@@ -1,20 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.4.20 -> 0.4.21 (module, drop deps.nix)
-Date: Thu, 27 Jun 2019 02:49:03 +0000
-Message-ID: <62917.c506135045@nixpkgs.nixlore.dev>
-In-Reply-To: <62917@nixpkgs.nixlore.dev>
-References: <62917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parity: 2.4.6 -> 2.4.8, parity-beta: 2.5.1 -> 2.5.3
+Date: Thu, 27 Jun 2019 03:33:48 +0000
+Message-ID: <63011.merged.1561606428@nixpkgs.nixlore.dev>
+In-Reply-To: <63011@nixpkgs.nixlore.dev>
+References: <63011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62917#issuecomment-506135045
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63011
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a build error for modules here.
-```sh
-go: finding github.com/go-toolsmith/astcast v0.0.0-20181028201508-b7a89ed70af1
-go: error loading module requirements
-builder for '/nix/store/00qvnbnjd2w86jpqvgj79gzxji6swjy2-ipfs-0.4.21-go-modules.drv' failed with exit code 1
-```
+Merged into master as c79d8f7aaa11d095e7ff1d953838c4318ac62fa0.
