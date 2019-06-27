@@ -1,33 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rivet: 2.7.0 -> 2.7.2
-Date: Thu, 27 Jun 2019 14:47:03 +0000
-Message-ID: <63858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yoda: 1.7.4 -> 1.7.7
+Date: Thu, 27 Jun 2019 14:47:04 +0000
+Message-ID: <63858.patch.8f182df3f822@nixpkgs.nixlore.dev>
+In-Reply-To: <63858@nixpkgs.nixlore.dev>
+References: <63858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63858/commits/8f182df3f822774b06c9410d073e518f94b6bbc4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/physics/yoda/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63858
-base-commit: 5f78fa399da1cbca3591930d58e2c2a68c8c8a44
+diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+index 7a89d61753d1..08afe6d64522 100644
+--- a/pkgs/development/libraries/physics/yoda/default.nix
++++ b/pkgs/development/libraries/physics/yoda/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yoda-${version}";
+-  version = "1.7.4";
++  version = "1.7.7";
+ 
+   src = fetchurl {
+     url = "https://www.hepforge.org/archive/yoda/YODA-${version}.tar.bz2";
+-    sha256 = "0w9s3qv87hrmpq4dkrxcrl2hn2vcsbvy8ml99w85404wksw1dwrx";
++    sha256 = "1ki88rscnym0vjxpfgql8m1lrc7vm1jb9w4jhw9lvv3rk84lpdng";
+   };
+ 
+   pythonPath = []; # python wrapper support
