@@ -1,12 +1,12 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtbase: Fix paths returned by qmake -query
-Date: Thu, 27 Jun 2019 21:40:57 +0000
-Message-ID: <57097.rc298381292@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2019 21:48:18 +0000
+Message-ID: <57097.rc298383377@nixpkgs.nixlore.dev>
 In-Reply-To: <57097.rc279163753@nixpkgs.nixlore.dev>
 References: <57097@nixpkgs.nixlore.dev> <57097.rc279163753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57097#discussion_r298381292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57097#discussion_r298383377
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    + ''
 > +      cat > $dev/bin/qt.conf <<EOF
 
-> The `qt.conf` file should only really affect the binaries inside the derivations `bin` folder
-
-Installing it into a user environment will cause it to be symlinked into another directory with (symlinks to) other programs. I'm concerned that this will break other Qt programs if `QCoreApplication::applicationDirPath` is based on `argv[0]`. I will check...
+It looks like `QCoreApplication::applicationDirPath` [gets the program filename from `/proc`](https://code.qt.io/cgit/qt/qtbase.git/tree/src/corelib/kernel/qcoreapplication.cpp#n2269), which is fine, but it does fall back to `argv[0]`. So, I think this change should be fine.
