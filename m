@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cassandra does not connect to service
-Date: Fri, 14 Jun 2019 00:43:41 +0000
-Message-ID: <50954.closed.1560473021@nixpkgs.nixlore.dev>
-In-Reply-To: <50954@nixpkgs.nixlore.dev>
-References: <50954@nixpkgs.nixlore.dev>
+Subject: Re: Elisa (0.2.1) does not play music
+Date: Fri, 28 Jun 2019 05:41:17 +0000
+Message-ID: <50726.c506608372@nixpkgs.nixlore.dev>
+In-Reply-To: <50726@nixpkgs.nixlore.dev>
+References: <50726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50954
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50726#issuecomment-506608372
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Same happens for 0.3.0
