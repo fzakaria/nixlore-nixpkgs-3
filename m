@@ -1,15 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
-Date: Fri, 28 Jun 2019 13:17:52 +0000
-Message-ID: <63865.c506730416@nixpkgs.nixlore.dev>
-In-Reply-To: <63865@nixpkgs.nixlore.dev>
-References: <63865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] environment.noXlibs: disable gnome3 for pinentry
+Date: Fri, 28 Jun 2019 13:32:48 +0000
+Message-ID: <63896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-506730416
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63896
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets just get rid of the `pkgs` argument altogether. To make sure we're not making more mistakes like this. Because I assume the `./examples` stuff doesn't work either with cross compilation now; does it?
+Backport of #59051 to release-19.03
+
+cc @delroth @timokau
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63896
+base-commit: 24f13c23cc43ce279b7d40121263486338dfb6f1
