@@ -1,44 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protobuf3_9: init at 3.9.0
-Date: Fri, 28 Jun 2019 06:28:26 +0000
-Message-ID: <63881.patch.1dc889dcf10e@nixpkgs.nixlore.dev>
-In-Reply-To: <63881@nixpkgs.nixlore.dev>
-References: <63881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] syncplay: 1.6.4 -> 1.6.4a, and upgrade dependency from Qt4 to Qt5
+Date: Fri, 28 Jun 2019 06:29:43 +0000
+Message-ID: <63882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63881/commits/1dc889dcf10e4a7091141d80da79f36c62920e54
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/3.9.nix | 6 ++++++
- pkgs/top-level/all-packages.nix             | 1 +
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/development/libraries/protobuf/3.9.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/protobuf/3.9.nix b/pkgs/development/libraries/protobuf/3.9.nix
-new file mode 100644
-index 000000000000..6652ba7648c5
---- /dev/null
-+++ b/pkgs/development/libraries/protobuf/3.9.nix
-@@ -0,0 +1,6 @@
-+{ callPackage, ... }:
-+
-+callPackage ./generic-v3.nix {
-+  version = "3.9.0";
-+  sha256 = "1xq2njqrbmizwg91ggi1lqr0n26cm2jdyk668ljc24ihrpk0z9bw";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be69cdaf8fe0..886cdb92f502 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12732,6 +12732,7 @@ in
- 
-   protobuf = protobuf3_7;
- 
-+  protobuf3_9 = callPackage ../development/libraries/protobuf/3.9.nix { };
-   protobuf3_8 = callPackage ../development/libraries/protobuf/3.8.nix { };
-   protobuf3_7 = callPackage ../development/libraries/protobuf/3.7.nix { };
-   protobuf3_6 = callPackage ../development/libraries/protobuf/3.6.nix { };
+It turns out Syncplay has had support for Qt5 for a while, and automatically detects whether it has access to PySide, which binds Qt4, or PySide2, which binds Qt5. By simply updating the dependencies, we can upgrade Syncplay to Qt5.
+
+Technically the upgrade to 1.6.4a is independent, but I figured I might as well do both. If there is any reason to keep a separate Qt4 version of Syncplay around, let me know. cc @enzime
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63882
+base-commit: ad7c7cfe7a6873e17078478a845168ebefb4aa17
