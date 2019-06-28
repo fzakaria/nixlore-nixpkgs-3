@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
-Date: Fri, 28 Jun 2019 19:32:38 +0000
-Message-ID: <63871.r255940376@nixpkgs.nixlore.dev>
-In-Reply-To: <63871@nixpkgs.nixlore.dev>
-References: <63871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: apply systemd-stable 242 backports
+Date: Fri, 28 Jun 2019 19:33:19 +0000
+Message-ID: <63784.c506852271@nixpkgs.nixlore.dev>
+In-Reply-To: <63784@nixpkgs.nixlore.dev>
+References: <63784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#pullrequestreview-255940376
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63784#issuecomment-506852271
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+updated to include the latest cherry-picks from https://github.com/NixOS/systemd/pull/29#issuecomment-506843065 - we should however still change the ref in this PR after https://github.com/NixOS/systemd/pull/29 is merged.
