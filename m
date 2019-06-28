@@ -1,39 +1,34 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vivaldi: widevine-support, fixed ffmpeg-support
-Date: Fri, 28 Jun 2019 22:02:10 +0000
-Message-ID: <63907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add betaboon
+Date: Fri, 28 Jun 2019 22:02:11 +0000
+Message-ID: <63907.patch.e9c3194bf18a@nixpkgs.nixlore.dev>
+In-Reply-To: <63907@nixpkgs.nixlore.dev>
+References: <63907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63907/commits/e9c3194bf18abd1a0dd6a78e16f7a11fed5e98ea
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted widevine-support in vivaldi to enable streaming drm-content (eg. netflix)
-
-###### Things done
-- updated vivaldi-ffmpeg-codecs
-- fixed how ffmpeg-codecs is installed (the way vivaldi detects it has changed)
-- packages widevine-cdm from google
-- extended vivaldi to allow installing with widevine support
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63907
-base-commit: 8f6c65fa045a492fb5927ddf7c41c3d815075eba
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c5ab50ba5e36..2929ed5a571a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -681,6 +681,11 @@
+     github = "bergey";
+     name = "Daniel Bergey";
+   };
++  betaboon = {
++    email = "betaboon@0x80.ninja";
++    github = "betaboon";
++    name = "betaboon";
++  };
+   bfortz = {
+     email = "bernard.fortz@gmail.com";
+     github = "bfortz";
