@@ -1,103 +1,106 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vivaldi-ffmpeg-codecs: 72.0.3626.122 -> 74.0.3729.169
-Date: Fri, 28 Jun 2019 22:02:12 +0000
-Message-ID: <63907.patch.796e1274d6e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vivaldi-widevine: init at 4.10.1196.0
+Date: Fri, 28 Jun 2019 22:02:13 +0000
+Message-ID: <63907.patch.cbbd10cb837a@nixpkgs.nixlore.dev>
 In-Reply-To: <63907@nixpkgs.nixlore.dev>
 References: <63907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63907/commits/796e1274d6e5cae9c2fecc86a35826c07179ed7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63907/commits/cbbd10cb837abc76ea8677569379d1a0a11a4482
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/vivaldi/default.nix   |  4 +-
- .../browsers/vivaldi/ffmpeg-codecs.nix        | 43 +++++--------------
- 2 files changed, 13 insertions(+), 34 deletions(-)
+ .../networking/browsers/vivaldi/default.nix   |  9 ++++--
+ .../networking/browsers/vivaldi/widevine.nix  | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/vivaldi/widevine.nix
 
 diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index d58231efcd44..26ab2d8c411e 100644
+index 26ab2d8c411e..ee477af8d492 100644
 --- a/pkgs/applications/networking/browsers/vivaldi/default.nix
 +++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -50,8 +50,8 @@ in stdenv.mkDerivation rec {
-       --set-rpath "${libPath}" \
+@@ -9,6 +9,7 @@
+ , patchelf, makeWrapper
+ , isSnapshot ? false
+ , proprietaryCodecs ? false, vivaldi-ffmpeg-codecs ? null
++, enableWidevine ? false, vivaldi-widevine ? null
+ }:
+ 
+ let
+@@ -51,7 +52,7 @@ in stdenv.mkDerivation rec {
        opt/${vivaldiName}/vivaldi-bin
    '' + stdenv.lib.optionalString proprietaryCodecs ''
--    sed -i '/^VIVALDI_FFMPEG_FOUND/ a \
--    checkffmpeg "${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so"' opt/${vivaldiName}/vivaldi
-+    sed -i '/^if \[ "$VIVALDI_FFMPEG_FOUND/i \
-+      VIVALDI_FFMPEG_FOUND=YES\nCACHED_FFMPEG=${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so' opt/${vivaldiName}/vivaldi
+     sed -i '/^if \[ "$VIVALDI_FFMPEG_FOUND/i \
+-      VIVALDI_FFMPEG_FOUND=YES\nCACHED_FFMPEG=${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so' opt/${vivaldiName}/vivaldi
++      VIVALDI_FFMPEG_FOUND=YES\nCACHED_FFMPEG=${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so' opt/${vivaldiName}/${vivaldiName}
    '' + ''
      echo "Finished patching Vivaldi binaries"
    '';
-diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-index ec2646440b31..3207409a6ba5 100644
---- a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-@@ -1,53 +1,32 @@
- { stdenv, fetchurl
--, dbus-glib, gtk3, libexif, libXScrnSaver, ninja, nss
--, pciutils, pkgconfig, python2, xdg_utils, gn, at-spi2-core
-+, dpkg
- }:
- 
- stdenv.mkDerivation rec {
--  name = "${product}-${version}";
--  product = "vivaldi-ffmpeg-codecs";
--  version = "72.0.3626.122";
-+  name = "chromium-codecs-ffmpeg";
-+  version = "74.0.3729.169";
- 
-   src = fetchurl {
--    url = "https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${version}.tar.xz";
--    sha512 = "1477g5dgi4m0zbiqwm9w6jqkmjfmgjlbl3qs9ljldx8bif8my1jbz4hzws954aqxyxdbf5rjpvmrrqqppk5347prvsyl37rbsndaaqf";
-+    url = "https://launchpadlibrarian.net/424938057/${name}-extra_${version}-0ubuntu0.16.04.1_amd64.deb";
-+    sha256 = "1ls2fshfk08hqsfvbd7p6rp2gv3n0xdy86rdh00wiz5qgl3skfzc";
-   };
- 
--  buildInputs = [ ];
-+  buildInputs = [ dpkg ];
- 
--  nativeBuildInputs = [
--    gtk3 libexif libXScrnSaver ninja nss pciutils python2 xdg_utils gn
--    pkgconfig dbus-glib at-spi2-core.dev
--  ];
--
--  patches = [
--  ];
--
--  configurePhase = ''
--    runHook preConfigure
--
--    local args="ffmpeg_branding=\"ChromeOS\" proprietary_codecs=true enable_hevc_demuxing=true use_gnome_keyring=false use_sysroot=false use_gold=false use_allocator=\"none\" linux_use_bundled_binutils=false fatal_linker_warnings=false treat_warnings_as_errors=false enable_nacl=false enable_nacl_nonsfi=false is_clang=false clang_use_chrome_plugins=false is_component_build=true is_debug=false symbol_level=0 use_custom_libcxx=false use_lld=false use_jumbo_build=false"
--    gn gen out/Release -v --args="$args"
--
--    runHook postConfigure
-+  unpackPhase = ''
-+    dpkg-deb -x $src .
-+    find .
-   '';
- 
--  buildPhase = ''
--    ninja -C out/Release -v libffmpeg.so
--  '';
--
--  dontStrip = true;
--
-   installPhase = ''
--    mkdir -p "$out/lib"
--    cp out/Release/libffmpeg.so "$out/lib/libffmpeg.so"
-+    install -vD usr/lib/chromium-browser/libffmpeg.so $out/lib/libffmpeg.so
+@@ -76,7 +77,11 @@ in stdenv.mkDerivation rec {
+         "$out"/share/icons/hicolor/''${d}x''${d}/apps/vivaldi.png
+     done
+     wrapProgram "$out/bin/vivaldi" \
+-      --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/
++      --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/ \
++      ${stdenv.lib.optionalString enableWidevine "--suffix LD_LIBRARY_PATH : ${libPath}"}
++  '' + stdenv.lib.optionalString enableWidevine ''
++    rm $out/opt/${vivaldiName}/libwidevinecdm.so
++    ln -s ${vivaldi-widevine}/lib/libwidevinecdm.so $out/opt/${vivaldiName}/libwidevinecdm.so
    '';
  
    meta = with stdenv.lib; {
-     description = "Additional support for proprietary codecs for Vivaldi";
-     homepage    = "https://ffmpeg.org/";
-     license     = licenses.lgpl21;
--    maintainers = with maintainers; [ lluchs ];
-+    maintainers = with maintainers; [ betaboon lluchs ];
-     platforms   = [ "x86_64-linux" ];
-   };
- }
+diff --git a/pkgs/applications/networking/browsers/vivaldi/widevine.nix b/pkgs/applications/networking/browsers/vivaldi/widevine.nix
+new file mode 100644
+index 000000000000..a21de1acad28
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/vivaldi/widevine.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl
++, unzip
++}:
++
++stdenv.mkDerivation rec {
++  name = "widevine";
++  version = "4.10.1196.0";
++
++  src = fetchurl {
++    url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
++    sha256 = "01c7nr7d2xs718jymicbk4ipzfx6q253109qv3lk4lryrrhvw14y";
++  };
++
++  buildInputs = [ unzip ];
++
++  unpackPhase = ''
++    unzip $src libwidevinecdm.so
++    find .
++  '';
++
++  installPhase = ''
++    install -vD libwidevinecdm.so $out/lib/libwidevinecdm.so
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Widevine support for Vivaldi";
++    homepage = "https://www.widevine.com";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ betaboon ];
++    platforms   = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8e4beac9245..0fe3450cf3c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19538,6 +19538,8 @@ in
+ 
+   vivaldi-ffmpeg-codecs = callPackage ../applications/networking/browsers/vivaldi/ffmpeg-codecs.nix {};
+ 
++  vivaldi-widevine = callPackage ../applications/networking/browsers/vivaldi/widevine.nix { };
++
+   openmpt123 = callPackage ../applications/audio/openmpt123 { };
+ 
+   opusfile = callPackage ../applications/audio/opusfile { };
