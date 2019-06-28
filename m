@@ -1,15 +1,35 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `guardian-agent`
-Date: Fri, 28 Jun 2019 08:51:31 +0000
-Message-ID: <63834.c506657872@nixpkgs.nixlore.dev>
-In-Reply-To: <63834@nixpkgs.nixlore.dev>
-References: <63834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: alpha experimental 0.17.32 -> 0.17.52
+Date: Fri, 28 Jun 2019 08:57:21 +0000
+Message-ID: <63890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63834#issuecomment-506657872
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63890
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, disappointing, but good point. I opened this to confirm: https://github.com/StanfordSNR/guardian-agent/issues/24
+###### Motivation for this change
+
+Update factorio experimental to the latest version, which fixes a bunch of bugs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63890
+base-commit: 96664094e996fa1135ee25e45a9fc57ba26fa4da
