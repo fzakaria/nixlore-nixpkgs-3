@@ -1,20 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add luna
-Date: Fri, 28 Jun 2019 13:08:18 +0000
-Message-ID: <63895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
+Date: Fri, 28 Jun 2019 13:17:52 +0000
+Message-ID: <63865.c506730416@nixpkgs.nixlore.dev>
+In-Reply-To: <63865@nixpkgs.nixlore.dev>
+References: <63865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63895
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-506730416
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Luna is a functional programming language and graphical tool for data analysis. I would expect it to become sort of popular amongst Haskellish and Nixish people, therefore it sounds like a good idea to add it to `nixpkgs`.
-
-There is an issue to make Luna more nix-friendly: https://github.com/luna/luna-manager/issues/127
-
-But it seems like we need some more hands to make it work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/63895
+Lets just get rid of the `pkgs` argument altogether. To make sure we're not making more mistakes like this. Because I assume the `./examples` stuff doesn't work either with cross compilation now; does it?
