@@ -1,44 +1,19 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fractal: fix build with gstreamer 1.16.0
-Date: Fri, 28 Jun 2019 21:44:18 +0000
-Message-ID: <63906.patch.50b70f8797d0@nixpkgs.nixlore.dev>
-In-Reply-To: <63906@nixpkgs.nixlore.dev>
-References: <63906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.12 base: Add patch to fix QTBUG-73459
+Date: Fri, 28 Jun 2019 21:47:33 +0000
+Message-ID: <63775.c506886891@nixpkgs.nixlore.dev>
+In-Reply-To: <63775@nixpkgs.nixlore.dev>
+References: <63775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63906/commits/50b70f8797d091eef50b860c213b8316124ed82f
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63775#issuecomment-506886891
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/fractal/default.nix  | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> I don't know yet the exact policies of NixOS backporting and I don't know, whether Qt 5.12.4 would get backported onto 19.03. But nevertheless after reading through the threads regarding the update of Qt 5.12, I guess it won't happen because of the required labor.
 
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-index 69580245fa94..bb8b721a8ac0 100644
---- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitLab, meson, ninja, gettext, cargo, rustc, python3, rustPlatform, pkgconfig, gtksourceview
--, hicolor-icon-theme, glib, libhandy, gtk3, libsecret, dbus, openssl, sqlite, gst_all_1, wrapGAppsHook }:
-+, hicolor-icon-theme, glib, libhandy, gtk3, libsecret, dbus, openssl, sqlite, gst_all_1, wrapGAppsHook, fetchpatch }:
- 
- rustPlatform.buildRustPackage rec {
-   version = "4.0.0";
-@@ -21,6 +21,14 @@ rustPlatform.buildRustPackage rec {
-     gtksourceview hicolor-icon-theme libsecret
-   ];
- 
-+  patches = [
-+    # Fixes build with >= gstreamer 1.15.1
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/fractal/commit/e78f36c25c095ea09c9c421187593706ad7c4065.patch";
-+      sha256 = "1qv7ayhkhgrrldag2lzs9ql17nbc1d72j375ljhhf6cms89r19ir";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs scripts/meson_post_install.py
-   '';
+I expect Qt 5.12.4 to be backported into NixOS 19.03, but I don't know when it will be in `master` so that it *can* be backported. So, I would support including this patch.
+
+The workflow for this kind of change is: This change should go into `staging` (instead of `release-19.03`). Once it is merged, it should be backported to `release-19.03` in a separate pull request using `git cherry-pick -x`. The changes to `staging` will eventually make it into `master` (it's also needed there for now). The rationale for this is that we would prefer that the release branch not diverge from `master`: the `master` branch has changes not in the release branch, but not vice versa.
