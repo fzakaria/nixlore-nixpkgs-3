@@ -1,40 +1,43 @@
 From: "Scott Olson" <scott@solson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] syncplay: 1.6.4 -> 1.6.4a
-Date: Fri, 28 Jun 2019 06:29:45 +0000
-Message-ID: <63882.patch.2e677bde28fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] syncplay: apply wrapQtAppsHook fix
+Date: Fri, 28 Jun 2019 06:29:46 +0000
+Message-ID: <63882.patch.487759d1b001@nixpkgs.nixlore.dev>
 In-Reply-To: <63882@nixpkgs.nixlore.dev>
 References: <63882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882/commits/2e677bde28feb81255c4c953d2fb0c2ae51a45e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882/commits/487759d1b001a0cd68e2e98c8c2ae89883f1dcf7
 X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/syncplay/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-index 0e31893e9a4b..ce17db933709 100644
+index ce17db933709..920a1c97539e 100644
 --- a/pkgs/applications/networking/syncplay/default.nix
 +++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -2,7 +2,7 @@
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildPythonApplication, pyside2, shiboken2, twisted, certifi }:
++{ lib, fetchFromGitHub, buildPythonApplication, pyside2, shiboken2, twisted, certifi, qt5 }:
  
  buildPythonApplication rec {
    pname = "syncplay";
--  version = "1.6.4";
-+  version = "1.6.4a";
- 
-   format = "other";
- 
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
-     owner = "Syncplay";
-     repo = "syncplay";
-     rev = "v${version}";
--    sha256 = "0afh2a0l1c3hwgj5q6wy0v5iimg8qcjam3pw7b8mf63lasx6iqk4";
-+    sha256 = "0zz4a3vzfg808z1qkqz31z4818wzpfa2lika7wl0jgpmw4zi85ix";
+@@ -14,9 +14,14 @@ buildPythonApplication rec {
    };
  
    propagatedBuildInputs = [ pyside2 shiboken2 twisted certifi ] ++ twisted.extras.tls;
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+ 
+   makeFlags = [ "DESTDIR=" "PREFIX=$(out)" ];
+ 
++  postFixup = ''
++    wrapQtApp $out/bin/syncplay
++  '';
++
+   meta = with lib; {
+     homepage = https://syncplay.pl/;
+     description = "Free software that synchronises media players";
