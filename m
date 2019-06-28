@@ -1,19 +1,39 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.12 base: Add patch to fix QTBUG-73459
-Date: Fri, 28 Jun 2019 21:47:33 +0000
-Message-ID: <63775.c506886891@nixpkgs.nixlore.dev>
-In-Reply-To: <63775@nixpkgs.nixlore.dev>
-References: <63775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vivaldi: widevine-support, fixed ffmpeg-support
+Date: Fri, 28 Jun 2019 22:02:10 +0000
+Message-ID: <63907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63775#issuecomment-506886891
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63907
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know yet the exact policies of NixOS backporting and I don't know, whether Qt 5.12.4 would get backported onto 19.03. But nevertheless after reading through the threads regarding the update of Qt 5.12, I guess it won't happen because of the required labor.
+###### Motivation for this change
+I wanted widevine-support in vivaldi to enable streaming drm-content (eg. netflix)
 
-I expect Qt 5.12.4 to be backported into NixOS 19.03, but I don't know when it will be in `master` so that it *can* be backported. So, I would support including this patch.
+###### Things done
+- updated vivaldi-ffmpeg-codecs
+- fixed how ffmpeg-codecs is installed (the way vivaldi detects it has changed)
+- packages widevine-cdm from google
+- extended vivaldi to allow installing with widevine support
 
-The workflow for this kind of change is: This change should go into `staging` (instead of `release-19.03`). Once it is merged, it should be backported to `release-19.03` in a separate pull request using `git cherry-pick -x`. The changes to `staging` will eventually make it into `master` (it's also needed there for now). The rationale for this is that we would prefer that the release branch not diverge from `master`: the `master` branch has changes not in the release branch, but not vice versa.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63907
+base-commit: 8f6c65fa045a492fb5927ddf7c41c3d815075eba
