@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zoneminder: Fix package and service build
-Date: Fri, 28 Jun 2019 08:35:06 +0000
-Message-ID: <63824.c506652762@nixpkgs.nixlore.dev>
-In-Reply-To: <63824@nixpkgs.nixlore.dev>
-References: <63824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.12.3 -> 1.13.0
+Date: Fri, 28 Jun 2019 08:36:08 +0000
+Message-ID: <63830.merged.1561710968@nixpkgs.nixlore.dev>
+In-Reply-To: <63830@nixpkgs.nixlore.dev>
+References: <63830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63824#issuecomment-506652762
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63830
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work tracking this down!
+Merged into master as cb9840f4855970701591545a7b858582944660d9.
