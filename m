@@ -1,15 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
-Date: Fri, 28 Jun 2019 09:25:49 +0000
-Message-ID: <63889.c506668439@nixpkgs.nixlore.dev>
-In-Reply-To: <63889@nixpkgs.nixlore.dev>
-References: <63889@nixpkgs.nixlore.dev>
+Subject: Re: Broken PostgreSQL with plugins
+Date: Fri, 28 Jun 2019 09:34:48 +0000
+Message-ID: <63805.c506671241@nixpkgs.nixlore.dev>
+In-Reply-To: <63805@nixpkgs.nixlore.dev>
+References: <63805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889#issuecomment-506668439
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63805#issuecomment-506671241
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this count as a bug-fix and land into 19.03, or fall under 19.09?
+I guess this changes are required for all extensions.
