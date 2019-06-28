@@ -1,31 +1,36 @@
-From: "Erik Nygren" <dev@erik.work>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivial-builders: Fix writeShellScript example
-Date: Fri, 28 Jun 2019 08:17:10 +0000
-Message-ID: <63888.patch.82f3530ee431@nixpkgs.nixlore.dev>
-In-Reply-To: <63888@nixpkgs.nixlore.dev>
-References: <63888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
+Date: Fri, 28 Jun 2019 08:26:09 +0000
+Message-ID: <63889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63888/commits/82f3530ee4313f9230f44ec5ff01f8f25bc1631a
-X-GitHub-Login: Kirens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index b66c1d9e4d15..5706a98f6008 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -143,7 +143,7 @@ rec {
-    * Automatically includes interpreter above the contents passed.
-    *
-    * Example:
--   * # Writes my-file to /nix/store/<store path>/my-file and makes executable.
-+   * # Writes my-file to /nix/store/<store path> and makes executable.
-    * writeShellScript "my-file"
-    *   ''
-    *   Contents of File
+There seems to be something funky going on with QtMultimedia, so we use libvlc instead for the playback which fixes #50726
+
+Cc: @silverhook
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63889
+base-commit: 2852f4a6aa3450e8d351200ac7d4d1999a866d53
