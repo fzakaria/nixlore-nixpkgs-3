@@ -1,27 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
-Date: Fri, 28 Jun 2019 21:00:46 +0000
-Message-ID: <63871.rc298746438@nixpkgs.nixlore.dev>
-In-Reply-To: <63871.rc298723038@nixpkgs.nixlore.dev>
-References: <63871@nixpkgs.nixlore.dev> <63871.rc298723038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.baselines: 0.1.5 -> 0.1.6
+Date: Fri, 28 Jun 2019 21:23:38 +0000
+Message-ID: <63903.merged.1561757018@nixpkgs.nixlore.dev>
+In-Reply-To: <63903@nixpkgs.nixlore.dev>
+References: <63903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#discussion_r298746438
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63903
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -42,4 +44,24 @@
-> [...]
-> +  filterMapDir = filter: f: path:
-> +    #Sets are lexically sorted by key
-> +    let files = builtins.readDir path;
-> +        matches = lib.filterAttrs filter files;
-> +    in
-> +      builtins.mapAttrs (n: v: f (path + ("/" + n)) v) matches;
-> +
-> +  # mapDirFiles :  f : ( name : String -> type : String -> a )
-
-Fixed.
+Merged into master as d973aa931ee63be9635c7c4bd40ca5bf3ad55817.
