@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromiumDev: doesn't build (part 2)
-Date: Fri, 28 Jun 2019 08:42:18 +0000
-Message-ID: <63836.c506654989@nixpkgs.nixlore.dev>
-In-Reply-To: <63836@nixpkgs.nixlore.dev>
-References: <63836@nixpkgs.nixlore.dev>
+Subject: Re: Package `guardian-agent`
+Date: Fri, 28 Jun 2019 08:46:34 +0000
+Message-ID: <63834.c506656312@nixpkgs.nixlore.dev>
+In-Reply-To: <63834@nixpkgs.nixlore.dev>
+References: <63834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63836#issuecomment-506654989
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63834#issuecomment-506656312
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @volth or @ivan maybe? based on previous commits/discussions and/or https://github.com/NixOS/nixpkgs/commit/8c78ae27f6e22fed147c683fbfc65835b3243986
+This project looks abandoned, it has been released as as beta in 2017.
