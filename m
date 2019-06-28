@@ -1,35 +1,30 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "georgyo" <georgyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/opengl: Don't set XDG_DATA_DIRS.
-Date: Fri, 28 Jun 2019 12:42:54 +0000
-Message-ID: <63894.patch.c07fb9cebdf0@nixpkgs.nixlore.dev>
-In-Reply-To: <63894@nixpkgs.nixlore.dev>
-References: <63894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NTPSec
+Date: Fri, 28 Jun 2019 13:06:33 +0000
+Message-ID: <63821.rc298585958@nixpkgs.nixlore.dev>
+In-Reply-To: <63821.rc298174568@nixpkgs.nixlore.dev>
+References: <63821@nixpkgs.nixlore.dev> <63821.rc298174568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63894/commits/c07fb9cebdf0efc2d3d85f68801b72f45df25d49
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#discussion_r298585958
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in #19936 so that vulkan-loader finds the ICD config files. It is
-not needed any more after #62869 where it was ensured that the loader looks in
-/run/opengl-driver(-32)/share.
----
- nixos/modules/hardware/opengl.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -515,7 +515,7 @@
+>        sddm = 175;
+>        tss = 176;
+>        #memcached = 177; # unused, removed 2018-01-03
+> -      #ntp = 179; # unused
+> +      ntp = 179;
 
-diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
-index 2defab51bc3a..fcd995f5f424 100644
---- a/nixos/modules/hardware/opengl.nix
-+++ b/nixos/modules/hardware/opengl.nix
-@@ -148,9 +148,6 @@ in
-     environment.sessionVariables.LD_LIBRARY_PATH =
-       [ "/run/opengl-driver/lib" ] ++ optional cfg.driSupport32Bit "/run/opengl-driver-32/lib";
- 
--    environment.variables.XDG_DATA_DIRS =
--      [ "/run/opengl-driver/share" ] ++ optional cfg.driSupport32Bit "/run/opengl-driver-32/share";
--
-     hardware.opengl.package = mkDefault (makePackage pkgs);
-     hardware.opengl.package32 = mkDefault (makePackage pkgs.pkgsi686Linux);
- 
+You are right about current usage... I am really getting burned by the letter `s` this MR. I did the grep for `DynamicUsers`. However my other points stand.
+
+These files are not temporary, for ntpd this is namely the drift file is used.
+>The drift file is used to store the frequency offset between the system clock running at its nominal frequency and the frequency required to remain in synchronization with UTC. If present, the value contained in the drift file is read at system start and used to correct the clock source. Use of the drift file reduces the time required to achieve a stable and accurate time. The value is calculated, and the drift file replaced, once per hour by ntpd. The drift file is replaced, rather than just updated, and for this reason the drift file must be in a directory for which ntpd has write permissions. 
+
+For ntpsec there are can be several stats files that are meant to be read by other programs.
+
+But beyond that, this is a large change to an existing core NTP module. If we want to go down the route to moving to DynamicUser then it should be in it's own CR, not complicate this one.
