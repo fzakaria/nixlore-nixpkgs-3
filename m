@@ -1,35 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] phpfpm: do not run anything as root
-Date: Fri, 28 Jun 2019 10:39:47 +0000
-Message-ID: <63156.c506689405@nixpkgs.nixlore.dev>
-In-Reply-To: <63156@nixpkgs.nixlore.dev>
-References: <63156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: 1.34.2 -> 1.35.0
+Date: Fri, 28 Jun 2019 18:58:24 +0000
+Message-ID: <63099.rc298713384@nixpkgs.nixlore.dev>
+In-Reply-To: <63099.patch.ca410e492a4e@nixpkgs.nixlore.dev>
+References: <63099@nixpkgs.nixlore.dev> <63099.patch.ca410e492a4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63156#issuecomment-506689405
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63099#discussion_r298713384
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, I don't recall why the socket location was changed from `/run/phpfpm/` to `/run/phpfpm-${name}`. This is a breaking change and I can't seem to remember the justification for it at the moment. Something to do with permissions?
+> diff --git a/pkgs/development/compilers/rust/binaryBuild.nix b/pkgs/development/compilers/rust/binaryBuild.nix
+> @@ -85,7 +75,8 @@ rec {
+>        license = [ licenses.mit licenses.asl20 ];
+>      };
+>  
+> -    buildInputs = [ makeWrapper bash ] ++ stdenv.lib.optional stdenv.isDarwin Security;
+> +    buildInputs = [ makeWrapper bash ]
 
-To prevent the user "user1" View the contents of the folder / run / phpfpm-example-php73.
-Example:
-```
-sudo ls -lah /run | grep phpfpm
-drwxr-x---  2 user1   user1    60 июн 27 22:05 phpfpm-example-php72
-drwxr-x---  2 user2   user2    60 июн 27 22:05 phpfpm-example-php73
-
-sudo ls -lah /run/phpfpm-example-php72
-
-drwxr-x---  2 user1   user1    60 июн 27 22:05 .
-drwxr-xr-x 22 root    root    620 июн 28 13:28 ..
-srw-------  1 user1   user1     0 июн 27 22:05 php72.sock.sock
-
-sudo ls -lah /run/phpfpm-example-php73
-
-drwxr-x---  2 user2   user2    60 июн 27 22:05 .
-drwxr-xr-x 22 root    root    620 июн 28 13:28 ..
-srw-------  1 user2   user2     0 июн 27 22:05 php73.sock.sock
-```
+@Mic92 do you remember why you added bash here?
