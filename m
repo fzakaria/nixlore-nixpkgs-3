@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pkgs.dm-sonnet: 1.30 -> 1.33
-Date: Fri, 28 Jun 2019 20:43:33 +0000
-Message-ID: <63809.c506870923@nixpkgs.nixlore.dev>
-In-Reply-To: <63809@nixpkgs.nixlore.dev>
-References: <63809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
+Date: Fri, 28 Jun 2019 20:52:42 +0000
+Message-ID: <63871.rc298744401@nixpkgs.nixlore.dev>
+In-Reply-To: <63871.rc298723038@nixpkgs.nixlore.dev>
+References: <63871@nixpkgs.nixlore.dev> <63871.rc298723038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63809#issuecomment-506870923
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#discussion_r298744401
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit do you have any package you want to test the buildBazelPackage normalization changes on? I'm not entirely sure what the normalization is intended to do and wasn't able to find any examples.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -42,4 +44,24 @@
+> [...]
+> +  filterMapDir = filter: f: path:
+> +    #Sets are lexically sorted by key
+> +    let files = builtins.readDir path;
+> +        matches = lib.filterAttrs filter files;
+> +    in
+> +      builtins.mapAttrs (n: v: f (path + ("/" + n)) v) matches;
+> +
+> +  # mapDirFiles :  f : ( name : String -> type : String -> a )
+
+No, it's not correct.
