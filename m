@@ -1,31 +1,34 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update `gomuks` to a newer revision
-Date: Fri, 28 Jun 2019 06:39:09 +0000
-Message-ID: <63884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-tools: 2019.2 -> 2019.2.1
+Date: Fri, 28 Jun 2019 06:56:51 +0000
+Message-ID: <63885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63884
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63885
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Looks like the current `gomuks` is 9+ months old.
+###### Motivation for this change
+Changelog: https://github.com/dominikh/go-tools/releases/tag/2019.2.1
 
-I took a crack at just updating the rev and sha256, but it looks like it might need a bit more attention (maybe just switching the derivation over to using the Go module functionality?).
+###### Things done
 
-Leaving this mostly as a reminder to come back and look at this again soon.
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63884
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63885
+base-commit: 02d750348ad7bae0dc1cc42469c1066c4fa1ba6c
