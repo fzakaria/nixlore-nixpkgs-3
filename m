@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS: regular problems again (unknown/captive APs)
-Date: Fri, 28 Jun 2019 16:09:59 +0000
-Message-ID: <63754.c506789791@nixpkgs.nixlore.dev>
-In-Reply-To: <63754@nixpkgs.nixlore.dev>
-References: <63754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
+Date: Fri, 28 Jun 2019 16:12:20 +0000
+Message-ID: <63899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-506789791
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, Firefox gets stuck for me sometimes.  I haven't tried much to debug that.  (I don't think it's related to the original post, though.  I don't use resolved.)
+###### Motivation for this change
+KdeConnect requires to open TCP and UDP ports to work properly
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63899
+base-commit: f00d022ebff7eee9115c433d9fc8f9f2ef588fb0
