@@ -1,43 +1,34 @@
-From: "Scott Olson" <scott@solson.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] syncplay: apply wrapQtAppsHook fix
-Date: Fri, 28 Jun 2019 06:29:46 +0000
-Message-ID: <63882.patch.487759d1b001@nixpkgs.nixlore.dev>
-In-Reply-To: <63882@nixpkgs.nixlore.dev>
-References: <63882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-12_x: 12.4.0 -> 12.5.0
+Date: Fri, 28 Jun 2019 06:34:45 +0000
+Message-ID: <63883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882/commits/487759d1b001a0cd68e2e98c8c2ae89883f1dcf7
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63883
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncplay/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Changelog: https://github.com/nodejs/node/releases/tag/v12.5.0
 
-diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-index ce17db933709..920a1c97539e 100644
---- a/pkgs/applications/networking/syncplay/default.nix
-+++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildPythonApplication, pyside2, shiboken2, twisted, certifi }:
-+{ lib, fetchFromGitHub, buildPythonApplication, pyside2, shiboken2, twisted, certifi, qt5 }:
- 
- buildPythonApplication rec {
-   pname = "syncplay";
-@@ -14,9 +14,14 @@ buildPythonApplication rec {
-   };
- 
-   propagatedBuildInputs = [ pyside2 shiboken2 twisted certifi ] ++ twisted.extras.tls;
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
- 
-   makeFlags = [ "DESTDIR=" "PREFIX=$(out)" ];
- 
-+  postFixup = ''
-+    wrapQtApp $out/bin/syncplay
-+  '';
-+
-   meta = with lib; {
-     homepage = https://syncplay.pl/;
-     description = "Free software that synchronises media players";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63883
+base-commit: 02d750348ad7bae0dc1cc42469c1066c4fa1ba6c
