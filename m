@@ -1,12 +1,12 @@
 From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
-Date: Fri, 28 Jun 2019 16:38:18 +0000
-Message-ID: <63871.rc298667451@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2019 16:41:56 +0000
+Message-ID: <63871.rc298668578@nixpkgs.nixlore.dev>
 In-Reply-To: <63871.rc298646505@nixpkgs.nixlore.dev>
 References: <63871@nixpkgs.nixlore.dev> <63871.rc298646505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#discussion_r298667451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#discussion_r298668578
 X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  mapDir = filter: f: path:
 
-I think I saw something rather involved for recursing and filtering a directory tree (probably doing something else too) somewhere, I should probably look at that, if anyone remembers what it was.
+Maybe it *was* just `locateDominatingFile` from this same file. I suppose it would make sense to factor out the `mapDir` equivalent component. I didn't even notice the similarities when I was making the PR.
+
+Edit: I would probably want to make a separate PR for that.
