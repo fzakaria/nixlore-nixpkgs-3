@@ -1,17 +1,27 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
-Date: Fri, 28 Jun 2019 05:54:53 +0000
-Message-ID: <63049.c506611214@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2019 06:07:05 +0000
+Message-ID: <63049.rc298463401@nixpkgs.nixlore.dev>
 In-Reply-To: <63049@nixpkgs.nixlore.dev>
 References: <63049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-506611214
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#discussion_r298463401
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Rizary @Renha it would be rad to have you help out. Are you able to take on:
+> diff --git a/nixos/modules/virtualisation/wsl-config.nix b/nixos/modules/virtualisation/wsl-config.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      gitAndTools.gitFull
+> +      htop
+> +      iotop
+> +      sudo
+> +      tmux
+> +      vim_configurable
+> +      wget
+> +      zip
 
-> Create expression that generates an installation of nixos (without systemd, without grub, containermode?) that produces a install.tar.gz and/or investigate https://github.com/arkane-systems/genie
+This list seems rather opinionated. Should the default packages installed in NixOS not already enough?
