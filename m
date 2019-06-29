@@ -1,29 +1,41 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] plemora: init at 1.0.0
-Date: Sat, 29 Jun 2019 19:46:35 +0000
-Message-ID: <63930.c506982540@nixpkgs.nixlore.dev>
-In-Reply-To: <63930@nixpkgs.nixlore.dev>
-References: <63930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phpfpm: revert #63156
+Date: Sat, 29 Jun 2019 20:19:03 +0000
+Message-ID: <63931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63930#issuecomment-506982540
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63931
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any help is highly appreciated!
+###### Motivation for this change
+#63156 introduced incompatible+breaking changes and is causing more issues than anticipated. The module is currently in a state which is hard to understand, has required at least one fix so far (#63867) due to #63156, has unused function arguments, and generally has caused some breakage.
 
-```
-building
-warning: the VM is running with native name encoding of latin1 which may cause Elixir to malfunction as it expects utf8. Please ensure your locale is set to UTF-8 (which can be verified by running "locale" in your shell)
-fatal: not a git repository (or any parent up to mount point /)
-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
-** (MatchError) no match of right hand side value: {"", 128}
-    mix.exs:191: Pleroma.Mixfile.version/1
-    mix.exs:7: Pleroma.Mixfile.project/0
-    (mix) lib/mix/project.ex:685: Mix.Project.get_project_config/1
-    (mix) lib/mix/project.ex:110: Mix.Project.push/3
-    (stdlib) lists.erl:1263: :lists.foldl/3
-builder for '/nix/store/jaws4pqbnkibd4r6dbazizhdiyjwfr1g-plemora-1.0.0.drv' failed with exit code 1 
-```
+#63156 is a good change to make, but I think more work needs to be done first. I have taken the first steps toward that by cleaning up the module code so it is more understandable/easier to follow, which will hopefully result in less problems next time running phpfpm without root is attempted.
+
+Since the first 2 commits are reverts I suggest looking at this PR commit by commit.
+
+cc @Izorkin as the author of the PR
+cc @dasJ because I used #63842 in this PR
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63931
+base-commit: 6160a4ad692aea28c31c58591a824a17230ffdae
