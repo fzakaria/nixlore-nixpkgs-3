@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: widevine-support, fixed ffmpeg-support
-Date: Sat, 29 Jun 2019 02:39:01 +0000
-Message-ID: <63907.merged.1561775941@nixpkgs.nixlore.dev>
-In-Reply-To: <63907@nixpkgs.nixlore.dev>
-References: <63907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix the compilation of .proto on Darwin
+Date: Sat, 29 Jun 2019 02:55:37 +0000
+Message-ID: <63879.c506920975@nixpkgs.nixlore.dev>
+In-Reply-To: <63879@nixpkgs.nixlore.dev>
+References: <63879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63907
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63879#issuecomment-506920975
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ab2e927a6398822e9888347237b2a178326258e.
+@GrahamcOfBorg build bazel.tests
