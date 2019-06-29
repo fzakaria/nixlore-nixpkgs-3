@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add missing semicolon
-Date: Sat, 29 Jun 2019 15:52:23 +0000
-Message-ID: <63919.merged.1561823543@nixpkgs.nixlore.dev>
-In-Reply-To: <63919@nixpkgs.nixlore.dev>
-References: <63919@nixpkgs.nixlore.dev>
+Subject: Re: pkgsi686Linux.qt5.qtbase fails to build
+Date: Sat, 29 Jun 2019 16:08:48 +0000
+Message-ID: <63829.c506968332@nixpkgs.nixlore.dev>
+In-Reply-To: <63829@nixpkgs.nixlore.dev>
+References: <63829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63919
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63829#issuecomment-506968332
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe6bb17872a3b22ca9ce35b0fafd5acb3bab2e3a.
+I attempted to apply @matthewbauer 's suggestion to only qt packages. The failure is the same. Perhaps a dependency also needs to compile with gcc6? Is there a way to default the i686 packages to gcc6?
