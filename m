@@ -1,27 +1,31 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Sat, 29 Jun 2019 04:19:52 +0000
-Message-ID: <63863.rc298787105@nixpkgs.nixlore.dev>
-In-Reply-To: <63863.rc298294931@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev> <63863.rc298294931@nixpkgs.nixlore.dev>
+Subject: Drop way-cooler?
+Date: Sat, 29 Jun 2019 06:33:29 +0000
+Message-ID: <63914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r298787105
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63914
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/yggdrasil -useconffile /var/lib/yggdrasil/yggdrasil.conf";
-> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +        Restart = "always";
-> +      };
-> +    };
-> +
-> +    networking.firewall.allowedTCPPorts = mkIf (cfg.port != null) [ cfg.port ];
+## Issue description
 
-Just as a convenience to keep everything related to yggdrasil configuration together, in the presumably more common case when special firewall rules are not needed.
+Could we drop way-cooler package? I've tested it and it doesn't look like a finished product at this moment. Any users that will be against that? I'm for to re-add it once they make a new release.
+
+Currently way-cooler is in a mass rewrite state. New version will use wlroots library instead of deprecated wlc, but what's more it will not be compatible with old version (in behaviour and Lua libraries). See https://github.com/way-cooler/way-cooler#development
+
+cc @primeos @yrashk @miltador 
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63914
