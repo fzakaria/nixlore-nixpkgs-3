@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ghidra: improvements
-Date: Fri, 28 Jun 2019 22:50:05 +0000
-Message-ID: <58453.closed.1561762205@nixpkgs.nixlore.dev>
-In-Reply-To: <58453@nixpkgs.nixlore.dev>
-References: <58453@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 64: qemu-3.0.0: 2 advisories
+Date: Sat, 29 Jun 2019 01:18:13 +0000
+Message-ID: <58272.c506915344@nixpkgs.nixlore.dev>
+In-Reply-To: <58272@nixpkgs.nixlore.dev>
+References: <58272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58453
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58272#issuecomment-506915344
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as 18.09 is no longer supported.
