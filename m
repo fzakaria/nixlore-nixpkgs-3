@@ -1,19 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS Catalina 10.15 Beta
-Date: Sat, 29 Jun 2019 13:02:21 +0000
-Message-ID: <63918.c506955354@nixpkgs.nixlore.dev>
-In-Reply-To: <63918@nixpkgs.nixlore.dev>
-References: <63918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 5.3.0 -> 5.4.0 + patches for CVE-2019-10161, CVE-2019-10166, CVE-2019-10167 and CVE-2019-10168
+Date: Sat, 29 Jun 2019 13:22:48 +0000
+Message-ID: <63921.c506956652@nixpkgs.nixlore.dev>
+In-Reply-To: <63921@nixpkgs.nixlore.dev>
+References: <63921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63918#issuecomment-506955354
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63921#issuecomment-506956652
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, for future reference, the steps to recover after an upgrade are:
-
-1. `mv "/Users/Shared/Relocated Items/Security/nix" /opt/`
-2. `sudo mount -o rw /` (this throws errors but works)
-3. `ln -s /opt/nix /nix`
+https://bugzilla.redhat.com/show_bug.cgi?id=1725317 darwin error report
