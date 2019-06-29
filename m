@@ -1,76 +1,24 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-you-should-use: init at 1.1.0
-Date: Sat, 29 Jun 2019 10:17:06 +0000
-Message-ID: <63920.patch.02e8a36df1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <63920@nixpkgs.nixlore.dev>
-References: <63920@nixpkgs.nixlore.dev>
+Subject: Re: macOS Catalina 10.15 Beta
+Date: Sat, 29 Jun 2019 10:18:30 +0000
+Message-ID: <63918.c506946265@nixpkgs.nixlore.dev>
+In-Reply-To: <63918@nixpkgs.nixlore.dev>
+References: <63918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63920/commits/02e8a36df1c33253822a945ab6290960edf7d082
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63918#issuecomment-506946265
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple zsh plugin that reminds you to use existing aliases. With
-`oh-my-zsh` it can be installed like this:
+So the `/Users/Shared/Relocated Items` directory seems to contain files that the installer wasn’t sure what to do with. For me it has two directories: `Quarantine.lpdf` and `Security`. The first one appears to be a “localised pdf” bundle, and it contains PDFs in multiple languages with the following text:
 
-```
-{
-  programs.zsh.ohMyZsh = {
-    customPkgs = [ pkgs.zsh-you-should-use ];
-    plugins = [ "you-should-use" ];
-  };
-}
-```
----
- .../shells/zsh/zsh-you-should-use/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/shells/zsh/zsh-you-should-use/default.nix
+> During your last Upgrade or Migration, some content could not be automatically moved into its expected location. When possible, we've preserved those documents in this folder.
+>
+> The following conditions occurred:
+During the most recent Migration, we had some difficulty transferring certain files. Below is the list of files which encountered problems. Please review this list to see if any of these paths or documents are important to you, and if so, consider transferring them with AirDrop or a USB Stick.
+>
+> * Some files from "/private/var/empty" could not be transferred
 
-diff --git a/pkgs/shells/zsh/zsh-you-should-use/default.nix b/pkgs/shells/zsh/zsh-you-should-use/default.nix
-new file mode 100644
-index 000000000000..c44483d3744f
---- /dev/null
-+++ b/pkgs/shells/zsh/zsh-you-should-use/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "zsh-you-should-use";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "MichaelAquilina";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0fig5ralagi5jajk7gdm52jvwql17qk9cd6j98qsndvckb26a753";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    install -D you-should-use.plugin.zsh $out/share/zsh/plugins/you-should-use/you-should-use.plugin.zsh
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/MichaelAquilina/zsh-you-should-use;
-+    license = licenses.gpl3;
-+    description = "ZSH plugin that reminds you to use existing aliases for commands you just typed";
-+    maintainers = with maintainers; [ ma27 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54f2cab11d48..379a30e66ea4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6987,6 +6987,8 @@ in
- 
-   zsh-command-time = callPackage ../shells/zsh/zsh-command-time { };
- 
-+  zsh-you-should-use = callPackage ../shells/zsh/zsh-you-should-use { };
-+
-   zssh = callPackage ../tools/networking/zssh { };
- 
-   zstd = callPackage ../tools/compression/zstd { };
+The `Security` directory has the entire `/nix` in it, together with a couple of other files from `/usr` and `/System`.
