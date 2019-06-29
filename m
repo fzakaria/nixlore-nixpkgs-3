@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Sat, 29 Jun 2019 17:00:36 +0000
-Message-ID: <63925.merged.1561827636@nixpkgs.nixlore.dev>
-In-Reply-To: <63925@nixpkgs.nixlore.dev>
-References: <63925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix the compilation of .proto on Darwin
+Date: Sat, 29 Jun 2019 17:04:17 +0000
+Message-ID: <63879.c506972298@nixpkgs.nixlore.dev>
+In-Reply-To: <63879@nixpkgs.nixlore.dev>
+References: <63879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63925
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63879#issuecomment-506972298
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95165e03f0e9ddce9d56ba6a2090d70df4eaa75a.
+@GrahamcOfBorg build bazel.tests
