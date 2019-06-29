@@ -1,45 +1,40 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Mesa Darwin support
-Date: Sat, 29 Jun 2019 03:51:09 +0000
-Message-ID: <63912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mesa: 18.3.4 -> 19.1.1
+Date: Sat, 29 Jun 2019 03:51:10 +0000
+Message-ID: <63912.patch.08a456c55a1c@nixpkgs.nixlore.dev>
+In-Reply-To: <63912@nixpkgs.nixlore.dev>
+References: <63912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63912/commits/08a456c55a1cf76664c6cdc10a04e0928c7cc0e8
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes Mesa on Darwin and simplifies some flags. Should go to staging
-
-This fixes the darwin build, while also using Meson’s auto features as
-much as possible. As a result, we avoid using having to specify
-default drivers and instead delegate that to Mesa’s build system.
-Removed other flags that were specified to the default in Mesa.
-
-The -fno-common is needed to address undefined symbol _lp_dummy_tile
-in the build.
-
-@eadwu
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63912
-base-commit: 1ab2e927a6398822e9888347237b2a178326258e
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index a35bdb5764bb..27b9b3a4c4d6 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -64,7 +64,7 @@ let
+ in
+ 
+ let
+-  version = "18.3.4";
++  version = "19.1.1";
+   branch  = head (splitString "." version);
+ in
+ 
+@@ -78,7 +78,7 @@ let self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "01xv03ah4l5lcfx015n3fg1620dh4nbbv6gmhh6zhdsx6sj4sc9j";
++    sha256 = "10amy5sdmpjbskr3xazgk0jyli8xpgi0y1nsmjr76hx8nhb4n4bj";
+   };
+ 
+   prePatch = "patchShebangs .";
