@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslog-ng: 3.21.1 -> 3.22.1
-Date: Sat, 29 Jun 2019 14:47:21 +0000
-Message-ID: <63902.merged.1561819641@nixpkgs.nixlore.dev>
-In-Reply-To: <63902@nixpkgs.nixlore.dev>
-References: <63902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc: 1.7.3 -> 1.7.4
+Date: Sat, 29 Jun 2019 14:47:55 +0000
+Message-ID: <63901.merged.1561819675@nixpkgs.nixlore.dev>
+In-Reply-To: <63901@nixpkgs.nixlore.dev>
+References: <63901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63901
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72508487c9e1e6ae15c55e19f2e5760f8fb14bb6.
+Merged into master as 138c2cb7b164cc1e55e08b850ce10d6c5f57acdd.
