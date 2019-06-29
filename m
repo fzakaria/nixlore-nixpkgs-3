@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm_7,8: disable libpfm on aarch64
-Date: Sat, 29 Jun 2019 18:55:52 +0000
-Message-ID: <63928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm_7,8: disable libpfm on aarch64
+Date: Sat, 29 Jun 2019 18:55:53 +0000
+Message-ID: <63928.patch.7d62e4b02483@nixpkgs.nixlore.dev>
+In-Reply-To: <63928@nixpkgs.nixlore.dev>
+References: <63928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63928/commits/7d62e4b024835f631c07acf1ae08e2184dfb4862
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -109,25 +111,38 @@ Failing Tests (1):
         make[1]: Leaving directory '/build/llvm/build'
         make: *** [Makefile:251: check-all] Error 2
         builder for '/nix/store/4kq72x6ahrigryr6yjjj7c7ayqy8z2sl-llvm-7.0.1.drv' failed with exit code 2
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/7/llvm.nix | 4 +++-
+ pkgs/development/compilers/llvm/8/llvm.nix | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63928
-base-commit: c49b7f64d15dfd6f68e7bd1dd1f1f862f8840ff8
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index d3d9a4c506de..dc10de26ba10 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -15,7 +15,9 @@
+ , debugVersion ? false
+ , enableManpages ? false
+ , enableSharedLibraries ? true
+-, enablePFM ? !stdenv.isDarwin
++, enablePFM ? !(stdenv.isDarwin
++  || stdenv.isAarch64 # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
++  )
+ , enablePolly ? false
+ }:
+ 
+diff --git a/pkgs/development/compilers/llvm/8/llvm.nix b/pkgs/development/compilers/llvm/8/llvm.nix
+index 4ff6cc995a02..18013a9cfad5 100644
+--- a/pkgs/development/compilers/llvm/8/llvm.nix
++++ b/pkgs/development/compilers/llvm/8/llvm.nix
+@@ -14,7 +14,9 @@
+ , debugVersion ? false
+ , enableManpages ? false
+ , enableSharedLibraries ? true
+-, enablePFM ? !stdenv.isDarwin
++, enablePFM ? !(stdenv.isDarwin
++  || stdenv.isAarch64 # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
++)
+ , enablePolly ? false
+ }:
+ 
