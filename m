@@ -1,42 +1,66 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clojure: 1.10.0.442 -> 1.10.1.462
-Date: Sun, 30 Jun 2019 09:09:43 +0000
-Message-ID: <63942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: 1.10.0.442 -> 1.10.1.462
+Date: Sun, 30 Jun 2019 09:09:44 +0000
+Message-ID: <63942.patch.bdf9dc59ff07@nixpkgs.nixlore.dev>
+In-Reply-To: <63942@nixpkgs.nixlore.dev>
+References: <63942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63942/commits/bdf9dc59ff0724cd9a0418e579c25524d47b9394
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Updates jdk dependency from 8 to 11. Clojure 1.10.0 added support for
 jdk11, and was released with a new develper tool: REBL
 (https://github.com/cognitect-labs/REBL-distro). REBL depends on javafx,
 currently only supported on Nix by jdk11 (see #63574)
-
-I also added myself as maintainer and removed @the-kenny, I have the impression he is not interested anymore in maintaining this package.
-@the-kenny can you let me know if that's ok with you? If my assumption was wrong, I'll update the PR to add you back as maintainer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/clojure/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63942
-base-commit: 6cc7e33ac8ac7b255bd621e8fbfb29c1fd49966e
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index 4fe1e1820954..8df64de3acb6 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchurl, jdk, rlwrap, makeWrapper }:
++{ stdenv, fetchurl, jdk11, rlwrap, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "clojure-${version}";
+-  version = "1.10.0.442";
++  pname = "clojure";
++  version = "1.10.1.462";
+ 
+   src = fetchurl {
+     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+-    sha256 = "147pkid3pvw60gq8vansid3x6wwfy9pqdbla3wfd5qaxqbcrhclw";
++    sha256 = "0mi7fzqvkg2ihigxkkamc742m1iba0yzy8ivciavzmpcnw128sc6";
+   };
+ 
+   buildInputs = [ makeWrapper ];
+@@ -14,11 +14,11 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "prefix" ];
+ 
+   installPhase = let
+-    binPath = stdenv.lib.makeBinPath [ rlwrap jdk ];
++    binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
+   in ''
+     mkdir -p $prefix/libexec
+     cp clojure-tools-${version}.jar $prefix/libexec
+-    cp {,example-}deps.edn $prefix
++    cp example-deps.edn $prefix
+ 
+     substituteInPlace clojure --replace PREFIX $prefix
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+       offers a software transactional memory system and reactive Agent
+       system that ensure clean, correct, multithreaded designs.
+     '';
+-    maintainers = with maintainers; [ the-kenny ];
++    maintainers = with maintainers; [ jlesquembre ];
+     platforms = platforms.unix;
+   };
+ }
