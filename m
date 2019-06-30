@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslsplit: init at 0.5.5
-Date: Sun, 30 Jun 2019 10:51:53 +0000
-Message-ID: <63922.rc298828056@nixpkgs.nixlore.dev>
-In-Reply-To: <63922.patch.e7d12a474c84@nixpkgs.nixlore.dev>
-References: <63922@nixpkgs.nixlore.dev> <63922.patch.e7d12a474c84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: 0.8.7 -> 0.9.3
+Date: Sun, 30 Jun 2019 10:52:23 +0000
+Message-ID: <63854.c507026569@nixpkgs.nixlore.dev>
+In-Reply-To: <63854@nixpkgs.nixlore.dev>
+References: <63854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63922#discussion_r298828056
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63854#issuecomment-507026569
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/sslsplit/default.nix b/pkgs/tools/networking/sslsplit/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "sslsplit";
-> +  name = "${pname}-${version}";
-> +  version = "0.5.4";
-> +
-> +  src = fetchFromGitHub {
-> +    "owner" = "droe";
-
-No need to quote the left hand values here.
+Getting NVIDIA to work should be possible. We could add `nvidia_x11` as an optional dependency and do some `patchelf`'ing. However We could also merge as is, and document somewhere that we lack NVIDIA support.
