@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_5_0 not working even through it appears with nix search
-Date: Sun, 30 Jun 2019 22:28:15 +0000
-Message-ID: <63951.closed.1561933695@nixpkgs.nixlore.dev>
-In-Reply-To: <63951@nixpkgs.nixlore.dev>
-References: <63951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg: change default keyserver to non-SKS
+Date: Sun, 30 Jun 2019 22:32:35 +0000
+Message-ID: <63952.c507072819@nixpkgs.nixlore.dev>
+In-Reply-To: <63952@nixpkgs.nixlore.dev>
+References: <63952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63951
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63952#issuecomment-507072819
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks!
