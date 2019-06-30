@@ -1,39 +1,34 @@
 From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] olm: allow building on Darwin
-Date: Sun, 30 Jun 2019 17:19:41 +0000
-Message-ID: <63958.patch.33c5f3cec745@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] weechat-matrix-bridge: mark package as broken as Darwin
+Date: Sun, 30 Jun 2019 17:19:42 +0000
+Message-ID: <63958.patch.01f10d016320@nixpkgs.nixlore.dev>
 In-Reply-To: <63958@nixpkgs.nixlore.dev>
 References: <63958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63958/commits/33c5f3cec7456a07ecfdab1a1fb05919701e1346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63958/commits/01f10d01632092b1dcea8dae643b93cea87a38a1
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+All of the dependencies of this package are now available on Darwin, but
+the package itself still fails to build on that platform.
 ---
- pkgs/development/libraries/olm/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../irc/weechat/scripts/weechat-matrix-bridge/default.nix     | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
-index 4749efb5f006..49daff30e7b5 100644
---- a/pkgs/development/libraries/olm/default.nix
-+++ b/pkgs/development/libraries/olm/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     description = "Implements double cryptographic ratchet and Megolm ratchet";
-     license = stdenv.lib.licenses.asl20;
-     homepage = https://matrix.org/git/olm/about;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = with stdenv.lib.platforms; darwin ++ linux;
-   };
- 
-   src = fetchurl {
-@@ -22,5 +22,7 @@ stdenv.mkDerivation rec {
-   # requires optimisation but memory operations are compiled with -O0
-   hardeningDisable = ["fortify"];
- 
-+  makeFlags = if stdenv.cc.isClang then [ "CC=cc" ] else null;
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
+index 137a32f9364f..233fe418df3a 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
+@@ -42,5 +42,9 @@ stdenv.mkDerivation {
+     maintainers = with maintainers; [ ma27 ];
+     license = licenses.mit; # see https://github.com/torhve/weechat-matrix-protocol-script/blob/0052e7275ae149dc5241226391c9b1889ecc3c6b/matrix.lua#L53
+     platforms = platforms.unix;
 +
-   installFlags = "PREFIX=$(out)";
++    # As of 2019-06-30, all of the dependencies are available on macOS but the
++    # package itself does not build.
++    broken = stdenv.isDarwin;
+   };
  }
