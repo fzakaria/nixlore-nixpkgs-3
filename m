@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/synapse-bt: init
-Date: Sun, 30 Jun 2019 04:26:23 +0000
-Message-ID: <63916.r256057605@nixpkgs.nixlore.dev>
-In-Reply-To: <63916@nixpkgs.nixlore.dev>
-References: <63916@nixpkgs.nixlore.dev>
+Subject: Re: fix haskellPackages.c2hsc tests: Cannot find executable '/usr/bin/gcc'
+Date: Sun, 30 Jun 2019 04:30:00 +0000
+Message-ID: <63764.c507006634@nixpkgs.nixlore.dev>
+In-Reply-To: <63764@nixpkgs.nixlore.dev>
+References: <63764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63916#pullrequestreview-256057605
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63764#issuecomment-507006634
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+overrides for generated packages should go into pkgs/development/haskell-modules/configuration-common.nix
+c2hsc looks for gcc via findExecutable and I believe this function is used by other packages too. so putting gcc in path could be a solution ?
