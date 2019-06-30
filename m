@@ -1,49 +1,61 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnupg: change default keyserver to non-SKS
-Date: Sun, 30 Jun 2019 22:06:23 +0000
-Message-ID: <63964.patch.4b15a008f2cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnupg: apply default server CA verification patch
+Date: Sun, 30 Jun 2019 22:06:24 +0000
+Message-ID: <63964.patch.9abbb2e0198f@nixpkgs.nixlore.dev>
 In-Reply-To: <63964@nixpkgs.nixlore.dev>
 References: <63964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964/commits/4b15a008f2cbb41b3bd0cb66c19b683554ff1edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964/commits/9abbb2e0198f9384ed2c55e95c6ae242cfb5a88d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://gist.github.com/rjhansen/67ab921ffb4084c865b3618d6955275f.
+See discussion at
+https://github.com/NixOS/nixpkgs/pull/63952#issuecomment-507048690.
 
-The SKS network is vulnerable to certificate poisoning, which can
-destroy GnuPG installations. keys.openpgp.org is a new non-SKS keyserver
-that is resistant to this type of attack.
+Upstream commit:
 
-With such an attack being possible, it is unsafe to use SKS keyservers
-for almost anything, and so we should protect our users from a now
-unsafe default. keys.openpgp.org offers some (but not all) functionality
-of SKS, and is better than nothing.
+commit 1c9cc97e9d47d73763810dcb4a36b6cdf31a2254
+Author: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Date:   Sun Jun 30 11:54:35 2019 -0400
 
-This default is only present in gnupg22. gnupg20 and gnupg1orig are not
-affected.
+    dirmngr: Only use SKS pool CA for SKS pool
 
-(cherry picked from commit c727083e6565293c0e38f033fc1db07b187bddb0)
+    * dirmngr/http.c (http_session_new): when checking whether the
+    keyserver is the HKPS pool, check specifically against the pool name,
+    as ./configure might have been used to select a different default
+    keyserver.  It makes no sense to apply Kristian's certificate
+    authority to anything other than the literal host
+    hkps.pool.sks-keyservers.net.
+
+    Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+    GnuPG-Bug-Id: 4593
+
+(cherry picked from commit ba23c14b842e50cb9d8a228a6007207f2c28c1fe)
 ---
- pkgs/tools/security/gnupg/22.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/security/gnupg/22.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index c802f44aa976..1222e375359d 100644
+index 1222e375359d..d09c861eac6f 100644
 --- a/pkgs/tools/security/gnupg/22.nix
 +++ b/pkgs/tools/security/gnupg/22.nix
-@@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, pkgconfig, libgcrypt, libassuan, libksba
++{ fetchurl, fetchpatch, stdenv, pkgconfig, libgcrypt, libassuan, libksba
+ , libiconv, npth, gettext, texinfo, pcsclite, sqlite
+ 
+ # Each of the dependencies below are optional.
+@@ -30,6 +30,10 @@ stdenv.mkDerivation rec {
+ 
    patches = [
      ./fix-libusb-include-path.patch
++    (fetchpatch {
++      url = https://files.gnupg.net/file/data/qmxjhc6kuja3orybj7st/PHID-FILE-vvzlnw36427pdnug2amc/file;
++      sha256 = "13snxkmlgmvn0rgxh5k2sgxkp5mbxqiznzm45sw649nvs3ccghq8";
++    })
    ];
--  postPatch = stdenv.lib.optionalString stdenv.isLinux ''
-+  postPatch = ''
-+    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' \
-+        configure doc/dirmngr.texi doc/gnupg.info-1
-+  '' + stdenv.lib.optionalString stdenv.isLinux ''
-     sed -i 's,"libpcsclite\.so[^"]*","${stdenv.lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
-   ''; #" fix Emacs syntax highlighting :-(
- 
+   postPatch = ''
+     sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' \
