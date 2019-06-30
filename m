@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg: change default keyserver to non-SKS
-Date: Sun, 30 Jun 2019 21:10:39 +0000
-Message-ID: <63952.merged.1561929039@nixpkgs.nixlore.dev>
-In-Reply-To: <63952@nixpkgs.nixlore.dev>
-References: <63952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 2.0.0-RC7 -> 2.0.0
+Date: Sun, 30 Jun 2019 21:11:18 +0000
+Message-ID: <63961.merged.1561929078@nixpkgs.nixlore.dev>
+In-Reply-To: <63961@nixpkgs.nixlore.dev>
+References: <63961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63952
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63961
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd593be44b29ef57fc5b6d51fd591a801623ade7.
+Merged into master as 4a5c80e7b86c856afa4e49f714f9c05e98b30192.
