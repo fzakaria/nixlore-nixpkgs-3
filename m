@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-recent: 1.1.0 -> 1.1.1
-Date: Sun, 30 Jun 2019 11:37:59 +0000
-Message-ID: <63943.merged.1561894679@nixpkgs.nixlore.dev>
-In-Reply-To: <63943@nixpkgs.nixlore.dev>
-References: <63943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: apply systemd-stable 242 backports
+Date: Sun, 30 Jun 2019 11:47:22 +0000
+Message-ID: <63784.c507029638@nixpkgs.nixlore.dev>
+In-Reply-To: <63784@nixpkgs.nixlore.dev>
+References: <63784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63943
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63784#issuecomment-507029638
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e295fd81370929a4268e94ba95d86f3f296d610c.
+> It shows the same issues as before (with the other systemd bump that was merged a while ago).
+
+What do you mean by that? This one should (among other things) fix the `ListenPort` of wireguard links configured through systemd-networkd.
