@@ -1,15 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 2.0.0-RC7 -> 2.0.0
-Date: Sun, 30 Jun 2019 21:11:18 +0000
-Message-ID: <63961.merged.1561929078@nixpkgs.nixlore.dev>
-In-Reply-To: <63961@nixpkgs.nixlore.dev>
-References: <63961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] libvirt: add patches for CVE-2019-10132, CVE-2019-10161, CVE-2019-10166, CVE-2019-10167 & CVE-2019-10168
+Date: Sun, 30 Jun 2019 21:15:32 +0000
+Message-ID: <63909.c507068079@nixpkgs.nixlore.dev>
+In-Reply-To: <63909@nixpkgs.nixlore.dev>
+References: <63909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63961
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63909#issuecomment-507068079
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a5c80e7b86c856afa4e49f714f9c05e98b30192.
+> This is why I said
+> 
+> > I'll open an upstream bug on that once I've also updated/patched master.
+
+Apologies, I missed that.
