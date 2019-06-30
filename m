@@ -1,27 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-you-should-use: init at 1.1.0
-Date: Sun, 30 Jun 2019 10:59:26 +0000
-Message-ID: <63920.rc298828370@nixpkgs.nixlore.dev>
-In-Reply-To: <63920.rc298811492@nixpkgs.nixlore.dev>
-References: <63920@nixpkgs.nixlore.dev> <63920.rc298811492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
+Date: Sun, 30 Jun 2019 11:02:36 +0000
+Message-ID: <63865.c507027105@nixpkgs.nixlore.dev>
+In-Reply-To: <63865@nixpkgs.nixlore.dev>
+References: <63865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63920#discussion_r298828370
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-507027105
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zsh-you-should-use/default.nix b/pkgs/shells/zsh/zsh-you-should-use/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    install -D you-should-use.plugin.zsh $out/share/zsh/plugins/you-should-use/you-should-use.plugin.zsh
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/MichaelAquilina/zsh-you-should-use;
+@GrahamcOfBorg test docker-tools
 
-Nothing official yet, it's up to you.
+There seemed to have been some kind of transient failure
