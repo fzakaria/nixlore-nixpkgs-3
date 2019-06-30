@@ -1,15 +1,27 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: point to commit id instead of branch name
-Date: Sun, 30 Jun 2019 11:03:53 +0000
-Message-ID: <63929.c507027176@nixpkgs.nixlore.dev>
-In-Reply-To: <63929@nixpkgs.nixlore.dev>
-References: <63929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslsplit: init at 0.5.5
+Date: Sun, 30 Jun 2019 11:08:07 +0000
+Message-ID: <63922.rc298828704@nixpkgs.nixlore.dev>
+In-Reply-To: <63922.rc298828056@nixpkgs.nixlore.dev>
+References: <63922@nixpkgs.nixlore.dev> <63922.rc298828056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63929#issuecomment-507027176
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63922#discussion_r298828704
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Borg seems happy, is it good to go? (I need #63784 to send a networkd wg PR...)
+> diff --git a/pkgs/tools/networking/sslsplit/default.nix b/pkgs/tools/networking/sslsplit/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sslsplit";
+> +  name = "${pname}-${version}";
+> +  version = "0.5.4";
+> +
+> +  src = fetchFromGitHub {
+> +    "owner" = "droe";
+
+Thanks for your suggestion. I've pushed a new commit.
