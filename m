@@ -1,16 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.talloc fails to build on aarch64
-Date: Sat, 29 Jun 2019 20:52:52 +0000
-Message-ID: <63043.c506986345@nixpkgs.nixlore.dev>
-In-Reply-To: <63043@nixpkgs.nixlore.dev>
-References: <63043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.0.442 -> 1.10.1.447
+Date: Sun, 30 Jun 2019 09:12:15 +0000
+Message-ID: <63027.c507020847@nixpkgs.nixlore.dev>
+In-Reply-To: <63027@nixpkgs.nixlore.dev>
+References: <63027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63043#issuecomment-506986345
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63027#issuecomment-507020847
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work for me on current nixpkgs/master. Same error as before.
-Do you have any idea what might be causing it, or how I can debug the issue? I wondered if it was trying to query details about the build system, which nix was hiding for the sake of reproducibility, but if that were the case, I'd expect to see it failing more consistently, and not just when cross-compiling.
+Closing it in favor of #63942
