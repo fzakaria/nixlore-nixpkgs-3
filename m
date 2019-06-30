@@ -1,18 +1,30 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "rwanyoike" <rwanyoike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: aspell dictionary
-Date: Sat, 11 May 2019 14:01:18 +0000
-Message-ID: <1000.c491513497@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2019 17:59:00 +0000
+Message-ID: <1000.c507055128@nixpkgs.nixlore.dev>
 In-Reply-To: <1000@nixpkgs.nixlore.dev>
 References: <1000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-491513497
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-507055128
+X-GitHub-Login: rwanyoike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also does not work  when installing with `nix-env -i` and setting config as documented above.
-
-
-edit : `aspellWithDicts` works as expected, but requires `aspell` to be compiled from source every time you want to add a language, which is not ideal!
+The aspell config file is `~/.aspell.conf` not `.aspell-conf`:
+```
+$ < ~/.aspell.conf
+data-dir /Users/rwanyoike/.nix-profile/lib/aspell
+```
+An environment variable can also work:
+```
+ASPELL_CONF="data-dir ${HOME}/.nix-profile/lib/aspell"
+```
+You can confirm with `aspell dump config`:
+```
+$ aspell dump config | grep data-dir                                                                                                                                  # data-dir (string)
+data-dir /Users/rwanyoike/.nix-profile/lib/aspell
+# default: <data-dir> = /Users/rwanyoike/.nix-profile/lib/aspell
+# local-data-dir (string)
+```
