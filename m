@@ -1,12 +1,12 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] phpfpm: revert #63156
-Date: Sun, 30 Jun 2019 11:14:34 +0000
-Message-ID: <63931.rc298828925@nixpkgs.nixlore.dev>
-In-Reply-To: <63931.patch.278d867a9b50@nixpkgs.nixlore.dev>
-References: <63931@nixpkgs.nixlore.dev> <63931.patch.278d867a9b50@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2019 11:20:09 +0000
+Message-ID: <63931.rc298829211@nixpkgs.nixlore.dev>
+In-Reply-To: <63931.rc298828925@nixpkgs.nixlore.dev>
+References: <63931@nixpkgs.nixlore.dev> <63931.rc298828925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63931#discussion_r298828925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63931#discussion_r298829211
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    listen = mkOption {
 
-```suggestion
-    listen = mkOption {
-      type = types.str;
-      example = "/path/to/unix/socket";
-      default = "/run/phpfpm/${poolName}.sock"; # TODO Get the pool name from somewhere
-      defaultText = "/run/phpfpm/$poolName.sock";
-      description = ''…'';
-    };
-```
+This change would allow us to drop many of the `listen` configs and somehow streamline the socket locations for future modules
