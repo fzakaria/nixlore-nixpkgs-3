@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show IP in login prompt (?)
-Date: Sat, 29 Jun 2019 21:46:16 +0000
-Message-ID: <63322.c506989343@nixpkgs.nixlore.dev>
-In-Reply-To: <63322@nixpkgs.nixlore.dev>
-References: <63322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conda: Add LIBARCHIVE
+Date: Sun, 30 Jun 2019 14:01:07 +0000
+Message-ID: <63421.r256076202@nixpkgs.nixlore.dev>
+In-Reply-To: <63421@nixpkgs.nixlore.dev>
+References: <63421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63322#issuecomment-506989343
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63421#pullrequestreview-256076202
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are any other linux distributions that are doing this? I know some of the *BSD did, but not sure about linux.
+Approved.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
