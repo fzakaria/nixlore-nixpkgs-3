@@ -1,43 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [19.03] gnupg: change default keyserver to non-SKS
-Date: Sun, 30 Jun 2019 22:06:22 +0000
-Message-ID: <63964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnupg: change default keyserver to non-SKS
+Date: Sun, 30 Jun 2019 22:06:23 +0000
+Message-ID: <63964.patch.4b15a008f2cb@nixpkgs.nixlore.dev>
+In-Reply-To: <63964@nixpkgs.nixlore.dev>
+References: <63964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964/commits/4b15a008f2cbb41b3bd0cb66c19b683554ff1edc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+See https://gist.github.com/rjhansen/67ab921ffb4084c865b3618d6955275f.
 
-Backport of #63952. I expect this to be controversial since it is a breaking change, and I know @Ekleog disagrees, so I’m opening this for discussion and to allow the release managers to make the call.
+The SKS network is vulnerable to certificate poisoning, which can
+destroy GnuPG installations. keys.openpgp.org is a new non-SKS keyserver
+that is resistant to this type of attack.
 
-Personally, I think this is the right thing to do. keys.openpgp.org may not support all of SKS’s features, but it’s the only solid way to ensure our users are protected against their GnuPG installations becoming unusable. We could set `import-clean` by default, which protects against the attack iff the attacker has not managed to already get their own key into the user’s key ring, but doing that isn’t exactly difficult, especially if they enable `auto-key-retrieve`.
+With such an attack being possible, it is unsafe to use SKS keyservers
+for almost anything, and so we should protect our users from a now
+unsafe default. keys.openpgp.org offers some (but not all) functionality
+of SKS, and is better than nothing.
 
-To summarise our options:
+This default is only present in gnupg22. gnupg20 and gnupg1orig are not
+affected.
 
-- Do nothing. Almost any interaction with a key server can potentially render a user’s GnuPG installation unusable, requiring surgery or deleting the keyring to be usable again.
-- Enable `import-clean` by default. Mitigates the attack _in some cirmcumstances_, but not all by far.
-- Switch the default keyserver. Protects against the attack unless the user explicitly configures otherwise. Means that some keyserver features (UID fetching, UID revocation) are no longer available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c727083e6565293c0e38f033fc1db07b187bddb0)
 ---
+ pkgs/tools/security/gnupg/22.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63964
-base-commit: bf62b512326ef33d940134183e78ab14738fb448
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index c802f44aa976..1222e375359d 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./fix-libusb-include-path.patch
+   ];
+-  postPatch = stdenv.lib.optionalString stdenv.isLinux ''
++  postPatch = ''
++    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' \
++        configure doc/dirmngr.texi doc/gnupg.info-1
++  '' + stdenv.lib.optionalString stdenv.isLinux ''
+     sed -i 's,"libpcsclite\.so[^"]*","${stdenv.lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
+   ''; #" fix Emacs syntax highlighting :-(
+ 
