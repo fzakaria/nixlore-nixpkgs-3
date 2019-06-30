@@ -1,37 +1,58 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] phpfpm: add options
-Date: Sun, 30 Jun 2019 20:50:48 +0000
-Message-ID: <63962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/phpfpm: add option globalPhpOptions
+Date: Sun, 30 Jun 2019 20:50:49 +0000
+Message-ID: <63962.patch.0a73b2b302d9@nixpkgs.nixlore.dev>
+In-Reply-To: <63962@nixpkgs.nixlore.dev>
+References: <63962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63962/commits/0a73b2b302d9a42687f9cdcf4945c1a58b7476ba
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add options globalPhpOptions to configure php.ini for all PHP-FPM pools.
-Add option listenTCP to enable work PHP-FPM with network address.
-
-cc @etu
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/web-servers/phpfpm/default.nix   | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63962
-base-commit: 4cfef3262c3c8ffab9d6c232d02ff3e986e4c2fc
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 5c650210f9f9..0a834d87ee46 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -32,9 +32,12 @@ let
+     nixDefaults = ''
+       sendmail_path = "/run/wrappers/bin/sendmail -t -i"
+     '';
+-    passAsFile = [ "nixDefaults" "phpOptions" ];
++    globalPhpOptions = ''
++      ${cfg.globalPhpOptions}
++    '';
++    passAsFile = [ "nixDefaults" "globalPhpOptions" "phpOptions" ];
+   } ''
+-    cat $phpPackage/etc/php.ini $nixDefaultsPath $phpOptionsPath > $out
++    cat $phpPackage/etc/php.ini $nixDefaultsPath $globalPhpOptionsPath $phpOptionsPath > $out
+   '';
+ 
+ in {
+@@ -51,6 +54,20 @@ in {
+         '';
+       };
+ 
++      globalPhpOptions = mkOption {
++        type = types.lines;
++        default = "";
++        example = ''
++          display_errors = off
++          display_startup_errors = off
++          open_basedir = /dev/urandom:/proc/cpuinfo:/proc/meminfo:/etc/ssl/certs:/var/www
++          disable_functions = exec,passthru,shell_exec,system
++        '';
++        description = ''
++          Global options appended to the PHP configuration file <filename>php.ini</filename> used for all PHP-FPM pools.
++        '';
++      };
++
+       pools = mkOption {
+         default = {};
+         type = types.attrsOf (types.submodule {
