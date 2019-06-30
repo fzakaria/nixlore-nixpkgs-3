@@ -1,27 +1,36 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototool: init at 1.8.0
-Date: Sun, 30 Jun 2019 02:38:40 +0000
-Message-ID: <63887.rc298816196@nixpkgs.nixlore.dev>
-In-Reply-To: <63887.patch.3c837e213a5c@nixpkgs.nixlore.dev>
-References: <63887@nixpkgs.nixlore.dev> <63887.patch.3c837e213a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassxc: 2.4.1 -> 2.4.3
+Date: Sun, 30 Jun 2019 02:50:18 +0000
+Message-ID: <63939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63887#discussion_r298816196
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63939
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/prototool/default.nix b/pkgs/development/tools/prototool/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0m6g5p3jyf0ja5j9rqmw8mhipdqxk7rcxm0plmh65bxk1n22fzjc";
-> +  };
-> +
-> +  modSha256 = "0l4nqb1c1lqqk70l9qwib1azavxlwghi2fv5siwrr5zw4jysz5ml";
-> +
-> +  subPackages = [ "cmd/prototool" ];
+Upgrade keepassxc to 2.4.3. Full changelog available at
+https://github.com/keepassxreboot/keepassxc/releases/tag/2.4.3.
 
-I think it would make sense to a dependency on protoc and wrap prototool and set PROTOTOOL_PROTOC_BIN_PATH and PROTOTOOL_PROTOC_WKT_PATH so that prototool uses the version of protoc in this repo.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63939
+base-commit: fd2b2b5cd56a5be788fa88dcd9605a3a5bb5ecc7
