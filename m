@@ -1,35 +1,19 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] manual: Add consul upgrade notes
-Date: Sun, 30 Jun 2019 15:11:07 +0000
-Message-ID: <63954.patch.9d17e5e77c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <63954@nixpkgs.nixlore.dev>
-References: <63954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
+Date: Sun, 30 Jun 2019 15:14:19 +0000
+Message-ID: <63863.rc298838712@nixpkgs.nixlore.dev>
+In-Reply-To: <63863.rc298307970@nixpkgs.nixlore.dev>
+References: <63863@nixpkgs.nixlore.dev> <63863.rc298307970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63954/commits/9d17e5e77c6e82dfd2870c9d5c9f514bf472b07e
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r298838712
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/tools/networking/yggdrasil/default.nix b/pkgs/tools/networking/yggdrasil/default.nix
+> @@ -0,0 +1,36 @@
+> +{ pkgs, lib, buildGoModule, fetchFromGitHub }:
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 3c0699b4b539..578d7db81876 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -284,6 +284,12 @@
-       <literal>buildRustPackage</literal> may have to be updated as well.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <literal>consul</literal> package was upgraded past version <literal>1.5</literal>,
-+      so its deprecated legacy UI is no longer available.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-       The default resample-method for PulseAudio has been changed from the upstream default <literal>speex-float-1</literal>
+Fixed.
