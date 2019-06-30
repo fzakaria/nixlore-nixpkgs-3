@@ -1,29 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-you-should-use: init at 1.1.0
-Date: Sun, 30 Jun 2019 01:02:05 +0000
-Message-ID: <63920.rc298814916@nixpkgs.nixlore.dev>
-In-Reply-To: <63920.rc298811484@nixpkgs.nixlore.dev>
-References: <63920@nixpkgs.nixlore.dev> <63920.rc298811484@nixpkgs.nixlore.dev>
+Subject: WakeSystem systemd timer option not working
+Date: Sun, 30 Jun 2019 01:18:35 +0000
+Message-ID: <63937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63920#discussion_r298814916
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63937
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zsh-you-should-use/default.nix b/pkgs/shells/zsh/zsh-you-should-use/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "MichaelAquilina";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0fig5ralagi5jajk7gdm52jvwql17qk9cd6j98qsndvckb26a753";
-> +  };
-> +
-> +  dontBuild = true;
+## Issue description
+The `WakeSystem` allows systemd timers to wake up the system from suspend to ram.
+It works when using systemd-run, but *not* when creating a timer in my configuration.nix.
 
-(on a side-note: `dontBuild` isn't used to disable tests).
+## Technical details
 
-But do you think it is? It doesn't seem too widely adopted :)
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.14, NixOS, 19.09pre183832.20b993ef2c9 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre183832.20b993ef2c9"`
+ - channels(pantarhei): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63937
