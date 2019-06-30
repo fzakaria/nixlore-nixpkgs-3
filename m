@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foswiki: drop package & httpd subservice
-Date: Sun, 30 Jun 2019 13:59:25 +0000
-Message-ID: <63949.c507038637@nixpkgs.nixlore.dev>
-In-Reply-To: <63949@nixpkgs.nixlore.dev>
-References: <63949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.03] gnome3.gnome-control-center: fix hardcoded paths
+Date: Sun, 30 Jun 2019 13:59:32 +0000
+Message-ID: <63908.r256076160@nixpkgs.nixlore.dev>
+In-Reply-To: <63908@nixpkgs.nixlore.dev>
+References: <63908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63949#issuecomment-507038637
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63908#pullrequestreview-256076160
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'm personally not motivated to maintain it.  /cc @tohl just in case.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
