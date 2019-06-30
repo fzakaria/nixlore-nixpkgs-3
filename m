@@ -1,17 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: write config to additional config file
-Date: Sun, 30 Jun 2019 14:25:17 +0000
-Message-ID: <63900.c507040628@nixpkgs.nixlore.dev>
-In-Reply-To: <63900@nixpkgs.nixlore.dev>
-References: <63900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-recent: 1.1.0 -> 1.1.1
+Date: Sun, 30 Jun 2019 14:26:55 +0000
+Message-ID: <63943.c507040759@nixpkgs.nixlore.dev>
+In-Reply-To: <63943@nixpkgs.nixlore.dev>
+References: <63943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63900#issuecomment-507040628
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63943#issuecomment-507040759
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing I don't understand is whether existing nextcloud installations will migrate smoothly to your system, or whether there is manual work to be done.
+v1.1.1 was supposed to fix that issue:
+https://github.com/paulirish/git-recent/pull/19
 
-I already deployed the change onto my system and I didn't encounter any issues. Actually this simply persists stuff like database configuration in an additional configuration file to ensure that it's actually possible to change this after the first install.
+for me `git recent`, without `-n`, works
