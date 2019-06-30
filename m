@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-cash: 4.0.2 -> 4.0.7
-Date: Sun, 30 Jun 2019 10:53:36 +0000
-Message-ID: <63944.merged.1561892016@nixpkgs.nixlore.dev>
-In-Reply-To: <63944@nixpkgs.nixlore.dev>
-References: <63944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_configurationLimit_to_systemd-boot_to_preve?= =?utf-8?q?nt_running_out_of_disk=E2=80=A6?=
+Date: Sun, 30 Jun 2019 10:54:55 +0000
+Message-ID: <63766.c507026704@nixpkgs.nixlore.dev>
+In-Reply-To: <63766@nixpkgs.nixlore.dev>
+References: <63766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63944
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63766#issuecomment-507026704
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17e0f36f7221b864ba978ebf47760864648787e3.
+Looks good to me. Thanks for this;   I run into this one very often :)
