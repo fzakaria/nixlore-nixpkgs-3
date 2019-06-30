@@ -1,15 +1,27 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
-Date: Sun, 30 Jun 2019 09:54:07 +0000
-Message-ID: <63865.c507023122@nixpkgs.nixlore.dev>
-In-Reply-To: <63865@nixpkgs.nixlore.dev>
-References: <63865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/synapse-bt: init
+Date: Sun, 30 Jun 2019 10:01:35 +0000
+Message-ID: <63916.rc298826376@nixpkgs.nixlore.dev>
+In-Reply-To: <63916.rc298817705@nixpkgs.nixlore.dev>
+References: <63916@nixpkgs.nixlore.dev> <63916.rc298817705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-507023122
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63916#discussion_r298826376
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp `examples` are still solid.
+> diff --git a/nixos/modules/services/torrent/synapse-bt.nix b/nixos/modules/services/torrent/synapse-bt.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +        description = ''
+> +          Add the synapse-bt package, which includes a client,
+> +          <command>sycli</command>, to
+> +          <option>environment.systemPackages</option>.
+> +        '';
+> +      };
+> +
+> +      user = mkOption {
+
+In the case that this program has a downloads directory the user may access `DynamicUser` is not a good fit. Thanks for explaining.
