@@ -1,23 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mpoquet" <mpoquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: apply systemd-stable 242 backports
-Date: Sun, 30 Jun 2019 11:54:55 +0000
-Message-ID: <63784.c507030084@nixpkgs.nixlore.dev>
-In-Reply-To: <63784@nixpkgs.nixlore.dev>
-References: <63784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Simgrid 3.22.2 to 3.23
+Date: Sun, 30 Jun 2019 11:56:44 +0000
+Message-ID: <63948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63784#issuecomment-507030084
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63948
+X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It shows the same issues as before (with the other systemd bump that was merged a while ago).
->
-> What do you mean by that? 
+###### Motivation for this change
+Keep nixpkgs's SimGrid up-to-date.
 
-That we had 41 tests failing before and 41 tests failing right now. All others seem good.
+###### Things done
+- Add myself to maintainers.
+- Update SimGrid to latest release, and add myself as a maintainer of this package.
 
-> This one should (among other things) fix the `ListenPort` of wireguard links configured through systemd-networkd.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Then we should probably add tests for that?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63948
+base-commit: e295fd81370929a4268e94ba95d86f3f296d610c
