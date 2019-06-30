@@ -1,15 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monero: 0.14.0 -> 0.14.1
-Date: Sun, 30 Jun 2019 17:11:59 +0000
-Message-ID: <63700.c507052177@nixpkgs.nixlore.dev>
-In-Reply-To: <63700@nixpkgs.nixlore.dev>
-References: <63700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] olm: Allow building on Darwin
+Date: Sun, 30 Jun 2019 17:19:40 +0000
+Message-ID: <63958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63700#issuecomment-507052177
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63958
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a hash mismatch, can you recheck?
+###### Motivation for this change
+
+Small change to allow the “olm” package to build under Darwin (in addition to Linux).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63958
+base-commit: eea33299ff73cb3428bf043b6df37e504a238712
