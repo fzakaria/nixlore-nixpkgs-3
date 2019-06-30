@@ -1,48 +1,41 @@
-From: "Millian Poquet" <millian.poquet@inria.fr>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simgrid: 3.22.2 -> 3.23
-Date: Sun, 30 Jun 2019 11:56:46 +0000
-Message-ID: <63948.patch.97521fafac09@nixpkgs.nixlore.dev>
-In-Reply-To: <63948@nixpkgs.nixlore.dev>
-References: <63948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foswiki: drop package & httpd subservice
+Date: Sun, 30 Jun 2019 11:57:53 +0000
+Message-ID: <63949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63948/commits/97521fafac09544f616d667635771a8956b76871
-X-GitHub-Login: mpoquet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63949
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/simgrid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The `foswiki` package is badly out of date and it is time to deprecate `httpd.extraSubservices` in favor of real modules. Since this package is so badly out of date no one should be using it so it is acceptable to simply drop the package/subservice instead of replacing it with a module. That being said... if anyone is motivated enough to create a `foswiki` module I'm sure that would be welcome.
 
-diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-index 554ef695a4ac..d6e3f05e0e13 100644
---- a/pkgs/applications/science/misc/simgrid/default.nix
-+++ b/pkgs/applications/science/misc/simgrid/default.nix
-@@ -18,14 +18,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "simgrid";
--  version = "3.22.2";
-+  version = "3.23";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "02zzivp3k7n2yvlr79p9kapzxpxq9x4x7jf2vrkpkwnssv4f9b4p";
-+    sha256 = "068xg5ps4j4v2sqqyl4vf83nfazp54gsy84gvlw52h94c4mj4xmp";
-   };
- 
-   nativeBuildInputs = [ cmake perl python3 boost valgrind ]
-@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = https://simgrid.org/;
-     license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ mickours ];
-+    maintainers = with maintainers; [ mickours mpoquet ];
-     platforms = ["x86_64-linux"];
-   };
- }
+For prior work on the topic of deprecating `httpd.extraSubservices` see:
+- https://github.com/NixOS/nixpkgs/pull/57752
+- https://github.com/NixOS/nixpkgs/pull/62175
+- https://github.com/NixOS/nixpkgs/pull/62748
+- https://github.com/NixOS/nixpkgs/pull/63100
+- https://github.com/NixOS/nixpkgs/pull/63844
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63949
+base-commit: 434667420e54a26d447fc4c0e3532370d42a8c9a
