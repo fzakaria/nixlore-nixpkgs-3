@@ -1,48 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] consul: 1.4.2 -> 1.4.4 -> 1.5.2
-Date: Sun, 30 Jun 2019 15:11:04 +0000
-Message-ID: <63954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] consul: 1.4.2 -> 1.4.4
+Date: Sun, 30 Jun 2019 15:11:05 +0000
+Message-ID: <63954.patch.c7876f12e23a@nixpkgs.nixlore.dev>
+In-Reply-To: <63954@nixpkgs.nixlore.dev>
+References: <63954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63954/commits/c7876f12e23a19dd8400697d98f35cbb5f115ad1
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/nh2/nixpkgs/pull/new/consul-1.5.2
-
-As per changelog also fixes security bugs in dependencies:
-
-* [CVE-2019-9900](https://github.com/NixOS/nixpkgs/pull/63954)
-* [CVE-2019-9901](https://nvd.nist.gov/vuln/detail/CVE-2019-9901)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - tested on my staging cluster
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/consul/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I've  put in 2 upgrade commits:
-
-* one that upgrades to 1.4.4 (so we can cherry-pick that on 19.03)
-* one that upgrades to 1.5.2
-
-CC co-maintainers @vdemeester  @pradeepchhetri
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63954
-base-commit: e295fd81370929a4268e94ba95d86f3f296d610c
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index 7fc2f8779f60..7894ec01d5bd 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "consul-${version}";
+-  version = "1.4.2";
++  version = "1.4.4";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/hashicorp/consul";
+@@ -19,7 +19,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "consul";
+     inherit rev;
+-    sha256 = "1nprl9kcb98ikcmk7safji3hl4kfacx0gnh05k8m4ysfz6mr7zri";
++    sha256 = "1dg6kdkk2rgzlpvwbxvrlb9mc3z0pg2s5wmhn6da6rs7hq9vdffz";
+   };
+ 
+   preBuild = ''
