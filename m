@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password: 0.5.6-003 -> 0.5.7
-Date: Mon, 01 Jul 2019 19:41:28 +0000
-Message-ID: <63955.merged.1562010088@nixpkgs.nixlore.dev>
-In-Reply-To: <63955@nixpkgs.nixlore.dev>
-References: <63955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fondo: 1.3.0 -> 1.3.2
+Date: Mon, 01 Jul 2019 19:58:30 +0000
+Message-ID: <64023.c507403397@nixpkgs.nixlore.dev>
+In-Reply-To: <64023@nixpkgs.nixlore.dev>
+References: <64023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63955
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64023#issuecomment-507403397
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e64341c7594aea84ebbf74fb7285f7066a1bfa49.
+Needs https://github.com/calo001/fondo/pull/54
