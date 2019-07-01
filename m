@@ -1,58 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phpfpm: add options
-Date: Mon, 01 Jul 2019 11:35:34 +0000
-Message-ID: <63962.c507228083@nixpkgs.nixlore.dev>
-In-Reply-To: <63962@nixpkgs.nixlore.dev>
-References: <63962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dua: init at 2.1.5
+Date: Mon, 01 Jul 2019 11:35:58 +0000
+Message-ID: <63656.rc299000923@nixpkgs.nixlore.dev>
+In-Reply-To: <63656.rc298999548@nixpkgs.nixlore.dev>
+References: <63656@nixpkgs.nixlore.dev> <63656.rc298999548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63962#issuecomment-507228083
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63656#discussion_r299000923
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse globalPhpOptions allows you to set global parameters.
-Example config with tcp connection:
-```
-  services.phpfpm = {
-    globalExtraConfig = ''
-      rlimit_files = 131072
-      rlimit_core = unlimited
-    '';
-    globalPhpOptions = ''
-      display_errors = off
-      display_startup_errors = off
-      open_basedir = /dev/urandom:/proc/cpuinfo:/proc/meminfo:/etc/ssl/certs:/var/www
-      disable_functions = exec,passthru,shell_exec,system
-      date.timezone = "Europe/Moscow"
-    '';
-    pools = {
-      "example-php72" = {
-        listenTCP = "127.0.0.1:9002";
-        phpPackage = pkgs.php72;
-        user = "nginx";
-        group = "nginx";
-        phpOptions = ''
-          ; Extensions
-          extension = ${pkgs.php72Packages.apcu}/lib/php/extensions/apcu.so
-          extension = ${pkgs.php72Packages.imagick}/lib/php/extensions/imagick.so
-          extension = ${pkgs.php72Packages.memcached}/lib/php/extensions/memcached.so
-          extension = ${pkgs.php72Packages.event}/lib/php/extensions/event.so
-          zend_extension = ${pkgs.php72}/lib/php/extensions/opcache.so
-        '';
-        extraConfig = ''
-          pm = dynamic
-          pm.max_children = 40
-          pm.start_servers = 4
-          pm.min_spare_servers = 4
-          pm.max_spare_servers = 12
-          pm.max_requests = 500
-          listen.backlog = 65536
-          security.limit_extensions = .php
-        '';
-      };
-    };
-  };
+> diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    owner = "Byron";
+> +    repo = "dua-cli";
+> +    rev = "v${version}";
+> +    sha256 = "0m6a6pv998wzm9bpc8gykw4vvirjwgic48df7pawj299b3h9xg6d";
+> +  };
+> +
+> +  cargoSha256 = "18r9b41ir7y4pdznk5w93923c1pagkw5g2gh7206k0zyv2119j29";
+> +  cargoPatches = [ ./cargo-lock.patch ];
 
-```
+I upstreamed it in https://github.com/Byron/dua-cli/pull/19 but there has not been a release containing it yet. We can totally wait for that to happen :)
