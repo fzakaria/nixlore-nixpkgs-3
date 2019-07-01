@@ -1,15 +1,15 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: fix extraIntegrations
-Date: Mon, 01 Jul 2019 15:50:15 +0000
-Message-ID: <63864.c507321769@nixpkgs.nixlore.dev>
-In-Reply-To: <63864@nixpkgs.nixlore.dev>
-References: <63864@nixpkgs.nixlore.dev>
+Subject: Re: Broken PostgreSQL with plugins
+Date: Mon, 01 Jul 2019 15:54:11 +0000
+Message-ID: <63805.closed.1561996451@nixpkgs.nixlore.dev>
+In-Reply-To: <63805@nixpkgs.nixlore.dev>
+References: <63805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63864#issuecomment-507321769
-X-GitHub-Login: cransom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63805
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shuffled python into the `let`.
+Closed.
