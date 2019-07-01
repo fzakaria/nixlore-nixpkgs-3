@@ -1,28 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ring was renamed to Jami
-Date: Mon, 01 Jul 2019 10:46:58 +0000
-Message-ID: <64009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-media-player: 2.23.0 -> 2.36.0
+Date: Mon, 01 Jul 2019 10:53:56 +0000
+Message-ID: <63878.c507216066@nixpkgs.nixlore.dev>
+In-Reply-To: <63878@nixpkgs.nixlore.dev>
+References: <63878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64009
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63878#issuecomment-507216066
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rename the package and URLs accordingly.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-
-https://git.jami.net/savoirfairelinux/ring-daemon
-
-https://jami.net/ring-becomes-jami/
-
-https://repology.org/project/jami-daemon/history
-
-An update would be also good, but they havn't done a proper release. https://git.jami.net/savoirfairelinux/ring-daemon/issues/124
-
-cc @taeer @olynch
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/64009
+@GrahamcOfBorg build plex-media-player
