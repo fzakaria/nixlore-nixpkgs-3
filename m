@@ -1,37 +1,76 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] powerdns: 4.1.7 -> 4.1.9
-Date: Mon, 01 Jul 2019 00:19:27 +0000
-Message-ID: <63967.patch.46dfe2bab95e@nixpkgs.nixlore.dev>
-In-Reply-To: <63967@nixpkgs.nixlore.dev>
-References: <63967@nixpkgs.nixlore.dev>
+Subject: Brave and Chromium unresponsive : possibly graphical issue
+Date: Mon, 01 Jul 2019 00:39:44 +0000
+Message-ID: <63968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63967/commits/46dfe2bab95eeebd069f90e9bfdfff41e1a64c43
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63968
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixing CVE-2019-10162, CVE-2019-10163
----
- pkgs/servers/dns/powerdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-index 722ae26b166a..4d840462f796 100644
---- a/pkgs/servers/dns/powerdns/default.nix
-+++ b/pkgs/servers/dns/powerdns/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "powerdns-${version}";
--  version = "4.1.7";
-+  version = "4.1.9";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
--    sha256 = "11c4r0mbq6ybbihm0jbl9hspb01pj1gi6x3m374liw9jij7dw8b4";
-+    sha256 = "1dmx37xzg7qckq166jr7swcnw3m9wjh5169844ad59qhspfzflnk";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Both Brave and Chromium browsers will randomly become unresponsive for me. I suspect that it is a graphical failure because I get that classic "burn" effect when any other windows overlap it and are moved (OG windows users might know what I'm talking about here). I know that Brave and Chromium share large sections of a code-base so I'm unsurprised that the issue effects both.
+
+### Steps to reproduce
+
+```nix
+# /etc/nixos/configuration.nix
+{ config, pkgs, ... }:
+{
+    # ....
+
+  hardware.enableAllFirmware = true;
+
+  services = {
+    # X11 and WMs
+    xserver = {
+      enable = true;
+      layout = us;
+      exportConfiguration = true;
+      videoDrivers = ["nouveau"];
+      dpi = myDpi;
+      xrandrHeads = [ 
+        "HDMI-1" {
+          output = "DP-3";
+          monitorConfig = ''Option "PreferredMode" "1920x1080"'';
+        }
+        "DVI-D-1"
+      ];
+    };
+  };
+
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "ahci"
+    "ohci_pci"
+    "ehci_pci"
+    "usb_storage"
+    "sd_mod"
+  ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.blacklistedKernelModules = [ "radeon" "amdgpu" ];
+
+# ...
+
+}
+```
+
+## Technical details
+
+```sh
+λ nix-shell -p nix-info --run "nix-info -m"                   
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.52, NixOS, 19.09pre183392.83ba5afcc96 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(camus): `"home-manager, nextbookit, nixos-mio"`
+ - channels(root): `"home-manager, nixos-19.09pre183832.20b993ef2c9, nixos-hardware, nixos-stable-18.09.2574.a7e559a5504"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/63968
