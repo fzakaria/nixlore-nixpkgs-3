@@ -1,15 +1,22 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: fix extraIntegrations
-Date: Mon, 01 Jul 2019 15:34:20 +0000
-Message-ID: <63864.c507315352@nixpkgs.nixlore.dev>
-In-Reply-To: <63864@nixpkgs.nixlore.dev>
-References: <63864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catimg: 2.5.0 -> 2.6.0
+Date: Mon, 01 Jul 2019 15:35:53 +0000
+Message-ID: <63992.r256415011@nixpkgs.nixlore.dev>
+In-Reply-To: <63992@nixpkgs.nixlore.dev>
+References: <63992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63864#issuecomment-507315352
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63992#pullrequestreview-256415011
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah right, you can't remove the second line. But I think it doesn't need to be inside the derivation - you can move it up into the `let` expression.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
