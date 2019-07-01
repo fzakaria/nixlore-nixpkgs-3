@@ -1,18 +1,43 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PYTHONPATH handling in neovim breaks YouCompleteMe
-Date: Mon, 01 Jul 2019 19:19:20 +0000
-Message-ID: <64048.c507391112@nixpkgs.nixlore.dev>
-In-Reply-To: <64048@nixpkgs.nixlore.dev>
-References: <64048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/httpd: drop mercurial httpd subservice
+Date: Mon, 01 Jul 2019 19:26:01 +0000
+Message-ID: <64050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64048#issuecomment-507391112
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64050
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a couple resolutions that come to mind:
+###### Motivation for this change
+This module is ancient and hasn't seen a single change in the entire history visible on github. It is time to deprecate `httpd.extraSubservices` in favor of real modules or better alternatives. There are already a few options available in NixOS such as the `redmine` and `gitit` modules (or at least a quick grep would indicate so).
 
-* Build `ycmd` with python3, so that the `import site` works... though only if the `ycmd` executable uses the exact same version of python3 as the plugin host, and that may not necessarily be the case.
-* Patch `YouCompleteMe` to unset the `PYTHONHOME` environment variable before starting `ycmd`. That would fix this case, but that does nothing to solve the general case of a nvim python plugin executing a python script with another python interpreter.
+For prior work on the topic of deprecating httpd.extraSubservices see:
+
+- #63949
+- #57752
+- #62175
+- #62748
+- #63100
+- #63844
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64050
+base-commit: 526f12b8868f56cfd9f7380b0b8e04dcf678a055
