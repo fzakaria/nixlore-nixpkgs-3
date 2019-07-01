@@ -1,33 +1,42 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xtrap: Added missing dependencies
-Date: Mon, 01 Jul 2019 08:28:17 +0000
-Message-ID: <63994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libXTrap: init at 1.0.1
+Date: Mon, 01 Jul 2019 08:28:18 +0000
+Message-ID: <63994.patch.9fc8fef662f6@nixpkgs.nixlore.dev>
+In-Reply-To: <63994@nixpkgs.nixlore.dev>
+References: <63994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63994/commits/9fc8fef662f615700ad2de7d165bcc1eb46faeb0
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the failing build of xtrap by adding missing dependencies. #56826
-
-I do want to note that without depending on utilmacros, it will still build even though it complains it can't find it during the configure phase. The configure.ac mentions that it is required so I added it as a dependency.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63994
-base-commit: 51bcf119f317140bb1fd27022fbbb53ef96696d7
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 2ae444597f41..523d44551279 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -728,6 +728,19 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+ 
++  libXTrap = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, libX11, libXext, libXt }: stdenv.mkDerivation {
++    name = "libXTrap-1.0.1";
++    builder = ./builder.sh;
++    src = fetchurl {
++      url = mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2;
++      sha256 = "0bi5wxj6avim61yidh9fd3j4n8czxias5m8vss9vhxjnk1aksdwg";
++    };
++    hardeningDisable = [ "bindnow" "relro" ];
++    nativeBuildInputs = [ pkgconfig ];
++    buildInputs = [ libX11 libXext libXt ];
++    meta.platforms = stdenv.lib.platforms.unix;
++  }) {};
++
+   libXau = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto }: stdenv.mkDerivation {
+     name = "libXau-1.0.9";
+     builder = ./builder.sh;
