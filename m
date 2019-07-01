@@ -1,17 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Sat, 29 Jun 2019 16:58:07 +0000
-Message-ID: <55413.c506971881@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2019 01:52:49 +0000
+Message-ID: <55413.c507089209@nixpkgs.nixlore.dev>
 In-Reply-To: <55413@nixpkgs.nixlore.dev>
 References: <55413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#issuecomment-506971881
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#issuecomment-507089209
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is exactly the issue I have with the RFC as mentioned there, too. This kind of module definition shifts the whole maintenance burden to the user; instead of us doing the update once at the point when we update the package, each and every user has to start reading the documentation for every downstream update to check for incompatible settings. That is the point why we want to have rigidly defined options with proper types and documentation. Then users get notified of changes during evaluation and not by the service failing to start. Imagine being the administrator of a range of different servers running a lot of diverse software. We can help them a lot by allowing them to rely on us checking for breaking changes while updating the software and not have them need to check everything, every time they deploy everything. Also we have nice documentation which allows users to oftentimes not even need to go to each upstream documentation, but for smaller services have everything nicely documented in one central place, be it `man configuration.nix` or the nixos website.
+@globin The RFC doesn't disallow making things backwards-compatible, in fact I wrote a section on that: https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md#backwards-compatibility-for-configuration-settings.
 
-Therefore in my opinion we should be adding each and every possible option to our modules and not starting to expand our use of catch-all options. I agree that it's fine to prefer that approach rather than not adding a module at all if it is to much work initially, but specifically in this case the work was already done and has just gotten chucked out. If it is to much burden on evaluation time and resources, we should not focus on getting rid of options but improving evaluation performance, most probably by only including the modules needed etc. Also there can always be maintainer scripts, generating the options, and that still is superior due to us having documentation and types and the user noticing removal and changes of options before something breaks!
+And in any case, modules that have options that depend on the package version are bad because the NixOS manual is rather static. You can't have options show up/disappear when you change a package version. So this means even when you e.g. have an older version of the package supporting older settings, they won't show up in the NixOS manual.
+
+> Therefore in my opinion we should be adding each and every possible option to our modules
+
+This is what happens when people do this: https://nixos.org/nixos/options.html#i2pd. And then look at how much maintenance this requires: https://github.com/NixOS/nixpkgs/commits/master/nixos/modules/services/networking/i2pd.nix (this is a great example actually). This includes:
+- Updating options for new versions
+- Fixing bugs
+- Updating defaults
+- Fixing docs
+
+I don't wanna know how many such cases were missed during the updates to this module, but I bet it's not zero. And i2pd is a more popular module that has some people using it. With less popular modules, maintenance becomes near-impossible. Even worse with packages that often change their config.
+
+I certainly don't have the time to maintain our 1000 or however many services we have to always have all options be the most up to date (or even working across multiple versions). Sure it would be nice to have all options of every service ever neatly documented in a single uniform place, but that's just not possible with the small amount of people that work on nixpkgs.
+
+What we *can* do is keep a small set of most important options up-to-date and make sure those are working well. See also the comment I just posted in the RFC: https://github.com/NixOS/rfcs/pull/42#issuecomment-507083505
