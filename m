@@ -1,39 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] powerdns: fix build, 4.1.7 -> 4.1.9, fixing CVE-2019-10162, CVE-2019-10163
-Date: Mon, 01 Jul 2019 00:19:25 +0000
-Message-ID: <63967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] powerdns: fix build by supplying libressl_2_8 instead of the new default 2.9
+Date: Mon, 01 Jul 2019 00:19:26 +0000
+Message-ID: <63967.patch.8b3dc7a3a063@nixpkgs.nixlore.dev>
+In-Reply-To: <63967@nixpkgs.nixlore.dev>
+References: <63967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63967/commits/8b3dc7a3a0633aaa293d994921be925d6d703334
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2019-04.html
-https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2019-05.html
-
-`powerdns`'s build was broken by the recent default `libressl` switch to 2.9. While we should chase down and fix what's causing that failure, there's the pressing concern of these two CVEs - so I've just switched `powerdns` back to `libressl_2_8` for now, then bumped to 4.1.9.
-
-~Note: I have **not** yet completed a `nox-review` for this.~ Ok, there aren't any reverse dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this is a bit of a temporary fix to get powerdns back in a buildable state
+because there's the added urgency of powerdns security issues forcing a
+version bump
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63967
-base-commit: 76a50f0f85062390e35c88aee352defe1a226aee
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 54f2cab11d48..914d638052ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15879,7 +15879,7 @@ in
+ 
+   semodule-utils = callPackage ../os-specific/linux/semodule-utils { };
+ 
+-  powerdns = callPackage ../servers/dns/powerdns { };
++  powerdns = callPackage ../servers/dns/powerdns { libressl = libressl_2_8; };
+ 
+   dnsdist = callPackage ../servers/dns/dnsdist { };
+ 
