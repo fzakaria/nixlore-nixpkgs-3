@@ -1,35 +1,82 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "Carlos D" <carlos.dagostino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonobuoy: init at 0.15.0
-Date: Mon, 01 Jul 2019 01:26:12 +0000
-Message-ID: <63970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonobuoy: init at 0.15.0
+Date: Mon, 01 Jul 2019 01:26:13 +0000
+Message-ID: <63970.patch.0d8e17f32c30@nixpkgs.nixlore.dev>
+In-Reply-To: <63970@nixpkgs.nixlore.dev>
+References: <63970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63970/commits/0d8e17f32c307c0d78b96505eb76f9e79fdb7d31
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Neat program to run k8s tests 😄
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/sonobuoy/default.nix   | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/sonobuoy/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63970
-base-commit: c4b2a3f92ad0e18f23fed5747bd0a0475b0fbd68
+diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+new file mode 100644
+index 000000000000..de683b26484c
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+@@ -0,0 +1,43 @@
++{ lib, buildGoPackage, fetchFromGitHub }:
++
++# SHA of ${version} for the tool's help output
++let rev = "7ad367535a6710802085d41e0dbb53df359b9882";
++in
++buildGoPackage rec {
++  pname = "sonobuoy";
++  version = "0.15.0";
++
++  goPackagePath = "github.com/heptio/sonobuoy";
++
++  buildFlagsArray =
++    let t = "${goPackagePath}";
++    in ''
++      -ldflags=
++        -s -X ${t}/pkg/buildinfo.Version=${version}
++           -X ${t}/pkg/buildinfo.GitSHA=${rev}
++           -X ${t}/pkg/buildDate=unknown
++    '';
++
++  src = fetchFromGitHub {
++    sha256 = "0dkmhmr7calk8mkdxfpy3yjzk10ja4gz1jq8pgk3v8rh04f4h1x5";
++    rev = "v${version}";
++    repo = "sonobuoy";
++    owner = "heptio";
++  };
++
++  meta = with lib; {
++    description = ''
++      Diagnostic tool that makes it easier to understand the
++      state of a Kubernetes cluster.
++    '';
++    longDescription = ''
++      Sonobuoy is a diagnostic tool that makes it easier to understand the state of
++      a Kubernetes cluster by running a set of Kubernetes conformance tests in an
++      accessible and non-destructive manner.
++    '';
++
++    homepage = "https://github.com/heptio/sonobuoy";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ carlosdagos ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 54f2cab11d48..e6aae269a275 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2657,6 +2657,8 @@ in
+ 
+   sonota = callPackage ../tools/misc/sonota { };
+ 
++  sonobuoy = callPackage ../applications/networking/cluster/sonobuoy { };
++
+   tealdeer = callPackage ../tools/misc/tealdeer { };
+ 
+   teamocil = callPackage ../tools/misc/teamocil { };
