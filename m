@@ -1,34 +1,83 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] accountsservice: cleanup
-Date: Mon, 01 Jul 2019 05:36:44 +0000
-Message-ID: <63979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] accountsservice: cleanup style
+Date: Mon, 01 Jul 2019 05:36:45 +0000
+Message-ID: <63979.patch.89f26a475de0@nixpkgs.nixlore.dev>
+In-Reply-To: <63979@nixpkgs.nixlore.dev>
+References: <63979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63979/commits/89f26a475de0910219d45240cbe4d2474d4dae73
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Have `accountsservice` `StateDirectory` get created with `systemd` and not with the script we wrapped `accounts-daemon` with.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/accountsservice/default.nix     | 47 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63979
-base-commit: e117e6dd268c54f9a40deac74015a5a66a401e28
+diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
+index c20167138b72..01f11ad3b2b0 100644
+--- a/pkgs/development/libraries/accountsservice/default.nix
++++ b/pkgs/development/libraries/accountsservice/default.nix
+@@ -1,22 +1,51 @@
+-{ stdenv, fetchurl, pkgconfig, glib, intltool, makeWrapper, shadow
+-, gobject-introspection, polkit, systemd, coreutils, meson, dbus
+-, ninja, python3 }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, glib
++, intltool
++, makeWrapper
++, shadow
++, gobject-introspection
++, polkit
++, systemd
++, coreutils
++, meson
++, dbus
++, ninja
++, python3
++}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "accountsservice-${version}";
++  pname = "accountsservice";
+   version = "0.6.55";
+ 
+   src = fetchurl {
+-    url = "https://www.freedesktop.org/software/accountsservice/accountsservice-${version}.tar.xz";
++    url = "https://www.freedesktop.org/software/${pname}/${pname}-${version}.tar.xz";
+     sha256 = "16wwd633jak9ajyr1f1h047rmd09fhf3kzjz6g5xjsz0lwcj8azz";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig makeWrapper meson ninja python3 ];
++  nativeBuildInputs = [
++    makeWrapper
++    meson
++    ninja
++    pkgconfig
++    python3
++  ];
++
++  buildInputs = [
++    dbus
++    glib
++    gobject-introspection
++    intltool
++    polkit
++    systemd
++  ];
+ 
+-  buildInputs = [ glib intltool gobject-introspection polkit systemd dbus ];
++  mesonFlags = [
++    "-Dsystemdsystemunitdir=etc/systemd/system"
++    "-Dlocalstatedir=/var"
++  ];
+ 
+-  mesonFlags = [ "-Dsystemdsystemunitdir=etc/systemd/system"
+-                 "-Dlocalstatedir=/var" ];
+   prePatch = ''
+     chmod +x meson_post_install.py
+     patchShebangs meson_post_install.py
