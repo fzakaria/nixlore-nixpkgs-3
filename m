@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 67.0.1 -> 67.0.2
-Date: Mon, 01 Jul 2019 15:51:35 +0000
-Message-ID: <63016.c507322322@nixpkgs.nixlore.dev>
-In-Reply-To: <63016@nixpkgs.nixlore.dev>
-References: <63016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: Put absolute library paths into ICD config files.
+Date: Mon, 01 Jul 2019 17:39:41 +0000
+Message-ID: <62870.c507358734@nixpkgs.nixlore.dev>
+In-Reply-To: <62870@nixpkgs.nixlore.dev>
+References: <62870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63016#issuecomment-507322322
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62870#issuecomment-507358734
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this should now be OK on both branches: df1d27a, fe797e0.
+Why is this not being merged?
