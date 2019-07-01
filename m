@@ -1,15 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
-Date: Mon, 01 Jul 2019 08:16:31 +0000
-Message-ID: <63889.c507164540@nixpkgs.nixlore.dev>
-In-Reply-To: <63889@nixpkgs.nixlore.dev>
-References: <63889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 0.6.2b -> 1.1.3
+Date: Mon, 01 Jul 2019 08:20:01 +0000
+Message-ID: <63984.c507165726@nixpkgs.nixlore.dev>
+In-Reply-To: <63984@nixpkgs.nixlore.dev>
+References: <63984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889#issuecomment-507164540
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63984#issuecomment-507165726
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to test it, but would really need a pointer on how to do that. I’ve been using Nix(OS) for some time now, but haven’t managed to dive deeper into it and to be brutally honest, the documentation is not its best feature.
+OK, I missed that we need to copy `Core.json` now so that that plugin is recognized. Users still need to get the Fundamental plugin from the store, but everything else works as normal.
