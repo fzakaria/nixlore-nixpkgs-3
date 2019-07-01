@@ -1,16 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
-Date: Mon, 01 Jul 2019 22:16:37 +0000
-Message-ID: <63705.c507445468@nixpkgs.nixlore.dev>
-In-Reply-To: <63705@nixpkgs.nixlore.dev>
-References: <63705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.3.31 -> 1.3.40
+Date: Mon, 01 Jul 2019 22:27:52 +0000
+Message-ID: <64055.merged.1562020072@nixpkgs.nixlore.dev>
+In-Reply-To: <64055@nixpkgs.nixlore.dev>
+References: <64055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#issuecomment-507445468
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64055
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking for review as I think it's nearly ready and it would be good to have feedback.
-Also, I'm not sure how to fix the `opengl.extraPackages` issue.
+Merged into master as 90ceb64cd0dc4b319140f68511e378136d94c4bd.
