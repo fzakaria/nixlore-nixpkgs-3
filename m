@@ -1,30 +1,27 @@
-From: "Aaron Vodney" <apvodney@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] u9fs service: start after network.target
-Date: Mon, 01 Jul 2019 03:19:32 +0000
-Message-ID: <63973.patch.cc83a0d0812e@nixpkgs.nixlore.dev>
-In-Reply-To: <63973@nixpkgs.nixlore.dev>
-References: <63973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototool: init at 1.8.0
+Date: Mon, 01 Jul 2019 03:24:14 +0000
+Message-ID: <63887.rc298871263@nixpkgs.nixlore.dev>
+In-Reply-To: <63887.rc298816196@nixpkgs.nixlore.dev>
+References: <63887@nixpkgs.nixlore.dev> <63887.rc298816196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63973/commits/cc83a0d0812e2b31acd37315554ca59bca091a2b
-X-GitHub-Login: TabithaVF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63887#discussion_r298871263
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/u9fs.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/tools/prototool/default.nix b/pkgs/development/tools/prototool/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0m6g5p3jyf0ja5j9rqmw8mhipdqxk7rcxm0plmh65bxk1n22fzjc";
+> +  };
+> +
+> +  modSha256 = "0l4nqb1c1lqqk70l9qwib1azavxlwghi2fv5siwrr5zw4jysz5ml";
+> +
+> +  subPackages = [ "cmd/prototool" ];
 
-diff --git a/nixos/modules/services/network-filesystems/u9fs.nix b/nixos/modules/services/network-filesystems/u9fs.nix
-index 4f37fc2a9e5c..77961b78cadb 100644
---- a/nixos/modules/services/network-filesystems/u9fs.nix
-+++ b/nixos/modules/services/network-filesystems/u9fs.nix
-@@ -55,6 +55,7 @@ in
-       sockets.u9fs = {
-         description = "U9fs Listening Socket";
-         wantedBy = [ "sockets.target" ];
-+        after = [ "network.target" ];
-         inherit (cfg) listenStreams;
-         socketConfig.Accept = "yes";
-       };
+makes sense, I've updated the expression. Thanks!
