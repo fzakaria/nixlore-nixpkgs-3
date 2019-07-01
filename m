@@ -1,76 +1,38 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Brave and Chromium unresponsive : possibly graphical issue
-Date: Mon, 01 Jul 2019 00:39:44 +0000
-Message-ID: <63968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.03] powerdns: add patches fixing CVE-2019-10162, CVE-2019-10163
+Date: Mon, 01 Jul 2019 00:47:25 +0000
+Message-ID: <63969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63968
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63969
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2019-04.html
+https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2019-05.html
 
-Both Brave and Chromium browsers will randomly become unresponsive for me. I suspect that it is a graphical failure because I get that classic "burn" effect when any other windows overlap it and are moved (OG windows users might know what I'm talking about here). I know that Brave and Chromium share large sections of a code-base so I'm unsurprised that the issue effects both.
+Debian have conveniently fished out the right patches for these.
 
-### Steps to reproduce
+~Note: I have **not** yet completed a `nox-review` for this.~ Ok, there aren't any reverse dependencies.
+###### Things done
 
-```nix
-# /etc/nixos/configuration.nix
-{ config, pkgs, ... }:
-{
-    # ....
-
-  hardware.enableAllFirmware = true;
-
-  services = {
-    # X11 and WMs
-    xserver = {
-      enable = true;
-      layout = us;
-      exportConfiguration = true;
-      videoDrivers = ["nouveau"];
-      dpi = myDpi;
-      xrandrHeads = [ 
-        "HDMI-1" {
-          output = "DP-3";
-          monitorConfig = ''Option "PreferredMode" "1920x1080"'';
-        }
-        "DVI-D-1"
-      ];
-    };
-  };
-
-  boot.initrd.availableKernelModules = [
-    "xhci_pci"
-    "ahci"
-    "ohci_pci"
-    "ehci_pci"
-    "usb_storage"
-    "sd_mod"
-  ];
-  boot.kernelModules = [ "kvm-amd" ];
-  boot.blacklistedKernelModules = [ "radeon" "amdgpu" ];
-
-# ...
-
-}
-```
-
-## Technical details
-
-```sh
-λ nix-shell -p nix-info --run "nix-info -m"                   
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.52, NixOS, 19.09pre183392.83ba5afcc96 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(camus): `"home-manager, nextbookit, nixos-mio"`
- - channels(root): `"home-manager, nixos-19.09pre183832.20b993ef2c9, nixos-hardware, nixos-stable-18.09.2574.a7e559a5504"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/63968
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63969
+base-commit: bf62b512326ef33d940134183e78ab14738fb448
