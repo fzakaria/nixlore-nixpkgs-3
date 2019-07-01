@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watson: 1.5.2 -> 1.7.0
-Date: Mon, 01 Jul 2019 02:38:39 +0000
-Message-ID: <63972.r256112371@nixpkgs.nixlore.dev>
-In-Reply-To: <63972@nixpkgs.nixlore.dev>
-References: <63972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update pip tools
+Date: Mon, 01 Jul 2019 03:15:16 +0000
+Message-ID: <63632.c507101139@nixpkgs.nixlore.dev>
+In-Reply-To: <63632@nixpkgs.nixlore.dev>
+References: <63632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63972#pullrequestreview-256112371
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63632#issuecomment-507101139
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can you please drop `doCheck = true;` (some reason can't suggest that on GitHub) and use the new `pytest` command in the `checkPhase`?
-
-Other than that LGTM.
+I thought that may be the case too, but then I don't see why not just let the commits be while in the PR state and then "squash and merge"
