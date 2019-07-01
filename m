@@ -1,22 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mysql: run ExecStartPost as root (again) to preserve compatibility with secured installs
-Date: Mon, 01 Jul 2019 01:14:01 +0000
-Message-ID: <63862.rc298859018@nixpkgs.nixlore.dev>
-In-Reply-To: <63862.rc298836732@nixpkgs.nixlore.dev>
-References: <63862@nixpkgs.nixlore.dev> <63862.rc298836732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonobuoy: init at 0.15.0
+Date: Mon, 01 Jul 2019 01:26:12 +0000
+Message-ID: <63970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63862#discussion_r298859018
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63970
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
-> @@ -28,6 +28,12 @@ import ./make-test.nix ({ pkgs, ...} : {
->        {
->          users.users.testuser = { };
->          services.mysql.enable = true;
-> +        services.mysql.initialScript = pkgs.writeText "mariadb-init.sql" ''
+###### Motivation for this change
 
-@flokli well this is merely a test to ensure someone doesn't make this mistake again. I also would like our `mysql` module to either have a secure option of just come secure by default, but that is for another PR.
+Neat program to run k8s tests 😄
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/63970
+base-commit: c4b2a3f92ad0e18f23fed5747bd0a0475b0fbd68
