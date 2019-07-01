@@ -1,34 +1,30 @@
-From: "TabithaVF" <TabithaVF@users.noreply.github.com>
+From: "Aaron Vodney" <apvodney@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] u9fs service: start after network.target
-Date: Mon, 01 Jul 2019 03:19:31 +0000
-Message-ID: <63973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] u9fs service: start after network.target
+Date: Mon, 01 Jul 2019 03:19:32 +0000
+Message-ID: <63973.patch.cc83a0d0812e@nixpkgs.nixlore.dev>
+In-Reply-To: <63973@nixpkgs.nixlore.dev>
+References: <63973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63973/commits/cc83a0d0812e2b31acd37315554ca59bca091a2b
 X-GitHub-Login: TabithaVF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Before this change, the unit can start before networking and fail because of it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/network-filesystems/u9fs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/63973
-base-commit: 76a50f0f85062390e35c88aee352defe1a226aee
+diff --git a/nixos/modules/services/network-filesystems/u9fs.nix b/nixos/modules/services/network-filesystems/u9fs.nix
+index 4f37fc2a9e5c..77961b78cadb 100644
+--- a/nixos/modules/services/network-filesystems/u9fs.nix
++++ b/nixos/modules/services/network-filesystems/u9fs.nix
+@@ -55,6 +55,7 @@ in
+       sockets.u9fs = {
+         description = "U9fs Listening Socket";
+         wantedBy = [ "sockets.target" ];
++        after = [ "network.target" ];
+         inherit (cfg) listenStreams;
+         socketConfig.Accept = "yes";
+       };
