@@ -1,26 +1,36 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "cdyson37" <cdyson37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.8
-Date: Mon, 14 Dec 2026 08:52:06 +0000
-Message-ID: <599227.c7692892005@nixpkgs.nixlore.dev>
-In-Reply-To: <599227@nixpkgs.nixlore.dev>
-References: <599227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Delete build-node-package.nix
+Date: Mon, 01 Jul 2019 20:27:01 +0000
+Message-ID: <64056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#issuecomment-7692892005
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64056
+X-GitHub-Login: cdyson37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have some questions and some suggestions. My main question is: why package the prereleases? I am not familiar with the package, so I do wonder if upstream deliberately does not mark them as alpha/beta.
-> 
-> Another question is: why not use nixpkgs dependencies? I gave this package a try once before, but I parked that because I was not 100% satisfied with the builder changes, plus I'd probably want to package the dependency versions we don't have yet (odb 2.6, quill 10) instead of overriding them.
-> 
-> But I tried using nixpkgs dependencies, the diff is below so you can take a look and check if you think it is worth it trying that approach. I used the stable release so some things need adjustments, let me know if you would like some help to go that way instead of vendoring everything. The OpenSSL 3.3.1 from 2024 is one of my biggest concerns, that series is no longer supported and the launcher downloads over HTTPS with it.
-> Diff: build against nixpkgs' libraries (1.1.8)
+I think this file was orphaned in in `daf76db4a57` "top-level: get rid of npm2nix build". I only noticed because it looked quite interesting and I couldn't find a way to use it!
 
-Thanks very much for your review! Yes indeed, I think I picked the latest and I missed that 'stable' 1.1.8 build in between. I have updated this to target 1.1.8, by the looks of the manifest file it seems to have exactly the same dependencies anyway.
+###### Motivation for this change
+File is orphaned. Used to be referenced by `pkgs/top-level/node-packages-generated.nix` (which is itself deleted).
 
-I didn't think about using the nix packages, I was just trying to mimic the 'normal' bdep behaviour, as it goes out to fetch those packages and those exact versions, so I just did that... You do some more complicated things as well which I'm not sure I understand...but I think your way is nicer in the end too so if you think that is the way to go then I will try to update this. You also include using the program directly to launch the game whereas now and in the past I have just used the basic function like `iw4x-launcher --skip-launch --no-self-update` and then use Steam/proton separately to launch the game.
+###### Things done
 
-I'm going to look at getting those dependency packages in nix packages first...
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64056
+base-commit: f449ef7e0bbd6e8f1e8f0570d862d577184e306e
