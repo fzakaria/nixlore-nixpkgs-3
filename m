@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: 0.2.48 -> 0.2.49
-Date: Mon, 01 Jul 2019 15:30:25 +0000
-Message-ID: <63988.r256411828@nixpkgs.nixlore.dev>
-In-Reply-To: <63988@nixpkgs.nixlore.dev>
-References: <63988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcurse: 4.4.0 -> 4.5.0
+Date: Mon, 01 Jul 2019 15:34:05 +0000
+Message-ID: <63991.r256413952@nixpkgs.nixlore.dev>
+In-Reply-To: <63991@nixpkgs.nixlore.dev>
+References: <63991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63988#pullrequestreview-256411828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63991#pullrequestreview-256413952
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
