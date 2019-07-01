@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipgrab: 3.8.2 -> 3.8.3
-Date: Mon, 01 Jul 2019 03:35:29 +0000
-Message-ID: <63872.c507104048@nixpkgs.nixlore.dev>
-In-Reply-To: <63872@nixpkgs.nixlore.dev>
-References: <63872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototool: init at 1.8.0
+Date: Mon, 01 Jul 2019 03:36:30 +0000
+Message-ID: <63887.r256120176@nixpkgs.nixlore.dev>
+In-Reply-To: <63887@nixpkgs.nixlore.dev>
+References: <63887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63872#issuecomment-507104048
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63887#pullrequestreview-256120176
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarcFontaine Can you add a comment like in youtube-dl https://github.com/NixOS/nixpkgs/blob/67ea4fcd3b4c06216951778c004371a3186512b7/pkgs/tools/misc/youtube-dl/default.nix#L18
+Approved.
 
-I will backport updates to this since it's definitely broken on stable.
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
