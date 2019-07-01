@@ -1,23 +1,17 @@
-From: "nathyong" <nathyong@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watson: 1.5.2 -> 1.7.0
-Date: Mon, 01 Jul 2019 02:10:04 +0000
-Message-ID: <63972.rc298863742@nixpkgs.nixlore.dev>
-In-Reply-To: <63972.rc298863578@nixpkgs.nixlore.dev>
-References: <63972@nixpkgs.nixlore.dev> <63972.rc298863578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mysql: run ExecStartPost as root (again) to preserve compatibility with secured installs
+Date: Mon, 01 Jul 2019 02:10:19 +0000
+Message-ID: <63862.c507091567@nixpkgs.nixlore.dev>
+In-Reply-To: <63862@nixpkgs.nixlore.dev>
+References: <63862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63972#discussion_r298863742
-X-GitHub-Login: nathyong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63862#issuecomment-507091567
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3272,6 +3272,11 @@
->      github = "nathan-gs";
->      name = "Nathan Bijnens";
->    };
-> +  nathyong = {
-> +    email = "nathyong@noreply.github.com"
+Sorry, bit of a git mess there for a moment. All good now.
 
-Addressed - thanks
+@flokli I have made the changes you requested so I'll leave this up to you to merge if you accept.
