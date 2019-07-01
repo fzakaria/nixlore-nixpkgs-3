@@ -1,19 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] setup.sh: add dontConfigure
-Date: Mon, 01 Jul 2019 08:11:34 +0000
-Message-ID: <63520.r256188262@nixpkgs.nixlore.dev>
-In-Reply-To: <63520@nixpkgs.nixlore.dev>
-References: <63520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: 1.34.2 -> 1.35.0
+Date: Mon, 01 Jul 2019 08:17:48 +0000
+Message-ID: <63099.rc298928031@nixpkgs.nixlore.dev>
+In-Reply-To: <63099.rc298713384@nixpkgs.nixlore.dev>
+References: <63099@nixpkgs.nixlore.dev> <63099.rc298713384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520#pullrequestreview-256188262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63099#discussion_r298928031
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/rust/binaryBuild.nix b/pkgs/development/compilers/rust/binaryBuild.nix
+> @@ -85,7 +75,8 @@ rec {
+>        license = [ licenses.mit licenses.asl20 ];
+>      };
+>  
+> -    buildInputs = [ makeWrapper bash ] ++ stdenv.lib.optional stdenv.isDarwin Security;
+> +    buildInputs = [ makeWrapper bash ]
 
-I prefer theses options over overriding phases. It is easier to read and documented over what `unpackPhase = ":";` does. To people not so familiar with shell, it might be not clear what `:` does.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+@LnL7 also looks suspicious to me. It would only make a difference in a cross-compiled build. We can properly drop it.
