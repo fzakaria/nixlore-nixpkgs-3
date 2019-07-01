@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual has an insane number of dependencies
-Date: Mon, 01 Jul 2019 06:38:11 +0000
-Message-ID: <63513.c507135351@nixpkgs.nixlore.dev>
-In-Reply-To: <63513@nixpkgs.nixlore.dev>
-References: <63513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] setup.sh: add dontConfigure
+Date: Mon, 01 Jul 2019 08:11:34 +0000
+Message-ID: <63520.r256188262@nixpkgs.nixlore.dev>
+In-Reply-To: <63520@nixpkgs.nixlore.dev>
+References: <63520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63513#issuecomment-507135351
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520#pullrequestreview-256188262
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wait for static haskell packages to start working so I could use a static build of pandoc without all of those Haskell dependecies. See https://github.com/NixOS/nixpkgs/issues/43795
+Approved.
+
+I prefer theses options over overriding phases. It is easier to read and documented over what `unpackPhase = ":";` does. To people not so familiar with shell, it might be not clear what `:` does.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
