@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
-Date: Tue, 02 Jul 2019 01:27:30 +0000
-Message-ID: <64047.r256623616@nixpkgs.nixlore.dev>
-In-Reply-To: <64047@nixpkgs.nixlore.dev>
-References: <64047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catimg: 2.5.0 -> 2.6.0
+Date: Tue, 02 Jul 2019 01:42:10 +0000
+Message-ID: <63992.merged.1562031730@nixpkgs.nixlore.dev>
+In-Reply-To: <63992@nixpkgs.nixlore.dev>
+References: <63992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#pullrequestreview-256623616
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63992
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should build for python2 according to pypi, please try to build that as well
+Merged into master as 0aa4081f54b0893ad272f18a68f9439c9c3599a4.
