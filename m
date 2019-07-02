@@ -1,15 +1,15 @@
-From: "mebubo" <mebubo@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: enable the plugin for aarch64
-Date: Sat, 29 Jun 2019 17:23:35 +0000
-Message-ID: <60927.closed.1561829015@nixpkgs.nixlore.dev>
-In-Reply-To: <60927@nixpkgs.nixlore.dev>
-References: <60927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redeclipse: init at 1.6.0
+Date: Tue, 02 Jul 2019 16:16:36 +0000
+Message-ID: <60952.c507746575@nixpkgs.nixlore.dev>
+In-Reply-To: <60952@nixpkgs.nixlore.dev>
+References: <60952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60927
-X-GitHub-Login: mebubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60952#issuecomment-507746575
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+tested with nix-review, starts, I can edit stuff and play
