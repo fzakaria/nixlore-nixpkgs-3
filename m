@@ -1,19 +1,27 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann: 0.3.2 -> 0.3.3
-Date: Tue, 02 Jul 2019 23:19:25 +0000
-Message-ID: <64198.r257195249@nixpkgs.nixlore.dev>
-In-Reply-To: <64198@nixpkgs.nixlore.dev>
-References: <64198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.xarray: 0.12.1 -> 0.12.2
+Date: Tue, 02 Jul 2019 23:21:56 +0000
+Message-ID: <64168.r257195788@nixpkgs.nixlore.dev>
+In-Reply-To: <64168@nixpkgs.nixlore.dev>
+References: <64168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64198#pullrequestreview-257195249
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64168#pullrequestreview-257195788
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Successfully tested the binary
+`$ nix-review pr 64168` passed
+diff LGTM
 
-Reviewed-by: thorstenweber83 <thorstenweber83@users.noreply.github.com>
+```
+[4 built, 37 copied (377.3 MiB), 89.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/64168
+2 package were build:
+python37Packages.wrf-python python37Packages.xarray
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
