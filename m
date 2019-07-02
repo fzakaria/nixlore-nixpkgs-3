@@ -1,31 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Issue when writing a test
-Date: Tue, 02 Jul 2019 13:11:03 +0000
-Message-ID: <64142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] way-cooler: Mark as broken
+Date: Tue, 02 Jul 2019 13:11:08 +0000
+Message-ID: <64138.rc299474639@nixpkgs.nixlore.dev>
+In-Reply-To: <64138.rc299467139@nixpkgs.nixlore.dev>
+References: <64138@nixpkgs.nixlore.dev> <64138.rc299467139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64142
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138#discussion_r299474639
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
+> @@ -107,5 +107,6 @@ in symlinkJoin rec {
+>      maintainers = [ maintainers.miltador ];
+>      broken = stdenv.hostPlatform.isAarch64; # fails to build wc-bg (on aarch64)
+>      platforms = platforms.all;
+> +    broken = true;
 
-(asked on IRC)
-I am trying to write a nixos test with 2 multihomed machines and the nixpkgs multipath TCP kernel but I systematically get an oom (out of memory) panic even though I tried on 2 different computers with 16GB ram.
-
-Here is the full log of the test session:
-https://paste.ubuntu.com/p/cSB2wTWCT5/
-
-I intend to look into but if anyone has any hindsight I am happy to take any advice. Also I am curious if it oom's for others ? the test looks pretty simple
-
-### Steps to reproduce
-
-Get this nixpkgs (small fork of current nixos-unstable):
-https://github.com/teto/nixpkgs/blob/nixos-unstable/nixos/tests/networking-mptcp.nix
-and run
-`nix build -f ./nixos/tests/networking-mptcp.nix`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/64142
+Whups.
