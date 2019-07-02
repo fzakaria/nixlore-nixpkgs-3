@@ -1,15 +1,24 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3: 7.1 -> 7.2
-Date: Tue, 02 Jul 2019 12:38:08 +0000
-Message-ID: <64017.merged.1562071088@nixpkgs.nixlore.dev>
-In-Reply-To: <64017@nixpkgs.nixlore.dev>
-References: <64017@nixpkgs.nixlore.dev>
+Subject: Re: Drop way-cooler?
+Date: Tue, 02 Jul 2019 12:40:34 +0000
+Message-ID: <63914.c507659104@nixpkgs.nixlore.dev>
+In-Reply-To: <63914@nixpkgs.nixlore.dev>
+References: <63914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64017
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63914#issuecomment-507659104
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d98a165de78027202b8b12521bae472a6a47741d.
+From the readme of the project:
+
+```
+Master is not usable for production. There are old versions of Way Cooler that do work, however:
+
+    They use an old framework, wlc, and thus are very limited and buggy.
+    Was not designed to emulate Awesome, but instead has i3 tiling and its own (very incomplete) Lua libraries.
+```
+
+I'd vote for marking it as broken.
