@@ -1,19 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] TSM client
-Date: Tue, 02 Jul 2019 09:25:49 +0000
-Message-ID: <61312.r256752430@nixpkgs.nixlore.dev>
-In-Reply-To: <61312@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] public-inbox: init at 5a4caaca8f
+Date: Tue, 02 Jul 2019 14:49:48 +0000
+Message-ID: <61158.c507711482@nixpkgs.nixlore.dev>
+In-Reply-To: <61158@nixpkgs.nixlore.dev>
+References: <61158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#pullrequestreview-256752430
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61158#issuecomment-507711482
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Very neat! Thank you very much, @Yarny0, for your efforts! I still have some requests, but the overall architecture is very much in the right spirit, now. :)
-
-Regarding your last remark: This difference was, that you wanted to put a, probably broken, symlink into the nix store. This is something, `sshd` doesn't do.
+@volth ping?
