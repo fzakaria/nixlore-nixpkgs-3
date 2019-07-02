@@ -1,22 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
-Date: Tue, 02 Jul 2019 16:36:43 +0000
-Message-ID: <64047.rc299577132@nixpkgs.nixlore.dev>
-In-Reply-To: <64047.rc299567157@nixpkgs.nixlore.dev>
-References: <64047@nixpkgs.nixlore.dev> <64047.rc299567157@nixpkgs.nixlore.dev>
+Subject: Re: pkgsi686Linux.qt5.qtbase fails to build
+Date: Tue, 02 Jul 2019 18:03:24 +0000
+Message-ID: <63829.c507784904@nixpkgs.nixlore.dev>
+In-Reply-To: <63829@nixpkgs.nixlore.dev>
+References: <63829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r299577132
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63829#issuecomment-507784904
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4660,6 +4660,11 @@ in {
->      inherit (pkgs) pkgconfig;
->    };
->  
-> +  wxPython40 = callPackage ../development/python-modules/wxPython/4.0.nix {
+@vcunat that worked for almost everything. Except packages using `-Wno-error=pointer-compare`. That causes a failure. EG: dhcp:
 
-correct, nixops for example has nixops_1_6_1 for it's last release that supports azure.
+~~~
+configure:3799: checking whether the C compiler works
+configure:3821: gcc    conftest.c  >&5
+cc1: error: -Werror=pointer-compare: no option -Wpointer-compare
+configure:3825: $? = 1
+configure:3863: result: no
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "DHCP"
+| #define PACKAGE_TARNAME "dhcp"
+| #define PACKAGE_VERSION "4.4.1"
+| #define PACKAGE_STRING "DHCP 4.4.1"
+<snip>
+~~~
+
+I've overrideAttr the dhcp to confirm. There are ~10 other derivations using that warning. Is it necessary to override each individually?
