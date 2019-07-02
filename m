@@ -1,10 +1,12 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] way-cooler: Mark as broken
-Date: Tue, 02 Jul 2019 12:43:57 +0000
-Message-ID: <64138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] way-cooler: Mark as broken
+Date: Tue, 02 Jul 2019 12:43:58 +0000
+Message-ID: <64138.patch.4457364a0d19@nixpkgs.nixlore.dev>
+In-Reply-To: <64138@nixpkgs.nixlore.dev>
+References: <64138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138/commits/4457364a0d1965d4cc42246af0181631247b61ba
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,28 +21,19 @@ Thus mark this as broken, so die-hard users can still use it.
 
 This patch should be reverted as soon as there is a new release.
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/63914
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/applications/window-managers/way-cooler/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Not tested at all.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64138
-base-commit: d98a165de78027202b8b12521bae472a6a47741d
+diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
+index 8f35cb620cae..0bfdb991e5d9 100644
+--- a/pkgs/applications/window-managers/way-cooler/default.nix
++++ b/pkgs/applications/window-managers/way-cooler/default.nix
+@@ -107,5 +107,6 @@ in symlinkJoin rec {
+     maintainers = [ maintainers.miltador ];
+     broken = stdenv.hostPlatform.isAarch64; # fails to build wc-bg (on aarch64)
+     platforms = platforms.all;
++    broken = true;
+   };
+ }
