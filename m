@@ -1,15 +1,15 @@
-From: "paulreimer" <paulreimer@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Additional vim plugin names
-Date: Tue, 02 Jul 2019 03:16:14 +0000
-Message-ID: <64085.c507501505@nixpkgs.nixlore.dev>
-In-Reply-To: <64085@nixpkgs.nixlore.dev>
-References: <64085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmon: 16j -> 16k
+Date: Tue, 02 Jul 2019 03:20:44 +0000
+Message-ID: <64089.c507502199@nixpkgs.nixlore.dev>
+In-Reply-To: <64089@nixpkgs.nixlore.dev>
+References: <64089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085#issuecomment-507501505
-X-GitHub-Login: paulreimer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64089#issuecomment-507502199
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should each commit introducing a new plugin include the (re)generated `generated.nix`? Or separate commits?
+Works and lgtm.
