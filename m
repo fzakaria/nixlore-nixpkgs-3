@@ -1,42 +1,43 @@
 From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] Any::URI::Escape:init at 0.01
-Date: Tue, 02 Jul 2019 12:42:52 +0000
-Message-ID: <64137.patch.02b5ced0c648@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] Data::Util:init at 0.66
+Date: Tue, 02 Jul 2019 12:42:53 +0000
+Message-ID: <64137.patch.d185886decbb@nixpkgs.nixlore.dev>
 In-Reply-To: <64137@nixpkgs.nixlore.dev>
 References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/02b5ced0c6489b0649d4a1c83549b722a7682a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/d185886decbb2ae0ca951426eafdd823b6d52a40
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5d6d5f145833..2557de534d2f 100644
+index 2557de534d2f..576980c89b5f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -271,6 +271,19 @@ let
+@@ -3598,6 +3598,20 @@ let
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
      };
-     propagatedBuildInputs = [ Moose Mouse ];
    };
 +  
-+  AnyURIEscape = buildPerlPackage rec {
-+    name = "Any-URI-Escape-0.01";
++  DataUtil = buildPerlModule rec {
++    name = "Data-Util-0.66";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PH/PHRED/${name}.tar.gz";
-+      sha256 = "e3813cec9f108fa5c0be66e08c1986bfba4d242151b0f9f4ec5e0c5e17108c4c";
++      url = "mirror://cpan/authors/id/S/SY/SYOHEX/${name}.tar.gz";
++      sha256 = "c35d39db452096ea5a695b54668d99d58b954c72fc9ef822e3e0a627f115c6f4";
 +    };
-+    propagatedBuildInputs = [ URI ];
++    buildInputs = [ HashUtilFieldHashCompat ModuleBuild ModuleBuildXSUtil ScopeGuard TestException ];
 +    meta = {
-+      description = "Load URI::Escape::XS preferentially over URI::Escape";
-+      license = stdenv.lib.licenses.unknown;
++      homepage = https://github.com/gfx/Perl-Data-Util;
++      description = "A selection of utilities for data and data types";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
  
-   ApacheAuthCookie = buildPerlPackage rec {
-     name = "Apache-AuthCookie-3.27";
+   DataUUID = buildPerlPackage rec {
+     name = "Data-UUID-1.224";
