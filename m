@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_5_0 not working even through it appears with nix search
-Date: Tue, 02 Jul 2019 07:31:11 +0000
-Message-ID: <63951.c507556682@nixpkgs.nixlore.dev>
-In-Reply-To: <63951@nixpkgs.nixlore.dev>
-References: <63951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.robotframework: 3.0.4 -> 3.1.2
+Date: Tue, 02 Jul 2019 07:39:33 +0000
+Message-ID: <63892.c507559511@nixpkgs.nixlore.dev>
+In-Reply-To: <63892@nixpkgs.nixlore.dev>
+References: <63892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63951#issuecomment-507556682
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63892#issuecomment-507559511
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I don't know why I thought you were getting the list on the web.  Still, I think the problem is that first you searched, then the `--upgrade` step forwarded the channel to version where 5.0 is not anymore.
+Should the plugins not be updated?
