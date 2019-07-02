@@ -1,12 +1,12 @@
 From: "Paul Reimer" <paul@p-rimes.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] vimPlugins.vim-textobj-function: init at 2014-05-03
-Date: Tue, 02 Jul 2019 01:05:07 +0000
-Message-ID: <64085.patch.cb81314ea068@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] vimPlugins.vim-textobj-user: init at 2018-11-19
+Date: Tue, 02 Jul 2019 01:05:08 +0000
+Message-ID: <64085.patch.926cac85cd51@nixpkgs.nixlore.dev>
 In-Reply-To: <64085@nixpkgs.nixlore.dev>
 References: <64085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085/commits/cb81314ea06808194ab8fa3d1cdd767da271e0a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085/commits/926cac85cd514624e16a989ae1fc4eaeb966712e
 X-GitHub-Login: paulreimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index d03d01dc7f12..b500766d068d 100644
+index b500766d068d..8c24c8bfdbe8 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3929,6 +3929,17 @@ let
+@@ -3951,6 +3951,17 @@ let
      };
    };
  
-+  vim-textobj-function = buildVimPluginFrom2Nix {
-+    pname = "vim-textobj-function";
-+    version = "2014-05-03";
++  vim-textobj-user = buildVimPluginFrom2Nix {
++    pname = "vim-textobj-user";
++    version = "2018-11-19";
 +    src = fetchFromGitHub {
 +      owner = "kana";
-+      repo = "vim-textobj-function";
-+      rev = "adb50f38499b1f558cbd58845e3e91117e4538cf";
-+      sha256 = "0cwl102si9zhhhpg6c0fjnyq35v6bl5f34p2s7b47isxdn0qvris";
++      repo = "vim-textobj-user";
++      rev = "074ce2575543f790290b189860597a3dcac1f79d";
++      sha256 = "15wnqkxjjksgn8a7d3lkbf8d97r4w159bajrcf1adpxw8hhli1vc";
 +    };
 +  };
 +
-   vim-textobj-multiblock = buildVimPluginFrom2Nix {
-     pname = "vim-textobj-multiblock";
-     version = "2014-06-02";
+   vim-themis = buildVimPluginFrom2Nix {
+     pname = "vim-themis";
+     version = "2019-03-26";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c092d627de78..0e5f5fa747f2 100644
+index 0e5f5fa747f2..a1599b5722c5 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -146,6 +146,7 @@ kana/vim-niceblock
- kana/vim-operator-replace
+@@ -147,6 +147,7 @@ kana/vim-operator-replace
  kana/vim-operator-user
  kana/vim-tabpagecd
-+kana/vim-textobj-function
+ kana/vim-textobj-function
++kana/vim-textobj-user
  kassio/neoterm
  kchmck/vim-coffee-script
  KeitaNakamura/neodark.vim
