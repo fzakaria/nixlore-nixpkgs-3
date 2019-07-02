@@ -1,28 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python.pkgs.pytest-mock bulid fails
-Date: Tue, 02 Jul 2019 01:02:00 +0000
-Message-ID: <63826.c507477761@nixpkgs.nixlore.dev>
-In-Reply-To: <63826@nixpkgs.nixlore.dev>
-References: <63826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
+Date: Tue, 02 Jul 2019 01:02:58 +0000
+Message-ID: <64047.rc299269222@nixpkgs.nixlore.dev>
+In-Reply-To: <64047.patch.3c6ec09222ef@nixpkgs.nixlore.dev>
+References: <64047@nixpkgs.nixlore.dev> <64047.patch.3c6ec09222ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63826#issuecomment-507477761
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r299269222
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding this from my overlay solves it (but still waiting for a release):
+> diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
+> @@ -1,16 +1,31 @@
+> [...]
+> +, pathlib2
+> +, python3
+> +, doxygen
+> +, ncurses
+> +, libpng
+> +, gstreamer
+> +, wxGTK
+> +, python3Packages
 
-```
-        pytest-mock = pythonsuper.pytest-mock.overrideAttrs(oa: {
-          src = super.fetchFromGitHub {
-            rev = "189cc599d3bfbe91a17c93211c04237b6c5849b1";
-            owner = "pytest-dev";
-            repo = "pytest-mock";
-            sha256 = "1p33zz11kk5qfwyaqgzwil5p555n29qrcb770rn3pa7cy8ncnxqk";
-          };
-          SETUPTOOLS_SCM_PRETEND_VERSION="1.10.5";
-        });
-
+don't import this directly, you inherit all the packages from the pkgs/development/python-modules/ directory with their respective python version
+```suggestion
 ```
