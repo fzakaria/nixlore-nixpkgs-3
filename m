@@ -1,33 +1,34 @@
-From: "Thorsten Weber" <cpt.chaos83@googlemail.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mysql: make ExecStartPost script fail on error
-Date: Tue, 02 Jul 2019 22:47:08 +0000
-Message-ID: <64199.patch.46ea3ebc19bf@nixpkgs.nixlore.dev>
-In-Reply-To: <64199@nixpkgs.nixlore.dev>
-References: <64199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix Numpy on PyPy
+Date: Tue, 02 Jul 2019 22:47:11 +0000
+Message-ID: <64200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64199/commits/46ea3ebc19bfc056760841f073b08c3e259c2190
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64200
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mysql.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Numpy works on PyPy as of October 2017, but tests fail for some of its dependencies. I applied a patch from Gentoo, and disabled tests on Numpy for PyPy (due to Numpy 1.16+ hitting a PyPy bug, which is fixed in both Numpy and PyPy HEAD, but not a release). For some reason most of the dependencies are getting built locally, but this built fine before I rebased it, so I'll check if it builds in the morning.
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 177e742d65e6..df74cfc9a26b 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -319,7 +319,9 @@ in
-           ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
-           ExecStartPost =
-             let
--              setupScript = pkgs.writeShellScript "mysql-setup" ''
-+              setupScript = pkgs.writeScript "mysql-setup" ''
-+                #!${pkgs.runtimeShell} -e
-+
-                 ${optionalString (!hasNotify) ''
-                   # Wait until the MySQL server is available for use
-                   count=0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64200
+base-commit: 0eb483819191a61bdef2674f6a52a415de0f99cd
