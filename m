@@ -1,22 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] way-cooler: Mark as broken
-Date: Tue, 02 Jul 2019 13:11:08 +0000
-Message-ID: <64138.rc299474639@nixpkgs.nixlore.dev>
-In-Reply-To: <64138.rc299467139@nixpkgs.nixlore.dev>
-References: <64138@nixpkgs.nixlore.dev> <64138.rc299467139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/deluge: add user/group/openFirewall opts and extraction packages to path
+Date: Tue, 02 Jul 2019 13:22:38 +0000
+Message-ID: <64112.rc299479935@nixpkgs.nixlore.dev>
+In-Reply-To: <64112.patch.16c394fe0f46@nixpkgs.nixlore.dev>
+References: <64112@nixpkgs.nixlore.dev> <64112.patch.16c394fe0f46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138#discussion_r299474639
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64112#discussion_r299479935
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
-> @@ -107,5 +107,6 @@ in symlinkJoin rec {
->      maintainers = [ maintainers.miltador ];
->      broken = stdenv.hostPlatform.isAarch64; # fails to build wc-bg (on aarch64)
->      platforms = platforms.all;
-> +    broken = true;
+> diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
+> @@ -118,36 +118,78 @@ in {
+> [...]
+> +          '';
+> +        };
+>        };
+>  
+>        deluge.web = {
+>          enable = mkEnableOption "Deluge Web daemon";
+> +
+> +        user = mkOption {
 
-Whups.
+I can see how having a configurable user for the deluge daemon makes sense, but what's the purpose of this for the web daemon?
