@@ -1,33 +1,46 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] fixed more dumb errors
-Date: Tue, 02 Jul 2019 12:43:06 +0000
-Message-ID: <64137.patch.8d61523ad9f0@nixpkgs.nixlore.dev>
-In-Reply-To: <64137@nixpkgs.nixlore.dev>
-References: <64137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] way-cooler: Mark as broken
+Date: Tue, 02 Jul 2019 12:43:57 +0000
+Message-ID: <64138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/8d61523ad9f0d1daab1ea359e4c5e9c0df7a9e99
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The project is in full-rewrite state, which also breaks backwards
+compatibility.
+Right now, the project README warns that way-cooler is not usable in its
+current state.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 05dfed89f39e..69ac0922b0b0 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -1706,8 +1706,8 @@ let
-       url = "mirror://cpan/authors/id/N/NI/NICS/${name}.tar.gz";
-       sha256 = "d845dc3c74862433345989096e23bd37004ed20c160cdab643e596a40b46003f";
-     };
--    buildInputs = [ AnyURIEscape LogLog4perl ModuleBuild TestDeep TestException TestLWPUserAgent TestPod ];
--    propagatedBuildInputs = [ URIEscapeXS AppCmd CGIExpand Clone ConfigOnion CpanelJSONXS DataCompare DataUUID DataUtil HashMergeSimple IOHandleUtil LWP ListMoreUtils LogAny MIMETypes ModuleInfo Moo MooXAliases ParserMGC PathIteratorRule PathTiny StringCamelCase SubExporter SubQuote TextCSV TextHogan Throwable TryTinyByClass URI URITemplate YAMLLibYAML asa namespaceclean ];
-+    buildInputs = [ LogAnyAdapterLog4perl LogLog4perl ModuleBuild TestDeep TestException TestLWPUserAgent TestPod ];
-+    propagatedBuildInputs = [ AnyURIEscape AppCmd CGIExpand Clone ConfigOnion CpanelJSONXS DataCompare DataUUID DataUtil HashMergeSimple IOHandleUtil LWP ListMoreUtils LogAny MIMETypes ModuleInfo Moo MooXAliases ParserMGC PathIteratorRule PathTiny StringCamelCase SubExporter SubQuote TextCSV TextHogan Throwable TryTinyByClass URI URITemplate YAMLLibYAML asa namespaceclean ];
-     meta = {
-       homepage = https://github.com/LibreCat/Catmandu;
-       description = "A data toolkit";
+Thus mark this as broken, so die-hard users can still use it.
+
+This patch should be reverted as soon as there is a new release.
+
+###### Motivation for this change
+
+Closes https://github.com/NixOS/nixpkgs/issues/63914
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Not tested at all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64138
+base-commit: d98a165de78027202b8b12521bae472a6a47741d
