@@ -1,73 +1,104 @@
-From: "Dominic Steinitz" <dominic@steinitz.org>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] sundials: relax tolerance for test_sunmatrix_sparse
-Date: Tue, 02 Jul 2019 21:48:40 +0000
-Message-ID: <64195.patch.ac12bdfc96c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] sundials: include patch to remove flakiness
+Date: Tue, 02 Jul 2019 21:48:41 +0000
+Message-ID: <64195.patch.a5de10b0afe5@nixpkgs.nixlore.dev>
 In-Reply-To: <64195@nixpkgs.nixlore.dev>
 References: <64195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64195/commits/ac12bdfc96c7981226d711ac1b8d67c1683fcad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64195/commits/a5de10b0afe5bcab41fc41a0dbebfbd99223a4dc
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test fails on MacOS otherwise, due to slightly different math.
-
-Only add for sundials 4, it's not in sundials_3 yet.
+The provided patch doesn't apply cleanly on sundials_3 (no
+SundialsTesting.cmake, SundialsAddTest.cmake containing trailing
+whitespaces inside context), so for now we just disable tests for
+sundials_3 - scikits-odes plans to move to sundials 4 anyways - see
+https://github.com/bmcage/odes/pull/106.
 ---
- pkgs/development/libraries/sundials/3.x.nix     | 12 +++++++-----
- pkgs/development/libraries/sundials/default.nix | 17 ++++++++++++-----
- 2 files changed, 19 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/sundials/3.x.nix   |  3 +-
+ .../libraries/sundials/default.nix            |  2 +
+ .../libraries/sundials/tests-parallel.patch   | 45 +++++++++++++++++++
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/sundials/tests-parallel.patch
 
 diff --git a/pkgs/development/libraries/sundials/3.x.nix b/pkgs/development/libraries/sundials/3.x.nix
-index 999b73af7b41..6b40a7b62e66 100644
+index 6b40a7b62e66..879f13e8bf53 100644
 --- a/pkgs/development/libraries/sundials/3.x.nix
 +++ b/pkgs/development/libraries/sundials/3.x.nix
-@@ -22,11 +22,13 @@ in stdenv.mkDerivation rec {
-     sha256 = "0238r1qnwqz13wcjzfsbcfi8rfnlxcjjmxq2vpf2qf5jgablvna7";
-   };
+@@ -38,7 +38,8 @@ in stdenv.mkDerivation rec {
+     "-DLAPACK_LIBRARIES=${liblapackShared}/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary};${liblapackShared}/lib/libblas${stdenv.hostPlatform.extensions.sharedLibrary}"
+   ];
  
--  patches = [ (fetchurl {
--    # https://github.com/LLNL/sundials/pull/19
--    url = "https://github.com/LLNL/sundials/commit/1350421eab6c5ab479de5eccf6af2dcad1eddf30.patch";
--    sha256 = "0g67lixp9m85fqpb9rzz1hl1z8ibdg0ldwq5z6flj5zl8a7cw52l";
--  })];
-+  patches = [
-+    (fetchurl {
-+      # https://github.com/LLNL/sundials/pull/19
-+      url = "https://github.com/LLNL/sundials/commit/1350421eab6c5ab479de5eccf6af2dcad1eddf30.patch";
-+      sha256 = "0g67lixp9m85fqpb9rzz1hl1z8ibdg0ldwq5z6flj5zl8a7cw52l";
-+    })
-+  ];
+-  doCheck = true;
++  # flaky tests, and patch in https://github.com/LLNL/sundials/pull/21 doesn't apply cleanly for sundials_3
++  doCheck = false;
+   checkPhase = "make test";
  
-   cmakeFlags = [
-     "-DEXAMPLES_INSTALL_PATH=${placeholder "out"}/share/examples"
+   meta = with stdenv.lib; {
 diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index a10ef0d4b8ee..bd7a3aea7d49 100644
+index bd7a3aea7d49..4bc066df32e2 100644
 --- a/pkgs/development/libraries/sundials/default.nix
 +++ b/pkgs/development/libraries/sundials/default.nix
-@@ -22,11 +22,18 @@ in stdenv.mkDerivation rec {
-     sha256 = "19ca4nmlf6i9ijqcibyvpprxzsdfnackgjs6dw51fq13gg1f2398";
-   };
- 
--  patches = [ (fetchurl {
--    # https://github.com/LLNL/sundials/pull/19
--    url = "https://github.com/LLNL/sundials/commit/1350421eab6c5ab479de5eccf6af2dcad1eddf30.patch";
--    sha256 = "0g67lixp9m85fqpb9rzz1hl1z8ibdg0ldwq5z6flj5zl8a7cw52l";
--  })];
-+  patches = [
-+    (fetchurl {
-+      # https://github.com/LLNL/sundials/pull/19
-+      url = "https://github.com/LLNL/sundials/commit/1350421eab6c5ab479de5eccf6af2dcad1eddf30.patch";
-+      sha256 = "0g67lixp9m85fqpb9rzz1hl1z8ibdg0ldwq5z6flj5zl8a7cw52l";
-+    })
-+    (fetchurl {
-+      # https://github.com/LLNL/sundials/pull/20
-+      url = "https://github.com/LLNL/sundials/pull/20/commits/2d951bbe1ff7842fcd0dafa28c61b0aa94015f66.patch";
-+      sha256 = "0lcr6m4lk14yqrxah4rdscpczny5l7m1zpfsjh8bgspadfsgk512";
-+    })
-+  ];
+@@ -33,6 +33,8 @@ in stdenv.mkDerivation rec {
+       url = "https://github.com/LLNL/sundials/pull/20/commits/2d951bbe1ff7842fcd0dafa28c61b0aa94015f66.patch";
+       sha256 = "0lcr6m4lk14yqrxah4rdscpczny5l7m1zpfsjh8bgspadfsgk512";
+     })
++    # https://github.com/LLNL/sundials/pull/21
++    ./tests-parallel.patch
+   ];
  
    cmakeFlags = [
-     "-DEXAMPLES_INSTALL_PATH=${placeholder "out"}/share/examples"
+diff --git a/pkgs/development/libraries/sundials/tests-parallel.patch b/pkgs/development/libraries/sundials/tests-parallel.patch
+new file mode 100644
+index 000000000000..a785a1dade9b
+--- /dev/null
++++ b/pkgs/development/libraries/sundials/tests-parallel.patch
+@@ -0,0 +1,45 @@
++diff --git a/config/SundialsAddTest.cmake b/config/SundialsAddTest.cmake
++index e965fed..a7fb1d2 100644
++--- a/config/SundialsAddTest.cmake
+++++ b/config/SundialsAddTest.cmake
++@@ -70,7 +70,7 @@ MACRO(SUNDIALS_ADD_TEST NAME EXECUTABLE)
++         "--verbose"
++         "--testname=${NAME}"
++         "--executablename=$<TARGET_FILE:${EXECUTABLE}>"
++-        "--outputdir=${CMAKE_BINARY_DIR}/Testing/output"
+++        "--outputdir=${TEST_OUTPUT_DIR}"
++         )
++ 
++       # do not diff the output and answer files
++diff --git a/config/SundialsTesting.cmake b/config/SundialsTesting.cmake
++index 815576a..d91801a 100644
++--- a/config/SundialsTesting.cmake
+++++ b/config/SundialsTesting.cmake
++@@ -29,6 +29,13 @@ IF(SUNDIALS_DEVTESTS)
++     ENDIF()
++   ENDIF()
++ 
+++  # Directory for test output
+++  SET(TEST_OUTPUT_DIR ${PROJECT_BINARY_DIR}/Testing/output)
+++
+++  IF(NOT EXISTS ${TEST_OUTPUT_DIR})
+++    FILE(MAKE_DIRECTORY ${TEST_OUTPUT_DIR})
+++  ENDIF()
+++
++   # look for the testRunner script in the test directory
++   FIND_PROGRAM(TESTRUNNER testRunner PATHS test)
++   HIDE_VARIABLE(TESTRUNNER)
++diff --git a/test/testRunner b/test/testRunner
++index f450ec2..f1c8deb 100755
++--- a/test/testRunner
+++++ b/test/testRunner
++@@ -106,7 +106,8 @@ def main():
++ 
++     # create output directory if necessary
++     if not os.path.exists(outDir):
++-        os.makedirs(outDir)
+++        error("Output directory does not exist, it must be created.", outDir)
+++        sys.exit(1)
++     elif not os.path.isdir(outDir):
++         error("Output directory exists but is not a directory, it must be deleted.", outDir)
++         sys.exit(1)
