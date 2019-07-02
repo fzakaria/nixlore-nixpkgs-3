@@ -1,33 +1,17 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "magenbluten" <magenbluten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia_x11.settings.libXNVCtrl: set OUTPUTDIR for build
-Date: Tue, 02 Jul 2019 18:40:14 +0000
-Message-ID: <64165.patch.0e4d873e33d1@nixpkgs.nixlore.dev>
-In-Reply-To: <64165@nixpkgs.nixlore.dev>
-References: <64165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suricata: init at 4.1.4
+Date: Tue, 02 Jul 2019 18:42:17 +0000
+Message-ID: <64166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64165/commits/0e4d873e33d16c0470eedf63e7d9c932e11f3028
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64166
+X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/settings.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+this pull-request is based on #33886 but with both libprelude and old libnet dependencies removed.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index 0dd2ffb1ec2d..5420a651c794 100644
---- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-@@ -24,6 +24,10 @@ let
-       cd src/libXNVCtrl
-     '';
- 
-+    makeFlags = [
-+      "OUTPUTDIR=." # src/libXNVCtrl
-+    ];
-+
-     installPhase = ''
-       mkdir -p $out/lib
-       mkdir -p $out/include/NVCtrl
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64166
+base-commit: beff2f8d75ef2c65017fb25e251337c6bb2e950d
