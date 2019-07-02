@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 60: qemu-3.0.0: 2 advisories
-Date: Sat, 29 Jun 2019 01:20:27 +0000
-Message-ID: <54802.closed.1561771227@nixpkgs.nixlore.dev>
-In-Reply-To: <54802@nixpkgs.nixlore.dev>
-References: <54802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] netsurf: 3.5 -> 3.8
+Date: Tue, 02 Jul 2019 17:43:03 +0000
+Message-ID: <54610.c507777777@nixpkgs.nixlore.dev>
+In-Reply-To: <54610@nixpkgs.nixlore.dev>
+References: <54610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54802
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54610#issuecomment-507777777
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping :)
+
+What is the status of this? Does it need more testing?
