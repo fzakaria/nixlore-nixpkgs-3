@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix mysql test after #63862
-Date: Tue, 02 Jul 2019 23:38:09 +0000
-Message-ID: <64199.c507882768@nixpkgs.nixlore.dev>
-In-Reply-To: <64199@nixpkgs.nixlore.dev>
-References: <64199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.snakeviz: 2.0.0 -> 2.0.1
+Date: Tue, 02 Jul 2019 23:41:39 +0000
+Message-ID: <64155.r257200445@nixpkgs.nixlore.dev>
+In-Reply-To: <64155@nixpkgs.nixlore.dev>
+References: <64155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64199#issuecomment-507882768
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64155#pullrequestreview-257200445
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thorstenweber83 Congratulations! You have demonstrated that the `mysql` test is useless as it reports success on failure :disappointed: Thanks for catching this.
+Approved.
 
-@GrahamcOfBorg test mysql
+`$ nix-review pr 64155` passes
+diff LGTM
+
+```
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/64155
+2 package were build:
+python27Packages.snakeviz python37Packages.snakeviz
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
