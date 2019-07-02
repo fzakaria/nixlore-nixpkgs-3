@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDAB GammaRay package (WIP)
-Date: Tue, 25 Jun 2019 15:15:53 +0000
-Message-ID: <55682.c505491054@nixpkgs.nixlore.dev>
-In-Reply-To: <55682@nixpkgs.nixlore.dev>
-References: <55682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add optional Jupyter kernelspec options from the spec
+Date: Tue, 02 Jul 2019 18:16:10 +0000
+Message-ID: <55989.c507789263@nixpkgs.nixlore.dev>
+In-Reply-To: <55989@nixpkgs.nixlore.dev>
+References: <55989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55682#issuecomment-505491054
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55989#issuecomment-507789263
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I haven't had time to work on this at all. I would be delighted if you would take it up!
+@FRidh another ping here, can we land this one now?
