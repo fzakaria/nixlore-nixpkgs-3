@@ -1,31 +1,35 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/deluge: add user/group/openFirewall opts and extraction packages to path
-Date: Tue, 02 Jul 2019 14:59:59 +0000
-Message-ID: <64112.rc299529766@nixpkgs.nixlore.dev>
-In-Reply-To: <64112.rc299480907@nixpkgs.nixlore.dev>
-References: <64112@nixpkgs.nixlore.dev> <64112.rc299480907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: add fixDarwinDylibNames
+Date: Tue, 02 Jul 2019 15:11:42 +0000
+Message-ID: <64144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64112#discussion_r299529766
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64144
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
-> @@ -118,36 +118,78 @@ in {
-> [...]
->  
->      systemd.services.deluged = {
->        after = [ "network.target" ];
->        description = "Deluge BitTorrent Daemon";
->        wantedBy = [ "multi-user.target" ];
-> -      path = [ pkgs.deluge ];
-> +      # Extraction utilities are required for the built-in "Extractor" plugin.
-> +      path = with pkgs; [ deluge unrar unzip gnutar xz p7zip bzip2 ];
+###### Motivation for this change
 
-I lean more towards having an option because I feel that would be more discoverable (via the website, when looking for deluge configuration options). 
+Fixes: #64133
 
-I know that it wasn't immediately obvious to me, as a beginner, that I was able to override the `systemd.services.*` attributes set by a module. Also, if I ran into strange behaviour when using a Deluge plugin (due to a missing package that the plugin expected in the PATH), then I'd be more likely to look at options I might have missed first (and then see this option and identify the problem I have) than work out how to override the daemon arguments of Deluge to get more verbose logging, and then look at those logs to work out what is happening, and then work out how to override the path to provide the missing package.
+###### Things done
 
-Ultimately, I don't feel that strongly in either direction, so if you'd still prefer I remove that option then I'm happy to do so.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64144
+base-commit: 01f11297e41cc6254e283bed50f0810b843edfcf
