@@ -1,13 +1,13 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Mathematica: 11.3.0 -> 12.0.0
-Date: Tue, 02 Jul 2019 14:39:42 +0000
-Message-ID: <63843.rc299518188@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2019 14:49:36 +0000
+Message-ID: <63843.rc299523730@nixpkgs.nixlore.dev>
 In-Reply-To: <63843.rc298251241@nixpkgs.nixlore.dev>
 References: <63843@nixpkgs.nixlore.dev> <63843.rc298251241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63843#discussion_r299518188
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63843#discussion_r299523730
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preFixup = ''
 
-I have fixed that issue, but now `patchelf` needs to be upgraded to version 0.10 to finish the build. That introduces many rebuilds of packages, including `gcc`, so it will take a while. Let's see the outcome later.
+What is the issue with patchelf 0.9? I think you could just add `patchelfUnstable` to `nativeBuildInputs` and it should shadow the older patchelf from `stdenv`.
