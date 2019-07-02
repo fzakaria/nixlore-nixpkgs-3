@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.opium: init at 0.17.1
-Date: Tue, 02 Jul 2019 09:57:28 +0000
-Message-ID: <62455.r256787645@nixpkgs.nixlore.dev>
-In-Reply-To: <62455@nixpkgs.nixlore.dev>
-References: <62455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sd-image: FAT free /boot
+Date: Tue, 02 Jul 2019 20:26:43 +0000
+Message-ID: <62462.c507831800@nixpkgs.nixlore.dev>
+In-Reply-To: <62462@nixpkgs.nixlore.dev>
+References: <62462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62455#pullrequestreview-256787645
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62462#issuecomment-507831800
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I wonder whether it would be possible (/ worthwhile) to remove the firmware partition from the generic sd-image but make it so that the raspberry pi derivation could override the necessary parts.
