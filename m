@@ -1,36 +1,56 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-resolver: fix LUA_{PATH,CPATH}
-Date: Tue, 02 Jul 2019 20:08:43 +0000
-Message-ID: <64174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-resolver: fix LUA_{PATH,CPATH}
+Date: Tue, 02 Jul 2019 20:08:44 +0000
+Message-ID: <64174.patch.0c978bf7a965@nixpkgs.nixlore.dev>
+In-Reply-To: <64174@nixpkgs.nixlore.dev>
+References: <64174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64174/commits/0c978bf7a96529c6053aedf5643157b4c70de42b
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`LUA_PATH` and `LUA_CPATH` were both blank beforehand.
-
-###### Motivation for this change
-Enabling `DNSSEC`, `trust_anchors.add_file('/var/cache/kresd/root.keys')`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/dns/knot-resolver/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64174
-base-commit: 3a28589551776c74bb71847e86ccc15b05a42b51
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index 0fd0e67c907a..467676693826 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -8,7 +8,7 @@ let # un-indented, over the whole file
+ 
+ result = if extraFeatures then wrapped-full else unwrapped;
+ 
+-inherit (stdenv.lib) optional;
++inherit (stdenv.lib) optional concatMapStringsSep;
+ 
+ unwrapped = stdenv.mkDerivation rec {
+   name = "knot-resolver-${version}";
+@@ -76,15 +76,20 @@ unwrapped = stdenv.mkDerivation rec {
+ };
+ 
+ wrapped-full = runCommand unwrapped.name
+-  {
++  rec {
+     nativeBuildInputs = [ makeWrapper ];
+-    buildInputs = with luajitPackages; [
++    preferLocalBuild = true;
++    allowSubstitutes = false;
++
++    luaDepends = with luajitPackages; [
+       luasec luasocket # trust anchor bootstrap, prefill module
+       luafilesystem # prefill module
+       http # for http module; brings lots of deps; some are useful elsewhere
+     ];
+-    preferLocalBuild = true;
+-    allowSubstitutes = false;
++
++    LUA_VERSION = luajitPackages.lua.luaversion;
++    LUA_PATH = concatMapStringsSep ";" (pkg: "${pkg}/share/lua/${LUA_VERSION}/?.lua") luaDepends;
++    LUA_CPATH = concatMapStringsSep ";" (pkg: "${pkg}/lib/lua/${LUA_VERSION}/?.so") luaDepends;
+   }
+   ''
+     mkdir -p "$out"/{bin,share}
