@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
-Date: Wed, 22 May 2019 21:36:02 +0000
-Message-ID: <22760.closed.1558560962@nixpkgs.nixlore.dev>
-In-Reply-To: <22760@nixpkgs.nixlore.dev>
-References: <22760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
+Date: Tue, 02 Jul 2019 11:24:41 +0000
+Message-ID: <22789.c507634579@nixpkgs.nixlore.dev>
+In-Reply-To: <22789@nixpkgs.nixlore.dev>
+References: <22789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-507634579
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What is the status of this pull request?
