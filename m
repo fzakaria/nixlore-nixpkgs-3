@@ -1,13 +1,13 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Mathematica: 11.3.0 -> 12.0.0
-Date: Tue, 02 Jul 2019 15:19:12 +0000
-Message-ID: <63843.rc299539827@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2019 15:23:47 +0000
+Message-ID: <63843.rc299542598@nixpkgs.nixlore.dev>
 In-Reply-To: <63843.rc298251241@nixpkgs.nixlore.dev>
 References: <63843@nixpkgs.nixlore.dev> <63843.rc298251241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63843#discussion_r299539827
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63843#discussion_r299542598
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preFixup = ''
 
-Okay, adding `patchelfUnstable` to `nativeBuildInputs` also fixes the issue. I'll use this one.
-
-When would it be appropriate to update `patchelf` to 0.10? After it being more widely tested, I guess?
+It appears there some work needed to be done before `patchelf` version can be bumped. See #58715
