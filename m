@@ -1,43 +1,44 @@
 From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] Log::Any::Adapter::Log4perl:init at 0.09
-Date: Tue, 02 Jul 2019 12:42:50 +0000
-Message-ID: <64137.patch.5ae8ba45c0b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] Test::LWP::UserAgent:init at 0.033
+Date: Tue, 02 Jul 2019 12:42:51 +0000
+Message-ID: <64137.patch.80d2b04ef937@nixpkgs.nixlore.dev>
 In-Reply-To: <64137@nixpkgs.nixlore.dev>
 References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/5ae8ba45c0b99c0a78d28dd2dbecf1c572e4af64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/80d2b04ef937f0c83c15629121c9a534a6d005f8
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c4d632b4a08a..f3009feed262 100644
+index f3009feed262..5d6d5f145833 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8932,6 +8932,20 @@ let
+@@ -15639,6 +15639,21 @@ let
      };
    };
  
-+  LogAnyAdapterLog4perl = buildPerlPackage rec {
-+    name = "Log-Any-Adapter-Log4perl-0.09";
++  TestLWPUserAgent = buildPerlPackage rec {
++    name = "Test-LWP-UserAgent-0.033";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PR/PREACTION/${name}.tar.gz";
-+      sha256 = "1197d3e412214be208800cf7bf5057b1fea15424539a2a7927cfe46f716ec1a5";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
++      sha256 = "4bb7c74377d80f71e681c0aaf4c8d6cb511a22e3538c12f625595e578c94d20d";
 +    };
-+    propagatedBuildInputs = [ LogAny LogLog4perl ];
++    buildInputs = [ PathTiny TestDeep TestFatal TestNeeds TestRequiresInternet TestWarnings self."if" ];
++    propagatedBuildInputs = [ HTTPDate HTTPMessage LWP SafeIsa TryTiny URI namespaceclean ];
 +    meta = {
-+      homepage = https://github.com/preaction/Log-Any-Adapter-Log4perl;
-+      description = "Log::Any adapter for Log::Log4perl";
++      homepage = https://github.com/karenetheridge/Test-LWP-UserAgent;
++      description = "A LWP::UserAgent suitable for simulating and testing network calls";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   LogContextual = buildPerlPackage rec {
-     name = "Log-Contextual-0.008001";
+   TestMemoryCycle = buildPerlPackage rec {
+     name = "Test-Memory-Cycle-1.06";
      src = fetchurl {
