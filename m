@@ -1,39 +1,44 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] perlPackages.Catmandu:init at 1.2002 [WIP]
-Date: Tue, 02 Jul 2019 12:42:47 +0000
-Message-ID: <64137@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] Catmandu:Init at 1.2002
+Date: Tue, 02 Jul 2019 12:42:48 +0000
+Message-ID: <64137.patch.dd479a1e8cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <64137@nixpkgs.nixlore.dev>
+References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/dd479a1e8cb25b2e313934e92e84f7e7b863ee1d
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Still not ready,as after installing it
-```
-$  catmandu                                        
-Can't locate Catmandu.pm in @INC (you may need to install the Catmandu module) (@INC contains: /nix/store/xnr1miqcjqsvqb6n23zavrvnnyax49bi-perl-5.28.2/lib/perl5/site_perl/5.28.2/x86_64-linux-thread-multi /nix/store/xnr1miqcjqsvqb6n23zavrvnnyax49bi-perl-5.28.2/lib/perl5/site_perl/5.28.2 /nix/store/xnr1miqcjqsvqb6n23zavrvnnyax49bi-perl-5.28.2/lib/perl5/5.28.2/x86_64-linux-thread-multi /nix/store/xnr1miqcjqsvqb6n23zavrvnnyax49bi-perl-5.28.2/lib/perl5/5.28.2) at ~/.nix-profile/bin/catmandu line 3.
-BEGIN failed--compilation aborted at ~/.nix-profile/bin/catmandu line 3.
-```
-###### Things done
-
-- [X ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64137
-base-commit: d98a165de78027202b8b12521bae472a6a47741d
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index aedef3cee009..ad4238fb23c0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1687,6 +1687,21 @@ let
+     };
+   };
+ 
++  Catmandu = buildPerlModule rec {
++    name = "Catmandu-1.2002";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/N/NI/NICS/${name}.tar.gz";
++      sha256 = "d845dc3c74862433345989096e23bd37004ed20c160cdab643e596a40b46003f";
++    };
++    buildInputs = [ LogAnyAdapterLog4perl LogLog4perl ModuleBuild TestDeep TestException TestLWPUserAgent TestPod ];
++    propagatedBuildInputs = [ AnyURIEscape AppCmd CGIExpand Clone ConfigOnion CpanelJSONXS DataCompare DataUUID DataUtil HashMergeSimple IOHandleUtil LWP ListMoreUtils LogAny MIMETypes ModuleInfo Moo MooXAliases ParserMGC PathIteratorRule PathTiny StringCamelCase SubExporter SubQuote TextCSV TextHogan Throwable TryTinyByClass URI URITemplate YAMLLibYAML asa namespaceclean ];
++    meta = {
++      homepage = https://github.com/LibreCat/Catmandu;
++      description = "A data toolkit";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   CDDB_get = buildPerlPackage rec {
+     name = "CDDB_get-2.28";
+     src = fetchurl {
