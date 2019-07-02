@@ -1,35 +1,51 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aws-azure-login: init 1.7.0
-Date: Tue, 02 Jul 2019 00:18:21 +0000
-Message-ID: <64081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodePackages.aws-azure-login: Init at 1.7.0
+Date: Tue, 02 Jul 2019 00:18:22 +0000
+Message-ID: <64081.patch.2406e1a84db1@nixpkgs.nixlore.dev>
+In-Reply-To: <64081@nixpkgs.nixlore.dev>
+References: <64081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64081/commits/2406e1a84db1e425ce4d54d0307c51e0557d0e13
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add `aws-azure-login` to `nodePackages`.
-In order to add the package, I ran `generate.sh`, which updated all node packages.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/node-packages/default-v10.nix        | 9 +++++++++
+ pkgs/development/node-packages/node-packages-v10.json | 1 +
+ 2 files changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64081
-base-commit: b152f53fb68c4fa867571797079e004056ebb9da
+diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
+index c00838f3d2a0..7b25cd833e88 100644
+--- a/pkgs/development/node-packages/default-v10.nix
++++ b/pkgs/development/node-packages/default-v10.nix
+@@ -7,6 +7,15 @@ let
+   };
+ in
+ nodePackages // {
++  aws-azure-login = nodePackages.aws-azure-login.override {
++    PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true";
++
++    buildInputs = [ pkgs.makeWrapper ];
++    postInstall = ''
++      wrapProgram "$out/bin/aws-azure-login" --set PUPPETEER_EXECUTABLE_PATH "${pkgs.chromium}/bin/chromium"
++    '';
++  };
++
+   bower2nix = nodePackages.bower2nix.override {
+     buildInputs = [ pkgs.makeWrapper ];
+     postInstall = ''
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+index 036bc8217486..58cf2dd1358f 100644
+--- a/pkgs/development/node-packages/node-packages-v10.json
++++ b/pkgs/development/node-packages/node-packages-v10.json
+@@ -1,6 +1,7 @@
+ [
+   "@angular/cli"
+ , "asar"
++, "aws-azure-login"
+ , "azure-functions-core-tools"
+ , "bash-language-server"
+ , "bower"
