@@ -1,35 +1,41 @@
-From: "AerialX" <AerialX@users.noreply.github.com>
+From: "Aaron Lindsay" <aerialx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msp430GccSupport: 1.206 -> 1.207
-Date: Tue, 02 Jul 2019 23:03:32 +0000
-Message-ID: <64203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msp430GccSupport: 1.206 -> 1.207
+Date: Tue, 02 Jul 2019 23:03:33 +0000
+Message-ID: <64203.patch.3cbc97694b43@nixpkgs.nixlore.dev>
+In-Reply-To: <64203@nixpkgs.nixlore.dev>
+References: <64203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64203/commits/3cbc97694b430ed1391e006c40766ea438d3ad32
 X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest [MSP430-GCC-OPENSOURCE](http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_1_1_0/index_FDS.html) release headers.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/misc/msp430/gcc-support.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64203
-base-commit: 5a7ab1963a95a7a805c9b05fe118dd2238815dd3
+diff --git a/pkgs/development/misc/msp430/gcc-support.nix b/pkgs/development/misc/msp430/gcc-support.nix
+index a6f84bc86d7d..36dbce6bdfdf 100644
+--- a/pkgs/development/misc/msp430/gcc-support.nix
++++ b/pkgs/development/misc/msp430/gcc-support.nix
+@@ -1,13 +1,13 @@
+ { stdenvNoCC, fetchzip }:
+ 
+ let
+-  mspgccVersion = "6_1_0_0";
+-  version = "1.206";
+-in stdenvNoCC.mkDerivation {
+-  name = "msp430-gcc-support-files-${version}";
++  mspgccVersion = "6_1_1_0";
++in stdenvNoCC.mkDerivation rec {
++  pname = "msp430-gcc-support-files";
++  version = "1.207";
+   src = fetchzip {
+     url = "http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/${mspgccVersion}/exports/msp430-gcc-support-files-${version}.zip";
+-    sha256 = "0h297jms3gkmdcqmfpr3cg6v9wxnms34qbwvwl2fkmrz20vk766q";
++    sha256 = "1gyi9zc5vh9c1lxd22dwvk6b17dcd17hah2rayr062p4l51kzam1";
+   };
+ 
+   buildCommand = ''
