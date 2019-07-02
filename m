@@ -1,12 +1,12 @@
 From: "Paul Reimer" <paul@p-rimes.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] vimPlugins.sky-color-clock-vim: init at 2018-11-03
-Date: Tue, 02 Jul 2019 01:05:12 +0000
-Message-ID: <64085.patch.a0315f788cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] vimPlugins.vim-bufkill: init at 2018-03-20
+Date: Tue, 02 Jul 2019 01:05:13 +0000
+Message-ID: <64085.patch.a0ee7a59fdef@nixpkgs.nixlore.dev>
 In-Reply-To: <64085@nixpkgs.nixlore.dev>
 References: <64085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085/commits/a0315f788cc48c7f78d5b47062bfb8207c2696ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085/commits/a0ee7a59fdef3696ab7a6c3031580b68157af326
 X-GitHub-Login: paulreimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 747ec7ba5bb6..80cbed901874 100644
+index 80cbed901874..506dd498de7e 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1739,6 +1739,17 @@ let
+@@ -2443,6 +2443,17 @@ let
      };
    };
  
-+  sky-color-clock-vim = buildVimPluginFrom2Nix {
-+    pname = "sky-color-clock-vim";
-+    version = "2018-11-03";
++  vim-bufkill = buildVimPluginFrom2Nix {
++    pname = "vim-bufkill";
++    version = "2018-03-20";
 +    src = fetchFromGitHub {
-+      owner = "mopp";
-+      repo = "sky-color-clock.vim";
-+      rev = "9d4232cc249083f3c5d2eb4e2848e491b52df4ca";
-+      sha256 = "1ln50rahb177vilzr4zc7v9znm8xfid1v8gddl83gr9srdbn2bbz";
++      owner = "qpkorr";
++      repo = "vim-bufkill";
++      rev = "795dd38f3cff69d0d8fe9e71847907e200860959";
++      sha256 = "1nji86vjjbfjw4xy52yazq53hrlsr7v30xkx2awgiakz7ih0bdxa";
 +    };
 +  };
 +
-   sourcemap-vim = buildVimPluginFrom2Nix {
-     pname = "sourcemap-vim";
-     version = "2012-09-19";
+   vim-choosewin = buildVimPluginFrom2Nix {
+     pname = "vim-choosewin";
+     version = "2018-06-11";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index a04953b3e391..28925e6658f3 100644
+index 28925e6658f3..3890f1a3a814 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -213,6 +213,7 @@ michaeljsmith/vim-indent-object
- mileszs/ack.vim
- mindriot101/vim-yapf
- mkasa/lushtags
-+mopp/sky-color-clock.vim
- morhetz/gruvbox
- motus/pig.vim
- mpickering/hlint-refactor-vim
+@@ -258,6 +258,7 @@ posva/vim-vue
+ powerman/vim-plugin-AnsiEsc
+ PProvost/vim-ps1
+ python-mode/python-mode
++qpkorr/vim-bufkill
+ Quramy/tsuquyomi
+ racer-rust/vim-racer
+ rafaqz/ranger.vim
