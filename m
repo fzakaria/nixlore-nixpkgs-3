@@ -1,39 +1,126 @@
-From: "TabithaVF" <TabithaVF@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plex can't utilize hardware acceleration
-Date: Tue, 02 Jul 2019 04:28:40 +0000
-Message-ID: <64098@nixpkgs.nixlore.dev>
+Subject: NixOS Container on bridge on bond on NIC don't has networking connection
+Date: Tue, 02 Jul 2019 04:39:26 +0000
+Message-ID: <64099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64098
-X-GitHub-Login: TabithaVF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64099
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-While I have hardware that supports video processing acceleration, plex can't access it.
+
+Container has no network connection.
+
+It get no IP from DHCP and can't ping the networks gateway.
 
 ### Steps to reproduce
-1) Have hardware that supports video acceleration (["Using Hardware-Accelerated Streaming--1. Check the system requirements"](https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/))
-2) Try to enable "Use hardware acceleration when available" in Plex settings (["Using Hardware-Accelerated Streaming--2. Enable hardware acceleration"](https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/))
 
+```
+  networking = {
+    hostName = "nas";
+    domain = "lan";
+
+    bonds.bond0 = {
+      interfaces = [ "enp6s0" "enp7s0" ];
+      driverOptions = {
+        mode = "balance-rr";
+        miimon = "100";
+      };
+    };
+
+    bridges.br0 = {
+      interfaces = [ "bond0" ];
+    };
+
+    interfaces.br0.ipv4.addresses = [ { address = "10.0.0.4"; prefixLength = 8; } ];
+
+    nameservers = [ "10.0.0.1" ];
+    defaultGateway = { address = "10.0.0.1"; interface = "br0"; };
+
+    firewall = {
+      enable = true;
+      allowPing = true;
+      allowedTCPPorts = [ 80 139 443 445 5000 5001 8080 8384 9000 9001 31416 19999 22000 25565 ];
+      allowedTCPPortRanges = [ { from = 4000; to = 4007; } ];
+      allowedUDPPorts = [ 137 138 ];
+    };
+
+    useDHCP = false;
+  };
+```
+
+Networking on host works. I can connect via SSH and ping the gateway.
+
+Only the started containers have no connection.
+
+```
+let
+  targetConfig = import ../gvm-test-target-container/configuration.nix;
+  target = {
+    autoStart = true;
+    config = targetConfig;
+    privateNetwork = true;
+    hostBridge = "br0";
+  };
+in
+{
+...
+  containers = {
+    # some magic code that is the equivalent to
+    # target1 = target;
+    # target2 = target;
+    # ...
+  } // attrsets.genAttrs (map (i: "target${toString i}") (lists.range 1 10)) (_: target);
+```
+
+container config:
+
+```
+{ config, lib, pkgs, ... }:
+
+{ boot.isContainer = true;
+  networking.useDHCP = lib.mkForce true;
+  networking.firewall.enable = false;
+
+  services = {
+    openssh.enable = true;
+    dnsmasq.enable = true;
+    nginx.enable = true;
+  };
+
+  users.users.admin = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    password = "admin";
+  };
+
+}
+```
+
+## Workaround
+
+I found this solution: https://superuser.com/a/1211915
+
+When i set this manually and restart the container, networking works.
+
+`echo 0 > /proc/sys/net/bridge/bridge-nf-call-iptables` (default is 1)
+
+So when this is needed in this case, it should be set by NixOS automatically!
+
+(I don't have this problem without the additional bond layer)
 
 ## Technical details
 
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/zqabb6j60agkcqp5izyqm12gl5k7spcf-bash-interactive-4.4-p23-dev
-copying path '/nix/store/zqabb6j60agkcqp5izyqm12gl5k7spcf-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
  - system: `"x86_64-linux"`
- - host os: `Linux 4.19.56, NixOS, 19.09.git.cc83a0d (Loris)`
+ - host os: `Linux 4.19.56, NixOS, 19.03.173021.fe797e0adef (Koi)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173021.fe797e0adef, nixos-unstable-19.09pre184290.460136f8a3a"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-
-The solution to this issue may be the same as [adding hardware acceleration to dockerized Plex](https://forums.plex.tv/t/using-hardware-acceleration-in-docker/229702), possibly just linking /dev/ to the userenv, if that's possible.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64098
+GitHub: https://github.com/NixOS/nixpkgs/issues/64099
