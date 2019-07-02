@@ -1,34 +1,34 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add gloaming
-Date: Tue, 02 Jul 2019 21:03:50 +0000
-Message-ID: <64194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add gloaming
+Date: Tue, 02 Jul 2019 21:03:51 +0000
+Message-ID: <64194.patch.2d0790463ff0@nixpkgs.nixlore.dev>
+In-Reply-To: <64194@nixpkgs.nixlore.dev>
+References: <64194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64194/commits/2d0790463ff0358944315f22f03fb205266277a4
 X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'm working on several PRs and keeping this in the rebase is getting annoying.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64194
-base-commit: 3a28589551776c74bb71847e86ccc15b05a42b51
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58b52ded6ea1..1ff47c76fd05 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1945,6 +1945,11 @@
+     github = "glenns";
+     name = "Glenn Searby";
+   };
++  gloaming = {
++    email = "ch9871@gmail.com";
++    github = "gloaming";
++    name = "Craig Hall";
++  };
+   globin = {
+     email = "mail@glob.in";
+     github = "globin";
