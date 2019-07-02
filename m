@@ -1,27 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.yamllint: 1.15.0 -> 1.16.0
-Date: Tue, 02 Jul 2019 23:22:51 +0000
-Message-ID: <64169.r257196022@nixpkgs.nixlore.dev>
-In-Reply-To: <64169@nixpkgs.nixlore.dev>
-References: <64169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages: init serverless at 1.47.0 and update
+Date: Tue, 02 Jul 2019 23:23:52 +0000
+Message-ID: <64204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64169#pullrequestreview-257196022
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64204
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+I use `serverless` for a bunch of cloud function development stuff, and would love to be able to easily install it from `nixpkgs`.
 
-`$ nix-review pr 64169` passed
-diff LGTM
+###### Things done
 
-```
-$ nix build --no-link --keep-going --max-jobs 8 --option build-use-sandbox true -f /home/jon/.cache/nix-review/pr-64169-1/build.nix
-https://github.com/NixOS/nixpkgs/pull/64169
-2 package were build:
-python27Packages.yamllint python37Packages.yamllint
-```
+* Ran `./generate.sh`, and then committed changes (36977d3).
+* Added `serverless` to  `node-packages-v10.json`, ran `./generate.sh` again, and then commited changes (66d9abe).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64204
+base-commit: d0453ef9ce9f14e6f54a1a19ef3101d64d2f4240
