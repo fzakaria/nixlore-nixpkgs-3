@@ -1,12 +1,12 @@
 From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] Config::Onion:init at 1.007
-Date: Tue, 02 Jul 2019 12:42:49 +0000
-Message-ID: <64137.patch.0c8c246d3c14@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] Log::Any::Adapter::Log4perl:init at 0.09
+Date: Tue, 02 Jul 2019 12:42:50 +0000
+Message-ID: <64137.patch.5ae8ba45c0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <64137@nixpkgs.nixlore.dev>
 References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/0c8c246d3c14d6035bb4b8b4bf088d7854c0a6de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/5ae8ba45c0b99c0a78d28dd2dbecf1c572e4af64
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ad4238fb23c0..c4d632b4a08a 100644
+index c4d632b4a08a..f3009feed262 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2582,6 +2582,20 @@ let
+@@ -8932,6 +8932,20 @@ let
      };
    };
  
-+  ConfigOnion = buildPerlPackage rec {
-+    name = "Config-Onion-1.007";
++  LogAnyAdapterLog4perl = buildPerlPackage rec {
++    name = "Log-Any-Adapter-Log4perl-0.09";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DS/DSHEROH/${name}.tar.gz";
-+      sha256 = "327fddf68e138b2469e5a2bae37c733f87ca84caf61e1cfaa949be3d950da8af";
++      url = "mirror://cpan/authors/id/P/PR/PREACTION/${name}.tar.gz";
++      sha256 = "1197d3e412214be208800cf7bf5057b1fea15424539a2a7927cfe46f716ec1a5";
 +    };
-+    buildInputs = [ TestException YAML ];
-+    propagatedBuildInputs = [ ConfigAny HashMergeSimple Moo ];
++    propagatedBuildInputs = [ LogAny LogLog4perl ];
 +    meta = {
-+      description = "Layered configuration, because configs are like ogres";
++      homepage = https://github.com/preaction/Log-Any-Adapter-Log4perl;
++      description = "Log::Any adapter for Log::Log4perl";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   ConfigStd = buildPerlModule {
-     name = "Config-Std-0.903";
+   LogContextual = buildPerlPackage rec {
+     name = "Log-Contextual-0.008001";
      src = fetchurl {
