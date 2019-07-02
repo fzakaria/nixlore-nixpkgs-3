@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] irssi: 1.1.2 -> 1.1.3
-Date: Tue, 02 Jul 2019 15:17:27 +0000
-Message-ID: <64075.merged.1562080647@nixpkgs.nixlore.dev>
-In-Reply-To: <64075@nixpkgs.nixlore.dev>
-References: <64075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/deluge: add user/group/openFirewall opts and extraction packages to path
+Date: Tue, 02 Jul 2019 15:17:34 +0000
+Message-ID: <64112.rc299538970@nixpkgs.nixlore.dev>
+In-Reply-To: <64112.rc299479935@nixpkgs.nixlore.dev>
+References: <64112@nixpkgs.nixlore.dev> <64112.rc299479935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64075
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64112#discussion_r299538970
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 859bc7b65a733e60da63408ae363896caaea2f42.
+> diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
+> @@ -118,36 +118,78 @@ in {
+> [...]
+> +          '';
+> +        };
+>        };
+>  
+>        deluge.web = {
+>          enable = mkEnableOption "Deluge Web daemon";
+> +
+> +        user = mkOption {
+
+Having thought about this slightly more, I think keeping these as separate options would be valuable. 
+
+In my previous example, marked packets from a given user might be sent over a VPN (which would be a common use case for Deluge, being a torrent client), and it would be desirable to have the packets from the web interface not be sent over the VPN (so that users can access this interface), and one easy way to solve this would be to have the web interface run as a non-VPN user (and thus not have its packets marked).
