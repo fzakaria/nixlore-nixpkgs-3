@@ -1,37 +1,37 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "Thorsten Weber" <cpt.chaos83@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mysql: fix mysql test after #63862
-Date: Tue, 02 Jul 2019 22:47:06 +0000
-Message-ID: <64199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix mysql test after #63862 introduced non-functional initialScript
+Date: Tue, 02 Jul 2019 22:47:07 +0000
+Message-ID: <64199.patch.b7907dc1ae30@nixpkgs.nixlore.dev>
+In-Reply-To: <64199@nixpkgs.nixlore.dev>
+References: <64199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64199/commits/b7907dc1ae3097293e1bb05d2a0c679b0959dea3
 X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse @flokli 
-
-I took another look at the mysql test and noticed the initialScript printing a syntax error.
-
-###### Motivation for this change
-Fix mysql test after #63862 introduced non-functional initialScript.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/mysql.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64199
-base-commit: 5a7ab1963a95a7a805c9b05fe118dd2238815dd3
+diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
+index f712357b9ff0..abf9606aa366 100644
+--- a/nixos/tests/mysql.nix
++++ b/nixos/tests/mysql.nix
+@@ -29,10 +29,10 @@ import ./make-test.nix ({ pkgs, ...} : {
+         users.users.testuser = { };
+         services.mysql.enable = true;
+         services.mysql.initialScript = pkgs.writeText "mariadb-init.sql" ''
+-          echo "ALTER USER root@localhost IDENTIFIED WITH unix_socket;"
+-          echo "DELETE FROM mysql.user WHERE password = ''' AND plugin = ''';"
+-          echo "DELETE FROM mysql.user WHERE user = ''';"
+-          echo "FLUSH PRIVILEGES;"
++          ALTER USER root@localhost IDENTIFIED WITH unix_socket;
++          DELETE FROM mysql.user WHERE password = ''' AND plugin = ''';
++          DELETE FROM mysql.user WHERE user = ''';
++          FLUSH PRIVILEGES;
+         '';
+         services.mysql.ensureDatabases = [ "testdb" ];
+         services.mysql.ensureUsers = [{
