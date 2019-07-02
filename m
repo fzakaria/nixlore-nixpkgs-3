@@ -1,50 +1,53 @@
 From: "Paul Reimer" <paul@p-rimes.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] Rename vim plugin deoplete-jedi owner to deoplete-plugins
-Date: Tue, 02 Jul 2019 01:05:01 +0000
-Message-ID: <64085.patch.be356cddb94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] vimPlugins.LanguageClient-neovim: init at 2018-08-07
+Date: Tue, 02 Jul 2019 01:05:02 +0000
+Message-ID: <64085.patch.767e0e590541@nixpkgs.nixlore.dev>
 In-Reply-To: <64085@nixpkgs.nixlore.dev>
 References: <64085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085/commits/be356cddb94f29665e5effdf6f247755565a8268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64085/commits/767e0e590541a97fb4b27cb37312d174e4290842
 X-GitHub-Login: paulreimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 2 +-
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index d3046ef180c2..e38aeff9d49a 100644
+index e38aeff9d49a..5c7ff9df8007 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -484,7 +484,7 @@ let
-     pname = "deoplete-jedi";
-     version = "2019-06-30";
-     src = fetchFromGitHub {
--      owner = "zchee";
-+      owner = "deoplete-plugins";
-       repo = "deoplete-jedi";
-       rev = "763c7befa7bbe44aa00a0c832916958a16e71254";
-       sha256 = "1dvw8l8f0k9hkfv4n791lgm1lipf5n2xhjyrwx1px92j1h94i8f1";
+@@ -958,6 +958,17 @@ let
+     };
+   };
+ 
++  LanguageClient-neovim = buildVimPluginFrom2Nix {
++    pname = "LanguageClient-neovim";
++    version = "2018-08-07";
++    src = fetchFromGitHub {
++      owner = "autozimu";
++      repo = "LanguageClient-neovim";
++      rev = "dd45e31449511152f2127fe862d955237caa130f";
++      sha256 = "1i1c98r9fg1mzyl15b3grk6v7s7frwadh86rr1ggz7aq1gwfy7dq";
++    };
++  };
++
+   last256 = buildVimPluginFrom2Nix {
+     pname = "last256";
+     version = "2017-06-10";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index be34113299eb..337fc738326e 100644
+index 337fc738326e..17db1409c1ea 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -45,6 +45,7 @@ dag/vim-fish
- dag/vim2hs
- dannyob/quickfixstatus
- davidhalter/jedi-vim
-+deoplete-plugins/deoplete-jedi
- derekelkins/agda-vim
- derekwyatt/vim-scala
- dhruvasagar/vim-table-mode
-@@ -388,5 +389,4 @@ Yggdroot/indentLine
- zah/nim.vim
- zchee/deoplete-clang
- zchee/deoplete-go
--zchee/deoplete-jedi
- zig-lang/zig.vim
+@@ -13,6 +13,7 @@ andviro/flake8-vim
+ ap/vim-css-color
+ arcticicestudio/nord-vim
+ artur-shaik/vim-javacomplete2
++autozimu/LanguageClient-neovim
+ bazelbuild/vim-bazel
+ bbchung/clighter8
+ benmills/vimux
