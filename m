@@ -1,15 +1,28 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
-Date: Tue, 02 Jul 2019 06:55:28 +0000
-Message-ID: <63865.c507545836@nixpkgs.nixlore.dev>
-In-Reply-To: <63865@nixpkgs.nixlore.dev>
-References: <63865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/synapse-bt: init
+Date: Tue, 02 Jul 2019 06:58:02 +0000
+Message-ID: <63916.c507546541@nixpkgs.nixlore.dev>
+In-Reply-To: <63916@nixpkgs.nixlore.dev>
+References: <63916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-507545836
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63916#issuecomment-507546541
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I just spawned a test seconds before you force-pushed. So it might fail again haha
+> Instead of setting a default value for config you could do this inside the module implementation instead
+
+The reason I can't do this is that it causes this to be output to the configuration file:
+```toml
+[disk.directory]
+_type = "override"
+content = "/var/lib/synapse-bt/downloads"
+priority = 1000
+
+[disk.session]
+_type = "override"
+content = "/var/lib/synapse-bt/session"
+priority = 1000
+```
