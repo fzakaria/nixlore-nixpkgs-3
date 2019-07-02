@@ -1,15 +1,23 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune: 2019.01.20 -> 2019.07.01
-Date: Tue, 02 Jul 2019 22:36:28 +0000
-Message-ID: <64071.c507869755@nixpkgs.nixlore.dev>
-In-Reply-To: <64071@nixpkgs.nixlore.dev>
-References: <64071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-language-server: fix python2.7 build
+Date: Tue, 02 Jul 2019 22:39:30 +0000
+Message-ID: <64060.rc299713011@nixpkgs.nixlore.dev>
+In-Reply-To: <64060.rc299226729@nixpkgs.nixlore.dev>
+References: <64060@nixpkgs.nixlore.dev> <64060.rc299226729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64071#issuecomment-507869755
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64060#discussion_r299713011
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Oh, thanks for the notification. Unfortunately I do not have a Darwin machine to test on, so I'd appreciate some help on the error.
+> diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+> @@ -13,7 +13,7 @@
+>  , pylint ? null
+>  , rope ? null
+>  , yapf ? null
+> -}:
+> +, }:
+
+hmm weird, that's not a syntax error?
