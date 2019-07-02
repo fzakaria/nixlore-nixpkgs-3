@@ -1,43 +1,44 @@
 From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] Parser::MGC:init at 0.16
-Date: Tue, 02 Jul 2019 12:42:55 +0000
-Message-ID: <64137.patch.7c32d22d0130@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] Path::Iterator::Rule:init at 1.014
+Date: Tue, 02 Jul 2019 12:42:56 +0000
+Message-ID: <64137.patch.b631aa09f212@nixpkgs.nixlore.dev>
 In-Reply-To: <64137@nixpkgs.nixlore.dev>
 References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/7c32d22d0130f2783fcb25d4e20ecdf46a8f14a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137/commits/b631aa09f212d6799b80d481dbd3702139e2a0ac
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ee8a83b3cb3c..e75d9790f4f8 100644
+index e75d9790f4f8..dd97951ddc8e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12339,6 +12339,20 @@ let
-       sha256 = "659a2145441ef36d9835decaf83da308fcd03f49138cb3d90928e8bfc9f139d9";
+@@ -12365,6 +12365,21 @@ let
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
      };
    };
 +  
-+  ParserMGC = buildPerlPackage rec {
-+    name = "Parser-MGC-0.16";
++  PathIteratorRule = buildPerlPackage rec {
++    name = "Path-Iterator-Rule-1.014";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PE/PEVANS/${name}.tar.gz";
-+      sha256 = "744461c5f0c838012f3be8c58042a5560921200cc16db0e7d004a7f2b8137b91";
++      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
++      sha256 = "3f7401d8bed43fc9303409ef6d9f34b85a203de6944050bbeb95855d3298b1a6";
 +    };
-+    buildInputs = [ ModuleBuild ];
-+    propagatedBuildInputs = [ FileSlurpTiny ];
++    buildInputs = [ Filepushd PathTiny TestDeep TestFilename ];
++    propagatedBuildInputs = [ NumberCompare TextGlob TryTiny self."if" ];
 +    meta = {
-+      description = "Build simple recursive-descent parsers";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      homepage = https://github.com/dagolden/Path-Iterator-Rule;
++      description = "Iterative, recursive file finder";
++      license = stdenv.lib.licenses.asl20;
 +    };
 +  };
  
-   PathClass = buildPerlModule {
-     name = "Path-Class-0.37";
+   PathTiny = buildPerlPackage {
+     name = "Path-Tiny-0.108";
