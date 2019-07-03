@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt "clear linux" patches?
-Date: Wed, 03 Jul 2019 12:33:21 +0000
-Message-ID: <63708.c508073517@nixpkgs.nixlore.dev>
-In-Reply-To: <63708@nixpkgs.nixlore.dev>
-References: <63708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 1.24.0 -> 1.24.1
+Date: Wed, 03 Jul 2019 12:47:51 +0000
+Message-ID: <64010.merged.1562158071@nixpkgs.nixlore.dev>
+In-Reply-To: <64010@nixpkgs.nixlore.dev>
+References: <64010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-508073517
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64010
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't wait for a "ricer" option. :laughing:
+Merged into master as 6d3f8470b1f1bcc16dc4e7c0f9db24ffb1644c56.
