@@ -1,23 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/83] Staging next
-Date: Wed, 03 Jul 2019 11:59:36 +0000
-Message-ID: <64236.c508063232@nixpkgs.nixlore.dev>
-In-Reply-To: <64236@nixpkgs.nixlore.dev>
-References: <64236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
+Date: Wed, 03 Jul 2019 12:09:51 +0000
+Message-ID: <64209.c508066233@nixpkgs.nixlore.dev>
+In-Reply-To: <64209@nixpkgs.nixlore.dev>
+References: <64209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236#issuecomment-508063232
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-508066233
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automake fails
-```
-stripping (with command strip and flags -S) in /nix/store/67rfgwqzas6lrsymv0vinacbkmv57xzv-automake-1.15/bin 
-checking for references to /build/ in /nix/store/67rfgwqzas6lrsymv0vinacbkmv57xzv-automake-1.15...
-invalid ownership on file '/nix/store/67rfgwqzas6lrsymv0vinacbkmv57xzv-automake-1.15/bin/aclocal'
-```
-https://hydra.nixos.org/build/95671911
+> @grahamc I assume the threat model is:
 
-see https://github.com/NixOS/nixpkgs/issues/64126
+> > A user has some restricted sudo access (eg. only sudo foo --bar), and could use $PATH to make foo execute arbitrary programs as root if foo does a system() or similar.
+
+With Nix in the path, there is no illusion of restricting what programs a user can run with sudo. So, this makes no attempt to help with that. This is more about a problem with an attacker transparently replacing executables on the PATH. For example, replacing `vim` with a pwnd vim in the user's profile, they might never know because the $PATH looks right and they "never" use `nix-env`. As it currently stands, next time they run `sudo vim` they'll give this pwnd vim root access. With this PR, `sudo vim` would use the root-installed `vim`.
