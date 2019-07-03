@@ -1,42 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager: Can't connect to VPN
-Date: Wed, 03 Jul 2019 18:44:11 +0000
-Message-ID: <64259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: bump versions
+Date: Wed, 03 Jul 2019 18:48:12 +0000
+Message-ID: <64260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64259
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64260
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update providers to latest versions. Tested google, google-beta and postgresql
+ # ##### Things done
 
-When i try to connect to a VPN, just a red (!) appears. In the syslog, i see this messages:
-```
-Jul 03 20:35:15 ethmoid .wingpanel-wrap[14609]: VpnMenuItem.vala:93: An VPN is being connected but not active.
-Jul 03 20:35:15 ethmoid NetworkManager[961]: <error> [1562178915.1812] vpn-connection[0xf9e0b0,770884c2-9503-45eb-9a05-f0e30d5a31c1,"CyberGhost",0]: Failed to request VPN secrets #3: No agents were available for this request.
-Jul 03 20:35:15 ethmoid .wingpanel-wrap[14609]: VpnMenuItem.vala:93: An VPN is being connected but not active.
-```
-I tried 2 OpenVPN VPNs that worked in the past on Mac OS X (as it was named so) and elementary OS and also one vpnc.
-
-Not sure if the problem is related to Pantheon desktop or NetworkManager. Do VPNs work on GNOME?
-
-cc @worldofpeace
-
-### Steps to reproduce
-
-My config: https://github.com/davidak/nixos-config/tree/master/machines/ethmoid
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.49, NixOS, 19.03.172866.4649b6ef4b5 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172979.8634c3b6199, nixos-hardware, nixos-unstable-19.09pre183392.83ba5afcc96"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64259
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64260
+base-commit: fcd940feb1b313da7f8b912214241a87c3512bde
