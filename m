@@ -1,20 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
-Date: Wed, 03 Jul 2019 09:48:09 +0000
-Message-ID: <64209.c508023853@nixpkgs.nixlore.dev>
-In-Reply-To: <64209@nixpkgs.nixlore.dev>
-References: <64209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove me (garbas) as maintainer from packages
+Date: Wed, 03 Jul 2019 09:52:38 +0000
+Message-ID: <64239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-508023853
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64239
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Nix allows any user to install software in to their PATH. A crafty
-> > person with malicious intent could use Nix to alter the installed
-> > software of a given user without editing their PATH, and without any
-> > "writable" user directories in the PATH.
+since I don't have much time to maintain anything.
 
-I’m not sure I understand how they would do that without already having root?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64239
+base-commit: 732af03ace2e75f63e5cb986ba616cc0bc2e937c
