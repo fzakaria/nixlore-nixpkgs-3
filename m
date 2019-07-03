@@ -1,17 +1,20 @@
-From: "killercup" <killercup@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dua: init at 2.1.5
-Date: Wed, 03 Jul 2019 10:49:00 +0000
-Message-ID: <63656.c508043011@nixpkgs.nixlore.dev>
-In-Reply-To: <63656@nixpkgs.nixlore.dev>
-References: <63656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.03] signal-desktop: 1.25.1 -> 1.25.3 (backport)
+Date: Wed, 03 Jul 2019 10:50:08 +0000
+Message-ID: <63828.c508043330@nixpkgs.nixlore.dev>
+In-Reply-To: <63828@nixpkgs.nixlore.dev>
+References: <63828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63656#issuecomment-508043011
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63828#issuecomment-508043330
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse hm, I assumed this is only called dua-cli because it would otherwise conflict on crates.io with another package called dua. The binary is also called dua and it only ever referred to as dua except for the repo/rust library name.
+@GrahamcOfBorg test signal-desktop
 
-It's up to you. I don't mind changing it.
+This should succeed now :)
+1.25.2 was indeed affected by the blue screen bug on `19.03` (but not on `nixos-unstable`):
+https://github.com/signalapp/Signal-Desktop/releases/tag/v1.25.3:
+> This release fixes an issue that prevented Signal Desktop from starting up for some users on Ubuntu 19.04 who felt slightly nostalgic about seeing a frozen blue screen for the first time in years.
