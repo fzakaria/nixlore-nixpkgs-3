@@ -1,29 +1,19 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnupg22: 404 on PHID-FILE (SKS?) patch
-Date: Wed, 03 Jul 2019 15:09:59 +0000
-Message-ID: <64256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: 2019.01.20 -> 2019.07.01
+Date: Wed, 03 Jul 2019 15:11:22 +0000
+Message-ID: <64255.rc300012083@nixpkgs.nixlore.dev>
+In-Reply-To: <64255@nixpkgs.nixlore.dev>
+References: <64255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64256
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64255#discussion_r300012083
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building '/mnt/home/sw/nix/store/mi5rc63cmj951frls41lp4yhx4gisq68-file.drv'...
+> diff --git a/pkgs/applications/editors/kakoune/revert-uncaught-exceptions.patch b/pkgs/applications/editors/kakoune/revert-uncaught-exceptions.patch
+> @@ -0,0 +1,56 @@
+> +diff --git a/src/file.cc b/src/file.cc
 
-trying https://files.gnupg.net/file/data/qmxjhc6kuja3orybj7st/PHID-FILE-vvzlnw36427pdnug2amc/file
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download file from any mirror
-builder for '/mnt/home/sw/nix/store/mi5rc63cmj951frls41lp4yhx4gisq68-file.drv' failed with exit code 1
-cannot build derivation '/mnt/home/sw/nix/store/8yx4hmfhq4q7qc7h1q2na8ynhb1lyl9j-gnupg-2.2.16.drv': 1 dependencies couldn't be built
-```
-
-Looks like this patch was just added in #63964 #63952 ba23c14b842e but the file doesn't seem to exist (or perhaps the files.gnupg.net server is broken).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/64256
+Would be good to have this be `git-format-patch` output with the “this reverts commit…” bit intact.
