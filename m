@@ -1,31 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ycmd: build with python3
-Date: Wed, 03 Jul 2019 02:05:31 +0000
-Message-ID: <64219.patch.7249ed1c7bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.youcompleteme: Use python3 and update meta info
+Date: Wed, 03 Jul 2019 02:05:32 +0000
+Message-ID: <64219.patch.ba3dd20f370a@nixpkgs.nixlore.dev>
 In-Reply-To: <64219@nixpkgs.nixlore.dev>
 References: <64219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64219/commits/7249ed1c7bfeaee038a013095abef736129895e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64219/commits/ba3dd20f370adef238d6becb832ac4247b30dca3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/vim-plugins/overrides.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 001214093ee6..e264b3450c8c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9878,7 +9878,7 @@ in
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 0aa0fde972d5..edfad00defd4 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -416,19 +416,19 @@ self: super: {
+   youcompleteme = super.youcompleteme.overrideAttrs(old: {
+     buildPhase = ''
+       substituteInPlace plugin/youcompleteme.vim \
+-        --replace "'ycm_path_to_python_interpreter', '''" \
+-        "'ycm_path_to_python_interpreter', '${python}/bin/python'"
++        --replace "'ycm_python_interpreter_path', '''" \
++        "'ycm_python_interpreter_path', '${python3}/bin/python'"
  
-   ycmd = callPackage ../development/tools/misc/ycmd {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
--    python = python2;
-+    python = python3;
-   };
+       rm -r third_party/ycmd
+       ln -s ${ycmd}/lib/ycmd third_party
+     '';
  
-   yodl = callPackage ../development/tools/misc/yodl { };
+-    meta = {
++    meta = with stdenv.lib; {
+       description = "A code-completion engine for Vim";
+-      homepage = https://github.com/Valloric/YouCompleteMe;
+-      license = stdenv.lib.licenses.gpl3;
+-      maintainers = with stdenv.lib.maintainers; [marcweber jagajaga];
+-      platforms = stdenv.lib.platforms.unix;
++      homepage = "https://github.com/Valloric/YouCompleteMe";
++      license = licenses.gpl3;
++      maintainers = with maintainers; [ marcweber jagajaga ];
++      platforms = platforms.unix;
+     };
+   });
+ 
