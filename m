@@ -1,42 +1,35 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] !fixup
-Date: Wed, 03 Jul 2019 14:08:44 +0000
-Message-ID: <64250.patch.8c4ed06fb562@nixpkgs.nixlore.dev>
-In-Reply-To: <64250@nixpkgs.nixlore.dev>
-References: <64250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.matplotlib: 3.0.3 -> 3.1.1
+Date: Wed, 03 Jul 2019 14:11:04 +0000
+Message-ID: <64251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64250/commits/8c4ed06fb562ad59bdfd77f2895c26fb4675c77f
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64251
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix indentation
----
- .../tools/build-managers/wafHook/default.nix    | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/wafHook/default.nix b/pkgs/development/tools/build-managers/wafHook/default.nix
-index 28b0fcf09de6..4184bd5fe8cd 100644
---- a/pkgs/development/tools/build-managers/wafHook/default.nix
-+++ b/pkgs/development/tools/build-managers/wafHook/default.nix
-@@ -1,9 +1,10 @@
- { lib, stdenv, pkgs, python, makeSetupHook, waf }:
--  makeSetupHook {
--    deps = [ python ];
--    substitutions = {
--      inherit waf;
--      crossFlags = lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system)
--        ''--cross-compile "--cross-execute=${stdenv.targetPlatform.emulator pkgs}"'';
--    };
--  } ./setup-hook.sh
-+
-+makeSetupHook {
-+  deps = [ python ];
-+  substitutions = {
-+    inherit waf;
-+    crossFlags = lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system)
-+      ''--cross-compile "--cross-execute=${stdenv.targetPlatform.emulator pkgs}"'';
-+  };
-+} ./setup-hook.sh
+Update matplotlib to the current stable branch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64251
+base-commit: 184f1044f12dfc32583562660ddb516f86eb1531
