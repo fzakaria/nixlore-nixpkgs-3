@@ -1,17 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardening: Lynis recommendations
-Date: Wed, 03 Jul 2019 20:19:57 +0000
-Message-ID: <63768.c508241011@nixpkgs.nixlore.dev>
-In-Reply-To: <63768@nixpkgs.nixlore.dev>
-References: <63768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: use -iframework instead of -F
+Date: Wed, 03 Jul 2019 21:10:34 +0000
+Message-ID: <63904.rc300154954@nixpkgs.nixlore.dev>
+In-Reply-To: <63904.rc298776622@nixpkgs.nixlore.dev>
+References: <63904@nixpkgs.nixlore.dev> <63904.rc298776622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63768#issuecomment-508241011
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63904#discussion_r300154954
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak Yes one of the scanners is `ossim` (which uses `openvas` as you'd be aware of), and the other is from Qualys. Thank you for clarifying the issue.
+> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+> @@ -70,12 +70,12 @@ ccWrapper_addCVars () {
+>      local role_post role_pre
+>      getHostRoleEnvHook
+>  
+> -    if [[ -d "$1/include" ]]; then
+> -        export NIX_${role_pre}CFLAGS_COMPILE+=" ${ccIncludeFlag:--isystem} $1/include"
 
-Entirely unrelated to this issue: I'm very glad to know who you work for! If you're able to lend any assistance I would greatly appreciate it: https://discourse.nixos.org/t/need-help-packaging-gsa/3345
+Oh oops, thanks.
