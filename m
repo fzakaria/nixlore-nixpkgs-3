@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/83] gnome3.gedit: don't set buildtype
-Date: Wed, 03 Jul 2019 07:02:25 +0000
-Message-ID: <64236.patch.f2125d701bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/83] gnome3.gnome-books: don't set buildtype
+Date: Wed, 03 Jul 2019 07:02:26 +0000
+Message-ID: <64236.patch.16bade005dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/f2125d701bb3ff1f1f8d71397832e6a688549791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/16bade005dd43f810de130dd223f7e1c99749210
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Plain is now default.
 ---
- pkgs/desktops/gnome-3/apps/gedit/default.nix | 4 ----
+ pkgs/desktops/gnome-3/apps/gnome-books/default.nix | 4 ----
  1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-index 532e8dcb0f08..2dcd265e2e48 100644
---- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-@@ -32,10 +32,6 @@ stdenv.mkDerivation rec {
-     patchShebangs plugins/externaltools/scripts/gedit-tool-merge.pl
-   '';
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-books/default.nix b/pkgs/desktops/gnome-3/apps/gnome-books/default.nix
+index b9fb2dc05a06..6edf86ec552b 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-books/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-books/default.nix
+@@ -14,10 +14,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1wkcywcwwszj9mldr0lngczqdz7hys08rr1nd2k6rs8ykzs2z7m4";
+   };
  
 -  mesonFlags = [
--    "--buildtype=plain" # don't require git
+-    "--buildtype=plain"
 -  ];
 -
-   # Reliably fails to generate gedit-file-browser-enum-types.h in time
-   enableParallelBuilding = false;
- 
+   nativeBuildInputs = [
+     meson ninja pkgconfig gettext libxslt desktop-file-utils
+     docbook_xsl docbook_xml_dtd_42 wrapGAppsHook python3
