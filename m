@@ -1,15 +1,15 @@
-From: "OpenSourceAnarchist" <OpenSourceAnarchist@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt "clear linux" patches?
-Date: Wed, 03 Jul 2019 14:21:07 +0000
-Message-ID: <63708.c508114506@nixpkgs.nixlore.dev>
-In-Reply-To: <63708@nixpkgs.nixlore.dev>
-References: <63708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-12_x: 12.4.0 -> 12.5.0
+Date: Wed, 03 Jul 2019 14:29:52 +0000
+Message-ID: <63883.c508118058@nixpkgs.nixlore.dev>
+In-Reply-To: <63883@nixpkgs.nixlore.dev>
+References: <63883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-508114506
-X-GitHub-Login: OpenSourceAnarchist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63883#issuecomment-508118058
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devhell You jest, but I am very eager to switch from a riced GentooLTO install to NixOS when it becomes easy to build all locally optimized, aggressively compiled packages :)
+fyi, it was [fixed in upstream](https://github.com/nodejs/node/pull/28490) which is included in the [v12.6.0 release](https://github.com/NixOS/nixpkgs/pull/64253)
