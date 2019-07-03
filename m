@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netdata: update build config
-Date: Wed, 03 Jul 2019 18:00:18 +0000
-Message-ID: <64241.c508196722@nixpkgs.nixlore.dev>
-In-Reply-To: <64241@nixpkgs.nixlore.dev>
-References: <64241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] way-cooler: Mark as broken
+Date: Wed, 03 Jul 2019 18:01:17 +0000
+Message-ID: <64138.c508197047@nixpkgs.nixlore.dev>
+In-Reply-To: <64138@nixpkgs.nixlore.dev>
+References: <64138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64241#issuecomment-508196722
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138#issuecomment-508197047
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build netdata
+@matthiasbeyer Cool, thank you!
