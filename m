@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] way-cooler: Mark as broken
-Date: Wed, 03 Jul 2019 16:51:04 +0000
-Message-ID: <64138.merged.1562172664@nixpkgs.nixlore.dev>
-In-Reply-To: <64138@nixpkgs.nixlore.dev>
-References: <64138@nixpkgs.nixlore.dev>
+Subject: Re: Nix doesn't like the hardened profile
+Date: Wed, 03 Jul 2019 16:57:08 +0000
+Message-ID: <64078.c508174492@nixpkgs.nixlore.dev>
+In-Reply-To: <64078@nixpkgs.nixlore.dev>
+References: <64078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64138
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64078#issuecomment-508174492
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48afae7da7e19d8678f02d2606ee1280b0bfb19f.
+I forgot to mention that ` security.allowUserNamespaces = mkDefault false;` is incompatible with nix sandboxing(also why?)
