@@ -1,40 +1,54 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdesktop: 1.8.3 -> 1.8.6 (security release)
-Date: Wed, 03 Jul 2019 20:38:26 +0000
-Message-ID: <64265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdesktop: 1.8.3 -> 1.8.6
+Date: Wed, 03 Jul 2019 20:38:27 +0000
+Message-ID: <64265.patch.44b450592c70@nixpkgs.nixlore.dev>
+In-Reply-To: <64265@nixpkgs.nixlore.dev>
+References: <64265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64265/commits/44b450592c701bf2a79a2c4bc4d780a334396834
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Security release, fixing issue with as-yet-unassigned CVE. Debian are using DSA-4473-1/DLA-1837-1.
+security release, fixing issue with as-yet-unassigned CVE. debian are using
+DSA-4473-1/DLA-1837-1.
 
-https://groups.google.com/forum/#!topic/rdesktop-announce/czgpKDfm2D0
-
-Also switching to github source because they don't seem to be keeping their sourceforge tarballs up to date. This also requires adding a `preConfigure` step and `autoconf`/`automake` build deps.
-
-I think the best thing is to similarly bump 19.03 as there's so little clarity from upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+switching to github source because they don't seem to be keeping their
+sourceforge tarballs up to date
 ---
+ .../networking/remote/rdesktop/default.nix         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64265
-base-commit: 3ff069d02932657676b5f48ee966bb7ef0744675
+diff --git a/pkgs/applications/networking/remote/rdesktop/default.nix b/pkgs/applications/networking/remote/rdesktop/default.nix
+index 9cd6083f40cc..5f737cacb465 100644
+--- a/pkgs/applications/networking/remote/rdesktop/default.nix
++++ b/pkgs/applications/networking/remote/rdesktop/default.nix
+@@ -1,18 +1,20 @@
+-{stdenv, fetchurl, openssl, libX11, libgssglue, pkgconfig
++{stdenv, fetchFromGitHub, openssl, libX11, libgssglue, pkgconfig, autoreconfHook
+ , enableCredssp ? (!stdenv.isDarwin)
+ } :
+ 
+ stdenv.mkDerivation (rec {
+   pname = "rdesktop";
+-  version = "1.8.3";
++  version = "1.8.6";
+   name = "${pname}-${version}";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${name}.tar.gz";
+-    sha256 = "1r7c1rjmw2xzq8fw0scyb453gy9z19774z1z8ldmzzsfndb03cl8";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02sbhnqbasa54c75c86qw9w9h9sxxbnldj7bjv2gvn18lmq5rm20";
+   };
+ 
+-  nativeBuildInputs = [pkgconfig];
++  nativeBuildInputs = [pkgconfig autoreconfHook];
+   buildInputs = [openssl libX11]
+     ++ stdenv.lib.optional enableCredssp libgssglue;
+ 
