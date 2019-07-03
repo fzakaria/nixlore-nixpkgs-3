@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtube: 18.11.0 -> 19.6.0
-Date: Wed, 03 Jul 2019 00:28:34 +0000
-Message-ID: <64207.r257210793@nixpkgs.nixlore.dev>
-In-Reply-To: <64207@nixpkgs.nixlore.dev>
-References: <64207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrooge: 2.19.1 -> 2.20.0
+Date: Wed, 03 Jul 2019 00:33:10 +0000
+Message-ID: <64206.r257211757@nixpkgs.nixlore.dev>
+In-Reply-To: <64206@nixpkgs.nixlore.dev>
+References: <64206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64207#pullrequestreview-257210793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64206#pullrequestreview-257211757
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`$ nix-review pr 64207` passes
+`$ nix-review pr 64206` passes
 diff LGTM
 binary works
-
 ```
-$ nix build --no-link --keep-going --max-jobs 8 --option build-use-sandbox true -f /home/jon/.cache/nix-review/pr-64207-1/build.nix
-https://github.com/NixOS/nixpkgs/pull/64207
+[3 built, 120 copied (150.0 MiB), 26.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/64206
 1 package were build:
-smtube
+skrooge
 ```
 ```
-./results/smtube/bin/smtube
-...
-# opens browsing window
+./results/skrooge/bin/skrooge --help
+##WARNING: Icon theme "breeze" not found.
+##WARNING: Icon theme "breeze" not found.
+##WARNING: Error: standard icon theme "breeze" not found!
+##WARNING: Icon [skrooge] not found
+Usage: ./results/skrooge/bin/skrooge [options] URL
+Personal finances management made simple
+
+Options:
+  -v, --version              Displays version information.
+  -h, --help                 Displays this help.
+  -e, --env                  Display environment variables used by this
+                             application.
+  --author                   Show author information.
+  --license                  Show license information.
+  --desktopfile <file name>  The base file name of the desktop entry for this
+                             application.
+
+Arguments:
+  URL                        Document to open
+```
+```
+./results/skrooge/bin/skrooge # opens window
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
