@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-music-scripts: fix build
-Date: Wed, 03 Jul 2019 03:09:24 +0000
-Message-ID: <64221.c507920134@nixpkgs.nixlore.dev>
-In-Reply-To: <64221@nixpkgs.nixlore.dev>
-References: <64221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.i3pystatus: drop praw
+Date: Wed, 03 Jul 2019 03:10:05 +0000
+Message-ID: <64103.merged.1562123405@nixpkgs.nixlore.dev>
+In-Reply-To: <64103@nixpkgs.nixlore.dev>
+References: <64103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64221#issuecomment-507920134
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64103
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.. now i feel terrible, `pythonPackages.google-music-scripts: fix build`, that way the ofBorg bot is able to build the package that is listed prior to the ':'
-
-https://github.com/NixOS/ofborg#automatic-building
+Merged into master as fb0d1c5d3e8c1eb0cb6a7413c52b1c077b6ad777.
