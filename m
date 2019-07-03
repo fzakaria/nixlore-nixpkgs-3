@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sauce-connect: 4.5.1 -> 4.5.4
-Date: Wed, 03 Jul 2019 19:17:28 +0000
-Message-ID: <64261.rc300117946@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2019 19:18:14 +0000
+Message-ID: <64261.rc300118174@nixpkgs.nixlore.dev>
 In-Reply-To: <64261.patch.7d84dd91a566@nixpkgs.nixlore.dev>
 References: <64261@nixpkgs.nixlore.dev> <64261.patch.7d84dd91a566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64261#discussion_r300117946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64261#discussion_r300118174
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +  version = "4.5.4";
 >  
 >    src = fetchurl (
->      if stdenv.hostPlatform.system == "x86_64-linux" then {
 
-you may want to do an assertion that checks to see if the else branch will land on a darwin system.
-
+maybe bring in the hostPlatform namespace so you can use just "system" instead of that long path?
 ```suggestion
-    assertOneOf "hostPlatform" stdenv.hostPlatform.system [ "x86_64-linux" "i686-linux" "x86_64-darwin" ]
-    if stdenv.hostPlatform.system == "x86_64-linux" then {
+   src = with stdenv.hostPlatform; fetchurl (
 ```
