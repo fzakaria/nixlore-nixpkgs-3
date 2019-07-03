@@ -1,22 +1,26 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
-Date: Wed, 03 Jul 2019 07:51:57 +0000
-Message-ID: <64209.c507982462@nixpkgs.nixlore.dev>
-In-Reply-To: <64209@nixpkgs.nixlore.dev>
-References: <64209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smimesign: init at v0.0.13
+Date: Wed, 03 Jul 2019 07:52:15 +0000
+Message-ID: <64163.rc299820776@nixpkgs.nixlore.dev>
+In-Reply-To: <64163.patch.d7bdab7ac871@nixpkgs.nixlore.dev>
+References: <64163@nixpkgs.nixlore.dev> <64163.patch.d7bdab7ac871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-507982462
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64163#discussion_r299820776
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds like a good idea but I am not sure we have a clear picture of "valid" uses.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1570,6 +1570,11 @@
+>      github = "endgame";
+>      name = "Jack Kelly";
+>    };
+> +  enorris = {
+> +      name = "Eric Norris";
+> +      email = "erictnorris@gmail.com";
+> +      github = "ericnorris";
+> +  };
 
-For the `mtr` problem you should be using `programs.mtr.enable` anyway….
-
-I have the feeling that we might be able to accept this since we are already breaking so many "standard" assumptions when compared to other Distros (Debian, Fedora, …). It might still be an infinite source of user confusion (paradoxically; it should have been the other way) as it used to work on likely works everywhere else. I am also thinking about stuff like `ruby`, `python`, … "virtualenvs" where sudo might be used seldomly and we do not know about it.
-
-As with any change: We can try and roll back if things are too broken. I would definitely prefer some kind of A/B-Testing for these but we don't have that.
-(`nixos.experiements.enable = true;` anyone? :-))
+Please move this hunk to a new commit (the first in your series).
