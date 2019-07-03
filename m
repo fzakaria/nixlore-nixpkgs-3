@@ -1,31 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: init at 0.3.0
-Date: Wed, 03 Jul 2019 18:29:24 +0000
-Message-ID: <64245.rc300099498@nixpkgs.nixlore.dev>
-In-Reply-To: <64245.patch.02d79ced9016@nixpkgs.nixlore.dev>
-References: <64245@nixpkgs.nixlore.dev> <64245.patch.02d79ced9016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.0.3 -> 3.1.1
+Date: Wed, 03 Jul 2019 18:33:12 +0000
+Message-ID: <64251.c508208474@nixpkgs.nixlore.dev>
+In-Reply-To: <64251@nixpkgs.nixlore.dev>
+References: <64251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64245#discussion_r300099498
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64251#issuecomment-508208474
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ashleygwilliams";
-> +    repo = "cargo-generate";
-> +    rev = "v${version}";
-> +    sha256 = "0n6na6xq4bvs9hc7vc86qqmlrkv824qdmja27b21l2wz3l77r4jb";
-> +  };
-> +
-> +  cargoSha256 = "1y15m2kb2rcrycdrh3ma13kvs23xgcy7zyzy8ap3j1ncd4f99z2i";
+Release notes for v3.1.0
+```
+The first release of the v3.1 series
 
-I got a different hash. If you copied this from another nix expression, it will reuse the hash for the previous artifacts before trying to do a fresh pull.
+This version of Matplotlib support Python 3.6+
 
-```suggestion
-  cargoSha256 = "00fgzh1s63rr1vs3ahra604m81fc4imx3s09brw2y0n46syhwypi";
+Highlights of this release include:
+
+ - A helper method for scatter legends
+ - Secondary axis support (ex, degrees and radians)
+ - A concise date formatter
+ - No longer requires a framework build of Python to use OSX backend
+ - Major and minor ticks will no longer collide by default
+ - A progress callback for animations
+ - mplot3D is always registered
+ - deprecated mlab functions have been removed
+ - Many function calls have become stricter about invalid or ignored input
+```
+
+Release notes for v3.1.1
+```
+The first bug-fix release of the 3.1 series
+
+Locator.nonsingular return order API change
+Lots of backports of various bug fixes.
 ```
