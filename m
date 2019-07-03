@@ -1,16 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: 1.5.0 -> 1.5.3
-Date: Wed, 03 Jul 2019 13:51:50 +0000
-Message-ID: <63220.c508102199@nixpkgs.nixlore.dev>
-In-Reply-To: <63220@nixpkgs.nixlore.dev>
-References: <63220@nixpkgs.nixlore.dev>
+Subject: Re: [Package request]: WriteFreely
+Date: Wed, 03 Jul 2019 18:48:18 +0000
+Message-ID: <63335.c508213582@nixpkgs.nixlore.dev>
+In-Reply-To: <63335@nixpkgs.nixlore.dev>
+References: <63335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63220#issuecomment-508102199
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63335#issuecomment-508213582
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Thank you for the invitation!
-It will be helpful if I could call @GrahamcOfBorg in the future.
+Waiting on https://github.com/adisbladis/vgo2nix/issues/23
