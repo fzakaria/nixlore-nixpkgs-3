@@ -1,21 +1,21 @@
-From: "wiktor-k" <wiktor-k@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.03] gnupg: change default keyserver to non-SKS
-Date: Wed, 03 Jul 2019 19:21:00 +0000
-Message-ID: <63964.c508223905@nixpkgs.nixlore.dev>
-In-Reply-To: <63964@nixpkgs.nixlore.dev>
-References: <63964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 5.3.0 -> 5.4.0 + patches for CVE-2019-10161, CVE-2019-10166, CVE-2019-10167 and CVE-2019-10168
+Date: Wed, 03 Jul 2019 19:25:27 +0000
+Message-ID: <63921.c508225237@nixpkgs.nixlore.dev>
+In-Reply-To: <63921@nixpkgs.nixlore.dev>
+References: <63921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964#issuecomment-508223905
-X-GitHub-Login: wiktor-k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63921#issuecomment-508225237
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog, `self-sigs-only` as far as I understand will drop all non-self-signatures from a key. So compared to keys.openpgp.org you can import any key and you'll get full User IDs, no verification necessary so as many keys as SKS has you can import them all and they'll be usable (currently keys with no User IDs aren't nicely supported in GnuPG).
+Here seems to be as good a place as any to document _why_ one of the patches doesn't work on darwin. After some investigation it turns out it's for the same reason we build from the tarball on darwin, and that's because darwin's `rpcgen` is a bit weird and troublesome. One result of this is not being able to handle `libvirt`'s protocol `.x` files. It seems we use the tarball on darwin because it comes with pre-generated protocols, so we don't have to worry about `rpcgen` troubles.
 
-The real drawback of `self-sigs-only` is no Web of Trust. This is an issue for some parties (e.g. Gentoo that [has their own CA](https://lists.gnupg.org/pipermail/gnupg-users/2019-July/062202.html)).
+The patch in question however touches one of the source's `.x` files and therefore prompts a rebuild of it, which fails.
 
-I'm not pushing for it, just wanted to share the option.
+Now, it is _possible_ for a macos `rpcgen` to build `libvirt`'s `.x` files - homebrew seem to have managed to get it working, which is what is used by `libvirt`'s travis: https://libvirt.org/git/?p=libvirt.git;a=blob;f=.travis.yml;h=b510c810835f2f8447e
 
-(For some closed circles and when one controls the domain [Web Key Directory](https://www.kernel.org/category/signatures.html#using-the-web-key-directory) is a fine middle-ground, keys are fetched over secure connection and cannot be spammed. Gentoo and Debian already publish developer key's via WKD, is NixOS planning to? :) ).
+Related thread: https://www.redhat.com/archives/libvir-list/2017-January/msg00937.html
