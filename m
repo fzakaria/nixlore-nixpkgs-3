@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byacc: 20180609 -> 20190617
-Date: Wed, 03 Jul 2019 08:03:00 +0000
-Message-ID: <63990.r257319838@nixpkgs.nixlore.dev>
-In-Reply-To: <63990@nixpkgs.nixlore.dev>
-References: <63990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: fix rust build-support debug build type
+Date: Wed, 03 Jul 2019 08:03:17 +0000
+Message-ID: <63762.c507986304@nixpkgs.nixlore.dev>
+In-Reply-To: <63762@nixpkgs.nixlore.dev>
+References: <63762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63990#pullrequestreview-257319838
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63762#issuecomment-507986304
+X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good to me.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@illegalprime could you help to review this?
