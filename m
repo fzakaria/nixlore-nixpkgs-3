@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nagios: module updates
-Date: Wed, 03 Jul 2019 08:24:30 +0000
-Message-ID: <62061.rc299833125@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2019 10:18:04 +0000
+Message-ID: <62061.rc299883094@nixpkgs.nixlore.dev>
 In-Reply-To: <62061.rc292715471@nixpkgs.nixlore.dev>
 References: <62061@nixpkgs.nixlore.dev> <62061.rc292715471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62061#discussion_r299833125
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62061#discussion_r299883094
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    users.groups.nagios = { };
 
-Yes, sorry about the silence.
+No problem. Thanks @peterhoeg!
