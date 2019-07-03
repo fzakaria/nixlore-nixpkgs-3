@@ -1,71 +1,71 @@
 From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/nscd: let systemd manage directories
-Date: Wed, 03 Jul 2019 22:45:45 +0000
-Message-ID: <64268.patch.597563d24847@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/nscd: run with a dynamic user
+Date: Wed, 03 Jul 2019 22:45:46 +0000
+Message-ID: <64268.patch.de251704d663@nixpkgs.nixlore.dev>
 In-Reply-To: <64268@nixpkgs.nixlore.dev>
 References: <64268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268/commits/597563d248470857470481681e3d187866c4a3b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268/commits/de251704d66331f61417b9eaa42c58270ea6c766
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously this module created both /var/db/nscd and /run/nscd using
-shell commands in a preStart script. Note that both of these paths are
-hard-coded in the nscd source. (Well, the latter is actually
-/var/run/nscd but /var/run is a symlink to /run so it works out the
-same.)
+nscd doesn't create any files outside of /run/nscd unless the nscd.conf
+"persistent" option is used, which we don't do by default. Therefore it
+doesn't matter what UID/GID we run this service as, so long as it isn't
+shared with any other running processes.
 
-/var/db/nscd is only used if the nscd.conf "persistent" option is turned
-on for one or more databases, which it is not in our default config
-file. I'm not even sure persistent mode can work under systemd, since
-`nscd --shutdown` is not synchronous so systemd will always
-unceremoniously kill nscd without reliably giving it time to mark the
-databases as unused. Nonetheless, if someone wants to use that option,
-they can ensure the directory exists using systemd.tmpfiles.rules.
+/run/nscd does need to be owned by the same UID that the service is
+running as, but systemd takes care of that for us thanks to the
+RuntimeDirectory directive.
 
-systemd can create /run/nscd for us with the RuntimeDirectory directive,
-with the added benefit of causing systemd to delete the directory on
-service stop or restart. The default value of RuntimeDirectoryMode is
-755, the same as the mode which this module was using before.
+If someone wants to turn on the "persistent" option, they need to
+manually configure users.users.nscd and systemd.tmpfiles.rules so that
+/var/db/nscd is owned by the same user that nscd runs as.
 
-I don't think the `rm -f /run/nscd/nscd.pid` was necessary after NixOS
-switched to systemd and used its PIDFile directive, because systemd
-deletes the specified file after the service stops, and because the file
-can't persist across reboots since /run is a tmpfs. Even if the file
-still exists when nscd starts, it's only a problem if the pid it
-contains has been reused by another process, which is unlikely. Anyway,
-this change makes that deletion even less necessary, because now systemd
-deletes the entire /run/nscd directory when the service stops.
+In an all-defaults boot.isContainer configuration of NixOS, this removes
+the only user which did not have a pre-assigned UID.
 ---
- nixos/modules/services/system/nscd.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ nixos/modules/services/system/nscd.conf | 1 -
+ nixos/modules/services/system/nscd.nix  | 7 ++-----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
+diff --git a/nixos/modules/services/system/nscd.conf b/nixos/modules/services/system/nscd.conf
+index 603a5d01acce..b294e9339185 100644
+--- a/nixos/modules/services/system/nscd.conf
++++ b/nixos/modules/services/system/nscd.conf
+@@ -6,7 +6,6 @@
+ # fallback to trying to handle the request by itself. Which won't work as glibc
+ # is not aware of the path in which the nss modules live.  As a workaround, we
+ # have `enable-cache yes` with an explicit ttl of 0
+-server-user             nscd
+ threads                 1
+ paranoia                no
+ debug-level             0
 diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-index d9444a279eaa..146440035396 100644
+index 146440035396..cf034caa1285 100644
 --- a/nixos/modules/services/system/nscd.nix
 +++ b/nixos/modules/services/system/nscd.nix
-@@ -51,13 +51,6 @@ in
+@@ -39,11 +39,6 @@ in
+   config = mkIf cfg.enable {
+     environment.etc."nscd.conf".text = cfg.config;
  
-         environment = { LD_LIBRARY_PATH = nssModulesPath; };
- 
--        preStart =
--          ''
--            mkdir -m 0755 -p /run/nscd
--            rm -f /run/nscd/nscd.pid
--            mkdir -m 0755 -p /var/db/nscd
--          '';
+-    users.users.nscd =
+-      { isSystemUser = true;
+-        description = "Name service cache daemon user";
+-      };
 -
-         restartTriggers = [
-           config.environment.etc.hosts.source
-           config.environment.etc."nsswitch.conf".source
-@@ -67,6 +60,7 @@ in
+     systemd.services.nscd =
+       { description = "Name Service Cache Daemon";
+ 
+@@ -60,6 +55,8 @@ in
          serviceConfig =
            { ExecStart = "@${pkgs.glibc.bin}/sbin/nscd nscd";
              Type = "forking";
-+            RuntimeDirectory = "nscd";
++            User = "nscd";
++            DynamicUser = true;
+             RuntimeDirectory = "nscd";
              PIDFile = "/run/nscd/nscd.pid";
              Restart = "always";
-             ExecReload =
