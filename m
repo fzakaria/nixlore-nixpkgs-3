@@ -1,40 +1,49 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune: 2019.01.20 -> 2019.07.01
-Date: Wed, 03 Jul 2019 15:06:02 +0000
-Message-ID: <64255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune: 2019.01.20 -> 2019.07.01
+Date: Wed, 03 Jul 2019 15:06:03 +0000
+Message-ID: <64255.patch.2eac7548026e@nixpkgs.nixlore.dev>
+In-Reply-To: <64255@nixpkgs.nixlore.dev>
+References: <64255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64255/commits/2eac7548026ef1c461849883be191ff65d1927c6
 X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One commit is reverted for Mac OS, since std::uncaught_exceptions()
-isn't allowed when pinning OS X version to 10.10.
-
-###### Motivation for this change
-
-New release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Path size: 41,022,312 -> 41,221,984
-
 ---
+ pkgs/applications/editors/kakoune/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64255
-base-commit: 08ea10ad400d43b1a393b79bd6846130ee70cc03
+diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+index 8dfcc4856680..065657d16e2e 100644
+--- a/pkgs/applications/editors/kakoune/default.nix
++++ b/pkgs/applications/editors/kakoune/default.nix
+@@ -4,12 +4,12 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "kakoune-unwrapped";
+-  version = "2019.01.20";
++  version = "2019.07.01";
+   src = fetchFromGitHub {
+     repo = "kakoune";
+     owner = "mawww";
+     rev = "v${version}";
+-    sha256 = "04ak1jm7b1i03sx10z3fxw08rn692y2fj482jn5kpzfzj91b2ila";
++    sha256 = "0jdkldq5rygzc0wcxr1j4fmp2phciy8602ghhf6xq21a9bq2v639";
+   };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
+@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
+     export version="v${version}"
+   '';
+ 
++  doInstallCheckPhase = true;
++  installCheckPhase = ''
++    $out/bin/kak -ui json -E "kill 0"
++  '';
++
+   meta = {
+     homepage = http://kakoune.org/;
+     description = "A vim inspired text editor";
