@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di: 4.47 -> 4.47.1
-Date: Wed, 03 Jul 2019 07:14:18 +0000
-Message-ID: <64007.merged.1562138058@nixpkgs.nixlore.dev>
-In-Reply-To: <64007@nixpkgs.nixlore.dev>
-References: <64007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor: make apparmor cross-compile
+Date: Wed, 03 Jul 2019 07:26:33 +0000
+Message-ID: <63999.c507974813@nixpkgs.nixlore.dev>
+In-Reply-To: <63999@nixpkgs.nixlore.dev>
+References: <63999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64007
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63999#issuecomment-507974813
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 467ce7b534f8673ac3d0aca6d96732cd26ff275a.
+@FRidh unfortunately, no. I will try to, though.
