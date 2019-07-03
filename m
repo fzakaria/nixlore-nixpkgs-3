@@ -1,15 +1,19 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-music-scripts: fix build
-Date: Wed, 03 Jul 2019 07:46:08 +0000
-Message-ID: <64221.c507980733@nixpkgs.nixlore.dev>
-In-Reply-To: <64221@nixpkgs.nixlore.dev>
-References: <64221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worker: 3.15.4 -> 4.0.0
+Date: Wed, 03 Jul 2019 07:47:18 +0000
+Message-ID: <64229.r257312425@nixpkgs.nixlore.dev>
+In-Reply-To: <64229@nixpkgs.nixlore.dev>
+References: <64229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64221#issuecomment-507980733
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64229#pullrequestreview-257312425
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case you agree with the above, I added a commit disabling that test.
+Approved.
+
+Diff looks good to me.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
