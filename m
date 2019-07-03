@@ -1,17 +1,27 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
-Date: Wed, 03 Jul 2019 03:26:42 +0000
-Message-ID: <63865.c507922912@nixpkgs.nixlore.dev>
-In-Reply-To: <63865@nixpkgs.nixlore.dev>
-References: <63865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
+Date: Wed, 03 Jul 2019 04:39:36 +0000
+Message-ID: <63589.rc299774016@nixpkgs.nixlore.dev>
+In-Reply-To: <63589.patch.fa7701925048@nixpkgs.nixlore.dev>
+References: <63589@nixpkgs.nixlore.dev> <63589.patch.fa7701925048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-507922912
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r299774016
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp I tried the `docker load` command locally with the `x86_64` image, and it works fine.
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +        # TODO: uncomment this once mautrix-telegram v0.5.3 is out (https://github.com/tulir/mautrix-telegram/pull/332)
+> +        #EnvironmentFile = cfg.environmentFile;
+> +      };
+> +    };
+> +
+> +    # TODO: define a common option to be used by all future Matrix homeserver implementations
+> +    # instead of assuming the use of Synapse.
+> +    services.matrix-synapse.app_service_config_files = [ "${serviceConfig}/registration.yaml" ];
 
-I want to try running these tests locally. How can I run this specific test?
+What if this bridge is running in a different machine than the homeserver? Can you please add an option to disable this ?
