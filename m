@@ -1,12 +1,12 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/83] postgresql_10: 10.8 -> 10.9
-Date: Wed, 03 Jul 2019 07:01:51 +0000
-Message-ID: <64236.patch.76d3cbb096bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/83] postgresql_11: 11.3 -> 11.4
+Date: Wed, 03 Jul 2019 07:01:52 +0000
+Message-ID: <64236.patch.5ba133ed2ed6@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/76d3cbb096bcc61eb00d285428b5916480b08c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/5ba133ed2ed6c47e2eff34e7332132af7a43704c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index c1d1755d81d9..f30c0305e7ef 100644
+index f30c0305e7ef..440ee15a5180 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -186,9 +186,9 @@ in self: {
+@@ -194,9 +194,9 @@ in self: {
    };
  
-   postgresql_10 = self.callPackage generic {
--    version = "10.8";
-+    version = "10.9";
-     psqlSchema = "10.0"; # should be 10, but changing it is invasive
--    sha256 = "0pfdmy4w95b49w9rkn8dwvzmi2brpqfvbxd04y0k0s0xvymc565i";
-+    sha256 = "0m0gbf7nwgag6a1z5f9xszwzgf2xhx0ncakyxwxlzs87n1zk32wm";
-     this = self.postgresql_10;
+   postgresql_11 = self.callPackage generic {
+-    version = "11.3";
++    version = "11.4";
+     psqlSchema = "11.1"; # should be 11, but changing it is invasive
+-    sha256 = "0baj61ym7jnl195qcq4hq6225kfz6879j8zx3n148n92zj1f119a";
++    sha256 = "12ycjlqncijgmd5z078ybwda8ilas96lc7nxxmdq140mzpgjv002";
+     this = self.postgresql_11;
      inherit self;
    };
