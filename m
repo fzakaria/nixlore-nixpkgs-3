@@ -1,34 +1,58 @@
-From: "abrenk" <abrenk@users.noreply.github.com>
+From: "Andreas Brenk" <mail@andreasbrenk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.timew-report: init at 1.0.2
-Date: Wed, 03 Jul 2019 09:54:41 +0000
-Message-ID: <64240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.timew-report: init at 1.0.2
+Date: Wed, 03 Jul 2019 09:54:42 +0000
+Message-ID: <64240.patch.e93cd4ee152e@nixpkgs.nixlore.dev>
+In-Reply-To: <64240@nixpkgs.nixlore.dev>
+References: <64240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64240/commits/e93cd4ee152e4ae25c750df68302c2ae57b86696
 X-GitHub-Login: abrenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'm using timewarrior and with a couple of personal extensions written in python that use this package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). (*meta.maintainers is not set*)
-
 ---
+ .../python-modules/timew-report/default.nix   | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timew-report/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64240
-base-commit: 732af03ace2e75f63e5cb986ba616cc0bc2e937c
+diff --git a/pkgs/development/python-modules/timew-report/default.nix b/pkgs/development/python-modules/timew-report/default.nix
+new file mode 100644
+index 000000000000..30e8f53fe843
+--- /dev/null
++++ b/pkgs/development/python-modules/timew-report/default.nix
+@@ -0,0 +1,19 @@
++{ lib, buildPythonPackage, fetchPypi, dateutil }:
++
++buildPythonPackage rec {
++  pname = "timew-report";
++  version = "1.0.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1z94wsq6xnrff2wlywp95p1gpjicply1mxjr8xyjr1n7vkw0fgfc";
++  };
++
++  propagatedBuildInputs = [ dateutil ];
++
++  meta = {
++    description = "An interface for TimeWarrior report data";
++    homepage = https://github.com/lauft/timew-report;
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 65cc544a37f9..142195bd6e43 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4789,6 +4789,8 @@ in {
+ 
+   timeout-decorator = callPackage ../development/python-modules/timeout-decorator { };
+ 
++  timew-report = callPackage ../development/python-modules/timew-report { };
++
+   pid = callPackage ../development/python-modules/pid { };
+ 
+   pip2nix = callPackage ../development/python-modules/pip2nix { };
