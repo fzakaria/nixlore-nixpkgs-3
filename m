@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazzy: 0.9.6 -> 0.10.0
-Date: Wed, 03 Jul 2019 18:32:58 +0000
-Message-ID: <63678.c508208389@nixpkgs.nixlore.dev>
-In-Reply-To: <63678@nixpkgs.nixlore.dev>
-References: <63678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.03] gnupg: change default keyserver to non-SKS
+Date: Wed, 03 Jul 2019 18:54:48 +0000
+Message-ID: <63964.c508215827@nixpkgs.nixlore.dev>
+In-Reply-To: <63964@nixpkgs.nixlore.dev>
+References: <63964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63678#issuecomment-508208389
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964#issuecomment-508215827
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the gems again since cocoapods 1.7.3 is out now.
+@wiktor-k In my opinion, if we think of doing `self-sigs-only`, then we might just as well switch to keys.openpgp.org, as self-sigs-only has the same drawbacks as keys.openpgp.org except even stronger (as it doesn't even have said ~2k keys keys.openpgp.org has) -- in exchange it does have the latest up-to-date sks-keyservers dump… hmm… well, adding that one to the poll, as :tada: :)
