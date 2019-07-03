@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.7.0 -> 2.7.2
-Date: Wed, 03 Jul 2019 02:56:38 +0000
-Message-ID: <64224.r257238838@nixpkgs.nixlore.dev>
-In-Reply-To: <64224@nixpkgs.nixlore.dev>
-References: <64224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cleo: 0.7.4 -> 0.7.5
+Date: Wed, 03 Jul 2019 03:00:00 +0000
+Message-ID: <64222.c507918527@nixpkgs.nixlore.dev>
+In-Reply-To: <64222@nixpkgs.nixlore.dev>
+References: <64222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64224#pullrequestreview-257238838
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64222#issuecomment-507918527
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`$ nix-review pr 64224` passes
-diff LGTM
-binary works
-
-```
-./results/urh/bin/urh # opens window
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It builds for me when I rebase onto #64127. I think I should have note the dependency.
