@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scikits-odes: init at 2.4.0
-Date: Wed, 03 Jul 2019 12:47:34 +0000
-Message-ID: <64195.c508078311@nixpkgs.nixlore.dev>
-In-Reply-To: <64195@nixpkgs.nixlore.dev>
-References: <64195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 34.0.0 -> 35.0.0
+Date: Wed, 03 Jul 2019 12:48:40 +0000
+Message-ID: <64084.merged.1562158120@nixpkgs.nixlore.dev>
+In-Reply-To: <64084@nixpkgs.nixlore.dev>
+References: <64084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64195#issuecomment-508078311
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64084
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could reproduce it multiple times, and only on aarch64, so it might be an arch-specific issue.
+Merged into master as 83143ac4c258c0276d240693a77f8a034c052b1d.
