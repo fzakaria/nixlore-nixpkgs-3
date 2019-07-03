@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-mock: fix build
-Date: Wed, 03 Jul 2019 12:53:50 +0000
-Message-ID: <64244.merged.1562158430@nixpkgs.nixlore.dev>
-In-Reply-To: <64244@nixpkgs.nixlore.dev>
-References: <64244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-azure-login: init 1.7.0
+Date: Wed, 03 Jul 2019 12:53:55 +0000
+Message-ID: <64081.c508080529@nixpkgs.nixlore.dev>
+In-Reply-To: <64081@nixpkgs.nixlore.dev>
+References: <64081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64244
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64081#issuecomment-508080529
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b519801a0828010434270a4d7a48334775be3cd9.
+Rebased
