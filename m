@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 11.11.2 -> 12.0.2
-Date: Wed, 03 Jul 2019 08:24:37 +0000
-Message-ID: <63771.c507993425@nixpkgs.nixlore.dev>
-In-Reply-To: <63771@nixpkgs.nixlore.dev>
-References: <63771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dua: init at 2.1.5
+Date: Wed, 03 Jul 2019 08:57:02 +0000
+Message-ID: <63656.c508005388@nixpkgs.nixlore.dev>
+In-Reply-To: <63656@nixpkgs.nixlore.dev>
+References: <63656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63771#issuecomment-507993425
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63656#issuecomment-508005388
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz can you merge this? I'm using it since almost a week without issue.
+Thanks for the review, @aanderse! Updated to freshly released 2.1.5 and addressed all comments :)
