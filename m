@@ -1,44 +1,49 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: add patch for CVE-2018-20843
-Date: Wed, 03 Jul 2019 21:53:04 +0000
-Message-ID: <64266.patch.b4bc98430c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <64266@nixpkgs.nixlore.dev>
-References: <64266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
+Date: Wed, 03 Jul 2019 21:57:37 +0000
+Message-ID: <64209.c508268773@nixpkgs.nixlore.dev>
+In-Reply-To: <64209@nixpkgs.nixlore.dev>
+References: <64209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64266/commits/b4bc98430c3e0271873cd0d473fa8806c248fb62
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-508268773
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/expat/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> This will be my last message on this topic, as we're clearly running around in circles. (for the “broken workflow”, it's in the parenthesis that just follow these two words, in your quote)
+> 
+> I'm sorry in advance if my tone gets heated along the message (which is another reason for this to be my last message), I've tried to tone it down by re-reading but may have missed places.
 
-diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
-index 7e4d46c012dd..915fbf8d5498 100644
---- a/pkgs/development/libraries/expat/default.nix
-+++ b/pkgs/development/libraries/expat/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   name = "expat-2.2.6";
-@@ -8,6 +8,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1wl1x93b5w457ddsdgj0lh7yjq4q6l7wfbgwhagkc8fm2qkkrd0p";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2018-20843.patch";
-+      url = "https://github.com/libexpat/libexpat/commit/11f8838bf99ea0a6f0b76f9760c43704d00c4ff6.patch";
-+      sha256 = "1i7bq9sp2k5348dvbfv26bprzv6ka1abf0j5ixjaff9alndm4f19";
-+      stripLen = 1;
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" ]; # TODO: fix referrers
-   outputBin = "dev";
- 
+I certainly don't want to step on anyones toes, sorry if it seems that way :)
+
+> Here is a scenario:
+> 
+>     1. I'm a sysadmin.
+> 
+>     2. I allow my `apache2` user to run `sudo my_database_cleanup.sh`, which will be called by some kind of webcron or whatever.
+> 
+>     3. `my_database_cleanup.sh` is some kind of shell script, written like any usual shell script, that just performs a database cleanup.
+> 
+>     4. (Note: this is _exactly_ how restricted-sudo is used just about everywhere)
+> 
+>     5. Poof, `apache2` now has rights equivalent to those of root, by using the attack listed at [#64209 (comment)](https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-508123221). Welcome privilege escalation.
+
+
+Okay now the scenario doesn't seem contrieved anymore. For me sudo is just a convenient tool to elevate my privileges temporarily, for that usecase I would use setuid. I also think in that case authors should use absolute paths anyway. But I know that "I think people should be doing" is not what people actually will be doing. And its always good to remove footguns.
+
+> NixOS currently encourages behavior that unfortunately doesn't work with the fix to this vulnerability, by having user-only-installed packages propagate to root. However, this behavior is _not_ right, just like a user being able to install packages in root's environment would be wrong (though it's not the same threat model).
+
+I disagree here. sudo (for me) is about executing something with the privileges of another user, while keeping the environment. Just because a package is in my PATH while I run sudo, I wouln't consider it to "propagate to root" -- its just part of my current environment.
+
+> The workaround @grahamc suggested at [#64209 (comment)](https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-507896348) works when you already are with user-installed packages (nix-shell or home-manager) and really want to do that, and other than that just enter a sudo and then enter a nix-shell.
+
+In my opinion that would break user expectations too much. I would certainly have been surprised, and it wouldn't be obvious why its not working as I expect.
+
+> Now, your opposition to this is based on usability. To which my answer will be: why are you even installing sysadmin tools via home-manager, and not via /etc/nixos or via root's home-manager? There is no semantic reason for them to be there, and they could shadow things installed as root.
+
+Actually looking into my shell history, I have to admit I don't actually do that very often. Still, not every tool run with sudo has to strictly be a "sysadmin tool", it could be a tool that is only executed with elevated permissions as an exception. The best example I can come up with off the top of my head is an editor. That's not ideal of course (sudoedit), but you get the idea.
+
+
+I like @grahamc's idea. If the main thread model here is the restricted-sudo case, why not just apply to that one. Only downside is that it could be even more confusing because of the inconsistency.
