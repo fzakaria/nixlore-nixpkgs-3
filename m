@@ -1,24 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.aiorpcx: 0.17.0 -> 0.18.3
-Date: Wed, 03 Jul 2019 00:04:43 +0000
-Message-ID: <64118.r257205902@nixpkgs.nixlore.dev>
-In-Reply-To: <64118@nixpkgs.nixlore.dev>
-References: <64118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.i3pystatus: drop praw
+Date: Wed, 03 Jul 2019 00:12:30 +0000
+Message-ID: <64103.rc299732341@nixpkgs.nixlore.dev>
+In-Reply-To: <64103.patch.b247ffdf7667@nixpkgs.nixlore.dev>
+References: <64103@nixpkgs.nixlore.dev> <64103.patch.b247ffdf7667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64118#pullrequestreview-257205902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64103#discussion_r299732341
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$ nix-review pr 64118` fails, break electrum due to version bounds
-```
- ERROR: No matching distribution found for aiorpcx<0.18,>=0.17 (from Electrum==3.3.6)
-cannot build derivation '/nix/store/2wdgiv8y1qspvcamp02z0rj5bl9pgqk5-env.drv': 1 dependencies couldn't be built
-[0 built (1 failed), 43 copied (73.5 MiB), 24.5 MiB DL]
-error: build of '/nix/store/2wdgiv8y1qspvcamp02z0rj5bl9pgqk5-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/64118
-1 package failed to build:
-electrum
+> diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
+> @@ -3,19 +3,19 @@
+>  python3Packages.buildPythonApplication rec {
+>    # i3pystatus moved to rolling release:
+>    # https://github.com/enkore/i3pystatus/issues/584
+> -  version = "unstable-2019-02-10";
+> +  version = "unstable-2019-06-10";
+>    pname = "i3pystatus";
+>    disabled = !python3Packages.isPy3k;
+
+this will always resolve to `disabled = false`, i would just remove it.
+```suggestion
 ```
