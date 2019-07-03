@@ -1,34 +1,37 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "Nahum Shalman" <nshalman@uber.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jsonnet: ship new jsonnetfmt binary
-Date: Wed, 03 Jul 2019 13:46:25 +0000
-Message-ID: <64249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsonnet: ship new jsonnetfmt binary
+Date: Wed, 03 Jul 2019 13:46:26 +0000
+Message-ID: <64249.patch.d507fba9d31a@nixpkgs.nixlore.dev>
+In-Reply-To: <64249@nixpkgs.nixlore.dev>
+References: <64249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64249/commits/d507fba9d31a55fb7c525220f37840b3fe6780fd
 X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Per https://github.com/google/jsonnet/releases/tag/v0.13.0 `jsonnet fmt` functionality was moved to a separate `jsonnetfmt` binary
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/jsonnet/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64249
-base-commit: 184f1044f12dfc32583562660ddb516f86eb1531
+diff --git a/pkgs/development/compilers/jsonnet/default.nix b/pkgs/development/compilers/jsonnet/default.nix
+index d0e689b67605..7bbad0e12016 100644
+--- a/pkgs/development/compilers/jsonnet/default.nix
++++ b/pkgs/development/compilers/jsonnet/default.nix
+@@ -15,12 +15,14 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "jsonnet"
++    "jsonnetfmt"
+     "libjsonnet.so"
+   ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin $out/lib $out/include
+     cp jsonnet $out/bin/
++    cp jsonnetfmt $out/bin/
+     cp libjsonnet*.so $out/lib/
+     cp -a include/*.h $out/include/
+   '';
