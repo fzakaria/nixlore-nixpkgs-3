@@ -1,18 +1,35 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "josephsdavid" <josephsdavid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix mysql test after #63862
-Date: Wed, 03 Jul 2019 00:54:32 +0000
-Message-ID: <64199.c507896491@nixpkgs.nixlore.dev>
-In-Reply-To: <64199@nixpkgs.nixlore.dev>
-References: <64199@nixpkgs.nixlore.dev>
+Subject: Git and SSL do not work in nix-shell
+Date: Wed, 03 Jul 2019 00:55:57 +0000
+Message-ID: <64212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64199#issuecomment-507896491
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64212
+X-GitHub-Login: josephsdavid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I just copied writeShellScriptBin.
-(I'm no bash guru, and though maybe nice, `-e` sounds like it would be pretty hardcore for an arbitrary script?
-Edit: I'm not in the deciding position, but if reasonable I wouldn't be against http://redsymbol.net/articles/unofficial-bash-strict-mode/ by default.
-Edit2: https://mywiki.wooledge.org/BashFAQ/105 has been brought to my attention.)
+## Issue description
+`git` and all `ssl` related operations in nix-shell
+
+
+### Steps to reproduce
+`git clone https://github.com/josephsdavid/forecastR.git`
+
+
+## Technical details
+
+``` - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.15, NixOS, 19.09pre184452.5a7ab1963a9 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(dj): `"home-manager, nixpkgs-19.09pre174594.0c0954781e2"`
+ - channels(root): `"nixos-19.09pre184452.5a7ab1963a9, nixpkgs-19.09pre178895.9ebc6ad944c"`
+ - channels(david): `"home-manager, nixpkgs-19.09pre184398.d98a165de78"`
+ - nixpkgs: `/home/david/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64212
