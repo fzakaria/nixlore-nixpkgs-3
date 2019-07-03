@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann: 0.3.2 -> 0.3.3
-Date: Wed, 03 Jul 2019 02:27:37 +0000
-Message-ID: <64198.merged.1562120857@nixpkgs.nixlore.dev>
-In-Reply-To: <64198@nixpkgs.nixlore.dev>
-References: <64198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-music-scripts: fix build
+Date: Wed, 03 Jul 2019 02:29:21 +0000
+Message-ID: <64221.rc299754895@nixpkgs.nixlore.dev>
+In-Reply-To: <64221.patch.a96bab416a39@nixpkgs.nixlore.dev>
+References: <64221@nixpkgs.nixlore.dev> <64221.patch.a96bab416a39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64198
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64221#discussion_r299754895
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2852f4a6aa3450e8d351200ac7d4d1999a866d53.
+> diff --git a/pkgs/development/python-modules/loguru/default.nix b/pkgs/development/python-modules/loguru/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildPythonPackage, fetchPypi, pytest, colorama }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "loguru";
+> +  version = "0.3.0";
+> +
+
+```suggestion
+disabled = isPy2
+```
