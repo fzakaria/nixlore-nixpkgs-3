@@ -1,32 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/83] meson: use plain buildtype
-Date: Wed, 03 Jul 2019 07:02:05 +0000
-Message-ID: <64236.patch.41c575b6fc52@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/83] gnome3.gnome-desktop: add libudev
+Date: Wed, 03 Jul 2019 07:02:06 +0000
+Message-ID: <64236.patch.76d85e4a6fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/41c575b6fc52af1a3fb25f6d527c2b5e0dcc11b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/76d85e4a6fdcacf9fd4b299b189cad84e9f6bdc0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should allow us to inherit optimization/striping from stdenv
 ---
- pkgs/development/tools/build-managers/meson/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-index ab4b27e3bf6f..6e8d94523e14 100644
---- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-@@ -21,7 +21,7 @@ mesonConfigurePhase() {
-         -Dwrap_mode=${mesonWrapMode:-nodownload} \
-         $mesonFlags"
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index 2e6bb44b874f..4beeb190f025 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, substituteAll, pkgconfig, libxslt, ninja, libX11, gnome3, gtk3, glib
+ , gettext, libxml2, xkeyboard_config, isocodes, meson, wayland
+-, libseccomp, bubblewrap, gobject-introspection, gtk-doc, docbook_xsl, gsettings-desktop-schemas }:
++, libseccomp, systemd, bubblewrap, gobject-introspection, gtk-doc, docbook_xsl, gsettings-desktop-schemas }:
  
--    mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-release} $mesonFlags"
-+    mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-plain} $mesonFlags"
+ stdenv.mkDerivation rec {
+   name = "gnome-desktop-${version}";
+@@ -13,15 +13,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0bidx4626x7k2myv6f64qv4fzmxv8v475wibiz19kj8hjfr737q9";
+   };
  
-     echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
+-  enableParallelBuilding = true;
+-
+   nativeBuildInputs = [
+     pkgconfig meson ninja gettext libxslt libxml2 gobject-introspection
+     gtk-doc docbook_xsl
+   ];
+   buildInputs = [
+     libX11 bubblewrap xkeyboard_config isocodes wayland
+-    gtk3 glib libseccomp
++    gtk3 glib libseccomp systemd
+   ];
  
+   propagatedBuildInputs = [ gsettings-desktop-schemas ];
