@@ -1,38 +1,31 @@
-From: "Artem Vorotnikov" <artem@vorotnikov.me>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] monero-gui: 0.14.0.0 -> 0.14.1.0
-Date: Wed, 03 Jul 2019 19:50:10 +0000
-Message-ID: <64263.patch.63a895812bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] monero: fix source hash
+Date: Wed, 03 Jul 2019 19:50:11 +0000
+Message-ID: <64263.patch.a402aa11fc03@nixpkgs.nixlore.dev>
 In-Reply-To: <64263@nixpkgs.nixlore.dev>
 References: <64263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64263/commits/63a895812bfe8e671ff8f69bd66ee19abfea8769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64263/commits/a402aa11fc03b58f1572230c15c0c8ef05e4972a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/monero-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/altcoins/monero/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/altcoins/monero-gui/default.nix b/pkgs/applications/altcoins/monero-gui/default.nix
-index f597d6b6527c..d67ac0a7055c 100644
---- a/pkgs/applications/altcoins/monero-gui/default.nix
-+++ b/pkgs/applications/altcoins/monero-gui/default.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "monero-gui-${version}";
--  version = "0.14.0.0";
-+  version = "0.14.1.0";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index 15dbeab7ef4d..9a4aa2e0a28a 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   src = fetchgit {
+     url    = "https://github.com/monero-project/monero.git";
      rev    = "v${version}";
--    sha256 = "1l4kx2vidr7bpds43jdbwyaz0q1dy7sricpz061ff1fkappbxdh8";
-+    sha256 = "0ilx47771faygf97wilm64xnqxgxa3b43q0g9v014npk0qj8pc31";
+-    sha256 = "1wckn566ly98d4whlnsif6zjlpm6nwmrhmmrg0rzr9587vkx57sx";
++    sha256 = "1asa197fad81jfv12qgaa7y7pdr1r1pda96m9pvivkh4v30cx0nh";
    };
  
-   nativeBuildInputs = [ qmake pkgconfig ];
+   nativeBuildInputs = [ cmake pkgconfig git ];
