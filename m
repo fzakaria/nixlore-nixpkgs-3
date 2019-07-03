@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: 10.3.15 -> 10.3.17
-Date: Tue, 02 Jul 2019 16:42:59 +0000
-Message-ID: <63355.c507756086@nixpkgs.nixlore.dev>
-In-Reply-To: <63355@nixpkgs.nixlore.dev>
-References: <63355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] setup.sh: add dontConfigure
+Date: Wed, 03 Jul 2019 00:05:38 +0000
+Message-ID: <63520.merged.1562112338@nixpkgs.nixlore.dev>
+In-Reply-To: <63520@nixpkgs.nixlore.dev>
+References: <63520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355#issuecomment-507756086
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63520
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added release notes
+Merged into staging as cb278f70d0a0fe16ee59375e930ca09173fc4001.
