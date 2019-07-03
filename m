@@ -1,31 +1,34 @@
-From: "Armando Ramirez" <armando.m.ramirez@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-shell: Symlink src root under package path in GOPATH
-Date: Wed, 03 Jul 2019 20:06:27 +0000
-Message-ID: <64264.patch.1c7a8b3cfe90@nixpkgs.nixlore.dev>
-In-Reply-To: <64264@nixpkgs.nixlore.dev>
-References: <64264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: init at 0.3.0
+Date: Wed, 03 Jul 2019 20:20:36 +0000
+Message-ID: <64245.r257716210@nixpkgs.nixlore.dev>
+In-Reply-To: <64245@nixpkgs.nixlore.dev>
+References: <64245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64264/commits/1c7a8b3cfe90d258b34b1b79ae38cef430004102
-X-GitHub-Login: ramirez7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64245#pullrequestreview-257716210
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/go-packages/generic/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index 8e016fadface..09932caa01b2 100644
---- a/pkgs/development/go-packages/generic/default.nix
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -209,6 +209,8 @@ let
- 
-     shellHook = ''
-       d=$(mktemp -d "--suffix=-$name")
-+      mkdir -p "$d/src/$(dirname "${goPackagePath}")"
-+      ln -s $PWD "$d/src/${goPackagePath}"
-     '' + toString (map (dep: ''
-        mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
-        ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
+`$ nix-review pr 64245` passes on NixOS
+diff LGTM
+binary works
+```
+[2 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/64245
+1 package were build:
+cargo-generate
+```
+```
+./results/cargo-generate/bin/cargo-generate --help
+cargo-generate 0.3.0
+Ashley Williams <ashley666ashley@gmail.com>
+Generate a new Cargo project from a given template
+...
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
