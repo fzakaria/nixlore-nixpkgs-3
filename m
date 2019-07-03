@@ -1,58 +1,36 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/83] Integrate review suggestions
-Date: Wed, 03 Jul 2019 07:02:47 +0000
-Message-ID: <64236.patch.d87c843b6fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/83] libssh2: 1.8.2 -> 1.9.0
+Date: Wed, 03 Jul 2019 07:02:48 +0000
+Message-ID: <64236.patch.d055655954b3@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/d87c843b6fb3db0bd0ca94f107c69d4714a15263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/d055655954b30b901825d77881a38791d5b71981
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/cmake/default.nix    | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/libssh2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 4912049cbf6e..4761d8dc5b11 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig
-+{ stdenv, lib, fetchurl, pkgconfig
- , bzip2, curl, expat, libarchive, xz, zlib, libuv, rhash
- , buildPackages
- # darwin attributes
-@@ -13,21 +13,18 @@
- assert withQt5 -> useQt4 == false;
- assert useQt4 -> withQt5 == false;
+diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
+index 483a56dcdce6..d4205981499c 100644
+--- a/pkgs/development/libraries/libssh2/default.nix
++++ b/pkgs/development/libraries/libssh2/default.nix
+@@ -2,11 +2,11 @@
  
--let
--  lib = stdenv.lib;
--  os = lib.optionalString;
--  version = "3.14.5";
--  # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
--  sha256 = "505ae49ebe3c63c595fa5f814975d8b72848447ee13b6613b0f8b96ebda18c06";
--in
--
  stdenv.mkDerivation rec {
--  pname = "cmake${os isBootstrap "-boot"}${os useNcurses "-cursesUI"}${os withQt5 "-qt5UI"}${os useQt4 "-qt4UI"}";
--  inherit version;
-+  pname = "cmake"
-+          + lib.optionalString isBootstrap "-boot"
-+          + lib.optionalString useNcurses "-cursesUI"
-+          + lib.optionalString withQt5 "-qt5UI"
-+          + lib.optionalString useQt4 "-qt4UI";
-+  version = "3.14.5";
+   pname = "libssh2";
+-  version = "1.8.2";
++  version = "1.9.0";
  
    src = fetchurl {
-     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
--    inherit sha256;
-+    # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
-+    sha256 = "505ae49ebe3c63c595fa5f814975d8b72848447ee13b6613b0f8b96ebda18c06";
+     url = "${meta.homepage}/download/${pname}-${version}.tar.gz";
+-    sha256 = "0rqd37pc80nm2pz4sa2m9pfc48axys7jwq1l7z0vii5nyvchg0q8";
++    sha256 = "1zfsz9nldakfz61d2j70pk29zlmj7w2vv46s9l3x2prhcgaqpyym";
    };
  
-   patches = [
+   outputs = [ "out" "dev" "devdoc" ];
