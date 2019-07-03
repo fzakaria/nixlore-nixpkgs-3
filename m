@@ -1,59 +1,51 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/nscd: DynamicUser and other cleanups
-Date: Wed, 03 Jul 2019 22:45:43 +0000
-Message-ID: <64268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/nscd: no longer need to wait for readiness
+Date: Wed, 03 Jul 2019 22:45:44 +0000
+Message-ID: <64268.patch.93f185df6555@nixpkgs.nixlore.dev>
+In-Reply-To: <64268@nixpkgs.nixlore.dev>
+References: <64268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268/commits/93f185df6555de235e7d188682ea54767d8cfbc2
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This postStart step was introduced on 2014-04-24 with the comment that
+"Nscd forks into the background before it's ready to accept
+connections."
 
-I was looking at which users and groups have a `null` value for `uid` or `gid`, and there was only one in a default-configuration `boot.isContainer` build of NixOS: `nscd`. As far as I can tell, that service can use systemd's `DynamicUser` directive instead.
+However, that was fixed upstream almost two months earlier, on
+2014-03-03, with the comment that "This, along with setting the nscd
+service type to forking in its systemd configuration file, allows
+systemd to be certain that the nscd service is ready and is accepting
+connections."
 
-While I was checking that, I found that some very old code in this module doesn't need to exist any more, if I'm not mistaken. So I've included separate commits for those dead-code removals.
-
-###### Things done
-
-I ran:
-
-- `nix-build release.nix -A tests.login.x86_64-linux` (passed)
-- `nix-build release.nix -A tests.systemd.x86_64-linux` (passed except the "file system with x-initrd.mount is not unmounted" test fails for me, but it does that without my patches too)
-
-I also built the following expression against this branch and booted it with `systemd-nspawn`:
-```
-(import <nixpkgs/nixos> {
-  configuration = { config, pkgs, ... }: {
-    boot.isContainer = true;
-    services.mingetty.autologinUser = "root";
-  };
-}).config.system.build.toplevel
-```
-Within that container, I verified that:
-
-- `getent` can talk to `nscd`,
-- `nscd` is running under a dynamic UID,
-- `/run/nscd` and its contents are owned by that UID,
-- `/var/db/nscd` doesn't exist but everything still works,
-- and the generated `users-groups.json` has no `"uid"` or `"gid"` that is `null`.
-
+The fix was released several months later in glibc 2.20, which was
+merged in NixOS sometime before 15.09, so it certainly should be safe to
+remove this workaround by now.
 ---
+ nixos/modules/services/system/nscd.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64268
-base-commit: 6bae45d24f85da0f3cb80db617c6dd65e635893d
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index fd1570d11980..d9444a279eaa 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -75,15 +75,6 @@ in
+                 "${pkgs.glibc.bin}/sbin/nscd --invalidate hosts"
+               ];
+           };
+-
+-        # Urgggggh... Nscd forks before opening its socket and writing
+-        # its pid. So wait until it's ready.
+-        postStart =
+-          ''
+-            while ! ${pkgs.glibc.bin}/sbin/nscd -g > /dev/null; do
+-              sleep 0.2
+-            done
+-          '';
+       };
+ 
+   };
