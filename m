@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netdata: update build config
-Date: Wed, 03 Jul 2019 10:56:52 +0000
-Message-ID: <64241.c508045319@nixpkgs.nixlore.dev>
-In-Reply-To: <64241@nixpkgs.nixlore.dev>
-References: <64241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
+Date: Wed, 03 Jul 2019 11:24:53 +0000
+Message-ID: <64209.c508053308@nixpkgs.nixlore.dev>
+In-Reply-To: <64209@nixpkgs.nixlore.dev>
+References: <64209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64241#issuecomment-508045319
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-508053308
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build netdata
+Does `sudo nix-shell` work out of the box? I imagine it does, right?
