@@ -1,17 +1,26 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sd-image: FAT free /boot
-Date: Wed, 03 Jul 2019 03:04:36 +0000
-Message-ID: <62462.c507919300@nixpkgs.nixlore.dev>
-In-Reply-To: <62462@nixpkgs.nixlore.dev>
-References: <62462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nagios: module updates
+Date: Wed, 03 Jul 2019 08:24:30 +0000
+Message-ID: <62061.rc299833125@nixpkgs.nixlore.dev>
+In-Reply-To: <62061.rc292715471@nixpkgs.nixlore.dev>
+References: <62061@nixpkgs.nixlore.dev> <62061.rc292715471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62462#issuecomment-507919300
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62061#discussion_r299833125
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Thra11 it should be possible, though in the interest of ease of use, not worthwhile, we end up putting that partition as "a" default firmware, which is for the most popular aarch64 platform.
+> diff --git a/nixos/modules/services/monitoring/nagios.nix b/nixos/modules/services/monitoring/nagios.nix
+> @@ -149,9 +145,11 @@ in
+>        description = "Nagios user ";
+>        uid         = config.ids.uids.nagios;
+>        home        = nagiosState;
+> -      createHome  = true;
+> +      group       = "nagios";
+>      };
+>  
+> +    users.groups.nagios = { };
 
-We would still need to reserve the same amount of space in front of the system. So there would be no gain, other than removing a partition that isn't used by the system anymore.
+Yes, sorry about the silence.
