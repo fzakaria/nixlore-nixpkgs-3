@@ -1,15 +1,18 @@
-From: "killercup" <killercup@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dua: init at 2.1.5
-Date: Wed, 03 Jul 2019 08:57:02 +0000
-Message-ID: <63656.c508005388@nixpkgs.nixlore.dev>
-In-Reply-To: <63656@nixpkgs.nixlore.dev>
-References: <63656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
+Date: Wed, 03 Jul 2019 09:03:40 +0000
+Message-ID: <63865.c508007946@nixpkgs.nixlore.dev>
+In-Reply-To: <63865@nixpkgs.nixlore.dev>
+References: <63865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63656#issuecomment-508005388
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#issuecomment-508007946
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @aanderse! Updated to freshly released 2.1.5 and addressed all comments :)
+@arianvp Work fine here. I cannot reproduce the timeout.
+
+See the gist:
+https://gist.github.com/dingxiangfei2009/91b7d763853f4c6823e310792adf420f
