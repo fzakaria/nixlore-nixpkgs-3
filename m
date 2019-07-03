@@ -1,29 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] netsurf: 3.5 -> 3.8
-Date: Wed, 03 Jul 2019 03:14:34 +0000
-Message-ID: <54610.c507920957@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2019 14:50:17 +0000
+Message-ID: <54610.c508126516@nixpkgs.nixlore.dev>
 In-Reply-To: <54610@nixpkgs.nixlore.dev>
 References: <54610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54610#issuecomment-507920957
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54610#issuecomment-508126516
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has some issues, but fewer than the previous version:
+According to the Netsurf mailing list, the last call for fixes to land in 3.9 is happening now. The version is expected to fix a lot of issues. [Including incompatibilities with newer versions of cURL](https://bugs.netsurf-browser.org/mantis/view.php?id=2663) which I encounter when running Netsurf using this PR. 
 
-Tried to load up GitHub:
-
-![image](https://user-images.githubusercontent.com/132835/60560477-f9149980-9d1d-11e9-8c4d-55bfbbe981e5.png)
-
-I had some (4) with nixos.org, but see, it works...
-
-![image](https://user-images.githubusercontent.com/132835/60560732-fcf4eb80-9d1e-11e9-822c-7f8d70515bdd.png)
-
-This is an improvement to the current behaviour of not working after showing empty windows.
-
-![image](https://user-images.githubusercontent.com/132835/60560743-0da56180-9d1f-11e9-9d70-143495dec391.png)
-
-So... erm I'm not sure it was acting that way back in January. Not sure where to go from here.
+I have an environment with nix-shell for developing Netsurf and the build it produces seems to work with no issues. Maybe merge this and make a note to update to the 3.9 release soon or perhaps wait, since the release is not too far off. That said [feedback is requested](https://listmaster.pepperfish.net/pipermail/netsurf-users-netsurf-browser.org/2019-July/014409.html) against their CI builds.
