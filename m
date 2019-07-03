@@ -1,60 +1,33 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/83] protobuf: remove 3.4 and 3.5
-Date: Wed, 03 Jul 2019 07:01:54 +0000
-Message-ID: <64236.patch.9702cd1acf5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/83] protobuf: remove obsolete NIX_CFLAGS_COMPILE
+Date: Wed, 03 Jul 2019 07:01:55 +0000
+Message-ID: <64236.patch.b14c3eb913cc@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/9702cd1acf5cc8e202cd59b5d597bbcc2674c45c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/b14c3eb913ccc28d78eec0ae1ac2d0c1e75038b2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They have no users in nixpkgs.
 ---
- pkgs/development/libraries/protobuf/3.4.nix | 6 ------
- pkgs/development/libraries/protobuf/3.5.nix | 6 ------
- pkgs/top-level/all-packages.nix             | 2 --
- 3 files changed, 14 deletions(-)
- delete mode 100644 pkgs/development/libraries/protobuf/3.4.nix
- delete mode 100644 pkgs/development/libraries/protobuf/3.5.nix
+ pkgs/development/libraries/protobuf/generic-v3.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/protobuf/3.4.nix b/pkgs/development/libraries/protobuf/3.4.nix
-deleted file mode 100644
-index 5a9034a56a80..000000000000
---- a/pkgs/development/libraries/protobuf/3.4.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--{ callPackage, lib, ... }:
--
--lib.overrideDerivation (callPackage ./generic-v3.nix {
--  version = "3.4.1";
--  sha256 = "1lzxmbqlnmi34kymnf399azv86gmdbrf71xiad6wc24bzpkzqybb";
--}) (attrs: { NIX_CFLAGS_COMPILE = "-Wno-error"; })
-diff --git a/pkgs/development/libraries/protobuf/3.5.nix b/pkgs/development/libraries/protobuf/3.5.nix
-deleted file mode 100644
-index db9cb6f0371b..000000000000
---- a/pkgs/development/libraries/protobuf/3.5.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--{ callPackage, lib, ... }:
--
--lib.overrideDerivation (callPackage ./generic-v3.nix {
--  version = "3.5.1.1";
--  sha256 = "1h4xydr5j2zg1888ncn8a1jvqq8fgpgckrmjg6lqzy9jpkvqvfdk";
--}) (attrs: { NIX_CFLAGS_COMPILE = "-Wno-error"; })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1517d9aee08..57ab7b925b2d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12646,8 +12646,6 @@ in
+diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
+index 610efcfef298..a98521a2d1ee 100644
+--- a/pkgs/development/libraries/protobuf/generic-v3.nix
++++ b/pkgs/development/libraries/protobuf/generic-v3.nix
+@@ -40,10 +40,6 @@ mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation rec {
  
-   protobuf3_7 = callPackage ../development/libraries/protobuf/3.7.nix { };
-   protobuf3_6 = callPackage ../development/libraries/protobuf/3.6.nix { };
--  protobuf3_5 = callPackage ../development/libraries/protobuf/3.5.nix { };
--  protobuf3_4 = callPackage ../development/libraries/protobuf/3.4.nix { };
-   protobuf3_1 = callPackage ../development/libraries/protobuf/3.1.nix { };
-   protobuf2_5 = callPackage ../development/libraries/protobuf/2.5.nix { };
+   dontDisableStatic = true;
  
+-  NIX_CFLAGS_COMPILE = with stdenv.lib;
+-    # gcc before 6 doesn't know this option
+-    optionalString (hasPrefix "gcc-6" stdenv.cc.cc.name) "-Wno-error=misleading-indentation";
+-
+   meta = {
+     description = "Google's data interchange format";
+     longDescription =
