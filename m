@@ -1,27 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plv8: 2.3.11 -> 2.3.12
-Date: Wed, 03 Jul 2019 12:13:35 +0000
-Message-ID: <64227.rc299922746@nixpkgs.nixlore.dev>
-In-Reply-To: <64227.rc299766741@nixpkgs.nixlore.dev>
-References: <64227@nixpkgs.nixlore.dev> <64227.rc299766741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
+Date: Wed, 03 Jul 2019 12:16:48 +0000
+Message-ID: <64209.rc299924023@nixpkgs.nixlore.dev>
+In-Reply-To: <64209.patch.baa80f64564e@nixpkgs.nixlore.dev>
+References: <64209@nixpkgs.nixlore.dev> <64209.patch.baa80f64564e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64227#discussion_r299922746
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#discussion_r299924023
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/plv8.nix b/pkgs/servers/sql/postgresql/ext/plv8.nix
-> @@ -11,26 +11,26 @@ stdenv.mkDerivation rec {
-> [...]
->    preConfigure = ''
->      patchShebangs ./generate_upgrade.sh
->    '';
+> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+> @@ -42,6 +42,37 @@ in
+>          '';
+>      };
 >  
-> -  buildPhase = "make -f Makefile.shared all";
-> -
->    installPhase = ''
->      mkdir -p $out/bin
+> +    security.sudo.enableSecurePath = mkOption {
+> +      type = types.bool;
+> +      default = true;
 
-Sure, I added a comment
+Options considered harmful. If we do this, it should not be an option IMHO. Random variability between NixOS systems should be avoided.
