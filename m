@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/83] spice: remove auto_features=enabled from expression
-Date: Wed, 03 Jul 2019 07:02:15 +0000
-Message-ID: <64236.patch.c1d500ddd5cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/83] gnome3.evince: remove auto_features=enabled from expression
+Date: Wed, 03 Jul 2019 07:02:16 +0000
+Message-ID: <64236.patch.ac404cfa986a@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/c1d500ddd5cfa92c653ab9a05a7ca75f9e2325b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/ac404cfa986af52ee831d697106428ddae596328
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 It is now the default.
 ---
- pkgs/development/libraries/spice/default.nix | 1 -
+ pkgs/desktops/gnome-3/core/evince/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
-index 9e50a3b86b94..d2c4ddb8631e 100644
---- a/pkgs/development/libraries/spice/default.nix
-+++ b/pkgs/development/libraries/spice/default.nix
-@@ -77,7 +77,6 @@ stdenv.mkDerivation rec {
-   NIX_CFLAGS_COMPILE = "-fno-stack-protector";
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index 6e7f0716eefb..68beb0e47e35 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -104,7 +104,6 @@ stdenv.mkDerivation rec {
+       gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ]);
  
    mesonFlags = [
 -    "-Dauto_features=enabled"
-     "-Dgstreamer=1.0"
-     "-Dcelt051=disabled"
-   ];
+     "-Dnautilus=false"
+     "-Dps=enabled"
+     "-Dgtk_doc=false"
