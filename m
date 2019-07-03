@@ -1,15 +1,27 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ycmd: build with python3
-Date: Wed, 03 Jul 2019 07:48:36 +0000
-Message-ID: <64219.c507981441@nixpkgs.nixlore.dev>
-In-Reply-To: <64219@nixpkgs.nixlore.dev>
-References: <64219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocl-icd: 2.2.10 -> 2.2.12 and move to GitHub
+Date: Wed, 03 Jul 2019 07:48:39 +0000
+Message-ID: <64201.rc299819516@nixpkgs.nixlore.dev>
+In-Reply-To: <64201.patch.0fe20d048e36@nixpkgs.nixlore.dev>
+References: <64201@nixpkgs.nixlore.dev> <64201.patch.0fe20d048e36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64219#issuecomment-507981441
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64201#discussion_r299819516
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it would seem that YouCompleteMe has changed the name of that variable to `ycm_python_interpreter_path`, so you'll want to check that the above substitution is actually working -- I think you'll need to change the variable name appropriately.
+> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
+> @@ -1,21 +1,24 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "https://forge.imag.fr/frs/download.php/810/${name}.tar.gz";
+> -    sha256 = "0f14gpa13sdm0kzqv5yycp4pschbmi6n5fj7wl4ilspzsrqcgqr2";
+> +  src = fetchFromGitHub {
+> +    owner = "OCL-dev";
+> +    repo = "ocl-icd";
+> +    # Only doc changes since release version
+
+This is not really necessary IMO.
