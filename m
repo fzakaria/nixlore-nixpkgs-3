@@ -1,15 +1,24 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elixir_1_9: init at 1.9.0
-Date: Wed, 03 Jul 2019 16:24:08 +0000
-Message-ID: <63606.c508163036@nixpkgs.nixlore.dev>
-In-Reply-To: <63606@nixpkgs.nixlore.dev>
-References: <63606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] plemora: init at 1.0.0
+Date: Wed, 03 Jul 2019 16:42:04 +0000
+Message-ID: <63930.rc300057200@nixpkgs.nixlore.dev>
+In-Reply-To: <63930.patch.a6d1add10658@nixpkgs.nixlore.dev>
+References: <63930@nixpkgs.nixlore.dev> <63930.patch.a6d1add10658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63606#issuecomment-508163036
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63930#discussion_r300057200
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elixir_1_9
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1772,6 +1772,10 @@ in
+>  
+>    playerctl = callPackage ../tools/audio/playerctl { };
+>  
+> +  plemora = callPackage ../servers/web-apps/plemora {
+
+s/plemora/pleroma/
+
+Also in the package name and commit msg
