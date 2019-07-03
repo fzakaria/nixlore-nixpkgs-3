@@ -1,15 +1,59 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/83] Merge pull request #56261 from eadwu/mesa/extract-stubs
-Date: Wed, 03 Jul 2019 07:02:18 +0000
-Message-ID: <64236.patch.24fea40d9216@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/83] libdrm: build with meson
+Date: Wed, 03 Jul 2019 07:02:19 +0000
+Message-ID: <64236.patch.4c77d471e40a@nixpkgs.nixlore.dev>
 In-Reply-To: <64236@nixpkgs.nixlore.dev>
 References: <64236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/24fea40d9216342364700878211d0ae7c371626c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64236/commits/4c77d471e40ae1b1581cdbc33fb8fae00e6fd0b7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 24fea40d9216342364700878211d0ae7c371626c is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/libdrm/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index 7415aa754e7d..4ed3ad356a9f 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, libpthreadstubs, libpciaccess, valgrind-light }:
++{ stdenv, fetchurl, pkgconfig, meson, ninja, libpthreadstubs, libpciaccess, valgrind-light }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libdrm-2.4.98";
+@@ -10,9 +10,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" "bin" ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig meson ninja ];
+   buildInputs = [ libpthreadstubs libpciaccess valgrind-light ];
+-    # libdrm as of 2.4.70 does not actually do anything with udev.
+ 
+   postPatch = ''
+     for a in */*-symbol-check ; do
+@@ -20,13 +19,15 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  configureFlags = [ "--enable-install-test-programs" ]
++  mesonFlags =
++    [ "-Dinstall-test-programs=true" ]
+     ++ stdenv.lib.optionals (stdenv.isAarch32 || stdenv.isAarch64)
+-      [ "--enable-tegra-experimental-api" "--enable-etnaviv-experimental-api" ]
+-    ++ stdenv.lib.optional stdenv.isDarwin "-C"
+-    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-intel"
++      [ "-Dtegra=true" "-Detnaviv=true" ]
++    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-Dintel=false"
+     ;
+ 
++  enableParallelBuilding = true;
++
+   meta = {
+     homepage = https://dri.freedesktop.org/libdrm/;
+     description = "Library for accessing the kernel's Direct Rendering Manager";
