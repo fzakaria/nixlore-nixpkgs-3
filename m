@@ -1,33 +1,32 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "Tom McLaughlin" <pyro777@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] Fix link
-Date: Thu, 04 Jul 2019 22:53:47 +0000
-Message-ID: <64319.patch.86d67bda8477@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] Suggestion: expose compilerIncludeFlags
+Date: Thu, 04 Jul 2019 22:53:48 +0000
+Message-ID: <64319.patch.cdc73ec04acd@nixpkgs.nixlore.dev>
 In-Reply-To: <64319@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319/commits/86d67bda8477d1bfcc25ff54a4d233586260d09e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319/commits/cdc73ec04acde08544a0ef6133235837ca0470d7
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
 ---
- pkgs/development/interpreters/cling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/cling/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-index d90193a7a96c..5f9e0e5b1c34 100644
+index 5f9e0e5b1c34..52b0021484bf 100644
 --- a/pkgs/development/interpreters/cling/default.nix
 +++ b/pkgs/development/interpreters/cling/default.nix
-@@ -78,8 +78,8 @@ let
-   ];
+@@ -92,7 +92,7 @@ in
  
-   # Autodetect the include paths for the compiler used to build Cling, in the same way Cling does at
--  # https://github.com/root-project/cling/blob/master/lib/Interpreter/CIFactory.cpp#L108:L112
--  # Note: it would be nice to put the compiler in Cling's PATH and let it do this by itself, but
-+  # https://github.com/root-project/cling/blob/v0.7/lib/Interpreter/CIFactory.cpp#L107:L111
-+  # Note: it would be nice to just put the compiler in Cling's PATH and let it do this by itself, but
-   # unfortunately passing -nostdinc/-nostdinc++ disables Cling's autodetection logic.
-   compilerIncludeFlags = runCommandNoCC "compiler-include-flags.txt" {} ''
-     export LC_ALL=C
+ runCommand "cling-${unwrapped.version}" {
+   buildInputs = [ makeWrapper ];
+-  inherit unwrapped flags;
++  inherit unwrapped flags compilerIncludeFlags;
+   inherit (unwrapped) meta;
+ } ''
+   makeWrapper $unwrapped/bin/cling $out/bin/cling \
