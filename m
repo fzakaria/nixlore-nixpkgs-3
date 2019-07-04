@@ -1,34 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome3.mutter: disable installed tests
-Date: Thu, 04 Jul 2019 12:38:16 +0000
-Message-ID: <64299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome3.mutter: disable installed tests
+Date: Thu, 04 Jul 2019 12:38:17 +0000
+Message-ID: <64299.patch.5a10032ef42f@nixpkgs.nixlore.dev>
+In-Reply-To: <64299@nixpkgs.nixlore.dev>
+References: <64299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64299/commits/5a10032ef42fba890c1b83a3ff0e2dbadb8458f9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Was doing stuff with mutter and noticed the tests in the output.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/mutter/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64299
-base-commit: 5c80009d0dad9db90725d5f23b214bdd2cbe336c
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+index a8bc4e770110..e12c1f2c390a 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dxwayland-path=${xwayland}/bin/Xwayland"
++    "-Dinstalled_tests=false" # TODO: enable these
+   ];
+ 
+   propagatedBuildInputs = [
