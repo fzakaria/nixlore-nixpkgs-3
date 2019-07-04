@@ -1,20 +1,19 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 1.3.2 -> 1.4.4
-Date: Thu, 04 Jul 2019 16:57:30 +0000
-Message-ID: <63658.r258128649@nixpkgs.nixlore.dev>
-In-Reply-To: <63658@nixpkgs.nixlore.dev>
-References: <63658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: 1.4.2 -> 1.4.4 -> 1.5.2
+Date: Thu, 04 Jul 2019 17:05:28 +0000
+Message-ID: <63954.c508540682@nixpkgs.nixlore.dev>
+In-Reply-To: <63954@nixpkgs.nixlore.dev>
+References: <63954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63658#pullrequestreview-258128649
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63954#issuecomment-508540682
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@nh2 release-19.03 had 1.4.1 version, so I've redacted commit. I've checked that https://github.com/hashicorp/consul/blob/master/CHANGELOG.md doesn't mention any BREAKING CHANGES, so good to go.
 
-LGTM :tiger: 
-I am fine with closing mine :wink:
+(I've had once ruined consul cluster in an upgrade)
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+aef662d2eb532eeb9976068fd1705e3cf3663054
