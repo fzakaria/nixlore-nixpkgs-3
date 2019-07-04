@@ -1,51 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gitlab-ce: remove substituteInPlace
-Date: Thu, 04 Jul 2019 22:43:53 +0000
-Message-ID: <64318.patch.1a205ad7fb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <64318@nixpkgs.nixlore.dev>
-References: <64318@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] cling: init at 0.7.0
+Date: Thu, 04 Jul 2019 22:53:27 +0000
+Message-ID: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64318/commits/1a205ad7fb0c9cfdf49c165787482eac88057cba
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was removed in
-https://gitlab.com/gitlab-org/gitlab-ce/commit/23bcbf04c875ac31e6a04453931d5173c56d5efa
-(since v11.6.0)
----
- pkgs/applications/version-management/gitlab/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 584006db1007..6ac1a9d68616 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, fetchFromGitLab, bundlerEnv
--, ruby, tzdata, git, procps, nettools, nixosTests
-+, ruby, tzdata, git, nettools, nixosTests
- , gitlabEnterprise ? false
- }:
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   src = sources.gitlab;
- 
-   buildInputs = [
--    rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler tzdata git procps nettools
-+    rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler tzdata git nettools
-   ];
- 
-   patches = [ ./remove-hardcoded-locations.patch ];
-@@ -49,9 +49,6 @@ stdenv.mkDerivation rec {
- 
-     rm config/initializers/gitlab_shell_secret_token.rb
- 
--    substituteInPlace app/controllers/admin/background_jobs_controller.rb \
--        --replace "ps -U" "${procps}/bin/ps -U"
--
-     sed -i '/ask_to_continue/d' lib/tasks/gitlab/two_factor.rake
-     sed -ri -e '/log_level/a config.logger = Logger.new(STDERR)' config/environments/production.rb
-   '';
+Add Cling to Nixpkgs. Resolves #29661.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Ubuntu
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [N/A] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64319
+base-commit: 79b78663e52de262f662e8a2ee472209e07f0b63
