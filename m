@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.praw: 6.0.0 -> 6.3.1
-Date: Thu, 04 Jul 2019 13:59:38 +0000
-Message-ID: <64277.c508492595@nixpkgs.nixlore.dev>
-In-Reply-To: <64277@nixpkgs.nixlore.dev>
-References: <64277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] asciidoctor: include the asciidoctor-epub3 gem
+Date: Thu, 04 Jul 2019 14:09:44 +0000
+Message-ID: <64298.c508495843@nixpkgs.nixlore.dev>
+In-Reply-To: <64298@nixpkgs.nixlore.dev>
+References: <64298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64277#issuecomment-508492595
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64298#issuecomment-508495843
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto 4 of those will be fixed by #64303
+Okay, I wrapped the executable and that works nicely. I've put something in so `epubcheck` and `kindlegen` are optional, with `kindlegen` being off by default due to being unfree. But if there's a more standard way, happy to use that.
