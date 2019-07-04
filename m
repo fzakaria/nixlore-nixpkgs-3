@@ -1,68 +1,114 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libmodule: init at 4.2.0
-Date: Thu, 04 Jul 2019 16:41:00 +0000
-Message-ID: <64309.patch.e277b3832a60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] clightd: init at 3.4
+Date: Thu, 04 Jul 2019 16:41:01 +0000
+Message-ID: <64309.patch.a0736d0fad5b@nixpkgs.nixlore.dev>
 In-Reply-To: <64309@nixpkgs.nixlore.dev>
 References: <64309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309/commits/e277b3832a602e3e86de26842db4aaef530a06b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309/commits/a0736d0fad5b9576519e03614a96cef9ea97573b
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libmodule/default.nix           | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/libmodule/default.nix
+ pkgs/applications/misc/clight/clightd.nix | 75 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/applications/misc/clight/clightd.nix
 
-diff --git a/pkgs/development/libraries/libmodule/default.nix b/pkgs/development/libraries/libmodule/default.nix
+diff --git a/pkgs/applications/misc/clight/clightd.nix b/pkgs/applications/misc/clight/clightd.nix
 new file mode 100644
-index 000000000000..bcd20c3b4076
+index 000000000000..43ff1d73f78f
 --- /dev/null
-+++ b/pkgs/development/libraries/libmodule/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub
-+, cmake, pkgconfig }:
++++ b/pkgs/applications/misc/clight/clightd.nix
+@@ -0,0 +1,75 @@
++{ lib, stdenv, fetchFromGitHub
++, dbus, cmake, pkgconfig
++, glib, udev, polkit, libmodule
++, pcre, libXdmcp, utillinux, libpthreadstubs
++, enableDdc ? true, ddcutil
++, enableDpms ? true, libXext
++, enableGamma ? true, libXrandr
++, enableScreen ? true }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libmodule";
-+  version = "4.2.0";
++  pname = "clightd";
++  version = "3.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "FedeDP";
-+    repo = "libmodule";
++    repo = "Clightd";
 +    rev = version;
-+    sha256 = "1qn54pysdm0q7v1gnisd43i5i4ylf8s8an77jk6jd8qimysv08mx";
++    sha256 = "0g6kawizwfhvigkwm7rbfq6rg872xn8igy8n355w4d7mmcxk0jf8";
 +  };
 +
++  # dbus-1.pc has datadir=/etc
++  SYSTEM_BUS_DIR = "${placeholder "out"}/share/dbus-1/system-services";
++  # systemd.pc has prefix=${systemd.out}
++  MODULE_LOAD_DIR = "${placeholder "out"}/lib/modules-load.d";
++  # polkit-gobject-1.pc has prefix=${polkit.out}
++  POLKIT_ACTION_DIR = "${placeholder "out"}/share/polkit-1/actions";
++
++  postPatch = ''
++    sed -i "s@/etc@$out\0@" CMakeLists.txt
++    sed -i "s@pkg_get_variable(SYSTEM_BUS_DIR.*@set(SYSTEM_BUS_DIR $SYSTEM_BUS_DIR)@" CMakeLists.txt
++    sed -i "s@pkg_get_variable(MODULE_LOAD_DIR.*@set(MODULE_LOAD_DIR $MODULE_LOAD_DIR)@" CMakeLists.txt
++    sed -i "s@pkg_get_variable(POLKIT_ACTION_DIR.*@set(POLKIT_ACTION_DIR $POLKIT_ACTION_DIR)@" CMakeLists.txt
++  '';
++
++  cmakeFlags = with lib;
++     optional enableDdc "-DENABLE_DDC=1"
++  ++ optional enableDpms "-DENABLE_DPMS=1"
++  ++ optional enableGamma "-DENABLE_GAMMA=1"
++  ++ optional enableScreen "-DENABLE_SCREEN=1";
++
 +  nativeBuildInputs = [
++    dbus
 +    cmake
 +    pkgconfig
 +  ];
 +
-+  meta = with stdenv.lib; {
-+    description = "C simple and elegant implementation of an actor library";
-+    homepage = https://github.com/FedeDP/libmodule;
++  buildInputs = with lib; [
++    glib
++    udev
++    polkit
++    libmodule
++
++    pcre
++    libXdmcp
++    utillinux
++    libpthreadstubs
++  ] ++ optional enableDdc ddcutil
++    ++ optional enableDpms libXext
++    ++ optional enableGamma libXrandr;
++
++  postInstall = ''
++    mkdir -p $out/bin
++    ln -svT $out/lib/clightd/clightd $out/bin/clightd
++  '';
++
++  meta = with lib; {
++    description = "Linux bus interface that changes screen brightness/temperature";
++    homepage = https://github.com/FedeDP/Clightd;
 +    platforms = platforms.linux;
-+    license = licenses.mit;
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [
 +      eadwu
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8cae44ca89a..b44ae8f305da 100644
+index b44ae8f305da..5a89d9cb92b1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11930,6 +11930,8 @@ in
+@@ -17335,6 +17335,8 @@ in
  
-   libmodplug = callPackage ../development/libraries/libmodplug {};
+   cligh = python3Packages.callPackage ../development/tools/github/cligh {};
  
-+  libmodule = callPackage ../development/libraries/libmodule { };
++  clightd = callPackage ../applications/misc/clight/clightd.nix { };
 +
-   libmpcdec = callPackage ../development/libraries/libmpcdec { };
+   clipgrab = qt5.callPackage ../applications/video/clipgrab { };
  
-   libmp3splt = callPackage ../development/libraries/libmp3splt { };
+   clipmenu = callPackage ../applications/misc/clipmenu { };
