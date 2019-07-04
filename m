@@ -1,17 +1,16 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.0.3 -> 3.1.1
-Date: Thu, 04 Jul 2019 08:10:59 +0000
-Message-ID: <64251.c508385767@nixpkgs.nixlore.dev>
-In-Reply-To: <64251@nixpkgs.nixlore.dev>
-References: <64251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: init at 10.8.0
+Date: Thu, 04 Jul 2019 08:13:01 +0000
+Message-ID: <64109.r257891349@nixpkgs.nixlore.dev>
+In-Reply-To: <64109@nixpkgs.nixlore.dev>
+References: <64109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64251#issuecomment-508385767
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64109#pullrequestreview-257891349
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  - No longer requires a framework build of Python to use OSX backend
-
-Great! OSX backend is the default on Darwin, and since we don't have a framework build of Python in `nixpkgs`, older versions of `matplotlib` didn't work properly on that platform.
+Seems to work great on NixOS :)
+I can create diagrams, save them and load them again.
