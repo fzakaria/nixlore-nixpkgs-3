@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.inline-c-cpp: fix build on darwin
-Date: Thu, 04 Jul 2019 08:40:36 +0000
-Message-ID: <64286.c508395667@nixpkgs.nixlore.dev>
-In-Reply-To: <64286@nixpkgs.nixlore.dev>
-References: <64286@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager: Can't connect to VPN
+Date: Thu, 04 Jul 2019 08:42:00 +0000
+Message-ID: <64259.c508396124@nixpkgs.nixlore.dev>
+In-Reply-To: <64259@nixpkgs.nixlore.dev>
+References: <64259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64286#issuecomment-508395667
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64259#issuecomment-508396124
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.opencv
+I also use "Store the password only for this user"
