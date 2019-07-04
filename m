@@ -1,68 +1,91 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.geoip2: init at 2.9.0
-Date: Thu, 04 Jul 2019 13:57:40 +0000
-Message-ID: <64303.patch.79b015d9a214@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.sopel: 6.6.8 -> 6.6.9 and fix build
+Date: Thu, 04 Jul 2019 13:57:41 +0000
+Message-ID: <64303.patch.ce4743c35cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <64303@nixpkgs.nixlore.dev>
 References: <64303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64303/commits/79b015d9a21447cd3e93364897e4b3f850fda71d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64303/commits/ce4743c35cc11a46a8a257569b3d52cb57836cb7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/geoip2/default.nix         | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/geoip2/default.nix
+ .../python-modules/sopel/default.nix          | 44 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geoip2/default.nix b/pkgs/development/python-modules/geoip2/default.nix
-new file mode 100644
-index 000000000000..97371d1b65a2
---- /dev/null
-+++ b/pkgs/development/python-modules/geoip2/default.nix
-@@ -0,0 +1,29 @@
-+{ buildPythonPackage, lib, fetchPypi, isPy27
-+, ipaddress
-+, maxminddb
-+, mock
-+, requests
-+, requests-mock
-+}:
-+
-+buildPythonPackage rec {
-+  version = "2.9.0";
-+  pname = "geoip2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1w7cay5q6zawjzivqbwz5cqx1qbdjw6kbriccb7l46p7b39fkzzp";
-+  };
-+
-+  propagatedBuildInputs = [ requests maxminddb ]
-+    ++ lib.optionals isPy27 [ ipaddress ];
-+
-+  checkInputs = [ requests-mock ];
-+
-+  meta = with lib; {
-+    description = "MaxMind GeoIP2 API";
-+    homepage = "https://www.maxmind.com/en/home";
-+    license = licenses.apsl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b264cd759ed..2ec132264a99 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -446,6 +446,8 @@ in {
+diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
+index b37c397488d8..d01fd722ab83 100644
+--- a/pkgs/development/python-modules/sopel/default.nix
++++ b/pkgs/development/python-modules/sopel/default.nix
+@@ -1,33 +1,48 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, pytest
++{ stdenv, buildPythonPackage, fetchPypi, isPyPy
++, dnspython
++, geoip2
++, ipython
+ , praw
+-, xmltodict
+-, pytz
+ , pyenchant
+ , pygeoip
++, pytest
+ , python
+-, isPyPy
+-, isPy27
++, pytz
++, xmltodict
+ }:
  
-   genanki = callPackage ../development/python-modules/genanki { };
+ buildPythonPackage rec {
+   pname = "sopel";
+-  version = "6.6.8";
++  version = "6.6.9";
++  disabled = isPyPy;
  
-+  geoip2 = callPackage ../development/python-modules/geoip2 { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c32aa69ba8a9ae55daf6dbc265d7f56fe6026edef3bb81aeea7912b7b6b9f5b7";
++    sha256 = "1arldn3p2yp09wnn2cw50r5ri303d5jdsjnf6lgfl82jhfmk49a2";
+   };
+ 
+-  buildInputs = [ pytest ];
+-  propagatedBuildInputs = [ praw xmltodict pytz pyenchant pygeoip ];
++  propagatedBuildInputs = [
++    dnspython
++    geoip2
++    ipython
++    praw
++    pyenchant
++    pygeoip
++    pytz
++    xmltodict
++  ];
 +
-   gidgethub = callPackage ../development/python-modules/gidgethub { };
++  # remove once https://github.com/sopel-irc/sopel/pull/1653 lands
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "praw<6.0.0" "praw<7.0.0"
++  '';
  
-   gin-config = callPackage ../development/python-modules/gin-config { };
+-  disabled = isPyPy || isPy27;
++  checkInputs = [ pytest ];
+ 
+   checkPhase = ''
+-    ${python.interpreter} test/*.py                                         #*/
++    HOME=$PWD # otherwise tries to create tmpdirs at root
++    pytest .
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -36,5 +51,4 @@ buildPythonPackage rec {
+     license = licenses.efl20;
+     maintainers = with maintainers; [ mog ];
+   };
+-
+ }
