@@ -1,17 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromiumDev: doesn't build (part 2)
-Date: Thu, 04 Jul 2019 19:43:15 +0000
-Message-ID: <63836.c508564379@nixpkgs.nixlore.dev>
-In-Reply-To: <63836@nixpkgs.nixlore.dev>
-References: <63836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: Add wireguard-related options.
+Date: Thu, 04 Jul 2019 20:03:36 +0000
+Message-ID: <64040.c508567352@nixpkgs.nixlore.dev>
+In-Reply-To: <64040@nixpkgs.nixlore.dev>
+References: <64040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63836#issuecomment-508564379
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64040#issuecomment-508567352
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I got it to build its own zlib and got past that error at least? Doesn't really seem ideal:
-
-https://github.com/colemickens/nixpkgs/tree/chromium-perfetto (My cmpkgs branch might also be interesting, it's just some chromium stuff right now that I'm building and pushing to colemickens.cachix.org).
+As for PrivateKey and PreshareKey, why not include them also but give a warning in the description? There might be good reason to use them even if they become world-accessible in the nix store.
