@@ -1,70 +1,40 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakounePlugins.kak-ansi: init at 0.2.1
-Date: Thu, 04 Jul 2019 18:12:42 +0000
-Message-ID: <64310.patch.eb824c144e81@nixpkgs.nixlore.dev>
-In-Reply-To: <64310@nixpkgs.nixlore.dev>
-References: <64310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mathoid: init at 0.7.2
+Date: Thu, 04 Jul 2019 18:20:14 +0000
+Message-ID: <64311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64310/commits/eb824c144e811d9a89f28491b10740e811a10e39
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64311
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/kakoune/plugins/default.nix       |  1 +
- .../editors/kakoune/plugins/kak-ansi.nix      | 32 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/editors/kakoune/plugins/kak-ansi.nix
+`mathoid` is a service that renders mathematical formulae on the
+server-side. As such it can be used to e.g. prerender MathJax formulae
+rather than relying on doing so on the client. This is very useful if
+you want to include them in a non-webpage format.
 
-diff --git a/pkgs/applications/editors/kakoune/plugins/default.nix b/pkgs/applications/editors/kakoune/plugins/default.nix
-index f53d345d49ed..61e2b3a58459 100644
---- a/pkgs/applications/editors/kakoune/plugins/default.nix
-+++ b/pkgs/applications/editors/kakoune/plugins/default.nix
-@@ -3,6 +3,7 @@
- {
-   inherit parinfer-rust;
- 
-+  kak-ansi = pkgs.callPackage ./kak-ansi.nix { };
-   kak-auto-pairs = pkgs.callPackage ./kak-auto-pairs.nix { };
-   kak-buffers = pkgs.callPackage ./kak-buffers.nix { };
-   kak-fzf = pkgs.callPackage ./kak-fzf.nix { };
-diff --git a/pkgs/applications/editors/kakoune/plugins/kak-ansi.nix b/pkgs/applications/editors/kakoune/plugins/kak-ansi.nix
-new file mode 100644
-index 000000000000..408cba45fbe6
---- /dev/null
-+++ b/pkgs/applications/editors/kakoune/plugins/kak-ansi.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "kak-ansi";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "eraserhd";
-+    repo = "kak-ansi";
-+    rev = "v${version}";
-+    sha256 = "0ddjih8hfyf6s4g7y46p1355kklaw1ydzzh61141i0r45wyb2d0d";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/kak/autoload/plugins/
-+    cp kak-ansi-filter $out/bin/
-+    # Hard-code path of filter and don't try to build when Kakoune boots
-+    sed '
-+      /^declare-option.* ansi_filter /i\
-+declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
-+      /^declare-option.* ansi_filter /,/^}/d
-+    ' rc/ansi.kak >$out/share/kak/autoload/plugins/ansi.kak
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Kakoune support for rendering ANSI code";
-+    homepage = "https://github.com/eraserhd/kak-ansi";
-+    license = licenses.unlicense;
-+    maintainers = with maintainers; [ eraserhd ];
-+    platforms = platforms.all;
-+  };
-+}
+Of course one does not just Add A Single Node Package. I ran `generate.sh` and it updated various things a little bit, but I think that should be fine.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64311
+base-commit: c3cc7034e2562b110cd12192e0f390ad25cb5dbe
