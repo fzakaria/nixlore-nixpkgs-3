@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.praw: 6.0.0 -> 6.3.1
-Date: Thu, 04 Jul 2019 13:55:47 +0000
-Message-ID: <64277.merged.1562248547@nixpkgs.nixlore.dev>
-In-Reply-To: <64277@nixpkgs.nixlore.dev>
-References: <64277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: 2.2.3 -> 2.2.5
+Date: Thu, 04 Jul 2019 13:55:53 +0000
+Message-ID: <64302.rc300410072@nixpkgs.nixlore.dev>
+In-Reply-To: <64302.rc300409718@nixpkgs.nixlore.dev>
+References: <64302@nixpkgs.nixlore.dev> <64302.rc300409718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64277
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64302#discussion_r300410072
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b6815b26f3fee47ddd1b237b70cec10f30e588.
+> diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+> @@ -4,9 +4,9 @@
+>  let
+>    # NOTE: bumping the version and updating the hash is insufficient;
+>    # you must use bundix to generate a new gemset.nix in the Vagrant source.
+
+Yes, see my original comment (I was editing it). I would like to get help on this! :)
