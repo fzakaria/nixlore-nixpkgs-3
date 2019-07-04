@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-backgrounds: 0.5.2.3 -> 0.5.3.1
-Date: Thu, 04 Jul 2019 11:19:03 +0000
-Message-ID: <64283.r257985348@nixpkgs.nixlore.dev>
-In-Reply-To: <64283@nixpkgs.nixlore.dev>
-References: <64283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j4-dmenu-desktop: 2.16 -> 2.17
+Date: Thu, 04 Jul 2019 11:48:16 +0000
+Message-ID: <64288.c508453887@nixpkgs.nixlore.dev>
+In-Reply-To: <64288@nixpkgs.nixlore.dev>
+References: <64288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64283#pullrequestreview-257985348
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64288#issuecomment-508453887
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built locally.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+@GrahamcOfBorg build j4-dmenu-desktop
