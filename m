@@ -1,8 +1,8 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Graphical profile wrongly set PulseAudio system-wide
-Date: Thu, 04 Jul 2019 22:39:52 +0000
-Message-ID: <63897.closed.1562279992@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2019 22:40:03 +0000
+Message-ID: <63897.reopened.1562280003@nixpkgs.nixlore.dev>
 In-Reply-To: <63897@nixpkgs.nixlore.dev>
 References: <63897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
