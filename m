@@ -1,147 +1,38 @@
 From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/24] cling: init at 0.7.0
-Date: Thu, 04 Jul 2019 22:53:28 +0000
-Message-ID: <64319.patch.81b20cc2d701@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/24] Tweaks
+Date: Thu, 04 Jul 2019 22:53:29 +0000
+Message-ID: <64319.patch.37927cd39541@nixpkgs.nixlore.dev>
 In-Reply-To: <64319@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319/commits/81b20cc2d701763d5feb3933d3bdaad75dee0580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319/commits/37927cd395417576665ffc39f405df417c781686
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/cling/default.nix            | 108 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/interpreters/cling/default.nix
+ pkgs/development/interpreters/cling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-new file mode 100644
-index 000000000000..9586e0b020f9
---- /dev/null
+index 9586e0b020f9..6ffc51bf3b9b 100644
+--- a/pkgs/development/interpreters/cling/default.nix
 +++ b/pkgs/development/interpreters/cling/default.nix
-@@ -0,0 +1,108 @@
-+{ clangStdenv,
-+  stdenv,
-+  python,
-+  fetchFromGitHub,
-+  libffi,
-+  git,
-+  cmake,
-+  zlib,
-+  fetchgit,
-+  makeWrapper,
-+  runCommand,
-+  glibc,
-+  llvmPackages_5,
-+
-+  # Provide flags to Cling to prevent it from looking for system include paths,
-+  # and pass it the paths to glibc and the LLVM C++
-+  isolate ? true,
-+
-+  # Produce a "standalone" version of Cling, suitable for running as an executable.
-+  # If set to false, the output will include extra files for using Cling as a library.
-+  standalone ? false
-+}:
-+
-+let
-+  # For using cling as a library (i.e. with xeus-cling)
-+  clingFull = clangStdenv.mkDerivation rec {
-+    name = "cling";
-+
-+    src = fetchgit {
-+      url = "http://root.cern.ch/git/clang.git";
-+
-+      # This commit has the tag cling-0.7 so we use it, even though cpt.py
-+      # tries to use refs/tags/cling-patches-rrelease_50
-+      rev = "354b25b5d915ff3b1946479ad07f3f2768ea1621";
-+      branchName = "cling-patches";
-+
-+      sha256 = "181xfci1r9bs8r9grj9wbgi95sy85dj2nc6ggw9yjlhx94d0412y";
-+      leaveDotGit = true;
-+      deepClone = true;
-+    };
-+
-+    configurePhase = ''
-+      echo "add_llvm_external_project(cling)" >> tools/CMakeLists.txt
-+    '';
-+
-+    clingSrc = fetchgit {
-+      url = "https://github.com/root-project/cling.git";
-+      rev = "70163975eee5a76b45a1ca4016bfafebc9b57e07";
-+      sha256 = "1zwnpxbqk6c0694sdmcxymivnpfc7hl2by6411n6vjxinavlpqz4";
-+    };
-+
-+    buildInputs = [python git cmake libffi llvmPackages_5.llvm makeWrapper zlib];
-+
-+    buildPhase = ''
-+      cp -r ${clingSrc} ./tools/cling
-+      mkdir dist
-+      mkdir build
-+      cd build
-+
-+      # Note that -DCLING_INCLUDE_TESTS=ON causes the cling/tools targets to be built;
-+      # see cling/tools/CMakeLists.txt
-+      cmake .. \
-+        -DCMAKE_INSTALL_PREFIX=$out \
-+        -DCMAKE_BUILD_TYPE=Release \
-+        "-DLLVM_TARGETS_TO_BUILD=host;NVPTX" \
-+        -DLLVM_ENABLE_RTTI=ON \
-+        -DCLING_INCLUDE_TESTS=ON
-+
-+      make -j8
-+    '';
-+
-+    installPhase = ''
-+      make install
-+
-+      if [[ ${toString isolate} ]]; then
-+        wrapProgram $out/bin/cling \
-+            --add-flags "-nostdinc -nostdinc++" \
-+            --add-flags "-I $out/include" \
-+            --add-flags "-I ${glibc.dev}/include" \
-+            --add-flags "-I ${llvmPackages_5.libcxx}/include/c++/v1" \
-+            --add-flags "-I $out/lib/clang/5.0.2/include" \
-+            --add-flags "-L $out/lib" \
-+            --add-flags "-L ${llvmPackages_5.libcxx}/lib" \
-+            --add-flags "-l ${llvmPackages_5.libcxx}/lib/libc++.so"
-+      fi
-+    '';
-+  };
-+
-+  # For using Cling as a standalone executable
-+  # (contains only the files in cling/tools/packaging/dist-files.txt)
-+  clingStandalone = runCommand "cling-standalone" {} ''
-+    cd ${clingFull}
-+
-+    mkdir -p $out/bin
-+    cp -r bin/cling $out/bin
-+
-+    mkdir -p $out/lib
-+    cp -r lib/clang $out/lib
-+
-+    cp -r include $out
-+
-+    mkdir -p $out/share
-+    cp -r share/cling $out/share
-+  '';
-+
-+in
-+
-+if standalone then clingStandalone else clingFull
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 460a9e39e4f5..8e3b7448b741 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10189,6 +10189,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+@@ -1,5 +1,4 @@
+ { clangStdenv,
+-  stdenv,
+   python,
+   fetchFromGitHub,
+   libffi,
+@@ -24,7 +23,8 @@
+ let
+   # For using cling as a library (i.e. with xeus-cling)
+   clingFull = clangStdenv.mkDerivation rec {
+-    name = "cling";
++    pname = "cling";
++    version = "0.7";
  
-   ceptre = callPackage ../development/interpreters/ceptre { };
- 
-+  cling = callPackage ../development/interpreters/cling { };
-+
-   clips = callPackage ../development/interpreters/clips { };
- 
-   clisp = callPackage ../development/interpreters/clisp { };
+     src = fetchgit {
+       url = "http://root.cern.ch/git/clang.git";
