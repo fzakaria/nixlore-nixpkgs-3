@@ -1,37 +1,38 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] system.autoUpgrade: optionally allow rebooting the system on kernel change
-Date: Thu, 04 Jul 2019 07:57:08 +0000
-Message-ID: <64267.rc300273525@nixpkgs.nixlore.dev>
-In-Reply-To: <64267.patch.4b5c00fff931@nixpkgs.nixlore.dev>
-References: <64267@nixpkgs.nixlore.dev> <64267.patch.4b5c00fff931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sqlalchemy: Add Postgres support
+Date: Thu, 04 Jul 2019 08:09:25 +0000
+Message-ID: <64284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64267#discussion_r300273525
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64284
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -78,11 +88,27 @@ let cfg = config.system.autoUpgrade; in
-> [...]
->  
-> -      path = [ pkgs.gnutar pkgs.xz.bin pkgs.gitMinimal config.nix.package.out ];
-> +      path = [ pkgs.coreutils pkgs.gnutar pkgs.xz.bin pkgs.gitMinimal config.nix.package.out ];
->  
->        script = ''
-> -        ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch ${toString cfg.flags}
-> -      '';
-> +        ${lib.optionalString cfg.allowReboot ''
+This adds a propagated dependency on Psycopg2, which is needed for Postgres support in SQLAlchemy. The dependency can be turned off with a flag. (Although I don't know if it is customary to do this for Python packages, please tell me if there is a better way to do this.)
 
-It would be clearer to do like this:
-```
-script =
-  let nixos-rebuild = "${config.system.build.nixos-rebuild}/bin/nixos-rebuild";
-in if !cfg.allowReboot then 
-   ''
-      ${nixos-rebuild} switch ${toString cfg.flags}
-   '' else ''
-      ... reboot script
-   '';
-```
+###### Motivation for this change
+
+Psycopg2 in SQLAlchemy is needed to use Alembic with Postgres, as SQLAlchemy is a dependency of Alembic.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+        I did verify that `alemic` can run against Postgres after this change, but I did not test any other binaries.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64284
+base-commit: c40e87291d15a225cb25bce8831d13ba05860439
