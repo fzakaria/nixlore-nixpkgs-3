@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gdk-pixbuf: rename from gdk_pixbuf
-Date: Wed, 03 Jul 2019 11:25:29 +0000
-Message-ID: <61876.c508053492@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2019 08:20:08 +0000
+Message-ID: <61876.c508388760@nixpkgs.nixlore.dev>
 In-Reply-To: <61876@nixpkgs.nixlore.dev>
 References: <61876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61876#issuecomment-508053492
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61876#issuecomment-508388760
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean one solution would be to merge the alias now, and then do the rename and swap the aliases in the next release.
+@zimbatm If I were to merge that alias in `aliases.nix` wouldn't that cause `eval-package-list-no-aliases` to fail indefinitely until all references to `gdk_pixbuf` are removed from nixpkgs?
