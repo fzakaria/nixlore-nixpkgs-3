@@ -1,23 +1,33 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yder: init at 1.4.5
-Date: Thu, 04 Jul 2019 19:24:44 +0000
-Message-ID: <64156.c508561583@nixpkgs.nixlore.dev>
-In-Reply-To: <64156@nixpkgs.nixlore.dev>
-References: <64156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shades-of-gray-theme: 1.1.7 -> 1.1.8
+Date: Thu, 04 Jul 2019 19:34:32 +0000
+Message-ID: <64314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64156#issuecomment-508561583
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64314
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, still fails, but now during linking the test executable:
-```
-[100%] Linking C executable yder_test
-/nix/store/37786hp65ar94pkml5yv40xa6gmjbkx0-cmake-3.13.4/bin/cmake -E cmake_link_script CMakeFiles/yder_test.dir/link.txt --verbose=y
-/nix/store/2p5k5g7byv3vnswwlj5gramgrh31zdgm-clang-wrapper-7.1.0/bin/clang  -Wall -Werror -O3 -DNDEBUG -arch x86_64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/yder_test.dir/test/yder_test.c.o  -o yder_test libyder.1.4.6.dylib /nix/store/ggyq1118bh543dxzfab1bfd1d6zvs626-orcania-2.0.0/lib/liborcania.dylib /nix/store/lv0sjs2f6i3hidphrb2ijnzx1hjm0wwr-check-0.12.0/lib/libcheck.dylib /nix/store/7jmka06vi7mjsgg9i50lgw649azixb8m-subunit-1.1.0/lib/libsubunit.dylib -lm -lrt
-ld: library not found for -lrt
-```
+###### Motivation for this change
 
-My new patch might fix it.
+Update to version [1.1.8](https://github.com/WernerFP/Shades-of-gray-theme/releases/tag/1.1.8)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64314
+base-commit: c3cc7034e2562b110cd12192e0f390ad25cb5dbe
