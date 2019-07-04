@@ -1,38 +1,52 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispell: 3.3.02 -> 3.4.00
-Date: Thu, 04 Jul 2019 13:42:54 +0000
-Message-ID: <64285.r258051465@nixpkgs.nixlore.dev>
-In-Reply-To: <64285@nixpkgs.nixlore.dev>
-References: <64285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vagrant: 2.2.3 -> 2.2.5
+Date: Thu, 04 Jul 2019 13:53:07 +0000
+Message-ID: <64302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64285#pullrequestreview-258051465
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64302
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`$ nix-review pr 64285` passes on NixOS
-diff LGTM (not sure about license, but it's not a standard bsd license)
-binary works
+Fixes #64243.
 
-```
-[9 built, 109 copied (2416.5 MiB), 287.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/64285
-7 package were build:
-hunspellDicts.de-at hunspellDicts.de-ch hunspellDicts.de-de ibus-engines.typing-booster ispell rstudio rstudioWrapper
-```
+FYI, it is written:
 
-```
- ./results/ispell/bin/ispell --help
-Usage: ./results/ispell/bin/ispell [-dfile | -pfile | -wchars | -Wn | -t | -n | -H | -x | -b | -S | -B | -C | -P | -m | -Lcontext | -M | -N | -Ttype | -ktype kws | -Fpgm | -V] file .....
-...
-```
-```
-$ nix path-info -Sh ./results/ispell
-/nix/store/2mcnwx69llq63g3y46q84zby9131wyfj-ispell-3.4.00         34.9M
-```
+>  NOTE: bumping the version and updating the hash is insufficient;
+> you must use bundix to generate a new gemset.nix in the Vagrant source.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+However doing this did work for me:
+```
+stanislas@nixpsla ~/n/p/d/t/vagrant> (vagrant/update/2.2.5|✚1) ./result/bin/vagrant version
+Installed Version: 2.2.5
+Latest Version: 2.2.5
+ 
+You're running an up-to-date version of Vagrant!
+```
+Now, I am interested to know how to update the gems without the Gemfile. I saw https://github.com/NixOS/nixpkgs/pull/47519#issuecomment-425645412 but it's doing weird stuff for me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aneeshusa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64302
+base-commit: 15feb3893d0bf4f69d7ac5e35394537b4e460c20
