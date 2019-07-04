@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.django: 1.11.21 -> 1.11.22
-Date: Thu, 04 Jul 2019 00:02:26 +0000
-Message-ID: <64270.patch.20a596158816@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.django_2_1: 2.1.9 -> 2.1.10
+Date: Thu, 04 Jul 2019 00:02:27 +0000
+Message-ID: <64270.patch.26b6cbad4b66@nixpkgs.nixlore.dev>
 In-Reply-To: <64270@nixpkgs.nixlore.dev>
 References: <64270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64270/commits/20a596158816099cd9a416e01438cd596164f7cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64270/commits/26b6cbad4b66796582f71252f8f0b4675f94511a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 CVE-2019-12781
 ---
- pkgs/development/python-modules/django/1_11.nix | 4 ++--
+ pkgs/development/python-modules/django/2_1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
-index e2db6bbfc6d4..30db075bcf38 100644
---- a/pkgs/development/python-modules/django/1_11.nix
-+++ b/pkgs/development/python-modules/django/1_11.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/django/2_1.nix b/pkgs/development/python-modules/django/2_1.nix
+index 9432a19b35fc..da14dd4bd9c0 100644
+--- a/pkgs/development/python-modules/django/2_1.nix
++++ b/pkgs/development/python-modules/django/2_1.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
    pname = "Django";
--  version = "1.11.21";
-+  version = "1.11.22";
+-  version = "2.1.9";
++  version = "2.1.10";
  
-   src = fetchurl {
-     url = "https://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
--    sha256 = "0adhcw8sx2mgwk9y2j760y96pqbip1ni3sf2v2ls5zxc9x93wwms";
-+    sha256 = "0if8p7sgbvpy3m8d25pw1x232s14ndd60w5s5d88jl3hl505s3c3";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1nkqylj6hz7k45mvwch2y5cc06ncnzbxnzw2d7vbv10azzsdwljh";
++    sha256 = "0n794x17x8q2jzjm12glb900y53r3bxg8dafvl65djiglm4abqk5";
    };
  
    patches = stdenv.lib.optionals withGdal [
