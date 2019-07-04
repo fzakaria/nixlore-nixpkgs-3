@@ -1,42 +1,73 @@
 From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] Changing pushbulte get-started to URL
-Date: Thu, 04 Jul 2019 15:54:10 +0000
-Message-ID: <64306.patch.7583740265ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] Adding service enable option and systemd services file
+Date: Thu, 04 Jul 2019 15:54:11 +0000
+Message-ID: <64306.patch.95984dbe4f08@nixpkgs.nixlore.dev>
 In-Reply-To: <64306@nixpkgs.nixlore.dev>
 References: <64306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64306/commits/7583740265ceaf233a3d5d4872dca69e6f2bbf8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64306/commits/95984dbe4f08b69df26c282be968e6c6a9ea9718
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/tasks/filesystems/zfs.nix | 31 +++++++++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index eba87ed11b98..e78f42df184f 100644
+index e78f42df184f..f4708bf2173f 100644
 --- a/nixos/modules/tasks/filesystems/zfs.nix
 +++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -563,8 +563,8 @@ in
-         description = ''
-           Pushbullet access token.
-           This grants full access to your account -- protect it accordingly!
--          &#60;https://www.pushbullet.com/get-started&#62;
--          &#60;https://www.pushbullet.com/account&#62;
-+          <link xlink:href="https://www.pushbullet.com/get-started"/>
-+          <link xlink:href="https://www.pushbullet.com/account"/>
-           NOTICE: Filling your access token in here will make it world-readable
-           for any user on the system.
-         '';
-@@ -575,7 +575,7 @@ in
+@@ -21,7 +21,8 @@ let
+   enableAutoSnapshots = cfgSnapshots.enable;
+   enableAutoScrub = cfgScrub.enable;
+   enableZfs = inInitrd || inSystem || enableAutoSnapshots || enableAutoScrub;
+-
++  enableZED = cfgZEd.enable;
++  
+   kernel = config.boot.kernelPackages;
+ 
+   packages = if config.boot.zfs.enableUnstable then {
+@@ -497,6 +498,14 @@ in
+     };
+ 
+     services.zfs.zed = {
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = ''
++          Enable the ZFS Event Daemon (ZED).
++        '';
++      };
++
+       debugLog = mkOption {
          default = null;
-         description = ''
-           Pushbullet channel tag for push notification feeds that can be subscribed to.
--          &#60;https://www.pushbullet.com/my-channel&#62;
-+          <literal>https://www.pushbullet.com/my-channel</literal>
-           If not defined, push notifications will instead be sent to all devices
-           associated with the account specified by the access token.
-         '';
+         type = types.nullOr types.path;
+@@ -853,5 +862,23 @@ in
+         };
+       };
+     })
++    
++    (mkIf enableZED {
++      systemd.services.zfs-zed = {
++        description = "ZFS Event Daemon (zed)";
++        documentation = [ "man:zed(8)" ];
++        wantedBy = [ "zfs.target" ];
++        aliases = [ "zed.service" ];
++        restartIfChanged = true;
++        restartTriggers = [ "on-abort" ];
++        serviceConfig = {
++          Type = "oneshot";
++        };
++        script = ''
++          ${packages.zfsUser}/sbin/zed -F
++        '';
++      };
++    })
++    
+   ];
+-}
++}
+\ No newline at end of file
