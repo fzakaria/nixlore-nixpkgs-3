@@ -1,96 +1,153 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] clight: init at 3.1
-Date: Thu, 04 Jul 2019 16:41:02 +0000
-Message-ID: <64309.patch.1688dc72e5ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] clight: include module
+Date: Thu, 04 Jul 2019 16:41:03 +0000
+Message-ID: <64309.patch.7c8ea897be91@nixpkgs.nixlore.dev>
 In-Reply-To: <64309@nixpkgs.nixlore.dev>
 References: <64309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309/commits/1688dc72e5ce4c2bd5e100823b404ea098449cca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309/commits/7c8ea897be91758787dea1c3280974c7cdf7df9b
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/clight/default.nix | 57 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/misc/clight/default.nix
+ nixos/modules/module-list.nix         |   1 +
+ nixos/modules/services/x11/clight.nix | 115 ++++++++++++++++++++++++++
+ 2 files changed, 116 insertions(+)
+ create mode 100644 nixos/modules/services/x11/clight.nix
 
-diff --git a/pkgs/applications/misc/clight/default.nix b/pkgs/applications/misc/clight/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8eb2ebafb7d3..8b6264341a44 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -816,6 +816,7 @@
+   ./services/web-servers/varnish/default.nix
+   ./services/web-servers/zope2.nix
+   ./services/x11/extra-layouts.nix
++  ./services/x11/clight.nix
+   ./services/x11/colord.nix
+   ./services/x11/compton.nix
+   ./services/x11/unclutter.nix
+diff --git a/nixos/modules/services/x11/clight.nix b/nixos/modules/services/x11/clight.nix
 new file mode 100644
-index 000000000000..829fd4e12231
+index 000000000000..6ec395bb05ec
 --- /dev/null
-+++ b/pkgs/applications/misc/clight/default.nix
-@@ -0,0 +1,57 @@
-+{ lib, stdenv, fetchFromGitHub
-+, dbus, cmake, pkgconfig, bash-completion
-+, gsl, popt, clightd, systemd, libconfig
-+, withGeoclue ? true, geoclue2
-+, withUpower ? true, upower }:
++++ b/nixos/modules/services/x11/clight.nix
+@@ -0,0 +1,115 @@
++{ config, pkgs, lib, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "clight";
-+  version = "3.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "FedeDP";
-+    repo = "Clight";
-+    rev = version;
-+    sha256 = "0rzcr1x9h4llnmklhgzs9r7xwhsrw1qkqvfffkp8fs90nycaqx81";
++let
++  cfg = config.services.clight;
++
++  toConf = v:
++    if builtins.isFloat v then toString v
++    else if isInt v       then toString v
++    else if isBool v      then boolToString v
++    else if isString v    then ''"${escape [''"''] v}"''
++    else if isList v      then "[ " + concatMapStringsSep ", " toConf v + " ]"
++    else abort "clight.toConf: unexpected type (v = ${v})";
++
++  clightConf = pkgs.writeText "clight.conf"
++    (concatStringsSep "\n" (mapAttrsToList
++      (name: value: "${toString name} = ${toConf value};")
++      (filterAttrs
++        (_: value: value != null)
++        cfg.settings)));
++in {
++  options.services.clight = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to enable clight or not.
++      '';
++    };
++
++    temperature = {
++      day = mkOption {
++        type = types.int;
++        default = 5500;
++        description = ''
++          Colour temperature to use during the day, between
++          <literal>1000</literal> and <literal>25000</literal> K.
++        '';
++      };
++      night = mkOption {
++        type = types.int;
++        default = 3700;
++        description = ''
++          Colour temperature to use at night, between
++          <literal>1000</literal> and <literal>25000</literal> K.
++        '';
++      };
++    };
++
++    settings = let
++      validConfigTypes = with types; either int (either str (either bool float));
++    in mkOption {
++      type = with types; attrsOf (nullOr (either validConfigTypes (listOf validConfigTypes)));
++      default = {};
++      example = { captures = 20; gamma_long_transition = true; ac_capture_timeouts = [ 120 300 60 ]; };
++      description = ''
++        Additional configuration to extend clight.conf. See
++        <link xlink:href="https://github.com/FedeDP/Clight/blob/master/Extra/clight.conf"/> for a
++        sample configuration file.
++      '';
++    };
 +  };
 +
-+  # bash-completion.pc completionsdir=${bash-completion.out}
-+  COMPLETIONS_DIR = "${placeholder "out"}/share/bash-completions/completions";
-+  # dbus-1.pc has datadir=/etc
-+  SESSION_BUS_DIR = "${placeholder "out"}/share/dbus-1/services";
++  config = mkIf cfg.enable {
++    boot.kernelModules = [ "i2c_dev" ];
++    environment.systemPackages = with pkgs; [ clight clightd ];
++    services.dbus.packages = with pkgs; [ clight clightd ];
++    services.upower.enable = true;
 +
-+  postPatch = ''
-+    sed -i "s@/usr@$out@" CMakeLists.txt
-+    sed -i "s@/etc@$out\0@" CMakeLists.txt
-+    sed -i "s@pkg_get_variable(COMPLETIONS_DIR.*@set(COMPLETIONS_DIR $COMPLETIONS_DIR)@" CMakeLists.txt
-+    sed -i "s@pkg_get_variable(SESSION_BUS_DIR.*@set(SESSION_BUS_DIR $SESSION_BUS_DIR)@" CMakeLists.txt
-+  '';
++    services.clight.settings = {
++      gamma_temp = with cfg.temperature; mkDefault [ day night ];
++    } // (optionalAttrs (config.location.provider == "manual") {
++      latitude = mkDefault config.location.latitude;
++      longitude = mkDefault config.location.longitude;
++    });
 +
-+  nativeBuildInputs = [
-+    dbus
-+    cmake
-+    pkgconfig
-+    bash-completion
-+  ];
++    services.geoclue2.appConfig."clightc" = {
++      isAllowed = true;
++      isSystem = true;
++    };
 +
-+  buildInputs = with lib; [
-+    gsl
-+    popt
-+    upower
-+    clightd
-+    systemd
-+    geoclue2
-+    libconfig
-+  ] ++ optional withGeoclue geoclue2
-+    ++ optional withUpower upower;
++    systemd.services.clightd = {
++      requires = [ "polkit.service" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+  meta = with lib; {
-+    description = "A C daemon that turns your webcam into a light sensor";
-+    homepage = https://github.com/FedeDP/Clight;
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [
-+      eadwu
-+    ];
++      description = "Bus service to manage various screen related properties (gamma, dpms, backlight)";
++      serviceConfig = {
++        Type = "dbus";
++        BusName = "org.clightd.clightd";
++        Restart = "on-failure";
++        RestartSec = 5;
++        ExecStart = ''
++          ${pkgs.clightd}/bin/clightd
++        '';
++      };
++    };
++
++    systemd.user.services.clight = {
++      after = [ "upower.service" "clightd.service" ];
++      wants = [ "upower.service" "clightd.service" ];
++      partOf = [ "graphical-session.target" ];
++      wantedBy = [ "graphical-session.target" ];
++
++      description = "C daemon to adjust screen brightness to match ambient brightness, as computed capturing frames from webcam";
++      serviceConfig = {
++        Restart = "on-failure";
++        RestartSec = 5;
++        ExecStart = ''
++          ${pkgs.clight}/bin/clight --conf-file ${clightConf}
++        '';
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a89d9cb92b1..3cfb7b5e5059 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17335,6 +17335,8 @@ in
- 
-   cligh = python3Packages.callPackage ../development/tools/github/cligh {};
- 
-+  clight = callPackage ../applications/misc/clight { };
-+
-   clightd = callPackage ../applications/misc/clight/clightd.nix { };
- 
-   clipgrab = qt5.callPackage ../applications/video/clipgrab { };
