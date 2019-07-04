@@ -1,41 +1,33 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] system.autoUpgrade: optionally allow rebooting the system on kernel change
-Date: Thu, 04 Jul 2019 08:24:41 +0000
-Message-ID: <64267.rc300284346@nixpkgs.nixlore.dev>
-In-Reply-To: <64267.patch.4b5c00fff931@nixpkgs.nixlore.dev>
-References: <64267@nixpkgs.nixlore.dev> <64267.patch.4b5c00fff931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] j4-dmenu-desktop: 2.16 -> 2.17
+Date: Thu, 04 Jul 2019 08:25:00 +0000
+Message-ID: <64288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64267#discussion_r300284346
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64288
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -78,11 +88,27 @@ let cfg = config.system.autoUpgrade; in
-> [...]
-> +        ${lib.optionalString cfg.allowReboot ''
-> +          set -euo pipefail
-> +          T=$(mktemp -d)
-> +          cd "$T"
-> +          ${config.system.build.nixos-rebuild}/bin/nixos-rebuild build ${toString cfg.flags}
-> +          booted="$(readlink /run/booted-system/{initrd,kernel,kernel-modules})"
-> +          built="$(readlink result/{initrd,kernel,kernel-modules})"
-> +          cd /tmp
+###### Motivation for this change
 
-No need to build=>boot or switch. Just do boot=>reboot or switch
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/6a63021eba70b8c96b65a42b0547c8ca11d200fb/nixos/modules/installer/tools/nixos-rebuild.sh#L354-L356
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-${nixos-rebuild} boot ${toString cfg.flags}
-booted="$(readlink /run/booted-system/{initrd,kernel,kernel-modules})"
-built="$(readlink /nix/var/nix/profiles/system/{initrd,kernel,kernel-modules})"
-if [ "$booted" = "$built" ]; then
-  ${nixos-rebuild} switch ${toString cfg.flags}
-else
-  /run/current-system/sw/bin/shutdown -r +1  
-fi
-```
-Hardcoding `/nix/var/nix/profiles/system` path isn't nice, but 95% of usecases are covered. I think.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64288
+base-commit: c40e87291d15a225cb25bce8831d13ba05860439
