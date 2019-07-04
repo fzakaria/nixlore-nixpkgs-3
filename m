@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth-editor: init at R19
-Date: Thu, 04 Jul 2019 10:44:20 +0000
-Message-ID: <63792.c508436531@nixpkgs.nixlore.dev>
-In-Reply-To: <63792@nixpkgs.nixlore.dev>
-References: <63792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 11.11.2 -> 12.0.2
+Date: Thu, 04 Jul 2019 11:13:49 +0000
+Message-ID: <63771.c508444882@nixpkgs.nixlore.dev>
+In-Reply-To: <63771@nixpkgs.nixlore.dev>
+References: <63771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63792#issuecomment-508436531
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63771#issuecomment-508444882
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks !
+@fpletz @Infinisil What's the status here?
