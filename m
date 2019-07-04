@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.praw: 6.0.0 -> 6.3.1
-Date: Thu, 04 Jul 2019 09:12:25 +0000
-Message-ID: <64277.c508406651@nixpkgs.nixlore.dev>
-In-Reply-To: <64277@nixpkgs.nixlore.dev>
-References: <64277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: Add Postgres support
+Date: Thu, 04 Jul 2019 09:13:13 +0000
+Message-ID: <64284.c508406919@nixpkgs.nixlore.dev>
+In-Reply-To: <64284@nixpkgs.nixlore.dev>
+References: <64284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64277#issuecomment-508406651
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64284#issuecomment-508406919
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like we can ignore the pyarrow error ? already present https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python27Packages.pyarrow.x86_64-linux ?
+Please check the `python.withPackages` function in the Nixpkgs manual.
