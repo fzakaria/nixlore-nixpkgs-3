@@ -1,17 +1,19 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kops: restructure package to maintain multiple versions in the future
-Date: Thu, 04 Jul 2019 07:17:05 +0000
-Message-ID: <64242.c508369238@nixpkgs.nixlore.dev>
-In-Reply-To: <64242@nixpkgs.nixlore.dev>
-References: <64242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system.autoUpgrade: optionally allow rebooting the system on kernel change
+Date: Thu, 04 Jul 2019 07:30:25 +0000
+Message-ID: <64267.c508373179@nixpkgs.nixlore.dev>
+In-Reply-To: <64267@nixpkgs.nixlore.dev>
+References: <64267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64242#issuecomment-508369238
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64267#issuecomment-508373179
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me.
+I tried something similar but I took a different approach.
 
-Tested on NixOS with sandboxing.
+I always did a switch and then checked if the kernel has changed, if so I did a reboot.
+
+I'm not sure if this has some drawbacks compared to your version, but it for sure has less cases as it is just a post step after the normal switch.
