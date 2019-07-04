@@ -1,19 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] consul: 1.4.2 -> 1.4.4 -> 1.5.2
-Date: Thu, 04 Jul 2019 17:05:28 +0000
-Message-ID: <63954.c508540682@nixpkgs.nixlore.dev>
-In-Reply-To: <63954@nixpkgs.nixlore.dev>
-References: <63954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zoneminder: Fix package and service build
+Date: Thu, 04 Jul 2019 18:06:38 +0000
+Message-ID: <63824.rc300476777@nixpkgs.nixlore.dev>
+In-Reply-To: <63824.rc298502319@nixpkgs.nixlore.dev>
+References: <63824@nixpkgs.nixlore.dev> <63824.rc298502319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63954#issuecomment-508540682
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63824#discussion_r300476777
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 release-19.03 had 1.4.1 version, so I've redacted commit. I've checked that https://github.com/hashicorp/consul/blob/master/CHANGELOG.md doesn't mention any BREAKING CHANGES, so good to go.
+> diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
+> @@ -89,6 +89,8 @@ in stdenv.mkDerivation rec {
+>  
+>    patches = [
+>      ./default-to-http-1dot1.patch
+> +    # Explicitly link with dynamic linking library to fix build
+> +    ./link-with-libdl.patch
 
-(I've had once ruined consul cluster in an upgrade)
-
-aef662d2eb532eeb9976068fd1705e3cf3663054
+Is that alright?
