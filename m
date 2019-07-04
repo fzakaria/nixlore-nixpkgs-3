@@ -1,36 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powerdns: 4.1.9 -> 4.1.10 (CVE-2019-10162, CVE-2019-10163)
-Date: Thu, 04 Jul 2019 01:23:48 +0000
-Message-ID: <64272.r257793398@nixpkgs.nixlore.dev>
-In-Reply-To: <64272@nixpkgs.nixlore.dev>
-References: <64272@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.praw fails to build on nixos-unstable
+Date: Thu, 04 Jul 2019 01:30:55 +0000
+Message-ID: <64086.c508305525@nixpkgs.nixlore.dev>
+In-Reply-To: <64086@nixpkgs.nixlore.dev>
+References: <64086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64272#pullrequestreview-257793398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64086#issuecomment-508305525
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`$ nix-review pr 64272` passes on NixOS
-diff LGTM
-binaries work
-
-```
-[3 built, 17 copied (370.3 MiB), 44.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/64272
-1 package were build:
-powerdns
-```
-
-```
-./results/powerdns/bin/pdns_control --help
-syntax:
-
-  --chroot=...
-...
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@teto is this still relevant now? or can it be closed?
