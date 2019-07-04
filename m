@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: Add Postgres support
-Date: Thu, 04 Jul 2019 08:17:30 +0000
-Message-ID: <64284.closed.1562228250@nixpkgs.nixlore.dev>
-In-Reply-To: <64284@nixpkgs.nixlore.dev>
-References: <64284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.inline-c-cpp: fix build on darwin
+Date: Thu, 04 Jul 2019 08:20:26 +0000
+Message-ID: <64286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64284
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64286
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64286
+base-commit: c40e87291d15a225cb25bce8831d13ba05860439
