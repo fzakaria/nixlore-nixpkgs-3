@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vapoursynth: wrap vspipe
-Date: Thu, 04 Jul 2019 08:38:02 +0000
-Message-ID: <63791.c508394832@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2019 08:39:47 +0000
+Message-ID: <63791.c508395397@nixpkgs.nixlore.dev>
 In-Reply-To: <63791@nixpkgs.nixlore.dev>
 References: <63791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63791#issuecomment-508394832
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63791#issuecomment-508395397
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the `vapoursynth.withPlugins` function still in question ? seems like the approach https://github.com/NixOS/nixpkgs/issues/64158 would be better in the long run. I guess it depends on how many plugins are available etc.
-I am ok to merge this meanwhile, just wondering .
+Yes, I definitely plan to work more on this, see https://github.com/tadeokondrak/vs-overlay for my current progress on packaging plugins themselves, which I eventually would like to upstream (most) of into nixpkgs and add a withPlugins function. (although wrapping it as it in this PR is necessary either way)
