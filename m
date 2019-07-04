@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monero: 0.14.0 -> 0.14.1
-Date: Wed, 03 Jul 2019 23:15:01 +0000
-Message-ID: <63700.merged.1562195701@nixpkgs.nixlore.dev>
-In-Reply-To: <63700@nixpkgs.nixlore.dev>
-References: <63700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-12_x: 12.4.0 -> 12.5.0
+Date: Thu, 04 Jul 2019 03:34:57 +0000
+Message-ID: <63883.c508325570@nixpkgs.nixlore.dev>
+In-Reply-To: <63883@nixpkgs.nixlore.dev>
+References: <63883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63700
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63883#issuecomment-508325570
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63a895812bfe8e671ff8f69bd66ee19abfea8769.
+node 12.6.0 is still broken w.r.t. my bug (SIGTTOU hang on exit when there is a PTY) that I haven't properly reported, they fixed something else
