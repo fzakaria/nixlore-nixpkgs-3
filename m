@@ -1,12 +1,12 @@
 From: "Tom McLaughlin" <pyro777@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] More robust path in flag
-Date: Thu, 04 Jul 2019 22:53:37 +0000
-Message-ID: <64319.patch.7e553d59f0f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] Suggestin: root.cern.ch -> root.cern
+Date: Thu, 04 Jul 2019 22:53:38 +0000
+Message-ID: <64319.patch.44984c51481b@nixpkgs.nixlore.dev>
 In-Reply-To: <64319@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319/commits/7e553d59f0f2cd7d8ef1353d36ab5a68cb24a195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319/commits/44984c51481be97f25edcd802b8e99f5b84690ad
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-index e4a65a1507f5..b7fcdfc06428 100644
+index b7fcdfc06428..8c45e4e0c6b5 100644
 --- a/pkgs/development/interpreters/cling/default.nix
 +++ b/pkgs/development/interpreters/cling/default.nix
-@@ -76,7 +76,7 @@ let
-     "-I" "${gcc-unwrapped}/include/c++/9.3.0"
-     "-I" "${unwrapped}/include"
-     "-I" "${glibc.dev}/include"
--    "-I" "${gcc-unwrapped}/include/c++/9.3.0/x86_64-unknown-linux-gnu"
-+    "-I" "${gcc-unwrapped}/include/c++/${gcc-unwrapped.version}/$(${gcc-unwrapped}/bin/gcc -dumpmachine)"
-     "-I" "${unwrapped}/lib/clang/5.0.2/include"
-     "-L" "${unwrapped}/lib"
-   ];
+@@ -18,7 +18,7 @@ let
+     version = "0.7";
+ 
+     src = fetchgit {
+-      url = "http://root.cern.ch/git/clang.git";
++      url = "http://root.cern/git/clang.git";
+       # This commit has the tag cling-0.7 so we use it, even though cpt.py
+       # tries to use refs/tags/cling-patches-rrelease_50
+       rev = "354b25b5d915ff3b1946479ad07f3f2768ea1621";
