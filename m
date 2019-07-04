@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hy: 0.16.0 -> 0.17.0
-Date: Thu, 04 Jul 2019 17:04:38 +0000
-Message-ID: <64294.merged.1562259878@nixpkgs.nixlore.dev>
-In-Reply-To: <64294@nixpkgs.nixlore.dev>
-References: <64294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smimesign: init at v0.0.13
+Date: Thu, 04 Jul 2019 17:10:54 +0000
+Message-ID: <64163.c508541534@nixpkgs.nixlore.dev>
+In-Reply-To: <64163@nixpkgs.nixlore.dev>
+References: <64163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64294
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64163#issuecomment-508541534
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9390903b02eb518619e4775117505e98acef4f5c.
+@GrahamcOfBorg build smimesign
