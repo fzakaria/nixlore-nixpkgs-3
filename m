@@ -1,33 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] powerdns: 4.1.9 -> 4.1.10 (CVE-2019-10162, CVE-2019-10163)
-Date: Thu, 04 Jul 2019 00:34:26 +0000
-Message-ID: <64272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] powerdns: 4.1.9 -> 4.1.10
+Date: Thu, 04 Jul 2019 00:34:27 +0000
+Message-ID: <64272.patch.0fd9b67e987a@nixpkgs.nixlore.dev>
+In-Reply-To: <64272@nixpkgs.nixlore.dev>
+References: <64272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64272/commits/0fd9b67e987ad68875746f4eaabfaecd84cb3801
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+CVE-2019-10162
+CVE-2019-10163
 ---
+ pkgs/servers/dns/powerdns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64272
-base-commit: 3bdaf58710663f77c080e5f5bb0de73fe398a7fe
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index 4d840462f796..9026a48a9b27 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "powerdns-${version}";
+-  version = "4.1.9";
++  version = "4.1.10";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "1dmx37xzg7qckq166jr7swcnw3m9wjh5169844ad59qhspfzflnk";
++    sha256 = "1iqmrg0dhf39gr2mq9d8r3s5c6yqkb5mm8grbbla5anajbgcyijs";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
