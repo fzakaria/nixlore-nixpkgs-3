@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: update lua documentation
-Date: Mon, 01 Jul 2019 07:01:38 +0000
-Message-ID: <55302.c507141710@nixpkgs.nixlore.dev>
-In-Reply-To: <55302@nixpkgs.nixlore.dev>
-References: <55302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mark merlin and flycheck-ocaml as not broken
+Date: Thu, 04 Jul 2019 22:40:48 +0000
+Message-ID: <55361.r258179086@nixpkgs.nixlore.dev>
+In-Reply-To: <55361@nixpkgs.nixlore.dev>
+References: <55361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55302#issuecomment-507141710
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55361#pullrequestreview-258179086
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/season-of-docs-gsoc-for-documentation/2402/7
+I built these packages and tried them out and they do seem to be working fine.
+
+Reviewed-by: gazally <gazally@users.noreply.github.com>
