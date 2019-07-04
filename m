@@ -1,25 +1,18 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] TSM client
-Date: Thu, 04 Jul 2019 15:26:24 +0000
-Message-ID: <61312.rc300443960@nixpkgs.nixlore.dev>
-In-Reply-To: <61312.rc299379036@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev> <61312.rc299379036@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2019 15:32:30 +0000
+Message-ID: <61312.c508520477@nixpkgs.nixlore.dev>
+In-Reply-To: <61312@nixpkgs.nixlore.dev>
+References: <61312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r300443960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#issuecomment-508520477
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
-> @@ -0,0 +1,358 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let
-> +
+Dear @spacefrogg, I updated the pull request and applied your requests (and responded to non-request comments).  Two further remarks are in order:
 
-Applied, with two exceptions
-
-* I still refer to the sub-namespaces in lib, like `inherit (lib.options) mkOption`. I faintly recall having read somewhere that putting all library elements in the `lib` namespace was a bad idea (I can't find it and I might be wrong about this). While I guess this will never be reverted, I don't want to stand in the way of doing so.
-* I didn't add an `inherit` line for libraries with only one element to be imported. In such cases I feel short code weight more than readability (but that's probably a matter of taste).
+* IBM published a new TSM client about a week ago (8.1.8.0).  The pull request has been updated to use the latest version.
+* The module has been split into a "program" module and a "service" module, as requested.  The "program" module creates the final, wrapped, tsm client package based on the module's configuration.  Since the "service" module needs the wrapped package to call the executable `dsmc`, the "program" module makes the wrapped package available via the new `wrappedPackage` option.
