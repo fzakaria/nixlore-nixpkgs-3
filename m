@@ -1,21 +1,42 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: Can't connect to VPN
-Date: Thu, 04 Jul 2019 12:09:28 +0000
-Message-ID: <64259.c508459517@nixpkgs.nixlore.dev>
-In-Reply-To: <64259@nixpkgs.nixlore.dev>
-References: <64259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] asciidoctor: include the asciidoctor-epub3 gem
+Date: Thu, 04 Jul 2019 12:21:36 +0000
+Message-ID: <64298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64259#issuecomment-508459517
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64298
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->So for any connection to work you have to use Store the password for all users or enter it manually every time.
+###### Motivation for this change
+This is another common output format for asciidoctor, and this gem is at least semi-official (maintained by the asciidoctor maintainer).
 
-It works for the vpnc connection, but i still have issues with OpenVPN.
+###### Things done
 
-My home vpn uses certificates without password. But when i have no password set, i still get this error. When i set "1" as password, it tries to connect, but fails. I could configure a password, but i'm not at home the next days and it's also just a workaround.
+The first commit does some cleaning, by allowing us to use the default gem config in nixpkgs. We need this in the second commit as it makes nokogiri work. We could combine the configs properly, but it seems better to put our configuration for the mathematical gem centrally in case other people need to use it.
 
-I'm also not able to save an empty password field. It was possible in 2 cases out of about 50!
+I also had to change how the update script works, but I think it's reasonable still.
+
+The second commit actually adds the `asciidoctor-epub3` gem. I've tested that this does actually work thereafter.
+
+cc @worldofpeace @danbst who've looked at asciidoctor changes recently.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64298
+base-commit: 4e15ae75e03e14585d30e962d04859c0fcf3cd89
