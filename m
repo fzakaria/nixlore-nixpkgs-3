@@ -1,27 +1,23 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] yder: init at 1.4.5
-Date: Thu, 04 Jul 2019 19:24:22 +0000
-Message-ID: <64156.rc300487044@nixpkgs.nixlore.dev>
-In-Reply-To: <64156.rc300484013@nixpkgs.nixlore.dev>
-References: <64156@nixpkgs.nixlore.dev> <64156.rc300484013@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2019 19:24:44 +0000
+Message-ID: <64156.c508561583@nixpkgs.nixlore.dev>
+In-Reply-To: <64156@nixpkgs.nixlore.dev>
+References: <64156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64156#discussion_r300487044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64156#issuecomment-508561583
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/yder/fix-darwin.patch b/pkgs/development/libraries/yder/fix-darwin.patch
-> @@ -0,0 +1,420 @@
-> [...]
-> ++            OUTPUT_NAME yder)
-> ++endif ()
-> ++
-> + # build yder-cfg.h file
-> + configure_file(${INC_DIR}/yder-cfg.h.in ${PROJECT_BINARY_DIR}/yder-cfg.h)
-> + set (CMAKE_EXTRA_INCLUDE_FILES ${PROJECT_BINARY_DIR})
-> +diff --git i/Makefile w/Makefile
-> +deleted file mode 100644
+Yes, still fails, but now during linking the test executable:
+```
+[100%] Linking C executable yder_test
+/nix/store/37786hp65ar94pkml5yv40xa6gmjbkx0-cmake-3.13.4/bin/cmake -E cmake_link_script CMakeFiles/yder_test.dir/link.txt --verbose=y
+/nix/store/2p5k5g7byv3vnswwlj5gramgrh31zdgm-clang-wrapper-7.1.0/bin/clang  -Wall -Werror -O3 -DNDEBUG -arch x86_64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/yder_test.dir/test/yder_test.c.o  -o yder_test libyder.1.4.6.dylib /nix/store/ggyq1118bh543dxzfab1bfd1d6zvs626-orcania-2.0.0/lib/liborcania.dylib /nix/store/lv0sjs2f6i3hidphrb2ijnzx1hjm0wwr-check-0.12.0/lib/libcheck.dylib /nix/store/7jmka06vi7mjsgg9i50lgw649azixb8m-subunit-1.1.0/lib/libsubunit.dylib -lm -lrt
+ld: library not found for -lrt
+```
 
-Oh, those deletions weren't supposed to be included - that was from some experimentation that I did. The main change is of that in `CMakeLists.txt`.
+My new patch might fix it.
