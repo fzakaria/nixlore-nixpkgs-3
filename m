@@ -1,46 +1,50 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keybase{,-gui}: 4.0.0 -> 4.1.0
-Date: Thu, 04 Jul 2019 01:36:52 +0000
-Message-ID: <64275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keybase: 4.0.0 -> 4.1.0
+Date: Thu, 04 Jul 2019 01:36:53 +0000
+Message-ID: <64275.patch.b9f1e25a731a@nixpkgs.nixlore.dev>
+In-Reply-To: <64275@nixpkgs.nixlore.dev>
+References: <64275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64275/commits/b9f1e25a731a967177968c6b92439ee91f5b38c0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-resolves #64248
-
-did a nix-review on NixOS, these are leaf packages.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-$ nix path-info -Sh ./result
-/nix/store/l3m6xv4wkiqdh56zsn13a9ya9ypdm44r-keybase-gui-4.0.0    460.1M
-$ nix path-info -Sh ./result
-/nix/store/vl37mvjm10sl29w4i8yyrhl6hj5jzxgs-keybase-gui-4.1.0    460.5M
-
-$ nix path-info -Sh ./result-bin
-/nix/store/zrfhyqs442knixhfkg3vi8inicqg5v35-keybase-4.0.0-bin     91.0M
-$ nix path-info -Sh ./result-bin
-/nix/store/ic2861ldxj5q988lj5d044z4bcjfiz8m-keybase-4.1.0-bin     91.6M
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64275
-base-commit: c0a32366cbe6a5467ebf5ecd98de6e21c9867ee7
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 02a322a18021..8b832bf00d65 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -1,20 +1,22 @@
+-{ stdenv, lib, buildGoPackage, fetchurl, cf-private
++{ stdenv, lib, buildGoPackage, fetchFromGitHub, cf-private
+ , AVFoundation, AudioToolbox, ImageIO, CoreMedia
+ , Foundation, CoreGraphics, MediaToolbox
+ }:
+ 
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+ 
+   dontRenameImports = true;
+ 
+-  src = fetchurl {
+-    url = "https://github.com/keybase/client/archive/v${version}.tar.gz";
+-    sha256 = "14c0876mxz3xa2k4d665kf8j6k3hc6qybkj0gr4pr9c9gs70cgjh";
++  src = fetchFromGitHub {
++    owner = "keybase";
++    repo = "client";
++    rev = "v${version}";
++    sha256 = "00mxyy4jhdbcvbwabf4yvq4h5mpnlfp2z93gy2266kz6gkd5myzk";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
