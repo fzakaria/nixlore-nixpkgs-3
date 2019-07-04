@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccache: 0.2.8 -> 0.2.9
-Date: Thu, 04 Jul 2019 21:56:52 +0000
-Message-ID: <64038.c508582447@nixpkgs.nixlore.dev>
-In-Reply-To: <64038@nixpkgs.nixlore.dev>
-References: <64038@nixpkgs.nixlore.dev>
+Subject: Re: Graphical profile wrongly set PulseAudio system-wide
+Date: Thu, 04 Jul 2019 22:39:52 +0000
+Message-ID: <63897.closed.1562279992@nixpkgs.nixlore.dev>
+In-Reply-To: <63897@nixpkgs.nixlore.dev>
+References: <63897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64038#issuecomment-508582447
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63897
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build sccache
+Closed.
