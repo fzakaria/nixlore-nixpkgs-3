@@ -1,20 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: Can't connect to VPN
-Date: Thu, 04 Jul 2019 01:07:53 +0000
-Message-ID: <64259.c508301938@nixpkgs.nixlore.dev>
-In-Reply-To: <64259@nixpkgs.nixlore.dev>
-References: <64259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerdns: 4.1.9 -> 4.1.10 (CVE-2019-10162, CVE-2019-10163)
+Date: Thu, 04 Jul 2019 01:23:48 +0000
+Message-ID: <64272.r257793398@nixpkgs.nixlore.dev>
+In-Reply-To: <64272@nixpkgs.nixlore.dev>
+References: <64272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64259#issuecomment-508301938
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64272#pullrequestreview-257793398
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you use `Store the password for all users`? @davidak 
-![Screenshot from 2019-07-03 21 06 12](https://user-images.githubusercontent.com/28888242/60632948-6d127880-9dd6-11e9-9821-2aa08a639740.png)
+Approved.
 
-Otherwise I wouldn't work for me. I believe this is because `gnome-keyring` isn't functioning in Pantheon.
+`$ nix-review pr 64272` passes on NixOS
+diff LGTM
+binaries work
 
-@angristan Does it work for you if you don't use `Store the password for all users`?
+```
+[3 built, 17 copied (370.3 MiB), 44.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/64272
+1 package were build:
+powerdns
+```
+
+```
+./results/powerdns/bin/pdns_control --help
+syntax:
+
+  --chroot=...
+...
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
