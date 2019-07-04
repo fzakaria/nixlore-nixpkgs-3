@@ -1,33 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monero-gui: only exclude darwin in meta.platforms
-Date: Thu, 04 Jul 2019 15:25:20 +0000
-Message-ID: <64305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monero-gui: only exclude darwin in meta.platforms
+Date: Thu, 04 Jul 2019 15:25:21 +0000
+Message-ID: <64305.patch.7b3ecfb6a51b@nixpkgs.nixlore.dev>
+In-Reply-To: <64305@nixpkgs.nixlore.dev>
+References: <64305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64305/commits/7b3ecfb6a51b95f64264c53c0e79526971dec9ae
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The platforms have been restricted to x86_64-linux in the past because of failures for darwin and aarch64. However, I have just tried, aarch64 as well as i686 build now.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (monero-gui)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/monero-gui/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64305
-base-commit: 148857a494d7c07866ca07a69be232ddc0e4f4a9
+diff --git a/pkgs/applications/altcoins/monero-gui/default.nix b/pkgs/applications/altcoins/monero-gui/default.nix
+index d67ac0a7055c..4e7eb3a1451f 100644
+--- a/pkgs/applications/altcoins/monero-gui/default.nix
++++ b/pkgs/applications/altcoins/monero-gui/default.nix
+@@ -102,10 +102,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    description = "Private, secure, untraceable currency";
+-    homepage    = https://getmonero.org/;
+-    license     = licenses.bsd3;
+-    platforms   = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ rnhmjoj ];
++    description  = "Private, secure, untraceable currency";
++    homepage     = https://getmonero.org/;
++    license      = licenses.bsd3;
++    platforms    = platforms.all;
++    badPlatforms = platforms.darwin;
++    maintainers  = with maintainers; [ rnhmjoj ];
+   };
+ }
