@@ -1,27 +1,27 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] TSM client
-Date: Thu, 04 Jul 2019 15:18:03 +0000
-Message-ID: <61312.rc300441214@nixpkgs.nixlore.dev>
-In-Reply-To: <61312.rc299373163@nixpkgs.nixlore.dev>
-References: <61312@nixpkgs.nixlore.dev> <61312.rc299373163@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2019 15:18:49 +0000
+Message-ID: <61312.rc300441510@nixpkgs.nixlore.dev>
+In-Reply-To: <61312.rc299377641@nixpkgs.nixlore.dev>
+References: <61312@nixpkgs.nixlore.dev> <61312.rc299377641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r300441214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61312#discussion_r300441510
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
-> @@ -0,0 +1,169 @@
+> diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
+> @@ -0,0 +1,358 @@
 > [...]
-> +      do
-> +        target=$(readlink "$link")
-> +        if [ "$(cut -b -6 <<< "$target")" != "../../" ]
-> +        then
-> +          echo "cannot fix this symlink: $link -> $target"
-> +          exit 1
-> +        fi
-> +        ln --symbolic --force --no-target-directory "$out/$(cut -b 7- <<< "$target")" "$link"
+> +      environment.HOME = "/var/lib/tsm-backup";
+> +      # for exit status description see
+> +      # https://www.ibm.com/support/knowledgecenter/en/SSEQVQ_8.1.7/client/c_sched_rtncode.html
+> +      serviceConfig.SuccessExitStatus = "4 8";
+> +      # The `-se` option must come after the command.
+> +      # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
+> +      serviceConfig.ExecStart =
+> +        "${tsmClientPkg}/bin/dsmc ${cfgSvc.command} -se='${cfgSvc.servername}' -optfile=/dev/null";
 
-Correct, but it wouldn't go unnoticed as `readlink` would complain.
+Yes.  It merely hides a warning, but a long and confusing one.
