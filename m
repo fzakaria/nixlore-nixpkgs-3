@@ -1,97 +1,79 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] clightd: init at 3.4
-Date: Thu, 04 Jul 2019 16:41:01 +0000
-Message-ID: <64309.patch.a0736d0fad5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] clight: init at 3.1
+Date: Thu, 04 Jul 2019 16:41:02 +0000
+Message-ID: <64309.patch.1688dc72e5ce@nixpkgs.nixlore.dev>
 In-Reply-To: <64309@nixpkgs.nixlore.dev>
 References: <64309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309/commits/a0736d0fad5b9576519e03614a96cef9ea97573b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309/commits/1688dc72e5ce4c2bd5e100823b404ea098449cca
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/clight/clightd.nix | 75 +++++++++++++++++++++++
+ pkgs/applications/misc/clight/default.nix | 57 +++++++++++++++++++++++
  pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/applications/misc/clight/clightd.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/misc/clight/default.nix
 
-diff --git a/pkgs/applications/misc/clight/clightd.nix b/pkgs/applications/misc/clight/clightd.nix
+diff --git a/pkgs/applications/misc/clight/default.nix b/pkgs/applications/misc/clight/default.nix
 new file mode 100644
-index 000000000000..43ff1d73f78f
+index 000000000000..829fd4e12231
 --- /dev/null
-+++ b/pkgs/applications/misc/clight/clightd.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/applications/misc/clight/default.nix
+@@ -0,0 +1,57 @@
 +{ lib, stdenv, fetchFromGitHub
-+, dbus, cmake, pkgconfig
-+, glib, udev, polkit, libmodule
-+, pcre, libXdmcp, utillinux, libpthreadstubs
-+, enableDdc ? true, ddcutil
-+, enableDpms ? true, libXext
-+, enableGamma ? true, libXrandr
-+, enableScreen ? true }:
++, dbus, cmake, pkgconfig, bash-completion
++, gsl, popt, clightd, systemd, libconfig
++, withGeoclue ? true, geoclue2
++, withUpower ? true, upower }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "clightd";
-+  version = "3.4";
++  pname = "clight";
++  version = "3.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "FedeDP";
-+    repo = "Clightd";
++    repo = "Clight";
 +    rev = version;
-+    sha256 = "0g6kawizwfhvigkwm7rbfq6rg872xn8igy8n355w4d7mmcxk0jf8";
++    sha256 = "0rzcr1x9h4llnmklhgzs9r7xwhsrw1qkqvfffkp8fs90nycaqx81";
 +  };
 +
++  # bash-completion.pc completionsdir=${bash-completion.out}
++  COMPLETIONS_DIR = "${placeholder "out"}/share/bash-completions/completions";
 +  # dbus-1.pc has datadir=/etc
-+  SYSTEM_BUS_DIR = "${placeholder "out"}/share/dbus-1/system-services";
-+  # systemd.pc has prefix=${systemd.out}
-+  MODULE_LOAD_DIR = "${placeholder "out"}/lib/modules-load.d";
-+  # polkit-gobject-1.pc has prefix=${polkit.out}
-+  POLKIT_ACTION_DIR = "${placeholder "out"}/share/polkit-1/actions";
++  SESSION_BUS_DIR = "${placeholder "out"}/share/dbus-1/services";
 +
 +  postPatch = ''
++    sed -i "s@/usr@$out@" CMakeLists.txt
 +    sed -i "s@/etc@$out\0@" CMakeLists.txt
-+    sed -i "s@pkg_get_variable(SYSTEM_BUS_DIR.*@set(SYSTEM_BUS_DIR $SYSTEM_BUS_DIR)@" CMakeLists.txt
-+    sed -i "s@pkg_get_variable(MODULE_LOAD_DIR.*@set(MODULE_LOAD_DIR $MODULE_LOAD_DIR)@" CMakeLists.txt
-+    sed -i "s@pkg_get_variable(POLKIT_ACTION_DIR.*@set(POLKIT_ACTION_DIR $POLKIT_ACTION_DIR)@" CMakeLists.txt
++    sed -i "s@pkg_get_variable(COMPLETIONS_DIR.*@set(COMPLETIONS_DIR $COMPLETIONS_DIR)@" CMakeLists.txt
++    sed -i "s@pkg_get_variable(SESSION_BUS_DIR.*@set(SESSION_BUS_DIR $SESSION_BUS_DIR)@" CMakeLists.txt
 +  '';
-+
-+  cmakeFlags = with lib;
-+     optional enableDdc "-DENABLE_DDC=1"
-+  ++ optional enableDpms "-DENABLE_DPMS=1"
-+  ++ optional enableGamma "-DENABLE_GAMMA=1"
-+  ++ optional enableScreen "-DENABLE_SCREEN=1";
 +
 +  nativeBuildInputs = [
 +    dbus
 +    cmake
 +    pkgconfig
++    bash-completion
 +  ];
 +
 +  buildInputs = with lib; [
-+    glib
-+    udev
-+    polkit
-+    libmodule
-+
-+    pcre
-+    libXdmcp
-+    utillinux
-+    libpthreadstubs
-+  ] ++ optional enableDdc ddcutil
-+    ++ optional enableDpms libXext
-+    ++ optional enableGamma libXrandr;
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    ln -svT $out/lib/clightd/clightd $out/bin/clightd
-+  '';
++    gsl
++    popt
++    upower
++    clightd
++    systemd
++    geoclue2
++    libconfig
++  ] ++ optional withGeoclue geoclue2
++    ++ optional withUpower upower;
 +
 +  meta = with lib; {
-+    description = "Linux bus interface that changes screen brightness/temperature";
-+    homepage = https://github.com/FedeDP/Clightd;
++    description = "A C daemon that turns your webcam into a light sensor";
++    homepage = https://github.com/FedeDP/Clight;
 +    platforms = platforms.linux;
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [
@@ -100,15 +82,15 @@ index 000000000000..43ff1d73f78f
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b44ae8f305da..5a89d9cb92b1 100644
+index 5a89d9cb92b1..3cfb7b5e5059 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -17335,6 +17335,8 @@ in
  
    cligh = python3Packages.callPackage ../development/tools/github/cligh {};
  
-+  clightd = callPackage ../applications/misc/clight/clightd.nix { };
++  clight = callPackage ../applications/misc/clight { };
 +
-   clipgrab = qt5.callPackage ../applications/video/clipgrab { };
+   clightd = callPackage ../applications/misc/clight/clightd.nix { };
  
-   clipmenu = callPackage ../applications/misc/clipmenu { };
+   clipgrab = qt5.callPackage ../applications/video/clipgrab { };
