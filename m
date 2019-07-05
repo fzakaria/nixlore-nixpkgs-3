@@ -1,34 +1,39 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Drop nodejs-8_x
-Date: Fri, 05 Jul 2019 11:25:19 +0000
-Message-ID: <64336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodePackages: Regenerate node packages for nodejs 10 & 12
+Date: Fri, 05 Jul 2019 11:25:20 +0000
+Message-ID: <64336.patch.fae732edb118@nixpkgs.nixlore.dev>
+In-Reply-To: <64336@nixpkgs.nixlore.dev>
+References: <64336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64336/commits/fae732edb11876800db7b9f1eebbc7c553a9c99b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Will go EOL during `19.09`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../node-packages/composition-v10.nix         |     2 +-
+ .../node-packages/composition-v12.nix         |     4 +-
+ .../development/node-packages/default-v10.nix |     9 -
+ pkgs/development/node-packages/generate.sh    |     1 -
+ pkgs/development/node-packages/node-env.nix   |   152 +-
+ .../node-packages/node-packages-v10.json      |    48 +-
+ .../node-packages/node-packages-v10.nix       | 25476 +++++++++-------
+ .../node-packages/node-packages-v12.nix       |    36 +-
+ pkgs/top-level/all-packages.nix               |     2 +-
+ 9 files changed, 14597 insertions(+), 11133 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64336
-base-commit: c6f1c9044b946622be7ab666e393689f3a997073
+[nixlore: this patch is 1090309 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/composition-v10.nix b/pkgs/development/node-packages/composition-v10.nix
+diff --git a/pkgs/development/node-packages/composition-v12.nix b/pkgs/development/node-packages/composition-v12.nix
+diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
+diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v12.nix b/pkgs/development/node-packages/node-packages-v12.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/fae732edb11876800db7b9f1eebbc7c553a9c99b.patch
