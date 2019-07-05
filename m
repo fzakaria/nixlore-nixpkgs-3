@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-session-ui: 4.9.11 -> 4.9.12
-Date: Fri, 05 Jul 2019 03:00:03 +0000
-Message-ID: <63781.merged.1562295603@nixpkgs.nixlore.dev>
-In-Reply-To: <63781@nixpkgs.nixlore.dev>
-References: <63781@nixpkgs.nixlore.dev>
+Subject: Re: Update prometheus-tor-exporter to v0.4
+Date: Fri, 05 Jul 2019 04:49:05 +0000
+Message-ID: <63831.closed.1562302145@nixpkgs.nixlore.dev>
+In-Reply-To: <63831@nixpkgs.nixlore.dev>
+References: <63831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63781
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63831
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d94a4c8070c9bb5b5e2617bdc7f75f691a4b2378.
+Closed.
