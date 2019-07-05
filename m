@@ -1,27 +1,24 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.servant-client-core: apply patch only to 0.15
-Date: Fri, 05 Jul 2019 13:29:44 +0000
-Message-ID: <64343.rc300683796@nixpkgs.nixlore.dev>
-In-Reply-To: <64343.rc300671833@nixpkgs.nixlore.dev>
-References: <64343@nixpkgs.nixlore.dev> <64343.rc300671833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cling: init at 0.7.0
+Date: Fri, 05 Jul 2019 13:45:28 +0000
+Message-ID: <64319.rc300689575@nixpkgs.nixlore.dev>
+In-Reply-To: <64319.rc300563863@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev> <64319.rc300563863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64343#discussion_r300683796
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300689575
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -492,7 +492,15 @@ self: super: builtins.intersectAttrs super {
-> [...]
->  
->    # https://github.com/haskell-servant/servant/pull/1128
-> -  servant-client-core = appendPatch super.servant-client-core ./patches/servant-client-core-streamBody.patch;
-> +  servant-client-core = let
-> +    inherit (pkgs.lib) getVersion versionOlder versionAtLeast;
-> +    scc = super.servant-client-core;
-> +    v = getVersion scc;
-> +  in if versionOlder v "0.16" && versionAtLeast v "0.15" then
+> diff --git a/pkgs/applications/science/misc/root/cling.nix b/pkgs/applications/science/misc/root/cling.nix
+> @@ -0,0 +1,64 @@
+> +{ stdenv, python, wget, fetchFromGitHub, libffi, cacert, git, cmake, llvm, ncurses, zlib, fetchgit, glibc, makeWrapper }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "cling";
 
-Yeah, but it was also unnecessarily complex, given that there were never any patch releases for 0.15. I just didn't bother to check. I've simplified the check significantly with that in mind.
+```suggestion
+  pname = "cling";
+```
