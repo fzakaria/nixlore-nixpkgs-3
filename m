@@ -1,27 +1,36 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: init at 0.5
-Date: Fri, 05 Jul 2019 20:44:23 +0000
-Message-ID: <64320.rc300792841@nixpkgs.nixlore.dev>
-In-Reply-To: <64320.rc300520512@nixpkgs.nixlore.dev>
-References: <64320@nixpkgs.nixlore.dev> <64320.rc300520512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ksm: add option sleep
+Date: Fri, 05 Jul 2019 20:45:46 +0000
+Message-ID: <64355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64320#discussion_r300792841
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64355
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  subPackages = [ "." ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A simple terminal UI for both docker and docker-compose";
-> +    homepage = https://github.com/jesseduffield/lazydocker;
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ das-g ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+##### Motivation for this change
+Add option sleep to allow change interval before next scan.
+This option is needed to optimize the netdata service - https://docs.netdata.cloud/database/#ksm
 
-removed explicit `platforms` in 1658e84
+cc @Mic92
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64355
+base-commit: c0773aa73c9235425489c24c5095643a515885a7
