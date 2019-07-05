@@ -1,20 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deployment.autoLuks deprecation
-Date: Thu, 04 Jul 2019 21:24:53 +0000
-Message-ID: <62211.c508579008@nixpkgs.nixlore.dev>
-In-Reply-To: <62211@nixpkgs.nixlore.dev>
-References: <62211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dune: 1.9.2 -> 1.10.0
+Date: Fri, 05 Jul 2019 08:08:45 +0000
+Message-ID: <62256.c508671794@nixpkgs.nixlore.dev>
+In-Reply-To: <62256@nixpkgs.nixlore.dev>
+References: <62256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62211#issuecomment-508579008
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62256#issuecomment-508671794
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `_netdev` to the `autoLuks` devices seems like a good option. We just need to document it together with the `autoLuks` option.
-
-That's what the mount(8) says about it:
-
->_netdev
-> The filesystem resides on a device that requires network access (used to prevent the system from attempting to mount these filesystems until the network has been enabled on the system).
+@vbgl Isn't this PR ready to be merged?
