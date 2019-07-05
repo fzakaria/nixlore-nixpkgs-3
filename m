@@ -1,38 +1,31 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hisat2: fix missing perl dependency
-Date: Fri, 05 Jul 2019 04:11:48 +0000
-Message-ID: <64324.patch.d2d449cea5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <64324@nixpkgs.nixlore.dev>
-References: <64324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cling: init at 0.7.0
+Date: Fri, 05 Jul 2019 04:34:46 +0000
+Message-ID: <64319.rc300538286@nixpkgs.nixlore.dev>
+In-Reply-To: <64319.rc300512918@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev> <64319.rc300512918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64324/commits/d2d449cea5edb8835d841002936fcfee188f44b2
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300538286
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/hisat2/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/misc/root/cling.nix b/pkgs/applications/science/misc/root/cling.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    if [[ $curSrc == *"clang"* ]]; then
+> +      cp -r $curSrc ./all/clang
+> +    elif [[ $curSrc == *"llvm"* ]]; then
+> +      cp -r $curSrc ./all/llvm
+> +    else
+> +      cp -r $curSrc ./all/cling
+> +    fi
+> +  '';
 
-diff --git a/pkgs/applications/science/biology/hisat2/default.nix b/pkgs/applications/science/biology/hisat2/default.nix
-index 9ccf54a81133..9d41fed06911 100644
---- a/pkgs/applications/science/biology/hisat2/default.nix
-+++ b/pkgs/applications/science/biology/hisat2/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, unzip, which, python}:
-+{stdenv, fetchurl, unzip, which, python, perl}:
- 
- stdenv.mkDerivation rec {
-   name = "hisat2-${version}";
-@@ -9,7 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "10g73sdf6vqqfhhd92hliw7bbpkb8v4pp5012r5l21zws7p7d8l9";
-   };
- 
--  buildInputs = [ unzip  which python ];
-+  nativeBuildInputs = [ unzip which ];
-+  buildInputs = [ python perl ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
+@teto I already use `srcs` in this derivation. 
+
+It looks like the `fcitx` example you mentioned copies some data (not code) around in the `prePatch` phase. Copying source repos around in the patch phase doesn't seem appropriate though. The manual says "the unpack phase is responsible for unpacking the source code of the package" and that's exactly what I'm doing.
+
+It would be nice to get rid of the custom `unpackPhase`, but going with the default produces the error `unpacker produced multiple directories` (and the directories also don't end up with the desired names).
