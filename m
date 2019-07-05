@@ -1,27 +1,42 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "cdyson37" <cdyson37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 19:43:24 +0000
-Message-ID: <64319.rc300782407@nixpkgs.nixlore.dev>
-In-Reply-To: <64319.rc300512918@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev> <64319.rc300512918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: #64340 building python wheels in non-standard store
+Date: Fri, 05 Jul 2019 19:47:06 +0000
+Message-ID: <64351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300782407
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64351
+X-GitHub-Login: cdyson37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/cling.nix b/pkgs/applications/science/misc/root/cling.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    if [[ $curSrc == *"clang"* ]]; then
-> +      cp -r $curSrc ./all/clang
-> +    elif [[ $curSrc == *"llvm"* ]]; then
-> +      cp -r $curSrc ./all/llvm
-> +    else
-> +      cp -r $curSrc ./all/cling
-> +    fi
-> +  '';
+###### Motivation for this change
+This fixes issue #64340 which prevents Python wheels being installed in nix stores that contain at `-`.
 
-It looked like the build process was copying some random file into the build directory and then trying to modify it. I'll keep the full `chmod` for now. Resolving this...
+I've tested it with
+```
+nix-build -E 'with import ./default.nix {}; python37.withPackages (p: [p.tensorflow-estimator p.ipython p.tensorflow])'
+```
+and checked I can import tensorflow. I did *not* test it with a non-standard store path (I don't have access to one easily right now) but am happy to do so.
+
+I'm not sure of the contributing conventions for PRs that don't concern specific packages or nixos modules, happy to make any changes required.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64351
+base-commit: c1f08d7c95f0deabd5113e10830384cc762daec4
