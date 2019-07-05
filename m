@@ -1,39 +1,27 @@
-From: "Craig Hall" <ch9871@gmail.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: Add libpulseaudio
-Date: Fri, 05 Jul 2019 09:21:59 +0000
-Message-ID: <64331.patch.fdfc29d49e6d@nixpkgs.nixlore.dev>
-In-Reply-To: <64331@nixpkgs.nixlore.dev>
-References: <64331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocl-icd: 2.2.10 -> 2.2.12 and move to GitHub
+Date: Fri, 05 Jul 2019 09:48:12 +0000
+Message-ID: <64201.rc300616975@nixpkgs.nixlore.dev>
+In-Reply-To: <64201.rc299819516@nixpkgs.nixlore.dev>
+References: <64201@nixpkgs.nixlore.dev> <64201.rc299819516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64331/commits/fdfc29d49e6d5705995f2c0c1f668d8f6b8cd3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64201#discussion_r300616975
 X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #63966
----
- pkgs/applications/networking/browsers/brave/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
+> @@ -1,21 +1,24 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "https://forge.imag.fr/frs/download.php/810/${name}.tar.gz";
+> -    sha256 = "0f14gpa13sdm0kzqv5yycp4pschbmi6n5fj7wl4ilspzsrqcgqr2";
+> +  src = fetchFromGitHub {
+> +    owner = "OCL-dev";
+> +    repo = "ocl-icd";
+> +    # Only doc changes since release version
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 85785d285db7..4a6af3f96b44 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -16,6 +16,7 @@
- , gnome3
- , gsettings-desktop-schemas
- , gtk3
-+, libpulseaudio
- , libuuid
- , libX11
- , libXcomposite
-@@ -55,6 +56,7 @@ rpath = lib.makeLibraryPath [
-   glib
-   gnome2.GConf
-   gtk3
-+  libpulseaudio
-   libX11
-   libXScrnSaver
-   libXcomposite
+How would you like to proceed?
