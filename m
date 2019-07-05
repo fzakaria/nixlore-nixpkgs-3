@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documize-community: 3.0.0 -> 3.1.0
-Date: Fri, 05 Jul 2019 08:53:08 +0000
-Message-ID: <64328.c508685193@nixpkgs.nixlore.dev>
-In-Reply-To: <64328@nixpkgs.nixlore.dev>
-References: <64328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackage2nix: update broken-packages
+Date: Fri, 05 Jul 2019 09:00:17 +0000
+Message-ID: <64325.merged.1562317217@nixpkgs.nixlore.dev>
+In-Reply-To: <64325@nixpkgs.nixlore.dev>
+References: <64325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64328#issuecomment-508685193
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64325
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test documize
+Merged into master as 1bb62167d3b0b584e08361c0a9687bf1de81019c.
