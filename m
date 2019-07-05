@@ -1,63 +1,87 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pyfaidx: init at 0.5.5.2
-Date: Fri, 05 Jul 2019 00:37:25 +0000
-Message-ID: <64321.patch.4bb197f4b26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.cnvkit: init at 0.9.6
+Date: Fri, 05 Jul 2019 00:37:26 +0000
+Message-ID: <64321.patch.f889214bc164@nixpkgs.nixlore.dev>
 In-Reply-To: <64321@nixpkgs.nixlore.dev>
 References: <64321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321/commits/4bb197f4b26ac81b9d37700fc0caaa6d3cdab0b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321/commits/f889214bc16470126095ca1c292fb64ec467bb9f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfaidx/default.nix        | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfaidx/default.nix
+ .../python-modules/cnvkit/default.nix         | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cnvkit/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfaidx/default.nix b/pkgs/development/python-modules/pyfaidx/default.nix
+diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
 new file mode 100644
-index 000000000000..26c36e70d0cc
+index 000000000000..905b274a0552
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfaidx/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/cnvkit/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
-+, buildPythonPackage
 +, fetchPypi
-+, six
++, rPackages
++, rWrapper
++, buildPythonPackage
++, biopython
++, numpy
++, scipy
++, pandas
++, matplotlib
++, reportlab
++, pysam
++, future
++, pillow
++, pomegranate
++, pyfaidx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyfaidx";
-+  version = "0.5.5.2";
++  pname = "CNVkit";
++  version = "0.9.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1akc8hk8rlw7sv07bv1n2r471acvmxwc57gb69frjpcwggf2phls";
++    sha256 = "1hj8c98s538i0hg5mrz4bw4v07qmcl51rhxq611rj2nglnc9r25y";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [
++    biopython
++    numpy
++    scipy
++    pandas
++    matplotlib
++    reportlab
++    pyfaidx
++    pysam
++    future
++    pillow
++    pomegranate
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/mdshw5/pyfaidx";
-+    description = "Python classes for indexing, retrieval, and in-place modification of FASTA files using a samtools compatible index";
-+    license = licenses.bsd3;
++    homepage = "https://cnvkit.readthedocs.io";
++    description = "A Python library and command-line software toolkit to infer and visualize copy number from high-throughput DNA sequencing data";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.jbedo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d927073d72ea..1728b4bece44 100644
+index 1728b4bece44..584ffe6c86ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -722,6 +722,8 @@ in {
+@@ -346,6 +346,8 @@ in {
  
-   pyfakefs = callPackage ../development/python-modules/pyfakefs {};
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-+  pyfaidx = callPackage ../development/python-modules/pyfaidx { };
++  cnvkit = callPackage ../development/python-modules/cnvkit { };
 +
-   pyfttt = callPackage ../development/python-modules/pyfttt { };
+   cozy = callPackage ../development/python-modules/cozy { };
  
-   pyftdi = callPackage ../development/python-modules/pyftdi { };
+   curio = callPackage ../development/python-modules/curio { };
