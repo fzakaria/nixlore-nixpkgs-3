@@ -1,41 +1,37 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: withPackages and overrides does not result in correct `passthru`
-Date: Fri, 05 Jul 2019 11:13:22 +0000
-Message-ID: <64334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gotools: 2019-06-03 -> 2019-07-06
+Date: Fri, 05 Jul 2019 11:20:47 +0000
+Message-ID: <64335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64334
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64335
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Using `withPackages` together with `overrides` currently does not work as expected.
-Overrides does not propagate to withPackages. 
+###### Motivation for this change
+Upstream update
+Since https://github.com/golang/tools/commit/d4e310b4a8a5f0fe33e0a7e813a14ff19b433da4 `gotools` repo fails to build under Nix. I suppose that's due to multiple `go.mod`/`go.sum` files present in the repository.
+Fixed that by simply removing the added `gopls` module. Note, that `cmd/gopls` is still there with exactly the same content, hence working `gopls` binary ends up in the build output.
+cc @kalbasit
 
-### Steps to reproduce
-We can demonstrate this easily in the repl:
+###### Things done
 
-This works exactly as expected
-```
-nix-repl> (python3.override { packageOverrides=(self: super: { requests="hello"; }); }).passthru.pkgs.requests  
-"hello"
-```
-
-This does not:
-```
-nix-repl> ((python3.override { packageOverrides=(self: super: { requests="hello"; }); }).withPackages(ps: [ps.requests])).passthru.pkgs.requests
-«derivation /nix/store/qfnz62wvq8xbmf6zldxqfa205rklhwmv-python3.7-requests-2.21.0.drv»
-```
-I would expect the second case to also evaluate to my overriden package.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-cc @FRidh
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64334
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64335
+base-commit: beff2f8d75ef2c65017fb25e251337c6bb2e950d
