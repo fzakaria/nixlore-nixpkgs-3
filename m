@@ -1,30 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dR3b" <dR3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: withPackages and overrides does not result in correct `passthru`
-Date: Fri, 05 Jul 2019 11:51:16 +0000
-Message-ID: <64334.c508733838@nixpkgs.nixlore.dev>
-In-Reply-To: <64334@nixpkgs.nixlore.dev>
-References: <64334@nixpkgs.nixlore.dev>
+Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
+Date: Fri, 05 Jul 2019 11:52:36 +0000
+Message-ID: <64281.c508734144@nixpkgs.nixlore.dev>
+In-Reply-To: <64281@nixpkgs.nixlore.dev>
+References: <64281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64334#issuecomment-508733838
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-508734144
+X-GitHub-Login: dR3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the following solves the issue:
-```
-with import <nixpkgs> {};
-
-(let
-  python = let
-    packageOverrides = self: super: {
-      foo = super.numpy.overridePythonAttrs(old: rec {
-        name = "foo";
-      });
-    };
-  in pkgs.python3.override {inherit packageOverrides; self = python;};
-
-in python.withPackages(ps: [ps.foo])).passthru.pkgs.foo
-```
-Note the `self = python`.
+Should I create a new issue for it?
