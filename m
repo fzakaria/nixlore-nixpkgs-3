@@ -1,13 +1,13 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 19:22:21 +0000
-Message-ID: <64319.rc300778449@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2019 19:24:35 +0000
+Message-ID: <64319.rc300778900@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.rc300512918@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.rc300512918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300778449
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300778900
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    fi
 > +  '';
 
-Oh hmm @veprbl  I'm not sure it was a good idea to override the entire `unpackPhase`. It results in the source files not being writable, which ends up breaking the build. I think making the source files writable is something the default `unpackPhase` does (controlled by the `dontMakeSourcesWritable` option). 
-
-I had to add a `chmod -R u+w llvm` command to the `unpackPhase` to make it work again which seems a little messy.
+I don't think you need all sources to be writable. What needs to be writable is just the "build" directory.
