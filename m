@@ -1,25 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kustomize: 2.0.3 -> 3.0.0
-Date: Fri, 05 Jul 2019 16:34:32 +0000
-Message-ID: <64342.rc300743227@nixpkgs.nixlore.dev>
-In-Reply-To: <64342.patch.07868b87b75b@nixpkgs.nixlore.dev>
-References: <64342@nixpkgs.nixlore.dev> <64342.patch.07868b87b75b@nixpkgs.nixlore.dev>
+Subject: Re: `beets` does not build due to pytest build failure
+Date: Fri, 05 Jul 2019 16:35:03 +0000
+Message-ID: <64339.c508811047@nixpkgs.nixlore.dev>
+In-Reply-To: <64339@nixpkgs.nixlore.dev>
+References: <64339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64342#discussion_r300743227
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64339#issuecomment-508811047
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-> @@ -16,11 +17,12 @@ buildGoPackage rec {
->    '';
->  
->    src = fetchFromGitHub {
-> -    sha256 = "1dfkpx9rllj1bzm5f52bx404kdds3zx1h38yqri9ha3p3pcb1bbb";
-> +  sha256 = "1ywppn97gfgrwlq1nrj4kdvrdanq5ahqaa636ynyp9yiv9ibziq6";
-
-```suggestion
-    sha256 = "1ywppn97gfgrwlq1nrj4kdvrdanq5ahqaa636ynyp9yiv9ibziq6";
-```
+Fixed with above PR ^
