@@ -1,27 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: init at 0.5
-Date: Fri, 05 Jul 2019 16:39:16 +0000
-Message-ID: <64320.rc300744316@nixpkgs.nixlore.dev>
-In-Reply-To: <64320.rc300520476@nixpkgs.nixlore.dev>
-References: <64320@nixpkgs.nixlore.dev> <64320.rc300520476@nixpkgs.nixlore.dev>
+Subject: Re: Doc missing: Deprecation process
+Date: Fri, 05 Jul 2019 16:39:29 +0000
+Message-ID: <64296.c508811985@nixpkgs.nixlore.dev>
+In-Reply-To: <64296@nixpkgs.nixlore.dev>
+References: <64296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64320#discussion_r300744316
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64296#issuecomment-508811985
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "lazydocker";
-> +    rev = "v${version}";
-> +    sha256 = "0f062xn58dbci22pg6y4ifcdfs8whzlv2jjprxxk2ygzixrrjwnc";
-> +  };
-> +
-> +  modSha256 = "02n0lg28icy11a2j2rrlmp70blby0kmjas5j48jwh9h9a0yplqic";
-> +
-> +  subPackages = [ "." ];
-
-:+1:
+Relevant is my previous NixOS/rfcs#33, which I intend to pick up again eventually
