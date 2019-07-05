@@ -1,24 +1,35 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 00:34:32 +0000
-Message-ID: <64319.rc300513505@nixpkgs.nixlore.dev>
-In-Reply-To: <64319.patch.81b20cc2d701@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev> <64319.patch.81b20cc2d701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] CNVkit: init 0.9.6
+Date: Fri, 05 Jul 2019 00:37:23 +0000
+Message-ID: <64321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300513505
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23051,6 +23051,8 @@ in
->  
->    ns-3 = callPackage ../development/libraries/science/networking/ns3 { };
->  
-> +  cling = callPackage ../applications/science/misc/root/cling.nix { };
+###### Motivation for this change
 
-Is the `### SCIENCE / MISC` section of `all-packages.nix` and the `pkgs/applications/science/misc` directory the right place for cling?
+Initial CNVkit expression.
 
-And even if so, does it belong in the `root` subdirectory? https://github.com/NixOS/nixpkgs/issues/29661#issue-259735075 says something about packaging cling independently of the root framework.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64321
+base-commit: 943c10325bbb8cc49fc17d08d1ce190606d44c33
