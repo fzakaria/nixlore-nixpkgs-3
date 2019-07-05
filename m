@@ -1,13 +1,13 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Fri, 05 Jul 2019 18:34:57 +0000
-Message-ID: <63589.rc300768976@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2019 21:08:45 +0000
+Message-ID: <63589.rc300796666@nixpkgs.nixlore.dev>
 In-Reply-To: <63589.rc299226048@nixpkgs.nixlore.dev>
 References: <63589@nixpkgs.nixlore.dev> <63589.rc299226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300768976
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300796666
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.attrs;
 > +        apply = recursiveUpdate default;
 
-`types.attrs` doesn't merge recursively:
-* "Telegraf extraConfig is not recursively merged": https://github.com/NixOS/nixpkgs/issues/32217
-* https://github.com/NixOS/nixpkgs/blob/60e8fcf0e56ce881294b06bd1f40069016308162/lib/types.nix#L226
-* https://github.com/NixOS/nixpkgs/blob/6cf583cf2f8d3cb89fa8a4d6edd86f4236862ea6/lib/trivial.nix#L79
+Yeah so you'd need to use a fully specified type as described in the RFC for this to work properly, forgot about that. So for now with `types.attrs` just setting all values without a mkDefault might be best. Unfortunately when users set certain values, all the defaults under that attr get cleared, but that's been the case for all options that use `types.attrs` previously too, so I'd say we just use that anyways for now.
+
+I should note in the RFC that when it's merged we should go over this module to specify the type properly and set the `mkDefault`'s.
