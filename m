@@ -1,23 +1,35 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 21:59:25 +0000
-Message-ID: <64319.c508869882@nixpkgs.nixlore.dev>
-In-Reply-To: <64319@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev>
+Subject: Stuck trying to add a binary cache
+Date: Fri, 05 Jul 2019 22:20:27 +0000
+Message-ID: <64359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-508869882
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64359
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh you're right, this problem existed before that change.
+## Issue description
+This may be user error...
 
-I'm not sure...we definitely don't want `cling` bringing its own special versions of `clang` and `llvm` stuff along with it. 
+I followed the instructions in the wiki to install the armv6l sd-card image and run it on a raspberry pi zerow. However, I seem to be in a catch-22 situation with respect to binary caches:
+1. I want to add `http://nixos-arm.dezgeg.me/channel` as a binary cache.
+2. `/etc/nix/nix.conf` is a symlink to a file in the nix store: to change its contents, I need to edit `/etc/nixos/configuration.nix` and run `nixos-rebuild switch`.
+3. If I run `nixos-rebuild switch` without an armv6l binary cache configured, it tries to rebuild the world, which simply isn't practical on such a feeble processor.
+4. I try to use `--option binary-caches "http://nixos-arm.dezgeg.me/channel"` to specify the binary cache: It fails because the 
+5. As far as I can tell, there's no way to specify `binaryCachePublicKeys` or disable `requireSignedBinaryCaches` on the command line.
+6. I can specify `binaryCachePublicKeys` or disable `requireSignedBinaryCaches` in `/etc/nixos/configuration.nix`, but it won't take effect until I successfully run `nixos-rebuild`
+7. Goto 3.
 
-Furthermore, the output currently contains other folders like `include` and `lib`. I'm not sure if any of these pose pollution concerns as well (I don't use NixOS).
+## Technical details
 
-But for all I know the `cling` binary expects to find some of those other binaries/includes/libraries.
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"armv6l-linux"`
+ - host os: `Linux 4.14.50, NixOS, 19.03.git.ca2ba44cab4 (Koi)`
+ - multi-user?: `yes`
 
-What do you think about creating another derivation that wraps this one and only outputs `bin/cling`? That's the only solution I can think of.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64359
