@@ -1,25 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 20:18:30 +0000
-Message-ID: <64319.rc300788745@nixpkgs.nixlore.dev>
-In-Reply-To: <64319.patch.8c36b50a23bd@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev> <64319.patch.8c36b50a23bd@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2019 20:19:02 +0000
+Message-ID: <64319.c508854211@nixpkgs.nixlore.dev>
+In-Reply-To: <64319@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300788745
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-508854211
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-> @@ -0,0 +1,60 @@
-> +{ stdenv, python, wget, fetchFromGitHub, libffi, cacert, git, cmake, llvm, ncurses, zlib, fetchgit, glibc, makeWrapper }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "cling";
-> +  version = "cling-unstable-2018-11-20";
-
-```suggestion
-  version = "unstable-2018-11-20";
-```
+Okay, all feedback has been addressed now.
