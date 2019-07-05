@@ -1,35 +1,62 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xenomapper: init 1.0.2
-Date: Fri, 05 Jul 2019 03:39:23 +0000
-Message-ID: <64322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xenomapper: init 1.0.2
+Date: Fri, 05 Jul 2019 03:39:24 +0000
+Message-ID: <64322.patch.3f83cbf5385b@nixpkgs.nixlore.dev>
+In-Reply-To: <64322@nixpkgs.nixlore.dev>
+References: <64322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64322/commits/3f83cbf5385bb904fa65bd82fedf35029ba31831
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-xenomapper: init 1.0.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/biology/xenomapper/default.nix    | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/xenomapper/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64322
-base-commit: 52de09ce84a9a54662d3dc860711ed2b820dfb2e
+diff --git a/pkgs/applications/science/biology/xenomapper/default.nix b/pkgs/applications/science/biology/xenomapper/default.nix
+new file mode 100644
+index 000000000000..cc235c4ca996
+--- /dev/null
++++ b/pkgs/applications/science/biology/xenomapper/default.nix
+@@ -0,0 +1,23 @@
++{buildPythonPackage, lib, fetchFromGitHub, statistics}:
++
++buildPythonPackage rec {
++  pname = "xenomapper";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "genomematt";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0mnmfzlq5mhih6z8dq5bkx95vb8whjycz9mdlqwbmlqjb3gb3zhr";
++  };
++
++  propagatedBuildInputs = [ statistics ];
++
++  meta = with lib; {
++    homepage = "http://github.com/genomematt/xenomapper";
++    description = "A utility for post processing mapped reads that have been aligned to a primary genome and a secondary genome and binning reads into species specific, multimapping in each species, unmapped and unassigned bins";
++    license = licenses.gpl3;
++    platforms = platforms.all;
++    maintainers = [ maintainers.jbedo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e0a8499e2a04..706e63787a11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6173,6 +6173,8 @@ in {
+ 
+   yattag = callPackage ../development/python-modules/yattag { };
+ 
++  xenomapper = disabledIf (!isPy3k) (callPackage ../applications/science/biology/xenomapper { });
++
+   z3 = (toPythonModule (pkgs.z3.override {
+     inherit python;
+   })).python;
