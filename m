@@ -1,30 +1,28 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Fri, 05 Jul 2019 16:10:37 +0000
-Message-ID: <63589.rc300737659@nixpkgs.nixlore.dev>
-In-Reply-To: <63589.rc299226048@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev> <63589.rc299226048@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2019 16:16:35 +0000
+Message-ID: <63589.rc300739042@nixpkgs.nixlore.dev>
+In-Reply-To: <63589.rc299774016@nixpkgs.nixlore.dev>
+References: <63589@nixpkgs.nixlore.dev> <63589.rc299774016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300737659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300739042
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,155 @@
+> @@ -0,0 +1,158 @@
 > [...]
-> +in {
-> +  options = {
-> +    services.mautrix-telegram = {
-> +      enable = mkEnableOption "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
+> +        # TODO: uncomment this once mautrix-telegram v0.5.3 is out (https://github.com/tulir/mautrix-telegram/pull/332)
+> +        #EnvironmentFile = cfg.environmentFile;
+> +      };
+> +    };
 > +
-> +      config = mkOption rec {
-> +        type = types.attrs;
-> +        apply = recursiveUpdate default;
+> +    # TODO: define a common option to be used by all future Matrix homeserver implementations
+> +    # instead of assuming the use of Synapse.
+> +    services.matrix-synapse.app_service_config_files = [ "${serviceConfig}/registration.yaml" ];
 
-It also appear that the attribute set isn't recursively merged.
-Nested definitions outside of the module override the whole parent attribute set.
-
-For instance, setting `services.mautrix-telegram.logging.root.level = "DEBUG"` causes all the default attributes defined in `config.services.mautrix-telegram.config.logging` inside the module to be forgotten.
+Automatic registration removed.
+This allows the user to explicitly choose which homeserver implementation to use, possibly running on a remote machine.
