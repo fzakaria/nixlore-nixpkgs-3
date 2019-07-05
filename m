@@ -1,27 +1,30 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Fri, 05 Jul 2019 16:07:36 +0000
-Message-ID: <63863.rc300736844@nixpkgs.nixlore.dev>
-In-Reply-To: <63863.rc298817370@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev> <63863.rc298817370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
+Date: Fri, 05 Jul 2019 16:10:37 +0000
+Message-ID: <63589.rc300737659@nixpkgs.nixlore.dev>
+In-Reply-To: <63589.rc299226048@nixpkgs.nixlore.dev>
+References: <63589@nixpkgs.nixlore.dev> <63589.rc299226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r300736844
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300737659
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-> @@ -0,0 +1,119 @@
+> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
+> @@ -0,0 +1,155 @@
 > [...]
-> +      preStart = ''
-> +        mkdir -p /var/lib/yggdrasil/
-> +        chmod 700 /var/lib/yggdrasil
-> +        chown -R root:root /var/lib/yggdrasil
-> +        '' + (if (cfg.configFile == null) then ''
-> +           ${cfg.package}/bin/yggdrasil -genconf > /var/lib/yggdrasil/yggdrasil.conf
-> +        '' else ''
-> +          ${cfg.package}/bin/yggdrasil -normaliseconf -useconffile \
+> +in {
+> +  options = {
+> +    services.mautrix-telegram = {
+> +      enable = mkEnableOption "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
+> +
+> +      config = mkOption rec {
+> +        type = types.attrs;
+> +        apply = recursiveUpdate default;
 
-The config file is now written to `RuntimeDirectory` and accessed from `/etc` via a symlink.
+It also appear that the attribute set isn't recursively merged.
+Nested definitions outside of the module override the whole parent attribute set.
+
+For instance, setting `services.mautrix-telegram.logging.root.level = "DEBUG"` causes all the default attributes defined in `config.services.mautrix-telegram.config.logging` inside the module to be forgotten.
