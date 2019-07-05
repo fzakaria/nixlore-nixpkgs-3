@@ -1,34 +1,44 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php72: 7.2.19 -> 7.2.20
-Date: Fri, 05 Jul 2019 07:26:09 +0000
-Message-ID: <64326.patch.bd1b55d07418@nixpkgs.nixlore.dev>
-In-Reply-To: <64326@nixpkgs.nixlore.dev>
-References: <64326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazydocker: init at 0.5
+Date: Fri, 05 Jul 2019 07:30:01 +0000
+Message-ID: <64320.rc300569266@nixpkgs.nixlore.dev>
+In-Reply-To: <64320.rc300520512@nixpkgs.nixlore.dev>
+References: <64320@nixpkgs.nixlore.dev> <64320.rc300520512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64326/commits/bd1b55d074185c7d5b6da4dd328c512373b270cc
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64320#discussion_r300569266
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.php.net/ChangeLog-7.php#7.2.20
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A simple terminal UI for both docker and docker-compose";
+> +    homepage = https://github.com/jesseduffield/lazydocker;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ das-g ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index d18d37a14d5e..ea314789ce78 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -254,8 +254,8 @@ let
- 
- in {
-   php72 = generic {
--    version = "7.2.19";
--    sha256 = "16d0j0d4563bcrxlw5yysldscxpgyp917hmc4m4ys1zyfprv3l7b";
-+    version = "7.2.20";
-+    sha256 = "116a1m0xjn2yi8d5kwzjk335q4brgl7xplcji2p87i2l9vjjkf4z";
- 
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
+The [NixPkgs manual says](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes):
+> If no platform is specified, the package does not have prebuilt binaries.
+
+That doesn't sound like what we want here.
+
+Also, the [Sample template for a new package review](https://nixos.org/nixpkgs/manual/#reviewing-contributions-sample-new-package) seems to imply that `meta.platforms` _should_ be set:
+
+> ```
+> ##### Reviewed points
+> 
+> - [ ] ...
+> - [ ] `meta.platforms` is set
+> - [ ] ...
+> ```
+
+(Interestingly, this doesn't seem to be reflected by [CONTRIBUTING.md > Submitting changes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).)
+
+Should this maybe be set to `platforms.all;`?
