@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor: make apparmor cross-compile
-Date: Fri, 05 Jul 2019 10:11:29 +0000
-Message-ID: <63999.c508708650@nixpkgs.nixlore.dev>
-In-Reply-To: <63999@nixpkgs.nixlore.dev>
-References: <63999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redmine: add database.createLocally option
+Date: Fri, 05 Jul 2019 10:44:12 +0000
+Message-ID: <63932.c508717799@nixpkgs.nixlore.dev>
+In-Reply-To: <63932@nixpkgs.nixlore.dev>
+References: <63932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63999#issuecomment-508708650
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63932#issuecomment-508717799
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build systemd apparmor-parser
+> machine# [  502.934336] systemd[1]: redmine.service: Start-pre operation timed out. Terminating.
+
+😥
