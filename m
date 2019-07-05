@@ -1,41 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 14:36:05 +0000
-Message-ID: <64319.rc300708257@nixpkgs.nixlore.dev>
-In-Reply-To: <64319.rc300512918@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev> <64319.rc300512918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janet: 0.6.0 -> 1.0.0, build with meson
+Date: Fri, 05 Jul 2019 14:51:19 +0000
+Message-ID: <64347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300708257
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64347
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/cling.nix b/pkgs/applications/science/misc/root/cling.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    if [[ $curSrc == *"clang"* ]]; then
-> +      cp -r $curSrc ./all/clang
-> +    elif [[ $curSrc == *"llvm"* ]]; then
-> +      cp -r $curSrc ./all/llvm
-> +    else
-> +      cp -r $curSrc ./all/cling
-> +    fi
-> +  '';
+###### Motivation for this change
 
-Using this override for `unpackCmd` has one downside that this will not handle tarballs properly. Also it looks only at $srcs, which makes the source overrides slightly less direct:
-`cling.overrideAttrs (old: { clingSrc = ./cling; })` will not work, it would require `cling.overrideAttrs (old: rec { clingSrc = ./cling; srcs = [ clingSrc old.llvmSrc old.clangSrc ]; })`
-I would just override unpackPhase with something like:
-```
-unpackPhase = ''
-  runHook preUnpack
+https://github.com/janet-lang/janet/releases/tag/v1.0.0
 
-  cp -r "$llvmSrc" llvm/
-  cp -r "$clingSrc" llvm/tools/cling
-  cp -r "$clangSrc" llvm/tools/clang
+###### Things done
 
-  runHook postUnpack
-'';
-```
-This, however, doesn't solve the tarball issue, which is much harder and not as significant.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @andrewchambers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64347
+base-commit: 7c5cba5dd8b7cf32478c8200d57e18eb5a696bde
