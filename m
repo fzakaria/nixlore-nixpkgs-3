@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 19:24:35 +0000
-Message-ID: <64319.rc300778900@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2019 19:25:45 +0000
+Message-ID: <64319.rc300779122@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.rc300512918@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.rc300512918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300778900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300779122
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    fi
 > +  '';
 
-I don't think you need all sources to be writable. What needs to be writable is just the "build" directory.
+Though there is nothing wrong with doing "chmod -R u+w llvm". We prefer to have a writable copy of sources to be able to add custom patches.
