@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver: fix LUA_{PATH,CPATH}
-Date: Fri, 05 Jul 2019 08:48:36 +0000
-Message-ID: <64174.closed.1562316516@nixpkgs.nixlore.dev>
-In-Reply-To: <64174@nixpkgs.nixlore.dev>
-References: <64174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documize-community: 3.0.0 -> 3.1.0
+Date: Fri, 05 Jul 2019 08:53:08 +0000
+Message-ID: <64328.c508685193@nixpkgs.nixlore.dev>
+In-Reply-To: <64328@nixpkgs.nixlore.dev>
+References: <64328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64174
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64328#issuecomment-508685193
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test documize
