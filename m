@@ -1,44 +1,38 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: init at 0.5
-Date: Fri, 05 Jul 2019 07:30:01 +0000
-Message-ID: <64320.rc300569266@nixpkgs.nixlore.dev>
-In-Reply-To: <64320.rc300520512@nixpkgs.nixlore.dev>
-References: <64320@nixpkgs.nixlore.dev> <64320.rc300520512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elisa: 0.3.0 -> 0.4.2
+Date: Fri, 05 Jul 2019 07:34:43 +0000
+Message-ID: <64327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64320#discussion_r300569266
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64327
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  subPackages = [ "." ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A simple terminal UI for both docker and docker-compose";
-> +    homepage = https://github.com/jesseduffield/lazydocker;
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ das-g ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+###### Motivation for this change
 
-The [NixPkgs manual says](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes):
-> If no platform is specified, the package does not have prebuilt binaries.
+Turns out some people don't have sound. As nothing else depends on elisa and having a media player without sounds is rather pointless, we should backport this.
 
-That doesn't sound like what we want here.
+Fixes #50726
 
-Also, the [Sample template for a new package review](https://nixos.org/nixpkgs/manual/#reviewing-contributions-sample-new-package) seems to imply that `meta.platforms` _should_ be set:
+###### Things done
 
-> ```
-> ##### Reviewed points
-> 
-> - [ ] ...
-> - [ ] `meta.platforms` is set
-> - [ ] ...
-> ```
 
-(Interestingly, this doesn't seem to be reflected by [CONTRIBUTING.md > Submitting changes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Should this maybe be set to `platforms.all;`?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64327
+base-commit: aef662d2eb532eeb9976068fd1705e3cf3663054
