@@ -1,19 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 18:33:32 +0000
-Message-ID: <64319.c508835359@nixpkgs.nixlore.dev>
-In-Reply-To: <64319@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] react-native-debugger: 0.9.8 -> 0.9.10
+Date: Fri, 05 Jul 2019 18:53:20 +0000
+Message-ID: <64180.c508839056@nixpkgs.nixlore.dev>
+In-Reply-To: <64180@nixpkgs.nixlore.dev>
+References: <64180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-508835359
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64180#issuecomment-508839056
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, second round of review responses is done. There are 3 outstanding discussions, about
-
-* unpacking code
-* the right version number for cling
-* a question about licenses
+Built and tested locally :+1:
