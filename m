@@ -1,22 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rednotebook: 2.8 -> 2.11.1
-Date: Fri, 05 Jul 2019 20:05:57 +0000
-Message-ID: <64189.c508851772@nixpkgs.nixlore.dev>
-In-Reply-To: <64189@nixpkgs.nixlore.dev>
-References: <64189@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate: erroneously builds binary as library
+Date: Fri, 05 Jul 2019 20:07:27 +0000
+Message-ID: <64313.c508852014@nixpkgs.nixlore.dev>
+In-Reply-To: <64313@nixpkgs.nixlore.dev>
+References: <64313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64189#issuecomment-508851772
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64313#issuecomment-508852014
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's missing the ``journal`` module upon execution.
-```
-Traceback (most recent call last):
-  File "/nix/store/wp06mrdzjbmiyxvz5m2rrsmf6h8zapv4-rednotebook-2.11.1/bin/.rednotebook-wrapped", line 7, in <module>
-    import journal
-ModuleNotFoundError: No module named 'journal'
+IIRC I added each of those test cases as I was observing build errors with them not just because I thought so. It could be that upstream cargo no longer does this but older crates might have done it. I vaguely remember cargo having an older (`legacy`?) build path and a newer one. Maybe that was cleaned up?
 
-```
+@dnaq do you mind opening a PR that updates `build-crate.nix` and changes the corresponding tests in `pkgs/build-support/rust/build-rust-crate/test`?
