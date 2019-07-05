@@ -1,24 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 05 Jul 2019 13:45:28 +0000
-Message-ID: <64319.rc300689575@nixpkgs.nixlore.dev>
-In-Reply-To: <64319.rc300563863@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev> <64319.rc300563863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab-ce, gitlab-ee: 11.10.5 -> 11.10.8
+Date: Fri, 05 Jul 2019 14:13:08 +0000
+Message-ID: <64318.merged.1562335988@nixpkgs.nixlore.dev>
+In-Reply-To: <64318@nixpkgs.nixlore.dev>
+References: <64318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r300689575
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64318
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/cling.nix b/pkgs/applications/science/misc/root/cling.nix
-> @@ -0,0 +1,64 @@
-> +{ stdenv, python, wget, fetchFromGitHub, libffi, cacert, git, cmake, llvm, ncurses, zlib, fetchgit, glibc, makeWrapper }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "cling";
-
-```suggestion
-  pname = "cling";
-```
+Merged into master as 7c5cba5dd8b7cf32478c8200d57e18eb5a696bde.
