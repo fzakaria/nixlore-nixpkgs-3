@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: Add libpulseaudio
-Date: Fri, 05 Jul 2019 10:10:07 +0000
-Message-ID: <64331.c508708229@nixpkgs.nixlore.dev>
-In-Reply-To: <64331@nixpkgs.nixlore.dev>
-References: <64331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lidarr: add user/group/openFirewall opts.
+Date: Fri, 05 Jul 2019 10:20:50 +0000
+Message-ID: <64113.merged.1562322050@nixpkgs.nixlore.dev>
+In-Reply-To: <64113@nixpkgs.nixlore.dev>
+References: <64113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64331#issuecomment-508708229
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64113
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build brave
+Merged into master as 823120765ccdd9f210e365f75afa732bffaf0aba.
