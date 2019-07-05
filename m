@@ -1,27 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Fri, 05 Jul 2019 16:17:01 +0000
-Message-ID: <63589.rc300739126@nixpkgs.nixlore.dev>
-In-Reply-To: <63589.rc299227738@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev> <63589.rc299227738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
+Date: Fri, 05 Jul 2019 17:01:12 +0000
+Message-ID: <63863.c508816384@nixpkgs.nixlore.dev>
+In-Reply-To: <63863@nixpkgs.nixlore.dev>
+References: <63863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300739126
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#issuecomment-508816384
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +      mkdir -p "$out"
-> +
-> +      # the configuration file is rewritten to include the registration tokens
-> +      cp '${overrideConfigFile}' "$out/config.yaml"
-> +      chmod +w "$out/config.yaml"
-> +
-> +      ${pkgs.buildPackages.mautrix-telegram}/bin/mautrix-telegram \
-> +        --generate-registration \
-
-Registration file generation removed (https://github.com/NixOS/nixpkgs/pull/63589#discussion_r300739042).
+I just pushed a new version which applies many of systemd's sandboxing features to the yggdrasil service. I've got this running on 4 computers in 2 locations including one Raspberry Pi (aarch64) and have verified that local multicast peering and remote peering both work.
