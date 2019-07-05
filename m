@@ -1,59 +1,41 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hstr: 1.25 -> 2.0
-Date: Fri, 05 Jul 2019 10:45:54 +0000
-Message-ID: <64333.patch.eec03192ec78@nixpkgs.nixlore.dev>
-In-Reply-To: <64333@nixpkgs.nixlore.dev>
-References: <64333@nixpkgs.nixlore.dev>
+Subject: Python: withPackages and overrides does not result in correct `passthru`
+Date: Fri, 05 Jul 2019 11:13:22 +0000
+Message-ID: <64334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64333/commits/eec03192ec78940e11a10bc2f65d59cb117429bb
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64334
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/misc/hstr/default.nix | 26 +++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+## Issue description
+Using `withPackages` together with `overrides` currently does not work as expected.
+Overrides does not propagate to withPackages. 
 
-diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
-index 1eae8c57fc4e..7cdf1a319f69 100644
---- a/pkgs/applications/misc/hstr/default.nix
-+++ b/pkgs/applications/misc/hstr/default.nix
-@@ -1,15 +1,29 @@
--{ stdenv, fetchurl, readline, ncurses }:
-+{ stdenv, fetchFromGitHub, readline, ncurses
-+, autoreconfHook, pkgconfig, gettext }:
- 
- stdenv.mkDerivation rec {
-   name    = "hstr-${version}";
--  version = "1.25";
-+  version = "2.0";
- 
--  src = fetchurl {
--    url = "https://github.com/dvorka/hstr/releases/download/${version}/hh-${version}-src.tgz";
--    sha256 = "10njj0a3s5czv497wk3whka3gxr7vmhabs12vaw7kgb07h4ssnhg";
-+  src = fetchFromGitHub {
-+    owner  = "dvorka";
-+    repo   = "hstr";
-+    rev    = version;
-+    sha256 = "1y9vsfbg07gbic0daqy569d9pb9i1d07fym3q7a0a99hbng85s20";
-   };
- 
--  buildInputs = [ readline ncurses ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  buildInputs = [ readline ncurses gettext ];
-+
-+  configurePhase = ''
-+    autoreconf -fvi
-+    ./configure
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    mv src/hstr $out/bin/
-+  '';
- 
-   meta = {
-     homepage = https://github.com/dvorka/hstr;
+### Steps to reproduce
+We can demonstrate this easily in the repl:
+
+This works exactly as expected
+```
+nix-repl> (python3.override { packageOverrides=(self: super: { requests="hello"; }); }).passthru.pkgs.requests  
+"hello"
+```
+
+This does not:
+```
+nix-repl> ((python3.override { packageOverrides=(self: super: { requests="hello"; }); }).withPackages(ps: [ps.requests])).passthru.pkgs.requests
+«derivation /nix/store/qfnz62wvq8xbmf6zldxqfa205rklhwmv-python3.7-requests-2.21.0.drv»
+```
+I would expect the second case to also evaluate to my overriden package.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64334
