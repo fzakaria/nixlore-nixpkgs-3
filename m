@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 71: libsndfile-1.0.28: 1 advisory
-Date: Sat, 06 Jul 2019 20:36:06 +0000
-Message-ID: <64181.c508952136@nixpkgs.nixlore.dev>
-In-Reply-To: <64181@nixpkgs.nixlore.dev>
-References: <64181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zerotierone: Sandbox the systemd service
+Date: Sat, 06 Jul 2019 20:38:37 +0000
+Message-ID: <64384.c508952238@nixpkgs.nixlore.dev>
+In-Reply-To: <64384@nixpkgs.nixlore.dev>
+References: <64384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64181#issuecomment-508952136
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64384#issuecomment-508952238
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still disputed by the upstream. No patch nor reproducer.
+I've pushed a revised version with `confinement` enabled.  It appears that `confinement` makes `ProtectHome` and `ProtectSystem` unnecessary so I removed those.  While I was at it I decided to explicitly set to `false` the systemd settings which disagree with zerotier-one, in case the underlying defaults are changed at some point in the future.
