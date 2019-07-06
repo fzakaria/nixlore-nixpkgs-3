@@ -1,27 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgdata: 0.17.9 -> 0.17.10
-Date: Sat, 06 Jul 2019 13:45:33 +0000
-Message-ID: <64295.rc300831680@nixpkgs.nixlore.dev>
-In-Reply-To: <64295.patch.e3cbf13aa17a@nixpkgs.nixlore.dev>
-References: <64295@nixpkgs.nixlore.dev> <64295.patch.e3cbf13aa17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.0.0 -> 1.1.0
+Date: Sat, 06 Jul 2019 13:47:24 +0000
+Message-ID: <64382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64295#discussion_r300831680
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64382
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgdata/installed-tests-path.patch b/pkgs/development/libraries/libgdata/installed-tests-path.patch
-> @@ -0,0 +1,94 @@
-> [...]
-> + # Define the install directories
-> + gdata_prefix = get_option('prefix')
-> +-gdata_datadir = get_option('datadir')
-> +-gdata_libexecdir = get_option('libexecdir')
-> +-gdata_includedir = get_option('includedir')
-> ++gdata_datadir = gdata_prefix / get_option('datadir')
-> ++gdata_libexecdir = gdata_prefix / get_option('libexecdir')
-> ++gdata_includedir = gdata_prefix / get_option('includedir')
+###### Motivation for this change
+Had to fix the patch as upstream `setup.py` changed a bit
 
-That seems to be a generic «multiple-outputs» thing, not test-related. Maybe rename the patch?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64382
+base-commit: da20f6144450dd7032d08017bbb2d172c594bfe6
