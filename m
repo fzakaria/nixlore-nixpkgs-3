@@ -1,19 +1,17 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zerotierone: Sandbox the systemd service
-Date: Sat, 06 Jul 2019 17:52:41 +0000
-Message-ID: <64384.c508943474@nixpkgs.nixlore.dev>
-In-Reply-To: <64384@nixpkgs.nixlore.dev>
-References: <64384@nixpkgs.nixlore.dev>
+Subject: Re: Stuck trying to add a binary cache
+Date: Sat, 06 Jul 2019 17:57:14 +0000
+Message-ID: <64359.c508943711@nixpkgs.nixlore.dev>
+In-Reply-To: <64359@nixpkgs.nixlore.dev>
+References: <64359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64384#issuecomment-508943474
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64359#issuecomment-508943711
+X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's new to me but it looks useful.   I tried it out with `mode = "chroot-only"` and the service seems to work fine but I get this log message:
-```
-Jul 06 10:17:52 sockeye systemd[24556]: Failed to create directory at /nix/store/0nqm27ihpwsd38mahblbrqxi92xy9lgm-zerotierone-chroot/usr: Read-only file system
-```
-This is issued before the pre-start script starts.
+*Disclaimer* I haven't tried this with nixos-rebuild command on an ARM system, but the following is further down on the "NixOS on ARM" wiki...
+
+Try the following options (both) `--option binary-caches http://nixos-arm.dezgeg.me/channel --option binary-cache-public-keys nixos-arm.dezgeg.me-1:xBaUKS3n17BZPKeyxL4JfbTqECsT+ysbDJz29kLFRW0=%`
