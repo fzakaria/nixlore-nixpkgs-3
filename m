@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zoneminder: Fix package and service build
-Date: Sat, 06 Jul 2019 03:38:02 +0000
-Message-ID: <63824.c508893960@nixpkgs.nixlore.dev>
-In-Reply-To: <63824@nixpkgs.nixlore.dev>
-References: <63824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf: 3.6 -> 3.7
+Date: Sat, 06 Jul 2019 04:33:11 +0000
+Message-ID: <64046.merged.1562387591@nixpkgs.nixlore.dev>
+In-Reply-To: <64046@nixpkgs.nixlore.dev>
+References: <64046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63824#issuecomment-508893960
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64046
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/22
+Merged into master as c0773aa73c9235425489c24c5095643a515885a7.
