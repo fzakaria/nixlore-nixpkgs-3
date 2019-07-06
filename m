@@ -1,19 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix bad patch and fix run-time dependency on gcc
-Date: Sat, 06 Jul 2019 20:00:50 +0000
-Message-ID: <64395.c508950305@nixpkgs.nixlore.dev>
-In-Reply-To: <64395@nixpkgs.nixlore.dev>
-References: <64395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbixctl: init at unstable-2019-07-06
+Date: Sat, 06 Jul 2019 20:18:06 +0000
+Message-ID: <64396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64395#issuecomment-508950305
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64396
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be a good idea to add this to avoid similar issues like this in the future.
+###### Motivation for this change
 
-```nix
-  disallowedReferences = [ stdenv.cc ];
-```
+ init at unstable-2019-07-06
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64396
+base-commit: 46d88d6896c16f1da9287f6a6b4e1c4143adaf66
