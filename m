@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "OpenSourceAnarchist" <OpenSourceAnarchist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp-with-plugins: Fix build errors with exiv2-0.27.1
-Date: Sat, 06 Jul 2019 00:33:50 +0000
-Message-ID: <64353.c508884252@nixpkgs.nixlore.dev>
-In-Reply-To: <64353@nixpkgs.nixlore.dev>
-References: <64353@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: SVPManager
+Date: Sat, 06 Jul 2019 00:36:56 +0000
+Message-ID: <64344.c508884439@nixpkgs.nixlore.dev>
+In-Reply-To: <64344@nixpkgs.nixlore.dev>
+References: <64344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64353#issuecomment-508884252
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64344#issuecomment-508884439
+X-GitHub-Login: OpenSourceAnarchist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gimp-with-plugins
+I understand. I may have to learn Nix packaging to get this included... I doubt anyone else uses this anyway!
