@@ -1,27 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gtk3: 3.24.8 -> 3.24.10, meson!
-Date: Sat, 06 Jul 2019 22:39:58 +0000
-Message-ID: <63874.rc300844109@nixpkgs.nixlore.dev>
-In-Reply-To: <63874.patch.91374d71eeb6@nixpkgs.nixlore.dev>
-References: <63874@nixpkgs.nixlore.dev> <63874.patch.91374d71eeb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guardian-agent: init at 0.7.2-beta
+Date: Sat, 06 Jul 2019 22:47:51 +0000
+Message-ID: <63898.rc300844223@nixpkgs.nixlore.dev>
+In-Reply-To: <63898.patch.a02449824e55@nixpkgs.nixlore.dev>
+References: <63898@nixpkgs.nixlore.dev> <63898.patch.a02449824e55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63874#discussion_r300844109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63898#discussion_r300844223
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-> @@ -86,16 +157,29 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/networking/guardian-agent/default.nix b/pkgs/tools/networking/guardian-agent/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    moveToOutput share/applications "$dev"
-> +    moveToOutput share/gsettings-schemas "$dev"
 > +
-> +    demos=(gtk3-demo gtk3-demo-application gtk3-icon-browser gtk3-widget-factory)
 > +
-> +    for program in ''${demos[@]}; do
-> +      wrapProgram $dev/bin/$program \
-> +        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$dev/share/gsettings-schemas/${pname}-${version}"
+> +  meta = with lib; {
+> +    description = "Secure ssh-agent forwarding for Mosh and SSH";
+> +    homepage = "https://github.com/StanfordSNR/guardian-agent";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ mmahut ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-Should these be wrapped for darwin?
+```suggestion
+    platforms = platforms.unix;
+```
