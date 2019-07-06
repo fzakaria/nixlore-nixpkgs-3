@@ -1,10 +1,12 @@
 From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: build-rust-crate: fix for binary crate building.
-Date: Sat, 06 Jul 2019 15:47:43 +0000
-Message-ID: <64385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP: build-rust-crate: fix for binary crate building.
+Date: Sat, 06 Jul 2019 15:47:44 +0000
+Message-ID: <64385.patch.590ce87c6f92@nixpkgs.nixlore.dev>
+In-Reply-To: <64385@nixpkgs.nixlore.dev>
+References: <64385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64385/commits/590ce87c6f9241f8700c1be2ad60c51d8ab32540
 X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,25 +33,33 @@ that is in nixpkgs depends on an old version of the crate `c_vec` that
 assumed the erroneous behaviour of cargo. Unfortunately this pull
 request will make the build of way-cooler fail until the dependency is
 updated to a new version.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/build-rust-crate/build-crate.nix  | 2 --
+ pkgs/build-support/rust/build-rust-crate/test/default.nix | 1 -
+ 2 files changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64385
-base-commit: 00898f0adaac797612d9d447cc632a0238a20653
+diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+index 2999c3d4c1d9..9332dd28bf98 100644
+--- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+@@ -85,8 +85,6 @@
+        build_lib ${libPath}
+     elif [[ -e src/lib.rs ]]; then
+        build_lib src/lib.rs
+-    elif [[ -e src/${libName}.rs ]]; then
+-       build_lib src/${libName}.rs
+     fi
+ 
+     echo "$EXTRA_LINK_SEARCH" | while read i; do
+diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+index f3f9ef377c8c..bc9ab9818704 100644
+--- a/pkgs/build-support/rust/build-rust-crate/test/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+@@ -58,7 +58,6 @@ let
+     cases = {
+       libPath =  { libPath = "src/my_lib.rs"; src = mkLib "src/my_lib.rs"; };
+       srcLib =  { src = mkLib "src/lib.rs"; };
+-      customLibName =  { libName = "test_lib"; src = mkLib "src/test_lib.rs"; };
+       customLibNameAndLibPath =  { libName = "test_lib"; libPath = "src/best-lib.rs"; src = mkLib "src/best-lib.rs"; };
+       crateBinWithPath =  { crateBin = [{ name = "test_binary1"; path = "src/foobar.rs"; }]; src = mkBin "src/foobar.rs"; };
+       crateBinNoPath1 =  { crateBin = [{ name = "my-binary2"; }]; src = mkBin "src/my_binary2.rs"; };
