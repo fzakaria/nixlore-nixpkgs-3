@@ -1,15 +1,16 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] graphicsmagick: 1.3.31 -> 1.3.32 (security release)
-Date: Sat, 06 Jul 2019 21:44:31 +0000
-Message-ID: <64402.c508955585@nixpkgs.nixlore.dev>
-In-Reply-To: <64402@nixpkgs.nixlore.dev>
-References: <64402@nixpkgs.nixlore.dev>
+Subject: Re: Missing LibLUV dependency for most recent neovim versions
+Date: Sat, 06 Jul 2019 21:50:37 +0000
+Message-ID: <64400.c508955877@nixpkgs.nixlore.dev>
+In-Reply-To: <64400@nixpkgs.nixlore.dev>
+References: <64400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64402#issuecomment-508955585
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-508955877
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and a patch version update is nobig deal to backport usually :)
+Update of `luv` to version 1.30.0 did not help.
+https://github.com/NixOS/nixpkgs/compare/master...rvolosatovs:feature/nightly-neovim
