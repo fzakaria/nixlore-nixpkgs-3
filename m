@@ -1,62 +1,63 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.radon: init at 3.0.3
-Date: Sat, 06 Jul 2019 18:33:07 +0000
-Message-ID: <64393.patch.45d5dd1fd3f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.wily: init at 1.12.2
+Date: Sat, 06 Jul 2019 18:33:08 +0000
+Message-ID: <64393.patch.55a3aa52c473@nixpkgs.nixlore.dev>
 In-Reply-To: <64393@nixpkgs.nixlore.dev>
 References: <64393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64393/commits/45d5dd1fd3f24729bd5990468142988f0a29d250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64393/commits/55a3aa52c473d81ff84f70e3c8657c90357d64aa
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/radon/default.nix          | 23 +++++++++++++++++++
+ .../python-modules/wily/default.nix           | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/radon/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wily/default.nix
 
-diff --git a/pkgs/development/python-modules/radon/default.nix b/pkgs/development/python-modules/radon/default.nix
+diff --git a/pkgs/development/python-modules/wily/default.nix b/pkgs/development/python-modules/wily/default.nix
 new file mode 100644
-index 000000000000..e5a63da540c8
+index 000000000000..7011fc9f2911
 --- /dev/null
-+++ b/pkgs/development/python-modules/radon/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, flake8-polyfill, colorama, mando, future }:
++++ b/pkgs/development/python-modules/wily/default.nix
+@@ -0,0 +1,24 @@
++{ lib, isPy3k, buildPythonPackage, fetchPypi, GitPython
++, tabulate, progress, click, plotly, colorlog, radon, dataclasses
++}:
 +
 +buildPythonPackage rec {
-+  pname = "radon";
-+  version = "3.0.3";
++  pname = "wily";
++  version = "1.12.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0g9bi0qchjd6illda65k59ipf00s2hxvc9bl0sdsirxsx263087f";
++    sha256 = "193bs1h42bl23fca4fsmz3nbp5xj9mc0m9x61bfbfdml1kv10f71";
 +  };
 +
-+  propagatedBuildInputs = [ flake8-polyfill colorama mando future ];
++  propagatedBuildInputs = [ GitPython tabulate progress click plotly colorlog radon ];
 +
-+  doCheck = false;
++  disabled = !isPy3k;
 +
 +  meta = with lib; {
-+    description = "Code Metrics in Python";
-+    homepage = https://radon.readthedocs.org/;
-+    license = licenses.mit;
++    description = "A command-line application for tracking, reporting on complexity of Python tests and applications";
++    homepage = https://github.com/tonybaloney/wily;
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ lnl7 ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 237131ad464b..02431f96fad3 100644
+index 02431f96fad3..514e022b172b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4296,6 +4296,8 @@ in {
+@@ -5000,6 +5000,8 @@ in {
  
-   qutip = callPackage ../development/python-modules/qutip { };
+   webtest = callPackage ../development/python-modules/webtest { };
  
-+  radon = callPackage ../development/python-modules/radon { };
++  wily = callPackage ../development/python-modules/wily { };
 +
-   rcssmin = callPackage ../development/python-modules/rcssmin { };
+   wsgiproxy2 = callPackage ../development/python-modules/wsgiproxy2 { };
  
-   recommonmark = callPackage ../development/python-modules/recommonmark { };
+   wurlitzer = callPackage ../development/python-modules/wurlitzer { };
