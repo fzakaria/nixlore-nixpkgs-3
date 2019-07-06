@@ -1,19 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] keybase{,-gui}: 3.0.0 -> 4.1.0
-Date: Sat, 06 Jul 2019 21:04:19 +0000
-Message-ID: <64375.c508953513@nixpkgs.nixlore.dev>
-In-Reply-To: <64375@nixpkgs.nixlore.dev>
-References: <64375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix bad patch and fix run-time dependency on gcc
+Date: Sat, 06 Jul 2019 21:05:31 +0000
+Message-ID: <64395.rc300842464@nixpkgs.nixlore.dev>
+In-Reply-To: <64395.patch.ae2082a9a087@nixpkgs.nixlore.dev>
+References: <64395@nixpkgs.nixlore.dev> <64395.patch.ae2082a9a087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64375#issuecomment-508953513
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64395#discussion_r300842464
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I apologize, wasn't aware of this package.
-> 
-> Future facing, #64377 imports the keybase package as part of kbfs, which should fix the issue of nix-review not picking it up. Thank you @worldofpeace for your attention to detail :)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -163,9 +163,11 @@ stdenv.mkDerivation {
+>          }
+>        EOS
+>        )"
+> -      perl -0777 -i -pe "$SCRIPT" \
+> -        $out/libexec/git-core/git-{sh-setup,filter-branch,merge-octopus,mergetool,quiltimport,request-pull,submodule,subtree,web--browse}
+> -
+> +      perl -0777 -i -pe "$SCRIPT" $out/libexec/git-core/git-sh-setup
 
-You're welcome. And I think because `kbfs` uses `keybase` `src` it should cause a rebuild so maybe `nix-review` will pick it up.
+How come `git-sh-setup` is handled separately now?
