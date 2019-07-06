@@ -1,68 +1,39 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd confinement tries to create /usr directory and logs an error
-Date: Sat, 06 Jul 2019 19:36:40 +0000
-Message-ID: <64392.c508949044@nixpkgs.nixlore.dev>
-In-Reply-To: <64392@nixpkgs.nixlore.dev>
-References: <64392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: fix bad patch and fix run-time dependency on gcc
+Date: Sat, 06 Jul 2019 19:37:09 +0000
+Message-ID: <64395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64392#issuecomment-508949044
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64395
+X-GitHub-Login: demin-dmitriy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-. Systemd logs from which line in the systemd source code an journal message comes from! how convenient!  (with `journalctl --output=json`)
+###### Motivation for this change
 
-journalctl output
-```json
-{
-  "__CURSOR": "s=5aa172bab0cd4cb6a604452750b70f8e;i=a9e;b=c423c5d3cbe24067b8066371104a189f;m=13b90f7a7;t=58d07ab9521ff;x=4bb0c0535b7034ac",
-  "__REALTIME_TIMESTAMP": "1562438966518271",
-  "__MONOTONIC_TIMESTAMP": "5294323623",
-  "_BOOT_ID": "c423c5d3cbe24067b8066371104a189f",
-  "_MACHINE_ID": "d8eae2e7007941a391362c92ffa738d7",
-  "_HOSTNAME": "t430s",
-  "SYSLOG_FACILITY": "3",
-  "SYSLOG_IDENTIFIER": "systemd",
-  "_UID": "0",
-  "_GID": "0",
-  "_SYSTEMD_SLICE": "system.slice",
-  "_TRANSPORT": "journal",
-  "_EXE": "/nix/store/dz4mrfbjjlzj8g9j66nmkrzvny40pzcc-systemd-239.20190219/lib/systemd/systemd",
-  "_CAP_EFFECTIVE": "3fffffffff",
-  "PRIORITY": "3",
-  "CODE_FILE": "../src/shared/base-filesystem.c",
-  "CODE_LINE": "102",
-  "CODE_FUNC": "base_filesystem_create",
-  "ERRNO": "30",
-  "MESSAGE": "Failed to create directory at /nix/store/4pddxxlhqpphm1dq63imiqgwaqnb71rd-flopsewops-chroot/usr: Read-only file system",
-  "_COMM": "(ps-start)",
-  "_CMDLINE": "(ps-start)",
-  "_SYSTEMD_CGROUP": "/system.slice/flopsewops.service",
-  "_SYSTEMD_UNIT": "flopsewops.service",
-  "_PID": "13758",
-  "_SYSTEMD_INVOCATION_ID": "ad93bfdcb0db4b5fa914a030959fcdd0",
-  "_SOURCE_REALTIME_TIMESTAMP": "1562438966518263"
-}
-```
-The code that causes the log message is : https://github.com/systemd/systemd/blob/c6134d3e2f1d1d17b32b6e06556cd0c5429bc78a/src/core/namespace.c#L1430-L1432
+Fixes the issue https://github.com/NixOS/nixpkgs/issues/64350 .
 
-It tries to create a 'base filesystem' when `RootDirectory` or `RootImage` is set but ignores the error if it can't.    However, not all of the `base_filesystem` paths really make sense in NixOS. Perhaps we should patch our fork of systemd so that it doesn't try to create all these 'useless' paths.
+Problem was that  in previous version of git git-stash was a shell script, but now it's a symlink to git. `postInstall` tried to patch it (in-place) as if it was a script, but instead replaced symlink with a corrupted git copy. `strip` refused to  strip symbols from it, so debug information with references to gcc was left in the resulting package.
 
-https://github.com/systemd/systemd/blob/ad2d50f84025ab1df3b05a6a28877763c17bc972/src/shared/base-filesystem.c#L30-L45
-```
-      { "bin",      0, "usr/bin\0",                  NULL },
-        { "lib",      0, "usr/lib\0",                  NULL },
-        { "root",  0755, NULL,                         NULL, true },
-        { "sbin",     0, "usr/sbin\0",                 NULL },
-        { "usr",   0755, NULL,                         NULL },
-        { "var",   0755, NULL,                         NULL },
-        { "etc",   0755, NULL,                         NULL },
-        { "proc",  0755, NULL,                         NULL, true },
-        { "sys",   0755, NULL,                         NULL, true },
-        { "dev",   0755, NULL,                         NULL, true },
-#if defined(__i386__) || defined(__x86_64__)
-        { "lib64",    0, "usr/lib/x86_64-linux-gnu\0"
-"usr/lib64\0", "ld-linux-x86-64.so.2" },
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@gloaming might want to take a look at it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64395
+base-commit: d5dc9a2140d82e8d3fa367d12f3ac562b93d9f4a
