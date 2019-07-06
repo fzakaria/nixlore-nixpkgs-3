@@ -1,35 +1,42 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iceshelf: init at unstable-2019-07-03
-Date: Sat, 06 Jul 2019 01:16:13 +0000
-Message-ID: <64235.rc300815570@nixpkgs.nixlore.dev>
-In-Reply-To: <64235.patch.b7a1daf2bd7b@nixpkgs.nixlore.dev>
-References: <64235@nixpkgs.nixlore.dev> <64235.patch.b7a1daf2bd7b@nixpkgs.nixlore.dev>
+Subject: Cannot import opencv python module
+Date: Sat, 06 Jul 2019 01:22:01 +0000
+Message-ID: <64363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64235#discussion_r300815570
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64363
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/iceshelf/default.nix b/pkgs/tools/backup/iceshelf/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +	src = fetchFromGitHub {
-> +		owner = "mrworf";
-> +		repo = pname;
-> +		rev = "26768dde3fc54fa412e523eb8f8552e866b4853b";
-> +		sha256 = "08rcbd14vn7312rmk2hyvdzvhibri31c4r5lzdrwb1n1y9q761qm";
-> +  };
-> +
-> +  propagatedBuildInputs = [ git awscli ] ++ (with pythonPackages; [ python-gnupg ]);
+## Issue description
 
-code style wise I'd prefer
+When attempting to run a minimal python file:
 
-```suggestion
-  propagatedBuildInputs = [ 
-    awscli 
-    git
-    python3.pkgs.python-gnupg
-  ];
-```
+    import cv2
+
+While having the python package `opencv` installed, I receive 
+
+    ModuleNotFoundError: No module named 'cv2'
+
+### Steps to reproduce
+
+    $ nix-shell -p "python3.withPackages(ps: with ps; [ opencv ])"
+    $ echo "import cv2" | python3 -
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.37, NixOS, 19.03.173054.754763ff4ba (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173054.754763ff4ba"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64363
