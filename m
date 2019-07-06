@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-sdl2: 0.3.1 -> 0.4.0
-Date: Sat, 06 Jul 2019 16:12:17 +0000
-Message-ID: <64043.c508937311@nixpkgs.nixlore.dev>
-In-Reply-To: <64043@nixpkgs.nixlore.dev>
-References: <64043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 0.6.2b -> 1.1.3
+Date: Sat, 06 Jul 2019 16:16:46 +0000
+Message-ID: <63984.c508937589@nixpkgs.nixlore.dev>
+In-Reply-To: <63984@nixpkgs.nixlore.dev>
+References: <63984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64043#issuecomment-508937311
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63984#issuecomment-508937589
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg ocassionaly it updates something that has additional hashes that need updating or that has some complex structure that makes the update diff wrong or incomplete.
+Seems to be working fine, thanks!
