@@ -1,22 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stuck trying to add a binary cache
-Date: Sat, 06 Jul 2019 06:27:20 +0000
-Message-ID: <64359.c508901369@nixpkgs.nixlore.dev>
-In-Reply-To: <64359@nixpkgs.nixlore.dev>
-References: <64359@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate: erroneously builds binary as library
+Date: Sat, 06 Jul 2019 07:05:21 +0000
+Message-ID: <64313.c508903228@nixpkgs.nixlore.dev>
+In-Reply-To: <64313@nixpkgs.nixlore.dev>
+References: <64313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64359#issuecomment-508901369
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64313#issuecomment-508903228
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->3. If I run `nixos-rebuild switch` without an armv6l binary cache configured, it tries to rebuild the world, which simply isn't practical on such a feeble processor.
->4. I try to use `--option binary-caches "http://nixos-arm.dezgeg.me/channel"` to specify the binary cache: It fails because the 
->5. As far as I can tell, there's no way to specify `binaryCachePublicKeys` or disable `requireSignedBinaryCaches` on the command line.
->6. I can specify `binaryCachePublicKeys` or disable `requireSignedBinaryCaches` in `/etc/nixos/configuration.nix`, but it won't take effect until I successfully run `nixos-rebuild`
+@andir I've started working on it, but when running nox-review wip it seems like the crate `c_vec` fails to build. Looking at the source of `c_vec` it seems like the old versions used paths like `src/c_vec.rs`, whereas the new versions (same major release) uses `src/lib.rs` instead. See https://github.com/GuillaumeGomez/c_vec-rs/commit/80ce3504add4283c6bc444f168865c3cd800056a.
 
-I sometimes copy `/etc/nix`  elsewhere and run (as root) with set `NIX_CONF_DIR=/path/to/copy` and `NIX_REMOTE=`
-
-I guess there is another option, but I am too lazy to find out.
+The only thing that depends on c_vec in nixpkgs is way-cooler, but I'm not sure on how to regenerate the nix-files for it. We should be able to bump its dependency version somehow.
