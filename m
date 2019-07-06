@@ -1,20 +1,27 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git package unnecessarily depends on GCC
-Date: Sat, 06 Jul 2019 14:06:18 +0000
-Message-ID: <64350.c508929072@nixpkgs.nixlore.dev>
-In-Reply-To: <64350@nixpkgs.nixlore.dev>
-References: <64350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: init at 4.1.4
+Date: Sat, 06 Jul 2019 14:28:44 +0000
+Message-ID: <64166.rc300832902@nixpkgs.nixlore.dev>
+In-Reply-To: <64166.patch.f0c32d1fecb9@nixpkgs.nixlore.dev>
+References: <64166@nixpkgs.nixlore.dev> <64166.patch.f0c32d1fecb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64350#issuecomment-508929072
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64166#discussion_r300832902
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-(master)$ ag 'CFLAGS.*-g' Makefile
-1155:CFLAGS = -g -O2 -Wall
-```
+> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +, python
+> +, zlib
+> +, redisSupport ? true, redis, hiredis
+> +, rustSupport ? true, rustc, cargo
+> +}:
+> +
+> +let
+> +
 
-Removing it doesn't help, though. I think stripping would remove anything from `-g`, anyway.
+Why these extra empty lines?
