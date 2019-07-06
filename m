@@ -1,15 +1,15 @@
-From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git package unnecessarily depends on GCC
-Date: Sat, 06 Jul 2019 13:39:49 +0000
-Message-ID: <64350.c508927347@nixpkgs.nixlore.dev>
-In-Reply-To: <64350@nixpkgs.nixlore.dev>
-References: <64350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] perlPackages.Catmandu:init at 1.2002 [WIP]
+Date: Sat, 06 Jul 2019 13:40:04 +0000
+Message-ID: <64137.c508927364@nixpkgs.nixlore.dev>
+In-Reply-To: <64137@nixpkgs.nixlore.dev>
+References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64350#issuecomment-508927347
-X-GitHub-Login: demin-dmitriy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137#issuecomment-508927364
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The breaking commit is eeb9e6c7623450f0cb986d315d7813abd59f041d which just bumps git version. Maybe they added `-g` flag to their makefile or something like that.
+@Volth ok how do i take your fixes and develop them in my fork of nixpkgs?My git-fu is very weak
