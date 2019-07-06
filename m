@@ -1,56 +1,62 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <goaway1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterlockscreen: add missing runtime dependencies
-Date: Sat, 06 Jul 2019 10:17:32 +0000
-Message-ID: <64376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterlockscreen: add missing runtime dependencies
+Date: Sat, 06 Jul 2019 10:17:33 +0000
+Message-ID: <64376.patch.eb0332db399e@nixpkgs.nixlore.dev>
+In-Reply-To: <64376@nixpkgs.nixlore.dev>
+References: <64376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64376/commits/eb0332db399e54ef83496faebe3d39adc1ea133f
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The motivation for this change is to add missing runtime dependencies on:
-
- 1. procps (pidof)
- 2. xrdb
-
-These dependencies may not be missing when using betterlockscreen from an environment such as the "system path", but they can be witnessed as missing from within a pure nix-shell, for example.
-
-## Example 1
-```
-[nix-shell:~]$ betterlockscreen -u /home/emmanuel/Media/Images/backgrounds/current.jpg
-Got 1366x768 /home/emmanuel/.cache/i3lock/1366x768
-/nix/store/kv7qjbzpn8nsa0rhyw1czy4wjdic88d1-betterlockscreen-3.0.1/bin/.betterlockscreen-wrapped: line 141: xrdb: command not found
-/nix/store/kv7qjbzpn8nsa0rhyw1czy4wjdic88d1-betterlockscreen-3.0.1/bin/.betterlockscreen-wrapped: line 141: xrdb: command not found
-/nix/store/kv7qjbzpn8nsa0rhyw1czy4wjdic88d1-betterlockscreen-3.0.1/bin/.betterlockscreen-wrapped: line 141: xrdb: command not found
-/nix/store/kv7qjbzpn8nsa0rhyw1czy4wjdic88d1-betterlockscreen-3.0.1/bin/.betterlockscreen-wrapped: line 141: xrdb: command not found
-```
-## Example 2
-```
-[nix-shell:~]$ betterlockscreen -l dimblur
-Got 1366x768 /home/emmanuel/.cache/i3lock/1366x768
-/nix/store/kv7qjbzpn8nsa0rhyw1czy4wjdic88d1-betterlockscreen-3.0.1/bin/.betterlockscreen-wrapped: line 70: pidof: command not found
-/nix/store/kv7qjbzpn8nsa0rhyw1czy4wjdic88d1-betterlockscreen-3.0.1/bin/.betterlockscreen-wrapped: line 95: pidof: command not found
-```
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) - before:  148788144 after: 155766472
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/screensavers/betterlockscreen/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                     |  4 +++-
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64376
-base-commit: 336bfbd40d6cac56c248fecd8b2bf0014f1d48ac
+diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
+index ffa8934cd8bb..cd5db3067f41 100644
+--- a/pkgs/misc/screensavers/betterlockscreen/default.nix
++++ b/pkgs/misc/screensavers/betterlockscreen/default.nix
+@@ -1,6 +1,6 @@
+ {
+   stdenv, makeWrapper, fetchFromGitHub,
+-  imagemagick, i3lock-color, xdpyinfo, xrandr, bc, feh
++  imagemagick, i3lock-color, xdpyinfo, xrandr, bc, feh, procps, xrdb
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,11 +18,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./replace-i3lock.patch ];
+ 
+-  installPhase = 
+-    let 
+-      PATH = 
++  installPhase =
++    let
++      PATH =
+         stdenv.lib.makeBinPath
+-        [imagemagick i3lock-color xdpyinfo xrandr bc feh];
++        [imagemagick i3lock-color xdpyinfo xrandr bc feh procps xrdb];
+     in ''
+       mkdir -p $out/bin
+       cp betterlockscreen $out/bin/betterlockscreen
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93a14e062190..eb58ed9f7fba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18470,7 +18470,9 @@ in
+ 
+   i3lock-pixeled = callPackage ../misc/screensavers/i3lock-pixeled { };
+ 
+-  betterlockscreen = callPackage ../misc/screensavers/betterlockscreen { };
++  betterlockscreen = callPackage ../misc/screensavers/betterlockscreen {
++    inherit (xorg) xrdb;
++  };
+ 
+   i3minator = callPackage ../tools/misc/i3minator { };
+ 
