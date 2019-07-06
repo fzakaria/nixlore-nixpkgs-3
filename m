@@ -1,57 +1,34 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing LibLUV dependency for most recent neovim versions
-Date: Sat, 06 Jul 2019 21:30:02 +0000
-Message-ID: <64400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.spacy: loosen dependency version bounds
+Date: Sat, 06 Jul 2019 21:41:39 +0000
+Message-ID: <64401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64401
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Since https://github.com/neovim/neovim/pull/10123 `neovim` requires `libluv` for builds.
-See https://github.com/neovim/neovim/wiki/Following-HEAD#20190610
+###### Motivation for this change
+`python37Packages.spacy` depends on `0.32.0,<0.33.0`, but `wheel` has recently been updated to `0.33.4`. This change removes the `<0.33.0` restriction to allow compatibility with future versions.
 
-There's no released version yet containing this change, but it's nice to prepare for this already in order to simplify the update later.
+###### Things done
 
-The build on https://github.com/rvolosatovs/nixpkgs/commit/2b7a3bb484b9312ab500f106e50d3250f6866be7 fails for me with:
-```
-CMake Error at /nix/store/06zj4w9fdhwfpz9grbm01fqwgsl1ig4g-cmake-3.13.4/share/cmake-3.13/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
-  Could NOT find LibLUV (missing: LIBLUV_LIBRARY LIBLUV_INCLUDE_DIR)
-  (Required is at least version "1.30.0")
-Call Stack (most recent call first):
-  /nix/store/06zj4w9fdhwfpz9grbm01fqwgsl1ig4g-cmake-3.13.4/share/cmake-3.13/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
-  cmake/FindLibLUV.cmake:34 (find_package_handle_standard_args)
-  CMakeLists.txt:386 (find_package)
-```
-
-I have no experience with either CMake or Lua, so it's quite hard for me to reason about this and debug, but as far as I understand the issue is that build requires `luv.h`(https://github.com/luvit/luv/blob/1.30.0-0/src/luv.h ???) to be present at build time and `luaPackages.luv` does not contain it:
-```
-tree $(nix eval --raw nixpkgs.luaPackages.luv)
-/nix/store/gkszplgfs3z05765pbqqq9ahhsv1j8wv-lua5.2-luv-1.29.1-2
-├── lib
-│   └── lua
-│       └── 5.2
-│           └── luv.so
-├── luv-1.29.1-2-rocks
-│   ├── luv
-│   │   └── 1.29.1-2
-│   │       ├── doc
-│   │       │   ├── docs.md
-│   │       │   ├── LICENSE.txt
-│   │       │   └── README.md
-│   │       ├── luv-1.29.1-2.rockspec
-│   │       └── rock_manifest
-│   └── manifest
-└── nix-support
-    └── propagated-build-inputs
-```
-
-Refs https://github.com/neovim/neovim/issues/10181 https://github.com/neovim/neovim/pull/10359#issuecomment-506741724
-
-cc @manveru
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64400
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64401
+base-commit: d059185badb3203d35eee0f70c48b85bf278fb57
