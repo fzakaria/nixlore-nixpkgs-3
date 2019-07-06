@@ -1,17 +1,57 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd confinement tries to create /usr directory and logs an error
-Date: Sat, 06 Jul 2019 21:28:55 +0000
-Message-ID: <64392.c508954815@nixpkgs.nixlore.dev>
-In-Reply-To: <64392@nixpkgs.nixlore.dev>
-References: <64392@nixpkgs.nixlore.dev>
+Subject: Missing LibLUV dependency for most recent neovim versions
+Date: Sat, 06 Jul 2019 21:30:02 +0000
+Message-ID: <64400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64392#issuecomment-508954815
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig do you think it would make sense to have `/usr/bin/env` in the sandbox, just like `/bin/sh`?  
+## Issue description
+Since https://github.com/neovim/neovim/pull/10123 `neovim` requires `libluv` for builds.
+See https://github.com/neovim/neovim/wiki/Following-HEAD#20190610
 
-However, when we add it, I think the above code will then instead try to make a `bin` directory and fail (it will try to symlink `/bin` to `/usr/bin` when `/usr/bin` is present) or create a `var` directory and fail.   So it seems we should just patch this code out of systemd.
+There's no released version yet containing this change, but it's nice to prepare for this already in order to simplify the update later.
+
+The build on https://github.com/rvolosatovs/nixpkgs/commit/2b7a3bb484b9312ab500f106e50d3250f6866be7 fails for me with:
+```
+CMake Error at /nix/store/06zj4w9fdhwfpz9grbm01fqwgsl1ig4g-cmake-3.13.4/share/cmake-3.13/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
+  Could NOT find LibLUV (missing: LIBLUV_LIBRARY LIBLUV_INCLUDE_DIR)
+  (Required is at least version "1.30.0")
+Call Stack (most recent call first):
+  /nix/store/06zj4w9fdhwfpz9grbm01fqwgsl1ig4g-cmake-3.13.4/share/cmake-3.13/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
+  cmake/FindLibLUV.cmake:34 (find_package_handle_standard_args)
+  CMakeLists.txt:386 (find_package)
+```
+
+I have no experience with either CMake or Lua, so it's quite hard for me to reason about this and debug, but as far as I understand the issue is that build requires `luv.h`(https://github.com/luvit/luv/blob/1.30.0-0/src/luv.h ???) to be present at build time and `luaPackages.luv` does not contain it:
+```
+tree $(nix eval --raw nixpkgs.luaPackages.luv)
+/nix/store/gkszplgfs3z05765pbqqq9ahhsv1j8wv-lua5.2-luv-1.29.1-2
+├── lib
+│   └── lua
+│       └── 5.2
+│           └── luv.so
+├── luv-1.29.1-2-rocks
+│   ├── luv
+│   │   └── 1.29.1-2
+│   │       ├── doc
+│   │       │   ├── docs.md
+│   │       │   ├── LICENSE.txt
+│   │       │   └── README.md
+│   │       ├── luv-1.29.1-2.rockspec
+│   │       └── rock_manifest
+│   └── manifest
+└── nix-support
+    └── propagated-build-inputs
+```
+
+Refs https://github.com/neovim/neovim/issues/10181 https://github.com/neovim/neovim/pull/10359#issuecomment-506741724
+
+cc @manveru
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64400
