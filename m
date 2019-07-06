@@ -1,15 +1,21 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsi686Linux.qt5.qtbase fails to build
-Date: Sat, 06 Jul 2019 11:45:52 +0000
-Message-ID: <63829.c508919944@nixpkgs.nixlore.dev>
-In-Reply-To: <63829@nixpkgs.nixlore.dev>
-References: <63829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Sandbox the systemd service
+Date: Sat, 06 Jul 2019 13:41:57 +0000
+Message-ID: <63840.r258589848@nixpkgs.nixlore.dev>
+In-Reply-To: <63840@nixpkgs.nixlore.dev>
+References: <63840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63829#issuecomment-508919944
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63840#pullrequestreview-258589848
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tadeokondrak FWIW, `wine.override { gstreamerSupport = false; }` works around this, assuming you don't need gstreamer support of course...
+Have you considered adding these? They are from the recommendations in #20816.
+
+```
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+SystemCallFilter=~@clock @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @resources
+```
+Edit: gitea is probably going to need `AF_INET AF_INET6` in `RestrictAddressFamilies`.
