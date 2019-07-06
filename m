@@ -1,22 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobuoy: init at 0.15.0
-Date: Sat, 06 Jul 2019 14:27:42 +0000
-Message-ID: <63970.rc300832881@nixpkgs.nixlore.dev>
-In-Reply-To: <63970.patch.0d8e17f32c30@nixpkgs.nixlore.dev>
-References: <63970@nixpkgs.nixlore.dev> <63970.patch.0d8e17f32c30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-sdl2: 0.3.1 -> 0.4.0
+Date: Sat, 06 Jul 2019 16:12:17 +0000
+Message-ID: <64043.c508937311@nixpkgs.nixlore.dev>
+In-Reply-To: <64043@nixpkgs.nixlore.dev>
+References: <64043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63970#discussion_r300832881
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64043#issuecomment-508937311
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib, buildGoPackage, fetchFromGitHub }:
-> +
-> +buildGoPackage rec {
-> +  pname    = "sonobuoy";
-
-Indentation is still weird.
+@JohnAZoidberg ocassionaly it updates something that has additional hashes that need updating or that has some complex structure that makes the update diff wrong or incomplete.
