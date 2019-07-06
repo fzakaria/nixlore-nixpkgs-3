@@ -1,94 +1,39 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: Allow NetworkManager and wireless together
-Date: Sat, 06 Jul 2019 02:09:33 +0000
-Message-ID: <64364.patch.b4044a3f2a56@nixpkgs.nixlore.dev>
-In-Reply-To: <64364@nixpkgs.nixlore.dev>
-References: <64364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tt-rss: remove deprecated usage of PermissionsStartOnly, specify a group to run service as, and fix local pgsql database creation
+Date: Sat, 06 Jul 2019 02:10:19 +0000
+Message-ID: <64365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64364/commits/b4044a3f2a56b95e76e8091a8e5d9c52fa24a3b6
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64365
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When NetworkManager is configured to not manage all interfaces, it's
-perfectly fine to have the rest be managed by the standard nixos
-wireless scripts.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/55370
+https://github.com/NixOS/nixpkgs/issues/53852
+https://github.com/NixOS/nixpkgs/issues/40437 (partial fix)
+~~https://github.com/NixOS/nixpkgs/issues/64312 (potential fix?)~~
 
-I use
-  networking.networkmanager.unmanaged = [
-    "*" "except:type:wwan" "except:type:gsm"
-  ];
-to control everything using networking.wireless except for the mobile
-LTE modem which only works with NetworkManager.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../services/networking/networkmanager.nix    | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 551636a33d25..a0c0d6c4b5fa 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -8,6 +8,8 @@ let
-   dynamicHostsEnabled =
-     cfg.dynamicHosts.enable && cfg.dynamicHosts.hostsDirs != {};
- 
-+  delegateWireless = config.networking.wireless.enable == true && cfg.unmanaged != [];
-+
-   # /var/lib/misc is for dnsmasq.leases.
-   stateDirs = "/var/lib/NetworkManager /var/lib/dhclient /var/lib/misc";
- 
-@@ -177,10 +179,11 @@ in {
-       basePackages = mkOption {
-         type = types.attrsOf types.package;
-         default = { inherit (pkgs)
--                            networkmanager modemmanager wpa_supplicant crda
-+                            networkmanager modemmanager crda
-                             networkmanager-openvpn networkmanager-vpnc
-                             networkmanager-openconnect networkmanager-fortisslvpn
--                            networkmanager-l2tp networkmanager-iodine; };
-+                            networkmanager-l2tp networkmanager-iodine; }
-+                  // optionalAttrs (!delegateWireless) { inherit (pkgs) wpa_supplicant; };
-         internal = true;
-       };
- 
-@@ -377,8 +380,11 @@ in {
-   config = mkIf cfg.enable {
- 
-     assertions = [
--      { assertion = config.networking.wireless.enable == false;
--        message = "You can not use networking.networkmanager with networking.wireless";
-+      { assertion = config.networking.wireless.enable == true -> cfg.unmanaged != [];
-+        message = ''
-+          You can not use networking.networkmanager with networking.wireless.
-+          Except if you mark some interfaces as <literal>unmanaged</literal> by NetworkManager.
-+        '';
-       }
-       { assertion = !dynamicHostsEnabled || (dynamicHostsEnabled && cfg.dns == "dnsmasq");
-         message = ''
-@@ -491,18 +497,17 @@ in {
-       path = [ pkgs.iproute pkgs.utillinux pkgs.coreutils ];
-     };
- 
--    # Turn off NixOS' network management
--    networking = {
-+    # Turn off NixOS' network management when networking is managed entirely by NetworkManager
-+    networking = (mkIf (!delegateWireless) {
-       useDHCP = false;
--      # use mkDefault to trigger the assertion about the conflict above
-+      # Use mkDefault to trigger the assertion about the conflict above
-       wireless.enable = mkDefault false;
--    };
-+    }) // (mkIf cfg.enableStrongSwan {
-+      networkmanager.packages = [ pkgs.networkmanager_strongswan ];
-+    });
- 
-     security.polkit.extraConfig = polkitConf;
- 
--    networking.networkmanager.packages =
--      mkIf cfg.enableStrongSwan [ pkgs.networkmanager_strongswan ];
--
-     services.dbus.packages =
-       optional cfg.enableStrongSwan pkgs.strongswanNM ++ cfg.packages;
- 
+ping @edermi @matthiasbeyer @telotortium for testing and review please.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64365
+base-commit: 2a9e034690a2f004f3223eb2d29116cad9a080e3
