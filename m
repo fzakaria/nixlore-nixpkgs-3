@@ -1,23 +1,23 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nscd: DynamicUser and other cleanups
-Date: Sat, 06 Jul 2019 16:57:02 +0000
-Message-ID: <64268.rc300836829@nixpkgs.nixlore.dev>
-In-Reply-To: <64268.rc300584445@nixpkgs.nixlore.dev>
-References: <64268@nixpkgs.nixlore.dev> <64268.rc300584445@nixpkgs.nixlore.dev>
+Subject: Re: Git package unnecessarily depends on GCC
+Date: Sat, 06 Jul 2019 17:08:12 +0000
+Message-ID: <64350.c508940742@nixpkgs.nixlore.dev>
+In-Reply-To: <64350@nixpkgs.nixlore.dev>
+References: <64350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268#discussion_r300836829
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64350#issuecomment-508940742
+X-GitHub-Login: demin-dmitriy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-> @@ -67,6 +55,9 @@ in
->          serviceConfig =
->            { ExecStart = "@${pkgs.glibc.bin}/sbin/nscd nscd";
->              Type = "forking";
-> +            User = "nscd";
-> +            DynamicUser = true;
+A-ha. I understand what's happening on master. I'm not sure why I see something different on eeb9e6c.
 
-Good point about removing `User`, thanks! I've retested with that change and indeed the selected username is still "nscd", as expected.
+That perl script is overwriting symlink to git with a copy of git. And it also incorrectly patches it so `strip` refuses to work on it:
+```
+strip:out/libexec/git-core/git-stash: file format not recognized
+```
+(this error is ignored and silenced to /dev/null, so you won't see it in build log)
+
+Anyway, I'll make a pull request.
