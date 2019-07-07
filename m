@@ -1,45 +1,45 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgit: add patch fixing remote DoS
-Date: Sun, 07 Jul 2019 15:58:51 +0000
-Message-ID: <64418.patch.dcfcb1988611@nixpkgs.nixlore.dev>
-In-Reply-To: <64418@nixpkgs.nixlore.dev>
-References: <64418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-confinement: Fix DynamicUser support
+Date: Sun, 07 Jul 2019 16:01:29 +0000
+Message-ID: <64405.c509011219@nixpkgs.nixlore.dev>
+In-Reply-To: <64405@nixpkgs.nixlore.dev>
+References: <64405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64418/commits/dcfcb19886117390cb79d6e1b7003637ca3afca7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64405#issuecomment-509011219
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-issue assigned MGASA-2019-0203 by mageia
-https://www.openwall.com/lists/oss-security/2019/05/19/3
----
- .../version-management/git-and-tools/cgit/default.nix  | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Thanks. I'll have a look by what this is caused later. Probably need to
+make more things read/write. Setting `systemd-analyze log-level debug` will
+print more detailed info about why the mount failed. If you're in the mood
+to investigate yourself.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/cgit/default.nix b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
-index b3941809fb4c..6b25ef8518c9 100644
---- a/pkgs/applications/version-management/git-and-tools/cgit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, openssl, zlib, asciidoc, libxml2, libxslt
-+{ stdenv, fetchurl, fetchpatch, openssl, zlib, asciidoc, libxml2, libxslt
- , docbook_xsl, pkgconfig, luajit
- , coreutils, gnused, groff, docutils
- , gzip, bzip2, xz
-@@ -22,6 +22,14 @@ stdenv.mkDerivation rec {
-     sha256 = "14hfwfkrci829a9316hnvkglnqqw1p03cw9k56p4fcb078wbwh4b";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "prevent-dos-limit-path-length.patch";
-+      url = "https://git.zx2c4.com/cgit/patch/?id=54c407a74a35d4ee9ffae94cc5bc9096c9f7f54a";
-+      sha256 = "1qlbpqsc293lmc9hzwf1j4jr5qlv8cm1r249v3yij5s4wki1595j";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkgconfig ] ++ [ python wrapPython ];
-   buildInputs = [
-     openssl zlib asciidoc libxml2 libxslt docbook_xsl luajit
+On Sun, Jul 7, 2019, 17:41 gazally <notifications@github.com> wrote:
+
+> I rebased #63863 <https://github.com/NixOS/nixpkgs/pull/63863> on this
+> and enabled confinement with mode = "chroot-only". I had to add
+> yggdrasil's config file to BindReadOnlyPaths, and then got this error:
+>
+> Jul 07 08:23:13 sockeye systemd[1]: Starting Yggdrasil Network Service...
+> Jul 07 08:23:13 sockeye systemd[8035]: yggdrasil.service: Failed to set up mount namespacing: No such file or directory
+> Jul 07 08:23:13 sockeye systemd[8035]: yggdrasil.service: Failed at step NAMESPACE spawning /nix/store/xwbhik24q3f909mhygk7cyr9grnbxmas-unit-script-yggdrasil-pre-start: No such file or directory
+> Jul 07 08:23:13 sockeye systemd[1]: yggdrasil.service: Control process exited, code=exited status=226
+> Jul 07 08:23:13 sockeye systemd[1]: yggdrasil.service: Failed with result 'exit-code'.
+> Jul 07 08:23:13 sockeye systemd[1]: Failed to start Yggdrasil Network Service.
+>
+> Here's the rebased branch
+> <https://github.com/gazally/nixpkgs/tree/yggdrasil-64405> and the only
+> configuration needed is service.yggdrasil.enable = true if you want to
+> try it out.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/64405?email_source=notifications&email_token=AAEZNI3JJEPJRVSQX3M7NSTP6IFD3A5CNFSM4H6UP55KYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGODZLN4GI#issuecomment-509009433>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AAEZNI3CZNM6ZEL2NYISG33P6IFD3ANCNFSM4H6UP55A>
+> .
+>
