@@ -1,40 +1,37 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@klandest.in>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mxisd: 1.4.4 -> 1.4.5
-Date: Sun, 07 Jul 2019 20:41:48 +0000
-Message-ID: <64424.patch.d25e6c0ca340@nixpkgs.nixlore.dev>
-In-Reply-To: <64424@nixpkgs.nixlore.dev>
-References: <64424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kvmgt service: use modprobe, force-load module
+Date: Sun, 07 Jul 2019 20:42:53 +0000
+Message-ID: <64425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64424/commits/d25e6c0ca3402ed748d02e90d1db7e0806b9c114
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64425
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mxisd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mxisd/default.nix b/pkgs/servers/mxisd/default.nix
-index 5d3a220d9b19..7166a57747d6 100644
---- a/pkgs/servers/mxisd/default.nix
-+++ b/pkgs/servers/mxisd/default.nix
-@@ -2,14 +2,14 @@
- 
- let
-   name = "mxisd-${version}";
--  version = "1.4.4";
--  rev = "92f10347d1c8495b7409360c927ccc0ce3586064";
-+  version = "1.4.5";
-+  rev = "a964b073bfa7552e94fe51f48e18830b1051b0b7";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "kamax-matrix";
-     repo = "mxisd";
--    sha256 = "06j4wh4vx5gziiifyaaijz2nlaa2yah8gzvf7ykfcm72m878rrkl";
-+    sha256 = "1h1lx531rjswh0m2zdsmfizrkkx9bh414v9m321hbbfzk3f98fkk";
-   };
- 
- 
+Force-load of kernel module was needed for my laptop for some reason. Also moved the kernel option to modprobe configuration - this is somewhat controversial, my reasoning is that options for modules should be there to avoid command line bloat and be a single source of truth.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @gnidorah
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64425
+base-commit: c4b2a3f92ad0e18f23fed5747bd0a0475b0fbd68
