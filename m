@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.myfitnesspal: init at 1.13.3
-Date: Sun, 07 Jul 2019 21:36:03 +0000
-Message-ID: <64422.r258644077@nixpkgs.nixlore.dev>
-In-Reply-To: <64422@nixpkgs.nixlore.dev>
-References: <64422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: use C compiler from Nix
+Date: Sun, 07 Jul 2019 22:40:20 +0000
+Message-ID: <64252.c509036373@nixpkgs.nixlore.dev>
+In-Reply-To: <64252@nixpkgs.nixlore.dev>
+References: <64252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64422#pullrequestreview-258644077
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64252#issuecomment-509036373
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kind of a nit pick, but i would just import lib instead of stdenv.
+@grahamcofborg build plan9port
