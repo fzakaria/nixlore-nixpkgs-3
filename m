@@ -1,43 +1,48 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] octoprint-plugins.touchui: init at 0.3.13
-Date: Sun, 07 Jul 2019 16:05:55 +0000
-Message-ID: <64419.patch.96b112910147@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] octoprint-plugins.psucontrol: init at 0.1.8
+Date: Sun, 07 Jul 2019 16:05:56 +0000
+Message-ID: <64419.patch.21d2f1942c4e@nixpkgs.nixlore.dev>
 In-Reply-To: <64419@nixpkgs.nixlore.dev>
 References: <64419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64419/commits/96b112910147edc7017a524d0e1a66557e89240c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64419/commits/21d2f1942c4e135570fd3ef56243d4eebc38b563
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/applications/misc/octoprint/plugins.nix | 24 ++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index 1aca5164f6c8..8ab2f9f90cf6 100644
+index 8ab2f9f90cf6..0ff40963529e 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -123,6 +123,25 @@ let
+@@ -142,6 +142,30 @@ let
        };
      };
  
-+    touchui = buildPlugin rec {
-+      pname = "TouchUI";
-+      version = "0.3.13";
++    psucontrol = buildPlugin rec {
++      pname = "PSUControl";
++      version = "0.1.8";
 +
 +      src = fetchFromGitHub {
-+        owner = "BillyBlaze";
++        owner = "kantlivelong";
 +        repo = "OctoPrint-${pname}";
 +        rev = version;
-+        sha256 = "0qk12ysabdzy6cna3l4f8v3qcnppppwxxsjx2i0xn1nd0cv6yzwh";
++        sha256 = "0aj38d7b7d5pzmzq841pip18cpg18wy2vrxq2nd13875597y54b8";
 +      };
 +
++      preConfigure = ''
++        # optional; RPi.GPIO is broken on vanilla kernels
++        sed /RPi.GPIO/d -i requirements.txt
++      '';
++
 +      meta = with stdenv.lib; {
-+        description = "Touch friendly interface for a small TFT module or phone for OctoPrint";
-+        homepage = "https://github.com/BillyBlaze/OctoPrint-TouchUI";
++        description = "OctoPrint plugin to control ATX/AUX power supply";
++        homepage = "https://github.com/kantlivelong/OctoPrint-PSUControl";
 +        license = licenses.agpl3;
 +        maintainers = with maintainers; [ gebner ];
 +      };
