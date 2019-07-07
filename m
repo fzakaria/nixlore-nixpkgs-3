@@ -1,23 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow NetworkManager and wireless together
-Date: Sun, 07 Jul 2019 12:56:22 +0000
-Message-ID: <64364.rc300865878@nixpkgs.nixlore.dev>
-In-Reply-To: <64364.patch.b4044a3f2a56@nixpkgs.nixlore.dev>
-References: <64364@nixpkgs.nixlore.dev> <64364.patch.b4044a3f2a56@nixpkgs.nixlore.dev>
+Subject: Re: nomad: "Nomad UI is not available in this binary."
+Date: Sun, 07 Jul 2019 13:07:59 +0000
+Message-ID: <64410.c508998477@nixpkgs.nixlore.dev>
+In-Reply-To: <64410@nixpkgs.nixlore.dev>
+References: <64410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64364#discussion_r300865878
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64410#issuecomment-508998477
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -173,13 +173,24 @@ in {
->          '';
->        };
->  
-> +      withSupplicant = mkOption {
-> +        internal = true;
+This is correct. We do not ship the Nomad UI because we would have to vendor all the javascript dependencies which amounts to a few-thousand extra packages in the package set just for Vault/Nomad which is really difficult to get working on nixpkgs and increases the source code size by quite a bit .  We have the same problem with Vault on which I gave up trying to get it to work. The PR for that is here: https://github.com/NixOS/nixpkgs/pull/49082  which might help you get it working for Nomad.    If you have ideas on how to get this into nixpkgs elegantly without it getting in the way, i'm happy to hear about it. Otherwise I think it might be more suitable to put nomad and vault UI in some outside package repository like  https://github.com/nix-community/NUR
 
-Not sure about the internal here.  Also we could use a more generic option like "ignoreWireless"/ "delegateWireless" without naming supplicant as there might be other options in the future.
+Consul UI works because the authors commit the resulting _compiled_ javascript to their github repository. This means we don't have to install all the npm packages ourselves.    I asked hashicorp if they were interested to do the same with nomad and vault, but they were not open to this idea. Hence we're shipping without UI.
