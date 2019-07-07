@@ -1,19 +1,27 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Sun, 07 Jul 2019 17:15:50 +0000
-Message-ID: <63863.c509016277@nixpkgs.nixlore.dev>
-In-Reply-To: <63863@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guardian-agent: init at 0.7.2-beta
+Date: Sun, 07 Jul 2019 18:32:07 +0000
+Message-ID: <63898.rc300879344@nixpkgs.nixlore.dev>
+In-Reply-To: <63898.rc300844446@nixpkgs.nixlore.dev>
+References: <63898@nixpkgs.nixlore.dev> <63898.rc300844446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#issuecomment-509016277
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63898#discussion_r300879344
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any chance for a NixOS test?
+> diff --git a/pkgs/tools/networking/guardian-agent/default.nix b/pkgs/tools/networking/guardian-agent/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sha256 = "05269y944hcabn6dqa66387rdhx81vcqcyjv6m1hdbz5ba8j7mqn";
+> +  };
+> +
+> +  goPackagePath = "github.com/StanfordSNR/guardian-agent";
+> +
+> +  goDeps = ./deps.nix;
+> +
+> +  nativeBuildInputs = [ openssh autossh x11_ssh_askpass ];
 
-I also think it's a good idea, so I'll find myself a Perl tutorial and see what I can do.
-
-Also, I've decided that it would be better to have `service.yggdrasil.config` be a Nix attribute set, and then use `builtins.toJSON` to convert it into a config file for yggdrasil, so I'll be making that change as well unless anyone objects.
+All of these are runtime dependecies, moved them to ```propagatedBuildInputs```, the ```wrapProgram``` doesn't work with a script, I'm not sure if there is an alternative?
