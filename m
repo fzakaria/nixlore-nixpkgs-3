@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] cgit: add patch fixing remote DoS
-Date: Sun, 07 Jul 2019 19:59:10 +0000
-Message-ID: <64423.closed.1562529550@nixpkgs.nixlore.dev>
-In-Reply-To: <64423@nixpkgs.nixlore.dev>
-References: <64423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leatherman: 1.6.0 -> 1.7.0
+Date: Sun, 07 Jul 2019 20:02:08 +0000
+Message-ID: <64059.merged.1562529728@nixpkgs.nixlore.dev>
+In-Reply-To: <64059@nixpkgs.nixlore.dev>
+References: <64059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64423
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64059
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c4b2a3f92ad0e18f23fed5747bd0a0475b0fbd68.
