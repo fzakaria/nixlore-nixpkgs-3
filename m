@@ -1,15 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit: add patch fixing remote DoS
-Date: Sun, 07 Jul 2019 19:01:51 +0000
-Message-ID: <64418.merged.1562526111@nixpkgs.nixlore.dev>
-In-Reply-To: <64418@nixpkgs.nixlore.dev>
-References: <64418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivial-builders: support '/' in writeTextDir
+Date: Sun, 07 Jul 2019 19:30:51 +0000
+Message-ID: <64421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64418
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64421
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49283ed80255101786e7e97c680382c5f52ffde0.
+Before one would get the following error
+
+    nix-repl> pkgs.writeTextDir "share/my-file" "foo"
+    error: invalid character '/' in name 'share/my-file'
+
+Fixes #50347
+
+CC @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64421
+base-commit: 1aaa9ba3d82890315ab7ed9a094dd4c6eb2cb7a1
