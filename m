@@ -1,45 +1,36 @@
-From: "simon-weber" <simon-weber@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: duplicity: newly-enabled tests all fail
-Date: Sun, 07 Jul 2019 14:25:33 +0000
-Message-ID: <64416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dunst: 1.4.0 -> 1.4.1
+Date: Sun, 07 Jul 2019 15:02:37 +0000
+Message-ID: <64417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64416
-X-GitHub-Login: simon-weber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64417
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update `dunst` to the latest release.
+- https://github.com/dunst-project/dunst/releases/tag/v1.4.1
 
-The tests enabled by @strager in https://github.com/NixOS/nixpkgs/pull/60956 all fail on my system:
-```
-Ran 418 tests in 11.799s
+###### Things done
 
-FAILED (failures=8, errors=409, skipped=4)
-```
-All of the errors seem to be variations of:
-```
-test_locked_excl_if_present (testing.functional.test_selection.TestLockedFoldersNoError)
-Test no error if excluded locked with --exclude-if-present ... rm: cannot remove 'testfiles/select2/1/1sub1/1sub1sub3': Permission denied
-```
-### Steps to reproduce
-
-`nix-build --check '<nixpkgs>' -A duplicity`
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.8.17-galliumos, GalliumOS, 2.1 (Xenon)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(simon): `"nixpkgs-19.09pre184803.d567c486ca5"`
- - nixpkgs: `/home/simon/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64416
+@GrahamcOfBorg build dunst
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64417
+base-commit: beff2f8d75ef2c65017fb25e251337c6bb2e950d
