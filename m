@@ -1,15 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nxengine-evo: init at 2.6.4
-Date: Sun, 07 Jul 2019 17:53:01 +0000
-Message-ID: <64408.c509018558@nixpkgs.nixlore.dev>
-In-Reply-To: <64408@nixpkgs.nixlore.dev>
-References: <64408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dunst: 1.4.0 -> 1.4.1
+Date: Sun, 07 Jul 2019 17:55:11 +0000
+Message-ID: <64417.r258636707@nixpkgs.nixlore.dev>
+In-Reply-To: <64417@nixpkgs.nixlore.dev>
+References: <64417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64408#issuecomment-509018558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64417#pullrequestreview-258636707
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scubed2 I think it would be nice to have this working out of box. So a kind of script/wrapper to do that, plus moving the package to unfree if required.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
