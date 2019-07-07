@@ -1,27 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
-Date: Sun, 07 Jul 2019 08:27:52 +0000
-Message-ID: <58464.rc300855565@nixpkgs.nixlore.dev>
-In-Reply-To: <58464.patch.1b3f6f5facc5@nixpkgs.nixlore.dev>
-References: <58464@nixpkgs.nixlore.dev> <58464.patch.1b3f6f5facc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
+Date: Sun, 07 Jul 2019 09:58:47 +0000
+Message-ID: <58121.rc300858934@nixpkgs.nixlore.dev>
+In-Reply-To: <58121.rc278112892@nixpkgs.nixlore.dev>
+References: <58121@nixpkgs.nixlore.dev> <58121.rc278112892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#discussion_r300855565
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#discussion_r300858934
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
-> @@ -0,0 +1,167 @@
+> diff --git a/nixos/modules/system/boot/loader/refind/refind.nix b/nixos/modules/system/boot/loader/refind/refind.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +          chmod 600 /root/.ssh/authorized_keys
-> +        '';
-> +        serviceConfig = {
-> +          Type = "oneshot";
-> +          RemainAfterExit = true;
-> +        };
-> +        unitConfig = {
-> +          ConditionFileExists = "!/root/.ssh/authorized_keys";
+> +      default = null;
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = (config.boot.kernelPackages.kernel.features or { efiBootStub = true; }) ? efiBootStub;
 
-Doesn't this mean, we fetch public keys only once, and can never update them by updating the cloud-init metadata?
+done.
+as discussed with @Infinisil on IRC: also added a commit to correct the assertion in `systemd-boot`
