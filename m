@@ -1,27 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guardian-agent: init at 0.7.2-beta
-Date: Sun, 07 Jul 2019 18:46:46 +0000
-Message-ID: <63898.rc300879946@nixpkgs.nixlore.dev>
-In-Reply-To: <63898.rc300844446@nixpkgs.nixlore.dev>
-References: <63898@nixpkgs.nixlore.dev> <63898.rc300844446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: 1.0.1 -> 1.1
+Date: Sun, 07 Jul 2019 19:59:40 +0000
+Message-ID: <64022.merged.1562529580@nixpkgs.nixlore.dev>
+In-Reply-To: <64022@nixpkgs.nixlore.dev>
+References: <64022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63898#discussion_r300879946
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64022
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/guardian-agent/default.nix b/pkgs/tools/networking/guardian-agent/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    sha256 = "05269y944hcabn6dqa66387rdhx81vcqcyjv6m1hdbz5ba8j7mqn";
-> +  };
-> +
-> +  goPackagePath = "github.com/StanfordSNR/guardian-agent";
-> +
-> +  goDeps = ./deps.nix;
-> +
-> +  nativeBuildInputs = [ openssh autossh x11_ssh_askpass ];
-
-I ended up patching the script to pull ``autossh``.
+Merged into master as 07dcb034697da7bd71c418c1d7eb1bbe4d207941.
