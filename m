@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundtouch: 2.0.0 -> 2.1.2
-Date: Sun, 07 Jul 2019 17:58:21 +0000
-Message-ID: <64409.rc300878139@nixpkgs.nixlore.dev>
-In-Reply-To: <64409.patch.1fb1d818608e@nixpkgs.nixlore.dev>
-References: <64409@nixpkgs.nixlore.dev> <64409.patch.1fb1d818608e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: init at 0.3.0
+Date: Sun, 07 Jul 2019 18:00:36 +0000
+Message-ID: <64245.c509019024@nixpkgs.nixlore.dev>
+In-Reply-To: <64245@nixpkgs.nixlore.dev>
+References: <64245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64409#discussion_r300878139
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64245#issuecomment-509019024
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/soundtouch/default.nix b/pkgs/development/libraries/soundtouch/default.nix
-> @@ -1,22 +1,24 @@
-> [...]
-> +    sha256 = "174wgm3s0inmbnkrlnspxjwm2014qhjhkbdqa5r8rbfi0nzqxzsz";
->    };
->  
->    buildInputs = [ autoconf automake libtool ];
->  
->    preConfigure = "./bootstrap";
->  
->    meta = {
-
-```suggestion
-  meta = with lib; {
-```
-
-drop `stdenv.lib.*` below
+@xrelkd  I think there is probably an issue with macos build still. I've borrowed my mac to the girlfriend who has her on repair (keyboard :/) but I tried to build this quickly on that machine and ran into some issues with linking C libs. I will have that machine back soon enough so I think it makes sense to wait with merge for now after I make sure it works on darwin as well.
