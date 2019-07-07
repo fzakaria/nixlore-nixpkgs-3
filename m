@@ -1,27 +1,25 @@
-From: "magenbluten" <magenbluten@users.noreply.github.com>
+From: "scubed2" <scubed2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: init at 4.1.4
-Date: Sun, 07 Jul 2019 17:37:47 +0000
-Message-ID: <64166.rc300877368@nixpkgs.nixlore.dev>
-In-Reply-To: <64166.rc300832918@nixpkgs.nixlore.dev>
-References: <64166@nixpkgs.nixlore.dev> <64166.rc300832918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxengine-evo: init at 2.6.4
+Date: Sun, 07 Jul 2019 17:40:29 +0000
+Message-ID: <64408.c509017761@nixpkgs.nixlore.dev>
+In-Reply-To: <64408@nixpkgs.nixlore.dev>
+References: <64408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64166#discussion_r300877368
-X-GitHub-Login: magenbluten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64408#issuecomment-509017761
+X-GitHub-Login: scubed2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +, redisSupport ? true, redis, hiredis
-> +, rustSupport ? true, rustc, cargo
-> +}:
-> +
-> +let
-> +
-> +  libmagic = file;
-> +  hyperscanSupport = stdenv.system == "x86_64-linux" || stdenv.system == "i686-linux";
+> Fails for me after installation with:
 
-because hyperscan is x86 only.
+Yes.  This is intentional as written.  I looked around to see what other tools do.  I found archlinux does this:
+https://aur.archlinux.org/cgit/aur.git/tree/nxengine.sh?h=nxengine
+So, there's a wrapper script.  It downloads the freeware game, then sets up a directory, and cd's into there.  That way, it will be able to find all of its files, and will be sanely laid out.
+I'm also not sure how mixing in the freeware would work legally.
+So, I took the more conservative approach.
+
+I can set it up with a script like that one, if so desired.  Then, it would start the game right away, which is convenient.
+
+Please tell me your preference.
