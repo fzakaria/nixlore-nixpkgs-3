@@ -1,15 +1,15 @@
-From: "justinwoo" <justinwoo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add polybarFull to all-packages
-Date: Sun, 07 Jul 2019 11:00:45 +0000
-Message-ID: <63193.c508990384@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2019 11:01:39 +0000
+Message-ID: <63193.merged.1562497299@nixpkgs.nixlore.dev>
 In-Reply-To: <63193@nixpkgs.nixlore.dev>
 References: <63193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63193#issuecomment-508990384
-X-GitHub-Login: justinwoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63193
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this ran fine.
+Merged into master as 37ee47181d462170c00f316a01cc3d76866c1c68.
