@@ -1,53 +1,34 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivial-builders: support '/' in writeTextDir
-Date: Sun, 07 Jul 2019 19:30:52 +0000
-Message-ID: <64421.patch.6900a327ad5b@nixpkgs.nixlore.dev>
-In-Reply-To: <64421@nixpkgs.nixlore.dev>
-References: <64421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.myfitnesspal: init at 1.13.3
+Date: Sun, 07 Jul 2019 19:31:08 +0000
+Message-ID: <64422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64421/commits/6900a327ad5be1b8ceed10c515f6dd26d816c7ca
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64422
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before one would get the following error
+###### Motivation for this change
+This is a python library for downloading data from the MyFitnessPal API, which is useful for users who want to chart/graph/visualize their data with other tools, such as seaborn or matplotlib.
 
-    nix-repl> pkgs.writeTextDir "share/my-file" "foo"
-    error: invalid character '/' in name 'share/my-file'
+###### Things done
 
-Fixes #50347
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/trivial-builders.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 5706a98f6008..0bfe14a85393 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -94,17 +94,21 @@ rec {
- 
-   /*
-    * Writes a text file to nix store in a specific directory with no
--   * optional parameters available. Name passed is the destination.
-+   * optional parameters available.
-    *
-    * Example:
--   * # Writes contents of file to /nix/store/<store path>/<name>
-+   * # Writes contents of file to /nix/store/<store path>/share/my-file
-    * writeTextDir "share/my-file"
-    *   ''
-    *   Contents of File
-    *   '';
-    *
-   */
--  writeTextDir = name: text: writeTextFile {inherit name text; destination = "/${name}";};
-+  writeTextDir = path: text: writeTextFile {
-+    inherit text;
-+    name = builtins.baseNameOf path;
-+    destination = "/${path}";
-+  };
- 
-   /*
-    * Writes a text file to /nix/store/<store path> and marks the file as
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64422
+base-commit: 7441d6d27407d0fb4bc6b2c0d8cf529da15cfc8f
