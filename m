@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.myfitnesspal: init at 1.13.3
-Date: Sun, 07 Jul 2019 19:32:30 +0000
-Message-ID: <64422.c509024835@nixpkgs.nixlore.dev>
-In-Reply-To: <64422@nixpkgs.nixlore.dev>
-References: <64422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jackett: add package option
+Date: Sun, 07 Jul 2019 19:33:12 +0000
+Message-ID: <64413.merged.1562527992@nixpkgs.nixlore.dev>
+In-Reply-To: <64413@nixpkgs.nixlore.dev>
+References: <64413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64422#issuecomment-509024835
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64413
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.myfitnesspal python2Packages.measurement python3Packages.myfitnesspal python3Packages.measurement
+Merged into master as 89bc406be58dac1d27d17377baa48ade07ec270e.
