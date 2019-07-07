@@ -1,15 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.hex: 0.17.1 -> 0.20.1
-Date: Wed, 03 Jul 2019 11:24:39 +0000
-Message-ID: <58343.merged.1562153079@nixpkgs.nixlore.dev>
-In-Reply-To: <58343@nixpkgs.nixlore.dev>
-References: <58343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
+Date: Sun, 07 Jul 2019 04:45:02 +0000
+Message-ID: <58464.c508971073@nixpkgs.nixlore.dev>
+In-Reply-To: <58464@nixpkgs.nixlore.dev>
+References: <58464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58343
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#issuecomment-508971073
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05c9a3c79817ec46ad27c12a71bafd7cdac5e557.
+A few notes from trying this out.
+- a switch fails because `/dev/sda` doesn't exist, root appears to be `/dev/vda` instead
+- `digitalocean-entropy-seed` service seems to fail due to munpack `tempdesc.txt: File exists`
+
+Besides these minor issues it seems to be working pretty well though!
