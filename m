@@ -1,25 +1,36 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd-confinement: Fix DynamicUser support
-Date: Sun, 07 Jul 2019 15:41:40 +0000
-Message-ID: <64405.c509009433@nixpkgs.nixlore.dev>
-In-Reply-To: <64405@nixpkgs.nixlore.dev>
-References: <64405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgit: add patch fixing remote DoS
+Date: Sun, 07 Jul 2019 15:58:50 +0000
+Message-ID: <64418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64405#issuecomment-509009433
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64418
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased #63863 on this and enabled `confinement` with `mode = "chroot-only"`. I had to add yggdrasil's config file to `BindReadOnlyPaths`, and then got this error:
+###### Motivation for this change
+Issue assigned MGASA-2019-0203 by Mageia.
 
-```
-Jul 07 08:23:13 sockeye systemd[1]: Starting Yggdrasil Network Service...
-Jul 07 08:23:13 sockeye systemd[8035]: yggdrasil.service: Failed to set up mount namespacing: No such file or directory
-Jul 07 08:23:13 sockeye systemd[8035]: yggdrasil.service: Failed at step NAMESPACE spawning /nix/store/xwbhik24q3f909mhygk7cyr9grnbxmas-unit-script-yggdrasil-pre-start: No such file or directory
-Jul 07 08:23:13 sockeye systemd[1]: yggdrasil.service: Control process exited, code=exited status=226
-Jul 07 08:23:13 sockeye systemd[1]: yggdrasil.service: Failed with result 'exit-code'.
-Jul 07 08:23:13 sockeye systemd[1]: Failed to start Yggdrasil Network Service.
-```
-Here's [the rebased branch](https://github.com/gazally/nixpkgs/tree/yggdrasil-64405) and the only configuration needed is `service.yggdrasil.enable = true` if you want to try it out.
+https://www.openwall.com/lists/oss-security/2019/05/19/3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64418
+base-commit: beff2f8d75ef2c65017fb25e251337c6bb2e950d
