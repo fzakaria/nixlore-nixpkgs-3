@@ -1,31 +1,48 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] octoprint: remove sarge override
-Date: Sun, 07 Jul 2019 16:05:54 +0000
-Message-ID: <64419.patch.6c52a62472db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] octoprint-plugins.touchui: init at 0.3.13
+Date: Sun, 07 Jul 2019 16:05:55 +0000
+Message-ID: <64419.patch.96b112910147@nixpkgs.nixlore.dev>
 In-Reply-To: <64419@nixpkgs.nixlore.dev>
 References: <64419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64419/commits/6c52a62472db5d59ce60785e49641f0f487a4203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64419/commits/96b112910147edc7017a524d0e1a66557e89240c
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream wants 0.1.5post0
 ---
- pkgs/applications/misc/octoprint/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index 1eb1a1b93fb6..c0bacc2c50d2 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -15,7 +15,6 @@ let
-     packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([
-       (mkOverride "flask"       "0.10.1" "0wrkavjdjndknhp8ya8j850jq7a1cli4g5a93mg8nh1xz2gq50sc")
-       (mkOverride "flask_login" "0.2.11" "1rg3rsjs1gwi2pw6vr9jmhaqm9b3vc9c4hfcsvp4y8agbh7g3mc3")
--      (mkOverride "sarge"       "0.1.4"  "08s8896973bz1gg0pkr592w6g4p6v47bkfvws5i91p9xf8b35yar")
-       (mkOverride "tornado"     "4.5.3"  "02jzd23l4r6fswmwxaica9ldlyc2p6q8dk6dyff7j58fmdzf853d")
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index 1aca5164f6c8..8ab2f9f90cf6 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -123,6 +123,25 @@ let
+       };
+     };
  
-       # Octoprint holds back jinja2 to 2.8.1 due to breaking changes.
++    touchui = buildPlugin rec {
++      pname = "TouchUI";
++      version = "0.3.13";
++
++      src = fetchFromGitHub {
++        owner = "BillyBlaze";
++        repo = "OctoPrint-${pname}";
++        rev = version;
++        sha256 = "0qk12ysabdzy6cna3l4f8v3qcnppppwxxsjx2i0xn1nd0cv6yzwh";
++      };
++
++      meta = with stdenv.lib; {
++        description = "Touch friendly interface for a small TFT module or phone for OctoPrint";
++        homepage = "https://github.com/BillyBlaze/OctoPrint-TouchUI";
++        license = licenses.agpl3;
++        maintainers = with maintainers; [ gebner ];
++      };
++    };
++
+   };
+ 
+ in self
