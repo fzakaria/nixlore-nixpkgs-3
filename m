@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php73: 7.3.6 -> 7.3.7, 7.2.19 -> 7.2.20 [19.03 backport]
-Date: Sun, 07 Jul 2019 19:40:30 +0000
-Message-ID: <64389.merged.1562528430@nixpkgs.nixlore.dev>
-In-Reply-To: <64389@nixpkgs.nixlore.dev>
-References: <64389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: add patch fixing remote DoS
+Date: Sun, 07 Jul 2019 19:46:19 +0000
+Message-ID: <64418.c509025638@nixpkgs.nixlore.dev>
+In-Reply-To: <64418@nixpkgs.nixlore.dev>
+References: <64418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64389
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64418#issuecomment-509025638
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 68fa7ff3e851959ff224ed03ee224e9addfa5dde.
+Cherry-picked to release-19.03: 9ec7625cee5365c741dee7b45a19aff5d5d56205
