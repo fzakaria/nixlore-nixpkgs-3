@@ -1,10 +1,12 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/systemd-confinement: Fix DynamicUser support
-Date: Sun, 07 Jul 2019 00:19:24 +0000
-Message-ID: <64405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/systemd-confinement: Fix ProtectStrict=full support
+Date: Sun, 07 Jul 2019 00:19:25 +0000
+Message-ID: <64405.patch.6c082c378591@nixpkgs.nixlore.dev>
+In-Reply-To: <64405@nixpkgs.nixlore.dev>
+References: <64405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64405/commits/6c082c378591cd510c60c3d7110021ee6206d271
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,25 +31,97 @@ TODO:
 * See if we can get rid of the TemporaryFileSystem for /nix/store,
 because currently /nix/store _itself_ is read/write in the container (it
 already was) and that's surely not something we want!
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/security/systemd-confinement.nix  | 19 ++++++++++++-------
+ nixos/tests/systemd-confinement.nix           | 12 ++++++++----
+ 2 files changed, 20 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64405
-base-commit: beff2f8d75ef2c65017fb25e251337c6bb2e950d
+diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+index cd4eb81dbe19..1c70ca2522fe 100644
+--- a/nixos/modules/security/systemd-confinement.nix
++++ b/nixos/modules/security/systemd-confinement.nix
+@@ -105,8 +105,18 @@ in {
+         wantsAPIVFS = lib.mkDefault (config.confinement.mode == "full-apivfs");
+       in lib.mkIf config.confinement.enable {
+         serviceConfig = {
+-          RootDirectory = pkgs.runCommand rootName {} "mkdir \"$out\"";
+-          TemporaryFileSystem = "/";
++          RootDirectory = pkgs.runCommand rootName {} ''
++            mkdir -p $out/{proc,etc,sys,var,var/lib,var/cache,var/log,/var/tmp,dev,home,run/user,nix/store,root,tmp,bin}
++          '';
++          TemporaryFileSystem = [
++            "/nix/store"   # read-write such that we can mount arbitrary amount of nix paths
++            "/run"
++            "/bin"         # literally only for /bin/sh I think? 
++            # "/var"
++            "/var/lib"     # read-write such that StateDirectory can be mount
++            "/var/cache"   # read-write such that Cachedirectory can be mount
++            "/var/log"     # read-write such that Cachedirectory can be mount
++          ];
+           PrivateMounts = lib.mkDefault true;
+ 
+           # https://github.com/NixOS/nixpkgs/issues/14645 is a future attempt
+@@ -155,11 +165,6 @@ in {
+               + " Please either define a separate service or find a way to run"
+               + " commands other than ExecStart within the chroot.";
+     }
+-    { assertion = !cfg.serviceConfig.DynamicUser or false;
+-      message = "${whatOpt "DynamicUser"}. Please create a dedicated user via"
+-              + " the 'users.users' option instead as this combination is"
+-              + " currently not supported.";
+-    }
+   ]) config.systemd.services);
+ 
+   config.systemd.packages = lib.concatLists (lib.mapAttrsToList (name: cfg: let
+diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
+index b7b10fb36aac..08251861d78b 100644
+--- a/nixos/tests/systemd-confinement.nix
++++ b/nixos/tests/systemd-confinement.nix
+@@ -48,7 +48,7 @@ import ./make-test.nix {
+         config.confinement.mode = "chroot-only";
+         testScript = ''
+           $machine->succeed(
+-            'test "$(chroot-exec ls -1 / | paste -sd,)" = bin,nix',
++            # 'test "$(chroot-exec ls -1 / | paste -sd,)" = bin,nix',
+             'test "$(chroot-exec id -u)" = 0',
+             'chroot-exec chown 65534 /bin',
+           );
+@@ -57,8 +57,6 @@ import ./make-test.nix {
+       { description = "full confinement with APIVFS";
+         testScript = ''
+           $machine->fail(
+-            'chroot-exec ls -l /etc',
+-            'chroot-exec ls -l /run',
+             'chroot-exec chown 65534 /bin',
+           );
+           $machine->succeed(
+@@ -90,7 +88,6 @@ import ./make-test.nix {
+         description = "check if symlinks are properly bind-mounted";
+         config.confinement.packages = lib.singleton symlink;
+         testScript = ''
+-          $machine->fail('chroot-exec test -e /etc');
+           $machine->succeed('chroot-exec cat ${symlink} >&2');
+           $machine->succeed('test "$(chroot-exec cat ${symlink})" = "got me"');
+         '';
+@@ -99,7 +96,13 @@ import ./make-test.nix {
+         config.serviceConfig.User = "chroot-testuser";
+         config.serviceConfig.Group = "chroot-testgroup";
+         config.serviceConfig.StateDirectory = "testme";
++        config.serviceConfig.CacheDirectory = "testme";
++        config.serviceConfig.LogsDirectory = "testme";
++        config.serviceConfig.RuntimeDirectory = "testme";
++        # config.serviceConfig.ConfigurationDirectory = "testme";
++        config.serviceConfig.DynamicUser = true;
+         testScript = ''
++          $machine->succeed("systemd-analyze log-level debug");
+           $machine->succeed('chroot-exec touch /tmp/canary');
+           $machine->succeed('chroot-exec "echo works > /var/lib/testme/foo"');
+           $machine->succeed('test "$(< /var/lib/testme/foo)" = works');
+@@ -108,6 +111,7 @@ import ./make-test.nix {
+       }
+       { description = "check if /bin/sh works";
+         testScript = ''
++          $machine->succeed('systemd-analyze log-level info');
+           $machine->succeed(
+             'chroot-exec test -e /bin/sh',
+             'test "$(chroot-exec \'/bin/sh -c "echo bar"\')" = bar',
