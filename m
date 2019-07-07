@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.python-jsonrpc-server: 0.1.2 -> 0.2.0
-Date: Sun, 07 Jul 2019 19:50:54 +0000
-Message-ID: <64149.merged.1562529054@nixpkgs.nixlore.dev>
-In-Reply-To: <64149@nixpkgs.nixlore.dev>
-References: <64149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotools: 2019-06-03 -> 2019-07-06
+Date: Sun, 07 Jul 2019 19:51:41 +0000
+Message-ID: <64335.r258640535@nixpkgs.nixlore.dev>
+In-Reply-To: <64335@nixpkgs.nixlore.dev>
+References: <64335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64149
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64335#pullrequestreview-258640535
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39ec7422cdcf411b54d7c066e3f1295ecd3af938.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
