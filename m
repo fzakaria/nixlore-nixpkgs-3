@@ -1,19 +1,25 @@
-From: "FeepingCreature" <FeepingCreature@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add missing KDE applications
-Date: Sat, 06 Jul 2019 19:34:17 +0000
-Message-ID: <62168.c508948914@nixpkgs.nixlore.dev>
-In-Reply-To: <62168@nixpkgs.nixlore.dev>
-References: <62168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.opium: init at 0.17.1
+Date: Sun, 07 Jul 2019 03:05:44 +0000
+Message-ID: <62455.rc300848154@nixpkgs.nixlore.dev>
+In-Reply-To: <62455.rc299401608@nixpkgs.nixlore.dev>
+References: <62455@nixpkgs.nixlore.dev> <62455.rc299401608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62168#issuecomment-508948914
-X-GitHub-Login: FeepingCreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62455#discussion_r300848154
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I miss Minesweeper.
+> diff --git a/pkgs/development/ocaml-modules/hmap/default.nix b/pkgs/development/ocaml-modules/hmap/default.nix
+> @@ -0,0 +1,37 @@
+> +{ lib
+> +, buildOcaml
+> +, fetchurl
+> +, topkg
+> +}:
+> +
+> +buildOcaml rec {
 
-edit: How would I add a package as an overlay?
-
-edit: [worked it out...](https://gist.github.com/FeepingCreature/62347870dd0837aaef06eeb1969926d8) not sure how to reference the nixpkgs' srcs.nix though.
+Is there a deprecation notice somewhere?
