@@ -1,34 +1,47 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.03] cgit: add patch fixing remote DoS
-Date: Sun, 07 Jul 2019 19:46:30 +0000
-Message-ID: <64423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgit: add patch fixing remote DoS
+Date: Sun, 07 Jul 2019 19:46:31 +0000
+Message-ID: <64423.patch.4f4bccd3c855@nixpkgs.nixlore.dev>
+In-Reply-To: <64423@nixpkgs.nixlore.dev>
+References: <64423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64423/commits/4f4bccd3c855394795f12a89b9a9f12e4a628e84
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #64418
+issue assigned MGASA-2019-0203 by mageia
+https://www.openwall.com/lists/oss-security/2019/05/19/3
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit dcfcb19886117390cb79d6e1b7003637ca3afca7)
 ---
+ .../version-management/git-and-tools/cgit/default.nix  | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64423
-base-commit: 9ec7625cee5365c741dee7b45a19aff5d5d56205
+diff --git a/pkgs/applications/version-management/git-and-tools/cgit/default.nix b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
+index 5bfd74344e8c..ee32b50a65e6 100644
+--- a/pkgs/applications/version-management/git-and-tools/cgit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl, zlib, asciidoc, libxml2, libxslt
++{ stdenv, fetchurl, fetchpatch, openssl, zlib, asciidoc, libxml2, libxslt
+ , docbook_xsl, pkgconfig, luajit
+ , groff, gzip, bzip2, xz
+ , python, wrapPython, pygments, markdown
+@@ -21,6 +21,14 @@ stdenv.mkDerivation rec {
+     sha256 = "14hfwfkrci829a9316hnvkglnqqw1p03cw9k56p4fcb078wbwh4b";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "prevent-dos-limit-path-length.patch";
++      url = "https://git.zx2c4.com/cgit/patch/?id=54c407a74a35d4ee9ffae94cc5bc9096c9f7f54a";
++      sha256 = "1qlbpqsc293lmc9hzwf1j4jr5qlv8cm1r249v3yij5s4wki1595j";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig ] ++ [ python wrapPython ];
+   buildInputs = [
+     openssl zlib asciidoc libxml2 libxslt docbook_xsl luajit
