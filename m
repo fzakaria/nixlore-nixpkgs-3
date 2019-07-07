@@ -1,32 +1,34 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: Strip with --strip-unneeded to reduce binary size.
-Date: Sun, 07 Jul 2019 23:18:25 +0000
-Message-ID: <64427.patch.0c27f2ea033d@nixpkgs.nixlore.dev>
-In-Reply-To: <64427@nixpkgs.nixlore.dev>
-References: <64427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r18.09] graphicsmagick: 1.3.31 -> 1.3.32 (security release)
+Date: Sun, 07 Jul 2019 23:24:01 +0000
+Message-ID: <64428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64427/commits/0c27f2ea033da678585749abff7090cae5212ac2
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64428
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Backport of #64380
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index ea0e01843404..c87df7eb4aad 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -308,6 +308,9 @@ let
-       targets = extraAttrs.buildTargets or [];
-       commands = map buildCommand targets;
-     in concatStringsSep "\n" commands;
-+
-+    # With --strip-unneeded the chrome binary becomes much smaller.
-+    stripDebugFlags = ["--strip-unneeded"];
-   };
- 
- # Remove some extraAttrs we supplied to the base attributes already.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64428
+base-commit: 9f9806d63d4cf428c1e08ea4a9f3862a90b1b580
