@@ -1,37 +1,62 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kvmgt service: use modprobe, force-load module
-Date: Sun, 07 Jul 2019 20:42:53 +0000
-Message-ID: <64425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kvmgt service: use modprobe, force-load module
+Date: Sun, 07 Jul 2019 20:42:54 +0000
+Message-ID: <64425.patch.cb21b56df603@nixpkgs.nixlore.dev>
+In-Reply-To: <64425@nixpkgs.nixlore.dev>
+References: <64425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64425/commits/cb21b56df603a72b24d723b7c8667d999782f796
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Force-load of kernel module was needed for my laptop for some reason. Also moved the kernel option to modprobe configuration - this is somewhat controversial, my reasoning is that options for modules should be there to avoid command line bloat and be a single source of truth.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/kvmgt.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-cc @gnidorah
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64425
-base-commit: c4b2a3f92ad0e18f23fed5747bd0a0475b0fbd68
+diff --git a/nixos/modules/virtualisation/kvmgt.nix b/nixos/modules/virtualisation/kvmgt.nix
+index bfcf51d09c45..289e26e17035 100644
+--- a/nixos/modules/virtualisation/kvmgt.nix
++++ b/nixos/modules/virtualisation/kvmgt.nix
+@@ -4,13 +4,16 @@ with lib;
+ 
+ let
+   cfg = config.virtualisation.kvmgt;
++
+   kernelPackages = config.boot.kernelPackages;
++
+   vgpuOptions = {
+     uuid = mkOption {
+       type = types.string;
+       description = "UUID of VGPU device. You can generate one with <package>libossp_uuid</package>.";
+     };
+   };
++
+ in {
+   options = {
+     virtualisation.kvmgt = {
+@@ -45,7 +48,13 @@ in {
+       assertion = versionAtLeast kernelPackages.kernel.version "4.16";
+       message = "KVMGT is not properly supported for kernels older than 4.16";
+     };
+-    boot.kernelParams = [ "i915.enable_gvt=1" ];
++
++    boot.kernelModules = [ "kvmgt" ];
++
++    boot.extraModprobeConfig = ''
++      options i915 enable_gvt=1
++    '';
++
+     systemd.paths = mapAttrs' (name: value:
+       nameValuePair "kvmgt-${name}" {
+         description = "KVMGT VGPU ${name} path";
+@@ -55,6 +64,7 @@ in {
+         };
+       }
+     ) cfg.vgpus;
++
+     systemd.services = mapAttrs' (name: value:
+       nameValuePair "kvmgt-${name}" {
+         description = "KVMGT VGPU ${name}";
