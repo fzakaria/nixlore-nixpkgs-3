@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] guardian-agent: init at 0.7.2-beta
-Date: Sun, 07 Jul 2019 18:38:26 +0000
-Message-ID: <63898.rc300879592@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2019 18:46:46 +0000
+Message-ID: <63898.rc300879946@nixpkgs.nixlore.dev>
 In-Reply-To: <63898.rc300844446@nixpkgs.nixlore.dev>
 References: <63898@nixpkgs.nixlore.dev> <63898.rc300844446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63898#discussion_r300879592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63898#discussion_r300879946
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ openssh autossh x11_ssh_askpass ];
 
-I thought about ``wrapProgram``ing the sga-guard-bin, however the script execs it with some specific parameters.
+I ended up patching the script to pull ``autossh``.
