@@ -1,56 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nomad: "Nomad UI is not available in this binary."
-Date: Sun, 07 Jul 2019 06:59:14 +0000
-Message-ID: <64410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-language-server: fix python2.7 build
+Date: Sun, 07 Jul 2019 07:33:03 +0000
+Message-ID: <64060.merged.1562484783@nixpkgs.nixlore.dev>
+In-Reply-To: <64060@nixpkgs.nixlore.dev>
+References: <64060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64410
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64060
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-nomad appears to be built without the UI.
-
-### Steps to reproduce
-
-On nixpkgs master:
-
-```
-nomad agent -dev
-nomad ui
-```
-
-and observe your browser opening a page showing:
-
-```
-Nomad UI is not available in this binary. To get Nomad UI do one of the following:
-
-Download an official release
-
-Run
-make release
-to create your own release binaries.
-
-Run
-make dev-ui
-to create a development binary with the UI.
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.57-hardened, NixOS, 19.09.git.a3a9b08 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `""`
- - nixpkgs: `/var/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/64410
+Merged into master as ec88794cd35e431823d2585622c8e0a8a234b052.
