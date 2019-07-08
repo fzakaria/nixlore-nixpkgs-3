@@ -1,33 +1,66 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpp-utilities: init at 4.17.1
-Date: Mon, 08 Jul 2019 17:32:47 +0000
-Message-ID: <64453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpp-utilities: init at 4.17.1
+Date: Mon, 08 Jul 2019 17:32:48 +0000
+Message-ID: <64453.patch.780b84189df1@nixpkgs.nixlore.dev>
+In-Reply-To: <64453@nixpkgs.nixlore.dev>
+References: <64453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64453/commits/780b84189df1e194609c43302bd111cdfff4e51e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Eventually, I'd like to package [qtutilities](https://github.com/Martchus/qtutilities) and [syncthingtray](https://github.com/Martchus/syncthingtray) as well.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` - Non
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/64453
-base-commit: 46d88d6896c16f1da9287f6a6b4e1c4143adaf66
+ .../libraries/cpp-utilities/default.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/cpp-utilities/default.nix
+
+diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+new file mode 100644
+index 000000000000..cd16dea56b18
+--- /dev/null
++++ b/pkgs/development/libraries/cpp-utilities/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, cmake, cppunit }:
++
++stdenv.mkDerivation rec {
++  pname = "cpp-utilities";
++  version = "4.17.1";
++
++  src = fetchFromGitHub {
++    owner = "Martchus";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "12088cwg3jbqipmbn4843w1cgxi1q6vwx47gy042rkfvbk6azhxl";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  checkInputs = [ cppunit ];
++  # Otherwise, tests fail since the resulting shared object libc++utilities.so is only available in PWD of the make files
++  checkFlagsArray = [ "LD_LIBRARY_PATH=$(PWD)" ];
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/Martchus/cpp-utilities";
++    description = "Common C++ classes and routines used by @Martchus' applications featuring argument parser, IO and conversion utilities";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ doronbehar ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3943d02499cf..8da5ac0a08fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10168,6 +10168,8 @@ in
+ 
+   cppdb = callPackage ../development/libraries/cppdb { };
+ 
++  cpp-utilities = callPackage ../development/libraries/cpp-utilities { };
++
+   cpp-hocon = callPackage ../development/libraries/cpp-hocon { };
+ 
+   cpp-ipfs-api = callPackage ../development/libraries/cpp-ipfs-api { };
