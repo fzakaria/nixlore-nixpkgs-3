@@ -1,15 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: MACOSX_DEPLOYMENT_TARGET 10.10 -> 10.12
-Date: Mon, 08 Jul 2019 20:19:37 +0000
-Message-ID: <64458.c509376179@nixpkgs.nixlore.dev>
-In-Reply-To: <64458@nixpkgs.nixlore.dev>
-References: <64458@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Mon, 08 Jul 2019 20:23:57 +0000
+Message-ID: <64457.c509377660@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64458#issuecomment-509376179
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-509377660
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging - this is needed for #64255
+@manveru is there a particular reason you are invoking `ruby configure`? I think that manually invoking `configure` is being depreciated in the source tree. The README.md metions only invoking `./build.sh --prefix=/path/to/install/dir` as the preferred way to do this. (Note: I'm testing your above version now).
