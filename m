@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opera: 60.0.3255.170 -> 62.0.3331.43
-Date: Mon, 08 Jul 2019 22:56:24 +0000
-Message-ID: <64439.rc301333436@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jul 2019 22:56:33 +0000
+Message-ID: <64439.rc301333478@nixpkgs.nixlore.dev>
 In-Reply-To: <64439.patch.87bc26169b19@nixpkgs.nixlore.dev>
 References: <64439@nixpkgs.nixlore.dev> <64439.patch.87bc26169b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64439#discussion_r301333436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64439#discussion_r301333478
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -92,11 +94,12 @@ let
 >  
 >  in stdenv.mkDerivation {
+>  
+> -  name = "opera-${version}";
+> +  inherit pname;
 
 ```suggestion
-in stdenv.mkDerivation rec {
 ```
