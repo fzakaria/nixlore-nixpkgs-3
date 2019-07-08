@@ -1,34 +1,66 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/run:Added boot.runOnTmpfs option
-Date: Mon, 08 Jul 2019 17:26:57 +0000
-Message-ID: <64452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/run:Added boot.runOnTmpfs option
+Date: Mon, 08 Jul 2019 17:26:58 +0000
+Message-ID: <64452.patch.cc88805b7ea9@nixpkgs.nixlore.dev>
+In-Reply-To: <64452@nixpkgs.nixlore.dev>
+References: <64452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64452/commits/cc88805b7ea97b5edb983febc3c582dde7bd54c4
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Because if ArchLinux can have `/run` on tmpfs,why can't we?
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/run.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 nixos/modules/system/boot/run.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64452
-base-commit: c3991a8c081b21c005e54165783f0b429c5d254f
+diff --git a/nixos/modules/system/boot/run.nix b/nixos/modules/system/boot/run.nix
+new file mode 100644
+index 000000000000..5bb4f00a7e3b
+--- /dev/null
++++ b/nixos/modules/system/boot/run.nix
+@@ -0,0 +1,41 @@
++{ config, lib, ... }:
++
++with lib;
++
++{
++
++  ###### interface
++
++  options = {
++
++    #TODO:investigate how not to break /run/current-system
++    # boot.cleanRunDir = mkOption {
++    #   type = types.bool;
++    #   default = false;
++    #   description = ''
++    #     Whether to delete all files in <filename>/run</filename> during boot.
++    #   '';
++    # };
++    boot.runOnTmpfs = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++         Whether to mount a tmpfs on <filename>/run</filename> during boot.
++      '';
++    };
++
++  };
++
++  ###### implementation
++
++  config = {
++
++    fileSystems."/run" = mkIf config.boot.runOnTmpfs {
++      fsType="tmpfs";
++    };
++
++    # systemd.tmpfiles.rules = optional config.boot.cleanRunDir "D! /run 1777 root root";
++
++  };
++
++}
