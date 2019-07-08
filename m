@@ -1,33 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: MACOSX_DEPLOYMENT_TARGET 10.10 -> 10.12
-Date: Mon, 08 Jul 2019 20:00:49 +0000
-Message-ID: <64458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: MACOSX_DEPLOYMENT_TARGET 10.10 -> 10.12
+Date: Mon, 08 Jul 2019 20:00:50 +0000
+Message-ID: <64458.patch.f1070eec27e8@nixpkgs.nixlore.dev>
+In-Reply-To: <64458@nixpkgs.nixlore.dev>
+References: <64458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64458/commits/f1070eec27e889566d441d90d54dc3619ce6c91e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/darwin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64458
-base-commit: aa46fdce807fa9251c996ac0ad719079810a206d
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index f7a40bb0d0e7..b6a488ed2f23 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -32,7 +32,7 @@ in rec {
+     export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
+     export NIX_IGNORE_LD_THROUGH_GCC=1
+     stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+-    export MACOSX_DEPLOYMENT_TARGET=10.10
++    export MACOSX_DEPLOYMENT_TARGET=10.12
+     export SDKROOT=
+     export CMAKE_OSX_ARCHITECTURES=x86_64
+     # Workaround for https://openradar.appspot.com/22671534 on 10.11.
