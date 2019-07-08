@@ -1,19 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Mon, 08 Jul 2019 14:25:22 +0000
-Message-ID: <64319.c509247319@nixpkgs.nixlore.dev>
-In-Reply-To: <64319@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi: 1.5.3 -> 1.5.4
+Date: Mon, 08 Jul 2019 14:32:19 +0000
+Message-ID: <64447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-509247319
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64447
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think cling doesn't need llvm or clang binaries to operate, so we could strip those away.
+###### Motivation for this change
+Update `rofi` to the latest release.
+- https://github.com/davatorium/rofi/releases/tag/1.5.4
 
-When we build out clang and llvm in separate derivations, first build `llvm`, then use that to build `clang`. We should be able to do the same thing with the patched versions of llvm and clang that cling requires.
+###### Things done
 
-@Axel-Naumann, if you know, could you please tell us, is it possible to build `cling` out-of-tree against already installed copy of llvm and clang?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64447
+base-commit: 269cd3f52f2160fd63c4c2c0ef6513de9351446f
