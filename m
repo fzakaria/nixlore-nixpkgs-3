@@ -1,25 +1,35 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AMD Ryzen 3000 RDRAND Workaround
-Date: Mon, 08 Jul 2019 13:04:26 +0000
-Message-ID: <64443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.1.38 -> 0.1.39
+Date: Mon, 08 Jul 2019 13:23:06 +0000
+Message-ID: <64444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64443
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64444
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Early adopters of the new Ryzens CPUs might find themselves in front of an unbootable system, even though the workaround is already upstream (https://github.com/systemd/systemd/pull/12536/commits/1c53d4a070edbec8ad2d384ba0014d0eb6bae077)
+###### Motivation for this change
+Update `eksctl` to the latest release.
+- https://github.com/weaveworks/eksctl/releases/tag/0.1.39
 
-Does not (yet) affect me, but it seems to be affecting every Ryzen-Linux-review.
+###### Things done
 
-see: 
-https://www.phoronix.com/scan.php?page=article&item=ryzen-3700x-3900x-linux&num=2
-(german) https://www.heise.de/newsticker/meldung/Ryzen-3000-Bekannter-Fehler-bringt-viele-Linux-Distributionen-zu-Fall-4465220.html
-
-I'd make a PR, if i'd knew the caveats of nixos' systemd fork.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64443
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64444
+base-commit: 9cc8f8839ec891776694a3946263beb76c20521f
