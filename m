@@ -1,58 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.flask-caching: 1.4.0 -> 1.7.2
-Date: Mon, 08 Jul 2019 06:01:42 +0000
-Message-ID: <64435.patch.d36d7f1ab2e3@nixpkgs.nixlore.dev>
-In-Reply-To: <64435@nixpkgs.nixlore.dev>
-References: <64435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpstan: 0.11.8 -> 0.11.12
+Date: Mon, 08 Jul 2019 06:08:28 +0000
+Message-ID: <64436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64435/commits/d36d7f1ab2e3ed411a3344a119b8ce97108694b8
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64436
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-caching/default.nix     | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.9
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.10
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.11
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.12
 
-diff --git a/pkgs/development/python-modules/flask-caching/default.nix b/pkgs/development/python-modules/flask-caching/default.nix
-index 84f549231ce6..bd528af6bfab 100644
---- a/pkgs/development/python-modules/flask-caching/default.nix
-+++ b/pkgs/development/python-modules/flask-caching/default.nix
-@@ -1,28 +1,26 @@
--{ lib, buildPythonPackage, fetchPypi, flask, pytest, pytestcov }:
-+{ lib, buildPythonPackage, fetchPypi, flask, pytest, pytestcov, pytest-xprocess }:
- 
- buildPythonPackage rec {
-   pname = "Flask-Caching";
--  version = "1.4.0";
-+  version = "1.7.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e34f24631ba240e09fe6241e1bf652863e0cff06a1a94598e23be526bc2e4985";
-+    sha256 = "17jnnmnpdflv120yhsfbnpick06iias6f2hcxmf1mi1nr35kdqjj";
-   };
- 
-   propagatedBuildInputs = [ flask ];
- 
--  checkInputs = [ pytest pytestcov ];
-+  checkInputs = [ pytest pytestcov pytest-xprocess ];
- 
-+  # backend_cache relies on pytest-cache, which is a stale package from 2013
-   checkPhase = ''
--    py.test
-+    pytest -k 'not backend_cache'
-   '';
- 
--  # https://github.com/sh4nks/flask-caching/pull/74
--  doCheck = false;
--
-   meta = with lib; {
-     description = "Adds caching support to your Flask application";
--    homepage = https://github.com/sh4nks/flask-caching;
-+    homepage = "https://github.com/sh4nks/flask-caching";
-     license = licenses.bsd3;
-   };
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64436
+base-commit: a7d2016f0eeb8d9afaa7fc22ab0ae8f526ab27b8
