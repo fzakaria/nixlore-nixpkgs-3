@@ -1,33 +1,32 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipxe: fix build by not generating 64bit efi on 32bit systems
-Date: Mon, 08 Jul 2019 06:50:51 +0000
-Message-ID: <64437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipxe: fix build by not generating 64bit efi on 32bit systems
+Date: Mon, 08 Jul 2019 06:50:52 +0000
+Message-ID: <64437.patch.c0b2c6973636@nixpkgs.nixlore.dev>
+In-Reply-To: <64437@nixpkgs.nixlore.dev>
+References: <64437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64437/commits/c0b2c6973636e3e763642d6b23e0c708fd18f548
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ipxe/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64437
-base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
+diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
+index 99b7ea10bd35..a9cddcc5ff81 100644
+--- a/pkgs/tools/misc/ipxe/default.nix
++++ b/pkgs/tools/misc/ipxe/default.nix
+@@ -5,8 +5,7 @@
+ let
+   date = "20190318";
+   rev = "ebf2eaf515e46abd43bc798e7e4ba77bfe529218";
+-  targets = [
+-    "bin-x86_64-efi/ipxe.efi"
++  targets = (lib.optional stdenv.isx86_64 "bin-x86_64-efi/ipxe.efi") ++ [
+     "bin/ipxe.dsk"
+     "bin/ipxe.usb"
+     "bin/ipxe.iso"
