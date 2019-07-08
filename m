@@ -1,17 +1,26 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathoid: init at 0.7.2
-Date: Mon, 08 Jul 2019 10:21:09 +0000
-Message-ID: <64311.c509169156@nixpkgs.nixlore.dev>
-In-Reply-To: <64311@nixpkgs.nixlore.dev>
-References: <64311@nixpkgs.nixlore.dev>
+Subject: python2.7-suds-jurko-0.6 broken by recent update of pluggy
+Date: Mon, 08 Jul 2019 10:34:51 +0000
+Message-ID: <64440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64311#issuecomment-509169156
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64440
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would require me to know which (transitive) dependencies are the mathoid ones. I'm not sure there's any way for me to know that?
+`python27Packages.suds-jurko` fails its test suite in current versions of `master` and therefore no longer compiles. According to `git bisect`, the commit that broke the build is aad6f1ca903a82be5b0a5f0d267b3abd801834ef from @marsam:
 
-FWIW this seems to be what's happened historically when people have added new node packages.
+~~~
+commit aad6f1ca903a82be5b0a5f0d267b3abd801834ef
+Author: Mario Rodas <marsam@users.noreply.github.com>
+Date:   Fri May 24 20:00:00 2019 -0500
+
+    pythonPackages.pluggy: 0.8.1 -> 0.11.0
+~~~
+
+`python2.7-suds-jurko-0.6` is a dependency of `python2.7-pytest-3.10.1`, so this build failure breaks quite a few packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64440
