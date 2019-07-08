@@ -1,21 +1,17 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Valve Index not detected
-Date: Mon, 08 Jul 2019 16:35:06 +0000
-Message-ID: <64352.c509299247@nixpkgs.nixlore.dev>
-In-Reply-To: <64352@nixpkgs.nixlore.dev>
-References: <64352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: #64340 building python wheels in non-standard store
+Date: Mon, 08 Jul 2019 16:36:21 +0000
+Message-ID: <64351.r259023424@nixpkgs.nixlore.dev>
+In-Reply-To: <64351@nixpkgs.nixlore.dev>
+References: <64351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64352#issuecomment-509299247
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64351#pullrequestreview-259023424
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak 
+Approved.
 
-My valve index is currently working with steam. Here is my gaming-specific configuration: https://github.com/danielfullmer/nixos-config/blob/master/profiles/gaming.nix
-
-Have you set `hardware.steam-hardware.enable = true` ?
-
-And by "working" I mean steamvr home runs.  Still, it feels like it has quite a few frames of latency--much more than on windows.
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
