@@ -1,17 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: init at 10.8.0
-Date: Mon, 08 Jul 2019 13:03:50 +0000
-Message-ID: <64109.r258877958@nixpkgs.nixlore.dev>
-In-Reply-To: <64109@nixpkgs.nixlore.dev>
-References: <64109@nixpkgs.nixlore.dev>
+Subject: AMD Ryzen 3000 RDRAND Workaround
+Date: Mon, 08 Jul 2019 13:04:26 +0000
+Message-ID: <64443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64109#pullrequestreview-258877958
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64443
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Issue description
+Early adopters of the new Ryzens CPUs might find themselves in front of an unbootable system, even though the workaround is already upstream (https://github.com/systemd/systemd/pull/12536/commits/1c53d4a070edbec8ad2d384ba0014d0eb6bae077)
 
-Left some suggestions and comments with how the expression could be more idiomatic
+Does not (yet) affect me, but it seems to be affecting every Ryzen-Linux-review.
+
+see: 
+https://www.phoronix.com/scan.php?page=article&item=ryzen-3700x-3900x-linux&num=2
+(german) https://www.heise.de/newsticker/meldung/Ryzen-3000-Bekannter-Fehler-bringt-viele-Linux-Distributionen-zu-Fall-4465220.html
+
+I'd make a PR, if i'd knew the caveats of nixos' systemd fork.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64443
