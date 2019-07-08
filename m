@@ -1,31 +1,28 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kallisto: 0.43.1 -> 0.46.0
-Date: Mon, 08 Jul 2019 23:34:55 +0000
-Message-ID: <64289.rc301342301@nixpkgs.nixlore.dev>
-In-Reply-To: <64289.patch.2aa9b655f487@nixpkgs.nixlore.dev>
-References: <64289@nixpkgs.nixlore.dev> <64289.patch.2aa9b655f487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpv: fix drm and vulkan support
+Date: Mon, 08 Jul 2019 23:38:46 +0000
+Message-ID: <64442.rc301343092@nixpkgs.nixlore.dev>
+In-Reply-To: <64442.patch.0023984140e6@nixpkgs.nixlore.dev>
+References: <64442@nixpkgs.nixlore.dev> <64442.patch.0023984140e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64289#discussion_r301342301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64442#discussion_r301343092
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/kallisto/default.nix b/pkgs/applications/science/biology/kallisto/default.nix
-> @@ -1,25 +1,27 @@
+> diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
->  
-> -  nativeBuildInputs = [ cmake ];
-> -  
-> +  nativeBuildInputs = [ autoconf cmake ];
+> +}:
 > +
->    buildInputs = [ hdf5 zlib ];
->  
-> +  enableParallelBuild = false;
+> +stdenv.mkDerivation rec {
+> +  pname = "libplacebo";
+> +  version = "1.18.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "haasn";
 
-```suggestion
-  # Parallel build fails in some cases
-  # See: https://github.com/pachterlab/kallisto/issues/160
-  enableParallelBuild = false;
-```
+This is a mirror.
+Probably should use https://code.videolan.org/videolan/libplacebo
