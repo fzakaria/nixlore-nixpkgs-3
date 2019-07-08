@@ -1,51 +1,35 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Amar1729" <Amar1729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Coreutils build fails with ZFS filesystem
-Date: Mon, 08 Jul 2019 20:39:51 +0000
-Message-ID: <64459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cdrtools: fix for darwin
+Date: Mon, 08 Jul 2019 20:43:27 +0000
+Message-ID: <64460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64459
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64460
+X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Coreutils build fails when building in a ZFS filesystem (at least I highly suspect that to be the cause), due to a test failure:
-```
-FAIL: tests/du/basic
-====================
+###### Motivation for this change
 
---- exp 2019-07-08 20:30:19.141329213 +0000
-+++ out 2019-07-08 20:30:19.124329113 +0000
-@@ -1,7 +1,7 @@
- 1      d/sub/2
- 2      d/sub
--9      d/1
--12     d
-+1      d/1
-+4      d
- ===
- 2      d/sub
- 10     d
-FAIL tests/du/basic.sh (exit status: 1
-```
+Updated `cdrtools` to compile on darwin. Some recent change to macOS frameworks in nix must have fixed this since I used to not be able to build this at all ( closes #60357 )
 
+###### Things done
 
-### Steps to reproduce
-Try to build coreutils such that the build directory is in ZFS.
-
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.57, NixOS, 19.09.git.d543e4f (Loris)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - nixpkgs: `/etc/nixos/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64459
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64460
+base-commit: 336bfbd40d6cac56c248fecd8b2bf0014f1d48ac
