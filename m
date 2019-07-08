@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php73: 7.3.6 -> 7.3.7, 7.2.19 -> 7.2.20 [19.03 backport]
-Date: Mon, 08 Jul 2019 00:15:18 +0000
-Message-ID: <64389.c509042072@nixpkgs.nixlore.dev>
-In-Reply-To: <64389@nixpkgs.nixlore.dev>
-References: <64389@nixpkgs.nixlore.dev>
+Subject: Re: duplicity: newly-enabled tests all fail
+Date: Mon, 08 Jul 2019 00:24:34 +0000
+Message-ID: <64416.c509042840@nixpkgs.nixlore.dev>
+In-Reply-To: <64416@nixpkgs.nixlore.dev>
+References: <64416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64389#issuecomment-509042072
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64416#issuecomment-509042840
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again @etu!
+@simon-weber, if you disable Nix' sandbox [1], does the build succeed? (I'm pretty sure sandboxing is causing the problem, but let's make sure.)
+
+[1] https://nixos.org/nix/manual/#sec-conf-file
