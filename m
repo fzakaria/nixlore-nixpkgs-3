@@ -1,27 +1,34 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockbook: init at 0.3.1
-Date: Mon, 08 Jul 2019 17:26:31 +0000
-Message-ID: <64399.rc301212713@nixpkgs.nixlore.dev>
-In-Reply-To: <64399.patch.9c0915e88ef0@nixpkgs.nixlore.dev>
-References: <64399@nixpkgs.nixlore.dev> <64399.patch.9c0915e88ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/run:Added boot.runOnTmpfs option
+Date: Mon, 08 Jul 2019 17:26:57 +0000
+Message-ID: <64452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64399#discussion_r301212713
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64452
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  preBuild = ''
-> +    export CGO_CFLAGS="-I${rocksdb}/include"
-> +    export CGO_LDFLAGS="-L${rocksdb}/lib -lrocksdb -lstdc++ -lm -lz -lbz2 -lsnappy -llz4"
-> +    packr clean && packr
-> +  '';
-> +
-> +  postInstall = ''
-> +    rm $bin/bin/{scripts,templates,trezor-common}
+###### Motivation for this change
+Because if ArchLinux can have `/run` on tmpfs,why can't we?
 
-Why remove them?
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64452
+base-commit: c3991a8c081b21c005e54165783f0b429c5d254f
