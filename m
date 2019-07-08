@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 11.11.2 -> 12.0.2
-Date: Mon, 08 Jul 2019 21:08:46 +0000
-Message-ID: <63771.c509392455@nixpkgs.nixlore.dev>
-In-Reply-To: <63771@nixpkgs.nixlore.dev>
-References: <63771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: allow overriding config of wrapped package
+Date: Mon, 08 Jul 2019 22:57:21 +0000
+Message-ID: <63783.c509421756@nixpkgs.nixlore.dev>
+In-Reply-To: <63783@nixpkgs.nixlore.dev>
+References: <63783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63771#issuecomment-509392455
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63783#issuecomment-509421756
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-12.0.2 was released and includes a fix for a concurrent update issue: https://gitlab.com/gitlab-org/gitlab-runner/merge_requests/1447
+Thanks for the reviews! Rebased to master in 06d8666a60174dd3083d1516f9f405251601f476.
