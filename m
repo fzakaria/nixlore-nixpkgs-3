@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python's packageOverrides isn't composable
-Date: Wed, 05 Jun 2019 17:31:17 +0000
-Message-ID: <44426.c499180423@nixpkgs.nixlore.dev>
-In-Reply-To: <44426@nixpkgs.nixlore.dev>
-References: <44426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Restic fixes: pruning, process substitution
+Date: Mon, 08 Jul 2019 14:35:03 +0000
+Message-ID: <44203.c509251275@nixpkgs.nixlore.dev>
+In-Reply-To: <44203@nixpkgs.nixlore.dev>
+References: <44203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44426#issuecomment-499180423
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44203#issuecomment-509251275
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not quite sure about this, but `.override` can be used with a function which takes the previous argument set: `.override (a: { stuff = doSomething a.oldStuff})` so I think in theory one could write a function that overrides the previous arguments with a recursive merge? It's been a while but that sounds close to what I did here: https://github.com/deliciouslytyped/nix-ghidra-wip/blob/43b2207729db83f84c0812ff9a054907d5ddc222/packages.nix#L6
+Hello! I'm very interested in this. What is the state of this PR?
