@@ -1,29 +1,47 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sauce-connect: 4.5.1 -> 4.5.4
-Date: Mon, 08 Jul 2019 18:07:47 +0000
-Message-ID: <64261.rc301230307@nixpkgs.nixlore.dev>
-In-Reply-To: <64261.patch.7d84dd91a566@nixpkgs.nixlore.dev>
-References: <64261@nixpkgs.nixlore.dev> <64261.patch.7d84dd91a566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iproute: 5.1.0 -> 5.2.0
+Date: Mon, 08 Jul 2019 18:08:05 +0000
+Message-ID: <64454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64261#discussion_r301230307
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64454
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-> @@ -4,18 +4,19 @@ with lib;
-> [...]
-> -  src = fetchurl (
-> +   src = with stdenv.hostPlatform; fetchurl (
-> +    assertOneOf "hostPlatform" stdenv.hostPlatform.system [ "x86_64-linux" "i686-linux" "x86_64-darwin" ]
->      if stdenv.hostPlatform.system == "x86_64-linux" then {
->        url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
-> -      sha256 = "0lpfvlax7k8r65bh01i3kzrlmx0vnm9vhhir8k1gp2f4rv6z4lyx";
-> +      sha256 = "1w8fw47q4bzpk5jfagmc0cbp69jdd6jcv2xl1gx91cbp7xd8mcbf";
->      } else if stdenv.hostPlatform.system == "i686-linux" then {
+"Not a lot of big new features in this release. Just the usual array of
+small fixes across the board." [0]
 
-```suggestion
-    } else if system == "i686-linux" then {
-```
+File changes:
+None
+
+nix path-info -S:
+5.1.0 46637048
+5.2.0 46627312
+
+[0]: https://www.spinics.net/lists/netdev/msg584562.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+~~WIP as the release is tagged as "vv5.2.0" and not "v5.2.0" (I've notified the maintainer) and might be re-tagged.~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64454
+base-commit: aa46fdce807fa9251c996ac0ad719079810a206d
