@@ -1,23 +1,30 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/run:Added boot.runOnTmpfs option
-Date: Mon, 08 Jul 2019 17:28:49 +0000
-Message-ID: <64452.c509318871@nixpkgs.nixlore.dev>
-In-Reply-To: <64452@nixpkgs.nixlore.dev>
-References: <64452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbook: init at 0.3.1
+Date: Mon, 08 Jul 2019 17:28:50 +0000
+Message-ID: <64399.rc301213800@nixpkgs.nixlore.dev>
+In-Reply-To: <64399.patch.9c0915e88ef0@nixpkgs.nixlore.dev>
+References: <64399@nixpkgs.nixlore.dev> <64399.patch.9c0915e88ef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64452#issuecomment-509318871
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64399#discussion_r301213800
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/run` is already a tmpfs:
+> diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    sha256 = "0qgd1f3b4vavw55mvpvwvlya39dx1c3kjsc7n46nn7kpc152jv1l";
+> +  };
+> +
+> +  goDeps = ./deps.nix;
+> +
+> +  propagatedBuildInputs = [ bzip2 zlib snappy zeromq lz4 ];
+> +
+> +  buildInputs = [ pkg-config packr ];
 
+```suggestion
+  nativeBuildInputs = [ pkg-config packr ];
 ```
-[grahamc@Petunia:~]$ mount | grep run
-tmpfs on /run type tmpfs (rw,nosuid,nodev,size=4022636k,mode=755)
-ramfs on /run/keys type ramfs (rw,nosuid,nodev,relatime,mode=750)
-tmpfs on /run/wrappers type tmpfs (rw,nodev,relatime)
-tmpfs on /run/user/1000 type tmpfs (rw,nosuid,nodev,relatime,size=1609052k,mode=700,uid=1000,gid=100)
-```
+since they're only needed at build time.
