@@ -1,19 +1,33 @@
-From: "simon-weber" <simon-weber@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: newly-enabled tests all fail
-Date: Mon, 08 Jul 2019 00:42:41 +0000
-Message-ID: <64416.c509044322@nixpkgs.nixlore.dev>
-In-Reply-To: <64416@nixpkgs.nixlore.dev>
-References: <64416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.23.1 -> 0.24.0
+Date: Mon, 08 Jul 2019 01:24:50 +0000
+Message-ID: <64429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64416#issuecomment-509044322
-X-GitHub-Login: simon-weber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64429
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, `nix-build --option sandbox false --check '<nixpkgs>' -A duplicity` works. The tests all passed after ~6 minutes.
+###### Motivation for this change
 
-I'm relatively new to nix and mostly interacting with it through nixops. Reading the sandbox docs I'm surprised I haven't run into issues with it yet: I don't run nixops or nix as root and haven't configured anything around build-users-group. Running eg `sudo $(which nix-build) ...` complains about build-users-group and the nix search path, as is probably expected.
+###### Things done
 
-Does that mean my local configuration is just an invalid one? Or is there something more going on here?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64429
+base-commit: 5b4e865c5bb51d37e404709c5af955d4f771a9a6
