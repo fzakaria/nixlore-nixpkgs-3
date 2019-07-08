@@ -1,25 +1,15 @@
 From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: fix steam-run expression
-Date: Mon, 08 Jul 2019 00:33:39 +0000
-Message-ID: <64315.rc300893725@nixpkgs.nixlore.dev>
-In-Reply-To: <64315.rc300516197@nixpkgs.nixlore.dev>
-References: <64315@nixpkgs.nixlore.dev> <64315.rc300516197@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jul 2019 00:34:49 +0000
+Message-ID: <64315.c509043691@nixpkgs.nixlore.dev>
+In-Reply-To: <64315@nixpkgs.nixlore.dev>
+References: <64315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64315#discussion_r300893725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64315#issuecomment-509043691
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-specific-user-notes.xml b/doc/package-specific-user-notes.xml
-> @@ -398,9 +398,8 @@ overrides = self: super: rec {
->     <para>
->      The FHS-compatible chroot used for steam can also be used to run other
->      linux games that expect a FHS environment. To do it, add
-> -<programlisting>pkgs.(steam.override {
-> +<programlisting>(pkgs.steam.override {
->            nativeOnly = true;
-> -          newStdcpp = true;
-
-Thanks! Updated the PR.
+I added another commit to simplify the instructions to just using the `steam-run-native` package. (I'll squash them if anyone wants, but I think the two separate commits tell a more clear story.)
