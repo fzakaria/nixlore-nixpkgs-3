@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systems/doubles.nix: add Apple doubles
-Date: Mon, 08 Jul 2019 16:34:23 +0000
-Message-ID: <64450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systems/doubles.nix: add Apple doubles
+Date: Mon, 08 Jul 2019 16:34:24 +0000
+Message-ID: <64450.patch.00ba557856d6@nixpkgs.nixlore.dev>
+In-Reply-To: <64450@nixpkgs.nixlore.dev>
+References: <64450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64450/commits/00ba557856d6217121e50ea69c251e9458d9dc08
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,24 @@ Content-Transfer-Encoding: 8bit
 These are used in cross-compilation to iOS devices and simulators.
 
 Fallout from #60349.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/doubles.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64450
-base-commit: c3991a8c081b21c005e54165783f0b429c5d254f
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 09e9089aa6fd..39018d045b32 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -13,9 +13,11 @@ let
+ 
+     "i686-cygwin" "i686-freebsd" "i686-linux" "i686-netbsd" "i686-openbsd"
+ 
+-    "x86_64-cygwin" "x86_64-darwin" "x86_64-freebsd" "x86_64-linux"
++    "x86_64-cygwin" "x86_64-freebsd" "x86_64-linux"
+     "x86_64-netbsd" "x86_64-openbsd" "x86_64-solaris"
+ 
++    "x86_64-darwin" "aarch64-ios" "armv7a-ios" "x86_64-ios" "i686-ios"
++
+     "x86_64-windows" "i686-windows"
+ 
+     "wasm64-wasi" "wasm32-wasi"
