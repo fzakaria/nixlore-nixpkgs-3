@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "ORESoftware" <ORESoftware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: document locale issues
-Date: Wed, 19 Jun 2019 22:29:22 +0000
-Message-ID: <6878.c503770198@nixpkgs.nixlore.dev>
-In-Reply-To: <6878@nixpkgs.nixlore.dev>
-References: <6878@nixpkgs.nixlore.dev>
+Subject: Re: Adapt the Amazon CloudWatch Monitoring Scripts for Linux to NixOS
+Date: Mon, 08 Jul 2019 19:15:09 +0000
+Message-ID: <6848.c509355351@nixpkgs.nixlore.dev>
+In-Reply-To: <6848@nixpkgs.nixlore.dev>
+References: <6848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6878#issuecomment-503770198
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6848#issuecomment-509355351
+X-GitHub-Login: ORESoftware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example error that happens without LOCALE_ARCHIVE: https://github.com/NixOS/nixpkgs/issues/57957
+Yeah I am personally looking to have NixOS added to this list:
+
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/download-cloudwatch-agent-commandline.html
