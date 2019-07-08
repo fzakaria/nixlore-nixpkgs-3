@@ -1,25 +1,39 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cdyson37" <cdyson37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: MACOSX_DEPLOYMENT_TARGET 10.10 -> 10.12
-Date: Mon, 08 Jul 2019 21:34:09 +0000
-Message-ID: <64458.rc301309928@nixpkgs.nixlore.dev>
-In-Reply-To: <64458.rc301309822@nixpkgs.nixlore.dev>
-References: <64458@nixpkgs.nixlore.dev> <64458.rc301309822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pydot_ng: fix graphviz path and tests (fixes #64461)
+Date: Mon, 08 Jul 2019 21:37:34 +0000
+Message-ID: <64462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64458#discussion_r301309928
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64462
+X-GitHub-Login: cdyson37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -32,7 +32,7 @@ in rec {
->      export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
->      export NIX_IGNORE_LD_THROUGH_GCC=1
->      stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
-> -    export MACOSX_DEPLOYMENT_TARGET=10.10
-> +    export MACOSX_DEPLOYMENT_TARGET=10.12
->      export SDKROOT=
->      export CMAKE_OSX_ARCHITECTURES=x86_64
+###### Motivation for this change
+This fixes
+* An `mkdir` that fails because the directory already exists, in the check phase
+* A dependency on the `mock` module
+* Substitution of the correct path to graphviz into the source code
 
-gl_cv_func_getcwd_abort_bug can be removed as well
+The latter is done via a somewhat ugly patch. Happy to try other approaches!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64462
+base-commit: 99279dff3b5fdf71102da2b1074f86daa4efb8a2
