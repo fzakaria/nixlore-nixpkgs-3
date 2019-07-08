@@ -1,31 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rubocop: add marsam as maintainer
-Date: Mon, 08 Jul 2019 04:05:04 +0000
-Message-ID: <64432.patch.ea6e5db298a2@nixpkgs.nixlore.dev>
-In-Reply-To: <64432@nixpkgs.nixlore.dev>
-References: <64432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-gone: init at 0.1.2
+Date: Mon, 08 Jul 2019 04:41:42 +0000
+Message-ID: <64433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64432/commits/ea6e5db298a207a3346860a7d8bb645142ebb3ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64433
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rubocop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add https://github.com/lunaryorn/git-gone
 
-diff --git a/pkgs/development/tools/rubocop/default.nix b/pkgs/development/tools/rubocop/default.nix
-index 288ccfa1524b..b91a36cb0613 100644
---- a/pkgs/development/tools/rubocop/default.nix
-+++ b/pkgs/development/tools/rubocop/default.nix
-@@ -11,7 +11,7 @@ bundlerEnv rec {
-     description = "Automatic Ruby code style checking tool";
-     homepage = "https://docs.rubocop.org/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ leemachin ];
-+    maintainers = with maintainers; [ marsam leemachin ];
-     platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64433
+base-commit: 38c7c5d3229c67a7aaff984eb92e1f0912351ef9
