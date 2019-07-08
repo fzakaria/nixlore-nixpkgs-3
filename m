@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fdietze" <fdietze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.opencv: remove
-Date: Mon, 08 Jul 2019 14:11:39 +0000
-Message-ID: <64430.merged.1562595099@nixpkgs.nixlore.dev>
-In-Reply-To: <64430@nixpkgs.nixlore.dev>
-References: <64430@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set default cpu frequency governor
+Date: Mon, 08 Jul 2019 14:15:48 +0000
+Message-ID: <64368.c509243390@nixpkgs.nixlore.dev>
+In-Reply-To: <64368@nixpkgs.nixlore.dev>
+References: <64368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64430
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-509243390
+X-GitHub-Login: fdietze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5665832ecc7846e00aa699b3d0a167c73db27d9.
+```bash
+$ cat /sys/bus/cpu/devices/cpu*/cpufreq/scaling_available_governors
+performance powersave
+performance powersave
+performance powersave
+performance powersave
+performance powersave
+performance powersave
+performance powersave
+performance powersave
+```
+
+Ah! This might be the issue:
+```bash
+$ systemctl status cpufreq.service
+Unit cpufreq.service could not be found.
+```
