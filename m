@@ -1,16 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD Ryzen 3000 RDRAND Workaround
-Date: Mon, 08 Jul 2019 13:26:22 +0000
-Message-ID: <64443.c509224232@nixpkgs.nixlore.dev>
-In-Reply-To: <64443@nixpkgs.nixlore.dev>
-References: <64443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: init at 10.8.0
+Date: Mon, 08 Jul 2019 13:43:59 +0000
+Message-ID: <64109.rc301100336@nixpkgs.nixlore.dev>
+In-Reply-To: <64109.rc301073946@nixpkgs.nixlore.dev>
+References: <64109@nixpkgs.nixlore.dev> <64109.rc301073946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64443#issuecomment-509224232
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64109#discussion_r301100336
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure if you were to submit a pr that just cherry-picked that commit it would probably be accepted
-:+1:
+> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+> @@ -0,0 +1,94 @@
+> +{ stdenv, fetchurl, rpmextract, wrapGAppsHook,
+> +
+> +# Dynamic libraries
+> +alsaLib, atk, at-spi2-atk, at-spi2-core, cairo, dbus, cups, expat,
+
+Fixed.
