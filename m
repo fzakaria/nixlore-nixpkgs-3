@@ -1,17 +1,25 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: newly-enabled tests all fail
-Date: Mon, 08 Jul 2019 00:24:34 +0000
-Message-ID: <64416.c509042840@nixpkgs.nixlore.dev>
-In-Reply-To: <64416@nixpkgs.nixlore.dev>
-References: <64416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: fix steam-run expression
+Date: Mon, 08 Jul 2019 00:33:39 +0000
+Message-ID: <64315.rc300893725@nixpkgs.nixlore.dev>
+In-Reply-To: <64315.rc300516197@nixpkgs.nixlore.dev>
+References: <64315@nixpkgs.nixlore.dev> <64315.rc300516197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64416#issuecomment-509042840
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64315#discussion_r300893725
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@simon-weber, if you disable Nix' sandbox [1], does the build succeed? (I'm pretty sure sandboxing is causing the problem, but let's make sure.)
+> diff --git a/doc/package-specific-user-notes.xml b/doc/package-specific-user-notes.xml
+> @@ -398,9 +398,8 @@ overrides = self: super: rec {
+>     <para>
+>      The FHS-compatible chroot used for steam can also be used to run other
+>      linux games that expect a FHS environment. To do it, add
+> -<programlisting>pkgs.(steam.override {
+> +<programlisting>(pkgs.steam.override {
+>            nativeOnly = true;
+> -          newStdcpp = true;
 
-[1] https://nixos.org/nix/manual/#sec-conf-file
+Thanks! Updated the PR.
