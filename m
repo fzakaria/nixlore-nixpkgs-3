@@ -1,19 +1,38 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Graphical installer for NixOS
-Date: Wed, 19 Jun 2019 13:56:22 +0000
-Message-ID: <21662.c503571850@nixpkgs.nixlore.dev>
-In-Reply-To: <21662@nixpkgs.nixlore.dev>
-References: <21662@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 Support
+Date: Mon, 08 Jul 2019 20:29:55 +0000
+Message-ID: <22014.c509379708@nixpkgs.nixlore.dev>
+In-Reply-To: <22014@nixpkgs.nixlore.dev>
+References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-503571850
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-509379708
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> something i was also planning on with my idea was a `configuration.nix` editor that is aware of the syntax and the available options: https://www.youtube.com/watch?v=rIdPKzYTN-w
-> 
-> and also to be able to run the gui over http, so you could remotely configure a server
+I don't have an SD card port on my PC, I flashed the sd card ISO on an USB and it boots just fine, I have managed to install NixOS by copying the contents of the USB to the SD card using `dd`. Is it possible to go through the normal NixOS installation process instead? I have tried with this config, it would not boot.
 
-Generating form UIs from a spec has been explored in e.g. [`react-jsonschema-form`](https://mozilla-services.github.io/react-jsonschema-form/), in that case using JSON schema as a specification rather than Nix...
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+    boot.kernelParams = [ "cma=32M" "console=tty0" ];
+    boot.consoleLogLevel = 7;
+
+    boot.loader.generic-extlinux-compatible.enable = true;
+    boot.loader.grub.enable = false;
+    boot.loader.raspberryPi = {
+        enable = true;
+        uboot.enable = true;
+        version = 3;
+
+        firmwareConfig = ''
+            gpu_mem=16
+        '';
+    };
+
+    fileSystems."/" = {
+        device = "/dev/disk/by-label/nixos";
+        fsType = "ext4";
+    };
+
+EDIT: Alright, it seems like `u-boot` won't boot off ext4, I just had to add a `/boot` vfat partition and it boots fine.
