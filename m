@@ -1,17 +1,30 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "dR3b" <dR3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DynamicUser is broken
-Date: Thu, 04 Jul 2019 18:18:51 +0000
-Message-ID: <50273.c508552148@nixpkgs.nixlore.dev>
-In-Reply-To: <50273@nixpkgs.nixlore.dev>
-References: <50273@nixpkgs.nixlore.dev>
+Subject: Re: ssh-add doesn't work anymore
+Date: Mon, 08 Jul 2019 15:12:27 +0000
+Message-ID: <50455.c509267160@nixpkgs.nixlore.dev>
+In-Reply-To: <50455@nixpkgs.nixlore.dev>
+References: <50455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50273#issuecomment-508552148
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-509267160
+X-GitHub-Login: dR3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upstream systemd merged their nscd cache invalidation fix and released it in v240, and we're on v242 now, should some caching be turned on again? Seems to me like it'd be nice, but I can't imagine getent lookups are hugely performance-critical. :man_shrugging:
 
-Either way though, perhaps you folks would be good reviewers for my pull request #64268, which gets rid of various years-old cruft from the nscd module. If non-zero TTLs are still worth-while, I'd hope my patches would be merged first.
+
+```
+programs.ssh.startAgent = true;
+```
+I don't have Xorg running. It's still broken!
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.56, NixOS, 19.03.173068.9ec7625cee5 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(sysadmin): `""`
+ - channels(root): `"nixos-19.03.173068.9ec7625cee5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
