@@ -1,17 +1,22 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot set default cpu frequency governor
-Date: Mon, 08 Jul 2019 12:39:56 +0000
-Message-ID: <64368.c509208560@nixpkgs.nixlore.dev>
-In-Reply-To: <64368@nixpkgs.nixlore.dev>
-References: <64368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: init at 10.8.0
+Date: Mon, 08 Jul 2019 12:49:16 +0000
+Message-ID: <64109.rc301073946@nixpkgs.nixlore.dev>
+In-Reply-To: <64109.patch.f658a3c80754@nixpkgs.nixlore.dev>
+References: <64109@nixpkgs.nixlore.dev> <64109.patch.f658a3c80754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-509208560
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64109#discussion_r301073946
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything in the journal / kernel logs related to this?
-What does `systemctl status cpufreq.service` say?
-`cat /sys/bus/cpu/devices/cpu*/cpufreq/scaling_available_governors` might be useful as well, to see what governors are supported on your system.
+> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+> @@ -0,0 +1,94 @@
+> +{ stdenv, fetchurl, rpmextract, wrapGAppsHook,
+> +
+> +# Dynamic libraries
+> +alsaLib, atk, at-spi2-atk, at-spi2-core, cairo, dbus, cups, expat,
+
+The style guide suggest to not use trailing commas here and instead have it on the newline
