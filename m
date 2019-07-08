@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP]nixos/firejail:added program.firejail.firecfg option
-Date: Mon, 08 Jul 2019 15:22:37 +0000
-Message-ID: <64448.c509271131@nixpkgs.nixlore.dev>
-In-Reply-To: <64448@nixpkgs.nixlore.dev>
-References: <64448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rust 1.36
+Date: Mon, 08 Jul 2019 15:31:41 +0000
+Message-ID: <64414.c509274844@nixpkgs.nixlore.dev>
+In-Reply-To: <64414@nixpkgs.nixlore.dev>
+References: <64414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64448#issuecomment-509271131
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64414#issuecomment-509274844
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+(Not sure if it is proper to post here but it is also related to Rust.)
 
-https://discourse.nixos.org/t/how-to-chroot-in-builder/3408/1
+I notice that the `buildType` option in `pkgs/build-support/rust/default.nix` is not working.
+However, this issue was solved by @AtkinsChang in PR #63762 2 weeks ago.
+
+Could anyone help to review #63762, if possible?
+Thank you very much!!
