@@ -1,44 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: problem with gpg-connect-agent
-Date: Tue, 09 Jul 2019 08:22:17 +0000
-Message-ID: <64472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] New vim plugins
+Date: Tue, 09 Jul 2019 08:23:29 +0000
+Message-ID: <64473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64472
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64473
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+I've added a few vim plugins I've used.
 
-[rndd@core:~]$ su
-Password:
-gpg-connect-agent: failed to create temporary file '/roo
-gpg-connect-agent: can't connect to the agent: No such f
-gpg-connect-agent: error sending standard options: No ag
+###### Things done
 
-### Steps to reproduce
-
-  1  type "su" in console
-  2 enter your root pass
-  3  profit
-
-my system config https://github.com/rndd-AK/configs_for_Acer_Swift_SF113-31_V1.13/tree/master/nixos
-other configs are default
-
-## Technical details
-
-[rndd@core:~]$ nix-shell -p nix-info --run "nix-info -m"
-
-    system: "x86_64-linux"
-    host os: Linux 5.1.14, NixOS, 19.09pre183832.20b993ef2c9 (Loris)
-    multi-user?: yes
-    sandbox: yes
-    version: nix-env (Nix) 2.2.2
-    channels(root): "nixos-19.09pre183832.20b993ef2c9"
-    channels(rndd): ""
-    nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64472
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64473
+base-commit: 6cc7e33ac8ac7b255bd621e8fbfb29c1fd49966e
