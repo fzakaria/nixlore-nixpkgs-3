@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "u-quark" <u-quark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.14 -> 1.14.3
-Date: Tue, 09 Jul 2019 17:33:21 +0000
-Message-ID: <63848.c509735296@nixpkgs.nixlore.dev>
-In-Reply-To: <63848@nixpkgs.nixlore.dev>
-References: <63848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 0.22.0 -> 0.26.0
+Date: Tue, 09 Jul 2019 17:44:18 +0000
+Message-ID: <63856.c509738957@nixpkgs.nixlore.dev>
+In-Reply-To: <63856@nixpkgs.nixlore.dev>
+References: <63856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63848#issuecomment-509735296
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63856#issuecomment-509738957
+X-GitHub-Login: u-quark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil and @calbrecht have any thoughts on removing older versions of minecraft server? My thoughts are that older versions are valuable since diferent server versions are entirely different minecraft worlds
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/64537 bumping to an even newer version.
