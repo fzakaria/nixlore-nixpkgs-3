@@ -1,35 +1,39 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Ben Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mirrors.nix: add alsa-project.org for alsa
-Date: Tue, 09 Jul 2019 19:09:23 +0000
-Message-ID: <64541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mirrors.nix: add alsa-project.org for alsa
+Date: Tue, 09 Jul 2019 19:09:24 +0000
+Message-ID: <64541.patch.14a7161fa594@nixpkgs.nixlore.dev>
+In-Reply-To: <64541@nixpkgs.nixlore.dev>
+References: <64541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64541/commits/14a7161fa594e4277231c7f2e0bb5dbeb8e5cd81
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Aside from being an HTTPS endpoint, this is the canonical mirror for alsa
 project downloads.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchurl/mirrors.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64541
-base-commit: a52e70e10e47a22238d81d8a52e547f5925ca73c
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index d9e44afb68df..f2336db8852b 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -409,9 +409,10 @@ rec {
+ 
+   # Alsa Project
+   alsa = [
+-     ftp://ftp.alsa-project.org/pub/
+-     http://alsa.cybermirror.org/
+-     http://www.mirrorservice.org/sites/ftp.alsa-project.org/pub/
+-     http://alsa.mirror.fr/
++    https://www.alsa-project.org/files/pub/
++    ftp://ftp.alsa-project.org/pub/
++    http://alsa.cybermirror.org/
++    http://www.mirrorservice.org/sites/ftp.alsa-project.org/pub/
++    http://alsa.mirror.fr/
+   ];
+ }
