@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.13.2 -> 1.13.4
-Date: Tue, 09 Jul 2019 12:28:59 +0000
-Message-ID: <64515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.13.2 -> 1.13.4
+Date: Tue, 09 Jul 2019 12:29:00 +0000
+Message-ID: <64515.patch.9d329c22ac28@nixpkgs.nixlore.dev>
+In-Reply-To: <64515@nixpkgs.nixlore.dev>
+References: <64515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64515/commits/9d329c22ac2883448d7e0097e52eaccb9552ab92
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+https://lists.freedesktop.org/archives/wayland-devel/2019-June/040650.html
 
-   https://lists.freedesktop.org/archives/wayland-devel/2019-June/040675.html
-
-   https://lists.freedesktop.org/archives/wayland-devel/2019-June/040650.html
-
-###### Things done
-
-- [x]  Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://lists.freedesktop.org/archives/wayland-devel/2019-June/040675.html
 ---
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64515
-base-commit: 220c628fc3069b0fbcda5b4a4d29bf98df41e434
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 651c43297082..0c759835183b 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -27,11 +27,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libinput-${version}";
+-  version = "1.13.2";
++  version = "1.13.4";
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "0vbapc90m49n0z8w8w4v0qf1iiwaixw9h79jfmps9pj8hdls17qx";
++    sha256 = "07a0w7rak7rvnh6g4j0akwjxwinxfszc1xi9mrx12fv82k3mgsyk";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
