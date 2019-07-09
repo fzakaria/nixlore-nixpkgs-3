@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: 5.40 -> 5.43
-Date: Tue, 09 Jul 2019 12:34:00 +0000
-Message-ID: <64498.merged.1562675640@nixpkgs.nixlore.dev>
-In-Reply-To: <64498@nixpkgs.nixlore.dev>
-References: <64498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: 2019.01.20 -> 2019.07.01
+Date: Tue, 09 Jul 2019 12:41:26 +0000
+Message-ID: <64510.c509626075@nixpkgs.nixlore.dev>
+In-Reply-To: <64510@nixpkgs.nixlore.dev>
+References: <64510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64498
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64510#issuecomment-509626075
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ebb66226825babf0c38449926cb39c9569dbe59.
+Duplicate of #64255
