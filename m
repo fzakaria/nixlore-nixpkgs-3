@@ -1,21 +1,34 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a package for Rubinius.
-Date: Tue, 09 Jul 2019 07:01:38 +0000
-Message-ID: <64457.c509516645@nixpkgs.nixlore.dev>
-In-Reply-To: <64457@nixpkgs.nixlore.dev>
-References: <64457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.idea-community: add darwin support
+Date: Tue, 09 Jul 2019 07:19:50 +0000
+Message-ID: <64467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-509516645
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64467
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey Brian, long time no see :)
+###### Motivation for this change
+Add darwin support to `jetbrains.idea-community`.
 
-The problem on darwin is that it doesn't accept scripts as shebangs, and the `bundlerEnv.wrappedRuby` we're using is a script that makes sure the paths for the gems are set correctly before invoking Ruby itself. That's why the shebang patching patching doesn't work.
+###### Things done
 
-Since I'm forced to use darwin this week for work anyway, I might as well try to get it to also work on that platform, but it will require some changes in how we setup environment variables and use `bundlerEnv`. I haven't used rbx or darwin for ages now, so will take a bit of time to get up to speed again.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I'm sure the work we're doing here can benefit a lot of people, that's why I'm chiming in :)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64467
+base-commit: 82fe35cd29b848a3dd5f6de50f62b0ed9e4f5866
