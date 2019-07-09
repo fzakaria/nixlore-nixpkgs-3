@@ -1,37 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: fixup darwin build
-Date: Tue, 09 Jul 2019 11:47:30 +0000
-Message-ID: <64500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: fixup darwin build
+Date: Tue, 09 Jul 2019 11:47:31 +0000
+Message-ID: <64500.patch.d4e194a1315e@nixpkgs.nixlore.dev>
+In-Reply-To: <64500@nixpkgs.nixlore.dev>
+References: <64500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64500/commits/d4e194a1315eccae521f4ce79452f759e63b338d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 by a patch suggested upstream
-
-###### Motivation for this change
-
-Blocking lots of darwin builds.  See previous discussion from https://github.com/NixOS/nixpkgs/pull/63875#issuecomment-506513932
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64500
-base-commit: ed27ba064ca6f8c7837a6dec2d2af424092485be
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 1f1962d64023..fb32bf3f963f 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -96,6 +96,12 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.freedesktop.org/mesa/mesa/commit/f6556ec7d126b31da37c08d7cb657250505e01a0.patch";
+       sha256 = "0z6phi8hbrbb32kkp1js7ggzviq7faz1ria36wi4jbc4in2392d9";
+     })
++    ++ lib.optional stdenv.isDarwin
++      (fetchpatch { # https://bugs.freedesktop.org/show_bug.cgi?id=111016
++        name = "allow-glx-without-drivers.diff";
++        url = "https://gitlab.freedesktop.org/mesa/mesa/commit/b8ace41f5b0.diff";
++        sha256 = "0p15axc2927w8vbxs4rwqi6fc6v2cz8x6syxlj860zwwvj12ls6m";
++      })
+     ++ lib.optionals (lib.versionOlder version "19.1.0") [
+       # do not prefix user provided d3d-drivers-path
+       (fetchpatch {
