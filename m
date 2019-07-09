@@ -1,33 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] txr: 217 -> 219
-Date: Tue, 09 Jul 2019 12:26:29 +0000
-Message-ID: <64514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] txr: 217 -> 219
+Date: Tue, 09 Jul 2019 12:26:30 +0000
+Message-ID: <64514.patch.8cf77b3ee5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <64514@nixpkgs.nixlore.dev>
+References: <64514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64514/commits/8cf77b3ee5fe0784c7e6d1ad4f9f5eaaa9324f00
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/txr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64514
-base-commit: 4464d4e57cdb9065fbe24444b5826b0581c7863f
+diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
+index 316dc8e09c1e..c9144b99b1cb 100644
+--- a/pkgs/tools/misc/txr/default.nix
++++ b/pkgs/tools/misc/txr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "txr";
+-  version = "217";
++  version = "219";
+ 
+   src = fetchurl {
+     url = "http://www.kylheku.com/cgit/txr/snapshot/${pname}-${version}.tar.bz2";
+-    sha256 = "0q4v7zsbflzvw1xskacdnj0z8qng8c9pcvaa54f2jnnq7crkrd4q";
++    sha256 = "1f6d852q37fv62x0ffnvp8j3w453yy0f4mk15ijimjs77iyqvipm";
+   };
+ 
+   nativeBuildInputs = [ bison flex ];
