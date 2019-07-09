@@ -1,47 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] notable: 1.6.0 -> 1.7.3, fix launch error by adding atspi dep
-Date: Tue, 09 Jul 2019 10:14:05 +0000
-Message-ID: <64479.patch.f9b0b681dc72@nixpkgs.nixlore.dev>
-In-Reply-To: <64479@nixpkgs.nixlore.dev>
-References: <64479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 6.1.0 -> 6.1.2
+Date: Tue, 09 Jul 2019 10:16:26 +0000
+Message-ID: <64480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64479/commits/f9b0b681dc72da533872611ac922017e9f3761a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64480
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/notable/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
-index c9bc7cdbee8b..085dff7ce04e 100644
---- a/pkgs/applications/misc/notable/default.nix
-+++ b/pkgs/applications/misc/notable/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "notable";
--  version = "1.6.0";
-+  version = "1.7.3";
- in
- appimageTools.wrapType2 rec {
-   name = "${pname}-${version}";
-   src = fetchurl {
-     url = "https://github.com/notable/notable/releases/download/v${version}/Notable-${version}.AppImage";
--    sha256 = "1y2c582c9xypa2rcps0h5r6fnfbzb0p4rhp5j6ryvvyi6vb4hb1m";
-+    sha256 = "1a7xpdk23np398nrgivyp8z54idqm72dfwx67i2rmxa3dnmcxkvl";
-   };
- 
-   profile = ''
-@@ -17,7 +17,7 @@ appimageTools.wrapType2 rec {
-   '';
- 
-   multiPkgs = null; # no 32bit needed
--  extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
-+  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [ p.at-spi2-atk p.at-spi2-core ];
-   extraInstallCommands = "mv $out/bin/{${name},${pname}}";
- 
-   meta = with lib; {
+https://dbeaver.io/2019/07/07/dbeaver-6-1-2/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64480
+base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
