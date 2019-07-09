@@ -1,27 +1,38 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-ranged-response: init at 0.2.0
-Date: Tue, 09 Jul 2019 20:26:59 +0000
-Message-ID: <64521.rc301778498@nixpkgs.nixlore.dev>
-In-Reply-To: <64521.patch.cc3585554e3c@nixpkgs.nixlore.dev>
-References: <64521@nixpkgs.nixlore.dev> <64521.patch.cc3585554e3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
+Date: Tue, 09 Jul 2019 20:37:54 +0000
+Message-ID: <64520.rc301782873@nixpkgs.nixlore.dev>
+In-Reply-To: <64520.patch.91364bd28b25@nixpkgs.nixlore.dev>
+References: <64520@nixpkgs.nixlore.dev> <64520.patch.91364bd28b25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64521#discussion_r301778498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#discussion_r301782873
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-ranged-response/default.nix b/pkgs/development/python-modules/django-ranged-response/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/development/python-modules/django-maintenance-mode/default.nix b/pkgs/development/python-modules/django-maintenance-mode/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +  version = "0.2.0";
+> +  version = "0.13.1";
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
-> +    sha256 = "11gr3jpmb5rvg3scv026kjwwkmnxwivgq5ypxadnnc9p58szy7zp";
+> +    sha256 = "16yfw85r6my14vbrf9g2hj5p7ivgjvrd16s9prsjzqj9k8qikch2";
 > +  };
 > +
 > +  doCheck = false;
 
-Generally if we're disabling the tests, we will leave a reason in a comment. In this case it would be "tests not included in pypi package, github source is not up to date with 0.2.0" (yes, I've checked: https://github.com/wearespindle/django-ranged-fileresponse/issues/10)
+The tests just aren't included in the pypi package - they run fine if you fetch the source from github instead:
+
+```
+  src = fetchFromGitHub {
+    owner = "fabiocaccamo";
+    repo = pname;
+    rev = version;
+    sha256 = "06li0rbfc8f68y472dvp95sb5c9s5b15a4zjb2xdi5a7fndra4lr";
+  };
+```
+
+Also note that the latest available version is 0.13.3
