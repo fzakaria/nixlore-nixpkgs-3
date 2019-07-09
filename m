@@ -1,38 +1,23 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Mon, 08 Jul 2019 20:29:55 +0000
-Message-ID: <22014.c509379708@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2019 22:24:41 +0000
+Message-ID: <22014.c509832480@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-509379708
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-509832480
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have an SD card port on my PC, I flashed the sd card ISO on an USB and it boots just fine, I have managed to install NixOS by copying the contents of the USB to the SD card using `dd`. Is it possible to go through the normal NixOS installation process instead? I have tried with this config, it would not boot.
+> EDIT: Alright, it seems like U-Boot won't boot off ext4, I just had to add a /boot vfat partition and it boots fine.
 
-    boot.kernelPackages = pkgs.linuxPackages_latest;
-    boot.kernelParams = [ "cma=32M" "console=tty0" ];
-    boot.consoleLogLevel = 7;
+To add some precision, the raspberry pi firmware files, and what they boot, have to be on a FAT32 partition. When the Raspberry Pi is used in conjunction with U-Boot, this means that U-Boot has to be on the FAT32 partition.
 
-    boot.loader.generic-extlinux-compatible.enable = true;
-    boot.loader.grub.enable = false;
-    boot.loader.raspberryPi = {
-        enable = true;
-        uboot.enable = true;
-        version = 3;
+U-Boot itself will look at and boot ext4 partitions, [as long as the partition is marked as bootable](https://nixos.wiki/wiki/NixOS_on_ARM#Disable_use_of_.2Fboot_partition).
 
-        firmwareConfig = ''
-            gpu_mem=16
-        '';
-    };
+Ref for the Raspberry Pi boot flow
 
-    fileSystems."/" = {
-        device = "/dev/disk/by-label/nixos";
-        fsType = "ext4";
-    };
-
-EDIT: Alright, it seems like `u-boot` won't boot off ext4, I just had to add a `/boot` vfat partition and it boots fine.
+ * https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/bootflow.md
