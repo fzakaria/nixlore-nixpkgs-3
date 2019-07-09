@@ -1,27 +1,17 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-gone: init at 0.1.2
-Date: Tue, 09 Jul 2019 01:09:44 +0000
-Message-ID: <64433.rc301360181@nixpkgs.nixlore.dev>
-In-Reply-To: <64433.rc301336385@nixpkgs.nixlore.dev>
-References: <64433@nixpkgs.nixlore.dev> <64433.rc301336385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubocop: 0.71.0 -> 0.72.0
+Date: Tue, 09 Jul 2019 01:17:02 +0000
+Message-ID: <64432.c509448899@nixpkgs.nixlore.dev>
+In-Reply-To: <64432@nixpkgs.nixlore.dev>
+References: <64432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64433#discussion_r301360181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64432#issuecomment-509448899
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-gone/default.nix b/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "0vgkx227wpg9l2zza6446wzshjhnrhba3qhabibn4gg8wwcqmmxf";
-> +  };
-> +
-> +  cargoSha256 = "11h2whlgjhg3j98a9w9k29njj89wx93w0dcyf981985flin709sx";
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +
-> +  buildInputs = [ openssl curl ]
+>could you please split the diff into two commits, one where you bump the version and another one where you add yourself as maintainer?
 
-Fixed, thanks!
+sure, updated
