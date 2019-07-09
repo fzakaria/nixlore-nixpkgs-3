@@ -1,19 +1,25 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
-Date: Tue, 09 Jul 2019 20:13:44 +0000
-Message-ID: <64520.r259732076@nixpkgs.nixlore.dev>
-In-Reply-To: <64520@nixpkgs.nixlore.dev>
-References: <64520@nixpkgs.nixlore.dev>
+Subject: riot-desktop starts and just displays "Riot is misconfigured"
+Date: Tue, 09 Jul 2019 20:13:48 +0000
+Message-ID: <64543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#pullrequestreview-259732076
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64543
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Issue description
 
-Thanks for the PR,
+See screenshot:
+![output](https://user-images.githubusercontent.com/327028/60919742-ca0aa480-a296-11e9-9af4-5d46e86ee546.png)
 
-I added comments in the review that should be addressed before merging.
+
+### Steps to reproduce
+
+1. install `riot-desktop`.
+2. try to start it
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64543
