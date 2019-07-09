@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune: 2019.01.20 -> 2019.07.01
-Date: Tue, 09 Jul 2019 12:09:20 +0000
-Message-ID: <64510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune: 2019.01.20 -> 2019.07.01
+Date: Tue, 09 Jul 2019 12:09:21 +0000
+Message-ID: <64510.patch.70bbdcec3d31@nixpkgs.nixlore.dev>
+In-Reply-To: <64510@nixpkgs.nixlore.dev>
+References: <64510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64510/commits/70bbdcec3d31f6c707ff3896223824235eb7683d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/mawww/kakoune/releases/tag/v2019.07.01
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/kakoune/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64510
-base-commit: 4464d4e57cdb9065fbe24444b5826b0581c7863f
+diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+index 8dfcc4856680..73f37efffd47 100644
+--- a/pkgs/applications/editors/kakoune/default.nix
++++ b/pkgs/applications/editors/kakoune/default.nix
+@@ -4,12 +4,12 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "kakoune-unwrapped";
+-  version = "2019.01.20";
++  version = "2019.07.01";
+   src = fetchFromGitHub {
+     repo = "kakoune";
+     owner = "mawww";
+     rev = "v${version}";
+-    sha256 = "04ak1jm7b1i03sx10z3fxw08rn692y2fj482jn5kpzfzj91b2ila";
++    sha256 = "0jdkldq5rygzc0wcxr1j4fmp2phciy8602ghhf6xq21a9bq2v639";
+   };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
