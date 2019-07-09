@@ -1,26 +1,34 @@
-From: "brixen" <brixen@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a package for Rubinius.
-Date: Tue, 09 Jul 2019 02:38:21 +0000
-Message-ID: <64457.c509464085@nixpkgs.nixlore.dev>
-In-Reply-To: <64457@nixpkgs.nixlore.dev>
-References: <64457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.github-webhook: unstable-2016-03-11 to 1.0.2
+Date: Tue, 09 Jul 2019 02:40:20 +0000
+Message-ID: <64464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-509464085
-X-GitHub-Login: brixen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64464
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zacts thanks for starting this!
+###### Motivation for this change
+Fixes builds for repology :)
 
-@manveru hey! I was surprised to find you here!
+###### Things done
 
-A couple notes about building:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1. We really really _really_ want to remove the Ruby dependency, and that's part of the reason I created `build.sh`, which for will forward everything along, so if you use it, you'll be future-proofing the recipe, but we can always assist with changes;
-2. By really really want to remove Ruby, I mean that there will be zero need for Ruby to build Rubinius, and that has already been started, which means that to bootstrap Rubinius requires an existing CodeDB archive. The release tarballs contain it, so that shouldn't be a problem. But if there's some testing phase, etc. that doesn't use the tarball, the process will need a network connection (something other package managers frown upon);
-3. It's unlikely that `configure` will remain, but a first step will likely be converting `configure` to shell. Again, using `build.sh` (even though it's literally a shell of a shell right now) is going to be better;
-4. There are other shell scripts in the `./scripts` directory that may need to run, so beware those shebangs.
+---
 
-Is there anything I can help with?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64464
+base-commit: aaea4ebda252d5920c7594d43ce9d735ecd13fa6
