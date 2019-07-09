@@ -1,89 +1,43 @@
-From: "Tyson Whitehead" <twhitehead@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gl2ps: init at 1.4.0
-Date: Tue, 09 Jul 2019 18:47:16 +0000
-Message-ID: <64539.patch.28a0dc5a12d5@nixpkgs.nixlore.dev>
-In-Reply-To: <64539@nixpkgs.nixlore.dev>
-References: <64539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strip setup hook: Strip using --strip-unneeded instead of --strip-debug.
+Date: Tue, 09 Jul 2019 19:01:59 +0000
+Message-ID: <64540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64539/commits/28a0dc5a12d56c17e236fe010f355bb8fe6f5f33
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64540
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix              |  9 ++++++
- pkgs/development/libraries/gl2ps/default.nix | 29 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 3 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/gl2ps/default.nix
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 426113b79189..ccce046e887d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5362,6 +5362,15 @@
-     github = "twey";
-     name = "James ‘Twey’ Kay";
-   };
-+  twhitehead = {
-+    name = "Tyson Whitehead";
-+    email = "twhitehead@gmail.com";
-+    github = "twhitehead";
-+    keys = [{
-+      longkeyid = "rsa2048/0x594258F0389D2802";
-+      fingerprint = "E631 8869 586F 99B4 F6E6  D785 5942 58F0 389D 2802";
-+    }];
-+  };
-   typetetris = {
-     email = "ericwolf42@mail.com";
-     github = "typetetris";
-diff --git a/pkgs/development/libraries/gl2ps/default.nix b/pkgs/development/libraries/gl2ps/default.nix
-new file mode 100644
-index 000000000000..aadc6986f5ad
---- /dev/null
-+++ b/pkgs/development/libraries/gl2ps/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, cmake
-+, zlib, libGL, libGLU, libpng, freeglut }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.4.0";
-+  name = "gl2ps-${version}";
-+
-+  src = fetchurl {
-+    url = "http://geuz.org/gl2ps/src/${name}.tgz";
-+    sha256 = "1qpidkz8x3bxqf69hlhyz1m0jmfi9kq24fxsp7rq6wfqzinmxjq3";
-+  };
-+
-+  buildInputs = [
-+    cmake
-+    zlib
-+    libGL
-+    libGLU
-+    libpng
-+    freeglut
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://geuz.org/gl2ps;
-+    description = "An OpenGL to PostScript printing library";
-+    platforms = platforms.all;
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [raskin twhitehead];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03ae106c481a..483e8cb0a783 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3280,6 +3280,8 @@ in
- 
-   gitea = callPackage ../applications/version-management/gitea { };
- 
-+  gl2ps = callPackage ../development/libraries/gl2ps { };
-+
-   glusterfs = callPackage ../tools/filesystems/glusterfs { };
- 
-   glmark2 = callPackage ../tools/graphics/glmark2 { };
+Reduce binary sizes. See the discussion in #64427.
+
+According to these, `--strip-unneeded` is the right way to strip and shouldn't break programs:
+https://www.technovelty.org/linux/stripping-shared-libraries.html
+https://www.debian.org/doc/debian-policy/ch-files.html#binaries
+
+The strip man page describes `--strip-unneeded` as "Remove all symbols that are not needed for relocation processing", which I think means that it strip everything that can be stripped which is not needed to run stuff.
+
+###### Things done
+
+Tested with my system (nixos-unstable, x86-64) including KDE, Chromium, Firefox and VirtualBox. Build succeeded, closure size went from 8.24 GB to 7.91 GB, no runtime problems observed.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64540
+base-commit: 325f37f93512fccbcfd8b60b7f3d9a15708d0372
