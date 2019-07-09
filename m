@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.23.1 -> 0.24.0
-Date: Tue, 09 Jul 2019 00:40:25 +0000
-Message-ID: <64429.merged.1562632825@nixpkgs.nixlore.dev>
-In-Reply-To: <64429@nixpkgs.nixlore.dev>
-References: <64429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: fix steam-run expression
+Date: Tue, 09 Jul 2019 00:46:39 +0000
+Message-ID: <64315.c509444000@nixpkgs.nixlore.dev>
+In-Reply-To: <64315@nixpkgs.nixlore.dev>
+References: <64315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64429
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64315#issuecomment-509444000
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf7ab595dc1605b7bc735a8c5df7140e884461f9.
+I don't know, I don't understand what their differences are. I just wanted to correct an obvious inaccuracy. I think this PR does that. I have no doubt that after it is merged, it could be improved further.
