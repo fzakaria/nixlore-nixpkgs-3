@@ -1,36 +1,42 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lesspipe: 1.82 -> 1.83
-Date: Tue, 09 Jul 2019 10:56:49 +0000
-Message-ID: <64487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lesspipe: 1.82 -> 1.83
+Date: Tue, 09 Jul 2019 10:56:50 +0000
+Message-ID: <64487.patch.4865a9776696@nixpkgs.nixlore.dev>
+In-Reply-To: <64487@nixpkgs.nixlore.dev>
+References: <64487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64487/commits/4865a9776696b0a07f9d6d95edbe6fb49de4b4b3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Only minimal poking done so far, reports from interested testers
-appreciated!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lesspipe/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64487
-base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
+diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
+index d5352ec26dcd..9bb46f113fd0 100644
+--- a/pkgs/tools/misc/lesspipe/default.nix
++++ b/pkgs/tools/misc/lesspipe/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, substituteAll, perl, file, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "lesspipe-${version}";
+-  version = "1.82";
++  pname = "lesspipe";
++  version = "1.83";
+ 
+   buildInputs = [ perl ];
+   preConfigure = "patchShebangs .";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "wofr06";
+     repo = "lesspipe";
+     rev = version;
+-    sha256 = "0vb7bpap8vy003ha10hc7hxl17y47sgdnrjpihgqxkn8k0bfqbbq";
++    sha256 = "1vqch6k4fz5pyf8szlnqm3qhlvgs9l4njd13yczjh4kpaxpn0rxb";
+   };
+ 
+   patches = [
