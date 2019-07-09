@@ -1,50 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proj: 5.2.0 -> 6.1.1
-Date: Tue, 09 Jul 2019 11:26:53 +0000
-Message-ID: <64497.patch.7b4b056548c3@nixpkgs.nixlore.dev>
-In-Reply-To: <64497@nixpkgs.nixlore.dev>
-References: <64497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xscreensaver: 5.40 -> 5.43
+Date: Tue, 09 Jul 2019 11:28:54 +0000
+Message-ID: <64498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64497/commits/7b4b056548c36a758de60c0b07d0d08522b8b4cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64498
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://proj.org/download.html
----
- pkgs/development/libraries/proj/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-index 8fb4515e70da..6336546fe5c0 100644
---- a/pkgs/development/libraries/proj/default.nix
-+++ b/pkgs/development/libraries/proj/default.nix
-@@ -1,13 +1,21 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, cmake, sqlite }:
- 
--stdenv.mkDerivation {
--  name = "proj-5.2.0";
-+stdenv.mkDerivation rec {
-+  pname = "proj";
-+  version = "6.1.1";
- 
-   src = fetchurl {
--    url = https://download.osgeo.org/proj/proj-5.2.0.tar.gz;
--    sha256 = "0q3ydh2j8qhwlxmnac72pg69rw2znbi5b6k5wama8qmwzycr94gg";
-+    url = "https://download.osgeo.org/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "0gsh5ng3cvz5qhd42r8j02bgs51v7xzvinryqljdgd9818va5w2w";
-   };
- 
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ sqlite ];
-+
-+  # Avoid attempts to fetch and build gtest for its own use:
-+  # (I couldn't seem to convince it to use a provided version instead)
-+  cmakeFlags = [ "-DPROJ_TESTS=OFF" ];
-+
-   doCheck = stdenv.is64bit;
- 
-   meta = with stdenv.lib; {
+https://www.jwz.org/xscreensaver/changelog.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - Tested many but not exhaustive list of screensavers, seems good? :)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64498
+base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
