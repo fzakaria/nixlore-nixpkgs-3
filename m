@@ -1,15 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudfoundry-cli: 6.41.0 -> 6.45.0 (fixes CVE-2019-3781)
-Date: Tue, 09 Jul 2019 18:35:11 +0000
-Message-ID: <64420.c509756953@nixpkgs.nixlore.dev>
-In-Reply-To: <64420@nixpkgs.nixlore.dev>
-References: <64420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gl2ps: init at 1.4.0
+Date: Tue, 09 Jul 2019 18:47:15 +0000
+Message-ID: <64539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64420#issuecomment-509756953
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64539
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW I'm planning on bumping 19.03 to **6.43.0** rather than directly cherrypicking this as it still fixes the CVE yet has less risk of behaviour change.
+###### Motivation for this change
+
+Library required by octave to close #38459. Picked @7c6f434c as maintainer as is the maintainer of octave. Hope this was okay.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64539
+base-commit: 663542ad0483131e8c36742283191a8f40a7363d
