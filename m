@@ -1,50 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "u-quark" <u-quark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] foliate: reviewer suggestions, thanks!
-Date: Tue, 09 Jul 2019 17:32:37 +0000
-Message-ID: <64536.patch.90e2e171e506@nixpkgs.nixlore.dev>
-In-Reply-To: <64536@nixpkgs.nixlore.dev>
-References: <64536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-buildtools: 0.22.0 -> unstable-2019-06-21
+Date: Tue, 09 Jul 2019 17:40:02 +0000
+Message-ID: <64537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536/commits/90e2e171e506e488da250e7c4164710b70a13196
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64537
+X-GitHub-Login: u-quark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* whitespace
-* use license (gpl3Plus) in source headers
-* drop convenience alias, let upstream be unfriendly if it wants
----
- pkgs/applications/office/foliate/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/foliate/default.nix b/pkgs/applications/office/foliate/default.nix
-index 08bd824f4afd..48bdf820d647 100644
---- a/pkgs/applications/office/foliate/default.nix
-+++ b/pkgs/applications/office/foliate/default.nix
-@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-     hicolor-icon-theme
-   ];
-+
-   buildInputs = [
-     glib
-     gtk3
-@@ -67,15 +68,12 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     sed -e $'2iimports.package._findEffectiveEntryPointName = () => \'com.github.johnfactotum.Foliate\' ' \
-       -i $out/bin/com.github.johnfactotum.Foliate
--
--    # Also, create alias for sane usage from commandline, sheesh:
--    ln -s $out/bin/com.github.johnfactotum.Foliate $out/bin/foliate
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "Simple and modern GTK eBook reader";
-     homepage = "https://johnfactotum.github.io/foliate/";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ dtzWill ];
-   };
- }
+Continuation from https://github.com/NixOS/nixpkgs/pull/63856
+
+Update to HEAD of master. There are a few nice features there, so it might make sense to go directly to HEAD.
+
+I used [go2nix](https://github.com/kamilchm/go2nix) to produce the files, even though I patched `default.nix` to include the meta info.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64537
+base-commit: 0bc362c4851e2cd34b34ce7afcad9d8cdfb4c586
