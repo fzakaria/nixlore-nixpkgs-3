@@ -1,36 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xscreensaver: 5.40 -> 5.43
-Date: Tue, 09 Jul 2019 11:28:54 +0000
-Message-ID: <64498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xscreensaver: 5.40 -> 5.43
+Date: Tue, 09 Jul 2019 11:28:55 +0000
+Message-ID: <64498.patch.f51c4d463ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <64498@nixpkgs.nixlore.dev>
+References: <64498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64498/commits/f51c4d463ba343e1dbf56e1c07d2005fdee8fd33
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://www.jwz.org/xscreensaver/changelog.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - Tested many but not exhaustive list of screensavers, seems good? :)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/screensavers/xscreensaver/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64498
-base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
+diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+index 6a9dfaef497a..3edfa9553d6d 100644
+--- a/pkgs/misc/screensavers/xscreensaver/default.nix
++++ b/pkgs/misc/screensavers/xscreensaver/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.40";
+-  name = "xscreensaver-${version}";
++  version = "5.43";
++  pname = "xscreensaver";
+ 
+   src = fetchurl {
+-    url = "https://www.jwz.org/xscreensaver/${name}.tar.gz";
+-    sha256 = "1q2sr7h6ps6d3hk8895g12rrcqiihjl7py1ly077ikv4866r181h";
++    url = "https://www.jwz.org/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "1m43nfcpagv03zwlivpzp82qdv590s5c8vjjn4iirqjl6mzvdshp";
+   };
+ 
+   buildInputs =
