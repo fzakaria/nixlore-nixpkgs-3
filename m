@@ -1,35 +1,66 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] django-simple-captcha: init at 0.5.6
-Date: Tue, 09 Jul 2019 13:25:14 +0000
-Message-ID: <64523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.django-simple-captcha: init at 0.5.6
+Date: Tue, 09 Jul 2019 13:25:15 +0000
+Message-ID: <64523.patch.230d473a4b79@nixpkgs.nixlore.dev>
+In-Reply-To: <64523@nixpkgs.nixlore.dev>
+References: <64523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64523/commits/230d473a4b79ea9d3fff14d1227c7e0e9fe5cda8
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding a missing Django package. It depends on [django-ranged-response](https://github.com/NixOS/nixpkgs/pull/64521).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../django-simple-captcha/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-simple-captcha/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64523
-base-commit: 95395fbf549908e8fe59922653e9dadd4da4792e
+diff --git a/pkgs/development/python-modules/django-simple-captcha/default.nix b/pkgs/development/python-modules/django-simple-captcha/default.nix
+new file mode 100644
+index 000000000000..ba6cfc9bc4f1
+--- /dev/null
++++ b/pkgs/development/python-modules/django-simple-captcha/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, python, buildPythonPackage, six, testfixtures,
++django, django-ranged-response, pillow }:
++
++buildPythonPackage rec {
++  pname = "django-simple-captcha";
++  version = "0.5.11";
++
++  src = fetchurl {
++    url = "https://files.pythonhosted.org/packages/86/d4/5baf10bfc9eb7844872c256898a405e81f22f7213e008ec90875689f913d/django-simple-captcha-0.5.11.zip";
++    sha256 = "0zws9my33ayrxpprxw4k68mimpj8ganff28343xxzqvv415mqkp1";
++  };
++
++  checkInputs = [ testfixtures ];
++  checkPhase = ''
++    cd testproject
++    ${python.interpreter} manage.py test captcha
++  '';
++
++  propagatedBuildInputs = [ django django-ranged-response six pillow ];
++
++  meta = with stdenv.lib; {
++    description = "An extremely simple, yet highly customizable Django application to add captcha images to any Django form";
++    homepage = "https://github.com/mbi/django-simple-captcha";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mrmebelman ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eaee38ceaeb4..d113e4e5b1dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2589,6 +2589,8 @@ in {
+ 
+   django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
+ 
++  django-simple-captcha = callPackage ../development/python-modules/django-simple-captcha { };
++
+   django-sites = callPackage ../development/python-modules/django-sites { };
+ 
+   django-sr = callPackage ../development/python-modules/django-sr { };
