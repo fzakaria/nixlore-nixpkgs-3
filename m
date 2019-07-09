@@ -1,46 +1,16 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtorrent-rasterbar: 1.1.11 -> 1.2.1
-Date: Tue, 09 Jul 2019 11:19:53 +0000
-Message-ID: <64496.patch.b53fd364f599@nixpkgs.nixlore.dev>
-In-Reply-To: <64496@nixpkgs.nixlore.dev>
-References: <64496@nixpkgs.nixlore.dev>
+Subject: Re: curaLulzbot version
+Date: Tue, 09 Jul 2019 11:20:58 +0000
+Message-ID: <64469.c509602172@nixpkgs.nixlore.dev>
+In-Reply-To: <64469@nixpkgs.nixlore.dev>
+References: <64469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64496/commits/b53fd364f5997597752a42d53ad236a03c00559f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64469#issuecomment-509602172
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/arvidn/libtorrent/releases/tag/libtorrent-1_2_1
-https://github.com/arvidn/libtorrent/releases/tag/libtorrent_1_2_0
-https://github.com/arvidn/libtorrent/releases/tag/libtorrent-1_1_13
-https://github.com/arvidn/libtorrent/releases/tag/libtorrent_1_1_12
----
- pkgs/development/libraries/libtorrent-rasterbar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-index 046229e8f1d7..81f73582da5a 100644
---- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "1.1.11";
-+  version = "1.2.1";
-   formattedVersion = lib.replaceChars ["."] ["_"] version;
- 
-   # Make sure we override python, so the correct version is chosen
-@@ -16,8 +16,8 @@ in stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "arvidn";
-     repo = "libtorrent";
--    rev = "libtorrent_${formattedVersion}";
--    sha256 = "0nwdsv6d2gkdsh7l5a46g6cqx27xwh3msify5paf02l1qzjy4s5l";
-+    rev = "libtorrent-${formattedVersion}";
-+    sha256 = "0sl7gq6a98w4ksq92w3ywkqachrpbwlbmhazgvlcncik7bq1gkjj";
-   };
- 
-   enableParallelBuilding = true;
+I guess the pool of people that could update and test this is very limited so feel free to tackle it yourself :) 
+We can help. How old is the current nixpkgs version vs upstream ? https://code.alephobjects.com/w/cura-lulzbot/
