@@ -1,32 +1,31 @@
 From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests: include the etcd-cluster test in all-tests.nix
-Date: Tue, 09 Jul 2019 23:24:56 +0000
-Message-ID: <64548.patch.950d91cc9cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/etcd-cluster: be more lenient about member addition
+Date: Tue, 09 Jul 2019 23:24:57 +0000
+Message-ID: <64548.patch.b3bce2cfa2dc@nixpkgs.nixlore.dev>
 In-Reply-To: <64548@nixpkgs.nixlore.dev>
 References: <64548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64548/commits/950d91cc9cc994cfa0009ab21442b643ced5d986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64548/commits/b3bce2cfa2dc9929d8c24989b800e1a10e1a64f3
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We seem to have had this test for quite a while, but nothing seems to
-reference it.
 ---
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/etcd-cluster.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2f527bfa090d..665a75e47dad 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -77,6 +77,7 @@ in
-   elk = handleTestOn ["x86_64-linux"] ./elk.nix {};
-   env = handleTest ./env.nix {};
-   etcd = handleTestOn ["x86_64-linux"] ./etcd.nix {};
-+  etcd-cluster = handleTestOn ["x86_64-linux"] ./etcd-cluster.nix {};
-   ferm = handleTest ./ferm.nix {};
-   firefox = handleTest ./firefox.nix {};
-   firewall = handleTest ./firewall.nix {};
+diff --git a/nixos/tests/etcd-cluster.nix b/nixos/tests/etcd-cluster.nix
+index 3c4de5950a79..43fde7d59205 100644
+--- a/nixos/tests/etcd-cluster.nix
++++ b/nixos/tests/etcd-cluster.nix
+@@ -140,7 +140,7 @@ in {
+     };
+ 
+     subtest "should add another member", sub {
+-      $node1->succeed("etcdctl member add node3 https://node3:2380");
++      $node1->waitUntilSucceeds("etcdctl member add node3 https://node3:2380");
+       $node3->start();
+       $node3->waitForUnit("etcd.service");
+       $node3->waitUntilSucceeds("etcdctl member list | grep 'node3'");
