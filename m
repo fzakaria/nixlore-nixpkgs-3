@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: prevent impure use of system Python
-Date: Tue, 09 Jul 2019 21:38:26 +0000
-Message-ID: <64262.r259773896@nixpkgs.nixlore.dev>
-In-Reply-To: <64262@nixpkgs.nixlore.dev>
-References: <64262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.picos: init at 1.2.0
+Date: Tue, 09 Jul 2019 21:51:02 +0000
+Message-ID: <64529.rc301809653@nixpkgs.nixlore.dev>
+In-Reply-To: <64529.rc301691896@nixpkgs.nixlore.dev>
+References: <64529@nixpkgs.nixlore.dev> <64529.rc301691896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64262#pullrequestreview-259773896
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64529#discussion_r301809653
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the actual change looks good, I'm not 100% sure if we actually need to patch the PATH variables after fixing the paths in the CMake files. May I ask if you built with or without a sandbox enabled?
+> diff --git a/pkgs/development/python-modules/picos/default.nix b/pkgs/development/python-modules/picos/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "User friendly Python API to several conic and integer programming solvers, very much like YALMIP or CVX under MATLAB";
+> +    homepage = https://gitlab.com/picos-api/picos;
+> +    license = licenses.gplv3;
 
-After skimming through the sources of the weechat plugin structure I *think* that weechat is actually compiled against the interpreter's C APIs (at least Python, TCL and Ruby invoke their C API), however I'm not that experienced with those, so it's still possible that somehow e.g. the system-wide python is used and I missed something.
+Thanks, I don't know why I didn't get any error for that. Should I merge the two commits into a single one, or is it better to keep these two commits ? (not sure how to keep both you in the history, and keep a clear history)
