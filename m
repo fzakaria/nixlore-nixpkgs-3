@@ -1,27 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pmyjavec" <pmyjavec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: init at 4.17.1
-Date: Tue, 09 Jul 2019 07:32:38 +0000
-Message-ID: <64453.rc301434801@nixpkgs.nixlore.dev>
-In-Reply-To: <64453.rc301236458@nixpkgs.nixlore.dev>
-References: <64453@nixpkgs.nixlore.dev> <64453.rc301236458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saml2aws: 2.10.0 -> 2.15.0
+Date: Tue, 09 Jul 2019 07:41:03 +0000
+Message-ID: <64468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64453#discussion_r301434801
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64468
+X-GitHub-Login: pmyjavec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/Martchus/cpp-utilities;
-> +    description = "Common C++ classes and routines used by my applications such as argument parser, IO and conversion utilities";
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ doronbehar ];
-> +  };
+###### Motivation for this change
 
-Good to know, Thanks!
+Bump to the latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64468
+base-commit: 08b828d1c5169c08bce148df53cb1215b58e64d0
