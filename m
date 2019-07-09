@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pax-utils: 1.2.2 -> 1.2.4
-Date: Tue, 09 Jul 2019 15:21:51 +0000
-Message-ID: <64522.merged.1562685711@nixpkgs.nixlore.dev>
-In-Reply-To: <64522@nixpkgs.nixlore.dev>
-References: <64522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isoweek: init at 1.3.3
+Date: Tue, 09 Jul 2019 15:26:56 +0000
+Message-ID: <64526.rc301650462@nixpkgs.nixlore.dev>
+In-Reply-To: <64526.rc301617459@nixpkgs.nixlore.dev>
+References: <64526@nixpkgs.nixlore.dev> <64526.rc301617459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64522
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64526#discussion_r301650462
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3190b2f9ec9e7cbf13fc30cef0e1dbf63c1fc0d.
+> diff --git a/pkgs/development/python-modules/isoweek/default.nix b/pkgs/development/python-modules/isoweek/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +    sha256 = "1s7zsf0pab0l9gn6456qadnz5i5h90hafcjwnhx5mq23qjxggwvk";
+> +  };
+> +
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "The module provide the class Week. Instances represent specific weeks spanning Monday to Sunday.";
+> +    homepage = https://github.com/gisle/isoweek;
+
+updated everything per your suggestions, thanks!
