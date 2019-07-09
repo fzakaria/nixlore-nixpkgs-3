@@ -1,31 +1,17 @@
-From: "edef" <edef@edef.eu>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/etcd-cluster: be more lenient about member addition
-Date: Tue, 09 Jul 2019 23:24:57 +0000
-Message-ID: <64548.patch.b3bce2cfa2dc@nixpkgs.nixlore.dev>
-In-Reply-To: <64548@nixpkgs.nixlore.dev>
-References: <64548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
+Date: Tue, 09 Jul 2019 23:29:38 +0000
+Message-ID: <64209.c509847566@nixpkgs.nixlore.dev>
+In-Reply-To: <64209@nixpkgs.nixlore.dev>
+References: <64209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64548/commits/b3bce2cfa2dc9929d8c24989b800e1a10e1a64f3
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-509847566
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/etcd-cluster.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(disclaimer: I only got pinged because I participated in the twitter poll).
 
-diff --git a/nixos/tests/etcd-cluster.nix b/nixos/tests/etcd-cluster.nix
-index 3c4de5950a79..43fde7d59205 100644
---- a/nixos/tests/etcd-cluster.nix
-+++ b/nixos/tests/etcd-cluster.nix
-@@ -140,7 +140,7 @@ in {
-     };
- 
-     subtest "should add another member", sub {
--      $node1->succeed("etcdctl member add node3 https://node3:2380");
-+      $node1->waitUntilSucceeds("etcdctl member add node3 https://node3:2380");
-       $node3->start();
-       $node3->waitForUnit("etcd.service");
-       $node3->waitUntilSucceeds("etcdctl member list | grep 'node3'");
+For me *personally* the `sudo $(which foobar)` workaround is fine (if I understood everything correctly :sweat_smile: ), I don't have any strong opinions about adding further options for this.
