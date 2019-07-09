@@ -1,29 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pydot_ng: fix graphviz path and tests (fixes #64461)
-Date: Tue, 09 Jul 2019 15:12:04 +0000
-Message-ID: <64462.rc301642303@nixpkgs.nixlore.dev>
-In-Reply-To: <64462.rc301351049@nixpkgs.nixlore.dev>
-References: <64462@nixpkgs.nixlore.dev> <64462.rc301351049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-xbuild: 0.5.12 -> 0.5.13
+Date: Tue, 09 Jul 2019 15:18:31 +0000
+Message-ID: <64531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64462#discussion_r301642303
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64531
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydot_ng/default.nix b/pkgs/development/python-modules/pydot_ng/default.nix
-> @@ -16,13 +17,17 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> -  buildInputs = [ pytest unittest2 ];
-> +  patches = [ ./0001-graphviz_path.patch ];
-> +
-> +  postPatch =
-> +    ''
-> +    sed -i 's#NIX_GRAPHVIZ_PATH#"${pkgs.graphviz}/bin"#g' pydot_ng/__init__.py;
+###### Motivation for this change
+Update `cargo-xbuild` to the latest release.
+- https://github.com/rust-osdev/cargo-xbuild/releases/tag/v0.5.13
+###### Things done
 
-Ah, i see, since i used nix-shell, it was giving me an environment with it on path. nix-build would not.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Still wish there was a better way to propagate an executable. :(
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64531
+base-commit: 00898f0adaac797612d9d447cc632a0238a20653
