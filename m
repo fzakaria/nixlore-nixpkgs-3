@@ -1,22 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Drop nodejs-8_x
-Date: Tue, 09 Jul 2019 22:53:41 +0000
-Message-ID: <64336.c509839553@nixpkgs.nixlore.dev>
-In-Reply-To: <64336@nixpkgs.nixlore.dev>
-References: <64336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victor-mono: init at 1.2.1
+Date: Tue, 09 Jul 2019 23:05:03 +0000
+Message-ID: <64544.rc301828472@nixpkgs.nixlore.dev>
+In-Reply-To: <64544.rc301815013@nixpkgs.nixlore.dev>
+References: <64544@nixpkgs.nixlore.dev> <64544.rc301815013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64336#issuecomment-509839553
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64544#discussion_r301828472
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, the overall change looks fine :+1:
-cc nodejs maintainers @gilligan @cko @cillianderoiste
+> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, fetchzip }:
+> +
+> +let
+> +  version = "1.2.1";
 
-Regarding `codimd` (which is probably the reason why I got pinged by ofborg): I just tested it locally and when running the test, the service fails with the following error:
-```
-codimdPostgres# [  583.597186] codimd[2293]: 2019-07-09T22:49:45.136Z - error: uncaughtException: Cannot find module 'diff-match-patch' date=Tue Jul 09 2019 22:49:45 GMT+0000 (Coordinated Universal Time), pid=2294, uid=1000, gid=499, cwd=/var/lib/codimd, execPath=/nix/store/59506cd55zicdmn8rgnw1b728phfh6r1-nodejs-10.16.0/bin/node, version=v10.16.0, argv=[/nix/store/59506cd55zicdmn8rgnw1b728phfh6r1-nodejs-10.16.0/bin/node, /nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/app.js], rss=92327936, heapTotal=72056832, heapUsed=40506992, external=219530, loadavg=[0.95361328125, 0.95703125, 0.55859375], uptime=583, trace=[column=15, file=internal/modules/cjs/loader.js, function=Module._resolveFilename, line=636, method=_resolveFilename, native=false, column=25, file=internal/modules/cjs/loader.js, function=Module._load, line=562, method=_load, native=false, column=17, file=internal/modules/cjs/loader.js, function=Module.require, line=690, method=require, native=false, column=18, file=internal/modules/cjs/helpers.js, function=require, line=25, method=null, native=false, column=22, file=/nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/lib/models/note.js, function=null, line=14, method=null, native=false, column=30, file=internal/modules/cjs/loader.js, function=Module._compile, line=776, method=_compile, native=false, column=10, file=internal/modules/cjs/loader.js, function=Module._extensions..js, line=787, method=.js, native=false, column=32, file=internal/modules/cjs/loader.js, function=Module.load, line=653, method=load, native=false, column=12, file=internal/modules/cjs/loader.js, function=tryModuleLoad, line=593, method=null, native=false, column=3, file=internal/modules/cjs/loader.js, function=Module._load, line=585, method=_load, native=false, column=17, file=internal/modules/cjs/loader.js, function=Module.require, line=690, method=require, native=false, column=18, file=internal/modules/cjs/helpers.js, function=require, line=25, method=null, native=false, column=61, file=/nix/store/qcvlqm3xlyps3jkwzqs6myvky83hc5bn-node_sequelize-3.34.0/lib/node_modules/sequelize/lib/sequelize.js, function=Sequelize.import, line=686, method=import, native=false, column=35, file=/nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/lib/models/index.js, function=null, line=45, method=null, native=false, column=null, file=null, function=Array.forEach, line=null, method=forEach, native=false, column=6, file=/nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/lib/models/index.js, function=null, line=44, method=null, native=false], stack=[Error: Cannot find module 'diff-match-patch',     at Function.Module._resolveFilename (internal/modules/cjs/loader.js:636:15),     at Function.Module._load (internal/modules/cjs/loader.js:562:25),     at Module.require (internal/modules/cjs/loader.js:690:17),     at require (internal/modules/cjs/helpers.js:25:18),     at Object.<anonymous> (/nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/lib/models/note.js:14:22),     at Module._compile (internal/modules/cjs/loader.js:776:30),     at Object.Module._extensions..js (internal/modules/cjs/loader.js:787:10),     at Module.load (internal/modules/cjs/loader.js:653:32),     at tryModuleLoad (internal/modules/cjs/loader.js:593:12),     at Function.Module._load (internal/modules/cjs/loader.js:585:3),     at Module.require (internal/modules/cjs/loader.js:690:17),     at require (internal/modules/cjs/helpers.js:25:18),     at Sequelize.import (/nix/store/qcvlqm3xlyps3jkwzqs6myvky83hc5bn-node_sequelize-3.34.0/lib/node_modules/sequelize/lib/sequelize.js:686:61),     at /nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/lib/models/index.js:45:35,     at Array.forEach (<anonymous>),     at Object.<anonymous> (/nix/store/iif2f1bgmc6cvbnk2gbi0xdk320r3acv-codimd-1.2.0/lib/models/index.js:44:6)]
-```
-However I don't think that `codimd` is a blocker for this, also @WilliButz made some awesome progress in repackaging this with `yarn2nix` in #60429. As there's now a `codimd/server` 1.4.0 it should be ready soon anway :)
+ah, disregard then. :)
+
+makes sense from the perspective of a tarball not really expected to have a versioning scheme :)
