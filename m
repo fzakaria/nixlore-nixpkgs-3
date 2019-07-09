@@ -1,40 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stern: 1.10.0 -> 1.11.0
-Date: Tue, 09 Jul 2019 10:11:23 +0000
-Message-ID: <64478.patch.7fa4b5f0bd80@nixpkgs.nixlore.dev>
-In-Reply-To: <64478@nixpkgs.nixlore.dev>
-References: <64478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] notable: 1.4.0 -> 1.7.3
+Date: Tue, 09 Jul 2019 10:14:03 +0000
+Message-ID: <64479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64478/commits/7fa4b5f0bd80155cac4c1d915838fb95a981d48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64479
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/stern/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/stern/default.nix b/pkgs/applications/networking/cluster/stern/default.nix
-index bb0f3229ea5e..3218e6a25b39 100644
---- a/pkgs/applications/networking/cluster/stern/default.nix
-+++ b/pkgs/applications/networking/cluster/stern/default.nix
-@@ -4,7 +4,7 @@ let isCrossBuild = stdenv.hostPlatform != stdenv.buildPlatform; in
- 
- buildGoPackage rec {
-   name = "stern-${version}";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   goPackagePath = "github.com/wercker/stern";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "wercker";
-     repo = "stern";
-     rev = "${version}";
--    sha256 = "05wsif0pwh2v4rw4as36f1d9r149zzp2nyc0z4jwnj9nx58nfpll";
-+    sha256 = "0xndlq0ks8flzx6rdd4lnkxpkbvdy9sj1jwys5yj7p989ls8by3n";
-   };
- 
-   goDeps = ./deps.nix;
+Not sure why we (I?) missed updating 1.5.1,
+but 1.6.0 looks good here :).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64479
+base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
