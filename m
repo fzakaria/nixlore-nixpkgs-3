@@ -1,39 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2pd: 2.26.0 -> 2.27.0
-Date: Tue, 09 Jul 2019 11:09:53 +0000
-Message-ID: <64494.patch.c27be5a3e084@nixpkgs.nixlore.dev>
-In-Reply-To: <64494@nixpkgs.nixlore.dev>
-References: <64494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okteta: 0.26.1 -> 0.26.2
+Date: Tue, 09 Jul 2019 11:11:48 +0000
+Message-ID: <64495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64494/commits/c27be5a3e08463eef88e7dd9abee98b3a9ca0bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64495
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PurpleI2P/i2pd/releases/tag/2.27.0
----
- pkgs/tools/networking/i2pd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index 050f1c9cd4a5..fe25530e753d 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -11,13 +11,13 @@ stdenv.mkDerivation rec {
- 
-   name = pname + "-" + version;
-   pname = "i2pd";
--  version = "2.26.0";
-+  version = "2.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = pname;
-     rev = version;
--    sha256 = "1za7h449dnnw9h6nx33s5ai3qkakah37yg686a2sp8qynrb0h93h";
-+    sha256 = "00y0y57z84gakwa88zzm0g3ixgc6y7zm35rjiysiajzvmdq5w1wf";
-   };
- 
-   buildInputs = with stdenv.lib; [ boost zlib openssl ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64495
+base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
