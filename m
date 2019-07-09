@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsi686Linux.qt5.qtbase fails to build
-Date: Tue, 09 Jul 2019 02:56:56 +0000
-Message-ID: <63829.c509467324@nixpkgs.nixlore.dev>
-In-Reply-To: <63829@nixpkgs.nixlore.dev>
-References: <63829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
+Date: Tue, 09 Jul 2019 03:53:36 +0000
+Message-ID: <63738.c509476811@nixpkgs.nixlore.dev>
+In-Reply-To: <63738@nixpkgs.nixlore.dev>
+References: <63738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63829#issuecomment-509467324
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#issuecomment-509476811
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avnik it is unrelated to the ultimate cause, yes. It is still a useful workaround for the *symptom* that tadeokondrak was dealing with (being unable to build wine). I mis-judged whether or not that would be clear from context...
+@GrahamcOfBorg build vlang
