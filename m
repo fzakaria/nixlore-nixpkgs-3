@@ -1,19 +1,21 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "blueyed" <blueyed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing LibLUV dependency for most recent neovim versions
-Date: Tue, 09 Jul 2019 14:00:15 +0000
-Message-ID: <64400.c509654512@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2019 14:09:53 +0000
+Message-ID: <64400.c509658305@nixpkgs.nixlore.dev>
 In-Reply-To: <64400@nixpkgs.nixlore.dev>
 References: <64400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-509654512
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-509658305
+X-GitHub-Login: blueyed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blueyed nixpkgs internally uses Luarocks 3.1.3 currently, so if post-1.3.0 luv changes have caused issues building with Luarocks 3.1.3 in general (rather than just in neovim's bundled build system), then yes, we'd want to wait for you/someone else to figure that out :P.
+@Shados 
+I see.. :)
 
-More broadly though, I am interested in knowing what issues you've run into with Luarocks 3, at least on the Linux side.
+For Linux it's only that we have to switch to "make install" instead of "make bootstrap".  https://github.com/luarocks/luarocks/pull/1043 should fix this.
+That's a good work around I guess - I am not sure why "bootstrap" was used in the first place, or what benefits it would provide.
 
-EDIT: Feel free to poke me on Freenode (same nick) if you want to discuss.
+The (main) issue on Windows is fixed via https://github.com/luvit/luv/commit/9d28d38cfd0b6d966c061a35cf89b930364e228b (released already).
