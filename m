@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.98 -> 2.4.99
-Date: Tue, 09 Jul 2019 20:01:22 +0000
-Message-ID: <64504.c509786235@nixpkgs.nixlore.dev>
-In-Reply-To: <64504@nixpkgs.nixlore.dev>
-References: <64504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakounePlugins.kak-ansi: init at 0.2.1
+Date: Tue, 09 Jul 2019 20:05:19 +0000
+Message-ID: <64310.rc301769984@nixpkgs.nixlore.dev>
+In-Reply-To: <64310@nixpkgs.nixlore.dev>
+References: <64310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64504#issuecomment-509786235
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64310#discussion_r301769984
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-github reviewer heuristic choses YOU, @Infinisil! (no listed maintainer, unfortunately.  Looks straightforward but always like a second pair of eyes on fairly core things like this :)).
+> diff --git a/pkgs/applications/editors/kakoune/plugins.nix b/pkgs/applications/editors/kakoune/plugins.nix
+> @@ -1,5 +1,42 @@
+> [...]
+> +        /^declare-option.* ansi_filter /,/^}/d
+> +      ' rc/ansi.kak >$out/share/kak/autoload/plugins/ansi.kak
+> +    '';
+> +
+> +    meta = with stdenv.lib; {
+> +      description = "Kakoune support for rendering ANSI code.";
+> +      homepage = "https://github.com/eraserhd/kak-ansi";
+> +      license = licenses.publicDomain;
+
+I don’t see a license statement upstream. I realise this is your software, but there should still be some indication of the license that isn’t just the fact that you wrote the Nix package.
