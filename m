@@ -1,17 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/graylog: minor fixes, add test
-Date: Tue, 09 Jul 2019 22:13:45 +0000
-Message-ID: <64463.c509829695@nixpkgs.nixlore.dev>
-In-Reply-To: <64463@nixpkgs.nixlore.dev>
-References: <64463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavpack: Vulnerability roundup 71
+Date: Tue, 09 Jul 2019 22:20:16 +0000
+Message-ID: <64372.rc301817872@nixpkgs.nixlore.dev>
+In-Reply-To: <64372.patch.2b86df786d38@nixpkgs.nixlore.dev>
+References: <64372@nixpkgs.nixlore.dev> <64372.patch.2b86df786d38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64463#issuecomment-509829695
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64372#discussion_r301817872
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build systemd-journal2gelf
+> diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
+> @@ -13,6 +13,44 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchpatch {
+> +      url = "https://github.com/dbry/WavPack/commit/26cb47f99d481ad9b93eeff80d26e6b63bbd7e15.patch";
+> +      name = "CVE-2018-10536-CVE-2018-10537.patch";
+> +      sha256 = "0s0fyycd4x7pw4vl1yp2vp4zrlk04j85idvnxz5h96fj6196anw6";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://github.com/dbry/WavPack/commit/6f8bb34c2993a48ab9afbe353e6d0cff7c8d821d.patch";
+> +      name = "CVE-2018-10538-CVE-2018-10539VE-2018-10540.patch";
 
-@grahamc regarding the broken test (https://logs.nix.ci/?key=nixos/nixpkgs.64463&attempt_id=b0ca9079-3d92-4a62-a55c-bb597f39de50): it seems as there's a timeout in systemd while waiting to get graylog started. This is because I hard a hard time getting graylog to connect with elasticsearch in the test which is why I figured that the "until-sleep" hack is the best solution for the test.  As I'm not that familiar with NixOS's build infrastructure: do you have any suggestion on how we should work around these timeouts? In the end it'll always take a long time to get the services started in environments with less power I guess.
+Typo?
+```suggestion
+      name = "CVE-2018-10538-CVE-2018-10539-CVE-2018-10540.patch";
+```
