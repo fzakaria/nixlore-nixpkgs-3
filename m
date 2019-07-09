@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: fix bad merge of cargo-vendor entry and formatting
-Date: Tue, 09 Jul 2019 08:46:08 +0000
-Message-ID: <63911.c509551200@nixpkgs.nixlore.dev>
-In-Reply-To: <63911@nixpkgs.nixlore.dev>
-References: <63911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable cross compilation on buildGoPackage
+Date: Tue, 09 Jul 2019 09:03:55 +0000
+Message-ID: <63603.c509557957@nixpkgs.nixlore.dev>
+In-Reply-To: <63603@nixpkgs.nixlore.dev>
+References: <63603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63911#issuecomment-509551200
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63603#issuecomment-509557957
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 thanks!
+@Mic92 Since this PR induces a mass rebuild, is it a good idea to target `staging` branch instead?
