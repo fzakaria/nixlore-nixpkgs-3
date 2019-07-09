@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple DEs with GDM
-Date: Wed, 05 Jun 2019 13:08:56 +0000
-Message-ID: <24719.closed.1559740136@nixpkgs.nixlore.dev>
-In-Reply-To: <24719@nixpkgs.nixlore.dev>
-References: <24719@nixpkgs.nixlore.dev>
+Subject: Re: Mastodon
+Date: Tue, 09 Jul 2019 13:32:58 +0000
+Message-ID: <24600.c509643907@nixpkgs.nixlore.dev>
+In-Reply-To: <24600@nixpkgs.nixlore.dev>
+References: <24600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24719
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24600#issuecomment-509643907
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@petabyteboy any plans to open a PR? I have plans to deploy a mastadon server via nix. I could help get this started if you would like
