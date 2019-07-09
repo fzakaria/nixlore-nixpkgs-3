@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.rq: init at 1.1.0
-Date: Tue, 09 Jul 2019 21:16:19 +0000
-Message-ID: <64525.rc301797738@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2019 21:19:05 +0000
+Message-ID: <64525.rc301798781@nixpkgs.nixlore.dev>
 In-Reply-To: <64525.patch.3188402aab10@nixpkgs.nixlore.dev>
 References: <64525@nixpkgs.nixlore.dev> <64525.patch.3188402aab10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64525#discussion_r301797738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64525#discussion_r301798781
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
 > @@ -0,0 +1,23 @@
 > [...]
-> +  version = "1.0";
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 > +  checkInputs = [ pytest ];
+> +  buildInputs = [ mock ];
 
-For me at least, this _finds_ zero tests, and looking into this project's tests, they appear to heavily depend on having a running redis server (https://github.com/rq/rq/blob/d0884be9296cf2cba2428d5d90cdeda65a550296/run_tests), which is something we can't do. So you're probably better off adding `doCheck = false` and a comment of something like "tests require a running redis server".
+Again, this doesn't appear necessary to me.
