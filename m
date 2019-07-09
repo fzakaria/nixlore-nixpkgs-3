@@ -1,43 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxipng: 2.2.1 -> 2.2.2
-Date: Tue, 09 Jul 2019 11:02:12 +0000
-Message-ID: <64490.patch.1011fad68c24@nixpkgs.nixlore.dev>
-In-Reply-To: <64490@nixpkgs.nixlore.dev>
-References: <64490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] powerstat: 0.02.18 -> 0.02.19
+Date: Tue, 09 Jul 2019 11:03:55 +0000
+Message-ID: <64491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64490/commits/1011fad68c24b065815b10b70a3c8f2c9d7d843b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64491
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/oxipng/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/oxipng/default.nix b/pkgs/tools/graphics/oxipng/default.nix
-index 853d30b8e352..58743d948b4a 100644
---- a/pkgs/tools/graphics/oxipng/default.nix
-+++ b/pkgs/tools/graphics/oxipng/default.nix
-@@ -1,17 +1,17 @@
- { stdenv, fetchFromGitHub, rustPlatform }:
- 
- rustPlatform.buildRustPackage rec {
--  version = "2.2.1";
-+  version = "2.2.2";
-   pname = "oxipng";
- 
-   src = fetchFromGitHub {
-     owner = "shssoichiro";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1r195x3wdkshjwy23fpqsyyrw7iaj7yb39nhcnx9d4nhgq8w0pcl";
-+    sha256 = "07amczmyqs09zfp564nk8jy1n65y8pvk89qq6jv5k8npai8zvixn";
-   };
- 
--  cargoSha256 = "1mjqkjrnh5gw39qjni574qh7k4p891xbb4ip2q69cm177ffbghiz";
-+  cargoSha256 = "1fkghjzsyg27n6k2yki0yhbdmmb1whgy5fjpydpjm4yv448nhhbm";
- 
-   # https://crates.io/crates/cloudflare-zlib#arm-vs-nightly-rust
-   cargoBuildFlags = [ "--features=cloudflare-zlib/arm-always" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64491
+base-commit: e449caf6063124c8b5791acda96ac082ae42ecd9
