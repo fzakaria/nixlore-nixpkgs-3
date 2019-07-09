@@ -1,46 +1,29 @@
-From: "kindaro" <kindaro@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkg-config does not know any libraries.
-Date: Tue, 09 Jul 2019 15:02:36 +0000
-Message-ID: <64530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pydot_ng: fix graphviz path and tests (fixes #64461)
+Date: Tue, 09 Jul 2019 15:12:04 +0000
+Message-ID: <64462.rc301642303@nixpkgs.nixlore.dev>
+In-Reply-To: <64462.rc301351049@nixpkgs.nixlore.dev>
+References: <64462@nixpkgs.nixlore.dev> <64462.rc301351049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64530
-X-GitHub-Login: kindaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64462#discussion_r301642303
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/pydot_ng/default.nix b/pkgs/development/python-modules/pydot_ng/default.nix
+> @@ -16,13 +17,17 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> -  buildInputs = [ pytest unittest2 ];
+> +  patches = [ ./0001-graphviz_path.patch ];
+> +
+> +  postPatch =
+> +    ''
+> +    sed -i 's#NIX_GRAPHVIZ_PATH#"${pkgs.graphviz}/bin"#g' pydot_ng/__init__.py;
 
-I need to have some libraries, such as `libsystemd`, available and visible with `pkg-config` to do my programming. Unfortunately, I discover that `pkg-config --list-all` output is completely blank. I can fix it by an appropriate assignment of `PKG_CONFIG_PATH`, but I would expect it to work out
-of the box.
+Ah, i see, since i used nix-shell, it was giving me an environment with it on path. nix-build would not.
 
-### Steps to reproduce
-
-Install Nix and then install `systemd` and `pkg-config` via `nix-env`.
-
-    % pkg-config --modversion libsystemd
-    Package libsystemd was not found in the pkg-config search path.
-    Perhaps you should add the directory containing `libsystemd.pc'
-    to the PKG_CONFIG_PATH environment variable
-    No package 'libsystemd' found
-    % export PKG_CONFIG_PATH=$(dirname `find /nix -name 'libsystemd.pc'`)
-    % pkg-config --modversion libsystemd
-    242
-
-## Technical details
-
-    % nix-shell -p nix-info --run "nix-info -m"
-    warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixpkgs' does not exist, ignoring
-    warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixpkgs' does not exist, ignoring
-     - system: `"x86_64-linux"`
-     - host os: `Linux 5.1.16-arch1-1-ARCH, Arch Linux, noversion`
-     - multi-user?: `yes`
-     - sandbox: `yes`
-     - version: `nix-env (Nix) 2.2.2`
-     - channels(kindaro): `"nixpkgs-19.09pre184803.d567c486ca5"`
-    warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixpkgs' does not exist, ignoring
-     - nixpkgs: `/home/kindaro/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/64530
+Still wish there was a better way to propagate an executable. :(
