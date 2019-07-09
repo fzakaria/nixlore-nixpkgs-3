@@ -1,16 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clojure: 1.10.0.442 -> 1.10.1.462
-Date: Tue, 09 Jul 2019 07:27:07 +0000
-Message-ID: <63942.c509524290@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2019 07:52:33 +0000
+Message-ID: <63942.c509532623@nixpkgs.nixlore.dev>
 In-Reply-To: <63942@nixpkgs.nixlore.dev>
 References: <63942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63942#issuecomment-509524290
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63942#issuecomment-509532623
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the mean time, a new clojure version was released, 1.10.1.462, with mininal changes (original update was to 1.10.1.458)
-I updated the PR, but if previous version worked, this should too
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/28
