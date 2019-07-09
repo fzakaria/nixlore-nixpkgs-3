@@ -1,56 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pytricia: unstable-2019-01-16 -> 1.0.0
-Date: Tue, 09 Jul 2019 08:14:56 +0000
-Message-ID: <64470.patch.7055c2c5c670@nixpkgs.nixlore.dev>
-In-Reply-To: <64470@nixpkgs.nixlore.dev>
-References: <64470@nixpkgs.nixlore.dev>
+Subject: pkgsStatic.borgbackup fails
+Date: Tue, 09 Jul 2019 08:16:24 +0000
+Message-ID: <64471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64470/commits/7055c2c5c6708bf20999200dc1b361d0c32244ea
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64471
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytricia/default.nix       | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+I tried to build a static version of `borgbackup`, but it failed:
 
-diff --git a/pkgs/development/python-modules/pytricia/default.nix b/pkgs/development/python-modules/pytricia/default.nix
-index 2f95d7fcecb2..523b64897771 100644
---- a/pkgs/development/python-modules/pytricia/default.nix
-+++ b/pkgs/development/python-modules/pytricia/default.nix
-@@ -1,22 +1,23 @@
--{ stdenv
-+{ lib
- , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- }:
- 
- buildPythonPackage rec {
-   pname = "pytricia";
--  version = "unstable-2019-01-16";
-+  version = "1.0.0";
- 
--  src = fetchFromGitHub {
--    owner = "jsommers";
--    repo = pname;
--    rev = "4ba88f68c3125f789ca8cd1cfae156e1464bde87";
--    sha256 = "0qp5774xkm700g35k5c76pck8pdzqlyzbaqgrz76a1yh67s2ri8h";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1nlhmnx2y3x17fcnspl4jargl1q9w8clwr8bqk32b6j5bbh0swy8";
-   };
- 
--  meta = with stdenv.lib; {
-+  # no tests in pypi, and no github releases
-+  doCheck = false;
-+
-+  meta = with lib; {
-     description = "A library for fast IP address lookup in Python";
--    homepage = https://github.com/jsommers/pytricia;
-+    homepage = "https://github.com/jsommers/pytricia";
-     license = with licenses; [ lgpl3Plus ];
-     maintainers = with maintainers; [ mkg ];
-   };
+```
+$ nix build pkgsStatic.borgbackup -f .
+…
+builder for '/nix/store/8xji6vq74qz05bansmk362vfqi005dgg-keyutils-1.6-x86_64-unknown-linux-musl.drv' failed with exit code 1; last 10 log lines:
+  grep: /usr/lib/rpm: No such file or directory
+  x86_64-unknown-linux-musl-gcc -I. -g -Wall -Werror -o keyctl.o -c keyctl.c
+  x86_64-unknown-linux-musl-gcc -I. -DPKGBUILD="\"1970-01-01\"" -DPKGVERSION="\"keyutils-1.6\"" -DAPIVERSION="\"libkeyutils-1.8\"" -g -Wall -Werror -fPIC -o keyutils.os -c keyutils.c
+  x86_64-unknown-linux-musl-gcc -g -Wall -Werror -fPIC  -shared -Wl,-soname,libkeyutils.so.1 -Wl,--version-script,version.lds -o libkeyutils.so.1.8 keyutils.os
+  /nix/store/b2zlnsp56ccrq2y0ybgwlm3m2ils7xhj-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/zyrpxbdzmqpi2yvxypxkwsp5d2z3g05j-x86_64-unknown-linux-musl-stage-final-gcc-debug-7.4.0/lib/gcc/x86_64-unknown-linux-musl/7.4.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
+  /nix/store/b2zlnsp56ccrq2y0ybgwlm3m2ils7xhj-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/zyrpxbdzmqpi2yvxypxkwsp5d2z3g05j-x86_64-unknown-linux-musl-stage-final-gcc-debug-7.4.0/lib/gcc/x86_64-unknown-linux-musl/7.4.0/crtend.o: relocation R_X86_64_32 against `.ctors' can not be used when making a shared object; recompile with -fPIC
+  /nix/store/b2zlnsp56ccrq2y0ybgwlm3m2ils7xhj-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: final link failed: nonrepresentable section on output
+  collect2: error: ld returned 1 exit status
+  make: *** [Makefile:138: libkeyutils.so.1.8] Error 1
+  builder for '/nix/store/8xji6vq74qz05bansmk362vfqi005dgg-keyutils-1.6-x86_64-unknown-linux-musl.drv' failed with exit code 2
+cannot build derivation '/nix/store/1amll33h5m5c1w5lvd08iz3rjilzkfq1-libkrb5-1.17-x86_64-unknown-linux-musl.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/p0lqychn6d30nh4kfd0i77xi984m6nqx-openssh-7.9p1-x86_64-unknown-linux-musl.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/28fcvpfy6db21vcw3sckn2pw7rb8b75w-borgbackup-1.1.10-x86_64-unknown-linux-musl.drv': 1 dependencies couldn't be built
+```
+
+This is with `nixpkgs` revision 6cc7e33ac8ac7b255bd621e8fbfb29c1fd49966e
+
+It is not super important to me, so if reports about a random package not building statically are not helpful at this point, feel free to just close this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64471
