@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-you-should-use: init at 1.1.0
-Date: Tue, 09 Jul 2019 00:45:36 +0000
-Message-ID: <63920.c509443828@nixpkgs.nixlore.dev>
-In-Reply-To: <63920@nixpkgs.nixlore.dev>
-References: <63920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-layout-manager: init at unstable-2019-06-19
+Date: Tue, 09 Jul 2019 00:45:44 +0000
+Message-ID: <63709.c509443858@nixpkgs.nixlore.dev>
+In-Reply-To: <63709@nixpkgs.nixlore.dev>
+References: <63709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63920#issuecomment-509443828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63709#issuecomment-509443858
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
