@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws: init at v0.3.2
-Date: Wed, 10 Jul 2019 10:25:20 +0000
-Message-ID: <64549.c510005105@nixpkgs.nixlore.dev>
-In-Reply-To: <64549@nixpkgs.nixlore.dev>
-References: <64549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systems/doubles.nix: add Apple doubles
+Date: Wed, 10 Jul 2019 10:37:58 +0000
+Message-ID: <64450.c510008710@nixpkgs.nixlore.dev>
+In-Reply-To: <64450@nixpkgs.nixlore.dev>
+References: <64450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64549#issuecomment-510005105
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64450#issuecomment-510008710
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I have added all requested changes :-)
+I attempted to fix it, but it's not clear to me when we want it to have `ios` and when `darwin`. Reverted in ce2f74df2cade57e74c235292c8b074281903e71.
