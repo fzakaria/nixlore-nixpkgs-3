@@ -1,37 +1,45 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
-Date: Wed, 10 Jul 2019 22:28:46 +0000
-Message-ID: <64607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gimpPlugins.gimplensfun: 0.2.4 -> unstable-2018-10-21
+Date: Wed, 10 Jul 2019 22:28:47 +0000
+Message-ID: <64607.patch.15dd4479cfd2@nixpkgs.nixlore.dev>
+In-Reply-To: <64607@nixpkgs.nixlore.dev>
+References: <64607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607/commits/15dd4479cfd2ddda93e74eba470bd34df098b34f
 X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #64586
-
-###### Things done
-
-Path size `1803392632` vs `1798388408` when building against `exiv2 0.26.2018.12.30`
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes broken build with exiv2-0.27.1 by using gexiv2 instead
 ---
+ pkgs/applications/graphics/gimp/plugins/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64607
-base-commit: feb06947c89a96ccf4b44a48b3c8aa3762cf71c3
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 1787b1d9e7fc..008bfdf881e5 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -157,17 +157,17 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
+   ufraw = pkgs.ufraw.gimpPlugin;
+ 
+   gimplensfun = pluginDerivation rec {
+-    version = "0.2.4";
++    version = "unstable-2018-10-21";
+     name = "gimplensfun-${version}";
+ 
+     src = fetchFromGitHub {
+       owner = "seebk";
+       repo = "GIMP-Lensfun";
+-      rev = version;
+-      sha256 = "0zlmp9v732qmzj083mnk5z421s57mnckmpjhiw890wmmwzj2lhxz";
++      rev = "1c5a5c1534b5faf098b7441f8840d22835592f17";
++      sha256 = "1jj3n7spkjc63aipwdqsvq9gi07w13bb1v8iqzvxwzld2kxa3c8w";
+     };
+ 
+-    buildInputs = with pkgs; [ lensfun exiv2 ];
++    buildInputs = with pkgs; [ lensfun gexiv2 ];
+ 
+     installPhase = "
+       installPlugins gimp-lensfun
