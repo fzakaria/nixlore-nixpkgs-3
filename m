@@ -1,27 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Wed, 10 Jul 2019 11:37:52 +0000
-Message-ID: <63589.rc302019018@nixpkgs.nixlore.dev>
-In-Reply-To: <63589.rc302016376@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev> <63589.rc302016376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
+Date: Wed, 10 Jul 2019 11:47:52 +0000
+Message-ID: <63871.rc302022617@nixpkgs.nixlore.dev>
+In-Reply-To: <63871.patch.be8467f7c709@nixpkgs.nixlore.dev>
+References: <63871@nixpkgs.nixlore.dev> <63871.patch.be8467f7c709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r302019018
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#discussion_r302022617
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,145 @@
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -42,4 +44,25 @@
 > [...]
-> +          List of Systemd services to require and await for when starting the application service.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = let
-> +    dataDir = "/var/lib/mautrix-telegram";
+> +  #              -> ( Path -> String -> a )
+> +  #              -> Path
+> +  #              -> { Path = a }
+> +  # This maps a function `f` over the entries filtered by `filter` in a directory located at `path`. 
+> +  # It doesn't recurse over subdirectories.
+> +  filterMapDir = filter: f: path:
+> +    #Sets are lexically sorted by key
+> +    let files = builtins.readDir path;
 
-There's generally very little value to be gained by making this configurable. It especially complicates the module because systemd's convenient `StateDirectory` can't be used anymore.
+Why hard-code the `readDir`?
+
+If you change the signature to take the resulting data structure of `readDir` instead of a `Path`, the user can chain multiple invocations (and do other transformations), and the function becomes more composable.
