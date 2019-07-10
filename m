@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll-images: unmark as broken
-Date: Wed, 10 Jul 2019 08:02:39 +0000
-Message-ID: <63530.c509955507@nixpkgs.nixlore.dev>
-In-Reply-To: <63530@nixpkgs.nixlore.dev>
-References: <63530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] gitlab: 11.10.4 -> 11.11.3
+Date: Wed, 10 Jul 2019 08:33:02 +0000
+Message-ID: <63056.c509966050@nixpkgs.nixlore.dev>
+In-Reply-To: <63056@nixpkgs.nixlore.dev>
+References: <63056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63530#issuecomment-509955507
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63056#issuecomment-509966050
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's fine that way. Thank you.
+Thank you, moving this party to #64550.
