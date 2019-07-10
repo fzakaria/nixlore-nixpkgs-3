@@ -1,28 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Wed, 10 Jul 2019 12:02:30 +0000
-Message-ID: <63589.rc302027610@nixpkgs.nixlore.dev>
-In-Reply-To: <63589.rc302016761@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev> <63589.rc302016761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.03] gnupg: change default keyserver to non-SKS
+Date: Wed, 10 Jul 2019 14:31:45 +0000
+Message-ID: <63964.c510086516@nixpkgs.nixlore.dev>
+In-Reply-To: <63964@nixpkgs.nixlore.dev>
+References: <63964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#discussion_r302027610
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63964#issuecomment-510086516
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-telegram.nix b/nixos/modules/services/misc/mautrix-telegram.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +      preStart = ''
-> +        # run automatic database init and migration scripts
-> +        ${pkgs.mautrix-telegram.alembic}/bin/alembic -x config='${serviceConfig}' upgrade head
-> +      '';
-> +
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        StateDirectory = baseNameOf dataDir;
-
-`StateDirectory = baseNameOf dataDir` makes systemd create `/var/lib/mautrix-telegram`.
-Everything is contained within that directory.
+@lheckemann @samueldr Could you confirm whether you're OK or not with merging this? It sounds like a complex enough decision to warrant some comment from one of you. All the information needed for deciding should be available in the comment at https://github.com/NixOS/nixpkgs/pull/63964#issuecomment-507075222 and the post by @dkg just below.
