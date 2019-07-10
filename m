@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Wed, 10 Jul 2019 17:47:42 +0000
-Message-ID: <64319.c510161716@nixpkgs.nixlore.dev>
-In-Reply-To: <64319@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Wed, 10 Jul 2019 17:58:35 +0000
+Message-ID: <64457.c510165700@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-510161716
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-510165700
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Axel-Naumann Thanks again for your insight!
-
-@thomasjm Are you interested in implementing this? I think we could just reuse `clang_5` and `llvm_5` and override their `src` to the "cling-patches" versions. This should simplify most problems we are dealing with here. Or we could merge this as is, but this way the `cling` will probably have conflicts with `stdenv` on darwin and `stdenvClang` on linux.
+My latest [build log](https://gist.github.com/zacts/0c87857ba43fca16479f9a990f669061) via the 'add home for rubinius tests' commit. This is a freshly cloned version of @manveru's nixpkgs repo.
