@@ -1,78 +1,98 @@
 From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] kernel: openrazer: init at 2.6.0
-Date: Wed, 10 Jul 2019 01:00:31 +0000
-Message-ID: <64552.patch.bcbadc5ba238@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] openrazer-daemon: init at 2.6.0
+Date: Wed, 10 Jul 2019 01:00:32 +0000
+Message-ID: <64552.patch.d2c4d4d6b69d@nixpkgs.nixlore.dev>
 In-Reply-To: <64552@nixpkgs.nixlore.dev>
 References: <64552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552/commits/bcbadc5ba238574467175dcfc80abe7738114935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552/commits/d2c4d4d6b69d7ebf954ffe2729d87c815a6a59a7
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/openrazer/driver.nix | 39 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/os-specific/linux/openrazer/driver.nix
+ .../python-modules/openrazer/daemon.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openrazer/daemon.nix
 
-diff --git a/pkgs/os-specific/linux/openrazer/driver.nix b/pkgs/os-specific/linux/openrazer/driver.nix
+diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
 new file mode 100644
-index 000000000000..355108f56e46
+index 000000000000..6e3ab1e78338
 --- /dev/null
-+++ b/pkgs/os-specific/linux/openrazer/driver.nix
-@@ -0,0 +1,39 @@
-+{ coreutils
++++ b/pkgs/development/python-modules/openrazer/daemon.nix
+@@ -0,0 +1,45 @@
++{ buildPythonApplication
++, daemonize
++, dbus-python
 +, fetchFromGitHub
-+, kernel
++, fetchpatch
++, gobject-introspection
++, gtk3
++, makeWrapper
++, pygobject3
++, pyudev
++, setproctitle
 +, stdenv
-+, utillinux
++, wrapGAppsHook
 +}:
 +
 +let
-+  common = import ../../../development/python-modules/openrazer/common.nix { inherit stdenv fetchFromGitHub; };
++  common = import ./common.nix { inherit stdenv fetchFromGitHub; };
 +in
-+stdenv.mkDerivation (common // {
-+  name = "openrazer-${common.version}-${kernel.version}";
++buildPythonApplication (common // rec {
++  pname = "openrazer_daemon";
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
++  sourceRoot = "source/daemon";
 +
-+  buildFlags = [
-+    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.version}/build"
++  outputs = [ "out" "man" ];
++
++  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
++
++  propagatedBuildInputs = [
++    daemonize
++    dbus-python
++    gobject-introspection
++    gtk3
++    pygobject3
++    pyudev
++    setproctitle
 +  ];
 +
-+  installPhase = ''
-+    binDir="$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hid"
-+    mkdir -p "$binDir"
-+    cp -v driver/*.ko "$binDir"
-+    RAZER_MOUNT_OUT="$out/bin/razer_mount"
-+    RAZER_RULES_OUT="$out/etc/udev/rules.d/99-razer.rules"
-+    install -m 644 -v -D install_files/udev/99-razer.rules $RAZER_RULES_OUT
-+    install -m 755 -v -D install_files/udev/razer_mount $RAZER_MOUNT_OUT
-+    substituteInPlace $RAZER_RULES_OUT \
-+      --replace razer_mount $RAZER_MOUNT_OUT
-+    substituteInPlace $RAZER_MOUNT_OUT \
-+      --replace /usr/bin/logger ${utillinux}/bin/logger \
-+      --replace chgrp ${coreutils}/bin/chgrp \
-+      --replace "PATH='/sbin:/bin:/usr/sbin:/usr/bin'" ""
++  postBuild = ''
++    DESTDIR="$out" PREFIX="" make install manpages
 +  '';
 +
 +  meta = common.meta // {
-+    description = "An entirely open source Linux driver that allows you to manage your Razer peripherals on GNU/Linux";
++    description = "An entirely open source user-space daemon that allows you to manage your Razer peripherals on GNU/Linux";
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e21f26634a37..0c29526f5e44 100644
+index 0c29526f5e44..5fa6f97cf943 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15856,6 +15856,8 @@ in
-     nvidia_x11_beta      = nvidiaPackages.beta;
-     nvidia_x11           = nvidiaPackages.stable;
+@@ -19998,6 +19998,8 @@ in
  
-+    openrazer = callPackage ../os-specific/linux/openrazer/driver.nix { };
+   openmpt123 = callPackage ../applications/audio/openmpt123 { };
+ 
++  openrazer-daemon = with python3Packages; toPythonApplication openrazer-daemon;
 +
-     ply = callPackage ../os-specific/linux/ply { };
+   opusfile = callPackage ../applications/audio/opusfile { };
  
-     r8168 = callPackage ../os-specific/linux/r8168 { };
+   opusTools = callPackage ../applications/audio/opus-tools { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9570f110c076..169eeb5b41c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2570,6 +2570,8 @@ in {
+   odfpy = callPackage ../development/python-modules/odfpy { };
+ 
+   openrazer = callPackage ../development/python-modules/openrazer/pylib.nix { };
++  openrazer-daemon = callPackage ../development/python-modules/openrazer/daemon.nix { };
++
+   oset = callPackage ../development/python-modules/oset { };
+ 
+   pamela = callPackage ../development/python-modules/pamela { };
