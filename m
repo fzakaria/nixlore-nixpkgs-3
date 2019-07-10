@@ -1,15 +1,21 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-settings: Install desktop file and icon.
-Date: Wed, 10 Jul 2019 20:47:00 +0000
-Message-ID: <63851.c510222623@nixpkgs.nixlore.dev>
-In-Reply-To: <63851@nixpkgs.nixlore.dev>
-References: <63851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: fix darwin build
+Date: Wed, 10 Jul 2019 22:34:37 +0000
+Message-ID: <63627.c510256238@nixpkgs.nixlore.dev>
+In-Reply-To: <63627@nixpkgs.nixlore.dev>
+References: <63627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63851#issuecomment-510222623
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63627#issuecomment-510256238
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this not merged? @teto @baracoder
+this broke my system (NixOS @ channels/nixos-unstable):
+
+```
+$ nix-shell -p libreoffice
+
+anonymous function at /home/jb55/nixpkgs/pkgs/development/libraries/gstreamer/default.nix:1:1 called without required argument 'CoreServices'
+```
