@@ -1,15 +1,19 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openrazer: init at 2.6.0
-Date: Wed, 10 Jul 2019 08:36:13 +0000
-Message-ID: <64552.c509967247@nixpkgs.nixlore.dev>
-In-Reply-To: <64552@nixpkgs.nixlore.dev>
-References: <64552@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Wed, 10 Jul 2019 08:45:37 +0000
+Message-ID: <64457.c509970758@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552#issuecomment-509967247
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-509970758
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whatever the situation with the maintainer is, the addition to `maintainers.nix` should probably be a separate commit. OfBorg is saying there is some error in the meta though I couldn't see it straight away
+Since I got pretty far, i made a branch for my progress: https://github.com/manveru/nixpkgs/tree/add-rubinius
+
+The results are pretty encouraging, with only a handful of test failures which I might work on when I get a bit of spare time again (though feel free to have a go at them, they might even turn out to be bugs in rbx ;)
+
+https://gist.github.com/manveru/6f1dedccb9da2aa874cd3d5f04bd3ff3
