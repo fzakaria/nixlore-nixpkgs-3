@@ -1,25 +1,17 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Derivation that depends on CGAL fails
-Date: Wed, 10 Jul 2019 18:04:54 +0000
-Message-ID: <61276.c510167838@nixpkgs.nixlore.dev>
-In-Reply-To: <61276@nixpkgs.nixlore.dev>
-References: <61276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Don't order systemd-user-sessions.service after network.target
+Date: Wed, 10 Jul 2019 19:23:04 +0000
+Message-ID: <61098.c510194404@nixpkgs.nixlore.dev>
+In-Reply-To: <61098@nixpkgs.nixlore.dev>
+References: <61098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61276#issuecomment-510167838
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61098#issuecomment-510194404
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be caused by the way cgal specifies its build recipes [here](https://github.com/CGAL/cgal/blob/d3b9d89596ab78bc72e883d1afa423452e55c80f/Installation/cmake/modules/CGALConfig_install.cmake.in#L48). I've created a patch that gets rid of the `CGAL_INSTALL_PREFIX`, which works for me. i.e.
+@flokli Yes, we should do that for sure. I still think upstream should fix the other ordering, but once we fix `dhcpcd.service` it won't really matter.
 
-```
--set(CGAL_INCLUDE_DIRS  "${CGAL_INSTALL_PREFIX}/@CGAL_INSTALL_INC_DIR@" )
--set(CGAL_MODULES_DIR   "${CGAL_INSTALL_PREFIX}/@CGAL_INSTALL_CMAKE_DIR@" )
--set(CGAL_LIBRARIES_DIR "${CGAL_INSTALL_PREFIX}/@CGAL_INSTALL_LIB_DIR@" )
-+set(CGAL_INCLUDE_DIRS  "@CGAL_INSTALL_INC_DIR@" )
-+set(CGAL_MODULES_DIR   "@CGAL_INSTALL_CMAKE_DIR@" )
-+set(CGAL_LIBRARIES_DIR "@CGAL_INSTALL_LIB_DIR@" )
-```
-Is this a cgal bug, or should this just be a patch in nixpkgs? If someone who knows more about nix and cmake than I do would like to weigh in, I'd be happy to make the corresponding pr.
+I've retested that ordering against this morning's `release-19.03` and it looks good. Shall I file a new PR and close this one?
