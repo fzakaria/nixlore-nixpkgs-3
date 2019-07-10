@@ -1,32 +1,36 @@
-From: "caadar" <v88m@posteo.net>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manual: mention jmacs as emacs imitation
-Date: Wed, 10 Jul 2019 10:27:25 +0000
-Message-ID: <64562.patch.4a7e9340952f@nixpkgs.nixlore.dev>
-In-Reply-To: <64562@nixpkgs.nixlore.dev>
-References: <64562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-tarball / lib-tests: reduce duplication
+Date: Wed, 10 Jul 2019 10:42:12 +0000
+Message-ID: <64563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64562/commits/4a7e9340952fb90dc056bfa32badada3ee71aed8
-X-GitHub-Login: caadar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64563
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/editors/emacs.xml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The misc.nix and systems.nix tests were invoked at three different
+places. Let's not that.
 
-diff --git a/nixos/modules/services/editors/emacs.xml b/nixos/modules/services/editors/emacs.xml
-index 88d7c4e1daf0..a3041ae22e78 100644
---- a/nixos/modules/services/editors/emacs.xml
-+++ b/nixos/modules/services/editors/emacs.xml
-@@ -95,7 +95,8 @@
-     also available in Nixpkgs:
-     <link xlink:href="https://www.gnu.org/software/zile/">Zile</link>,
-     <link xlink:href="http://homepage.boetes.org/software/mg/">mg</link>,
--    <link xlink:href="http://yi-editor.github.io/">Yi</link>.
-+    <link xlink:href="http://yi-editor.github.io/">Yi</link>,
-+    <link xlink:href="https://joe-editor.sourceforge.io/">jmacs</link>.
-    </para>
-   </section>
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64563
+base-commit: ce2f74df2cade57e74c235292c8b074281903e71
