@@ -1,24 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] victor-mono: init at 1.2.1
-Date: Wed, 10 Jul 2019 12:26:09 +0000
-Message-ID: <64544.rc302036769@nixpkgs.nixlore.dev>
-In-Reply-To: <64544.rc301815013@nixpkgs.nixlore.dev>
-References: <64544@nixpkgs.nixlore.dev> <64544.rc301815013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-ranged-response: init at 0.2.0
+Date: Wed, 10 Jul 2019 12:28:36 +0000
+Message-ID: <64521.rc302037813@nixpkgs.nixlore.dev>
+In-Reply-To: <64521.rc301778498@nixpkgs.nixlore.dev>
+References: <64521@nixpkgs.nixlore.dev> <64521.rc301778498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64544#discussion_r302036769
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64521#discussion_r302037813
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, fetchzip }:
+> diff --git a/pkgs/development/python-modules/django-ranged-response/default.nix b/pkgs/development/python-modules/django-ranged-response/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "0.2.0";
 > +
-> +let
-> +  version = "1.2.1";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "11gr3jpmb5rvg3scv026kjwwkmnxwivgq5ypxadnnc9p58szy7zp";
+> +  };
+> +
+> +  doCheck = false;
 
-Agreed, and a fetchzipWithExtras or something seems unsatisfying as well. At least for sole purpose of avoiding the `let version = ""; in` pattern used as the alternative.  Whatcha gonna do.
-
-Anyway, look good to folks? The double-extract is for the sake of starting from a versioned tarball :).
+Updated as per your suggestion and merged current PR into the related https://github.com/NixOS/nixpkgs/pull/64523. Thanks!
