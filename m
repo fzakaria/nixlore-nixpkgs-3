@@ -1,27 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "justinwoo" <justinwoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavpack: Vulnerability roundup 71
-Date: Wed, 10 Jul 2019 10:58:04 +0000
-Message-ID: <64372.rc302005103@nixpkgs.nixlore.dev>
-In-Reply-To: <64372.rc301817872@nixpkgs.nixlore.dev>
-References: <64372@nixpkgs.nixlore.dev> <64372.rc301817872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix polybarFull
+Date: Wed, 10 Jul 2019 10:58:31 +0000
+Message-ID: <64441.c510014335@nixpkgs.nixlore.dev>
+In-Reply-To: <64441@nixpkgs.nixlore.dev>
+References: <64441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64372#discussion_r302005103
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64441#issuecomment-510014335
+X-GitHub-Login: justinwoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
-> @@ -13,6 +13,44 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/dbry/WavPack/commit/26cb47f99d481ad9b93eeff80d26e6b63bbd7e15.patch";
-> +      name = "CVE-2018-10536-CVE-2018-10537.patch";
-> +      sha256 = "0s0fyycd4x7pw4vl1yp2vp4zrlk04j85idvnxz5h96fj6196anw6";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://github.com/dbry/WavPack/commit/6f8bb34c2993a48ab9afbe353e6d0cff7c8d821d.patch";
-> +      name = "CVE-2018-10538-CVE-2018-10539VE-2018-10540.patch";
-
-Thank you, good catch.
+Sure, I could just change them. What do you mean by adding assertions? There are some in the derivation already, but they do not fail the build.
