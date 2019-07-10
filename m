@@ -1,34 +1,61 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tacacs+: init 4.0.4.28
-Date: Wed, 10 Jul 2019 17:54:20 +0000
-Message-ID: <64595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tacacs+: init 4.0.4.28
+Date: Wed, 10 Jul 2019 17:54:21 +0000
+Message-ID: <64595.patch.b1bf3a811d6f@nixpkgs.nixlore.dev>
+In-Reply-To: <64595@nixpkgs.nixlore.dev>
+References: <64595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64595/commits/b1bf3a811d6f44010a6588c71a5ed738bd04c0ad
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding package for a [TACACS+](http://www.shrubbery.net/tac_plus/) implementation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/tacacs+/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/tacacs+/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64595
-base-commit: 7f42adf7a2a6ab0f18dd441820f1089a7b2c0cfd
+diff --git a/pkgs/servers/tacacs+/default.nix b/pkgs/servers/tacacs+/default.nix
+new file mode 100644
+index 000000000000..01d8affd1e85
+--- /dev/null
++++ b/pkgs/servers/tacacs+/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, tcp_wrappers, flex, bison, perl }:
++
++stdenv.mkDerivation rec {
++  pname = "tacacs+";
++  version = "4.0.4.28";
++
++  src = fetchurl {
++    url = "ftp://ftp.shrubbery.net/pub/tac_plus/tacacs-F${version}.tar.gz";
++    sha256 = "17i18z3s58c8yy8jxp01q3hzz5nirs4cjxms18zzkli6ip4jszql";
++  };
++
++  nativeBuildInputs = [ flex bison ];
++  buildInputs = [ tcp_wrappers perl ];
++
++  meta = with stdenv.lib; {
++    description = "A protocol for authentication, authorization and accounting (AAA) services for routers and network devices";
++    homepage = "http://www.shrubbery.net/tac_plus/";
++    license = licenses.free;
++    maintainers = [ maintainers."0x4A6F" ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2408234e0563..9f2eebbc5315 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7823,6 +7823,8 @@ in
+   psc-package = haskell.lib.justStaticExecutables
+     (haskellPackages.callPackage ../development/compilers/purescript/psc-package { });
+ 
++  "tacacs+" = callPackage ../servers/tacacs+ { };
++
+   tamarin-prover =
+     (haskellPackages.callPackage ../applications/science/logic/tamarin-prover {
+       # NOTE: do not use the haskell packages 'graphviz' and 'maude'
