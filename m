@@ -1,39 +1,38 @@
 From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] colm: cross-compilation
-Date: Wed, 10 Jul 2019 05:48:49 +0000
-Message-ID: <64559.patch.9a15d93f07a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] colm: add cross-compile patch
+Date: Wed, 10 Jul 2019 05:48:50 +0000
+Message-ID: <64559.patch.91a14926490a@nixpkgs.nixlore.dev>
 In-Reply-To: <64559@nixpkgs.nixlore.dev>
 References: <64559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64559/commits/9a15d93f07a89bd8463b84b0365f45917971353a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64559/commits/91a14926490a84f00c4092afed317b3faadbcd25
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/colm/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/colm/cross-compile.patch | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+ create mode 100644 pkgs/development/compilers/colm/cross-compile.patch
 
-diff --git a/pkgs/development/compilers/colm/default.nix b/pkgs/development/compilers/colm/default.nix
-index 888750efdf97..237a80280ec8 100644
---- a/pkgs/development/compilers/colm/default.nix
-+++ b/pkgs/development/compilers/colm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeWrapper, gcc, asciidoc }:
-+{ stdenv, fetchurl, makeWrapper, gcc, asciidoc, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   name = "colm-${version}";
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0f76iri173l2wja2v7qrwmf958cqwh5g9x4bhj2z8wknmlla6gz4";
-   };
- 
--  nativeBuildInputs = [ makeWrapper asciidoc ];
-+  patches = [ ./cross-compile.patch ];
-+
-+  nativeBuildInputs = [ makeWrapper asciidoc autoreconfHook ];
- 
-   doCheck = true;
- 
+diff --git a/pkgs/development/compilers/colm/cross-compile.patch b/pkgs/development/compilers/colm/cross-compile.patch
+new file mode 100644
+index 000000000000..470ea23aaf1b
+--- /dev/null
++++ b/pkgs/development/compilers/colm/cross-compile.patch
+@@ -0,0 +1,13 @@
++--- a/configure.ac	2019-07-09 22:41:03.166948024 -0700
+++++ b/configure.ac	2019-07-09 22:41:16.699948056 -0700
++@@ -40,9 +40,7 @@
++ 
++ dnl Choose a default for the build_manual var. If the dist file is present in
++ dnl the root then default to no, otherwise go for it.
++-AC_CHECK_FILES( [$srcdir/DIST], 
++-	[. $srcdir/DIST;], 
++-	[build_manual=yes; ] )
+++build_manual=yes;
++ 
++ dnl Set to true if the manual should be built.
++ AM_CONDITIONAL(BUILD_MANUAL, [test "x$build_manual" = "xyes"])
