@@ -1,35 +1,34 @@
-From: "jtobin" <jtobin@users.noreply.github.com>
+From: "Jared Tobin" <jared@jtobin.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kjv: init at unstable-2018-12-25
-Date: Wed, 10 Jul 2019 11:33:34 +0000
-Message-ID: <64565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Jared Tobin
+Date: Wed, 10 Jul 2019 11:33:35 +0000
+Message-ID: <64565.patch.320f50a621d6@nixpkgs.nixlore.dev>
+In-Reply-To: <64565@nixpkgs.nixlore.dev>
+References: <64565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565/commits/320f50a621d648d5060b6a6903c21a5d38269100
 X-GitHub-Login: jtobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simply adds bonibon's `kjv` to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64565
-base-commit: 3d76d810ed446adfe2d7c52c051409fd6c3c89cf
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3b3104fc4411..5e9c4c5c1167 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2601,6 +2601,11 @@
+     github = "jraygauthier";
+     name = "Raymond Gauthier";
+   };
++  jtobin = {
++    email = "jared@jtobin.io";
++    github = "jtobin";
++    name = "Jared Tobin";
++  };
+   jtojnar = {
+     email = "jtojnar@gmail.com";
+     github = "jtojnar";
