@@ -1,27 +1,27 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws: init at v0.3.2
-Date: Wed, 10 Jul 2019 08:27:43 +0000
-Message-ID: <64549.rc301942663@nixpkgs.nixlore.dev>
-In-Reply-To: <64549.patch.27977f030f4f@nixpkgs.nixlore.dev>
-References: <64549@nixpkgs.nixlore.dev> <64549.patch.27977f030f4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] proj: 5.2.0 -> 6.1.1
+Date: Wed, 10 Jul 2019 08:27:46 +0000
+Message-ID: <64551.rc301942684@nixpkgs.nixlore.dev>
+In-Reply-To: <64551.rc301912151@nixpkgs.nixlore.dev>
+References: <64551@nixpkgs.nixlore.dev> <64551.rc301912151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64549#discussion_r301942663
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551#discussion_r301942684
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/claws/default.nix b/pkgs/tools/misc/claws/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+> @@ -1,38 +1,53 @@
 > [...]
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/thehowl/claws";
-> +    description = "interactive command line client for testing websocket servers";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
-> +    maintainers = with stdenv.lib.maintainers; [ petabyteboy ];
+> +    sha256 = "0yigcxwmx5cczipf2mpmy2gq1dnl0635yjvjq86ay47j1j5fd2gc";
+>    };
+>  
+> +  # force pyproj to use ${pkgs.proj}
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./001.proj.patch;
+> +      proj = proj;
 
-Could be `with maintainers` instead of `with stdenv.lib.maintainers` I think
+oh, right, i guess it was implicitly inheriting it, but it would be best incase there ever is a pythonPackages.proj :)
