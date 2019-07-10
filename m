@@ -1,40 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-logentry-admin: init at 1.0.4
-Date: Wed, 10 Jul 2019 21:36:37 +0000
-Message-ID: <64579.rc302282794@nixpkgs.nixlore.dev>
-In-Reply-To: <64579.patch.19149118afc1@nixpkgs.nixlore.dev>
-References: <64579@nixpkgs.nixlore.dev> <64579.patch.19149118afc1@nixpkgs.nixlore.dev>
+Subject: useradd changes to /etc/sub[ug]id don't persist past next activation
+Date: Wed, 10 Jul 2019 21:41:29 +0000
+Message-ID: <64606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64579#discussion_r302282794
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64606
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-logentry-admin/default.nix b/pkgs/development/python-modules/django-logentry-admin/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1xpqfr02n365vvriamz5a0a90ax2cnvfa1nkl6ai2gawdcaglcq0";
-> +  };
-> +
-> +  # too complicated to setup, requires a running django instance
-> +  doCheck = false;
+## Issue description
 
-```
-  src = fetchFromGitHub {
-    owner = "yprez";
-    repo = pname;
-    rev = "v${version}";
-    sha256 = "1ji04qklzhjb7fx6644vzikjb2196rxyi8hrwf2knsz41ndvq1l9";
-  };
+On a NixOS system with `mutableUsers = true`, the admin is supposed to be able to imperatively add users by running `useradd`.
 
-  checkInputs = [ pytest pytest-django ];
-  checkPhase = ''
-    rm -r logentry_admin __init__.py
-    pytest
-  '';
+The `useradd` command automatically allocates a UID and GID range for the new user if `/etc/subuid` or `/etc/subgid` exist, which they always do on NixOS.
+
+However, all changes to these two files are overwritten on the next system reboot or `nixos-rebuild`, which to me seems counter to the intent of `mutableUsers`.
+
+### Steps to reproduce
+
+```sh
+useradd -m testuser
+grep '^testuser:' /etc/sub[ug]id # should match
+/run/current-system/activate
+grep '^testuser:' /etc/sub[ug]id # nothing
 ```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.14, NixOS, 19.09.git.6cc7e33 (Loris)`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+
+The channel info isn't meaningful because I built from a git checkout, not my normal channels, and I tested in a container that didn't have access to /nix/var anyway.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64606
