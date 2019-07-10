@@ -1,43 +1,51 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] proj: 5.2.0 -> 6.1.1
-Date: Wed, 10 Jul 2019 00:49:36 +0000
-Message-ID: <64551@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] proj: 5.2.0 -> 6.1.1
+Date: Wed, 10 Jul 2019 00:49:37 +0000
+Message-ID: <64551.patch.d55cba68ff39@nixpkgs.nixlore.dev>
+In-Reply-To: <64551@nixpkgs.nixlore.dev>
+References: <64551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/d55cba68ff391f9b353908ef4555ab8d45d697af
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed the pyproj package was in a "invalid" state according to repology. So I updated it and it's dependent libray.
-
-EDIT:
-This turned into bumping proj and fixing all the downstream packages ;(
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/proj/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-it's a big boi, now that it has the proj package in it's closure
-```
-$ nix path-info -Sh ./result
-/nix/store/i4bzqhpkzfd82sqj082xb56k85ygl6k1-python3.7-pyproj-2.2.1       170.4M
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64551
-base-commit: 1a10f17cf620907ab62ad6695810a038cf97fa6d
+diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+index 8fb4515e70da..ea89dbee0f61 100644
+--- a/pkgs/development/libraries/proj/default.nix
++++ b/pkgs/development/libraries/proj/default.nix
+@@ -1,13 +1,22 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub, pkg-config, sqlite, autoreconfHook }:
+ 
+-stdenv.mkDerivation {
+-  name = "proj-5.2.0";
++stdenv.mkDerivation rec {
++  name = "proj";
++  version = "6.1.1";
+ 
+-  src = fetchurl {
+-    url = https://download.osgeo.org/proj/proj-5.2.0.tar.gz;
+-    sha256 = "0q3ydh2j8qhwlxmnac72pg69rw2znbi5b6k5wama8qmwzycr94gg";
++  src = fetchFromGitHub {
++    owner = "OSGeo";
++    repo = "PROJ";
++    rev = version;
++    sha256 = "0w2v2l22kv0xzq5hwl7n8ki6an8vfsr0lg0cdbkwcl4xv889ysma";
+   };
+ 
++  outputs = [ "out" "dev"];
++
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++
++  buildInputs = [ sqlite ];
++
+   doCheck = stdenv.is64bit;
+ 
+   meta = with stdenv.lib; {
