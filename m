@@ -1,15 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.12 base: Add patch to fix QTBUG-73459
-Date: Wed, 10 Jul 2019 16:18:52 +0000
-Message-ID: <63775.c510130710@nixpkgs.nixlore.dev>
-In-Reply-To: <63775@nixpkgs.nixlore.dev>
-References: <63775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.14 -> 1.14.3
+Date: Wed, 10 Jul 2019 20:25:15 +0000
+Message-ID: <63848.rc302255930@nixpkgs.nixlore.dev>
+In-Reply-To: <63848.patch.5d04dcf4f50f@nixpkgs.nixlore.dev>
+References: <63848@nixpkgs.nixlore.dev> <63848.patch.5d04dcf4f50f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63775#issuecomment-510130710
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63848#discussion_r302255930
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure. I got a little bit further. Qtbase is compiling and some stuff building on it. Now I'm at qtwayland
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21661,12 +21661,9 @@ in
+> [...]
+>  
+> -  minecraft-server = minecraft-server_1_14;
+> +  minecraft-server = minecraft-server-versions.latest;
+>  
+> -  inherit (callPackages ../games/minecraft-server { })
+> -    minecraft-server_1_14
+> -    minecraft-server_1_13_2
+> -    minecraft-server_1_12_2;
+
+Would you mind adding aliases for these? I think it's good practice to strive for backwards compatibility, deprecation and better error messages
