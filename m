@@ -1,24 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deluge: 1.1.11 -> 2.0.3
-Date: Wed, 10 Jul 2019 11:05:17 +0000
-Message-ID: <64542.rc302007563@nixpkgs.nixlore.dev>
-In-Reply-To: <64542.patch.11d8ec978210@nixpkgs.nixlore.dev>
-References: <64542@nixpkgs.nixlore.dev> <64542.patch.11d8ec978210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus_2: 2.10.0 -> 2.11.0
+Date: Wed, 10 Jul 2019 11:05:56 +0000
+Message-ID: <64555.r260021057@nixpkgs.nixlore.dev>
+In-Reply-To: <64555@nixpkgs.nixlore.dev>
+References: <64555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64542#discussion_r302007563
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64555#pullrequestreview-260021057
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2464,7 +2464,8 @@ in
->    ddrutility = callPackage ../tools/system/ddrutility { };
->  
->    deluge = callPackage ../applications/networking/p2p/deluge {
-> -    pythonPackages = python2Packages;
-> +    pythonPackages = python3Packages;
-> +    libtorrentRasterbar = libtorrentRasterbar.override { python = python3; };
+Approved.
 
-probably better to perform this override inside the deluge expression to ensure the same python is always used.
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
