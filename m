@@ -1,15 +1,23 @@
 From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isoweek: init at 1.3.3
-Date: Wed, 10 Jul 2019 12:43:26 +0000
-Message-ID: <64526.c510044888@nixpkgs.nixlore.dev>
-In-Reply-To: <64526@nixpkgs.nixlore.dev>
-References: <64526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
+Date: Wed, 10 Jul 2019 12:47:02 +0000
+Message-ID: <64520.rc302045608@nixpkgs.nixlore.dev>
+In-Reply-To: <64520.rc301771697@nixpkgs.nixlore.dev>
+References: <64520@nixpkgs.nixlore.dev> <64520.rc301771697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64526#issuecomment-510044888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#discussion_r302045608
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the commit message to include `pythonPackages.` as per [this suggestion](https://github.com/NixOS/nixpkgs/pull/64523#pullrequestreview-259737621)
+> diff --git a/pkgs/development/python-modules/django-maintenance-mode/default.nix b/pkgs/development/python-modules/django-maintenance-mode/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchPypi, buildPythonPackage,
+> +  mock, django }:
+> +buildPythonPackage rec {
+> +  pname = "django-maintenance-mode";
+> +  version = "0.13.1";
+
+Well, not really, I am using it with an older version of django on one of my private projects... I'll bump it, sorry!
