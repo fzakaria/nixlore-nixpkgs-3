@@ -1,15 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
-Date: Wed, 10 Jul 2019 00:26:25 +0000
-Message-ID: <64550.c509859077@nixpkgs.nixlore.dev>
-In-Reply-To: <64550@nixpkgs.nixlore.dev>
-References: <64550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etcd: 3.3.1 -> 3.3.13
+Date: Wed, 10 Jul 2019 00:45:58 +0000
+Message-ID: <64548.c509862951@nixpkgs.nixlore.dev>
+In-Reply-To: <64548@nixpkgs.nixlore.dev>
+References: <64548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#issuecomment-509859077
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64548#issuecomment-509862951
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why this is failing; it builds without any trouble locally.
+Seems that test never worked to begin with. I've tossed a `waitUntilSucceeds` in there, doesn't seem too unreasonable for distributed systems.
+
+@GrahamcOfBorg test etcd etcd-cluster
