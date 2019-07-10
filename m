@@ -1,33 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus_2: 2.10.0 -> 2.11.0
-Date: Wed, 10 Jul 2019 01:59:18 +0000
-Message-ID: <64555.patch.b730ae12afad@nixpkgs.nixlore.dev>
-In-Reply-To: <64555@nixpkgs.nixlore.dev>
-References: <64555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: init at 4.17.1
+Date: Wed, 10 Jul 2019 02:13:05 +0000
+Message-ID: <64453.rc301861679@nixpkgs.nixlore.dev>
+In-Reply-To: <64453.patch.780b84189df1@nixpkgs.nixlore.dev>
+References: <64453@nixpkgs.nixlore.dev> <64453.patch.780b84189df1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64555/commits/b730ae12afad2a9ed606e516d8b5c85584da21a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64453#discussion_r301861679
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/prometheus/prometheus/releases/tag/v2.11.0
----
- pkgs/servers/monitoring/prometheus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  doCheck = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/Martchus/cpp-utilities";
+> +    description = "Common C++ classes and routines used by @Martchus' applications featuring argument parser, IO and conversion utilities";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ doronbehar ];
+> +    platforms   = platforms.all;
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index a9ee991bac7a..3523c3b08170 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -48,7 +48,7 @@ in rec {
-   };
- 
-   prometheus_2 = buildPrometheus {
--    version = "2.10.0";
--    sha256 = "00597rf4cg20clr3g3ql3nf47r8qij2xspcpp8y8mpxm2b60zjnq";
-+    version = "2.11.0";
-+    sha256 = "0x5q2zv8nvqdns8780rsbdhv44azg1fz631ji2rlmiy1l6n1q3hb";
-   };
- }
+the repository has a unicode filename [`testfiles/täst.txt`](https://github.com/Martchus/cpp-utilities/blob/81a3d4fa9477ea7681b9c8e6ddd87b5f5dc996c9/testfiles/t%C3%A4st.txt), which causes the source the src have a different hash on darwin HFS+ filesystem, because unicode normalization.
+
+If you are not interested on darwin, you can only specify linux for now:
+```suggestion
+    platforms = platforms.linux;
+```
+but if you are interested in darwin you can add [`extraPostFetch` to fetchFromGitHub](https://github.com/nixos/nixpkgs/blob/def7d562e01430ab48f4ab84a6363bfdbe6e584a/pkgs/applications/version-management/gitea/default.nix#L20) to remove the offending file.
+
+Besides that, LGTM. Also, please squash the commits
