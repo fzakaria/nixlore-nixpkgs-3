@@ -1,44 +1,70 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] saga: 7.2.0 -> 7.3.0
-Date: Wed, 10 Jul 2019 00:49:49 +0000
-Message-ID: <64551.patch.c93c65a21d25@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] qgis: 3.4.8 -> 3.8.0
+Date: Wed, 10 Jul 2019 00:49:50 +0000
+Message-ID: <64551.patch.70671e71d1e9@nixpkgs.nixlore.dev>
 In-Reply-To: <64551@nixpkgs.nixlore.dev>
 References: <64551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/c93c65a21d25c8a7ecac6eb2c154261c2dd9465f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/70671e71d1e9fedcd8927172d585295a7c83a1be
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/saga/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/gis/qgis/unwrapped.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-index 34bb8c9f55ad..7440e2633a33 100644
---- a/pkgs/applications/gis/saga/default.nix
-+++ b/pkgs/applications/gis/saga/default.nix
-@@ -3,7 +3,9 @@
-   unixODBC , poppler, hdf4, hdf5, netcdf, sqlite, qhull, giflib }:
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 6e7fb375eab9..a57b180d5b23 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, lib, fetchurl, cmake, ninja, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
++{ stdenv, lib, fetchFromGitHub, cmake, ninja, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
+ , qwt, fcgi, python3Packages, libspatialindex, libspatialite, postgresql
+-, txt2tags, openssl, libzip, hdf5, netcdf
++, txt2tags, openssl, libzip, hdf5, netcdf, exiv2
+ , qtbase, qtwebkit, qtsensors, qca-qt5, qtkeychain, qscintilla, qtserialport, qtxmlpatterns
+ , withGrass ? true, grass
+ }:
+@@ -10,12 +10,15 @@ let
+     [ qscintilla-qt5 gdal jinja2 numpy psycopg2
+       chardet dateutil pyyaml pytz requests urllib3 pygments pyqt5 sip owslib six ];
+ in stdenv.mkDerivation rec {
+-  version = "3.4.8";
+-  name = "qgis-unwrapped-${version}";
++  version = "3.8.0";
++  pname = "qgis";
++  name = "${pname}-unwrapped-${version}";
  
- stdenv.mkDerivation rec {
--  name = "saga-7.2.0";
-+  pname = "saga";
-+  version = "7.3.0";
-+  name = "${pname}-${version}";
- 
-   # See https://groups.google.com/forum/#!topic/nix-devel/h_vSzEJAPXs
-   # for why the have additional buildInputs on darwin
-@@ -17,8 +19,8 @@ stdenv.mkDerivation rec {
-   CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++11 -Wno-narrowing";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%207/SAGA%20-%207.2.0/saga-7.2.0.tar.gz";
--    sha256 = "10gjc5mc5kwg2c2la22hgwx6s5q60z9xxffjpjw0zrlhksijl5an";
-+    url = "https://sourceforge.net/projects/saga-gis/files/SAGA%20-%207/SAGA%20-%207.3.0/saga-7.3.0.tar.gz";
-+    sha256 = "1g7v6vx7b8mfhbbg03pdk4kyks20maqbcdbasnxazhs8pl2zih7k";
+-  src = fetchurl {
+-    url = "http://qgis.org/downloads/qgis-${version}.tar.bz2";
+-    sha256 = "13dy9y7ipv25x3k31njhjljdav36xay6s82g6ywaqf1xxh3s567w";
++  src = fetchFromGitHub {
++    owner = "qgis";
++    repo = "QGIS";
++    rev = "final-${lib.replaceStrings ["."] ["_"] version}";
++    sha256 = "11jqj6lavpw9piv0rm8vvbgd99zhcxl6yfjg699wlrjlyf71xac5";
    };
  
-   meta = with stdenv.lib; {
+   passthru = {
+@@ -23,7 +26,7 @@ in stdenv.mkDerivation rec {
+     inherit python3Packages;
+   };
+ 
+-  buildInputs = [ openssl proj geos xlibsWrapper sqlite gsl qwt
++  buildInputs = [ openssl proj geos xlibsWrapper sqlite gsl qwt exiv2
+     fcgi libspatialindex libspatialite postgresql txt2tags libzip hdf5 netcdf
+     qtbase qtwebkit qtsensors qca-qt5 qtkeychain qscintilla qtserialport qtxmlpatterns] ++
+     (stdenv.lib.optional withGrass grass) ++ pythonBuildInputs;
+@@ -36,7 +39,7 @@ in stdenv.mkDerivation rec {
+   # build to use PYQT5_SIP_DIR consistently.
+   postPatch = ''
+      substituteInPlace cmake/FindPyQt5.py \
+-       --replace 'pyqtcfg.pyqt_sip_dir' '"${python3Packages.pyqt5}/share/sip/PyQt5"'
++       --replace 'sip_dir = cfg.default_sip_dir' 'sip_dir = "${python3Packages.pyqt5}/share/sip/PyQt5"'
+    '';
+ 
+   cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF"
