@@ -1,46 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proot: 20190510 -> 5.1.0
-Date: Wed, 10 Jul 2019 21:01:34 +0000
-Message-ID: <64605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proot: 20190510 -> 5.1.0
+Date: Wed, 10 Jul 2019 21:01:35 +0000
+Message-ID: <64605.patch.092f8615b2f6@nixpkgs.nixlore.dev>
+In-Reply-To: <64605@nixpkgs.nixlore.dev>
+References: <64605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64605/commits/092f8615b2f640c3ae4366207330f53847727463
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Fix repology entry](https://repology.org/project/proot/versions#nix_unstable). and update the package
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/proot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-$ nix path-info -Sh ./result
-/nix/store/1gz638vyk1k8cmypj8zrflaj3yfg9jdy-proot-20190510        94.4M
-$ nix path-info -Sh ./result
-/nix/store/qzwdwjsqn9px5dfs8g5rrppqqjcnpppx-proot-5.1.0   94.1M
-```
-$ nix-review wip
-...
-[2 built, 14 copied (21.6 MiB), 4.4 MiB DL]
-2 package were build:
-proot udocker
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64605
-base-commit: f5702549bc76705eba73ff350f3686f84fdc24eb
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index 79b86f1383c0..6d31c0e71b35 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "proot";
+-  version = "20190510";
++  version = "5.1.0";
+ 
+   src = fetchFromGitHub {
+     repo = "proot";
+     owner = "proot-me";
+-    rev = "803e54d8a1b3d513108d3fc413ba6f7c80220b74";
+-    sha256 = "0gwzqm5wpscj3fchlv3qggf3zzn0v00s4crb5ciwljan1zrqadhy";
++    rev = "v${version}";
++    sha256 = "0azsqis99gxldmbcg43girch85ysg4hwzf0h1b44bmapnsm89fbz";
+   };
+ 
+   postPatch = ''
