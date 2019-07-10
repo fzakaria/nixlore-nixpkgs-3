@@ -1,48 +1,77 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zpaq: fix version and pull from github
-Date: Wed, 10 Jul 2019 20:08:59 +0000
-Message-ID: <64604.patch.1a5f8c02bb7b@nixpkgs.nixlore.dev>
-In-Reply-To: <64604@nixpkgs.nixlore.dev>
-References: <64604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.17.5 -> 0.18.0
+Date: Wed, 10 Jul 2019 20:30:52 +0000
+Message-ID: <64590.r260339258@nixpkgs.nixlore.dev>
+In-Reply-To: <64590@nixpkgs.nixlore.dev>
+References: <64590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64604/commits/1a5f8c02bb7b238ec35c865f6dffb6d9b4eb1efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64590#pullrequestreview-260339258
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/zpaq/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/archivers/zpaq/default.nix b/pkgs/tools/archivers/zpaq/default.nix
-index 48b3a91b971a..c99221b36ba1 100644
---- a/pkgs/tools/archivers/zpaq/default.nix
-+++ b/pkgs/tools/archivers/zpaq/default.nix
-@@ -1,17 +1,16 @@
--{ stdenv, fetchurl, perl, unzip }:
-+{ stdenv, fetchFromGitHub, perl, unzip }:
-+
- stdenv.mkDerivation rec {
-   name = "zpaq-${version}";
--  version = "715";
-+  version = "7.15";
- 
--  src = let
--    mungedVersion = with stdenv.lib; concatStrings (splitString "." version);
--  in fetchurl {
--    sha256 = "066l94yyladlfzri877nh2dhkvspagjn3m5bmv725fmhkr9c4pp8";
--    url = "http://mattmahoney.net/dc/zpaq${mungedVersion}.zip";
-+  src = fetchFromGitHub {
-+    owner = "zpaq";
-+    repo = "zpaq";
-+    rev = version;
-+    sha256 = "0v44rlg9gvwc4ggr2lhcqll8ppal3dk7zsg5bqwcc5lg3ynk2pz4";
-   };
- 
--  sourceRoot = ".";
--
-   nativeBuildInputs = [ perl /* for pod2man */ ];
-   buildInputs = [ unzip ];
- 
+`nix-review pr 64590` passes on NixOS
+diff LGTM
+binaries work
+
+however, the vim plugin is now part of the base fzf package, this looks to be desired from the diff and the previous version was just skipping it.
+
+  Tree diffs
+```
+[nix-shell:~/.cache/nix-review/pr-64590-1]$ tree results/fzf/
+results/fzf/
+├── bin
+│   ├── fzf
+│   ├── fzf-share
+│   └── fzf-tmux
+└── share
+    ├── fish
+    │   ├── vendor_conf.d
+    │   │   └── load-fzf-key-bindings.fish
+    │   └── vendor_functions.d
+    │       └── fzf_key_bindings.fish
+    ├── fzf
+    │   ├── completion.bash
+    │   ├── completion.zsh
+    │   ├── key-bindings.bash
+    │   ├── key-bindings.fish
+    │   └── key-bindings.zsh
+    └── vim-plugins
+        └── fzf-0.18.0
+            └── plugin
+                └── fzf.vim
+```
+```
+[13:23:20] jon@jon-workstation ~/projects/nixpkgs (master)
+$ tree /nix/store/pwrpkfhv2xkrp3f9viffz3j44ajr71i3-fzf-0.17.5-bin
+/nix/store/pwrpkfhv2xkrp3f9viffz3j44ajr71i3-fzf-0.17.5-bin
+├── bin
+│   ├── fzf
+│   ├── fzf-share
+│   └── fzf-tmux
+└── share
+    ├── fish
+    │   ├── vendor_conf.d
+    │   │   └── load-fzf-key-bindings.fish
+    │   └── vendor_functions.d
+    │       └── fzf_key_bindings.fish
+    └── fzf
+        ├── completion.bash
+        ├── completion.zsh
+        ├── key-bindings.bash
+        ├── key-bindings.fish
+        └── key-bindings.zsh
+
+6 directories, 10 files
+```
+```
+https://github.com/NixOS/nixpkgs/pull/64590
+3 package were build:
+fzf vimPlugins.fzfWrapper xmloscopy
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
