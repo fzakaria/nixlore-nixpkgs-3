@@ -1,20 +1,18 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 0.22.0 -> unstable-2019-06-21
-Date: Wed, 10 Jul 2019 02:19:53 +0000
-Message-ID: <64537.rc301862625@nixpkgs.nixlore.dev>
-In-Reply-To: <64537.patch.fc08fd40a537@nixpkgs.nixlore.dev>
-References: <64537@nixpkgs.nixlore.dev> <64537.patch.fc08fd40a537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: Init various coc extension plugins
+Date: Wed, 10 Jul 2019 02:21:10 +0000
+Message-ID: <64426.c509880920@nixpkgs.nixlore.dev>
+In-Reply-To: <64426@nixpkgs.nixlore.dev>
+References: <64426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64537#discussion_r301862625
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64426#issuecomment-509880920
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-> @@ -1,16 +1,16 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
+ok let's merge this because I know it can be a pain to rebase the vim generated plugins.
+I hope there will be some follow up PRs to make the different plugins work out of the box as much as possible.
 
-`fetchhg, fetchbzr, fetchsvn` don't seem to be used, were they added by `go2nix`?
+@malob you can just look at pkgs/misc/vim-plugins/overrides.nix and try to adapt these to the different plugins.
