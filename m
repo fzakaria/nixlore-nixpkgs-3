@@ -1,34 +1,38 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpica-tools: 20190509 -> 20190703
-Date: Wed, 10 Jul 2019 03:38:15 +0000
-Message-ID: <64558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpica-tools: 20190509 -> 20190703
+Date: Wed, 10 Jul 2019 03:38:16 +0000
+Message-ID: <64558.patch.a82fad88f9bb@nixpkgs.nixlore.dev>
+In-Reply-To: <64558@nixpkgs.nixlore.dev>
+References: <64558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64558/commits/a82fad88f9bb5ed02a87fbcaca48858fb97f19f3
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `acpica-tools` to the latest release.
-https://acpica.org/downloads/
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/acpica-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64558
-base-commit: 0ad1b80a3b1536c4b373dd1b5fcf42a3e41bbbd8
+diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
+index 662b87f3e859..95fa1047fe54 100644
+--- a/pkgs/tools/system/acpica-tools/default.nix
++++ b/pkgs/tools/system/acpica-tools/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, bison, flex }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "acpica-tools-${version}";
+-  version = "20190509";
++  pname = "acpica-tools";
++  version = "20190703";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "06k22kfnjzf3mpvrb7xl2pfnh28q3n8wcgdjchl1j2hik5pan97i";
++    sha256 = "031m124a109vv6fx667h4ca2iav0xszrlvif9zcfxcaxbjsn6991";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
