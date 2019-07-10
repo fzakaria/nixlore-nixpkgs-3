@@ -1,55 +1,72 @@
 From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nixos/activation: no output for empty snippets
-Date: Wed, 10 Jul 2019 17:48:30 +0000
-Message-ID: <64594.patch.04da25cd20da@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nixos/users-groups: refactor generating subuid/subgid
+Date: Wed, 10 Jul 2019 17:48:31 +0000
+Message-ID: <64594.patch.ced52d908e82@nixpkgs.nixlore.dev>
 In-Reply-To: <64594@nixpkgs.nixlore.dev>
 References: <64594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64594/commits/04da25cd20da2a9aea032e57eb80648e55de8cc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64594/commits/ced52d908e826de8b521a2b64aea25573e6b0f5e
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are several empty snippets in a standard configuration. They are
-present only for backward compatibility with other snippets which may
-have declared dependencies on them.
+Factor the "lines of colon-separated fields" format out to a function,
+so the subuid and subgid formatting can work at a more abstract level of
+lists of lists of fields.
 
-This patch eliminates the per-snippet boilerplate for empty snippets.
-If, someday, we get to the point where there are no non-empty activation
-snippets, then this will lead to an empty string where the snippets used
-to be.
-
-Note that I didn't want newlines inserted where empty scripts used to be
-either, so rather than using textClosureMap with its built-in "\n"
-separators, I switched to using the underlying textClosureList, and
-adding an extra newline only for non-empty snippets.
+I find this easier to read and reason about, and it's also reusable for
+other files in /etc.
 ---
- nixos/modules/system/activation/activation-script.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/config/users-groups.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index a75a3f205571..25d4d2a77fb9 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -8,7 +8,7 @@ let
-   sortSnippets = set: let withHeadlines = mapAttrs (a: v:
-     let entry = if isString v then noDepEntry v else v;
-     in entry // {
--    text = ''
-+    text = optionalString (entry.text != "") ''
-       #### Activation script snippet ${a}:
-       _localstatus=0
-       ${entry.text}
-@@ -16,8 +16,9 @@ let
-       if (( _localstatus > 0 )); then
-         printf "Activation script snippet '%s' failed (%s)\n" "${a}" "$_localstatus"
-       fi
-+
-     '';
--  }) set; in textClosureMap id (withHeadlines) (attrNames withHeadlines);
-+  }) set; in concatStrings (textClosureList withHeadlines (attrNames withHeadlines));
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index c3f228c9bcc4..7c72bffff6f6 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -354,17 +354,8 @@ let
+     };
+   };
  
-   path = with pkgs; map getBin
-     [ coreutils
+-  mkSubuidEntry = user: concatStrings (
+-    map (range: "${user.name}:${toString range.startUid}:${toString range.count}\n")
+-      user.subUidRanges);
+-
+-  subuidFile = concatStrings (map mkSubuidEntry (attrValues cfg.users));
+-
+-  mkSubgidEntry = user: concatStrings (
+-    map (range: "${user.name}:${toString range.startGid}:${toString range.count}\n")
+-        user.subGidRanges);
+-
+-  subgidFile = concatStrings (map mkSubgidEntry (attrValues cfg.users));
++  # format a list of lists into the colon-separated lines of /etc/passwd and similar
++  mkDatabase = concatMapStrings (entry: concatMapStringsSep ":" toString entry + "\n");
+ 
+   idsAreUnique = set: idAttr: !(fold (name: args@{ dup, acc }:
+     let
+@@ -546,14 +537,21 @@ in {
+     environment.systemPackages = systemShells;
+ 
+     environment.etc = {
++
+       "subuid" = {
+-        text = subuidFile;
++        text = mkDatabase (concatMap (
++          user: map (range: [user.name range.startUid range.count]) user.subUidRanges
++        ) (attrValues cfg.users));
+         mode = "0644";
+       };
++
+       "subgid" = {
+-        text = subgidFile;
++        text = mkDatabase (concatMap (
++          user: map (range: [user.name range.startGid range.count]) user.subGidRanges
++        ) (attrValues cfg.users));
+         mode = "0644";
+       };
++
+     } // (mapAttrs' (name: { packages, ... }: {
+       name = "profiles/per-user/${name}";
+       value.source = pkgs.buildEnv {
