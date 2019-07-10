@@ -1,71 +1,95 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] proj-datumgrid: init at world-1.0
-Date: Wed, 10 Jul 2019 00:49:47 +0000
-Message-ID: <64551.patch.80dd36749a9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] grass: 7.2.2 -> 7.6.1
+Date: Wed, 10 Jul 2019 00:49:48 +0000
+Message-ID: <64551.patch.d43f0b5d6dd9@nixpkgs.nixlore.dev>
 In-Reply-To: <64551@nixpkgs.nixlore.dev>
 References: <64551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/80dd36749a9ca01835919cb40c4765e55941e902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/d43f0b5d6dd9f21343aa7953748b8ff27fde18b2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/proj-datumgrid/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/libraries/proj-datumgrid/default.nix
+ pkgs/applications/gis/grass/default.nix | 34 ++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/proj-datumgrid/default.nix b/pkgs/development/libraries/proj-datumgrid/default.nix
-new file mode 100644
-index 000000000000..f1c13e93aecd
---- /dev/null
-+++ b/pkgs/development/libraries/proj-datumgrid/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub }:
-+
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index b7cf84ff9591..360d94d1b825 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -1,19 +1,23 @@
+-{ stdenv, fetchurl, flex, bison, pkgconfig, zlib, libtiff, libpng, fftw
++{ stdenv, fetchFromGitHub, flex, bison, pkgconfig, zlib, libtiff, libpng, fftw
+ , cairo, readline, ffmpeg, makeWrapper, wxGTK30, netcdf, blas
+-, proj, gdal, geos, sqlite, postgresql, mysql, python2Packages, libLAS
++, proj, gdal, geos, sqlite, postgresql, mysql, python2Packages, libLAS, proj-datumgrid
+ }:
+ 
+-stdenv.mkDerivation {
+-  name = "grass-7.2.2";
+-  src = fetchurl {
+-    url = https://grass.osgeo.org/grass72/source/grass-7.2.2.tar.gz;
+-    sha256 = "0yzljbrxlqp4wbw08n1dvmm4vmwkg8glf1ff4xyh589r5ryb7gxv";
 +stdenv.mkDerivation rec {
-+  name = "proj-datumgrid";
-+  version = "world-1.0";
++  name = "grass";
++  version = "7.6.1";
 +
-+  src = fetchFromGitHub {
++  src = with stdenv.lib; fetchFromGitHub {
 +    owner = "OSGeo";
-+    repo = "proj-datumgrid";
-+    rev = version;
-+    sha256 = "132wp77fszx33wann0fjkmi1isxvsb0v9iw0gd9sxapa9h6hf3am";
-+  };
-+
-+  sourceRoot = "source/scripts";
-+
-+  buildPhase = ''
-+    $CC nad2bin.c -o nad2bin
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp nad2bin $out/bin/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Repository for proj datum grids";
-+    homepage = https://proj4.org;
-+    license = licenses.mit;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06c76e7a814e..6768f98f7f75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12707,6 +12707,8 @@ in
++    repo = "grass";
++    rev = "${name}_${replaceStrings ["."] ["_"] version}";
++    sha256 = "1amjk9rz7vw5ha7nyl5j2bfwj5if9w62nlwx5qbp1x7spldimlll";
+   };
  
-   proj = callPackage ../development/libraries/proj { };
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ flex bison zlib proj gdal libtiff libpng fftw sqlite cairo
++  buildInputs = [ flex bison zlib proj gdal libtiff libpng fftw sqlite cairo proj
+   readline ffmpeg makeWrapper wxGTK30 netcdf geos postgresql mysql.connector-c blas
+-  libLAS ]
++  libLAS proj-datumgrid ]
+     ++ (with python2Packages; [ python dateutil wxPython30 numpy ]);
  
-+  proj-datumgrid = callPackage ../development/libraries/proj-datumgrid { };
+   # On Darwin the installer tries to symlink the help files into a system
+@@ -22,6 +26,8 @@ stdenv.mkDerivation {
+ 
+   configureFlags = [
+     "--with-proj-share=${proj}/share/proj"
++    "--with-proj-includes=${proj.dev}/include"
++    "--with-proj-lib=${proj}/lib"
+     "--without-opengl"
+     "--with-readline"
+     "--with-wxwidgets"
+@@ -49,9 +55,11 @@ stdenv.mkDerivation {
+       scripts/d.what.vect/d.what.vect.py \
+       scripts/g.extension/g.extension.py \
+       scripts/g.extension.all/g.extension.all.py \
++      scripts/r.drain/r.drain.py \
+       scripts/r.pack/r.pack.py \
+       scripts/r.tileset/r.tileset.py \
+       scripts/r.unpack/r.unpack.py \
++      scripts/v.clip/v.clip.py \
+       scripts/v.rast.stats/v.rast.stats.py \
+       scripts/v.to.lines/v.to.lines.py \
+       scripts/v.what.strds/v.what.strds.py \
+@@ -72,13 +80,15 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
++  NIX_CFLAGS_COMPILE = [ "-DACCEPT_USE_OF_DEPRECATED_PROJ_API_H=1" ];
 +
-   proselint = callPackage ../tools/text/proselint {
-     inherit (python3Packages)
-     buildPythonApplication click future six;
+   postInstall = ''
+-    wrapProgram $out/bin/grass72 \
++    wrapProgram $out/bin/grass76 \
+     --set PYTHONPATH $PYTHONPATH \
+     --set GRASS_PYTHON ${python2Packages.python}/bin/${python2Packages.python.executable} \
+     --suffix LD_LIBRARY_PATH ':' '${gdal}/lib'
+-    ln -s $out/grass-*/lib $out/lib
+-    ln -s $out/grass-*/include $out/include
++    ln -s $out/grass*/lib $out/lib
++    ln -s $out/grass*/include $out/include
+   '';
+ 
+   enableParallelBuilding = true;
