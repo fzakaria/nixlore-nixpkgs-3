@@ -1,20 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: undervolt: service contains "unrecognized arguments"
-Date: Wed, 10 Jul 2019 15:00:02 +0000
-Message-ID: <64475.c510098617@nixpkgs.nixlore.dev>
-In-Reply-To: <64475@nixpkgs.nixlore.dev>
-References: <64475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
+Date: Wed, 10 Jul 2019 15:02:44 +0000
+Message-ID: <64550.rc302115247@nixpkgs.nixlore.dev>
+In-Reply-To: <64550.rc301951886@nixpkgs.nixlore.dev>
+References: <64550@nixpkgs.nixlore.dev> <64550.rc301951886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64475#issuecomment-510098617
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#discussion_r302115247
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue here is https://github.com/NixOS/nixpkgs/issues/63533.
+> diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+> @@ -1,20 +1,30 @@
+> [...]
+>  let
+> -  rubyEnv = bundlerEnv {
+> +  rubyEnv = bundlerEnv rec {
+>      name = "gitaly-env";
+>      inherit ruby;
+>      gemdir = ./.;
+> +    gemset =
+> +      let x = import "${gemdir}/gemset.nix";
 
-This was fixed upstream in systemd https://github.com/systemd/systemd/pull/12890 and we've
-backported those fixes to our fork in https://github.com/NixOS/systemd/commit/bcbaa8da9c6350cec98d888b0af8b0f6ec1ef2e1 https://github.com/NixOS/systemd/commit/aa4c4d39d75ce52664cb28d569b1ceafda7b4c06.
-
-Pretty sure we updated systemd in nixpkgs to include that (#63784).
+Why in particular?
