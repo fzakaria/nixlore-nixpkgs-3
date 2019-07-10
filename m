@@ -1,41 +1,71 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] openorienteering-mapper: fix build
-Date: Wed, 10 Jul 2019 00:49:46 +0000
-Message-ID: <64551.patch.d9504f9aabcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] proj-datumgrid: init at world-1.0
+Date: Wed, 10 Jul 2019 00:49:47 +0000
+Message-ID: <64551.patch.80dd36749a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <64551@nixpkgs.nixlore.dev>
 References: <64551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/d9504f9aabccb6827c1f6bd9f7c697caf14c6323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551/commits/80dd36749a9ca01835919cb40c4765e55941e902
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/openorienteering-mapper/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../libraries/proj-datumgrid/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/proj-datumgrid/default.nix
 
-diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
-index a5a0492ab876..b4d3e9f93a47 100644
---- a/pkgs/applications/gis/openorienteering-mapper/default.nix
-+++ b/pkgs/applications/gis/openorienteering-mapper/default.nix
-@@ -20,9 +20,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/proj-datumgrid/default.nix b/pkgs/development/libraries/proj-datumgrid/default.nix
+new file mode 100644
+index 000000000000..f1c13e93aecd
+--- /dev/null
++++ b/pkgs/development/libraries/proj-datumgrid/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "proj-datumgrid";
++  version = "world-1.0";
++
++  src = fetchFromGitHub {
++    owner = "OSGeo";
++    repo = "proj-datumgrid";
++    rev = version;
++    sha256 = "132wp77fszx33wann0fjkmi1isxvsb0v9iw0gd9sxapa9h6hf3am";
++  };
++
++  sourceRoot = "source/scripts";
++
++  buildPhase = ''
++    $CC nad2bin.c -o nad2bin
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp nad2bin $out/bin/
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Repository for proj datum grids";
++    homepage = https://proj4.org;
++    license = licenses.mit;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06c76e7a814e..6768f98f7f75 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12707,6 +12707,8 @@ in
  
-   cmakeFlags =
-     [
--    # Required by the build to be specified
--    "-DPROJ4_ROOT=${proj}"
--
-     # Building the manual and bundling licenses fails
-     "-DLICENSING_PROVIDER:BOOL=OFF"
-     "-DMapper_MANUAL_QTHELP:BOOL=OFF"
-@@ -43,6 +40,8 @@ stdenv.mkDerivation rec {
-     "-DMapper_PACKAGE_GDAL=0"
-     ]);
+   proj = callPackage ../development/libraries/proj { };
  
-+  # Needs to be available when proj_api.h gets evaluted by CPP
-+  NIX_CFLAGS_COMPILE = [ "-DACCEPT_USE_OF_DEPRECATED_PROJ_API_H" ];
- 
-   postInstall =
-     stdenv.lib.optionalString stdenv.isDarwin ''
++  proj-datumgrid = callPackage ../development/libraries/proj-datumgrid { };
++
+   proselint = callPackage ../tools/text/proselint {
+     inherit (python3Packages)
+     buildPythonApplication click future six;
