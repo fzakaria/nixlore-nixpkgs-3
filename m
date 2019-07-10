@@ -1,69 +1,34 @@
-From: "EEva (JPotier)" <jpo.contributes.to.nixos@marvid.fr>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitlbee-mastodon: init at 1.4.2
-Date: Wed, 10 Jul 2019 16:09:34 +0000
-Message-ID: <64584.patch.d30080584b33@nixpkgs.nixlore.dev>
-In-Reply-To: <64584@nixpkgs.nixlore.dev>
-References: <64584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archiver: 3.0.0 -> 3.2.0
+Date: Wed, 10 Jul 2019 16:14:25 +0000
+Message-ID: <64585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64584/commits/d30080584b33cd681e27e43e9077e3af2279edee
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64585
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bitlbee-mastodon/default.nix              | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix
+###### Motivation for this change
+Update `archiver` to the latest release.
+- https://github.com/mholt/archiver/releases/tag/v3.2.0
+###### Things done
 
-diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix
-new file mode 100644
-index 000000000000..ecd76977eb2b
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix
-@@ -0,0 +1,30 @@
-+{ fetchgit, stdenv, bitlbee, autoreconfHook, pkgconfig, glib }:
-+
-+with stdenv.lib;
-+stdenv.mkDerivation rec {
-+  pname = "bitlbee-mastodon";
-+  version = "1.4.2";
-+
-+  src = fetchgit {
-+    url = "https://alexschroeder.ch/cgit/bitlbee-mastodon";
-+    rev = "v${version}";
-+    sha256 = "04rakgr1pfsg1vhfwlfbggbzw249j7dmk88xrsnf3n84c5ccdyas";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  buildInputs = [ bitlbee glib ];
-+
-+  preConfigure = ''
-+    export BITLBEE_PLUGINDIR=$out/lib/bitlbee
-+    export BITLBEE_DATADIR=$out/share/bitlbee
-+    ./autogen.sh
-+  '';
-+
-+  meta = {
-+    description = "Bitlbee plugin for Mastodon";
-+    homepage = "https://alexschroeder.ch/cgit/bitlbee-mastodon/about";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ jpotier ];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 45b72d011d20..1a44f428deb0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17072,6 +17072,8 @@ in
- 
-   bitlbee-steam = callPackage ../applications/networking/instant-messengers/bitlbee-steam { };
- 
-+  bitlbee-mastodon = callPackage ../applications/networking/instant-messengers/bitlbee-mastodon { };
-+
-   bitmeter = callPackage ../applications/audio/bitmeter { };
- 
-   bitscope = recurseIntoAttrs
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64585
+base-commit: c0a0c1ebcf04ee39632ddbc28dd04625e6a6814e
