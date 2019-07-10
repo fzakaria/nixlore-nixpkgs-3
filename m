@@ -1,36 +1,39 @@
-From: "tathougies" <tathougies@users.noreply.github.com>
+From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] colm: fix cross-compilation
-Date: Wed, 10 Jul 2019 05:48:48 +0000
-Message-ID: <64559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] colm: cross-compilation
+Date: Wed, 10 Jul 2019 05:48:49 +0000
+Message-ID: <64559.patch.9a15d93f07a8@nixpkgs.nixlore.dev>
+In-Reply-To: <64559@nixpkgs.nixlore.dev>
+References: <64559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64559/commits/9a15d93f07a89bd8463b84b0365f45917971353a
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Colm inappropriately uses AC_CHECK_FILES, which is meant to check if a file is available on a host system, rather than in the source tree. It seems to use this for a custom distribution system, which nixpkgs doesn't need. We can eschew all this by just manually evaluating the else case.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/colm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64559
-base-commit: d2c3c1f2bb169b15d649177865cb7cd9fc60459b
+diff --git a/pkgs/development/compilers/colm/default.nix b/pkgs/development/compilers/colm/default.nix
+index 888750efdf97..237a80280ec8 100644
+--- a/pkgs/development/compilers/colm/default.nix
++++ b/pkgs/development/compilers/colm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper, gcc, asciidoc }:
++{ stdenv, fetchurl, makeWrapper, gcc, asciidoc, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "colm-${version}";
+@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0f76iri173l2wja2v7qrwmf958cqwh5g9x4bhj2z8wknmlla6gz4";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper asciidoc ];
++  patches = [ ./cross-compile.patch ];
++
++  nativeBuildInputs = [ makeWrapper asciidoc autoreconfHook ];
+ 
+   doCheck = true;
+ 
