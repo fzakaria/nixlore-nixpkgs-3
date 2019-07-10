@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thelounge: init at 3.0.1
-Date: Wed, 10 Jul 2019 01:46:10 +0000
-Message-ID: <51947.rc301857193@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2019 08:40:13 +0000
+Message-ID: <51947.rc301947783@nixpkgs.nixlore.dev>
 In-Reply-To: <51947.rc301742629@nixpkgs.nixlore.dev>
 References: <51947@nixpkgs.nixlore.dev> <51947.rc301742629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#discussion_r301857193
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#discussion_r301947783
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      group = "thelounge";
 > +      isSystemUser = true;
 
-I haven't thought of it this way, but I've never seen a service use this. And the range is indeed pretty limited, from 400 to 499: https://github.com/NixOS/nixpkgs/blob/def7d562e01430ab48f4ab84a6363bfdbe6e584a/nixos/modules/programs/shadow.nix#L13-L14
-
-So I think it's best to not do that unless the service needs a uid below 1000 for some reason
+It turns out most services on my machine are in the <400 uid range. I've dropped the system user requirement.
