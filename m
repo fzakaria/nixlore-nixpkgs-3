@@ -1,38 +1,36 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "tathougies" <tathougies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acpica-tools: 20190509 -> 20190703
-Date: Wed, 10 Jul 2019 03:38:16 +0000
-Message-ID: <64558.patch.a82fad88f9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <64558@nixpkgs.nixlore.dev>
-References: <64558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] colm: fix cross-compilation
+Date: Wed, 10 Jul 2019 05:48:48 +0000
+Message-ID: <64559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64558/commits/a82fad88f9bb5ed02a87fbcaca48858fb97f19f3
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64559
+X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/acpica-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-index 662b87f3e859..95fa1047fe54 100644
---- a/pkgs/tools/system/acpica-tools/default.nix
-+++ b/pkgs/tools/system/acpica-tools/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, bison, flex }:
- 
- stdenv.mkDerivation rec {
--  name = "acpica-tools-${version}";
--  version = "20190509";
-+  pname = "acpica-tools";
-+  version = "20190703";
- 
-   src = fetchurl {
-     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
--    sha256 = "06k22kfnjzf3mpvrb7xl2pfnh28q3n8wcgdjchl1j2hik5pan97i";
-+    sha256 = "031m124a109vv6fx667h4ca2iav0xszrlvif9zcfxcaxbjsn6991";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-O3";
+###### Motivation for this change
+
+Colm inappropriately uses AC_CHECK_FILES, which is meant to check if a file is available on a host system, rather than in the source tree. It seems to use this for a custom distribution system, which nixpkgs doesn't need. We can eschew all this by just manually evaluating the else case.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64559
+base-commit: d2c3c1f2bb169b15d649177865cb7cd9fc60459b
