@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus_2: 2.10.0 -> 2.11.0
-Date: Wed, 10 Jul 2019 11:05:56 +0000
-Message-ID: <64555.r260021057@nixpkgs.nixlore.dev>
-In-Reply-To: <64555@nixpkgs.nixlore.dev>
-References: <64555@nixpkgs.nixlore.dev>
+Subject: Re: builds started failing on Hydra's new hash-named x86 machines
+Date: Wed, 10 Jul 2019 11:06:44 +0000
+Message-ID: <64126.c510016591@nixpkgs.nixlore.dev>
+In-Reply-To: <64126@nixpkgs.nixlore.dev>
+References: <64126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64555#pullrequestreview-260021057
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64126#issuecomment-510016591
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+I think the issue has been resolved so closing.
