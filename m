@@ -1,62 +1,42 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claws: init at 0.3.2
-Date: Tue, 09 Jul 2019 23:44:07 +0000
-Message-ID: <64549.patch.27977f030f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <64549@nixpkgs.nixlore.dev>
-References: <64549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
+Date: Wed, 10 Jul 2019 00:15:30 +0000
+Message-ID: <64550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64549/commits/27977f030f4f0fc14e3c1f5cf3da212023a40d3d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/claws/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/claws/default.nix
+This is a major version bump but things were generally straightforward
+save two wrinkles:
 
-diff --git a/pkgs/tools/misc/claws/default.nix b/pkgs/tools/misc/claws/default.nix
-new file mode 100644
-index 000000000000..10347e6e794d
---- /dev/null
-+++ b/pkgs/tools/misc/claws/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  pname = "claws";
-+  version = "0.3.2";
-+
-+  goPackagePath = "github.com/thehowl/${pname}";
-+
-+  src = fetchFromGitHub {
-+    rev = version;
-+    owner = "thehowl";
-+    repo = pname;
-+    sha256 = "0nl7xvdivnabqr98mh3m1pwqznprsaqpagny6zcwwmz480x4pmfz";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/thehowl/claws";
-+    description = "Interactive command line client for testing websocket servers";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ petabyteboy ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 267cbcc5bca0..3dbd8d5a2843 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -770,6 +770,8 @@ in
- 
-   chkcrontab = callPackage ../tools/admin/chkcrontab { };
- 
-+  claws = callPackage ../tools/misc/claws { };
-+
-   codespell = with python3Packages; toPythonApplication codespell;
- 
-   cozy = callPackage ../applications/audio/cozy-audiobooks { };
+ * it is necessary to ignore collisions in the gitlab bundler
+   environment as both `omniauth_oauth2_generic` and
+   `apollo_upload_server` provide a `console` executable.
+
+ * grpc had to be patched since its build system expects the `AR`
+   environment variable to contain not just the path to `ar` but
+   also the `rpc` flags (see the discussion in nixpkgs #63056).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64550
+base-commit: 161927b1b1b106ae2ea9a48cb9ac298529eee97f
