@@ -1,12 +1,12 @@
 From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
-Date: Wed, 10 Jul 2019 12:47:14 +0000
-Message-ID: <64520.rc302045680@nixpkgs.nixlore.dev>
-In-Reply-To: <64520.rc301772306@nixpkgs.nixlore.dev>
-References: <64520@nixpkgs.nixlore.dev> <64520.rc301772306@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2019 12:48:34 +0000
+Message-ID: <64520.rc302046262@nixpkgs.nixlore.dev>
+In-Reply-To: <64520.rc301782873@nixpkgs.nixlore.dev>
+References: <64520@nixpkgs.nixlore.dev> <64520.rc301782873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#discussion_r302045680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#discussion_r302046262
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-@risicle found out that tests work fine, if you fetch from github, I'll add them.
+Nice, I'll add them, thank you :pray:
