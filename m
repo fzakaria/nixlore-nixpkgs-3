@@ -1,43 +1,34 @@
-From: "kindaro" <kindaro@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot invoke gccN in nix-shell, where N = 5, 6, 8.
-Date: Wed, 10 Jul 2019 03:19:51 +0000
-Message-ID: <64557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acpica-tools: 20190509 -> 20190703
+Date: Wed, 10 Jul 2019 03:38:15 +0000
+Message-ID: <64558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64557
-X-GitHub-Login: kindaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64558
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update `acpica-tools` to the latest release.
+https://acpica.org/downloads/
+###### Things done
 
-I've been [told](https://github.com/NixOS/nixpkgs/issues/64530) that I should use `nix-shell` when I want to do programming, so that all the libraries are visible and could be linked. I also [discovered][1] that I can use "hidden" versions of some packages, such as `gcc`. Unfortunately, I notice that whatever `gccN` I pick, the `gcc` executable available is always the same, `7.4.0`.
-
-[1]: https://unix.stackexchange.com/q/529065
-
-### Steps to reproduce
-
-    % nix-shell --packages gcc5 --command 'sh -c "command -v gcc"'
-    /nix/store/gzx96ys6wczvafmg3p57s9zc6q4xpkzz-gcc-wrapper-7.4.0/bin/gcc
-    % nix-shell --packages gcc6 --command 'sh -c "command -v gcc"'
-    /nix/store/gzx96ys6wczvafmg3p57s9zc6q4xpkzz-gcc-wrapper-7.4.0/bin/gcc
-    % nix-shell --packages gcc7 --command 'sh -c "command -v gcc"'
-    /nix/store/gzx96ys6wczvafmg3p57s9zc6q4xpkzz-gcc-wrapper-7.4.0/bin/gcc
-    % nix-shell --packages gcc8 --command 'sh -c "command -v gcc"'
-    /nix/store/gzx96ys6wczvafmg3p57s9zc6q4xpkzz-gcc-wrapper-7.4.0/bin/gcc
-    % nix-shell --packages hello --command 'sh -c "command -v gcc"'
-    /nix/store/gzx96ys6wczvafmg3p57s9zc6q4xpkzz-gcc-wrapper-7.4.0/bin/gcc
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.16-arch1-1-ARCH, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(kindaro): `"nixpkgs-19.09pre184803.d567c486ca5"`
- - nixpkgs: `/home/kindaro/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64557
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64558
+base-commit: 0ad1b80a3b1536c4b373dd1b5fcf42a3e41bbbd8
