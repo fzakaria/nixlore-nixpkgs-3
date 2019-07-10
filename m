@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] gitlab: 11.10.4 -> 11.11.3
-Date: Wed, 10 Jul 2019 08:33:02 +0000
-Message-ID: <63056.closed.1562747582@nixpkgs.nixlore.dev>
-In-Reply-To: <63056@nixpkgs.nixlore.dev>
-References: <63056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mididings: init at 20151117
+Date: Wed, 10 Jul 2019 08:47:54 +0000
+Message-ID: <63207.c509971613@nixpkgs.nixlore.dev>
+In-Reply-To: <63207@nixpkgs.nixlore.dev>
+References: <63207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63056
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63207#issuecomment-509971613
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@grahamcofborg build mididings
