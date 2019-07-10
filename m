@@ -1,41 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treesheets: 2018-8-18 -> 1.0.1
-Date: Wed, 10 Jul 2019 19:15:17 +0000
-Message-ID: <64601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treesheets: 2018-8-18 -> 1.0.1
+Date: Wed, 10 Jul 2019 19:15:18 +0000
+Message-ID: <64601.patch.bd2816fb9499@nixpkgs.nixlore.dev>
+In-Reply-To: <64601@nixpkgs.nixlore.dev>
+References: <64601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64601/commits/bd2816fb94997c4c0826d2bdf58313eceabaf53b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixing "troubled" packages on repology
-
-tested application, seems to work fine, but im not a user of it.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/treesheets/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-$ nix path-info -Sh ./result
-/nix/store/wcpz3zkm63fzkgzvdpjmbg80j1zv3zcw-treesheets-2018-08-18        304.9M
-$ nix path-info -Sh ./result
-/nix/store/iv9jkcygk5g2knp0r5pdr878bld6vrql-treesheets-1.0.1     304.9M
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64601
-base-commit: 42559f1cf1ffac88c49f9c47d94d3f8499a052ec
+diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
+index d0a4953c426b..951b61e43ef4 100644
+--- a/pkgs/applications/office/treesheets/default.nix
++++ b/pkgs/applications/office/treesheets/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "treesheets-${version}";
+-  version = "2018-08-18";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "aardappel";
+     repo   = "treesheets";
+-    rev    = "3af41d99c8f9f32603a36ab64af3560b6d61dd73";
+-    sha256 = "147y8ggh3clwjgsi15z8i4jnzlkh8p17mmlg532jym53zzbcva65";
++    rev    = "v${version}";
++    sha256 = "0krsj7i5yr76imf83krz2lmlmpbsvpwqg2d4r0jwxiydjfyj4qr4";
+   };
+ 
+   buildInputs = [ wxGTK makeWrapper ];
