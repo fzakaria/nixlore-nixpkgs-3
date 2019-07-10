@@ -1,17 +1,40 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr-xilinx: passthru prjxrayDb
-Date: Mon, 14 Dec 2026 08:49:47 +0000
-Message-ID: <601944.c7692834470@nixpkgs.nixlore.dev>
-In-Reply-To: <601944@nixpkgs.nixlore.dev>
-References: <601944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monoid: 2016-07-21 -> 0.61
+Date: Wed, 10 Jul 2019 02:46:02 +0000
+Message-ID: <64556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601944#issuecomment-7692834470
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64556
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem is that https://github.com/openXC7/nextpnr-xilinx is archived now. Development continues in openXC7/nextpnr.
+###### Motivation for this change
+Fixing another "problematic" repology package.
 
-But nextpnr is taken, since openXC7/nextpnr is a fork of YosysHQ/nextpnr: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ne/nextpnr/package.nix
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+it's big
+$ nix path-info -Sh ./result
+/nix/store/s8xn788iwlmsiibcjrja5kx16s71gp09-monoid-2016-07-21    430.7M
+$ nix path-info -Sh ./result
+/nix/store/y7xgxx35vzawaszjnx2alvcmvrj510qn-monoid-0.61  429.9M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64556
+base-commit: c4492a368b60847a196dc1d5e166904632a43e04
