@@ -1,33 +1,70 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] cyrus_imapd: init at 3.0.11
-Date: Thu, 11 Jul 2019 08:44:08 +0000
-Message-ID: <64616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyrus_imapd: init at 3.0.12
+Date: Thu, 11 Jul 2019 08:44:09 +0000
+Message-ID: <64616.patch.210d31b123c2@nixpkgs.nixlore.dev>
+In-Reply-To: <64616@nixpkgs.nixlore.dev>
+References: <64616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64616/commits/210d31b123c242575ec65fd3c5264382605579e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/cyrus-imapd/default.nix | 31 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/mail/cyrus-imapd/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64616
-base-commit: 226ea5c17a4980500aaf9576dd7fad15fb72a101
+diff --git a/pkgs/servers/mail/cyrus-imapd/default.nix b/pkgs/servers/mail/cyrus-imapd/default.nix
+new file mode 100644
+index 000000000000..d6c969f5fd14
+--- /dev/null
++++ b/pkgs/servers/mail/cyrus-imapd/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, pkgconfig, perl, perlPackages, bison, flex, openssl, jansson, cyrus_sasl, icu, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "cyrus-imapd";
++  version = "3.0.12";
++
++  src = fetchurl {
++    url = "https://www.cyrusimap.org/releases/${pname}-${version}.tar.gz";
++    sha256 = "1lqb5y662fyad7hw1184ldwhz89cdl9d6bjrpjvdhvziy5i6866l";
++  };
++
++  nativeBuildInputs = [ pkgconfig flex bison perl makeWrapper ];
++  buildInputs = [ openssl jansson cyrus_sasl icu ];
++
++  postFixup = ''
++    for prog in installsieve sieveshell cyradm
++    do
++      wrapProgram $out/bin/$prog \
++          --set PATH ${stdenv.lib.makeBinPath [ perl ]} \
++          --set PERL5LIB "$PERL5LIB:$out/${perl.libPrefix}"
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.cyrusimap.org/imap/";
++    description = "An email, contacts and calendar server";
++    license = licenses.bsdOriginal;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ petabyteboy ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a53ae00ae6ee..ab3213339ba1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15002,6 +15002,8 @@ in
+ 
+   couchpotato = callPackage ../servers/couchpotato {};
+ 
++  cyrus_imapd = callPackage ../servers/mail/cyrus-imapd { };
++
+   dex-oidc = callPackage ../servers/dex { };
+ 
+   doh-proxy = callPackage ../servers/dns/doh-proxy {
