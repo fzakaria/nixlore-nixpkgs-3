@@ -1,37 +1,71 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [WIP] pythonPackages.fipy: init at 3.3
-Date: Thu, 11 Jul 2019 22:00:04 +0000
-Message-ID: <64643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.scikit-fmm: init at 2019.1.30
+Date: Thu, 11 Jul 2019 22:00:05 +0000
+Message-ID: <64643.patch.5a25a581be05@nixpkgs.nixlore.dev>
+In-Reply-To: <64643@nixpkgs.nixlore.dev>
+References: <64643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64643/commits/5a25a581be05235c2962b72dc155a37d01b82073
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding nist package
-
-###### Things done
-
-cc @wd15
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/scikit-fmm/default.nix     | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scikit-fmm/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64643
-base-commit: 2f746bc1fcdc24b103bda3a27ed82c23200cc077
+diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
+new file mode 100644
+index 000000000000..122af8cfda23
+--- /dev/null
++++ b/pkgs/development/python-modules/scikit-fmm/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, numpy
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "scikit-fmm";
++  version = "2019.1.30";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "eb64b6d8e30b8df8f8636d5fc4fd7ca6a9b05938ccd62518c80c1d9e823069dd";
++  };
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  checkPhase = ''
++    mkdir testdir; cd testdir
++    ${python.interpreter} -c "import skfmm, sys; sys.exit(skfmm.test())"
++  '';
++
++  meta = with lib; {
++    description = "A Python extension module which implements the fast marching method";
++    homepage = https://github.com/scikit-fmm/scikit-fmm;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b68624dedec9..fc4df40d3616 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4431,6 +4431,8 @@ in {
+ 
+   scikit-optimize = callPackage ../development/python-modules/scikit-optimize { };
+ 
++  scikit-fmm = callPackage ../development/python-modules/scikit-fmm { };
++
+   scp = callPackage ../development/python-modules/scp {};
+ 
+   seaborn = callPackage ../development/python-modules/seaborn { };
