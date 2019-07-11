@@ -1,29 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archiver: 3.0.0 -> 3.2.0
-Date: Thu, 11 Jul 2019 12:35:16 +0000
-Message-ID: <64585.rc302517630@nixpkgs.nixlore.dev>
-In-Reply-To: <64585.patch.2d70cb58b29d@nixpkgs.nixlore.dev>
-References: <64585@nixpkgs.nixlore.dev> <64585.patch.2d70cb58b29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2p: 0.9.39 -> 0.9.41
+Date: Thu, 11 Jul 2019 12:35:35 +0000
+Message-ID: <64624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64585#discussion_r302517630
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64624
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archiver/default.nix b/pkgs/applications/misc/archiver/default.nix
-> @@ -1,26 +1,24 @@
-> [...]
-> +    sha256 = "1kq2cyhbniwdabk426j493cs8d4nj35vmznm9031rrdd9ln5h9gl";
->    };
->  
-> -  goDeps = ./deps.nix;
-> +  modSha256 = "13vwgqpw7ypq6mrvwmnl8n38x0h89ymryrrzkf7ya478fp00vclj";
->  
->    meta = with lib; {
->      description = "Easily create and extract .zip, .tar, .tar.gz, .tar.bz2, .tar.xz, .tar.lz4, .tar.sz, and .rar (extract-only) files with Go";
+###### Motivation for this change
 
-```suggestion
-    description = "Easily create & extract archives, and compress & decompress files of various formats";
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64624
+base-commit: b9338ee86a9524a73b303e22671d95f6c0b674c9
