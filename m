@@ -1,35 +1,79 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.fetchPypi: support SRI hashes
-Date: Thu, 11 Jul 2019 14:30:30 +0000
-Message-ID: <64629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.fetchPypi: put expression in own file
+Date: Thu, 11 Jul 2019 14:30:31 +0000
+Message-ID: <64629.patch.67683d79b03c@nixpkgs.nixlore.dev>
+In-Reply-To: <64629@nixpkgs.nixlore.dev>
+References: <64629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64629/commits/67683d79b03c24c042787ce6cdb2c6150670afb0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Commit https://github.com/NixOS/nixpkgs/commit/267c8d6b2fea05bc811c8e2c2f4529b1436eeb9a introduced support for SRI hashes to `pkgs.fetchurl`. This PR adds it to `fetchPypi`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also fixes an evaluation bug.
 ---
+ .../interpreters/python/fetchpypi.nix         | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +--------------
+ 2 files changed, 23 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/fetchpypi.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64629
-base-commit: 336bfbd40d6cac56c248fecd8b2bf0014f1d48ac
+diff --git a/pkgs/development/interpreters/python/fetchpypi.nix b/pkgs/development/interpreters/python/fetchpypi.nix
+new file mode 100644
+index 000000000000..ece4e136d3f8
+--- /dev/null
++++ b/pkgs/development/interpreters/python/fetchpypi.nix
+@@ -0,0 +1,22 @@
++# `fetchPypi` function for fetching artifacts from PyPI.
++{ fetchurl
++, makeOverridable
++}:
++
++makeOverridable( {format ? "setuptools", ... } @attrs:
++  let
++    fetchWheel = {pname, version, sha256, python ? "py2.py3", abi ? "none", platform ? "any"}:
++    # Fetch a wheel. By default we fetch an universal wheel.
++    # See https://www.python.org/dev/peps/pep-0427/#file-name-convention for details regarding the optional arguments.
++      let
++        url = "https://files.pythonhosted.org/packages/${python}/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}-${python}-${abi}-${platform}.whl";
++      in fetchurl {inherit url sha256;};
++    fetchSource = {pname, version, sha256, extension ? "tar.gz"}:
++    # Fetch a source tarball.
++      let
++        url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.${extension}";
++      in fetchurl {inherit url sha256;};
++    fetcher = (if format == "wheel" then fetchWheel
++      else if format == "setuptools" then fetchSource
++      else throw "Unsupported format ${format}");
++  in fetcher (builtins.removeAttrs attrs ["format"]) )
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8d7976421aff..9da91c8d4960 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -58,23 +58,7 @@ let
+   # See build-setupcfg/default.nix for documentation.
+   buildSetupcfg = import ../build-support/build-setupcfg self;
+ 
+-  fetchPypi = makeOverridable( {format ? "setuptools", ... } @attrs:
+-    let
+-      fetchWheel = {pname, version, sha256, python ? "py2.py3", abi ? "none", platform ? "any"}:
+-      # Fetch a wheel. By default we fetch an universal wheel.
+-      # See https://www.python.org/dev/peps/pep-0427/#file-name-convention for details regarding the optional arguments.
+-        let
+-          url = "https://files.pythonhosted.org/packages/${python}/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}-${python}-${abi}-${platform}.whl";
+-        in pkgs.fetchurl {inherit url sha256;};
+-      fetchSource = {pname, version, sha256, extension ? "tar.gz"}:
+-      # Fetch a source tarball.
+-        let
+-          url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.${extension}";
+-        in pkgs.fetchurl {inherit url sha256;};
+-      fetcher = (if format == "wheel" then fetchWheel
+-        else if format == "setuptools" then fetchSource
+-        else throw "Unsupported kind ${kind}");
+-    in fetcher (builtins.removeAttrs attrs ["format"]) );
++  fetchPypi = callPackage ../development/interpreters/python/fetchpypi.nix {};
+ 
+   # Check whether a derivation provides a Python module.
+   hasPythonModule = drv: drv?pythonModule && drv.pythonModule == python;
