@@ -1,31 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: 1.6.1 -> 1.7
-Date: Thu, 11 Jul 2019 13:43:17 +0000
-Message-ID: <64614.rc302549655@nixpkgs.nixlore.dev>
-In-Reply-To: <64614.patch.dccd1e9d052b@nixpkgs.nixlore.dev>
-References: <64614@nixpkgs.nixlore.dev> <64614.patch.dccd1e9d052b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
+Date: Thu, 11 Jul 2019 13:44:08 +0000
+Message-ID: <64627.rc302550123@nixpkgs.nixlore.dev>
+In-Reply-To: <64627.rc302539468@nixpkgs.nixlore.dev>
+References: <64627@nixpkgs.nixlore.dev> <64627.rc302539468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64614#discussion_r302549655
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#discussion_r302550123
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/gocryptfs/default.nix b/pkgs/tools/filesystems/gocryptfs/default.nix
-> @@ -18,10 +20,18 @@ buildGoPackage rec {
-> [...]
-> +    sha256 = "1sr3i73haw07faqpw785cdda2kna8q3a0zhwab1p3i935rvp4qaa";
->    };
+> diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+> @@ -87,10 +87,13 @@ stdenv.mkDerivation rec {
+>      vala
+>    ];
 >  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-unix2syscall_darwin.go-build-failure.patch";
-> +      url = "https://github.com/rfjakob/gocryptfs/commit/b1468a732fa26550f2a6f8a21cc7bd47b65a8c96.patch";
-> +      sha256 = "1c9yjnidz47v0kslrip2938cvkwshqin2739561imjcs0d7rijik";
+> +  propagatedBuildInputs = [
+> +    gst_all_1.gst-plugins-base
 
-```suggestion
-      sha256 = "19nw21h07s7w7bncwk6c3mlgz4fpms45g5q4s107h1j95igxz4lh";
-```
-
-Hash I get locally. `fetchpatch` normalizes patches so, for example, the hash you'd get from `nix-prefetch-url` won't be correct because the end result is different. I usually TOFU it using a placeholder hash.
+When SpiceGtkClient is loaded via GI it also needs GStreamer and cannot find it because needed paths are not in `GI_TYPELIB_PATH`. I was able to see the cause only after patching `virtManager/details/viewer.py` to show all exceptions.
