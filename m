@@ -1,21 +1,28 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fasttext: 0.2.0 -> 0.9.1
-Date: Thu, 11 Jul 2019 21:15:27 +0000
-Message-ID: <64640.c510656690@nixpkgs.nixlore.dev>
-In-Reply-To: <64640@nixpkgs.nixlore.dev>
-References: <64640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasttext: 0.2.0 -> 0.9.1
+Date: Thu, 11 Jul 2019 21:15:42 +0000
+Message-ID: <64639.r260958803@nixpkgs.nixlore.dev>
+In-Reply-To: <64639@nixpkgs.nixlore.dev>
+References: <64639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64640#issuecomment-510656690
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64639#pullrequestreview-260958803
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix review passed
+since this looks like a repeat of your library, I think you could use `toPythonApplication` from the other derivation.
 
-Result of `nix-review pr 64640` [1](https://github.com/Mic92/nix-review)
+in pkgs/top-level/all-packages.nix
+```
+fasttext = callPackage ../applications/science/machine-learning/fasttext { };
+```
+to
+```
+fasttext = python3.pkgs.toPythonApplication python3.pkgs.fasttext;
+```
+or something similar, i might be off by a little in terms of syntax.
 
-  2 package were build:
-- python27Packages.fasttext
-  - python37Packages.fasttext
+EDIT:
+nevermind, looked at the file. They are in the same repo, but they are completely different builds.
