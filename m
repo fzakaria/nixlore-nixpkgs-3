@@ -1,15 +1,15 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox-bin does not detect language
-Date: Wed, 10 Jul 2019 04:18:01 +0000
-Message-ID: <58153.c509900771@nixpkgs.nixlore.dev>
-In-Reply-To: <58153@nixpkgs.nixlore.dev>
-References: <58153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloud-utils: use `qemu-utils` instead of `qemu`
+Date: Thu, 11 Jul 2019 06:50:39 +0000
+Message-ID: <58471.c510354143@nixpkgs.nixlore.dev>
+In-Reply-To: <58471@nixpkgs.nixlore.dev>
+References: <58471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58153#issuecomment-509900771
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58471#issuecomment-510354143
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been bug for me forever, thank you for reporting. Firefox is always in en-US, regardless of locale for me.
+see also: https://github.com/NixOS/nixpkgs/pull/50687
