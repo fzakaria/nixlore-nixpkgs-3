@@ -1,27 +1,15 @@
-From: "Amar1729" <Amar1729@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cdrtools broken on darwin
-Date: Mon, 08 Jul 2019 17:16:18 +0000
-Message-ID: <60357.c509314402@nixpkgs.nixlore.dev>
-In-Reply-To: <60357@nixpkgs.nixlore.dev>
-References: <60357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt 5.12.0 -> 5.12.3 WIP
+Date: Thu, 11 Jul 2019 07:38:31 +0000
+Message-ID: <60119.c510368511@nixpkgs.nixlore.dev>
+In-Reply-To: <60119@nixpkgs.nixlore.dev>
+References: <60119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60357#issuecomment-509314402
-X-GitHub-Login: Amar1729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60119#issuecomment-510368511
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blissdev 
-- add `  allowUnsupportedSystem = true;` to my `~/.config/nixpkgs/config.nix`
-- comment `buildInputs = [ acl libcap ];` in the local clone of nixpkgs: `pkgs/applications/misc/cdrtools/default.nix`
-- attempt to build with `nix-build . -A cdrtools`
-
-See if you run into errors trying to build it like that. You may need to add `darwin.IOKit` as a dependency, that's what I seemed to run into but couldn't get farther than that.
-
-Trying to build it on its own with `make` works for me too but that's because the makefile just redirects to using cdrtools' bundled `smake` I think.
-
-
-
-Edit:
-No clue what's different, but I think something changed in the nix-bundled darwin frameworks which now allows this to be built. See my pr
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/64598
