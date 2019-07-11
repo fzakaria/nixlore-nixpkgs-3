@@ -1,26 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2-cutter: 1.8.0 -> 1.8.3
-Date: Thu, 11 Jul 2019 13:44:54 +0000
-Message-ID: <64626.rc302550536@nixpkgs.nixlore.dev>
-In-Reply-To: <64626.patch.3c999af6f6ac@nixpkgs.nixlore.dev>
-References: <64626@nixpkgs.nixlore.dev> <64626.patch.3c999af6f6ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
+Date: Thu, 11 Jul 2019 13:47:09 +0000
+Message-ID: <64627.c510492766@nixpkgs.nixlore.dev>
+In-Reply-To: <64627@nixpkgs.nixlore.dev>
+References: <64627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64626#discussion_r302550536
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#issuecomment-510492766
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/radare2/cutter.nix b/pkgs/development/tools/analysis/radare2/cutter.nix
-> @@ -8,7 +8,7 @@
->  , python3 }:
->  
->  let
-> -  version = "1.8.0";
-> +  version = "1.8.3";
->  in
->  stdenv.mkDerivation rec {
->    name = "radare2-cutter-${version}";
-
-pname :+1:  :p
+Oh, thanks, missed that one.
+virt-manager now works fine for me after these changes, previously I saw the same errors as in #62647.
