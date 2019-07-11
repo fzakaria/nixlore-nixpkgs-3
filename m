@@ -1,83 +1,120 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.scikit-optimize: init at 0.6
-Date: Thu, 11 Jul 2019 19:10:32 +0000
-Message-ID: <64642.patch.a1c2a42b5a16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.optuna: init at 0.13.0
+Date: Thu, 11 Jul 2019 19:10:33 +0000
+Message-ID: <64642.patch.572c8b6f283d@nixpkgs.nixlore.dev>
 In-Reply-To: <64642@nixpkgs.nixlore.dev>
 References: <64642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64642/commits/a1c2a42b5a167ef942a69a7d52aac2b8a13ec724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64642/commits/572c8b6f283d7ee6d6d668792842392d2838455b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scikit-optimize/default.nix               | 44 +++++++++++++++++++
+ .../python-modules/optuna/default.nix         | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/scikit-optimize/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/optuna/default.nix
 
-diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
+diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
 new file mode 100644
-index 000000000000..f82dc947b066
+index 000000000000..fc62f67430f4
 --- /dev/null
-+++ b/pkgs/development/python-modules/scikit-optimize/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/optuna/default.nix
+@@ -0,0 +1,81 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
++, pytest
++, mock
++, bokeh
++, plotly
++, chainer
++, xgboost
++, mpi4py
++, lightgbm
++, Keras
++, mxnet
++, scikit-optimize
++, tensorflow
++, sqlalchemy
 +, numpy
 +, scipy
-+, scikitlearn
-+, pyaml
-+, pytest
++, six
++, cliff
++, colorlog
++, pandas
++, alembic
++, typing
++, pythonOlder
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scikit-optimize";
-+  version = "0.6";
++  pname = "optuna";
++  version = "0.13.0";
++  disabled = isPy27;
 +
-+  src = fetchFromGitHub {
-+    owner = "scikit-optimize";
-+    repo = "scikit-optimize";
-+    rev = "v${version}";
-+    sha256 = "1srbb20k8ddhpcfxwdflapfh6xfyrd3dnclcg3bsfq1byrcmv0d4";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "915b9d7b28f7f7cdf015d8617c689ca90eda7a5bbd59c5fc232c9eccc9a91585";
 +  };
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    scikitlearn
-+    pyaml
-+  ];
 +
 +  checkInputs = [
 +    pytest
++    mock
++    bokeh
++    plotly
++    chainer
++    xgboost
++    mpi4py
++    lightgbm
++    Keras
++    mxnet
++    scikit-optimize
++    tensorflow
 +  ];
 +
-+  # remove --ignore at next release > 0.6
++  propagatedBuildInputs = [
++    sqlalchemy
++    numpy
++    scipy
++    six
++    cliff
++    colorlog
++    pandas
++    alembic
++  ] ++ lib.optionals (pythonOlder "3.5") [ typing ];
++
++  configurePhase = if !(pythonOlder "3.5") then ''
++    substituteInPlace setup.py \
++      --replace "'typing'" ""
++  '' else "";
++
 +  checkPhase = ''
-+    pytest skopt --ignore skopt/tests/test_searchcv.py
++    pytest --ignore tests/test_cli.py \
++           --ignore tests/integration_tests/test_chainermn.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "Sequential model-based optimization toolbox";
-+    homepage = https://scikit-optimize.github.io/;
-+    license = licenses.bsd3;
++    description = "A hyperparameter optimization framework";
++    homepage = https://optuna.org/;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e7c1a54799b..e67a6851eb83 100644
+index e67a6851eb83..ede9b3266c99 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4312,6 +4312,8 @@ in {
+@@ -1593,6 +1593,8 @@ in {
  
-   scikit-build = callPackage ../development/python-modules/scikit-build { };
+   openidc-client = callPackage ../development/python-modules/openidc-client {};
  
-+  scikit-optimize = callPackage ../development/python-modules/scikit-optimize { };
++  optuna = callPackage ../development/python-modules/optuna { };
 +
-   scp = callPackage ../development/python-modules/scp {};
+   idna = callPackage ../development/python-modules/idna { };
  
-   seaborn = callPackage ../development/python-modules/seaborn { };
+   mahotas = callPackage ../development/python-modules/mahotas { };
