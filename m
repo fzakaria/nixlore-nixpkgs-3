@@ -1,17 +1,28 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker.nix: Add options for named volumes and networks
-Date: Thu, 11 Jul 2019 14:44:14 +0000
-Message-ID: <64580.c510516066@nixpkgs.nixlore.dev>
-In-Reply-To: <64580@nixpkgs.nixlore.dev>
-References: <64580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-csp: init at 3.5
+Date: Thu, 11 Jul 2019 14:44:32 +0000
+Message-ID: <64576.rc302582439@nixpkgs.nixlore.dev>
+In-Reply-To: <64576@nixpkgs.nixlore.dev>
+References: <64576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64580#issuecomment-510516066
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64576#discussion_r302582439
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added some `|| true` at the end of the `docker {volume,network} rm` lines, so that failing to delete a volume or network (presumably because they are in use) does not prevent the docker unit from starting.
+> diff --git a/pkgs/development/python-modules/django-csp-nonce/default.nix b/pkgs/development/python-modules/django-csp-nonce/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, fetchPypi, buildPythonPackage, django }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "django_csp";
 
-I ran into this with `gitlab-runner`. The helper image it uses to handle shared operations, and specifically the handling of shared cache, creates an anonymous volume which my changes to the docker module will try (and fail) to delete.
+```suggestion
+  pname = "django-csp";
+```
+
+We'd like to normalize `pname` in this manner.
+
+You'll need to change the `pname` in `fetchPypi` or else the fetch will break.
