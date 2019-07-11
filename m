@@ -1,41 +1,116 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH
-Date: Thu, 11 Jul 2019 16:08:54 +0000
-Message-ID: <64634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH
+Date: Thu, 11 Jul 2019 16:08:55 +0000
+Message-ID: <64634.patch.a4327358ce3c@nixpkgs.nixlore.dev>
+In-Reply-To: <64634@nixpkgs.nixlore.dev>
+References: <64634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64634/commits/a4327358ce3cbc07ac67e1ec2eb94c49d4626e29
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+This commit adds a Nix-specific module that recursively adds paths that
+are on `NIX_PYTHONPATH` to `sys.path`. In order to process possible
+`.pth` files `site.addsitedir` is used.
 
-Split from https://github.com/NixOS/nixpkgs/pull/25985.
+The paths listed in `PYTHONPATH` are added to `sys.path` afterwards, but
+they will be added before the entries we add here and thus take
+precedence.
 
-Add a `sitecustomize.py` file that listens to `NIX_PYTHONPATH` and unsets it afterwards. This gives the same feature as both `PYTHONHOME` and `PYTHONPATH`, however, without preventing the user from using those environment variables, and without leaking the variable.
-
-This variable is now used in `python.buildEnv`, thereby solving issues with a leaking `PYTHONHOME` which could break nested Python programs/environments.
-
-In the future we may choose to use this as well in `buildPythonPackage`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The reason for adding support for this environment variable is that we
+can set it in a wrapper without breaking support for `PYTHONPATH`.
 ---
+ .../python/cpython/2.7/default.nix             |  5 +++++
+ .../interpreters/python/cpython/default.nix    |  3 +++
+ .../interpreters/python/pypy/default.nix       |  3 +++
+ .../interpreters/python/pypy/prebuilt.nix      |  4 ++++
+ .../interpreters/python/sitecustomize.py       | 18 ++++++++++++++++++
+ 5 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/sitecustomize.py
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64634
-base-commit: ea06efc416811ab4035a154df2e7c359b1a2c935
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index 1503c221bdd4..de980f1ca687 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -256,6 +256,11 @@ in with passthru; stdenv.mkDerivation ({
+ 
+     inherit passthru;
+ 
++    postFixup = ''
++      # Include a sitecustomize.py file. Note it causes an error when it's in postInstall with 2.7.
++      cp ${../../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
++    '';
++
+     enableParallelBuilding = true;
+ 
+     doCheck = false; # expensive, and fails
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 5eb7f3ec1661..2f398d8dccb0 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -221,6 +221,9 @@ in with passthru; stdenv.mkDerivation {
+     find $out/lib/python*/config-* -type f -print -exec nuke-refs -e $out '{}' +
+     find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs -e $out '{}' +
+ 
++    # Include a sitecustomize.py file
++    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
++
+     # Determinism: rebuild all bytecode
+     # We exclude lib2to3 because that's Python 2 code which fails
+     # We rebuild three times, once for each optimization level
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 42b652978bcc..705ddb2a6f5d 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -137,6 +137,9 @@ in with passthru; stdenv.mkDerivation rec {
+ 
+     # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
+     echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
++
++    # Include a sitecustomize.py file
++    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
+   '';
+ 
+   inherit passthru;
+diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+index 6af198e65ead..1ac779ed25e3 100644
+--- a/pkgs/development/interpreters/python/pypy/prebuilt.nix
++++ b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+@@ -84,6 +84,10 @@ in with passthru; stdenv.mkDerivation {
+     echo "Removing bytecode"
+     find . -name "__pycache__" -type d -depth -exec rm -rf {} \;
+     popd
++
++    # Include a sitecustomize.py file
++    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
++
+   '';
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
+new file mode 100644
+index 000000000000..7e43be561476
+--- /dev/null
++++ b/pkgs/development/interpreters/python/sitecustomize.py
+@@ -0,0 +1,18 @@
++"""
++This is a Nix-specific module for discovering modules built with Nix.
++
++The module recursively adds paths that are on `NIX_PYTHONPATH` to `sys.path`. In
++order to process possible `.pth` files `site.addsitedir` is used.
++
++The paths listed in `PYTHONPATH` are added to `sys.path` afterwards, but they
++will be added before the entries we add here and thus take precedence.
++
++Note the `NIX_PYTHONPATH` environment variable is unset in order to prevent leakage.
++"""
++import site
++import os
++import functools
++
++paths = os.environ.pop('NIX_PYTHONPATH', None)
++if paths:
++    functools.reduce(lambda k, p: site.addsitedir(p, k), paths.split(':'), site._init_pathinfo())
