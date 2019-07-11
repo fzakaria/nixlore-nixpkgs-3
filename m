@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] NetworkManager fixes
-Date: Thu, 11 Jul 2019 15:35:39 +0000
-Message-ID: <62956.rc302610448@nixpkgs.nixlore.dev>
-In-Reply-To: <62956.patch.48b3e7053424@nixpkgs.nixlore.dev>
-References: <62956@nixpkgs.nixlore.dev> <62956.patch.48b3e7053424@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2019 15:37:16 +0000
+Message-ID: <62956.rc302611302@nixpkgs.nixlore.dev>
+In-Reply-To: <62956.rc302610448@nixpkgs.nixlore.dev>
+References: <62956@nixpkgs.nixlore.dev> <62956.rc302610448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62956#discussion_r302610448
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62956#discussion_r302611302
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    PATH=${with pkgs; makeBinPath [ gnused gnugrep coreutils ]}
 > +    tmp=`mktemp`
 
-```suggestion
-    tmp=$(mktemp)
-```
-
-I don't really like backticks
+Me too ;)
