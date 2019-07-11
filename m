@@ -1,15 +1,15 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "cizra" <cizra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix:1.8 -> 4.0 | remove old packages
-Date: Thu, 11 Jul 2019 19:06:13 +0000
-Message-ID: <63581.c510614768@nixpkgs.nixlore.dev>
-In-Reply-To: <63581@nixpkgs.nixlore.dev>
-References: <63581@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Steam:_unable_to_input_umlauts_and_=E2=82=AC?=
+Date: Thu, 11 Jul 2019 20:09:13 +0000
+Message-ID: <63832.c510635382@nixpkgs.nixlore.dev>
+In-Reply-To: <63832@nixpkgs.nixlore.dev>
+References: <63832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63581#issuecomment-510614768
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63832#issuecomment-510635382
+X-GitHub-Login: cizra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer  thanks
+Steam apps somehow drop locales. The `LOCALE_ARCHIVE` env variable is not set in games launched by Steam. `Half-Life: Source` runs but complains, `Torchlight 2` doesn't even start because of this.
