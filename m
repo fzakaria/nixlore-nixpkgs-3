@@ -1,15 +1,19 @@
-From: "cizra" <cizra@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Steam:_unable_to_input_umlauts_and_=E2=82=AC?=
-Date: Thu, 11 Jul 2019 20:09:13 +0000
-Message-ID: <63832.c510635382@nixpkgs.nixlore.dev>
-In-Reply-To: <63832@nixpkgs.nixlore.dev>
-References: <63832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distgen: init at 1.3
+Date: Thu, 11 Jul 2019 20:55:31 +0000
+Message-ID: <63636.c510650489@nixpkgs.nixlore.dev>
+In-Reply-To: <63636@nixpkgs.nixlore.dev>
+References: <63636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63832#issuecomment-510635382
-X-GitHub-Login: cizra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63636#issuecomment-510650489
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam apps somehow drop locales. The `LOCALE_ARCHIVE` env variable is not set in games launched by Steam. `Half-Life: Source` runs but complains, `Torchlight 2` doesn't even start because of this.
+@worldofpeace Thanks for reminding me.
+
+I added the unit tests and they seem so to work.
+
+The PR is updated to address all your change requests.
