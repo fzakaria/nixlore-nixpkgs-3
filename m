@@ -1,26 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasttext: 0.2.0 -> 0.9.1
-Date: Thu, 11 Jul 2019 21:27:44 +0000
-Message-ID: <64639.r260963663@nixpkgs.nixlore.dev>
-In-Reply-To: <64639@nixpkgs.nixlore.dev>
-References: <64639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
+Date: Thu, 11 Jul 2019 21:37:46 +0000
+Message-ID: <64565.rc302752395@nixpkgs.nixlore.dev>
+In-Reply-To: <64565.rc302726796@nixpkgs.nixlore.dev>
+References: <64565@nixpkgs.nixlore.dev> <64565.rc302726796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64639#pullrequestreview-260963663
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r302752395
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "The Bible, King James Version";
+> +    homepage = "https://github.com/LukeSmithxyz/${name}";
 
-`nix-review pr 64639` passes on NixOS
-diff LGTM
-binary works
-
+check out this:
+```bash
+nix-homepage () { nix-instantiate --eval --expr "with import <nixpkgs> {}; pkgs.$1.meta.homepage" | sed 's,^",,;s,"$,,' }
 ```
-$ nix path-info -Sh ./results/fasttext
-/nix/store/a3n85z82jl2mxskd73gv6ky9w7s5qxgr-fasttext-0.9.1        34.1M
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
