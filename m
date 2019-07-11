@@ -1,18 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
-Date: Thu, 11 Jul 2019 13:52:09 +0000
-Message-ID: <64627.c510494789@nixpkgs.nixlore.dev>
-In-Reply-To: <64627@nixpkgs.nixlore.dev>
-References: <64627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocryptfs: 1.6.1 -> 1.7
+Date: Thu, 11 Jul 2019 13:55:15 +0000
+Message-ID: <64614.rc302556052@nixpkgs.nixlore.dev>
+In-Reply-To: <64614.rc302547264@nixpkgs.nixlore.dev>
+References: <64614@nixpkgs.nixlore.dev> <64614.rc302547264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#issuecomment-510494789
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64614#discussion_r302556052
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When SpiceGtkClient is loaded via GI it also needs GStreamer and cannot find it because needed paths are not in GI_TYPELIB_PATH. I was able to see the cause only after patching virtManager/details/viewer.py to show all exceptions.
+> diff --git a/pkgs/tools/filesystems/gocryptfs/default.nix b/pkgs/tools/filesystems/gocryptfs/default.nix
+> @@ -18,10 +20,18 @@ buildGoPackage rec {
+> [...]
+>      repo = "gocryptfs";
+> -    rev = version;
+> -    sha256 = "0aqbl25g48b4jp6l09k6kic6w3p0q7d9ip2wvrcvh8lhnrbdkhzd";
+> +    rev = "v${version}";
+> +    sha256 = "1sr3i73haw07faqpw785cdda2kna8q3a0zhwab1p3i935rvp4qaa";
+>    };
+>  
+> +  patches = [
 
-I think we're preferring, in this case, to make the typelibs available within it by hardcoding them with
-a patch to the source code.
+Resolved with 4e2df9e43f87390961171b2f8c367ed83ac45b3b
