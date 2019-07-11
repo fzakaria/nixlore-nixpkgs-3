@@ -1,51 +1,49 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.thinc: 7.0.4 -> 7.0.6
-Date: Thu, 11 Jul 2019 14:37:11 +0000
-Message-ID: <64630.patch.a745dfac15ac@nixpkgs.nixlore.dev>
-In-Reply-To: <64630@nixpkgs.nixlore.dev>
-References: <64630@nixpkgs.nixlore.dev>
+Subject: fwupd upgrade of Logitech Unifying dongles fails on 19.03
+Date: Thu, 11 Jul 2019 14:37:47 +0000
+Message-ID: <64631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64630/commits/a745dfac15ace76e521a8d8c0d419a2f59919969
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64631
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7.0.5 and 7.0.6 contain fixes for pickle, unflatten, and threading.
+## Issue description
 
-https://github.com/explosion/thinc/releases/tag/v7.0.5
-https://github.com/explosion/thinc/releases/tag/v7.0.6
+Updating a Logitech Unifying dongle through fwupd on NixOS 19.03 is impossible due to a bug that was only fixed after v1.2.7.
 
-Add myself to the list of maintainers, since I seem to be maintaining
-this ;).
+https://github.com/hughsie/fwupd/issues/1139
+https://github.com/hughsie/fwupd/commit/b62c3a4fae1104c4a1052adc7b3196afa8c33307
+
+This is security critical as they are affected by the following vulnerability:
+
+https://www.heise.de/ct/artikel/Logitech-keyboards-and-mice-vulnerable-to-extensive-cyber-attacks-4464533.html
+https://www.cvedetails.com/cve/CVE-2019-13052/
+
+### Steps to reproduce
+
+1. Connect the Unifying dongle
+2. fwupdmgr refresh
+3. fwupdmgr update
+fails with: "cannot handle firmware requirement 'not-child'"
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.16, NixOS, 19.03.git.ecc64b374b2 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173085.ecc64b374b2, nixos-hardware, nixos-unstable-19.09pre184820.aa2a7e49b82"`
+ - channels(hexa): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/python-modules/thinc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index 9cb25af7a92e..ebca1346dfb3 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -28,11 +28,11 @@
- 
- buildPythonPackage rec {
-   pname = "thinc";
--  version = "7.0.4";
-+  version = "7.0.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "14v8ygjrkj63dwd4pi490ld6i2d8n8wzcf15hnacjjfwij93pa1q";
-+    sha256 = "12d0766z7ksqpqrvldi46mx0z4zsbgncda4fpvxra1d6vbchf8ba";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-@@ -81,6 +81,6 @@ buildPythonPackage rec {
-     description = "Practical Machine Learning for NLP in Python";
-     homepage = https://github.com/explosion/thinc;
-     license = licenses.mit;
--    maintainers = with maintainers; [ aborsu sdll ];
-+    maintainers = with maintainers; [ aborsu danieldk sdll ];
-     };
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/64631
