@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: add 1906 (`citrix_workspace_19_6_0`)
-Date: Thu, 11 Jul 2019 22:50:15 +0000
-Message-ID: <64645.c510681981@nixpkgs.nixlore.dev>
-In-Reply-To: <64645@nixpkgs.nixlore.dev>
-References: <64645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
+Date: Thu, 11 Jul 2019 22:53:06 +0000
+Message-ID: <64565.rc302772312@nixpkgs.nixlore.dev>
+In-Reply-To: <64565.rc302726796@nixpkgs.nixlore.dev>
+References: <64565@nixpkgs.nixlore.dev> <64565.rc302726796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64645#issuecomment-510681981
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r302772312
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @garry-cairns @FRidh @obadz 
+> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "The Bible, King James Version";
+> +    homepage = "https://github.com/LukeSmithxyz/${name}";
 
-As Citrix Receiver will be EOLed at the end of 2019 (https://www.citrix.com/support/product-lifecycle/milestones/receiver.html) we should probably drop this before 19.09.
+yeah I'm cool with either, I don't have a strong opinion on it.
