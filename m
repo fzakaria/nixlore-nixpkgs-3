@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] proj: 5.2.0 -> 6.1.1
-Date: Thu, 11 Jul 2019 21:05:05 +0000
-Message-ID: <64551.c510653452@nixpkgs.nixlore.dev>
-In-Reply-To: <64551@nixpkgs.nixlore.dev>
-References: <64551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system.autoUpgrade: optionally allow rebooting the system on kernel change
+Date: Thu, 11 Jul 2019 22:26:33 +0000
+Message-ID: <64267.c510676647@nixpkgs.nixlore.dev>
+In-Reply-To: <64267@nixpkgs.nixlore.dev>
+References: <64267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551#issuecomment-510653452
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64267#issuecomment-510676647
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nad2bin` executable was moved from proj to proj-datumgrid, which is why i needed to add it. and the grass package used the executable buring build.
+So there was kernel update recently and the module worked just fine when hammered into 19.03, so I believe the PR is ready to be merged if there are no objections?
