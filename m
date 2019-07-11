@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.thinc: 7.0.4 -> 7.0.6
-Date: Thu, 11 Jul 2019 16:29:25 +0000
-Message-ID: <64630.merged.1562862565@nixpkgs.nixlore.dev>
-In-Reply-To: <64630@nixpkgs.nixlore.dev>
-References: <64630@nixpkgs.nixlore.dev>
+Subject: Is there are something like hoogle for nix?
+Date: Thu, 11 Jul 2019 16:45:51 +0000
+Message-ID: <64635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64630
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64635
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1036dc664169b32613ec11b58cc1740c7511a340.
+I'm looking for something like hoongle (https://hoogle.haskell.org) for nix. In other words - is there any db of nixos packages API for writing defaults..?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64635
