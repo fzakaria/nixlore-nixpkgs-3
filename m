@@ -1,19 +1,28 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.anonip: init at 1.0.0
-Date: Thu, 11 Jul 2019 15:34:20 +0000
-Message-ID: <64628.c510536916@nixpkgs.nixlore.dev>
-In-Reply-To: <64628@nixpkgs.nixlore.dev>
-References: <64628@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2019 15:47:30 +0000
+Message-ID: <64628.rc302616776@nixpkgs.nixlore.dev>
+In-Reply-To: <64628.patch.fd7ee813b60a@nixpkgs.nixlore.dev>
+References: <64628@nixpkgs.nixlore.dev> <64628.patch.fd7ee813b60a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64628#issuecomment-510536916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64628#discussion_r302616776
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can we maybe also run the unit tests https://github.com/DigitaleGesellschaft/Anonip/blob/master/tests.py ?
-> 
-> Done, I'm now building it from GitHub as the tests are not in pypi. Rebased.
+> diff --git a/pkgs/development/python-modules/anonip/default.nix b/pkgs/development/python-modules/anonip/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = "Anonip";
+> +    rev = "v${version}";
+> +    sha256 = "0y5xqivcinp6pwx4whc8ca1n2wxrvff7a2lpbz2dhivilfanmljs";
+> +  };
+> +
+> +  propagatedBuildInputs = lib.optionals isPy27 [ ipaddress ];
+> +
+> +  doCheck = true;
 
-Lol, no tests in tarball and it's like one file. Looking now.
+```suggestion
+```
