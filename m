@@ -1,25 +1,15 @@
-From: "Bios-Marcel" <Bios-Marcel@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cordless: init at 2019-06-13
-Date: Thu, 11 Jul 2019 09:16:39 +0000
-Message-ID: <64609.rc302442995@nixpkgs.nixlore.dev>
-In-Reply-To: <64609.rc302395313@nixpkgs.nixlore.dev>
-References: <64609@nixpkgs.nixlore.dev> <64609.rc302395313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] cyrus_imapd: init at 3.0.11
+Date: Thu, 11 Jul 2019 09:27:37 +0000
+Message-ID: <64616.c510408246@nixpkgs.nixlore.dev>
+In-Reply-To: <64616@nixpkgs.nixlore.dev>
+References: <64616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64609#discussion_r302442995
-X-GitHub-Login: Bios-Marcel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64616#issuecomment-510408246
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/cordless/default.nix b/pkgs/applications/networking/instant-messengers/cordless/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, buildGoModule, fetchurl }:
-> +
-> +buildGoModule rec {
-> +  name = "cordless-${version}";
-> +  version = "2019-06-13";
-> +
-> +  src = fetchurl {
-
-Sure, but may I ask why that's better?
+Can someone tell me where the bad indent is? OfBorg says it should be in line 1, but it looks fine to me.
