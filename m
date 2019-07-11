@@ -1,78 +1,34 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "pradyuman" <pradyuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] trilinos: init at 12-14-1
-Date: Thu, 11 Jul 2019 22:00:11 +0000
-Message-ID: <64643.patch.cfd29b063a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <64643@nixpkgs.nixlore.dev>
-References: <64643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpcui: init at 0.2.0
+Date: Thu, 11 Jul 2019 22:16:41 +0000
+Message-ID: <64644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64643/commits/cfd29b063a2d0d448fd4c6c37aa573fe64ebd4c5
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64644
+X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/trilinos/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 +++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/trilinos/default.nix
+###### Motivation for this change
+I'd like to get this straight from nixpkgs so it's easier for other team members to use as well.
 
-diff --git a/pkgs/development/libraries/science/math/trilinos/default.nix b/pkgs/development/libraries/science/math/trilinos/default.nix
-new file mode 100644
-index 000000000000..1b94e0dabde8
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/trilinos/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, gfortran
-+, mpi
-+, blas
-+}:
-+
-+stdenv.mkDerivation rec{
-+  version = "12-14-1";
-+  name = "trilinos";
-+
-+  src = fetchFromGitHub {
-+    owner = "trilinos";
-+    repo = "Trilinos";
-+    rev = "trilinos-release-${version}";
-+    sha256 = "1366j3x0dszmlal9kswp24kw4bv47i7rf4j6hpngz0zd8zx087kn";
-+  };
-+
-+  nativeBuildInputs = [ cmake gfortran ];
-+
-+  buildInputs = [ blas ];
-+
-+  cmakeFlags = [
-+    "-DTrilinos_ENABLE_ALL_PACKAGES=ON"
-+    "-DBLAS_LIBRARY_DIRS=${blas}/lib"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/trilinos/Trilinos;
-+    license = licenses.bsd3;
-+    description = "Object-oriented Solution of large-scale, complex multi-physics engineering and scientific problems";
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69b571d2f921..ee5e90bc1f7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6368,6 +6368,11 @@ in
- 
-   trilium = callPackage ../applications/office/trilium { };
- 
-+  trilinos = callPackage ../development/libraries/science/math/trilinos {
-+    mpi = pkgs.openmpi;
-+    blas = pkgs.openblas;
-+  };
-+
-   trousers = callPackage ../tools/security/trousers { };
- 
-   trx = callPackage ../tools/audio/trx { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64644
+base-commit: 3a4ba91b4adee51428309946ada713aa5414ef9b
