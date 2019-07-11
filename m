@@ -1,38 +1,79 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb: fix mytop script
-Date: Thu, 11 Jul 2019 23:13:57 +0000
-Message-ID: <64646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb: fix mytop script
+Date: Thu, 11 Jul 2019 23:13:58 +0000
+Message-ID: <64646.patch.ccb9ada402da@nixpkgs.nixlore.dev>
+In-Reply-To: <64646@nixpkgs.nixlore.dev>
+References: <64646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64646/commits/ccb9ada402da6ef01493b1e08d17fc184e7884cb
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```
-~/nixpkgs> nix-shell -p mysql.client --run mytop
-/tmp/nix-shell-632-0/rc: /nix/store/fzfx1sr6pfrqhqy7n7jh89sbxr4v7da5-mariadb-client-10.2.17-bin/bin/mytop: /usr/bin/perl: bad interpreter: No such file or directory
-```
-@volth Is this an acceptable way to fix this? Do I need `propagatedBuildInputs` here?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/mariadb/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64646
-base-commit: a1f738ba876adf863d485e84c1c8509a057272ad
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 94cdf801ff29..de1b6ec0b122 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, ncurses, zlib, xz, lzo, lz4, bzip2, snappy
++{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, makeWrapper, ncurses, zlib, xz, lzo, lz4, bzip2, snappy
+ , libiconv, openssl, pcre, boost, judy, bison, libxml2, libkrb5
+ , libaio, libevent, jemalloc, cracklib, systemd, numactl, perl
+ , fixDarwinDylibNames, cctools, CoreServices
+ , asio, buildEnv, check, scons
++, less
+ }:
+ 
+ with stdenv.lib;
+@@ -11,6 +12,8 @@ let # in mariadb # spans the whole file
+ 
+ libExt = stdenv.hostPlatform.extensions.sharedLibrary;
+ 
++mytopEnv = perl.withPackages (p: with p; [ DataDumper DBDmysql DBI TermReadKey ]);
++
+ mariadb = everything // {
+   inherit client; # libmysqlclient.so in .out, necessary headers in .dev and utils in .bin
+   server = everything; # a full single-output build, including everything in `client` again
+@@ -133,12 +136,13 @@ everything = stdenv.mkDerivation (common // {
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+-  nativeBuildInputs = common.nativeBuildInputs ++ [ bison ];
++  nativeBuildInputs = common.nativeBuildInputs ++ [ bison ] ++ optional (!stdenv.isDarwin) makeWrapper;
+ 
+   buildInputs = common.buildInputs ++ [
+     xz lzo lz4 bzip2 snappy
+     libxml2 boost judy libevent cracklib
+-  ] ++ optional (stdenv.isLinux && !stdenv.isAarch32) numactl;
++  ] ++ optional (stdenv.isLinux && !stdenv.isAarch32) numactl
++    ++ optional (!stdenv.isDarwin) mytopEnv;
+ 
+   cmakeFlags = common.cmakeFlags ++ [
+     "-DMYSQL_DATADIR=/var/lib/mysql"
+@@ -161,6 +165,8 @@ everything = stdenv.mkDerivation (common // {
+     cmakeFlags="$cmakeFlags \
+       -DINSTALL_SHAREDIR=$dev/share/mysql
+       -DINSTALL_SUPPORTFILESDIR=$dev/share/mysql"
++  '' + optionalString (!stdenv.isDarwin) ''
++    patchShebangs scripts/mytop.sh
+   '';
+ 
+   postInstall = ''
+@@ -181,6 +187,11 @@ everything = stdenv.mkDerivation (common // {
+     sed -i 's/-mariadb/-mysql/' "$out"/bin/galera_new_cluster
+   '';
+ 
++  # perlPackages.DBDmysql is broken on darwin
++  postFixup = optionalString (!stdenv.isDarwin) ''
++    wrapProgram $out/bin/mytop --set PATH ${less}/bin/less
++  '';
++
+   CXXFLAGS = optionalString stdenv.isi686 "-fpermissive";
+ });
+ 
