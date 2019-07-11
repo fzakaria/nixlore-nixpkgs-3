@@ -1,15 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] RFC: hostapd: extend module to allow multiple APs.
-Date: Mon, 08 Jul 2019 07:09:29 +0000
-Message-ID: <49171.c509106695@nixpkgs.nixlore.dev>
-In-Reply-To: <49171@nixpkgs.nixlore.dev>
-References: <49171@nixpkgs.nixlore.dev>
+Subject: Re: bitwig-studio1 is crashing since 18.09
+Date: Thu, 11 Jul 2019 20:02:56 +0000
+Message-ID: <49530.c510633344@nixpkgs.nixlore.dev>
+In-Reply-To: <49530@nixpkgs.nixlore.dev>
+References: <49530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49171#issuecomment-509106695
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49530#issuecomment-510633344
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(and just reinstated the `noScan` option that got stomped)
+This one is closed
