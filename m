@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overmind: 2.0.1 -> 2.0.2
-Date: Thu, 11 Jul 2019 13:12:58 +0000
-Message-ID: <64600.r260686017@nixpkgs.nixlore.dev>
-In-Reply-To: <64600@nixpkgs.nixlore.dev>
-References: <64600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2-cutter: 1.8.0 -> 1.8.3
+Date: Thu, 11 Jul 2019 13:13:06 +0000
+Message-ID: <64626.c510479650@nixpkgs.nixlore.dev>
+In-Reply-To: <64626@nixpkgs.nixlore.dev>
+References: <64626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64600#pullrequestreview-260686017
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64626#issuecomment-510479650
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and executes, changes looked minimal.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+cc @dtzWill
