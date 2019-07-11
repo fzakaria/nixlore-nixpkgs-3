@@ -1,17 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 6.1.0 -> 6.1.2
-Date: Thu, 11 Jul 2019 15:09:02 +0000
-Message-ID: <64480.c510526520@nixpkgs.nixlore.dev>
-In-Reply-To: <64480@nixpkgs.nixlore.dev>
-References: <64480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] most: 5.0.0a -> 5.1.0
+Date: Thu, 11 Jul 2019 16:04:45 +0000
+Message-ID: <64516.rc302625579@nixpkgs.nixlore.dev>
+In-Reply-To: <64516.patch.faf842081772@nixpkgs.nixlore.dev>
+References: <64516@nixpkgs.nixlore.dev> <64516.patch.faf842081772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64480#issuecomment-510526520
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64516#discussion_r302625579
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill are you a dbeaver user? I'm asking since I'm not going to be using it much coming soon, meaning that I won't be a good maintainer™ for it.
+> diff --git a/pkgs/tools/misc/most/default.nix b/pkgs/tools/misc/most/default.nix
+> @@ -1,11 +1,12 @@
+>  { stdenv, fetchurl, slang, ncurses }:
+>  
+> -stdenv.mkDerivation {
+> -  name = "most-5.0.0a";
+> +stdenv.mkDerivation rec {
+> +  pname = "most";
+> +  version = "5.1.0";
 
-Want to add yourself to the maintainers list?
+```suggestion
+
+  outputs = [ "out" "doc" ];
+
+```
+
+has stuff at `share/doc` that aren't rather useful if installed.
