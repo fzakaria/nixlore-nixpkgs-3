@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable cross compilation on buildGoPackage
-Date: Thu, 11 Jul 2019 15:26:06 +0000
-Message-ID: <63603.merged.1562858766@nixpkgs.nixlore.dev>
-In-Reply-To: <63603@nixpkgs.nixlore.dev>
-References: <63603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distgen: init at 1.3
+Date: Thu, 11 Jul 2019 17:11:50 +0000
+Message-ID: <63636.c510573369@nixpkgs.nixlore.dev>
+In-Reply-To: <63636@nixpkgs.nixlore.dev>
+References: <63636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63603
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63636#issuecomment-510573369
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e84f73df25822181776faf13e4df3e9960b0741.
+ping @bachp
