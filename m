@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 0.7.0 -> 0.7.1
-Date: Thu, 11 Jul 2019 14:51:15 +0000
-Message-ID: <64446.merged.1562856675@nixpkgs.nixlore.dev>
-In-Reply-To: <64446@nixpkgs.nixlore.dev>
-References: <64446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 6.1.0 -> 6.1.2
+Date: Thu, 11 Jul 2019 15:09:02 +0000
+Message-ID: <64480.c510526520@nixpkgs.nixlore.dev>
+In-Reply-To: <64480@nixpkgs.nixlore.dev>
+References: <64480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64446
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64480#issuecomment-510526520
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f33c9e9cfb83edc2b0f3c183ad8cc91d43f590b4.
+@dtzWill are you a dbeaver user? I'm asking since I'm not going to be using it much coming soon, meaning that I won't be a good maintainer™ for it.
+
+Want to add yourself to the maintainers list?
