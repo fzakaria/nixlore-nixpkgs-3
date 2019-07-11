@@ -1,24 +1,47 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
-Date: Thu, 11 Jul 2019 01:33:05 +0000
-Message-ID: <64607.rc302333151@nixpkgs.nixlore.dev>
-In-Reply-To: <64607.patch.38b057f6ca65@nixpkgs.nixlore.dev>
-References: <64607@nixpkgs.nixlore.dev> <64607.patch.38b057f6ca65@nixpkgs.nixlore.dev>
+Subject: Re: Gnome3 and Pantheon in the same system does not build
+Date: Thu, 11 Jul 2019 01:59:48 +0000
+Message-ID: <64611.c510296522@nixpkgs.nixlore.dev>
+In-Reply-To: <64611@nixpkgs.nixlore.dev>
+References: <64611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#discussion_r302333151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64611#issuecomment-510296522
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
-> @@ -13,6 +13,17 @@ stdenv.mkDerivation rec {
->      sha256 = "0pm216pg0vr44gwz9vcvq3fsf8r5iayljhf5nis2mnw7wn6d5azp";
->    };
->  
-> +  patches = [
+Currently there's a bit of work to be done so that both these session can exist on a system
+without conflicting with each other and making a session unusable.
 
-See review at #64353.
+At first something like
+```diff
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index ef6820d3326..9e8482432b4 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -206,7 +206,7 @@ in {
+       isSystem = true;
+     };
+ 
+-    environment.variables.GNOME_SESSION_DEBUG = optionalString cfg.debug "1";
++    environment.variables.GNOME_SESSION_DEBUG = mkIf cfg.debug "1";
+ 
+     # Override default mimeapps
+     environment.variables.XDG_DATA_DIRS = [ "${mimeAppsList}/share" ];
+@@ -228,7 +228,7 @@ in {
+     ];
+ 
+     # Use the correct gnome3 packageSet
+-    networking.networkmanager.basePackages =
++    networking.networkmanager.basePackages = mkDefault
+       { inherit (pkgs) networkmanager modemmanager wpa_supplicant;
+         inherit (pkgs.gnome3) networkmanager-openvpn networkmanager-vpnc
+                               networkmanager-openconnect networkmanager-fortisslvpn
 
-Those patches could be improved.
+```
+
+would need to be done so they'd at least build.
+
+From there we'd probably have to eliminate having to set `NIX_GSETTINGS_OVERRIDES_DIR` and use #54150. Then make them not conflict.
