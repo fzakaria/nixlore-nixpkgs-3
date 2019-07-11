@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
-Date: Thu, 11 Jul 2019 13:23:48 +0000
-Message-ID: <64627.c510483542@nixpkgs.nixlore.dev>
-In-Reply-To: <64627@nixpkgs.nixlore.dev>
-References: <64627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overmind: 2.0.1 -> 2.0.2
+Date: Thu, 11 Jul 2019 13:26:23 +0000
+Message-ID: <64600.c510484482@nixpkgs.nixlore.dev>
+In-Reply-To: <64600@nixpkgs.nixlore.dev>
+References: <64600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#issuecomment-510483542
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64600#issuecomment-510484482
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be slightly expanded from #64618
-
-Needs to be confirmed if this fixes #62647
+@xrelkd Thanks! Upstream is vendoring all dependencies anyway so `buildGoModule` brought nothing. Thanks!
