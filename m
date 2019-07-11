@@ -1,47 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome3 and Pantheon in the same system does not build
-Date: Thu, 11 Jul 2019 01:59:48 +0000
-Message-ID: <64611.c510296522@nixpkgs.nixlore.dev>
-In-Reply-To: <64611@nixpkgs.nixlore.dev>
-References: <64611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: add zmq package
+Date: Thu, 11 Jul 2019 02:15:55 +0000
+Message-ID: <64612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64611#issuecomment-510296522
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64612
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there's a bit of work to be done so that both these session can exist on a system
-without conflicting with each other and making a session unusable.
+This builds emacs-zmq.so automatically.
 
-At first something like
-```diff
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index ef6820d3326..9e8482432b4 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -206,7 +206,7 @@ in {
-       isSystem = true;
-     };
- 
--    environment.variables.GNOME_SESSION_DEBUG = optionalString cfg.debug "1";
-+    environment.variables.GNOME_SESSION_DEBUG = mkIf cfg.debug "1";
- 
-     # Override default mimeapps
-     environment.variables.XDG_DATA_DIRS = [ "${mimeAppsList}/share" ];
-@@ -228,7 +228,7 @@ in {
-     ];
- 
-     # Use the correct gnome3 packageSet
--    networking.networkmanager.basePackages =
-+    networking.networkmanager.basePackages = mkDefault
-       { inherit (pkgs) networkmanager modemmanager wpa_supplicant;
-         inherit (pkgs.gnome3) networkmanager-openvpn networkmanager-vpnc
-                               networkmanager-openconnect networkmanager-fortisslvpn
+Fixes #59774
 
-```
+###### Motivation for this change
 
-would need to be done so they'd at least build.
+###### Things done
 
-From there we'd probably have to eliminate having to set `NIX_GSETTINGS_OVERRIDES_DIR` and use #54150. Then make them not conflict.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64612
+base-commit: 7f8f1c0bfefdf7d96bf59e379a5ac7748a7a4b0a
