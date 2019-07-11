@@ -1,15 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: remove broken trac subservice
-Date: Thu, 11 Jul 2019 23:42:09 +0000
-Message-ID: <63957.merged.1562888529@nixpkgs.nixlore.dev>
-In-Reply-To: <63957@nixpkgs.nixlore.dev>
-References: <63957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-settings: Install desktop file and icon.
+Date: Thu, 11 Jul 2019 23:51:35 +0000
+Message-ID: <63851.rc302783940@nixpkgs.nixlore.dev>
+In-Reply-To: <63851.rc302345176@nixpkgs.nixlore.dev>
+References: <63851@nixpkgs.nixlore.dev> <63851.rc302345176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63957
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63851#discussion_r302783940
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 434667420e54a26d447fc4c0e3532370d42a8c9a.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+> @@ -68,6 +68,14 @@ stdenv.mkDerivation rec {
+>      ${lib.optionalString (!withGtk3) ''
+>        rm -f $out/lib/libnvidia-gtk3.so.*
+>      ''}
+> +
+> +    # Desktop file with icon.
+> +    sed -i doc/nvidia-settings.desktop \
+> +      -e "s|^Exec=.*$|Exec=nvidia-settings|" \
+> +      -e "s|^Icon=.*$|Icon=nvidia-settings|" \
+
+Add this to the commit message please and I will merge.
