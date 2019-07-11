@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
-Date: Thu, 11 Jul 2019 22:19:18 +0000
-Message-ID: <64565.rc302764321@nixpkgs.nixlore.dev>
-In-Reply-To: <64565.rc302726796@nixpkgs.nixlore.dev>
-References: <64565@nixpkgs.nixlore.dev> <64565.rc302726796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH
+Date: Thu, 11 Jul 2019 22:26:41 +0000
+Message-ID: <64634.c510676683@nixpkgs.nixlore.dev>
+In-Reply-To: <64634@nixpkgs.nixlore.dev>
+References: <64634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r302764321
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64634#issuecomment-510676683
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The Bible, King James Version";
-> +    homepage = "https://github.com/LukeSmithxyz/${name}";
+This is a really neat idea - I've been doing something similar in a much hackier way to get virtualenvs to work with less hassle - simply using `sitecustomize.py` to re-sort all of the paths beginning with `/nix/` to the "end" of `sys.path`.
 
-still seems quite removed from the convenience and explicitness of a url located with the other meta information.
-
-I'm not saying one is strictly better, I have a personal leaning toward to a raw url or string.
+Moving towards preferring `PYTHONPATH` provided packages over nix-provided ones... is there a worry this will threaten the "integrity" (for want of a better word) of nix-provided python applications?
