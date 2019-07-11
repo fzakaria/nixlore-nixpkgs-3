@@ -1,19 +1,22 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin no longer available from mirrors
-Date: Thu, 11 Jul 2019 22:45:32 +0000
-Message-ID: <64361.c510680918@nixpkgs.nixlore.dev>
-In-Reply-To: <64361@nixpkgs.nixlore.dev>
-References: <64361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cling: init at 0.7.0
+Date: Thu, 11 Jul 2019 23:31:29 +0000
+Message-ID: <64319.c510690379@nixpkgs.nixlore.dev>
+In-Reply-To: <64319@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64361#issuecomment-510680918
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-510690379
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That version is months out of date.
-I assume you are still using 18.09; you should upgrade.
-https://nixos.org/nixos/manual/index.html#sec-upgrading
-
-Please fill out the issue template next time. It's there for a reason.
+I'm able to reproduce the issue. Here is a complete log: https://gist.github.com/veprbl/b4bae4b25064edee9e1bda07697b9c79
+I build with the expressions kindly provided by @thomasjm and add some extra environment to help with debugging:
+```
+VERBOSE = 1;
+COLLECT_NO_DEMANGLE = 1;
+enableParallelBuilding = false;
+```
+At first glance this appears to be an issue with static library linking order, but I'm not certain.
