@@ -1,27 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.anonip: init at 1.0.0
-Date: Thu, 11 Jul 2019 16:15:20 +0000
-Message-ID: <64628.rc302630251@nixpkgs.nixlore.dev>
-In-Reply-To: <64628.rc302616776@nixpkgs.nixlore.dev>
-References: <64628@nixpkgs.nixlore.dev> <64628.rc302616776@nixpkgs.nixlore.dev>
+Subject: Re: AnonIp - Anonymize IP addresses in log files
+Date: Thu, 11 Jul 2019 16:16:38 +0000
+Message-ID: <64573.closed.1562861798@nixpkgs.nixlore.dev>
+In-Reply-To: <64573@nixpkgs.nixlore.dev>
+References: <64573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64628#discussion_r302630251
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64573
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anonip/default.nix b/pkgs/development/python-modules/anonip/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    repo = "Anonip";
-> +    rev = "v${version}";
-> +    sha256 = "0y5xqivcinp6pwx4whc8ca1n2wxrvff7a2lpbz2dhivilfanmljs";
-> +  };
-> +
-> +  propagatedBuildInputs = lib.optionals isPy27 [ ipaddress ];
-> +
-> +  doCheck = true;
-
-Oh sorry, leftover from testing. Rebased.
+Closed.
