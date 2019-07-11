@@ -1,15 +1,24 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.13.2 -> 1.13.4
-Date: Thu, 11 Jul 2019 07:54:47 +0000
-Message-ID: <64515.c510373988@nixpkgs.nixlore.dev>
-In-Reply-To: <64515@nixpkgs.nixlore.dev>
-References: <64515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deluge: 1.1.11 -> 2.0.3
+Date: Thu, 11 Jul 2019 07:56:18 +0000
+Message-ID: <64542.rc302408680@nixpkgs.nixlore.dev>
+In-Reply-To: <64542.rc302007563@nixpkgs.nixlore.dev>
+References: <64542@nixpkgs.nixlore.dev> <64542.rc302007563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64515#issuecomment-510373988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64542#discussion_r302408680
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg eval
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2464,7 +2464,8 @@ in
+>    ddrutility = callPackage ../tools/system/ddrutility { };
+>  
+>    deluge = callPackage ../applications/networking/p2p/deluge {
+> -    pythonPackages = python2Packages;
+> +    pythonPackages = python3Packages;
+> +    libtorrentRasterbar = libtorrentRasterbar.override { python = python3; };
+
+Actually, this package is already overridden in `python-packages.nix`!
