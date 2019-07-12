@@ -1,17 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual has an insane number of dependencies
-Date: Fri, 12 Jul 2019 12:42:51 +0000
-Message-ID: <63513.c510872147@nixpkgs.nixlore.dev>
-In-Reply-To: <63513@nixpkgs.nixlore.dev>
-References: <63513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.{hiredis,aioredis,channels_redis,django-crispy-forms,django-filter}: init; Added baddecisionsalex to maintainers.
+Date: Fri, 12 Jul 2019 20:38:45 +0000
+Message-ID: <63545.rc303140924@nixpkgs.nixlore.dev>
+In-Reply-To: <63545.rc302809942@nixpkgs.nixlore.dev>
+References: <63545@nixpkgs.nixlore.dev> <63545.rc302809942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63513#issuecomment-510872147
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r303140924
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to understand this right:
+> diff --git a/pkgs/development/python-modules/channels_redis/default.nix b/pkgs/development/python-modules/channels_redis/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    redis
+> +    aioredis
+> +    msgpack
+> +    channels
+> +  ];
+> +
+> +  checkInputs = [ pytest async_generator ];
 
-Would merging `static-haskell-nix` into nixpkgs solve the pandoc problem (because we could then easily build a static `pandoc` for the purpose of the manual)?
+The path that uses `cryptography` (https://github.com/django/channels_redis/blob/6f6ced8afa126b533fef32461b2ecfd1f8f5a0a3/channels_redis/core.py#L256) doesn't appear to be covered by the tests. There's probably a good argument for including `cryptography` in `propagatedBuildInputs` as it would enable that feature.
