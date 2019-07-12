@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbps: 0.53 -> 0.56
-Date: Fri, 12 Jul 2019 06:35:51 +0000
-Message-ID: <64290.c510765717@nixpkgs.nixlore.dev>
-In-Reply-To: <64290@nixpkgs.nixlore.dev>
-References: <64290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpv: fix drm and vulkan support
+Date: Fri, 12 Jul 2019 06:35:52 +0000
+Message-ID: <64442.c510765722@nixpkgs.nixlore.dev>
+In-Reply-To: <64442@nixpkgs.nixlore.dev>
+References: <64442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64290#issuecomment-510765717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64442#issuecomment-510765722
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
