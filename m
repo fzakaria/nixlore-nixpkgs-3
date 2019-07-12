@@ -1,64 +1,35 @@
-From: "Alex Rice" <alexrice999@hotmail.co.uk>
+From: "vyorkin" <vyorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] evtest-qt: init at 0.2.0
-Date: Fri, 12 Jul 2019 22:19:27 +0000
-Message-ID: <64684.patch.f68f61d2438b@nixpkgs.nixlore.dev>
-In-Reply-To: <64684@nixpkgs.nixlore.dev>
-References: <64684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tdlib: init at 1.4.0
+Date: Fri, 12 Jul 2019 22:34:06 +0000
+Message-ID: <64685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64684/commits/f68f61d2438ba7db9b098c906a0b2e0e142fc954
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64685
+X-GitHub-Login: vyorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/evtest-qt/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/misc/evtest-qt/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/evtest-qt/default.nix b/pkgs/applications/misc/evtest-qt/default.nix
-new file mode 100644
-index 000000000000..de75c7b68a8f
---- /dev/null
-+++ b/pkgs/applications/misc/evtest-qt/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, qtbase, cmake, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "evtest-qt";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Grumbel";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1wfzkgq81764qzxgk0y5vvpxcrb3icvrr4dd4mj8njrqgbwmn0mw";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ qtbase ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Simple input device tester for linux with Qt GUI";
-+    homepage = "https://github.com/Grumbel/evtest-qt";
-+    maintainers = with maintainers; [ alexarice ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 744c25d39966..a17677ee5619 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2838,6 +2838,8 @@ in
- 
-   evtest = callPackage ../applications/misc/evtest { };
- 
-+  evtest-qt = libsForQt5.callPackage ../applications/misc/evtest-qt { };
-+
-   exa = callPackage ../tools/misc/exa { };
- 
-   exempi = callPackage ../development/libraries/exempi {
+Adds the [tdlib](https://github.com/tdlib/td) -- a cross-platform library for building Telegram clients.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64685
+base-commit: a62fa2f17fbfe0395fb9b67cee0a8451ef46211a
