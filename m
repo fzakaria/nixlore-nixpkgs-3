@@ -1,20 +1,24 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
-Date: Fri, 12 Jul 2019 14:06:18 +0000
-Message-ID: <64627.c510899479@nixpkgs.nixlore.dev>
-In-Reply-To: <64627@nixpkgs.nixlore.dev>
-References: <64627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickjs: init at 2019-07-09
+Date: Fri, 12 Jul 2019 14:22:53 +0000
+Message-ID: <64668.rc303004514@nixpkgs.nixlore.dev>
+In-Reply-To: <64668.patch.9d262546dd10@nixpkgs.nixlore.dev>
+References: <64668@nixpkgs.nixlore.dev> <64668.patch.9d262546dd10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#issuecomment-510899479
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64668#discussion_r303004514
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use `virt-manager` with the `i3` window manager, on NixOS. I confirm that this pull requests fixes two issues. I can once again:
+> diff --git a/pkgs/development/interpreters/quickjs/default.nix b/pkgs/development/interpreters/quickjs/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "quickjs-${version}";
 
-1. Use Spice (instead of VNC) to connect to VMs
-2. Open VMs; to edit and/or run them.
-
-Thank you for this fix :)
+```suggestion
+  pname = "quickjs";
+```
