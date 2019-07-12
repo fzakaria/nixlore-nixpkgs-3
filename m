@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 11.11.2 -> 12.0.2
-Date: Fri, 12 Jul 2019 10:40:15 +0000
-Message-ID: <63771.c510840136@nixpkgs.nixlore.dev>
-In-Reply-To: <63771@nixpkgs.nixlore.dev>
-References: <63771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redmine: add database.createLocally option
+Date: Fri, 12 Jul 2019 11:01:25 +0000
+Message-ID: <63932.c510845443@nixpkgs.nixlore.dev>
+In-Reply-To: <63932@nixpkgs.nixlore.dev>
+References: <63932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63771#issuecomment-510840136
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63932#issuecomment-510845443
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.03 in d10e680168d8b27b7ef5605926507b9bb1735211.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/25
