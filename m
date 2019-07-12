@@ -1,15 +1,35 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "stesie" <stesie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio3: add version 3
-Date: Fri, 12 Jul 2019 13:04:24 +0000
-Message-ID: <64653.c510878658@nixpkgs.nixlore.dev>
-In-Reply-To: <64653@nixpkgs.nixlore.dev>
-References: <64653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickjs: init at 2019-07-09
+Date: Fri, 12 Jul 2019 13:07:50 +0000
+Message-ID: <64668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64653#issuecomment-510878658
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64668
+X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalrus  ping
+###### Motivation for this change
+
+QuickJS is a new Javascript engine recently published by Fabrice Bellard
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64668
+base-commit: 2a669d3ee1308c7fd73f15beb35c0456ff9202bc
