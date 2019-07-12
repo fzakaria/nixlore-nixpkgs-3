@@ -1,36 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2.pkgs.scipy: fix fixed output hash
-Date: Fri, 12 Jul 2019 20:46:31 +0000
-Message-ID: <64680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2.pkgs.scipy: fix fixed output hash
+Date: Fri, 12 Jul 2019 20:46:32 +0000
+Message-ID: <64680.patch.152b82aef77d@nixpkgs.nixlore.dev>
+In-Reply-To: <64680@nixpkgs.nixlore.dev>
+References: <64680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64680/commits/152b82aef77d42494eaba7738d1805ae7e580f82
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Missed in 03226aac623e5197d7910127dbf5bdea93e6aa99.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64680
-base-commit: dbaa1406a29091f91a166b56b1f0c5996485c1c7
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4f10313bb50f..00e72246f098 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4406,7 +4406,7 @@ in {
+       version = "1.2.1";
+       src = oldAttrs.src.override {
+         inherit version;
+-        sha256 = "e085d1babcb419bbe58e2e805ac61924dac4ca45a07c9fa081144739e500aa3c";
++        sha256 = "0g5a03jkjiqlh6h9yz508p5c9ni43735m01fivjvn6dlpjxd31g0";
+       };
+     });
+   in if pythonOlder "3.5" then scipy_1_2 else scipy_;
