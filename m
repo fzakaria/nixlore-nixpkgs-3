@@ -1,15 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arangod default config tries to write into nix store
-Date: Fri, 12 Jul 2019 10:30:34 +0000
-Message-ID: <64406.c510837536@nixpkgs.nixlore.dev>
-In-Reply-To: <64406@nixpkgs.nixlore.dev>
-References: <64406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
+Date: Fri, 12 Jul 2019 10:46:11 +0000
+Message-ID: <64550.rc302929862@nixpkgs.nixlore.dev>
+In-Reply-To: <64550.rc302162625@nixpkgs.nixlore.dev>
+References: <64550@nixpkgs.nixlore.dev> <64550.rc302162625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64406#issuecomment-510837536
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#discussion_r302929862
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SitiSchu to be fair if we switched these directories to the appropriate `/var/*/arangodb` directories this would also cause an error based on permissions, requiring manual intervention. I think the solution to this PR is to finish and merge https://github.com/NixOS/nixpkgs/pull/40167. Do you agree?
+> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+> @@ -4,11 +4,24 @@
+> [...]
+>  let
+> -  rubyEnv = bundlerEnv {
+> +  rubyEnv = bundlerEnv rec {
+>      name = "gitlab-env-${version}";
+>      inherit ruby;
+>      gemdir = ./rubyEnv- + "${if gitlabEnterprise then "ee" else "ce"}";
+> +    gemset =
+> +      let x = import "${gemdir}/gemset.nix";
+
+When `gemdir` is used inside the string interpolation, the directory gets copied into the nix store.
+If we then try to import `gemset.nix` from there, that's an import from derivation (IFD).
+
+By assembling the path outside a string interpolation, we avoid that (because it stays just a path until `x` is used).
