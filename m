@@ -1,15 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joseph-long" <joseph-long@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: add 1906 (`citrix_workspace_19_6_0`)
-Date: Fri, 12 Jul 2019 07:28:12 +0000
-Message-ID: <64645.c510780238@nixpkgs.nixlore.dev>
-In-Reply-To: <64645@nixpkgs.nixlore.dev>
-References: <64645@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon keyboard input (mostly) ignored
+Date: Fri, 12 Jul 2019 07:28:44 +0000
+Message-ID: <64641.c510780402@nixpkgs.nixlore.dev>
+In-Reply-To: <64641@nixpkgs.nixlore.dev>
+References: <64641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64645#issuecomment-510780238
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64641#issuecomment-510780402
+X-GitHub-Login: joseph-long
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ma27 I am fine with that.
+When I went to apply that change with `nixos-rebuild switch` I saw
+
+```
+trace: Default desktop manager (pantheon) not found at evaluation time.
+These are the known valid session names:
+  services.xserver.desktopManager.default = "xterm";
+  services.xserver.desktopManager.default = "none";
+It's also possible the default can be found in one of these packages:
+  elementary-session-settings-5.0.3
+```
+
+but the build succeeded. Just a moment and I should have a core dump to share.
