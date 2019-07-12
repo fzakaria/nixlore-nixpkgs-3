@@ -1,26 +1,42 @@
-From: "davlum" <davlum@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-tools: init at 1.9.0
-Date: Fri, 12 Jul 2019 22:59:06 +0000
-Message-ID: <64681.rc303172456@nixpkgs.nixlore.dev>
-In-Reply-To: <64681.rc303171018@nixpkgs.nixlore.dev>
-References: <64681@nixpkgs.nixlore.dev> <64681.rc303171018@nixpkgs.nixlore.dev>
+Subject: Spotify + PulseAudio : No Sound
+Date: Fri, 12 Jul 2019 23:06:49 +0000
+Message-ID: <64686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64681#discussion_r303172456
-X-GitHub-Login: davlum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64686
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/avro-tools/default.nix b/pkgs/development/tools/avro-tools/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchurl, makeWrapper, jre, lib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "1.9.0";
-> +  name = "avro-tools-${version}";
-> +
-> +  src = fetchurl {
-> +    url = "https://apache.claz.org/avro/avro-${version}/java/avro-tools-${version}.jar";
+## Issue description
 
-Yessiree. Want me to use the `fetchMaven` function?
+You know the deal :(
+This has been happening with a lot of my apps with PulseAudio recently. I'm getting no sound from the app and PulseAudio doesn't even seem to detect Spotify.
+
+### Steps to reproduce
+
+```nix
+# configuration.nix
+{
+  hardware.pulseaudio.enable = true;
+  environment.systemPackages = with pkgs; [spotify];
+}
+```
+
+## Technical details
+
+```sh
+ - system: `"x86_64-linux"`                
+ - host os: `Linux 4.19.57, NixOS, 19.09pre184855.beff2f8d75e (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(camus): `"home-manager, nextbookit, nixos-mio"`
+ - channels(root): `"home-manager, nixos-19.09pre184855.beff2f8d75e, nixos-hardware, nixos-stable-18.09.2574.a7e559a5504"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64686
