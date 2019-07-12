@@ -1,25 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pythonPackages.{hiredis,aioredis,channels_redis,django-crispy-forms,django-filter}: init; Added baddecisionsalex to maintainers.
-Date: Fri, 12 Jul 2019 02:44:05 +0000
-Message-ID: <63545.rc302809181@nixpkgs.nixlore.dev>
-In-Reply-To: <63545.patch.cf23e73df7b2@nixpkgs.nixlore.dev>
-References: <63545@nixpkgs.nixlore.dev> <63545.patch.cf23e73df7b2@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2019 02:44:18 +0000
+Message-ID: <63545.rc302809230@nixpkgs.nixlore.dev>
+In-Reply-To: <63545.patch.04e0eea3fea4@nixpkgs.nixlore.dev>
+References: <63545@nixpkgs.nixlore.dev> <63545.patch.04e0eea3fea4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r302809181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r302809230
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-crispy-forms/default.nix b/pkgs/development/python-modules/django-crispy-forms/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv
-> +, fetchPypi
-> +, buildPythonPackage
-> +}:
+> diff --git a/pkgs/development/python-modules/channels_redis/default.nix b/pkgs/development/python-modules/channels_redis/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    # Ensure tests are running against installed packages.
+> +    mv channels_redis channels_redis.hidden
+> +    # test_double_receive expects a redis server running.
+> +    pytest tests/ -k "not test_double_receive"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "http://github.com/django/channels_redis";
 
 ```suggestion
-}:
-
+    homepage = "https://github.com/django/channels_redis";
 ```
