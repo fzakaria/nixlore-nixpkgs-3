@@ -1,12 +1,12 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plata-theme: 0.8.3 -> 0.8.7
-Date: Fri, 12 Jul 2019 15:09:23 +0000
-Message-ID: <64186.rc303025794@nixpkgs.nixlore.dev>
-In-Reply-To: <64186.patch.c8442c7f6a3f@nixpkgs.nixlore.dev>
-References: <64186@nixpkgs.nixlore.dev> <64186.patch.c8442c7f6a3f@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2019 15:13:01 +0000
+Message-ID: <64186.rc303027362@nixpkgs.nixlore.dev>
+In-Reply-To: <64186.rc303025794@nixpkgs.nixlore.dev>
+References: <64186@nixpkgs.nixlore.dev> <64186.rc303025794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64186#discussion_r303025794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64186#discussion_r303027362
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  , xfceSupport ? true
 > +, mateSupport ? true, gtk3 ? null, marco ? null
 
-Is there any advantage in defaulting `gtk3` and `marco` to `null`? If there is none, then it may be better to remove that, simplifying the call to the derivation in `top-level/allPackages.nix`
+If `mateSupport` defaults to `true` and it really depends on `gtk3` and `marco`, then those maybe should not default to `null`.
