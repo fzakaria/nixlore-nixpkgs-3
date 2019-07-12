@@ -1,10 +1,10 @@
 From: "hajdak" <hajdak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Using ssh fails with: No user exists for uid 17342423423
-Date: Fri, 12 Jul 2019 11:31:15 +0000
-Message-ID: <64665@nixpkgs.nixlore.dev>
+Subject: Alacritty fails with: [ERROR] pw not found
+Date: Fri, 12 Jul 2019 12:00:38 +0000
+Message-ID: <64666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64666
 X-GitHub-Login: hajdak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,12 +12,14 @@ Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Using ssh (and git via ssh) results in error: `No user exists for uid 17342423423`
+Alacritty when executed via nixGLNvidia fails with error: `[ERROR] pw not found`
 
 ### Steps to reproduce
 
 - Install single user Nix on Ubuntu 16.04 using nix-user-chroot method.
-- Execute command `ssh git@github.com`
+- Install nixGL: https://github.com/guibou/nixGL
+- Install alacritty
+- Run `nixGLNvidia alacritty`
 
 ## Technical details
 
@@ -30,4 +32,4 @@ Using ssh (and git via ssh) results in error: `No user exists for uid 1734242342
  - nixpkgs: `/home/rafalh/.nix-defexpr/channels/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64665
+GitHub: https://github.com/NixOS/nixpkgs/issues/64666
