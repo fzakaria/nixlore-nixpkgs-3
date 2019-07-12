@@ -1,15 +1,24 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memo: 0.6 -> 0.8
-Date: Fri, 12 Jul 2019 18:07:45 +0000
-Message-ID: <64676.c510980617@nixpkgs.nixlore.dev>
-In-Reply-To: <64676@nixpkgs.nixlore.dev>
-References: <64676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
+Date: Fri, 12 Jul 2019 18:12:42 +0000
+Message-ID: <64627.rc303093602@nixpkgs.nixlore.dev>
+In-Reply-To: <64627.rc302539468@nixpkgs.nixlore.dev>
+References: <64627@nixpkgs.nixlore.dev> <64627.rc302539468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64676#issuecomment-510980617
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#discussion_r303093602
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrVanDalo your commit and PR title do not follow the https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md guide.
+> diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+> @@ -87,10 +87,13 @@ stdenv.mkDerivation rec {
+>      vala
+>    ];
+>  
+> +  propagatedBuildInputs = [
+> +    gst_all_1.gst-plugins-base
+
+Yeah, `gst-plugins-base` could be removed, though there's also `gst-plugins-good`.
+I'll add a commit after checking if it is needed.
