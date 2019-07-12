@@ -1,17 +1,21 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] resolvconf service: init
-Date: Fri, 12 Jul 2019 14:26:14 +0000
-Message-ID: <62955.c510906773@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2019 16:13:59 +0000
+Message-ID: <62955.c510945169@nixpkgs.nixlore.dev>
 In-Reply-To: <62955@nixpkgs.nixlore.dev>
 References: <62955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62955#issuecomment-510906773
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62955#issuecomment-510945169
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, I've only read through the changes - I haven't tried it out yet, but it looks good to me! The only case not covered by this would be if one wants NetworkManager to explicitly control `/etc/resolv.conf`, but I can't really see a legitimate reason for why one would want that.
+@jameysharp @talyz Thank you both for your comments!
 
-I'm seconding @jameysharp's remarks, though: in particular, removing `/etc/resolvconf.conf` doesn't really disable resolvconf. To get around this we could put either `libc=NO` or `resolvconf=NO` into `/etc/resolvconf.conf`, or we could stop updating `/etc/resolv.conf` in place by setting the `resolv_conf` variable to someplace else and symlinking `/etc/resolv.conf` to it only if resolvconf is enabled.
+I've updated the patch. Instead of somehow forbidding resolvconf usage in `/etc/resolvconf.conf` or via symlinks I opted for complete removal of openresolv from system if resolvconf is not used. I feel this is the right fix for this problem, if something uses openresolv separately it's a bug.
+
+I also moved resolvconf update to a systemd unit as per @jameysharp suggestion, it seems to work nicely!
+
+A possible improvement would be to add support for pre-activation commands into stage-2 and split handling of host-provided `resolv.conf`s into resolvconf module too, but that's subject for future work.
