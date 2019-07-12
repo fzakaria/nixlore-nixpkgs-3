@@ -1,35 +1,58 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wagner" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwig-studio3: add version 3
-Date: Fri, 12 Jul 2019 08:58:59 +0000
-Message-ID: <64653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwig-studio3: add version 3
+Date: Fri, 12 Jul 2019 08:59:00 +0000
+Message-ID: <64653.patch.1dad599828c9@nixpkgs.nixlore.dev>
+In-Reply-To: <64653@nixpkgs.nixlore.dev>
+References: <64653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64653/commits/1dad599828c9375c03d36da9d3994cd1a9d24ef8
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version of bitwig-studio is released
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/bitwig-studio/bitwig-studio3.nix       | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix                  |  5 ++++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64653
-base-commit: eadc851051479c23ffaabe6b18d7aea8dac20001
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+new file mode 100644
+index 000000000000..c9a8b8dfb68e
+--- /dev/null
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+@@ -0,0 +1,16 @@
++{ fetchurl, bitwig-studio1,
++  pulseaudio }:
++
++bitwig-studio1.overrideAttrs (oldAttrs: rec {
++  name = "bitwig-studio-${version}";
++  version = "3.0";
++
++  src = fetchurl {
++    url    = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
++    sha256 = "0p7wi1srfzalb0rl94vqppfbnxdfwqzgg5blkdwkf4sx977aihpv";
++  };
++
++  runtimeDependencies = [
++    pulseaudio
++  ];
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b56dbe6c156..6f752268e315 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17121,7 +17121,10 @@ in
+   bitwig-studio2 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio2.nix {
+     inherit (pkgs) bitwig-studio1;
+   };
+-  bitwig-studio = bitwig-studio2;
++  bitwig-studio3 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio3.nix {
++    inherit (pkgs) bitwig-studio1;
++  };
++  bitwig-studio = bitwig-studio3;
+ 
+   bgpdump = callPackage ../tools/networking/bgpdump { };
+ 
