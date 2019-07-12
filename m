@@ -1,28 +1,15 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "ericnorris" <ericnorris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: 5.2.4 -> 5.3 + OpenCL support
-Date: Fri, 12 Jul 2019 16:16:15 +0000
-Message-ID: <64345.rc303053135@nixpkgs.nixlore.dev>
-In-Reply-To: <64345.patch.4dc23bd77082@nixpkgs.nixlore.dev>
-References: <64345@nixpkgs.nixlore.dev> <64345.patch.4dc23bd77082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2018.10.3 -> 2019.7.0
+Date: Fri, 12 Jul 2019 16:26:06 +0000
+Message-ID: <64349.c510948915@nixpkgs.nixlore.dev>
+In-Reply-To: <64349@nixpkgs.nixlore.dev>
+References: <64349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64345#discussion_r303053135
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64349#issuecomment-510948915
+X-GitHub-Login: ericnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
-> @@ -1,34 +1,64 @@
-> [...]
-> +
-> +, cmake
-> +, cudatoolkit
-> +, ocl-icd
-> +, opencl-headers
-> +, opencv3
-> +, pkgconfig
-> +, waifu2x-converter-cpp
-
-Wouldn't it be better to pass `doCheck` as an option instead of this kind of self reference?
-Like here: https://github.com/NixOS/nixpkgs/blob/157d56d311aacbbcc8191a7c6ec0fda155b5fea9/pkgs/development/libraries/glib/default.nix#L8
+@ivan @mmahut anything I could do to help this get merged?
