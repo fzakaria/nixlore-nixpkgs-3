@@ -1,29 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pythonPackages.{hiredis,aioredis,channels_redis,django-crispy-forms,django-filter}: init; Added baddecisionsalex to maintainers.
-Date: Fri, 12 Jul 2019 02:48:45 +0000
-Message-ID: <63545.rc302809942@nixpkgs.nixlore.dev>
-In-Reply-To: <63545.patch.04e0eea3fea4@nixpkgs.nixlore.dev>
-References: <63545@nixpkgs.nixlore.dev> <63545.patch.04e0eea3fea4@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2019 02:49:56 +0000
+Message-ID: <63545.rc302810103@nixpkgs.nixlore.dev>
+In-Reply-To: <63545.patch.b3bfcfc99529@nixpkgs.nixlore.dev>
+References: <63545@nixpkgs.nixlore.dev> <63545.patch.b3bfcfc99529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r302809942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63545#discussion_r302810103
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/channels_redis/default.nix b/pkgs/development/python-modules/channels_redis/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    redis
-> +    aioredis
-> +    msgpack
-> +    channels
+> +    async-timeout
 > +  ];
 > +
-> +  checkInputs = [ pytest async_generator ];
+> +  # Tests rely on the presence of a redis server.
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "http://github.com/django/channels_redis";
 
-I'm seeing more testing requirements here https://github.com/django/channels_redis/blob/2.4.0/setup.py#L12 (specifically cryptography).
-
-Are then not needed in the code anymore?
+```suggestion
+    homepage = "https://github.com/aio-libs/aioredis";
+```
