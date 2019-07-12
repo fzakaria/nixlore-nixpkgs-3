@@ -1,21 +1,16 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: riot-desktop starts and just displays "Riot is misconfigured"
-Date: Fri, 12 Jul 2019 09:17:11 +0000
-Message-ID: <64543.c510815489@nixpkgs.nixlore.dev>
-In-Reply-To: <64543@nixpkgs.nixlore.dev>
-References: <64543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxd: add criu to path and bash completions, lxc: fix bash completions
+Date: Fri, 12 Jul 2019 09:21:14 +0000
+Message-ID: <64532.c510816823@nixpkgs.nixlore.dev>
+In-Reply-To: <64532@nixpkgs.nixlore.dev>
+References: <64532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64543#issuecomment-510815489
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64532#issuecomment-510816823
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce it. It seems that `config.sample.json` is not copied to `config.json` in `riot-web`. Not sure why it has worked before and not anymore though.
-
-This seems to create the configuration only if it is not null:
-
-https://github.com/NixOS/nixpkgs/blob/06cf681b6a4f601990169edb8b411b611b088843/pkgs/applications/networking/instant-messengers/riot/riot-web.nix#L19
-
-Maybe we could use the default configuration if none is provided.
+Have a look at https://github.com/lxc/lxd/blob/f802fbbf7442c539ac758870cc8b702dd51708c6/lxd/migrate_container.go#L43. Without it lxd can't do a live migration (move the current container's memory) to another server.
+By the way those renames in `lxc` will make it load completions on demand instead of having to source the completions always. See the ` Where should I put it to be sure that interactive bash shells will find it and source it` in https://github.com/scop/bash-completion/blob/master/README.md#faq.
