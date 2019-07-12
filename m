@@ -1,15 +1,17 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/zabbix: overhaul package & module
-Date: Fri, 12 Jul 2019 10:26:16 +0000
-Message-ID: <63844.c510836426@nixpkgs.nixlore.dev>
-In-Reply-To: <63844@nixpkgs.nixlore.dev>
-References: <63844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 11.11.2 -> 12.0.2
+Date: Fri, 12 Jul 2019 10:35:20 +0000
+Message-ID: <63771.c510838813@nixpkgs.nixlore.dev>
+In-Reply-To: <63771@nixpkgs.nixlore.dev>
+References: <63771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63844#issuecomment-510836426
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63771#issuecomment-510838813
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, no problem, it is all for the grater nix good :p  :)
+Vacation-induced slackness, sorry for the delay ;-)
+
+LGTM, merging.
