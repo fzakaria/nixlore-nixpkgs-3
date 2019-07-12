@@ -1,16 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] cyrus_imapd: init at 3.0.11
-Date: Fri, 12 Jul 2019 00:45:07 +0000
-Message-ID: <64616.c510702822@nixpkgs.nixlore.dev>
-In-Reply-To: <64616@nixpkgs.nixlore.dev>
-References: <64616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpcui: init at 0.2.0
+Date: Fri, 12 Jul 2019 01:31:25 +0000
+Message-ID: <64644.rc302798898@nixpkgs.nixlore.dev>
+In-Reply-To: <64644.patch.d4858a01e16e@nixpkgs.nixlore.dev>
+References: <64644@nixpkgs.nixlore.dev> <64644.patch.d4858a01e16e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64616#issuecomment-510702822
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64644#discussion_r302798898
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petabyteboy why the WIP ? because of the perl issue : it can't find perl belonging to cyrus_imap or 3rd party plugins ? you might need to create an environment perl.withPackages ?
-I am loosely interested in the software (mainly because of the JMAP implementation), I wonder if you plan to add a module (which could make testing the software easier)
+> diff --git a/pkgs/tools/networking/grpcui/default.nix b/pkgs/tools/networking/grpcui/default.nix
+> @@ -0,0 +1,23 @@
+> +{ buildGoModule, fetchFromGitHub, lib }:
+> +
+> +buildGoModule rec {
+> +  version = "0.2.0";
+> +  name = "grpcui-${version}";
+
+Please use `pname = "grpcui";` instead of `name`. `name` is automatically implied if you set `pname` and `version`.
