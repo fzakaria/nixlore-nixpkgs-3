@@ -1,29 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.scipy: inherit the correct version
-Date: Fri, 12 Jul 2019 20:36:24 +0000
-Message-ID: <64678.c511025099@nixpkgs.nixlore.dev>
-In-Reply-To: <64678@nixpkgs.nixlore.dev>
-References: <64678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2.pkgs.scipy: fix fixed output hash
+Date: Fri, 12 Jul 2019 20:46:31 +0000
+Message-ID: <64680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64678#issuecomment-511025099
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64680
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch. I think we should actually get rid of this top-level version
-attribute asap because it has caused this kind of trouble more often.
 
-On Fri, Jul 12, 2019, 22:31 Timo Kaufmann <notifications@github.com> wrote:
+###### Motivation for this change
 
-> Merged #64678 <https://github.com/NixOS/nixpkgs/pull/64678> into master.
->
-> —
-> You are receiving this because your review was requested.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/64678?email_source=notifications&email_token=AAQHZ36R4EPBBJC6IZQM4ILP7DS2RA5CNFSM4ICQM73KYY3PNVWWK3TUL52HS4DFWZEXG43VMVCXMZLOORHG65DJMZUWGYLUNFXW5KTDN5WW2ZLOORPWSZGOSPJ22OI#event-2480123193>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAQHZ34BKAWFKLSPFT3SPZ3P7DS2RANCNFSM4ICQM73A>
-> .
->
+Missed in 03226aac623e5197d7910127dbf5bdea93e6aa99.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64680
+base-commit: dbaa1406a29091f91a166b56b1f0c5996485c1c7
