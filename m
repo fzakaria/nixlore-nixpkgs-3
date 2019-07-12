@@ -1,12 +1,12 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Fix virt-manager on non-gnome systems
-Date: Fri, 12 Jul 2019 16:14:19 +0000
-Message-ID: <64627.rc303052506@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2019 16:16:43 +0000
+Message-ID: <64627.rc303053267@nixpkgs.nixlore.dev>
 In-Reply-To: <64627.rc302539468@nixpkgs.nixlore.dev>
 References: <64627@nixpkgs.nixlore.dev> <64627.rc302539468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#discussion_r303052506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64627#discussion_r303053267
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedBuildInputs = [
 > +    gst_all_1.gst-plugins-base
 
-Isn't this only required if spice is enabled? I thin it ahould the same as here, at least applying that change worked for me: https://github.com/NixOS/nixpkgs/blob/7e71cd829290b5a5521f7feef8c0c55d3eb087f0/pkgs/applications/virtualization/virt-viewer/default.nix#L31
+Ahh nevermind, I can see that you patched spice-gtk directly, so should we remove these additional dependencies also in `virt-viewer`?
