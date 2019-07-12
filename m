@@ -1,27 +1,46 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolvconf service: init
-Date: Fri, 12 Jul 2019 03:01:20 +0000
-Message-ID: <62955.c510726570@nixpkgs.nixlore.dev>
-In-Reply-To: <62955@nixpkgs.nixlore.dev>
-References: <62955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-flask: init at 0.15.0
+Date: Fri, 12 Jul 2019 07:54:52 +0000
+Message-ID: <62665.rc302866970@nixpkgs.nixlore.dev>
+In-Reply-To: <62665.rc302527811@nixpkgs.nixlore.dev>
+References: <62665@nixpkgs.nixlore.dev> <62665.rc302527811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62955#issuecomment-510726570
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62665#discussion_r302866970
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to get rid of as many activation scripts as possible and the current resolvconf snippet was making my head hurt, so I went looking and found this PR. I think your approach brings more clarity to these modules. I like it! I do have some questions though.
+> diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, pytest, flask, werkzeug, setuptools_scm }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pytest-flask";
+> +  version = "0.15.0";
+> +
+> +  src = fetchPypi {
 
-It doesn't appear to me that removing `resolvconf.conf` actually disables resolvconf. If anything calls openresolv's resolvconf, in the absence of a config file, it'll just default to running the `libc` subscriber which will overwrite `/etc/resolv.conf`. So either we have to be super careful about making sure that nothing else on the system will invoke resolvconf, or maybe we should write out a config file that just has `libc = NO` in it.
+I tried that, but failed:
 
-I'm skeptical about the commands in `system.activationScripts.resolved`, which were in `system.activationScripts.resolvconf` before your patch. I couldn't figure out if they were useful before, but it seems to me that they definitely serve no purpose after your changes. If `resolved` is enabled, then it symlinks `/etc/resolv.conf`, which is supposed to disable `resolvconf`. Therefore there's no point in messing around with `/run/resolvconf` in that case, right?
+```
+  src = fetchFromGitHub {
+    owner = "pytest-dev";
+    repo = pname;
+    rev = version;
+    sha256 = "1yfy8bgmig83jhijbsgdyfgn4xpx45fg0qmrqaw2fadx96m3hh1v";
+   };
+```
 
-As far as I can tell, `system.activationScripts.resolvconf` does not depend on anything in `/var`, so it shouldn't ask to be ordered after the "var" activation snippet. (The snippet before your patch didn't need it either, I think.)
+the problem:
 
-But is there any way we could avoid invoking resolvconf during activation? I think it might work to create a oneshot service with `RestartTriggers = [ config.environment.etc."resolvconf.conf".source ]` and `ExecStart = "${pkgs.openresolv}/bin/resolvconf -u"`... or something like that, maybe?
+```
+LookupError: setuptools-scm was unable to detect version for '/build/source'.
 
-The new assertion in `rdnssd.nix` has a somewhat misleading message, since after this patch NetworkManager never manages `/etc/resolv.conf` by itself.
+Make sure you're either building from a fully intact git repository or PyPI tarballs. Most other sources (such as GitHub's tarballs, a git checkout without the .git folder) don't contain the necessary metadata and will not work.
 
-Okay, that's all I have brain for at the moment. I hope this was helpful and I'll try to keep an eye on this PR.
+For example, if you're using pip, instead of https://github.com/user/proj/archive/master.zip use git+https://github.com/user/proj.git#egg=proj
+builder for '/nix/store/9diyfam4lxdc6d2nbx0s54scwk2vs4rb-python3.7-pytest-flask-0.15.0.drv' failed with exit code 1
+error: build of '/nix/store/9diyfam4lxdc6d2nbx0s54scwk2vs4rb-python3.7-pytest-flask-0.15.0.drv' failed
+```
