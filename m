@@ -1,30 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
-Date: Fri, 12 Jul 2019 10:46:11 +0000
-Message-ID: <64550.rc302929862@nixpkgs.nixlore.dev>
-In-Reply-To: <64550.rc302162625@nixpkgs.nixlore.dev>
-References: <64550@nixpkgs.nixlore.dev> <64550.rc302162625@nixpkgs.nixlore.dev>
+Subject: Re: riot-desktop starts and just displays "Riot is misconfigured"
+Date: Fri, 12 Jul 2019 11:30:26 +0000
+Message-ID: <64543.c510852759@nixpkgs.nixlore.dev>
+In-Reply-To: <64543@nixpkgs.nixlore.dev>
+References: <64543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#discussion_r302929862
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64543#issuecomment-510852759
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-> @@ -4,11 +4,24 @@
-> [...]
->  let
-> -  rubyEnv = bundlerEnv {
-> +  rubyEnv = bundlerEnv rec {
->      name = "gitlab-env-${version}";
->      inherit ruby;
->      gemdir = ./rubyEnv- + "${if gitlabEnterprise then "ee" else "ce"}";
-> +    gemset =
-> +      let x = import "${gemdir}/gemset.nix";
+As a workaround, I’ve put this in my personal overlay:
 
-When `gemdir` is used inside the string interpolation, the directory gets copied into the nix store.
-If we then try to import `gemset.nix` from there, that's an import from derivation (IFD).
+```nix
+self: super:
 
-By assembling the path outside a string interpolation, we avoid that (because it stays just a path until `x` is used).
+{
+  riot-web = super.riot-web.overrideAttrs (old : rec {
+    installPhase = old.installPhase + ''
+      cp $out/config.sample.json $out/config.json
+    '';
+}
+```
+
+This, however, overrides any user-defined configuration. Maybe the maintainers know for what the `conf` variable is used?
