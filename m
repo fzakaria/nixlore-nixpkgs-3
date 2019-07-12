@@ -1,30 +1,17 @@
-From: "Kirill Boltaev" <aske@fmap.me>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/samba: install samba package
-Date: Fri, 12 Jul 2019 22:14:45 +0000
-Message-ID: <64683.patch.7e2a10c38876@nixpkgs.nixlore.dev>
-In-Reply-To: <64683@nixpkgs.nixlore.dev>
-References: <64683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.7.0 -> 0.7.1
+Date: Fri, 12 Jul 2019 22:16:31 +0000
+Message-ID: <64667.r261495807@nixpkgs.nixlore.dev>
+In-Reply-To: <64667@nixpkgs.nixlore.dev>
+References: <64667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64683/commits/7e2a10c3887646dc763481f3f8608ce5a8ca8fce
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64667#pullrequestreview-261495807
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/samba.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index 69368441c62c..353916ebc90a 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -247,6 +247,7 @@ in
- 
-         security.pam.services.samba = {};
- 
-+        environment.systemPackages = [ pkgs.samba ];
-       })
-     ];
- 
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
