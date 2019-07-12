@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.2.3 -> 1.2.8
-Date: Thu, 11 Jul 2019 21:21:04 +0000
-Message-ID: <56390.c510658574@nixpkgs.nixlore.dev>
-In-Reply-To: <56390@nixpkgs.nixlore.dev>
-References: <56390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
+Date: Fri, 12 Jul 2019 01:42:08 +0000
+Message-ID: <56160.c510712302@nixpkgs.nixlore.dev>
+In-Reply-To: <56160@nixpkgs.nixlore.dev>
+References: <56160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56390#issuecomment-510658574
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56160#issuecomment-510712302
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah probably just the version update
+@Twey are you able to continue with this PR and address the issues mentioned?
