@@ -1,26 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-settings: Install desktop file and icon.
-Date: Thu, 11 Jul 2019 23:51:35 +0000
-Message-ID: <63851.rc302783940@nixpkgs.nixlore.dev>
-In-Reply-To: <63851.rc302345176@nixpkgs.nixlore.dev>
-References: <63851@nixpkgs.nixlore.dev> <63851.rc302345176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foswiki: drop package & httpd subservice
+Date: Fri, 12 Jul 2019 00:02:54 +0000
+Message-ID: <63949.merged.1562889774@nixpkgs.nixlore.dev>
+In-Reply-To: <63949@nixpkgs.nixlore.dev>
+References: <63949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63851#discussion_r302783940
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63949
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-> @@ -68,6 +68,14 @@ stdenv.mkDerivation rec {
->      ${lib.optionalString (!withGtk3) ''
->        rm -f $out/lib/libnvidia-gtk3.so.*
->      ''}
-> +
-> +    # Desktop file with icon.
-> +    sed -i doc/nvidia-settings.desktop \
-> +      -e "s|^Exec=.*$|Exec=nvidia-settings|" \
-> +      -e "s|^Icon=.*$|Icon=nvidia-settings|" \
-
-Add this to the commit message please and I will merge.
+Merged into master as e61dd66eb41900cf3346810c7e584e7be2acccb8.
