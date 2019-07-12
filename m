@@ -1,39 +1,48 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riot-web: fallback to example config
-Date: Fri, 12 Jul 2019 23:17:22 +0000
-Message-ID: <64687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riot-web: fallback to example config
+Date: Fri, 12 Jul 2019 23:17:23 +0000
+Message-ID: <64687.patch.9e9cc366d054@nixpkgs.nixlore.dev>
+In-Reply-To: <64687@nixpkgs.nixlore.dev>
+References: <64687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64687/commits/9e9cc366d054bfaa995787b82257b241c4d575d4
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Since 1.2.2, specifying defaults seems to be required for the app to start.
-This fixes issue #64543 (riot-desktop starts and just displays "Riot is misconfigured").
-The problem isn't apparent when the user is already logged in.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/riot/riot-web.nix      | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-CC: @bachp @nyanloutre
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64687
-base-commit: ef89b398b865290bb9efbae4874a772e5dc5ed9f
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 61a581e834c1..2d6c0df412a1 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -3,7 +3,6 @@
+ # Note for maintainers:
+ # Versions of `riot-web` and `riot-desktop` should be kept in sync.
+ 
+-let configFile = writeText "riot-config.json" conf; in
+ stdenv.mkDerivation rec {
+   name= "riot-web-${version}";
+   version = "1.2.2";
+@@ -13,10 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "19nb6gyjaijah068ika6hvk18hraivm71830i9cd4ssl6g5j4k8x";
+   };
+ 
+-  installPhase = ''
++  installPhase = let
++    configFile = if (conf != null)
++      then writeText "riot-config.json" conf
++      else "$out/config.sample.json";
++  in ''
+     mkdir -p $out/
+     cp -R . $out/
+-    ${lib.optionalString (conf != null) "ln -s ${configFile} $out/config.json"}
++    ln -s ${configFile} $out/config.json
+   '';
+ 
+   meta = {
