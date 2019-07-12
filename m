@@ -1,19 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nscd: DynamicUser and other cleanups
-Date: Fri, 12 Jul 2019 09:15:09 +0000
-Message-ID: <64268.c510814869@nixpkgs.nixlore.dev>
-In-Reply-To: <64268@nixpkgs.nixlore.dev>
-References: <64268@nixpkgs.nixlore.dev>
+Subject: Re: riot-desktop starts and just displays "Riot is misconfigured"
+Date: Fri, 12 Jul 2019 09:17:11 +0000
+Message-ID: <64543.c510815489@nixpkgs.nixlore.dev>
+In-Reply-To: <64543@nixpkgs.nixlore.dev>
+References: <64543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268#issuecomment-510814869
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64543#issuecomment-510815489
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, I fixed it! Today I learned that systemd has an option for using DynamicUser but still starting the service as root and letting the service drop privileges when it's ready to. Now all the LDAP tests pass, as do the other tests I tried previously.
+I can reproduce it. It seems that `config.sample.json` is not copied to `config.json` in `riot-web`. Not sure why it has worked before and not anymore though.
 
-Great! that looks very handy. Could you perhaps add a comment to that `ExecStart` line explaining what `!` does very briefly? Just for the concerned reader?
+This seems to create the configuration only if it is not null:
 
-Also, LGTM
+https://github.com/NixOS/nixpkgs/blob/06cf681b6a4f601990169edb8b411b611b088843/pkgs/applications/networking/instant-messengers/riot/riot-web.nix#L19
+
+Maybe we could use the default configuration if none is provided.
