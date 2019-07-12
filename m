@@ -1,42 +1,39 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spotify + PulseAudio : No Sound
-Date: Fri, 12 Jul 2019 23:06:49 +0000
-Message-ID: <64686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: fallback to example config
+Date: Fri, 12 Jul 2019 23:17:22 +0000
+Message-ID: <64687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64686
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64687
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-You know the deal :(
-This has been happening with a lot of my apps with PulseAudio recently. I'm getting no sound from the app and PulseAudio doesn't even seem to detect Spotify.
+Since 1.2.2, specifying defaults seems to be required for the app to start.
+This fixes issue #64543 (riot-desktop starts and just displays "Riot is misconfigured").
+The problem isn't apparent when the user is already logged in.
 
-### Steps to reproduce
+###### Things done
 
-```nix
-# configuration.nix
-{
-  hardware.pulseaudio.enable = true;
-  environment.systemPackages = with pkgs; [spotify];
-}
-```
-
-## Technical details
-
-```sh
- - system: `"x86_64-linux"`                
- - host os: `Linux 4.19.57, NixOS, 19.09pre184855.beff2f8d75e (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(camus): `"home-manager, nextbookit, nixos-mio"`
- - channels(root): `"home-manager, nixos-19.09pre184855.beff2f8d75e, nixos-hardware, nixos-stable-18.09.2574.a7e559a5504"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/64686
+
+CC: @bachp @nyanloutre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64687
+base-commit: ef89b398b865290bb9efbae4874a772e5dc5ed9f
