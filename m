@@ -1,16 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tilt: 0.8.8 -> 0.9.4
-Date: Sat, 13 Jul 2019 09:42:02 +0000
-Message-ID: <64581.c511108080@nixpkgs.nixlore.dev>
-In-Reply-To: <64581@nixpkgs.nixlore.dev>
-References: <64581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-tools: init at 1.9.0
+Date: Sat, 13 Jul 2019 09:42:48 +0000
+Message-ID: <64681.c511108145@nixpkgs.nixlore.dev>
+In-Reply-To: <64681@nixpkgs.nixlore.dev>
+References: <64681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64581#issuecomment-511108080
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64681#issuecomment-511108145
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Thanks for the review!
-The commit has been updated and force-pushed.
+Thanks!
