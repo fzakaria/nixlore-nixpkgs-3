@@ -1,30 +1,27 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hledger-iadd: add a top-level alias
-Date: Sat, 13 Jul 2019 09:16:47 +0000
-Message-ID: <64695.patch.1e0aaa80d2a2@nixpkgs.nixlore.dev>
-In-Reply-To: <64695@nixpkgs.nixlore.dev>
-References: <64695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victor-mono: init at 1.2.1
+Date: Sat, 13 Jul 2019 09:19:22 +0000
+Message-ID: <64694.rc303198382@nixpkgs.nixlore.dev>
+In-Reply-To: <64694.rc303198066@nixpkgs.nixlore.dev>
+References: <64694@nixpkgs.nixlore.dev> <64694.rc303198066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64695/commits/1e0aaa80d2a2bb317a7c2caf1b98275a43b5d3e5
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64694#discussion_r303198382
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  postFetch = ''
+> +    tar xf $downloadedFile --strip=1
+> +    unzip public/VictorMonoAll.zip TTF/\*
+> +    mkdir -p $out/share/fonts/truetype/${pname}
+> +    cp TTF/*.ttf $out/share/fonts/truetype/${pname}
+> +  '';
+> +  sha256 = "0gisjcywmn3kjgwfmzcv8ibxqd126s93id2w0zjly0c7m3ckamh8";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 834dbc534e06..2c07ed5d774e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18387,6 +18387,7 @@ in
-   hipchat = callPackage ../applications/networking/instant-messengers/hipchat { };
- 
-   hledger = haskell.lib.justStaticExecutables haskellPackages.hledger;
-+  hledger-iadd = haskell.lib.justStaticExecutables haskellPackages.hledger-iadd;
-   hledger-interest = haskell.lib.justStaticExecutables haskellPackages.hledger-interest;
-   hledger-ui = haskell.lib.justStaticExecutables haskellPackages.hledger-ui;
-   hledger-web = haskell.lib.justStaticExecutables haskellPackages.hledger-web;
+Can do
