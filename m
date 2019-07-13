@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-user-guide: 1.22.1 -> 1.22.2
-Date: Sat, 13 Jul 2019 11:18:33 +0000
-Message-ID: <64698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-user-guide: 1.22.1 -> 1.22.2
+Date: Sat, 13 Jul 2019 11:18:34 +0000
+Message-ID: <64698.patch.6fbca9a30580@nixpkgs.nixlore.dev>
+In-Reply-To: <64698@nixpkgs.nixlore.dev>
+References: <64698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64698/commits/6fbca9a30580158a1ea759ad11b405408f920420
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.22.2](https://github.com/mate-desktop/mate-user-guide/releases/tag/v1.22.2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/64698
-base-commit: 2f746bc1fcdc24b103bda3a27ed82c23200cc077
+ pkgs/desktops/mate/mate-user-guide/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
+index 4d624479bbf6..eae425b18920 100644
+--- a/pkgs/desktops/mate/mate-user-guide/default.nix
++++ b/pkgs/desktops/mate/mate-user-guide/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-user-guide-${version}";
+-  version = "1.22.1";
++  version = "1.22.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "02zlfdhrvamd299pbf5s19pr90y8yah84g12shwihlxff7d3hxvs";
++    sha256 = "01kcszsjiriqp4hf1k4fhazi2yfqlkn415sfgx0jw0p821bzqf2h";
+   };
+ 
+   nativeBuildInputs = [ itstool intltool libxml2 ];
