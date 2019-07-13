@@ -1,41 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfoundry-cli: 6.41.0 -> 6.43.0
-Date: Sat, 13 Jul 2019 18:18:32 +0000
-Message-ID: <64712.patch.540d9a93d6eb@nixpkgs.nixlore.dev>
-In-Reply-To: <64712@nixpkgs.nixlore.dev>
-References: <64712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gstreamer-editing-services: disable meson auto features
+Date: Sat, 13 Jul 2019 18:24:15 +0000
+Message-ID: <64713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64712/commits/540d9a93d6eb3789038ff53aa6863111662fbb57
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64713
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixing CVE-2019-3781
----
- pkgs/development/tools/cloudfoundry-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes build break after e529ec326338f660d14fa220b8440d5613d464a0
 
-diff --git a/pkgs/development/tools/cloudfoundry-cli/default.nix b/pkgs/development/tools/cloudfoundry-cli/default.nix
-index 4f285fa69618..dd80cdeff567 100644
---- a/pkgs/development/tools/cloudfoundry-cli/default.nix
-+++ b/pkgs/development/tools/cloudfoundry-cli/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "cloudfoundry-cli-${version}";
--  version = "6.41.0";
-+  version = "6.43.0";
- 
-   goPackagePath = "code.cloudfoundry.org/cli";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "cloudfoundry";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "1dkd0lfq55qpnxsrigffaqm2nlcxr0bm0jsl4rsjlmb8p2vgpx8b";
-+    sha256 = "0nigc8h5g9kb1max7nz74jzd8nmsxd3pfx7piimq9drlkh17v5kr";
-   };
- 
-   makeTarget = let hps = stdenv.hostPlatform.system; in
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64713
+base-commit: d90215a12bb55fff5f9e4e954ae49b1e872bdeff
