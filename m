@@ -1,27 +1,35 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: add support for setupPyDistFlags
-Date: Sat, 13 Jul 2019 10:47:11 +0000
-Message-ID: <64682.rc303200953@nixpkgs.nixlore.dev>
-In-Reply-To: <64682.rc303200634@nixpkgs.nixlore.dev>
-References: <64682@nixpkgs.nixlore.dev> <64682.rc303200634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.scuttlebot -> nodePackages.ssb-server, updated nodePackages_10_x
+Date: Sat, 13 Jul 2019 11:03:07 +0000
+Message-ID: <64697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64682#discussion_r303200953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64697
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/build-python-package-setuptools.nix b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-> @@ -19,13 +21,16 @@ let
-> [...]
->  in attrs // {
->    # we copy nix_run_setup over so it's executed relative to the root of the source
->    # many project make that assumption
->    buildPhase = attrs.buildPhase or ''
->      runHook preBuild
->      cp ${setuppy} nix_run_setup
-> -    ${python.pythonForBuild.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
-> +    ${python.pythonForBuild.interpreter} nix_run_setup ${setupPyDistFlagsString} ${setupPyBuildExtString} bdist_wheel
+Package was renamed upstream.
 
-You are correct the name is a bit too specific.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64697
+base-commit: 202d2b97b9c13d9c523eca708fe614e3bcb7c6d0
