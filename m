@@ -1,29 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Multiple buildkite agent support
-Date: Fri, 12 Jul 2019 01:09:18 +0000
-Message-ID: <59358.c510706478@nixpkgs.nixlore.dev>
-In-Reply-To: <59358@nixpkgs.nixlore.dev>
-References: <59358@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv dns broken when hosts resolv.conf is a symlink
+Date: Sat, 13 Jul 2019 02:06:13 +0000
+Message-ID: <59086.c511078633@nixpkgs.nixlore.dev>
+In-Reply-To: <59086@nixpkgs.nixlore.dev>
+References: <59086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59358#issuecomment-510706478
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59086#issuecomment-511078633
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lucus16  This will be useful. It will need something added to the release notes though, especially for submodule options which have changed (such as `sshKeyPath`).
+I was looking for something else and found this issue.
 
-It needs a rebase so I tried rebasing the branch on nixos-unstable, but got this error when deploying:
+Huh, that is painful, and doesn't seem like it should be reliable on NixOS either. I guess this explains why `systemd-nspawn` either bind-mounts or copies `resolv.conf` into the container.
 
-```
-building all machine configurations...
-error: The option `services.buildkite-agent' in `/home/rodney/ops/nixpkgs/nixos/modules/services/continuous-integration/buildkite-agent.nix' is a prefix of options in `/home/rodney/ops/nixpkgs/nixos/modules/rename.nix'.
-(use '--show-trace' to show detailed location information)
-```
+I bet /etc/zoneinfo and /etc/localtime are broken for you as well, right? Those point into the Nix store on NixOS but IIRC they point into /usr somewhere on most distros, and that directory is not bind-mounted because it's what's supposed to be built for the chroot...
 
-If I removed the change to `rename.nix`, then I could deploy multiple buildkite agents. I inspected the configs and they look OK.
+I see there's been a fair bit of commit activity on the whole build-fhs-userenv directory since the version you linked to. I haven't checked whether any of it is relevant to your issue but you might want to take a look at nixpkgs master.
 
-Backward compatibility for a single-agent config looks good, but I wasn't able to test it.
+I think the quick workaround for you, if you're using the version you linked to, is to remove `${env}/*` from this line: https://github.com/NixOS/nixpkgs/blob/5e5e57c5728722450091160b2b0dbf53a311b230/pkgs/build-support/build-fhs-userenv/default.nix#L14
 
-The documentation string "Attribute set of extra agents." isn't very descriptive. For example, it doesn't say what the attr name does, because each agent entry also has a name.
+Then it should just symlink /host/etc to /etc and your symlink to /etc/resolvconf will work fine.
+
+I'm not sure what a good long-term fix is though.
