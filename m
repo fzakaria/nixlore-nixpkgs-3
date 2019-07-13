@@ -1,34 +1,30 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] winetricks: 20190310 -> 20190615
-Date: Sat, 13 Jul 2019 14:32:52 +0000
-Message-ID: <64706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hledger-iadd: add a top-level alias
+Date: Sat, 13 Jul 2019 14:32:53 +0000
+Message-ID: <64706.patch.a0c9c0c801cd@nixpkgs.nixlore.dev>
+In-Reply-To: <64706@nixpkgs.nixlore.dev>
+References: <64706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64706/commits/a0c9c0c801cd0b2c930488e1d0b4df089037a3cf
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update winetricks for protontricks (#64705)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64706
-base-commit: 620ad0b96961743c5d249650ae315b7ca3e14734
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5e8315b36be..69b571d2f921 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18416,6 +18416,7 @@ in
+   hipchat = callPackage ../applications/networking/instant-messengers/hipchat { };
+ 
+   hledger = haskell.lib.justStaticExecutables haskellPackages.hledger;
++  hledger-iadd = haskell.lib.justStaticExecutables haskellPackages.hledger-iadd;
+   hledger-interest = haskell.lib.justStaticExecutables haskellPackages.hledger-interest;
+   hledger-ui = haskell.lib.justStaticExecutables haskellPackages.hledger-ui;
+   hledger-web = haskell.lib.justStaticExecutables haskellPackages.hledger-web;
