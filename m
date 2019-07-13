@@ -1,65 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.diskcache: init at 4.0.0
-Date: Sat, 13 Jul 2019 03:46:48 +0000
-Message-ID: <64692.patch.bd21da208b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.showit: init at 1.1.4
+Date: Sat, 13 Jul 2019 03:46:49 +0000
+Message-ID: <64692.patch.3c4b88e4d1a3@nixpkgs.nixlore.dev>
 In-Reply-To: <64692@nixpkgs.nixlore.dev>
 References: <64692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64692/commits/bd21da208b4b689f3d536c6fbf9f1e2bfe3b5918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64692/commits/3c4b88e4d1a316ccd56b81bf5f00ea41420ff749
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/diskcache/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/diskcache/default.nix
+ .../python-modules/showit/default.nix         | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/showit/default.nix
 
-diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
+diff --git a/pkgs/development/python-modules/showit/default.nix b/pkgs/development/python-modules/showit/default.nix
 new file mode 100644
-index 000000000000..a62393b7bafc
+index 000000000000..4060b1a4fc51
 --- /dev/null
-+++ b/pkgs/development/python-modules/diskcache/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/showit/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, tox
++, fetchFromGitHub
++, numpy
++, matplotlib
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "diskcache";
-+  version = "4.0.0";
++  pname = "showit";
++  version = "1.1.4";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "7c20b58ed07d03bbfba793f823d1fc27a61e590371fe6011fa1319a25c028cd1";
++  src = fetchFromGitHub {
++    owner = "freeman-lab";
++    repo = pname;
++    rev = "ef76425797c71fbe3795b4302c49ab5be6b0bacb"; # no tags in repo
++    sha256 = "0xd8isrlwwxlgji90lly1sq4l2a37rqvhsmyhv7bd3aj1dyjmdr6";
 +  };
 +
-+  checkInputs = [
-+    tox
++  propagatedBuildInputs = [
++    numpy
++    matplotlib
 +  ];
 +
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest test
++  '';
++
 +  meta = with lib; {
-+    description = "Disk and file backed persistent cache";
-+    homepage = https://www.grantjenks.com/docs/diskcache/;
-+    license = licenses.asl20;
++    description = "simple and sensible display of images";
++    homepage = https://github.com/freeman-lab/showit;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf4f5dd06435..57a96ce52f44 100644
+index 57a96ce52f44..34c2a94a45ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5613,6 +5613,8 @@ in {
+@@ -4463,6 +4463,8 @@ in {
  
-   node-semver = callPackage ../development/python-modules/node-semver { };
+   should-dsl = callPackage ../development/python-modules/should-dsl { };
  
-+  diskcache = callPackage ../development/python-modules/diskcache { };
++  showit = callPackage ../development/python-modules/showit { };
 +
-   distro = callPackage ../development/python-modules/distro { };
+   simplejson = callPackage ../development/python-modules/simplejson { };
  
-   bz2file =  callPackage ../development/python-modules/bz2file { };
+   simplekml = callPackage ../development/python-modules/simplekml { };
