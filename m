@@ -1,27 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
-Date: Sat, 13 Jul 2019 12:49:14 +0000
-Message-ID: <64703.rc303204277@nixpkgs.nixlore.dev>
-In-Reply-To: <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
-References: <64703@nixpkgs.nixlore.dev> <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spago: init at 0.8.5.0
+Date: Sat, 13 Jul 2019 12:51:45 +0000
+Message-ID: <64704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#discussion_r303204277
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64704
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/chronograf.nix b/nixos/modules/services/monitoring/chronograf.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +      type = types.str;
-> +      description = ''
-> +        The URL of the InfluxDB that Chronograf is going to connect to.
-> +      '';
-> +      example ="http://localhost:8086";
-> +    };
-> +
-> +    kapacitor = mkOption {
+Credit to [justinwoo/easy-purescript-nix][1].
 
-Possibly rename to `kapacitorUrl`?
+[1]: https://github.com/justinwoo/easy-purescript-nix
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64704
+base-commit: 31c38894c90429c9554eab1b416e59e3b6e054df
