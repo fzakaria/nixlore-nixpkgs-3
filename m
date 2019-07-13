@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.7.2 -> 60.8.0 [Critical security fix]
-Date: Sat, 13 Jul 2019 08:33:17 +0000
-Message-ID: <64690.c511102574@nixpkgs.nixlore.dev>
-In-Reply-To: <64690@nixpkgs.nixlore.dev>
-References: <64690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victor-mono: init at 1.2.1
+Date: Sat, 13 Jul 2019 08:38:17 +0000
+Message-ID: <64694.rc303197123@nixpkgs.nixlore.dev>
+In-Reply-To: <64694.patch.5e51a6073e4d@nixpkgs.nixlore.dev>
+References: <64694@nixpkgs.nixlore.dev> <64694.patch.5e51a6073e4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64690#issuecomment-511102574
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64694#discussion_r303197123
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, re-tested both on 19.03 and pushed as 63963b8f34c.
+> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, fetchFromGitHub }:
+> +
+> +let
+> +  _name = "victor-mono";
+
+I would personally prefer `pname` oven `_name` though if other font packages do this then it would be fine to leave it.
