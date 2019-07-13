@@ -1,13 +1,13 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Sat, 13 Jul 2019 16:12:56 +0000
-Message-ID: <64705.rc303210499@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2019 16:15:05 +0000
+Message-ID: <64705.rc303210556@nixpkgs.nixlore.dev>
 In-Reply-To: <64705.rc303210243@nixpkgs.nixlore.dev>
 References: <64705@nixpkgs.nixlore.dev> <64705.rc303210243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#discussion_r303210499
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#discussion_r303210556
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkInputs = [ mock ];
 
-It seemed to run the tests fine without them. I will look into it further.
+see
+
+>You can do so by overriding the checkPhase to run
+> https://github.com/ValvePython/vdf/blob/master/Makefile#L8
+
+Python packages don't run `make`.
