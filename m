@@ -1,15 +1,39 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.optuna: init at 0.13.0
-Date: Sat, 13 Jul 2019 01:06:51 +0000
-Message-ID: <64642.c511074344@nixpkgs.nixlore.dev>
-In-Reply-To: <64642@nixpkgs.nixlore.dev>
-References: <64642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 60.7.2 -> 60.8.0 [Critical security fix]
+Date: Sat, 13 Jul 2019 01:36:26 +0000
+Message-ID: <64690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64642#issuecomment-511074344
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64690
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't you just remove python 2.7 support for cmd2? https://github.com/NixOS/nixpkgs/pull/62998 so I don't think this is an issue
+###### Motivation for this change
+
+- Critical security fix
+- Other bug fix
+
+https://www.thunderbird.net/en-US/thunderbird/60.8.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2019-23/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64690
+base-commit: 2d7bce29d17747ed77eb0ef98f8aef63b3cd34d6
