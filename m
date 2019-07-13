@@ -1,70 +1,34 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python.pkgs.tensorflow: fix optimization flags
-Date: Sat, 13 Jul 2019 22:32:22 +0000
-Message-ID: <64716.patch.d30ec1a0efce@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python.pkgs.tensorflow: update dependencies hash
+Date: Sat, 13 Jul 2019 22:32:23 +0000
+Message-ID: <64716.patch.19cdfe87f912@nixpkgs.nixlore.dev>
 In-Reply-To: <64716@nixpkgs.nixlore.dev>
 References: <64716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716/commits/d30ec1a0efce74768979ce253bfe3922d85e3503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716/commits/19cdfe87f912a3491755dc65493542011325d311
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now need to be passed in the configure phase.
-
-abbradar: Don't change CUDA build hash.
 ---
- .../python-modules/tensorflow/default.nix       | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/tensorflow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index d2d8d50fda46..a645e6d7909e 100644
+index a645e6d7909e..43134fb746d8 100644
 --- a/pkgs/development/python-modules/tensorflow/default.nix
 +++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -219,7 +219,12 @@ let
-       sed -i '/tensorboard >=/d' tensorflow/tools/pip_package/setup.py
-     '';
- 
--    preConfigure = ''
-+    preConfigure = let
-+      opt_flags = []
-+        ++ lib.optionals sse42Support ["-msse4.2"]
-+        ++ lib.optionals avx2Support ["-mavx2"]
-+        ++ lib.optionals fmaSupport ["-mfma"];
-+    in ''
-       patchShebangs configure
- 
-       # dummy ldconfig
-@@ -229,6 +234,7 @@ let
-       export PATH="$PWD/dummy-ldconfig:$PATH"
- 
-       export PYTHON_LIB_PATH="$NIX_BUILD_TOP/site-packages"
-+      export CC_OPT_FLAGS="${lib.concatStringsSep " " opt_flags}"
-       mkdir -p "$PYTHON_LIB_PATH"
-     '';
- 
-@@ -247,9 +253,10 @@ let
-     bazelFlags = [
-       # temporary fixes to make the build work with bazel 0.27
-       "--incompatible_no_support_tools_in_action_inputs=false"
--    ] ++ lib.optional sse42Support "--copt=-msse4.2"
--      ++ lib.optional avx2Support "--copt=-mavx2"
--      ++ lib.optional fmaSupport "--copt=-mfma";
-+    ];
-+    bazelBuildFlags = [
-+      "--config=opt" # optimize using the flags set in the configure phase
-+    ];
- 
-     bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
- 
-@@ -260,7 +267,7 @@ let
+@@ -267,9 +267,9 @@ let
  
        # cudaSupport causes fetch of ncclArchive, resulting in different hashes
        sha256 = if cudaSupport then
--        "0gmwwcld8hm1nfxmx2w2gqxjxq5b5ln7vbxn0x63x9yy7avs3dkp"
-+        "07p6f3rbdw7y2ky5wrldjcvzdzhcynlmmydwb7cz12iphazhmipy"
+-        "07p6f3rbdw7y2ky5wrldjcvzdzhcynlmmydwb7cz12iphazhmipy"
++        "1rbzvir569ch33bpvm47byx954vr80rjnzrbgs4rg3bqww73hr3k"
        else
-         "1d67h0n461cyfimzlsj6bv9p95iv9jhglr0izdc6y0n6w09z8pw0";
+-        "1d67h0n461cyfimzlsj6bv9p95iv9jhglr0izdc6y0n6w09z8pw0";
++        "1wnhma450zh72raiq7ddd9lyq3a056cjqiy6i7y4sidiy09ncvcg";
      };
+ 
+     buildAttrs = {
