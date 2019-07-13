@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oppai-ng: init at 3.2.2
-Date: Fri, 12 Jul 2019 21:55:46 +0000
-Message-ID: <63497.merged.1562968546@nixpkgs.nixlore.dev>
-In-Reply-To: <63497@nixpkgs.nixlore.dev>
-References: <63497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Updated proj to 6.1.0
+Date: Sat, 13 Jul 2019 10:38:25 +0000
+Message-ID: <63134.c511111677@nixpkgs.nixlore.dev>
+In-Reply-To: <63134@nixpkgs.nixlore.dev>
+References: <63134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63497
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63134#issuecomment-511111677
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c84ac7523aaf22febd14bfd2b39a0755d46128b.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/64551
