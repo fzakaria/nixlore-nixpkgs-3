@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-upfetch: init at 0.1.0
-Date: Sat, 13 Jul 2019 10:39:21 +0000
-Message-ID: <56311.rc303200694@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2019 12:35:17 +0000
+Message-ID: <56311.rc303203968@nixpkgs.nixlore.dev>
 In-Reply-To: <56311.rc259637348@nixpkgs.nixlore.dev>
 References: <56311@nixpkgs.nixlore.dev> <56311.rc259637348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56311#discussion_r303200694
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56311#discussion_r303203968
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    lib=$out/lib/${pname}
 
-I think one reason might be that most of that code in `installPhase` could remain upstream. I get that it seems silly to you as you are upstream... but keeping code like that upstream wherever possible is the NixOS way.
-
-We're so close on this PR. It would be nice to see it to completion.
+@aanderse If you want me to add a Makefile, I will, but I will not be attempting this myself without being pointed to some Makefile that does something similar to what I need to do, because I have only limited experience with making Makefiles (small C projects).
