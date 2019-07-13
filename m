@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
-Date: Sat, 13 Jul 2019 12:47:44 +0000
-Message-ID: <64703.rc303204224@nixpkgs.nixlore.dev>
-In-Reply-To: <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
-References: <64703@nixpkgs.nixlore.dev> <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] pythonPackages.fipy: init at 3.3
+Date: Sat, 13 Jul 2019 12:48:17 +0000
+Message-ID: <64643.c511119622@nixpkgs.nixlore.dev>
+In-Reply-To: <64643@nixpkgs.nixlore.dev>
+References: <64643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#discussion_r303204224
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64643#issuecomment-511119622
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/chronograf.nix b/nixos/modules/services/monitoring/chronograf.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +      default = "/var/db/chronograf";
-> +      type = types.str;
-> +      description = ''
-> +        Data directory for chronograf data files.
-> +      '';
-> +    };
-> +
-> +    influxdb = mkOption {
-
-Possibly rename to `influxdbUrl`?
+@jonringer happy to do that. Still waiting on nist fipy developers to state what packages they would find most useful in the image. The `setup.py` is a bit deceiving.
