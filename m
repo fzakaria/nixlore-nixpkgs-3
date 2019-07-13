@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "brixen" <brixen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
-Date: Fri, 12 Jul 2019 23:36:08 +0000
-Message-ID: <64550.rc303177682@nixpkgs.nixlore.dev>
-In-Reply-To: <64550.rc302162625@nixpkgs.nixlore.dev>
-References: <64550@nixpkgs.nixlore.dev> <64550.rc302162625@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Sat, 13 Jul 2019 04:22:41 +0000
+Message-ID: <64457.c511087005@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#discussion_r303177682
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-511087005
+X-GitHub-Login: brixen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-> @@ -4,11 +4,24 @@
-> [...]
->  let
-> -  rubyEnv = bundlerEnv {
-> +  rubyEnv = bundlerEnv rec {
->      name = "gitlab-env-${version}";
->      inherit ruby;
->      gemdir = ./rubyEnv- + "${if gitlabEnterprise then "ee" else "ce"}";
-> +    gemset =
-> +      let x = import "${gemdir}/gemset.nix";
-
-Oh nevermind I thought we are computing something from a "real" derivation. IMO this is just working around a nix inconsistency.
+@zacts @manveru thank you both for getting this started and mostly working. I'll use [this Vagrant box](https://app.vagrantup.com/griff/boxes/nixos-stable-x86_64) to try to get a completely working build on Linux first, and then I'll take a look at macOS.
