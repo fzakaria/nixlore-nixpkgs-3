@@ -1,36 +1,90 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.scikit-tda: init at 0.0.4
-Date: Sat, 13 Jul 2019 00:39:52 +0000
-Message-ID: <64689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.kmapper: init at 1.2.0
+Date: Sat, 13 Jul 2019 00:39:53 +0000
+Message-ID: <64689.patch.f0ca4b170ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <64689@nixpkgs.nixlore.dev>
+References: <64689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64689/commits/f0ca4b170ed32b553b3435a6c0bd90b1de8d4a19
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Went to scipy and saw an awesome package for Topological Data Analysis and wanted to add it to nixpkgs. Thanks @sauln for the great talk!
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/kmapper/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kmapper/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64689
-base-commit: f48c9d428a5202144a7743d7092a9e4691cf20e9
+diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
+new file mode 100644
+index 000000000000..3904473f1a3e
+--- /dev/null
++++ b/pkgs/development/python-modules/kmapper/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, scikitlearn
++, numpy
++, scipy
++, jinja2
++, pytest
++, networkx
++, matplotlib
++, python-igraph
++, plotly
++, ipywidgets
++}:
++
++buildPythonPackage rec {
++  pname = "kmapper";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0879294680c5d01a928847b818a3c4e07eded3f602f96e510858e68e74fa3783";
++  };
++
++  propagatedBuildInputs = [
++    scikitlearn
++    numpy
++    scipy
++    jinja2
++  ];
++
++  checkInputs = [
++    pytest
++    networkx
++    matplotlib
++    python-igraph
++    plotly
++    ipywidgets
++  ];
++
++  checkPhase = ''
++    pytest test --ignore test/test_drawing.py
++  '';
++
++  meta = with lib; {
++    description = "Python implementation of Mapper algorithm for Topological Data Analysis";
++    homepage = http://kepler-mapper.scikit-tda.org;
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a9e096bc11d5..a18e6c66ca7d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3827,6 +3827,8 @@ in {
+ 
+   pika-pool = callPackage ../development/python-modules/pika-pool { };
+ 
++  kmapper = callPackage ../development/python-modules/kmapper { };
++
+   kmsxx = (callPackage ../development/libraries/kmsxx {
+     inherit (pkgs.kmsxx) stdenv;
+     inherit (pkgs) pkgconfig;
