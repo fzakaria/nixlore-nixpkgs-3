@@ -1,27 +1,27 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdlib: init at 1.4.0
-Date: Sat, 13 Jul 2019 08:47:08 +0000
-Message-ID: <64685.rc303197374@nixpkgs.nixlore.dev>
-In-Reply-To: <64685.patch.3f533508d810@nixpkgs.nixlore.dev>
-References: <64685@nixpkgs.nixlore.dev> <64685.patch.3f533508d810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victor-mono: init at 1.2.1
+Date: Sat, 13 Jul 2019 08:47:52 +0000
+Message-ID: <64694.rc303197392@nixpkgs.nixlore.dev>
+In-Reply-To: <64694.rc303197170@nixpkgs.nixlore.dev>
+References: <64694@nixpkgs.nixlore.dev> <64694.rc303197170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64685#discussion_r303197374
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64694#discussion_r303197392
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    owner = "tdlib";
-> +    repo = "td";
-> +    rev = "21dee3b1d923f3fdacc711b46ad102b1d0d1439b";
-> +    sha256 = "1ijyn14rjb87rqm39hg7md8ab33yiy8cgzw3p0m37scn58gabpp7";
-> +  };
-> +
-> +  buildInputs = [ pkgs.gperf pkgs.openssl pkgs.readline pkgs.zlib ];
-> +  nativeBuildInputs = [pkgs.cmake];
+> +  _name = "victor-mono";
+> +  version = "1.2.1";
+> +in fetchFromGitHub {
+> +  name = "${_name}-${version}";
+> +  owner = "rubjo";
+> +  repo = "victor-mono";
+> +  rev = "v${version}";
+> +  postFetch = ''
 
-Keep spacing consistent
+Looks nicer!
