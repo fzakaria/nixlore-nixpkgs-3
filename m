@@ -1,267 +1,528 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] libtensorflow: add binary build and add automatic generation
-Date: Sat, 13 Jul 2019 22:32:19 +0000
-Message-ID: <64716.patch.0a1bf4734fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] tensorflow: cleanup and merge with libtensorflow
+Date: Sat, 13 Jul 2019 22:32:20 +0000
+Message-ID: <64716.patch.019c13616b51@nixpkgs.nixlore.dev>
 In-Reply-To: <64716@nixpkgs.nixlore.dev>
 References: <64716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716/commits/0a1bf4734fb93ebc7d2240a9d98babdacfcf6100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716/commits/019c13616b512d0f8b3bd3e5e17356401a8e4457
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libtensorflow/default.nix       | 88 -------------------
- .../libraries/science/math/tensorflow/bin.nix | 72 +++++++++++++++
- .../science/math/tensorflow/binary-hashes.nix | 15 ++++
- .../science/math/tensorflow/prefetcher.sh     | 24 +++++
- pkgs/top-level/all-packages.nix               |  4 +-
- 5 files changed, 113 insertions(+), 90 deletions(-)
- delete mode 100644 pkgs/development/libraries/libtensorflow/default.nix
- create mode 100644 pkgs/development/libraries/science/math/tensorflow/bin.nix
- create mode 100644 pkgs/development/libraries/science/math/tensorflow/binary-hashes.nix
- create mode 100755 pkgs/development/libraries/science/math/tensorflow/prefetcher.sh
+This merges work done by yorickvP and timokau in #63208 and #63616 respectively.
+Now the derivation builds both libtensorflow and the Python package and puts them into
+different outputs.
 
-diff --git a/pkgs/development/libraries/libtensorflow/default.nix b/pkgs/development/libraries/libtensorflow/default.nix
-deleted file mode 100644
-index e4f6a868e9fd..000000000000
---- a/pkgs/development/libraries/libtensorflow/default.nix
-+++ /dev/null
-@@ -1,88 +0,0 @@
--{ stdenv
--, fetchurl, python3, which
--, patchelf, fetchFromGitHub, buildBazelPackage
--, cudatoolkit, cudnn, nccl, nvidia_x11, symlinkJoin
--, binutils, gcc, binutils-unwrapped, gcc-unwrapped
--, glibcLocales
--, features ? ["sse4.2" "avx" "avx2" "fma"]
--, arch ? "x86-64"
--, cudaSupport ? false
--, computeCapabilities ? [] # example: [ "7.5" ], see https://developer.nvidia.com/cuda-gpus
--}:
--let
--  inherit (stdenv) lib;
--  cudatoolkit_joined = symlinkJoin {
--    name = "unsplit_cudatoolkit";
--    paths = [ cudatoolkit.out
--              cudatoolkit.lib ];};
--  gcc_joined = symlinkJoin {
--    name = "gcc-joined";
--    paths = [ binutils gcc binutils-unwrapped gcc-unwrapped ];
--  };
--in
--buildBazelPackage rec {
--  pname = "tensorflow";
--  version = "1.14.0";
--  name = "${pname}-${version}";
--  bazelFlags = [ "--incompatible_no_support_tools_in_action_inputs=false" ];
--  bazelTarget = "//tensorflow/tools/lib_package:libtensorflow";
--  fetchAttrs = {
--    sha256 = if cudaSupport then
--      "127xxwy3a2h1qsv2sqfhrh65g69hlb1q003vyyg7yjfqgfah9p2z"
--      else "1di1pnknr1hxdpn75lxf9c6dvb5kgllmgb9r9rgh5c2g9iil17zy";
--  };
--  CC_OPT_FLAGS = "-march=${arch} " + stdenv.lib.concatMapStringsSep " " (f: "-m"+f) features;
--  NIX_CFLAGS_COMPILE = CC_OPT_FLAGS;
--  TF_NEED_CUDA = if cudaSupport then "1" else "0";
--  TF_IGNORE_MAX_BAZEL_VERSION = "1";
--  TF_CUDA_COMPUTE_CAPABILITIES = stdenv.lib.concatStringsSep "," computeCapabilities;
--  nativeBuildInputs = [ glibcLocales python3 which ]
--    ++ (lib.optionals cudaSupport [
--    cudatoolkit_joined cudnn nvidia_x11
--  ]);
--  TF_CUDA_PATHS = lib.optionalString cudaSupport "${cudatoolkit_joined},${cudnn}";
--  src = fetchFromGitHub {
--    repo = "tensorflow";
--    owner = "tensorflow";
--    rev = "v${version}";
--    sha256 = "06jvwlsm14b8rqwd8q8796r0vmn0wk64s4ps2zg0sapkmp9vvcmi";
--  };
--  prePatch = ''
--    # doesn't work:
--    sed -i '/saved_model_portable_proto/d' tensorflow/cc/saved_model/BUILD
--    # calls ldconfig -p:
--    sed -i 's/+ _get_ld_config_paths()//' third_party/gpus/find_cuda_config.py
--    patchShebangs ./configure
--    patchShebangs tensorflow/tools/lib_package/concat_licenses.sh
--    patchShebangs third_party/gpus/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl
--  '';
--  GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${gcc_joined}/bin";
--  configurePhase = ''
--    runHook preConfigure
--    ./configure
--    runHook postConfigure
--  '';
--  buildAttrs = {
--    installPhase = ''
--      mkdir -p $out
--      tar -xf bazel-bin/tensorflow/tools/lib_package/libtensorflow.tar.gz -C $out
--      # Write pkgconfig file.
--      mkdir $out/lib/pkgconfig
--      cat > $out/lib/pkgconfig/tensorflow.pc << EOF
--      Name: TensorFlow
--      Version: ${version}
--      Description: Library for computation using data flow graphs for scalable machine learning
--      Requires:
--      Libs: -L$out/lib -ltensorflow
--      Cflags: -I$out/include/tensorflow
--      EOF
--    '';
--  };
--  meta = with lib; {
--    description = "C API for TensorFlow";
--    homepage = https://www.tensorflow.org/versions/master/install/install_c;
--    license = licenses.asl20;
--    platforms = with platforms; linux ++ darwin;
--    maintainers = with maintainers; [ basvandijk yorickvp ];
--  };
--}
-diff --git a/pkgs/development/libraries/science/math/tensorflow/bin.nix b/pkgs/development/libraries/science/math/tensorflow/bin.nix
-new file mode 100644
-index 000000000000..3db7a6f1d1e2
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/tensorflow/bin.nix
-@@ -0,0 +1,72 @@
-+{ stdenv
-+, fetchurl
-+, patchelf
-+, cudaSupport ? false, symlinkJoin, cudatoolkit, cudnn, nvidia_x11
-+}:
+Quite a bit of improvements were done on the top, including:
+
+* Use official tag revision as source, not a branch;
+* Use all system libraries possible (before only one was actually used);
+* Move various environment variables to the derivation itself from hooks;
+* Use source Python build instead of wheel build to ensure fixup hooks do their important jobs on libraries;
+* And more that I forgot!
+---
+ .../python-modules/tensorflow/default.nix     | 269 +++++++++---------
+ .../tensorflow/system-jsoncpp.patch           |  21 ++
+ pkgs/top-level/all-packages.nix               |  15 +-
+ pkgs/top-level/python-packages.nix            |   8 +-
+ 4 files changed, 170 insertions(+), 143 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tensorflow/system-jsoncpp.patch
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 98e651a5d95c..d2d8d50fda46 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -1,41 +1,15 @@
+-{ stdenv, buildBazelPackage, lib, fetchFromGitHub, fetchpatch, symlinkJoin
+-, git
+-, buildPythonPackage, isPy3k, pythonOlder, pythonAtLeast
+-, which, binutils, glibcLocales
+-, python, jemalloc, openmpi
++{ stdenv, pkgs, buildBazelPackage, lib, fetchFromGitHub, fetchpatch, symlinkJoin
++# Python deps
++, buildPythonPackage, isPy3k, pythonOlder, pythonAtLeast, python
++# Python libraries
+ , numpy, tensorflow-tensorboard, backports_weakref, mock, enum34, absl-py
+-, future
+-, keras-preprocessing
+-, keras-applications
+-, astor
+-, gast
+-, google-pasta
+-, termcolor
+-, cython
+-, flatbuffers
+-, giflib
+-, libjpeg
+-, grpc
+-, grpcio
+-, hwloc
+-, icu
+-, jsoncpp
+-, lmdb
+-, nasm
+-, sqlite
+-, pcre
+-, libpng
+-, six
+-, snappy
+-, swig
+-, wrapt
+-, zlib
+-, protobuf
+-, protobuf_cc
+-, curl
+-, tensorflow-estimator
+-, setuptools
+-, wheel
++, future, setuptools, wheel, keras-preprocessing, keras-applications, google-pasta
++, termcolor, grpcio, six, wrapt, protobuf, tensorflow-estimator
++# Common deps
++, git, swig, which, binutils, glibcLocales, cython
++# Common libraries
++, jemalloc, openmpi, astor, gast, grpc, sqlite, openssl, jsoncpp, re2
++, curl, snappy, flatbuffers, icu, double-conversion, libpng, libjpeg, giflib
+ , cudaSupport ? false, nvidia_x11 ? null, cudatoolkit ? null, cudnn ? null, nccl ? null
+ # XLA without CUDA is broken
+ , xlaSupport ? cudaSupport
+@@ -57,48 +31,51 @@ let
+   withTensorboard = pythonOlder "3.6";
+ 
+   cudatoolkit_joined = symlinkJoin {
+-    name = "${cudatoolkit.name}-unsplit";
++    name = "${cudatoolkit.name}-merged";
+     paths = [ cudatoolkit.out cudatoolkit.lib ];
+   };
+ 
+-  bazel_cuda_toolkit = symlinkJoin {
+-    name = "bazel-gcc-toolkit";
++  cudatoolkit_cc_joined = symlinkJoin {
++    name = "${cudatoolkit.cc.name}-merged";
+     paths = [
+       cudatoolkit.cc
+-      cudatoolkit.out
+-      cudatoolkit.lib
+       binutils.bintools # for ar, dwp, nm, objcopy, objdump, strip
+     ];
+   };
+ 
++  # Needed for _some_ system libraries, grep INCLUDEDIR.
++  includes_joined = symlinkJoin {
++    name = "tensorflow-deps-merged";
++    paths = [
++      pkgs.protobuf
++      jsoncpp
++    ];
++  };
 +
-+with stdenv.lib;
-+let
-+  unavailable = throw "libtensorflow is not available for this platform!";
+   tfFeature = x: if x then "1" else "0";
+ 
+-  version = "1.14";
+-  variant = if cudaSupport then "_gpu" else "";
++  version = "1.14.0";
++  variant = if cudaSupport then "-gpu" else "";
+   pname = "tensorflow${variant}";
+ 
+-  bazel-wheel = buildBazelPackage rec {
+-    # indicate which configuration of the wheel is being built
+-    name = let
+-      python_tag = with lib.versions; "cp${major python.version}${minor python.version}"; # cp37
+-      arch_platform = lib.splitString "-" stdenv.hostPlatform.system;
+-      platform = lib.last arch_platform; # "linux"
+-      arch = lib.head arch_platform; # "x86_64"
+-    in
+-      # https://www.python.org/dev/peps/pep-0427/#file-name-convention
+-      # tensorflow_gpu-1.14.0-cp27-none-linux_x86_64.whl
+-      "${pname}-${version}-${python_tag}-none-${platform}_${arch}.whl";
++  # TODO: remove after there's support for setupPyDistFlags
++  setuppy = ../../../development/interpreters/python/run_setup.py;
 +
-+  tfType = if cudaSupport then "gpu" else "cpu";
++  bazel-build = buildBazelPackage rec {
++    name = "${pname}-${version}";
+ 
+     src = fetchFromGitHub {
+       owner = "tensorflow";
+       repo = "tensorflow";
+-      rev = "r${version}";
+-      sha256 = "071rndqh3xy4y5idlykqv656lggp25vy4qx1divz4id3im1zlr13";
++      rev = "v${version}";
++      sha256 = "06jvwlsm14b8rqwd8q8796r0vmn0wk64s4ps2zg0sapkmp9vvcmi";
+     };
+ 
+     patches = [
+       # Work around https://github.com/tensorflow/tensorflow/issues/24752
+       ./no-saved-proto.patch
++      # Fixes for NixOS jsoncpp
++      ./system-jsoncpp.patch
+ 
+       # https://github.com/tensorflow/tensorflow/pull/29673
+       (fetchpatch {
+@@ -118,7 +95,9 @@ let
+     # On update, it can be useful to steal the changes from gentoo
+     # https://gitweb.gentoo.org/repo/gentoo.git/tree/sci-libs/tensorflow
+ 
+-    nativeBuildInputs = [ swig which ];
++    nativeBuildInputs = [
++      swig which cython
++    ];
+ 
+     buildInputs = [
+       python
+@@ -130,9 +109,30 @@ let
+       # python deps needed during wheel build time
+       numpy
+       keras-preprocessing
++      protobuf
++      wrapt
++      gast
++      astor
++      absl-py
++      termcolor
++      keras-applications
+ 
+       # libs taken from system through the TF_SYS_LIBS mechanism
+-      absl-py
++      grpc
++      sqlite
++      openssl
++      jsoncpp
++      pkgs.protobuf
++      curl
++      snappy
++      flatbuffers
++      icu
++      double-conversion
++      libpng
++      libjpeg
++      giflib
++      re2
++      pkgs.lmdb
+ 
+       # for building the wheel
+       setuptools
+@@ -146,22 +146,26 @@ let
+       nvidia_x11
+     ];
+ 
 +
-+  system = 
-+    if      stdenv.isLinux  then "linux"
-+    else if stdenv.isDarwin then "darwin"
-+    else unavailable;
++    # arbitrarily set to the current latest bazel version, overly careful
++    TF_IGNORE_MAX_BAZEL_VERSION = true;
 +
-+  platform =
-+    if stdenv.isx86_64 then "x86_64"
-+    else unavailable;
+     # Take as many libraries from the system as possible. Keep in sync with
+     # list of valid syslibs in
+-    # https://github.com/perfinion/tensorflow/blob/master/third_party/systemlibs/syslibs_configure.bzl
+-    SYSLIBS= [
++    # https://github.com/tensorflow/tensorflow/blob/master/third_party/systemlibs/syslibs_configure.bzl
++    TF_SYSTEM_LIBS = lib.concatStringsSep "," [
+       "absl_py"
+       "astor_archive"
+       "boringssl"
+-      "com_github_googleapis_googleapis"
+-      "com_github_googlecloudplatform_google_cloud_cpp"
++      # Not packaged in nixpkgs
++      # "com_github_googleapis_googleapis"
++      # "com_github_googlecloudplatform_google_cloud_cpp"
+       "com_google_protobuf"
+       "com_google_protobuf_cc"
+       "com_googlesource_code_re2"
+       "curl"
+       "cython"
+       "double_conversion"
+-      "enum34_archive"
+       "flatbuffers"
+       "gast_archive"
+       "gif_archive"
+@@ -174,7 +178,7 @@ let
+       "lmdb"
+       "nasm"
+       # "nsync" # not packaged in nixpkgs
+-      "sqlite"
++      "org_sqlite"
+       "pasta"
+       "pcre"
+       "png_archive"
+@@ -187,6 +191,34 @@ let
+       "zlib_archive"
+     ];
+ 
++    INCLUDEDIR = "${includes_joined}/include";
 +
-+  rpath = makeLibraryPath ([stdenv.cc.libc stdenv.cc.cc.lib] ++
-+            optionals cudaSupport [ cudatoolkit.out cudatoolkit.lib cudnn nvidia_x11 ]);
++    PYTHON_BIN_PATH = python.interpreter;
++ 
++    TF_NEED_GCP = true;
++    TF_NEED_HDFS = true;
++    TF_ENABLE_XLA = tfFeature xlaSupport;
 +
-+  packages = import ./binary-hashes.nix;
-+  packageName = "${tfType}-${system}-${platform}";
-+  url = packages.${packageName} or unavailable;
++    CC_OPT_FLAGS = " ";
 +
-+  patchLibs =
-+    if stdenv.isDarwin
-+    then ''
-+      install_name_tool -id $out/lib/libtensorflow.dylib $out/lib/libtensorflow.dylib
-+      install_name_tool -id $out/lib/libtensorflow_framework.dylib $out/lib/libtensorflow_framework.dylib
-+    ''
-+    else ''
-+      patchelf --set-rpath "${rpath}:$out/lib" $out/lib/libtensorflow.so
-+      patchelf --set-rpath "${rpath}" $out/lib/libtensorflow_framework.so
++    # https://github.com/tensorflow/tensorflow/issues/14454
++    TF_NEED_MPI = tfFeature cudaSupport;
++
++    TF_NEED_CUDA = tfFeature cudaSupport;
++    TF_CUDA_PATHS = lib.optionalString cudaSupport "${cudatoolkit_joined},${cudnn},${nccl}";
++    GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin";
++    TF_CUDA_COMPUTE_CAPABILITIES = lib.concatStringsSep "," cudaCapabilities;
++
++    postPatch = ''
++      # https://github.com/tensorflow/tensorflow/issues/20919
++      sed -i '/androidndk/d' tensorflow/lite/kernels/internal/BUILD
++
++      # Tensorboard pulls in a bunch of dependencies, some of which may
++      # include security vulnerabilities. So we make it optional.
++      # https://github.com/tensorflow/tensorflow/issues/20280#issuecomment-400230560
++      sed -i '/tensorboard >=/d' tensorflow/tools/pip_package/setup.py
 +    '';
 +
-+in stdenv.mkDerivation rec {
-+  pname = "libtensorflow";
-+  inherit (packages) version;
+     preConfigure = ''
+       patchShebangs configure
+ 
+@@ -196,52 +228,21 @@ let
+       chmod +x dummy-ldconfig/ldconfig
+       export PATH="$PWD/dummy-ldconfig:$PATH"
+ 
+-      # arbitrarily set to the current latest bazel version, overly careful
+-      export TF_IGNORE_MAX_BAZEL_VERSION=1
+-
+-      # don't rebuild the world
+-      export TF_SYSTEM_LIBS=${lib.concatStringsSep " " SYSLIBS}
+-
+-      export PYTHON_BIN_PATH="${python.interpreter}"
+       export PYTHON_LIB_PATH="$NIX_BUILD_TOP/site-packages"
+-      export TF_NEED_GCP=1
+-      export TF_NEED_HDFS=1
+-      export TF_ENABLE_XLA=${tfFeature xlaSupport}
+-      export CC_OPT_FLAGS=" "
+-      # https://github.com/tensorflow/tensorflow/issues/14454
+-      export TF_NEED_MPI=${tfFeature cudaSupport}
+-      export TF_NEED_CUDA=${tfFeature cudaSupport}
+-      ${lib.optionalString cudaSupport ''
+-        export TF_CUDA_PATHS="${cudatoolkit_joined},${cudnn},${nccl}"
+-        export TF_CUDA_VERSION=${cudatoolkit.majorVersion}
+-        export TF_CUDNN_VERSION=${cudnn.majorVersion}
+-        export GCC_HOST_COMPILER_PATH=${bazel_cuda_toolkit}/bin/gcc
+-        export GCC_HOST_COMPILER_PREFIX="${bazel_cuda_toolkit}/bin"
+-        export TF_CUDA_COMPUTE_CAPABILITIES=${lib.concatStringsSep "," cudaCapabilities}
+-      ''}
+-
+-      # https://github.com/tensorflow/tensorflow/issues/20919
+-      sed -i '/androidndk/d' tensorflow/lite/kernels/internal/BUILD
+-
+       mkdir -p "$PYTHON_LIB_PATH"
+     '';
+ 
+-    # ar, cpp, gcov, strip, gcc, compat-ld, ld, objdump, dwp, nm, objcopy
+     configurePhase = ''
+       runHook preConfigure
+-      # no flags (options provided by previously set environment variables)
+-      export AR="${binutils.bintools}/bin/ar"
+-      export BAZEL_TOOLS_OVERRIDE="ar=${binutils.bintools}/bin/ar"
+-      # crosstool used with cuda
+       ./configure
+-
+       runHook postConfigure
+     '';
+ 
+-    # FIXME
+-    NIX_LDFLAGS = lib.optionals cudaSupport [ "-lcublas" "-lcudnn" "-lcuda" "-lcudart" ];
++    # FIXME: Tensorflow uses dlopen() for CUDA libraries.
++    # No idea why gpr isn't linked properly; perhaps Tensorflow expects a static library?
++    NIX_LDFLAGS = [ "-lgpr" ] ++ lib.optionals cudaSupport [ "-lcudart" "-lcublas" "-lcufft" "-lcurand" "-lcusolver" "-lcusparse" "-lcudnn" ];
+ 
+-    hardeningDisable = [ "all" ];
++    hardeningDisable = [ "format" ];
+ 
+     bazelFlags = [
+       # temporary fixes to make the build work with bazel 0.27
+@@ -250,7 +251,7 @@ let
+       ++ lib.optional avx2Support "--copt=-mavx2"
+       ++ lib.optional fmaSupport "--copt=-mfma";
+ 
+-    bazelTarget = "//tensorflow/tools/pip_package:build_pip_package";
++    bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
+ 
+     fetchAttrs = {
+       preInstall = ''
+@@ -259,46 +260,36 @@ let
+ 
+       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
+       sha256 = if cudaSupport then
+-        "0q1pmw7fzn6l554ap576r48m0zgwb7n1ljhyy1p36708z94scdh4"
++        "0gmwwcld8hm1nfxmx2w2gqxjxq5b5ln7vbxn0x63x9yy7avs3dkp"
+       else
+-        "14n26h2r4w7wd5sddy4w0s51s2qcwf276n3hvv2505iysa8wqlc3";
++        "1d67h0n461cyfimzlsj6bv9p95iv9jhglr0izdc6y0n6w09z8pw0";
+     };
+ 
+     buildAttrs = {
++      outputs = [ "out" "python" ];
 +
-+  src = fetchurl url;
+       preBuild = ''
+         patchShebangs .
+-
+-        # beautiful bash to iterate over files containing a string
+-        # https://github.com/bazelbuild/bazel/issues/5915#issuecomment-505100422
+-        # .. to make sure the output directory is covered
+-        grep -lrZ '/usr/bin/ar\b' .. | while IFS="" read -r -d "" file; do
+-            # patch /usr/bin/ar to the proper location
+-            echo "File is $file"
+-            sed -i \
+-              -e 's,/usr/bin/ar\b,${binutils.bintools}/bin/ar,g' \
+-              "$file"
+-        done
+-
+-
+-        # Tensorboard pulls in a bunch of dependencies, some of which may
+-        # include security vulnerabilities. So we make it optional.
+-        # https://github.com/tensorflow/tensorflow/issues/20280#issuecomment-400230560
+-        sed -i '/tensorboard >=/d' tensorflow/tools/pip_package/setup.py
+       '';
+ 
+-      # Could alternatively use --src instead of --dst to output the sources
+-      # instead of a whee. Generating a wheel makes it easier to unify handling
+-      # of source and binary build though.
+       installPhase = ''
+-        # work around timestamp issues
+-        # https://github.com/NixOS/nixpkgs/issues/270#issuecomment-467583872
+-        export SOURCE_DATE_EPOCH=315532800
+-
+-        # bulid the wheel, then move it to $out (building directly to $out
+-        # would actually put it into a *directory* called $out, but we want the
+-        # file itself in $out)
+-        bazel-bin/tensorflow/tools/pip_package/build_pip_package --dst $PWD/dist
+-        mv dist/*.whl "$out"
++        mkdir -p "$out"
++        tar -xf bazel-bin/tensorflow/tools/lib_package/libtensorflow.tar.gz -C "$out"
++        # Write pkgconfig file.
++        mkdir "$out/lib/pkgconfig"
++        cat > "$out/lib/pkgconfig/tensorflow.pc" << EOF
++        Name: TensorFlow
++        Version: ${version}
++        Description: Library for computation using data flow graphs for scalable machine learning
++        Requires:
++        Libs: -L$out/lib -ltensorflow
++        Cflags: -I$out/include/tensorflow
++        EOF
 +
-+  # Patch library to use our libc, libstdc++ and others
-+  buildCommand = ''
-+    mkdir -pv $out
-+    tar -C $out -xzf $src
-+    chmod -R +w $out
-+    ${patchLibs}
-+
-+    # Write pkgconfig file.
-+    mkdir $out/lib/pkgconfig
-+    cat > $out/lib/pkgconfig/tensorflow.pc << EOF
-+    Name: TensorFlow
-+    Version: ${version}
-+    Description: Library for computation using data flow graphs for scalable machine learning
-+    Requires:
-+    Libs: -L$out/lib -ltensorflow
-+    Cflags: -I$out/include/tensorflow
-+    EOF
++        # build the source code, then copy it to $python (build_pip_package
++        # actually builds a symlink farm so we must dereference them).
++        bazel-bin/tensorflow/tools/pip_package/build_pip_package --src "$PWD/dist"
++        cp -Lr "$PWD/dist" "$python"
+       '';
+     };
+   };
+@@ -306,9 +297,7 @@ let
+ in buildPythonPackage rec {
+   inherit version pname;
+ 
+-  src = bazel-wheel;
+-
+-  format = "wheel";
++  src = bazel-build.python;
+ 
+   # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
+   # and the propagated input tensorflow-tensorboard, which causes environment collisions.
+@@ -318,6 +307,14 @@ in buildPythonPackage rec {
+     rm $out/bin/tensorboard
+   '';
+ 
++  # TODO: remove after there's support for setupPyDistFlags
++  buildPhase = ''
++    runHook preBuild
++    cp ${setuppy} nix_run_setup
++    ${python.interpreter} nix_run_setup --project_name ${pname} bdist_wheel
++    runHook postBuild
 +  '';
 +
-+  meta = {
-+    description = "C API for TensorFlow";
-+    homepage = https://www.tensorflow.org/install/lang_c;
-+    license = licenses.asl20;
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    maintainers = with maintainers; [ basvandijk ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/science/math/tensorflow/binary-hashes.nix b/pkgs/development/libraries/science/math/tensorflow/binary-hashes.nix
+   # tensorflow/tools/pip_package/setup.py
+   propagatedBuildInputs = [
+     absl-py
+@@ -349,6 +346,8 @@ in buildPythonPackage rec {
+     ${python.interpreter} -c "import tensorflow"
+   '';
+ 
++  passthru.libtensorflow = bazel-build.out;
++
+   meta = with stdenv.lib; {
+     description = "Computation using data flow graphs for scalable machine learning";
+     homepage = http://tensorflow.org;
+diff --git a/pkgs/development/python-modules/tensorflow/system-jsoncpp.patch b/pkgs/development/python-modules/tensorflow/system-jsoncpp.patch
 new file mode 100644
-index 000000000000..892dfa2a6097
+index 000000000000..ecb2d04d7eef
 --- /dev/null
-+++ b/pkgs/development/libraries/science/math/tensorflow/binary-hashes.nix
-@@ -0,0 +1,15 @@
-+{
-+version = "1.14.0";
-+"cpu-linux-x86_64" = {
-+  url = "https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-cpu-linux-x86_64-1.14.0.tar.gz";
-+  sha256 = "04bi3ijq4sbb8c5vk964zlv0j9mrjnzzxd9q9knq3h273nc1a36k";
-+};
-+"gpu-linux-x86_64" = {
-+  url = "https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-gpu-linux-x86_64-1.14.0.tar.gz";
-+  sha256 = "1ffnpyj9jjgwxpjfiyjvq4dm3n6nwiksim5jld9zw7fdswh215x6";
-+};
-+"cpu-darwin-x86_64" = {
-+  url = "https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-cpu-darwin-x86_64-1.14.0.tar.gz";
-+  sha256 = "0zsd5ils1a17j6jzh0c7q1z56fw46gkzybbnms7h2rgg8al0rh92";
-+};
-+}
-diff --git a/pkgs/development/libraries/science/math/tensorflow/prefetcher.sh b/pkgs/development/libraries/science/math/tensorflow/prefetcher.sh
-new file mode 100755
-index 000000000000..515f25df4c1f
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/tensorflow/prefetcher.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env bash
-+
-+version=1.14.0
-+hashfile=binary-hashes.nix
-+rm -f $hashfile
-+echo "{" >> $hashfile
-+echo "version = \"$version\";" >> $hashfile
-+for sys in "linux" "darwin"; do
-+    for tfpref in "cpu" "gpu"; do
-+        for platform in "x86_64"; do
-+            if [ $sys = "darwin" ] && [ $tfpref = "gpu" ]; then
-+               continue
-+            fi
-+            url=https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-$tfpref-$sys-$platform-$version.tar.gz
-+            hash=$(nix-prefetch-url $url)
-+            echo "\"${tfpref}-${sys}-${platform}\" = {" >> $hashfile
-+            echo "  url = \"$url\";" >> $hashfile
-+            echo "  sha256 = \"$hash\";" >> $hashfile
-+            echo "};" >> $hashfile
-+        done
-+    done
-+done
-+echo "}" >> $hashfile
-+
++++ b/pkgs/development/python-modules/tensorflow/system-jsoncpp.patch
+@@ -0,0 +1,21 @@
++diff --git a/third_party/systemlibs/jsoncpp.BUILD b/third_party/systemlibs/jsoncpp.BUILD
++index 526fd0c418..646f3fdcea 100644
++--- a/third_party/systemlibs/jsoncpp.BUILD
+++++ b/third_party/systemlibs/jsoncpp.BUILD
++@@ -7,6 +7,7 @@ filegroup(
++ 
++ HEADERS = [
++     "include/json/autolink.h",
+++    "include/json/allocator.h",
++     "include/json/config.h",
++     "include/json/features.h",
++     "include/json/forwards.h",
++@@ -23,7 +24,7 @@ genrule(
++     cmd = """
++       for i in $(OUTS); do
++         i=$${i##*/}
++-        ln -sf $(INCLUDEDIR)/jsoncpp/json/$$i $(@D)/include/json/$$i
+++        ln -sf $(INCLUDEDIR)/json/$$i $(@D)/include/json/$$i
++       done
++     """,
++ )
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9342085d345..a16369a1e072 100644
+index a16369a1e072..55aa3e59f0a3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1093,11 +1093,11 @@ in
+@@ -1093,12 +1093,15 @@ in
  
    tensor = libsForQt5.callPackage ../applications/networking/instant-messengers/tensor { };
  
--  libtensorflow = callPackage ../development/libraries/libtensorflow {
-+  libtensorflow = callPackage ../development/libraries/science/math/tensorflow/bin.nix {
-+    cudaSupport = pkgs.config.cudaSupport or false;
-     inherit (linuxPackages) nvidia_x11;
-     cudatoolkit = cudatoolkit_10_0;
-     cudnn = cudnn_cudatoolkit_10_0;
--    nccl = nccl_cudatoolkit_10;
-   };
+-  libtensorflow = callPackage ../development/libraries/science/math/tensorflow/bin.nix {
+-    cudaSupport = pkgs.config.cudaSupport or false;
+-    inherit (linuxPackages) nvidia_x11;
+-    cudatoolkit = cudatoolkit_10_0;
+-    cudnn = cudnn_cudatoolkit_10_0;
+-  };
++  libtensorflow =
++    if python.pkgs.tensorflow ? libtensorflow
++    then python.pkgs.tensorflow.libtensorflow
++    else callPackage ../development/libraries/science/math/tensorflow/bin.nix {
++      cudaSupport = pkgs.config.cudaSupport or false;
++      inherit (linuxPackages) nvidia_x11;
++      cudatoolkit = cudatoolkit_10_0;
++      cudnn = cudnn_cudatoolkit_10_0;
++    };
  
    behdad-fonts = callPackage ../data/fonts/behdad-fonts { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c28779bf4433..429d26db0f16 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5702,14 +5702,18 @@ in {
+ 
+   tensorflow =
+     if stdenv.isDarwin
+-    then callPackage ../development/python-modules/tensorflow/bin.nix { }
++    then callPackage ../development/python-modules/tensorflow/bin.nix {
++      cudaSupport = pkgs.config.cudaSupport or false;
++      inherit (pkgs.linuxPackages) nvidia_x11;
++      cudatoolkit = pkgs.cudatoolkit_10;
++      cudnn = pkgs.cudnn_cudatoolkit_10;
++    }
+     else callPackage ../development/python-modules/tensorflow rec {
+       cudaSupport = pkgs.config.cudaSupport or false;
+       inherit (pkgs.linuxPackages) nvidia_x11;
+       cudatoolkit = pkgs.cudatoolkit_10;
+       cudnn = pkgs.cudnn_cudatoolkit_10;
+       nccl = pkgs.nccl_cudatoolkit_10;
+-      protobuf_cc = pkgs.protobuf; # not the python version
+     };
+ 
+   tensorflowWithoutCuda = self.tensorflow.override {
