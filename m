@@ -1,15 +1,15 @@
-From: "brixen" <brixen@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a package for Rubinius.
-Date: Sat, 13 Jul 2019 21:00:10 +0000
-Message-ID: <64457.c511153268@nixpkgs.nixlore.dev>
-In-Reply-To: <64457@nixpkgs.nixlore.dev>
-References: <64457@nixpkgs.nixlore.dev>
+Subject: Re: curaLulzbot version
+Date: Sat, 13 Jul 2019 21:06:48 +0000
+Message-ID: <64469.c511153658@nixpkgs.nixlore.dev>
+In-Reply-To: <64469@nixpkgs.nixlore.dev>
+References: <64469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-511153268
-X-GitHub-Login: brixen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64469#issuecomment-511153658
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@manveru 4.5 builds on Linux now but has an issue building the C-exts, investigating.
+@jrobinson-uk, ...if you want to try the instructions gebner provided, I just updated the PR to roll the patch behind the now-broken link inline.
