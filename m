@@ -1,27 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtutilities: init at 5.13.0
-Date: Sat, 13 Jul 2019 17:49:04 +0000
-Message-ID: <64570.rc303213306@nixpkgs.nixlore.dev>
-In-Reply-To: <64570.patch.8fe76701fd44@nixpkgs.nixlore.dev>
-References: <64570@nixpkgs.nixlore.dev> <64570.patch.8fe76701fd44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform_0_12: 0.12.3 -> 0.12.4
+Date: Sat, 13 Jul 2019 18:01:53 +0000
+Message-ID: <64710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64570#discussion_r303213306
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64710
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Martchus";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "03drxwpr3xdh4hm8pkd5mhjs0mzhz6634ldyq78pml39ciqm51nl";
-> +  };
-> +
-> +  buildInputs = [ qt5.qtbase cpp-utilities ];
+###### Motivation for this change
+Changelog: https://github.com/hashicorp/terraform/releases/tag/v0.12.4
 
-Now we just need to remove `qt5` references
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64710
+base-commit: d90215a12bb55fff5f9e4e954ae49b1e872bdeff
