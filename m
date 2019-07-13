@@ -1,27 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-tools: init at 1.9.0
-Date: Sat, 13 Jul 2019 17:29:16 +0000
-Message-ID: <64681.rc303212662@nixpkgs.nixlore.dev>
-In-Reply-To: <64681.rc303208564@nixpkgs.nixlore.dev>
-References: <64681@nixpkgs.nixlore.dev> <64681.rc303208564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtutilities: init at 5.13.0
+Date: Sat, 13 Jul 2019 17:31:19 +0000
+Message-ID: <64570.c511139981@nixpkgs.nixlore.dev>
+In-Reply-To: <64570@nixpkgs.nixlore.dev>
+References: <64570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64681#discussion_r303212662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64570#issuecomment-511139981
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/avro-tools/default.nix b/pkgs/development/tools/avro-tools/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  buildInputs = [ jre ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  sourceRoot = ".";
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share/java}
-> +    mv $src avro-tools-${version}.jar
-> +    cp avro-tools-${version}.jar $out/share/java
-
-I'd agree that `$out/libexec/avro-tools` would be appropriate.
+@doronbehar https://github.com/NixOS/nixpkgs/pull/64570#discussion_r302526433 Wasn't resolved.
