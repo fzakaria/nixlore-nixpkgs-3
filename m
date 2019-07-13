@@ -1,13 +1,13 @@
-From: "nbardiuk" <nbardiuk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Sat, 13 Jul 2019 14:55:02 +0000
-Message-ID: <60436.rc303208020@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2019 15:09:41 +0000
+Message-ID: <60436.rc303208539@nixpkgs.nixlore.dev>
 In-Reply-To: <60436.rc302782057@nixpkgs.nixlore.dev>
 References: <60436@nixpkgs.nixlore.dev> <60436.rc302782057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r303208020
-X-GitHub-Login: nbardiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r303208539
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.tmpfiles.rules = mkIf (cfg.user == "tiddlywiki") [
 
-Transition rule https://github.com/systemd/systemd/blob/2d9b74ba87a3fef313f362460d5d9a4283548ff6/src/basic/fs-util.c#L663
+I'm not quite sure I follow... in my example the `wiki` directory is owned by `root:root`, which is what I would expect in this case. There is no problem. The `path` subdirectory is also as I would expect - owned by `aaron:users`, as I specified.
 
-It violates the rule when tries to create `wiki` owned by root in `/home/somebody` owned by somebody
+At the moment I'm not sure why this doesn't work after reboot, but if I had to guess I would wonder if it has to do how/when `systemd-tmpfiles` is called during boot time on NixOS...
+
+@flokli @arianvp @nh2 @fpletz @andir @erikarvstedt Any ideas on this one?
