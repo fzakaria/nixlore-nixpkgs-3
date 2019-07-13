@@ -1,27 +1,27 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-tools: init at 1.9.0
-Date: Sat, 13 Jul 2019 15:24:25 +0000
-Message-ID: <64681.rc303209004@nixpkgs.nixlore.dev>
-In-Reply-To: <64681.rc303208564@nixpkgs.nixlore.dev>
-References: <64681@nixpkgs.nixlore.dev> <64681.rc303208564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
+Date: Sat, 13 Jul 2019 15:24:44 +0000
+Message-ID: <64705.rc303209016@nixpkgs.nixlore.dev>
+In-Reply-To: <64705.patch.5d053d83339d@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev> <64705.patch.5d053d83339d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64681#discussion_r303209004
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#discussion_r303209016
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/avro-tools/default.nix b/pkgs/development/tools/avro-tools/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/tools/package-management/protontricks/default.nix b/pkgs/tools/package-management/protontricks/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  buildInputs = [ jre ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  sourceRoot = ".";
+> +    "--set-default WINESERVER ${wineWowPackages.minimal}/bin/wineserver"
+> +    "--prefix PATH : ${lib.makeBinPath [ winetricks gnome3.zenity ]}"
+> +  ];
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share/java}
-> +    mv $src avro-tools-${version}.jar
-> +    cp avro-tools-${version}.jar $out/share/java
+> +  meta = with stdenv.lib; {
+> +    description = "A simple wrapper for running Winetricks commands for Proton-enabled games";
+> +    homepage = https://github.com/Matoking/protontricks;
+> +    repositories.git = https://github.com/Matoking/protontricks.git;
 
-Since I am not sure either, and since there will be no colision, I'm merging this
+please don't add this attribute, see https://github.com/NixOS/nixpkgs/issues/61435
