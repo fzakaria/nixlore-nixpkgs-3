@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixos] ttrss service does not start
-Date: Sat, 13 Jul 2019 10:16:31 +0000
-Message-ID: <64312.c511110415@nixpkgs.nixlore.dev>
-In-Reply-To: <64312@nixpkgs.nixlore.dev>
-References: <64312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rust 1.36
+Date: Sat, 13 Jul 2019 10:22:38 +0000
+Message-ID: <64414.merged.1563013358@nixpkgs.nixlore.dev>
+In-Reply-To: <64414@nixpkgs.nixlore.dev>
+References: <64414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64312#issuecomment-511110415
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64414
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer Did the suggestion from @JohnAZoidberg help?
+Merged into staging as b1375da4d035ccccabb982569569ff20f5eaabdf.
