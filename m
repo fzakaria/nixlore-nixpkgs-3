@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] font-awesome_5: 5.6.3 -> 5.7.2
-Date: Fri, 12 Jul 2019 07:29:03 +0000
-Message-ID: <55967.c510780492@nixpkgs.nixlore.dev>
-In-Reply-To: <55967@nixpkgs.nixlore.dev>
-References: <55967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: autodetect nix toolchain instead of Xcode one on macOS
+Date: Sat, 13 Jul 2019 00:12:29 +0000
+Message-ID: <56033.c511068960@nixpkgs.nixlore.dev>
+In-Reply-To: <56033@nixpkgs.nixlore.dev>
+References: <56033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55967#issuecomment-510780492
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56033#issuecomment-511068960
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should remove font-awesome v4.
-They don't support the same glyphs/characters and programs need to be actively converted.
-This causes issues, e.g. greshake/i3status-rust#130
+@uri-canva While meddling with Tensorflow I noticed that the code that adds flags from environment variables isn't really needed - for example `NIX_LDFLAGS` just works (and is isn't even handled there). Maybe it makes a difference for different derivations? What did it fix for you?
