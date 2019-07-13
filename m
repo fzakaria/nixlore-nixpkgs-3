@@ -1,35 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.scuttlebot -> nodePackages.ssb-server, updated nodePackages_10_x
-Date: Sat, 13 Jul 2019 11:03:07 +0000
-Message-ID: <64697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.scuttlebot -> nodePackages.ssb-server, updated nodePackages_10_x
+Date: Sat, 13 Jul 2019 11:03:08 +0000
+Message-ID: <64697.patch.fe2f4577e618@nixpkgs.nixlore.dev>
+In-Reply-To: <64697@nixpkgs.nixlore.dev>
+References: <64697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64697/commits/fe2f4577e61868a76e79f8a4e47a6b1a15a311f0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Package was renamed upstream.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/node-packages/default-v10.nix |    2 +-
+ .../node-packages/node-packages-v10.json      |    2 +-
+ .../node-packages/node-packages-v10.nix       | 6902 +++++++++--------
+ 3 files changed, 3539 insertions(+), 3367 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64697
-base-commit: 202d2b97b9c13d9c523eca708fe614e3bcb7c6d0
+[nixlore: this patch is 444982 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/fe2f4577e61868a76e79f8a4e47a6b1a15a311f0.patch
