@@ -1,15 +1,22 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] excelCompare: init at 0.6.1
-Date: Sat, 13 Jul 2019 10:44:39 +0000
-Message-ID: <55434.c511112035@nixpkgs.nixlore.dev>
-In-Reply-To: <55434@nixpkgs.nixlore.dev>
-References: <55434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumsi: Init at unstable-2018-12-12
+Date: Sat, 13 Jul 2019 10:50:31 +0000
+Message-ID: <55532.rc303201047@nixpkgs.nixlore.dev>
+In-Reply-To: <55532.patch.1808b1eb67b0@nixpkgs.nixlore.dev>
+References: <55532@nixpkgs.nixlore.dev> <55532.patch.1808b1eb67b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55434#issuecomment-511112035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55532#discussion_r303201047
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilikeavocadoes I would suggest filling an issue upstream to get clarification on the licensing situation so we can proceed with this.
+> diff --git a/pkgs/development/libraries/mumlib/default.nix b/pkgs/development/libraries/mumlib/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig
+> +, boost, openssl, log4cpp, libopus, protobuf }:
+> +with lib; stdenv.mkDerivation rec {
+> +  name = "mumlib-${version}";
+
+`pname`
