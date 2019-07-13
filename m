@@ -1,37 +1,38 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "ivanbrennan" <ivan.brennan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fly: init at 5.3.0
-Date: Sat, 13 Jul 2019 18:28:28 +0000
-Message-ID: <64714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ivanbrennan
+Date: Sat, 13 Jul 2019 18:28:29 +0000
+Message-ID: <64714.patch.5851594937bb@nixpkgs.nixlore.dev>
+In-Reply-To: <64714@nixpkgs.nixlore.dev>
+References: <64714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64714/commits/5851594937bbf1adcbe17e7bdd3cd72ff0cd07c0
 X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `fly` CLI for working with [Concourse](https://concourse-ci.org/).
-
-###### Motivation for this change
-
-There was no existing derivation for fly CLI.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64714
-base-commit: d91fe04dc6fbc1e79548a3223598c66ad6092d46
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5d686a109a48..c6b192b1e223 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2228,6 +2228,15 @@
+     email = "tkatchev@gmail.com";
+     name = "Ivan Tkatchev";
+   };
++  ivanbrennan = {
++    email = "ivan.brennan@gmail.com";
++    github = "ivanbrennan";
++    name = "Ivan Brennan";
++    keys = [{
++      longkeyid = "rsa4096/0x79C3C47DC652EA54";
++      fingerprint = "7311 2700 AB4F 4CDF C68C  F6A5 79C3 C47D C652 EA54";
++    }];
++  };
+   ivegotasthma = {
+     email = "ivegotasthma@protonmail.com";
+     github = "ivegotasthma";
