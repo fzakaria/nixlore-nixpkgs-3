@@ -1,32 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
-Date: Sat, 13 Jul 2019 12:56:18 +0000
-Message-ID: <64703.rc303204464@nixpkgs.nixlore.dev>
-In-Reply-To: <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
-References: <64703@nixpkgs.nixlore.dev> <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 72: ffmpeg-4.1.3: 2 advisories
+Date: Sat, 13 Jul 2019 13:01:36 +0000
+Message-ID: <64656.c511120480@nixpkgs.nixlore.dev>
+In-Reply-To: <64656@nixpkgs.nixlore.dev>
+References: <64656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#discussion_r303204464
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64656#issuecomment-511120480
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/chronograf.nix b/nixos/modules/services/monitoring/chronograf.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +    users.users = [{
-> +      name = "chronograf";
-> +      uid = config.ids.uids.chronograf;
-> +      description = "chronograf daemon user";
-> +    }];
-> +
-> +    users.groups = [{
-
-As above, it might be cleaner to use the following:
+4.1.4 would fail to build for us (both -full and normal):
 ```
-users.groups.chronograph = {
-  description = "chronograph daemon group";
-};
+qdm2_tablegen.c:(.text+0x403): undefined reference to `avpriv_request_sample'
 ```
