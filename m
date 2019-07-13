@@ -1,15 +1,27 @@
-From: "hajdak" <hajdak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using ssh fails with: No user exists for uid 17342423423
-Date: Sat, 13 Jul 2019 17:17:44 +0000
-Message-ID: <64665.c511139100@nixpkgs.nixlore.dev>
-In-Reply-To: <64665@nixpkgs.nixlore.dev>
-References: <64665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-tools: init at 1.9.0
+Date: Sat, 13 Jul 2019 17:29:16 +0000
+Message-ID: <64681.rc303212662@nixpkgs.nixlore.dev>
+In-Reply-To: <64681.rc303208564@nixpkgs.nixlore.dev>
+References: <64681@nixpkgs.nixlore.dev> <64681.rc303208564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64665#issuecomment-511139100
-X-GitHub-Login: hajdak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64681#discussion_r303212662
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, seems like this might be it.
+> diff --git a/pkgs/development/tools/avro-tools/default.nix b/pkgs/development/tools/avro-tools/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  buildInputs = [ jre ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  sourceRoot = ".";
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/java}
+> +    mv $src avro-tools-${version}.jar
+> +    cp avro-tools-${version}.jar $out/share/java
+
+I'd agree that `$out/libexec/avro-tools` would be appropriate.
