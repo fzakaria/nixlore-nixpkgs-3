@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] proj: 5.2.0 -> 6.1.1
-Date: Sat, 13 Jul 2019 10:39:44 +0000
-Message-ID: <64551.c511111735@nixpkgs.nixlore.dev>
-In-Reply-To: <64551@nixpkgs.nixlore.dev>
-References: <64551@nixpkgs.nixlore.dev>
+Subject: Re: [nixos] ttrss service does not start
+Date: Sat, 13 Jul 2019 10:48:07 +0000
+Message-ID: <64312.c511112227@nixpkgs.nixlore.dev>
+In-Reply-To: <64312@nixpkgs.nixlore.dev>
+References: <64312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551#issuecomment-511111735
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64312#issuecomment-511112227
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. aarch64 is not as important, they can fix it up when needed. Ready to go in?
+I did not yet have time to test it, sorry.
