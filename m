@@ -1,12 +1,12 @@
 From: "nbardiuk" <nbardiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Sat, 13 Jul 2019 14:49:26 +0000
-Message-ID: <60436.rc303207853@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2019 14:55:02 +0000
+Message-ID: <60436.rc303208020@nixpkgs.nixlore.dev>
 In-Reply-To: <60436.rc302782057@nixpkgs.nixlore.dev>
 References: <60436@nixpkgs.nixlore.dev> <60436.rc302782057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r303207853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436#discussion_r303208020
 X-GitHub-Login: nbardiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.tmpfiles.rules = mkIf (cfg.user == "tiddlywiki") [
 
-Relevant statement from documentation https://www.freedesktop.org/software/systemd/man/systemd-tmpfiles.html
+Transition rule https://github.com/systemd/systemd/blob/2d9b74ba87a3fef313f362460d5d9a4283548ff6/src/basic/fs-util.c#L663
 
-> Note that for all line types that result in creation of any kind of file node (i.e. f/F, d/D/v/q/Q, p, L, c/b and C) leading directories are implicitly created if needed, owned by root with an access mode of 0755. In order to create them with different modes or ownership make sure to add appropriate d lines.
+It violates the rule when tries to create `wiki` owned by root in `/home/somebody` owned by somebody
