@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.7.2 -> 60.8.0 [Critical security fix]
-Date: Sat, 13 Jul 2019 08:00:46 +0000
-Message-ID: <64690.r261532205@nixpkgs.nixlore.dev>
-In-Reply-To: <64690@nixpkgs.nixlore.dev>
-References: <64690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: 2.8.1 -> 2.8.2
+Date: Sat, 13 Jul 2019 08:01:10 +0000
+Message-ID: <64671.merged.1563004870@nixpkgs.nixlore.dev>
+In-Reply-To: <64671@nixpkgs.nixlore.dev>
+References: <64671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64690#pullrequestreview-261532205
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64671
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Both run OK for me.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as 856ff1bf564001931dc176507c1687fd31037158.
