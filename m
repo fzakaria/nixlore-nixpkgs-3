@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 72: ffmpeg-4.1.3: 2 advisories
-Date: Sat, 13 Jul 2019 13:01:36 +0000
-Message-ID: <64656.c511120480@nixpkgs.nixlore.dev>
-In-Reply-To: <64656@nixpkgs.nixlore.dev>
-References: <64656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
+Date: Sat, 13 Jul 2019 13:02:10 +0000
+Message-ID: <64703.rc303204685@nixpkgs.nixlore.dev>
+In-Reply-To: <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
+References: <64703@nixpkgs.nixlore.dev> <64703.patch.2500a2b1f42e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64656#issuecomment-511120480
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#discussion_r303204685
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.1.4 would fail to build for us (both -full and normal):
-```
-qdm2_tablegen.c:(.text+0x403): undefined reference to `avpriv_request_sample'
-```
+> diff --git a/nixos/modules/services/monitoring/chronograf.nix b/nixos/modules/services/monitoring/chronograf.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    ];
+> +
+> +    systemd.services.chronograf = {
+> +      description = "Chronograf server";
+> +      after = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        ExecStart = ''${pkgs.chronograf}/bin/chronograf --port=${toString cfg.port} --bolt-path=${cfg.dataDir}/chronograf-v1.db ${if cfg.influxdb != "" then "--influxdb-url=${cfg.influxdb}" else ""} ${if cfg.kapacitor != "" then "--kapacitor-url=${cfg.kapacitor}" else ""} ${if !cfg.reporting then "--reporting-disabled" else ""}'';
+
+It would be nice if you could split this over multiple lines for easier reading.
