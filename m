@@ -1,194 +1,200 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] libtensorflow: 1.9 -> 1.14.0
-Date: Sat, 13 Jul 2019 22:32:17 +0000
-Message-ID: <64716.patch.2e46ae0daa74@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python.pkgs.tensorflow: cleanup binary build
+Date: Sat, 13 Jul 2019 22:32:18 +0000
+Message-ID: <64716.patch.170dd558dffd@nixpkgs.nixlore.dev>
 In-Reply-To: <64716@nixpkgs.nixlore.dev>
 References: <64716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716/commits/2e46ae0daa741031dd96d5bb089e390676878209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716/commits/170dd558dffd2bb134e3001a93631fc71fe13f3c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also changes it to a from-source build.
 ---
- .../libraries/libtensorflow/default.nix       | 138 +++++++++---------
- pkgs/top-level/all-packages.nix               |   5 +-
- 2 files changed, 76 insertions(+), 67 deletions(-)
+ .../python-modules/tensorflow/bin.nix         | 25 ++++++-----
+ .../tensorflow/binary-hashes.nix              | 43 +++++++++++++++++++
+ .../python-modules/tensorflow/prefetcher.sh   |  5 ++-
+ .../tensorflow/tf1.14.0-hashes.nix            | 42 ------------------
+ 4 files changed, 61 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tensorflow/binary-hashes.nix
+ mode change 100644 => 100755 pkgs/development/python-modules/tensorflow/prefetcher.sh
+ delete mode 100644 pkgs/development/python-modules/tensorflow/tf1.14.0-hashes.nix
 
-diff --git a/pkgs/development/libraries/libtensorflow/default.nix b/pkgs/development/libraries/libtensorflow/default.nix
-index 98096371e400..e4f6a868e9fd 100644
---- a/pkgs/development/libraries/libtensorflow/default.nix
-+++ b/pkgs/development/libraries/libtensorflow/default.nix
-@@ -1,80 +1,88 @@
--{ config, stdenv
--, fetchurl
--, patchelf
--, cudaSupport ? config.cudaSupport or false, symlinkJoin, cudatoolkit, cudnn, nvidia_x11
-+{ stdenv
-+, fetchurl, python3, which
-+, patchelf, fetchFromGitHub, buildBazelPackage
-+, cudatoolkit, cudnn, nccl, nvidia_x11, symlinkJoin
-+, binutils, gcc, binutils-unwrapped, gcc-unwrapped
-+, glibcLocales
-+, features ? ["sse4.2" "avx" "avx2" "fma"]
-+, arch ? "x86-64"
-+, cudaSupport ? false
-+, computeCapabilities ? [] # example: [ "7.5" ], see https://developer.nvidia.com/cuda-gpus
- }:
--with stdenv.lib;
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index 817ba09dc9d2..a562ba8f2fad 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -35,15 +35,19 @@
+ assert cudaSupport -> cudatoolkit != null
+                    && cudnn != null
+                    && nvidia_x11 != null;
++
++# unsupported combination
++assert ! (stdenv.isDarwin && cudaSupport);
++
  let
--  tfType = if cudaSupport then "gpu" else "cpu";
--  system =
--    if stdenv.isx86_64
--    then if      stdenv.isLinux  then "linux-x86_64"
--         else if stdenv.isDarwin then "darwin-x86_64" else unavailable
--    else unavailable;
--  unavailable = throw "libtensorflow is not available for this platform!";
-+  inherit (stdenv) lib;
-   cudatoolkit_joined = symlinkJoin {
-     name = "unsplit_cudatoolkit";
-     paths = [ cudatoolkit.out
-               cudatoolkit.lib ];};
--  rpath = makeLibraryPath ([stdenv.cc.libc stdenv.cc.cc.lib] ++
--            optionals cudaSupport [ cudatoolkit_joined cudnn nvidia_x11 ]);
--  patchLibs =
--    if stdenv.isDarwin
--    then ''
--      install_name_tool -id $out/lib/libtensorflow.so $out/lib/libtensorflow.so
--      install_name_tool -id $out/lib/libtensorflow_framework.so $out/lib/libtensorflow_framework.so
--    ''
--    else ''
--      ${patchelf}/bin/patchelf --set-rpath "${rpath}:$out/lib" $out/lib/libtensorflow.so
--      ${patchelf}/bin/patchelf --set-rpath "${rpath}" $out/lib/libtensorflow_framework.so
--    '';
--
--in stdenv.mkDerivation rec {
--  pname = "libtensorflow";
--  version = "1.9.0";
-+  gcc_joined = symlinkJoin {
-+    name = "gcc-joined";
-+    paths = [ binutils gcc binutils-unwrapped gcc-unwrapped ];
-+  };
-+in
-+buildBazelPackage rec {
-+  pname = "tensorflow";
-+  version = "1.14.0";
-   name = "${pname}-${version}";
--  src = fetchurl {
--    url = "https://storage.googleapis.com/tensorflow/${pname}/${pname}-${tfType}-${system}-${version}.tar.gz";
--    sha256 =
--      if system == "linux-x86_64" then
--        if cudaSupport
--        then "1q3mh06x344im25z7r3vgrfksfdsi8fh8ldn6y2mf86h4d11yxc3"
--        else "0l9ps115ng5ffzdwphlqmj3jhidps2v5afppdzrbpzmy41xz0z21"
--      else if system == "darwin-x86_64" then
--        if cudaSupport
--        then unavailable
--        else "1qj0v1706w6mczycdsh38h2glyv5d25v62kdn98wxd5rw8f9v657"
--      else unavailable;
-+  bazelFlags = [ "--incompatible_no_support_tools_in_action_inputs=false" ];
-+  bazelTarget = "//tensorflow/tools/lib_package:libtensorflow";
-+  fetchAttrs = {
-+    sha256 = if cudaSupport then
-+      "127xxwy3a2h1qsv2sqfhrh65g69hlb1q003vyyg7yjfqgfah9p2z"
-+      else "1di1pnknr1hxdpn75lxf9c6dvb5kgllmgb9r9rgh5c2g9iil17zy";
-+  };
-+  CC_OPT_FLAGS = "-march=${arch} " + stdenv.lib.concatMapStringsSep " " (f: "-m"+f) features;
-+  NIX_CFLAGS_COMPILE = CC_OPT_FLAGS;
-+  TF_NEED_CUDA = if cudaSupport then "1" else "0";
-+  TF_IGNORE_MAX_BAZEL_VERSION = "1";
-+  TF_CUDA_COMPUTE_CAPABILITIES = stdenv.lib.concatStringsSep "," computeCapabilities;
-+  nativeBuildInputs = [ glibcLocales python3 which ]
-+    ++ (lib.optionals cudaSupport [
-+    cudatoolkit_joined cudnn nvidia_x11
-+  ]);
-+  TF_CUDA_PATHS = lib.optionalString cudaSupport "${cudatoolkit_joined},${cudnn}";
-+  src = fetchFromGitHub {
-+    repo = "tensorflow";
-+    owner = "tensorflow";
-+    rev = "v${version}";
-+    sha256 = "06jvwlsm14b8rqwd8q8796r0vmn0wk64s4ps2zg0sapkmp9vvcmi";
-   };
--
--  # Patch library to use our libc, libstdc++ and others
--  buildCommand = ''
--    . $stdenv/setup
--    mkdir -pv $out
--    tar -C $out -xzf $src
--    chmod +w $out/lib/libtensorflow.so
--    chmod +w $out/lib/libtensorflow_framework.so
--    ${patchLibs}
--    chmod -w $out/lib/libtensorflow.so
--    chmod -w $out/lib/libtensorflow_framework.so
--
--    # Write pkgconfig file.
--    mkdir $out/lib/pkgconfig
--    cat > $out/lib/pkgconfig/tensorflow.pc << EOF
--    Name: TensorFlow
--    Version: ${version}
--    Description: Library for computation using data flow graphs for scalable machine learning
--    Requires:
--    Libs: -L$out/lib -ltensorflow
--    Cflags: -I$out/include/tensorflow
--    EOF
-+  prePatch = ''
-+    # doesn't work:
-+    sed -i '/saved_model_portable_proto/d' tensorflow/cc/saved_model/BUILD
-+    # calls ldconfig -p:
-+    sed -i 's/+ _get_ld_config_paths()//' third_party/gpus/find_cuda_config.py
-+    patchShebangs ./configure
-+    patchShebangs tensorflow/tools/lib_package/concat_licenses.sh
-+    patchShebangs third_party/gpus/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl
-   '';
--
--  meta = {
-+  GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${gcc_joined}/bin";
-+  configurePhase = ''
-+    runHook preConfigure
-+    ./configure
-+    runHook postConfigure
-+  '';
-+  buildAttrs = {
-+    installPhase = ''
-+      mkdir -p $out
-+      tar -xf bazel-bin/tensorflow/tools/lib_package/libtensorflow.tar.gz -C $out
-+      # Write pkgconfig file.
-+      mkdir $out/lib/pkgconfig
-+      cat > $out/lib/pkgconfig/tensorflow.pc << EOF
-+      Name: TensorFlow
-+      Version: ${version}
-+      Description: Library for computation using data flow graphs for scalable machine learning
-+      Requires:
-+      Libs: -L$out/lib -ltensorflow
-+      Cflags: -I$out/include/tensorflow
-+      EOF
-+    '';
-+  };
-+  meta = with lib; {
-     description = "C API for TensorFlow";
-     homepage = https://www.tensorflow.org/versions/master/install/install_c;
+-  cudatoolkit_joined = symlinkJoin {
+-    name = "unsplit_cudatoolkit";
+-    paths = [ cudatoolkit.out
+-              cudatoolkit.lib ];};
++  packages = import ./binary-hashes.nix;
++
++  variant = if cudaSupport then "-gpu" else "";
++  pname = "tensorflow${variant}";
+ 
+ in buildPythonPackage rec {
+-  pname = "tensorflow";
+-  version = "1.14.0";
++  inherit pname;
++  inherit (packages) version;
+   format = "wheel";
+ 
+   src = let
+@@ -52,8 +56,7 @@ in buildPythonPackage rec {
+     platform = if stdenv.isDarwin then "mac" else "linux";
+     unit = if cudaSupport then "gpu" else "cpu";
+     key = "${platform}_py_${pyver}_${unit}";
+-    dls = import (./. + "/tf${version}-hashes.nix");
+-  in fetchurl dls.${key};
++  in fetchurl packages.${key};
+ 
+   propagatedBuildInputs = [
+     protobuf
+@@ -86,9 +89,9 @@ in buildPythonPackage rec {
+   # patchelf --shrink-rpath will remove the cuda libraries.
+   postFixup = let
+     rpath = stdenv.lib.makeLibraryPath
+-      ([ stdenv.cc.cc.lib zlib ] ++ lib.optionals cudaSupport [ cudatoolkit_joined cudnn nvidia_x11 ]);
++      ([ stdenv.cc.cc.lib zlib ] ++ lib.optionals cudaSupport [ cudatoolkit.out cudatoolkit.lib cudnn nvidia_x11 ]);
+   in
+-  lib.optionalString (stdenv.isLinux) ''
++  lib.optionalString stdenv.isLinux ''
+     rrPath="$out/${python.sitePackages}/tensorflow/:$out/${python.sitePackages}/tensorflow/contrib/tensor_forest/:${rpath}"
+     internalLibPath="$out/${python.sitePackages}/tensorflow/python/_pywrap_tensorflow_internal.so"
+     find $out \( -name '*.so' -or -name '*.so.*' \) -exec patchelf --set-rpath "$rrPath" {} \;
+@@ -100,7 +103,7 @@ in buildPythonPackage rec {
+     homepage = http://tensorflow.org;
      license = licenses.asl20;
-     platforms = with platforms; linux ++ darwin;
--    maintainers = [maintainers.basvandijk];
-+    maintainers = with maintainers; [ basvandijk yorickvp ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d35b7c9f390..a9342085d345 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1095,8 +1095,9 @@ in
- 
-   libtensorflow = callPackage ../development/libraries/libtensorflow {
-     inherit (linuxPackages) nvidia_x11;
--    cudatoolkit = cudatoolkit_9_0;
--    cudnn = cudnn_cudatoolkit_9_0;
-+    cudatoolkit = cudatoolkit_10_0;
-+    cudnn = cudnn_cudatoolkit_10_0;
-+    nccl = nccl_cudatoolkit_10;
-   };
- 
-   behdad-fonts = callPackage ../data/fonts/behdad-fonts { };
+     maintainers = with maintainers; [ jyp abbradar ];
+-    platforms = with platforms; linux ++ lib.optionals (!cudaSupport) darwin;
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     # Python 2.7 build uses different string encoding.
+     # See https://github.com/NixOS/nixpkgs/pull/37044#issuecomment-373452253
+     broken = stdenv.isDarwin && !isPy3k;
+diff --git a/pkgs/development/python-modules/tensorflow/binary-hashes.nix b/pkgs/development/python-modules/tensorflow/binary-hashes.nix
+new file mode 100644
+index 000000000000..fa4809dc3f19
+--- /dev/null
++++ b/pkgs/development/python-modules/tensorflow/binary-hashes.nix
+@@ -0,0 +1,43 @@
++{
++version = "1.14.0";
++linux_py_27_cpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp27-none-linux_x86_64.whl";
++  sha256 = "0yywdrfk97dh1bxhibspg0raz70fx9lcczj6xlimqy4xb60clx7k";
++};
++linux_py_35_cpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp35-cp35m-linux_x86_64.whl";
++  sha256 = "1xvyb6xcrjhlwvrmrhn5vs9xy7g98smqmpv4i3hhpry4qyasphhj";
++};
++linux_py_36_cpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp36-cp36m-linux_x86_64.whl";
++  sha256 = "1psd9vyxz9f39dwj77nvrg373sxv3p5vdp9fnz81dpsm0b0mwl44";
++};
++linux_py_37_cpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp37-cp37m-linux_x86_64.whl";
++  sha256 = "0bg2sb1n2ag27r7ww695kg5hb0mjrw4kc5893krmixx2j71860c5";
++};
++linux_py_27_gpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp27-none-linux_x86_64.whl";
++  sha256 = "0y1x91gayg6pjddgl8ndcm63wfzhyv4s5khgl7ffzsgni1ivaqw5";
++};
++linux_py_35_gpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp35-cp35m-linux_x86_64.whl";
++  sha256 = "03piggpbz1jx8m2b95spq3jrdff4w6xx63ji07am7hyw2nsgx3mx";
++};
++linux_py_36_gpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp36-cp36m-linux_x86_64.whl";
++  sha256 = "0ypkp8cfhharsyyikb1qgf44cfm6284km9xswzvzymjzz75vg3gd";
++};
++linux_py_37_gpu = {
++  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp37-cp37m-linux_x86_64.whl";
++  sha256 = "0virp8nn2ysx4855hq29kas6fm6b3dsiybwzdxy9nnb9n2d8qlm2";
++};
++mac_py_2_cpu = {
++  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-1.14.0-py2-none-any.whl";
++  sha256 = "14f86k3pgq7z6i4s4im55zpp38f0drnm7xlclavsgcc0nxnj3z26";
++};
++mac_py_3_cpu = {
++  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-1.14.0-py3-none-any.whl";
++  sha256 = "0f3swpcjfgqhj6h5wnx8snc0xjkx4hnkqx83fmlrwpncs8c131d3";
++};
++}
+diff --git a/pkgs/development/python-modules/tensorflow/prefetcher.sh b/pkgs/development/python-modules/tensorflow/prefetcher.sh
+old mode 100644
+new mode 100755
+index 3059340d127d..d590fb0f1732
+--- a/pkgs/development/python-modules/tensorflow/prefetcher.sh
++++ b/pkgs/development/python-modules/tensorflow/prefetcher.sh
+@@ -1,7 +1,10 @@
++#!/usr/bin/env bash
++
+ version=1.14.0
+-hashfile=tf${version}-hashes.nix
++hashfile=binary-hashes.nix
+ rm -f $hashfile
+ echo "{" >> $hashfile
++echo "version = \"$version\";" >> $hashfile
+ for sys in "linux" "mac"; do
+     for tfpref in "cpu/tensorflow" "gpu/tensorflow_gpu"; do
+         for pykind in "py2-none-any" "py3-none-any" "cp27-none-linux_x86_64" "cp35-cp35m-linux_x86_64" "cp36-cp36m-linux_x86_64" "cp37-cp37m-linux_x86_64"; do
+diff --git a/pkgs/development/python-modules/tensorflow/tf1.14.0-hashes.nix b/pkgs/development/python-modules/tensorflow/tf1.14.0-hashes.nix
+deleted file mode 100644
+index f6b367aea383..000000000000
+--- a/pkgs/development/python-modules/tensorflow/tf1.14.0-hashes.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-linux_py_27_cpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp27-none-linux_x86_64.whl";
+-  sha256 = "0yywdrfk97dh1bxhibspg0raz70fx9lcczj6xlimqy4xb60clx7k";
+-};
+-linux_py_35_cpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp35-cp35m-linux_x86_64.whl";
+-  sha256 = "1xvyb6xcrjhlwvrmrhn5vs9xy7g98smqmpv4i3hhpry4qyasphhj";
+-};
+-linux_py_36_cpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp36-cp36m-linux_x86_64.whl";
+-  sha256 = "1psd9vyxz9f39dwj77nvrg373sxv3p5vdp9fnz81dpsm0b0mwl44";
+-};
+-linux_py_37_cpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.14.0-cp37-cp37m-linux_x86_64.whl";
+-  sha256 = "0bg2sb1n2ag27r7ww695kg5hb0mjrw4kc5893krmixx2j71860c5";
+-};
+-linux_py_27_gpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp27-none-linux_x86_64.whl";
+-  sha256 = "0y1x91gayg6pjddgl8ndcm63wfzhyv4s5khgl7ffzsgni1ivaqw5";
+-};
+-linux_py_35_gpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp35-cp35m-linux_x86_64.whl";
+-  sha256 = "03piggpbz1jx8m2b95spq3jrdff4w6xx63ji07am7hyw2nsgx3mx";
+-};
+-linux_py_36_gpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp36-cp36m-linux_x86_64.whl";
+-  sha256 = "0ypkp8cfhharsyyikb1qgf44cfm6284km9xswzvzymjzz75vg3gd";
+-};
+-linux_py_37_gpu = {
+-  url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow_gpu-1.14.0-cp37-cp37m-linux_x86_64.whl";
+-  sha256 = "0virp8nn2ysx4855hq29kas6fm6b3dsiybwzdxy9nnb9n2d8qlm2";
+-};
+-mac_py_2_cpu = {
+-  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-1.14.0-py2-none-any.whl";
+-  sha256 = "14f86k3pgq7z6i4s4im55zpp38f0drnm7xlclavsgcc0nxnj3z26";
+-};
+-mac_py_3_cpu = {
+-  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-1.14.0-py3-none-any.whl";
+-  sha256 = "0f3swpcjfgqhj6h5wnx8snc0xjkx4hnkqx83fmlrwpncs8c131d3";
+-};
+-}
