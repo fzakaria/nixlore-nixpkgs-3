@@ -1,29 +1,29 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyspark fails: `SyntaxError: invalid syntax`
-Date: Sat, 13 Jul 2019 14:24:18 +0000
-Message-ID: <64358.c511126000@nixpkgs.nixlore.dev>
-In-Reply-To: <64358@nixpkgs.nixlore.dev>
-References: <64358@nixpkgs.nixlore.dev>
+Subject: Re: curaLulzbot version
+Date: Sat, 13 Jul 2019 14:26:33 +0000
+Message-ID: <64469.c511126145@nixpkgs.nixlore.dev>
+In-Reply-To: <64469@nixpkgs.nixlore.dev>
+References: <64469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64358#issuecomment-511126000
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64469#issuecomment-511126145
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem, ended up with this in my project's `default.nix`:
-
+@jrobinson-uk The one-line command to try this out would be:
 ```
-mkShell {
-  name = "env";
-  buildInputs = [
-     # snip
-  ];
-  SPARK_HOME = "${spark}/lib/spark-2.2.1-bin-without-hadoop";
-  PYSPARK_PYTHON = "${python37}/bin/python";
-  PYSPARK_DRIVER_PYTHON = "${python37}/bin/python";
-}
+nix run -f https://github.com/charles-dyfis-net/nixpkgs/archive/modernize-cura-lulzbot.tar.gz curaLulzbot -c cura-lulzbot
 ```
+You could also manually clone the git repository of the PR and build it:
+```
+git clone https://github.com/charles-dyfis-net/nixpkgs
+cd nixpkgs
+git checkout modernize-cura-lulzbot
+nix-build -A curaLulzbot
+./result/bin/cura-lulzbot
+```
+But `curaLulzbot` [failed to build when I just tried it](https://github.com/NixOS/nixpkgs/pull/61054/files#r303207234), so please wait a bit.
 
-Not sure how to best resolve this in the package though.
+EDIT: the cura binary is apparently called `cura-lulzbot`
