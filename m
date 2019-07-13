@@ -1,21 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.starfish: init at 0.1.3
-Date: Sat, 13 Jul 2019 19:38:25 +0000
-Message-ID: <64692.r261554130@nixpkgs.nixlore.dev>
-In-Reply-To: <64692@nixpkgs.nixlore.dev>
-References: <64692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
+Date: Sat, 13 Jul 2019 19:49:12 +0000
+Message-ID: <64607.rc303216793@nixpkgs.nixlore.dev>
+In-Reply-To: <64607.rc302333151@nixpkgs.nixlore.dev>
+References: <64607@nixpkgs.nixlore.dev> <64607.rc302333151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64692#pullrequestreview-261554130
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#discussion_r303216793
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
+> @@ -13,6 +13,17 @@ stdenv.mkDerivation rec {
+>      sha256 = "0pm216pg0vr44gwz9vcvq3fsf8r5iayljhf5nis2mnw7wn6d5azp";
+>    };
+>  
+> +  patches = [
 
-Given the above fix, `nox-review` is happy for me on non-nixos linux x86_64 and macos 10.13.
-
-Great work on the tests :+1:
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Thanks! Sorry I didn't notice your PR before opening this one.
