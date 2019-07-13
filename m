@@ -1,24 +1,27 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
-Date: Sat, 13 Jul 2019 22:04:46 +0000
-Message-ID: <64607.rc303220288@nixpkgs.nixlore.dev>
-In-Reply-To: <64607.rc302333151@nixpkgs.nixlore.dev>
-References: <64607@nixpkgs.nixlore.dev> <64607.rc302333151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fly: init at 5.3.0
+Date: Sat, 13 Jul 2019 22:25:52 +0000
+Message-ID: <64714.rc303220821@nixpkgs.nixlore.dev>
+In-Reply-To: <64714.rc303214598@nixpkgs.nixlore.dev>
+References: <64714@nixpkgs.nixlore.dev> <64714.rc303214598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#discussion_r303220288
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64714#discussion_r303220821
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
-> @@ -13,6 +13,17 @@ stdenv.mkDerivation rec {
->      sha256 = "0pm216pg0vr44gwz9vcvq3fsf8r5iayljhf5nis2mnw7wn6d5azp";
->    };
->  
-> +  patches = [
+> diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A command line interface to Concourse CI";
+> +    homepage = https://concourse-ci.org;
+> +    license = "Apache-2.0";
+> +    maintainers = with maintainers; [ ivanbrennan ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-> Sorry I didn't notice your PR before opening this one.
-
-No worries. It might have helped if I'd created an issue as well as a PR. I'll make sure to do that in future.
+I went with the platforms I was able to test on, but I'll go with the `platforms.all` suggestion and remove this.
