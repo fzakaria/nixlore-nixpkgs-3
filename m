@@ -1,27 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Sat, 13 Jul 2019 15:43:16 +0000
-Message-ID: <64705.rc303209592@nixpkgs.nixlore.dev>
-In-Reply-To: <64705.rc303209016@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev> <64705.rc303209016@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2019 15:48:17 +0000
+Message-ID: <64705.rc303209755@nixpkgs.nixlore.dev>
+In-Reply-To: <64705.patch.a3f452ed0ce7@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev> <64705.patch.a3f452ed0ce7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#discussion_r303209592
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#discussion_r303209755
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/protontricks/default.nix b/pkgs/tools/package-management/protontricks/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    "--set-default WINESERVER ${wineWowPackages.minimal}/bin/wineserver"
-> +    "--prefix PATH : ${lib.makeBinPath [ winetricks gnome3.zenity ]}"
-> +  ];
+> diff --git a/pkgs/development/python-modules/vdf/default.nix b/pkgs/development/python-modules/vdf/default.nix
+> @@ -0,0 +1,18 @@
+> +{ stdenv, buildPythonPackage, fetchPypi }:
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "A simple wrapper for running Winetricks commands for Proton-enabled games";
-> +    homepage = https://github.com/Matoking/protontricks;
-> +    repositories.git = https://github.com/Matoking/protontricks.git;
+> +buildPythonPackage rec {
+> +  pname = "vdf";
+> +  version = "3.1";
+> +
+> +  src = fetchPypi {
 
-Please don't let me stand in the way of you reviewing this as well @worldofpeace :smile:
+Please fetch from the github repository and enable the python tests.
+
+You can do so by overriding the `checkPhase` to run 
+* https://github.com/ValvePython/vdf/blob/master/Makefile#L8
+
+You'll also have to add the [testing deps](https://github.com/ValvePython/vdf/blob/master/requirements.txt) to `checkInputs`.
