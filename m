@@ -1,73 +1,55 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.scikit-tda: init at 0.0.4
-Date: Sat, 13 Jul 2019 00:39:55 +0000
-Message-ID: <64689.patch.f8b2627e5f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.persim: init at 0.0.9
+Date: Sat, 13 Jul 2019 00:39:56 +0000
+Message-ID: <64689.patch.0fe9503fe9ab@nixpkgs.nixlore.dev>
 In-Reply-To: <64689@nixpkgs.nixlore.dev>
 References: <64689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64689/commits/f8b2627e5f99fd36727e2a009b6979b661ff792a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64689/commits/0fe9503fe9aba1f023b38c42bd29def5b564888c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-tda/default.nix     | 64 +++++++++++++++++++
+ .../python-modules/persim/default.nix         | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/scikit-tda/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/persim/default.nix
 
-diff --git a/pkgs/development/python-modules/scikit-tda/default.nix b/pkgs/development/python-modules/scikit-tda/default.nix
+diff --git a/pkgs/development/python-modules/persim/default.nix b/pkgs/development/python-modules/persim/default.nix
 new file mode 100644
-index 000000000000..0c33f7a0dabd
+index 000000000000..12bfddb3deb2
 --- /dev/null
-+++ b/pkgs/development/python-modules/scikit-tda/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/persim/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, numpy
-+, scipy
++, fetchPypi
 +, scikitlearn
++, numpy
 +, matplotlib
-+, numba
-+, umap-learn
-+, cython
-+, ripser
-+, persim
-+, pillow
-+, kmapper
-+, tadasets
++, scipy
++, hopcroftkarp
 +, pytest
-+, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scikit-tda";
-+  version = "0.0.4";
-+  disabled = isPy27;
++  pname = "persim";
++  version = "0.0.9";
 +
-+  src = fetchFromGitHub {
-+    owner = "scikit-tda";
-+    repo = "scikit-tda";
-+    rev = version;
-+    sha256 = "0a90k6i9fkmc9gf250b4fidx2fzd2qrn025l74mjk51fvf23q13a";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "52ce59856de25eec74c6f20951301b13e7d98c434e712d2225653e2087d54fbc";
 +  };
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    scipy
 +    scikitlearn
++    numpy
 +    matplotlib
-+    numba
-+    umap-learn
-+    cython
-+    ripser
-+    persim
-+    pillow
-+    kmapper
-+    tadasets
++    scipy
++    hopcroftkarp
 +  ];
 +
 +  checkInputs = [
@@ -75,29 +57,33 @@ index 000000000000..0c33f7a0dabd
 +  ];
 +
 +  checkPhase = ''
-+    pytest test
++    # specifically needed for darwin
++    export HOME=$(mktemp -d)
++    mkdir -p $HOME/.matplotlib
++    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
++
++    # ignore tests due to python 2.7 fail
++    pytest --ignore test/test_plots.py \
++           --ignore test/test_visuals.py
 +  '';
 +
-+  # tests will be included in next release
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "Topological Data Analysis for humans";
-+    homepage = https://github.com/scikit-tda/scikit-tda;
++    description = "Distances and representations of persistence diagrams";
++    homepage = https://persim.scikit-tda.org;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f0ae1f635996..20b7d95adb24 100644
+index 20b7d95adb24..0bde8dfaeffb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4435,6 +4435,8 @@ in {
+@@ -4703,6 +4703,8 @@ in {
  
-   scikit-optimize = callPackage ../development/python-modules/scikit-optimize { };
+   persistent = callPackage ../development/python-modules/persistent {};
  
-+  scikit-tda = callPackage ../development/python-modules/scikit-tda { };
++  persim = callPackage ../development/python-modules/persim { };
 +
-   scp = callPackage ../development/python-modules/scp {};
+   xdot = callPackage ../development/python-modules/xdot { };
  
-   seaborn = callPackage ../development/python-modules/seaborn { };
+   zetup = callPackage ../development/python-modules/zetup { };
