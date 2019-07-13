@@ -1,27 +1,17 @@
 From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] victor-mono: init at 1.2.1
-Date: Sat, 13 Jul 2019 09:19:22 +0000
-Message-ID: <64694.rc303198382@nixpkgs.nixlore.dev>
-In-Reply-To: <64694.rc303198066@nixpkgs.nixlore.dev>
-References: <64694@nixpkgs.nixlore.dev> <64694.rc303198066@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2019 09:22:33 +0000
+Message-ID: <64694.c511106467@nixpkgs.nixlore.dev>
+In-Reply-To: <64694@nixpkgs.nixlore.dev>
+References: <64694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64694#discussion_r303198382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64694#issuecomment-511106467
 X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  postFetch = ''
-> +    tar xf $downloadedFile --strip=1
-> +    unzip public/VictorMonoAll.zip TTF/\*
-> +    mkdir -p $out/share/fonts/truetype/${pname}
-> +    cp TTF/*.ttf $out/share/fonts/truetype/${pname}
-> +  '';
-> +  sha256 = "0gisjcywmn3kjgwfmzcv8ibxqd126s93id2w0zjly0c7m3ckamh8";
+![image](https://user-images.githubusercontent.com/752510/61169675-dcbbfc80-a568-11e9-8e0b-19c181b48042.png)
 
-Can do
+Small sample of the actual font in use.
