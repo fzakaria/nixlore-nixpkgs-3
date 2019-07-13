@@ -1,87 +1,103 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.ripser: init at 0.3.2
-Date: Sat, 13 Jul 2019 00:39:54 +0000
-Message-ID: <64689.patch.c6e15965becb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.scikit-tda: init at 0.0.4
+Date: Sat, 13 Jul 2019 00:39:55 +0000
+Message-ID: <64689.patch.f8b2627e5f99@nixpkgs.nixlore.dev>
 In-Reply-To: <64689@nixpkgs.nixlore.dev>
 References: <64689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64689/commits/c6e15965becb0bf79f63e8bae3d79e212762e79f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64689/commits/f8b2627e5f99fd36727e2a009b6979b661ff792a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ripser/default.nix         | 48 +++++++++++++++++++
+ .../python-modules/scikit-tda/default.nix     | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/ripser/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scikit-tda/default.nix
 
-diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
+diff --git a/pkgs/development/python-modules/scikit-tda/default.nix b/pkgs/development/python-modules/scikit-tda/default.nix
 new file mode 100644
-index 000000000000..7a0ae68993a0
+index 000000000000..0c33f7a0dabd
 --- /dev/null
-+++ b/pkgs/development/python-modules/ripser/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/scikit-tda/default.nix
+@@ -0,0 +1,64 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, cython
++, fetchFromGitHub
 +, numpy
 +, scipy
 +, scikitlearn
++, matplotlib
++, numba
++, umap-learn
++, cython
++, ripser
 +, persim
++, pillow
++, kmapper
++, tadasets
 +, pytest
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ripser";
-+  version = "0.3.2";
++  pname = "scikit-tda";
++  version = "0.0.4";
++  disabled = isPy27;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ff9f50fba911f0e9212077b78014f83e30c97526194dd6bd1df3d81896e6cb58";
++  src = fetchFromGitHub {
++    owner = "scikit-tda";
++    repo = "scikit-tda";
++    rev = version;
++    sha256 = "0a90k6i9fkmc9gf250b4fidx2fzd2qrn025l74mjk51fvf23q13a";
 +  };
++
++  propagatedBuildInputs = [
++    numpy
++    scipy
++    scikitlearn
++    matplotlib
++    numba
++    umap-learn
++    cython
++    ripser
++    persim
++    pillow
++    kmapper
++    tadasets
++  ];
 +
 +  checkInputs = [
 +    pytest
 +  ];
 +
-+  propagatedBuildInputs = [
-+    cython
-+    numpy
-+    scipy
-+    scikitlearn
-+    persim
-+  ];
-+
 +  checkPhase = ''
-+    # specifically needed for darwin
-+    export HOME=$(mktemp -d)
-+    mkdir -p $HOME/.matplotlib
-+    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
-+
-+    pytest
++    pytest test
 +  '';
 +
++  # tests will be included in next release
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "A Lean Persistent Homology Library for Python";
-+    homepage = https://ripser.scikit-tda.org;
++    description = "Topological Data Analysis for humans";
++    homepage = https://github.com/scikit-tda/scikit-tda;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a18e6c66ca7d..f0ae1f635996 100644
+index f0ae1f635996..20b7d95adb24 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4314,6 +4314,8 @@ in {
-     python2 = python;
-   }));
+@@ -4435,6 +4435,8 @@ in {
  
-+  ripser = callPackage ../development/python-modules/ripser { };
+   scikit-optimize = callPackage ../development/python-modules/scikit-optimize { };
+ 
++  scikit-tda = callPackage ../development/python-modules/scikit-tda { };
 +
-   rjsmin = callPackage ../development/python-modules/rjsmin { };
+   scp = callPackage ../development/python-modules/scp {};
  
-   pysolr = callPackage ../development/python-modules/pysolr { };
+   seaborn = callPackage ../development/python-modules/seaborn { };
