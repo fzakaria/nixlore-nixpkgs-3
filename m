@@ -1,10 +1,12 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-boxes: fix hardcoded emulator path
-Date: Sun, 14 Jul 2019 12:34:11 +0000
-Message-ID: <64728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-boxes: fix hardcoded emulator path
+Date: Sun, 14 Jul 2019 12:34:12 +0000
+Message-ID: <64728.patch.120337053f4d@nixpkgs.nixlore.dev>
+In-Reply-To: <64728@nixpkgs.nixlore.dev>
+References: <64728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64728/commits/120337053f4d28b34dab9a07efa1cd2d85c6e869
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,29 @@ To avoid this you must install the qemu binaries globally in some
 manner.
 
 Fixes #57931
-
-###### Motivation for this change
-Fix #57931.
-
-Note that this will probably only affect newly created VMs.
-Past one's will probably have to be corrected manually.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64728
-base-commit: a62fa2f17fbfe0395fb9b67cee0a8451ef46211a
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+index 3b68bec7585e..2a308a2da450 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+@@ -2,7 +2,7 @@
+ , glib, gobject-introspection, libxml2, gtk3, gtk-vnc, freerdp, libvirt, spice-gtk, python3
+ , spice-protocol, libsoup, libosinfo, systemd, tracker, tracker-miners, vala
+ , libcap, yajl, gmp, gdbm, cyrus_sasl, gnome3, librsvg, desktop-file-utils
+-, mtools, cdrkit, libcdio, libusb, libarchive, acl, libgudev, qemu, libsecret
++, mtools, cdrkit, libcdio, libusb, libarchive, acl, libgudev, libsecret
+ , libcap_ng, numactl, xen, libapparmor, json-glib, webkitgtk, vte
+ }:
+ 
+@@ -36,7 +36,7 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${stdenv.lib.makeBinPath [ mtools cdrkit libcdio qemu ]}")
++    gappsWrapperArgs+=(--prefix PATH : "${stdenv.lib.makeBinPath [ mtools cdrkit libcdio ]}")
+   '';
+ 
+   mesonFlags = [
