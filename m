@@ -1,124 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] pythonPackages.datashader: init at 0.7.0
-Date: Sun, 14 Jul 2019 22:36:56 +0000
-Message-ID: <64751.patch.7347c4cf79d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] pythonPackages.colorcet: init at 2.0.1
+Date: Sun, 14 Jul 2019 22:36:57 +0000
+Message-ID: <64751.patch.c3e533c45c78@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/7347c4cf79d568fe0be2e40716cf85877576050b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/c3e533c45c788a49a4deaaf65c2a17bc4ea5fba4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datashader/default.nix     | 85 +++++++++++++++++++
+ .../python-modules/colorcet/default.nix       | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/datashader/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colorcet/default.nix
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+diff --git a/pkgs/development/python-modules/colorcet/default.nix b/pkgs/development/python-modules/colorcet/default.nix
 new file mode 100644
-index 000000000000..8ce3012513c4
+index 000000000000..83095a6a5626
 --- /dev/null
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/development/python-modules/colorcet/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, dask
-+, distributed
-+, bokeh
-+, toolz
-+, datashape
-+, numba
-+, numpy
-+, pandas
-+, pillow
-+, xarray
-+, colorcet
 +, param
 +, pyct
-+, pyyaml
-+, requests
-+, scikitimage
-+, scipy
-+, pytest
-+, pytest-benchmark
-+, flake8
 +, nbsmoke
-+, fastparquet
-+, testpath
-+, nbconvert
++, flake8
++, pytest
++, pytest-mpl
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "datashader";
-+  version = "0.7.0";
++  pname = "colorcet";
++  version = "2.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "5baf218713dc1ad4791f7bcf606ef8f618273945e788c59f9573aebd7cb851f8";
++    sha256 = "ab1d16aba97f54af190631c7777c356b04b53de549672ff6b01c66d716eddff3";
 +  };
 +
 +  propagatedBuildInputs = [
-+    dask
-+    distributed
-+    bokeh
-+    toolz
-+    datashape
-+    numba
-+    numpy
-+    pandas
-+    pillow
-+    xarray
-+    colorcet
 +    param
 +    pyct
-+    pyyaml
-+    requests
-+    scikitimage
-+    scipy
-+    testpath
 +  ];
 +
 +  checkInputs = [
-+    pytest
-+    pytest-benchmark
-+    flake8
 +    nbsmoke
-+    fastparquet
-+    pandas
-+    nbconvert
++    pytest
++    flake8
++    pytest-mpl
 +  ];
 +
-+  postConfigure = ''
-+    substituteInPlace setup.py \
-+      --replace "'testpath<0.4'" "'testpath'"
-+  '';
-+
 +  checkPhase = ''
-+    pytest datashader
++    pytest colorcet
 +  '';
 +
 +  meta = with lib; {
-+    description = "Data visualization toolchain based on aggregating into a grid";
-+    homepage = https://datashader.org;
-+    license = licenses.bsd3;
++    description = "Collection of perceptually uniform colormaps";
++    homepage = https://colorcet.pyviz.org;
++    license = licenses.cc-by-40;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8e85d775f5d..d770cc9a9b9d 100644
+index d770cc9a9b9d..07699ad4881e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -348,6 +348,8 @@ in {
+@@ -1329,6 +1329,8 @@ in {
  
-   datasette = callPackage ../development/python-modules/datasette { };
+   circus = callPackage ../development/python-modules/circus {};
  
-+  datashader = callPackage ../development/python-modules/datashader { };
++  colorcet = callPackage ../development/python-modules/colorcet { };
 +
-   dbf = callPackage ../development/python-modules/dbf { };
+   colorclass = callPackage ../development/python-modules/colorclass {};
  
-   dbfread = callPackage ../development/python-modules/dbfread { };
+   colorlog = callPackage ../development/python-modules/colorlog { };
