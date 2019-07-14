@@ -1,27 +1,26 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.starfish: init at 0.1.3
-Date: Sun, 14 Jul 2019 18:13:18 +0000
-Message-ID: <64692.rc303255233@nixpkgs.nixlore.dev>
-In-Reply-To: <64692.rc303254659@nixpkgs.nixlore.dev>
-References: <64692@nixpkgs.nixlore.dev> <64692.rc303254659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncthing: 1.1.4 -> 1.2.0
+Date: Sun, 14 Jul 2019 18:22:13 +0000
+Message-ID: <64730.r261593613@nixpkgs.nixlore.dev>
+In-Reply-To: <64730@nixpkgs.nixlore.dev>
+References: <64730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64692#discussion_r303255233
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64730#pullrequestreview-261593613
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/regional/default.nix b/pkgs/development/python-modules/regional/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "regional";
-> +  version = "1.1.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "freeman-lab";
-> +    repo = "regional";
-> +    rev = "e3a29c58982e5cd3d5700131ac96e5e0b84fb981";
-
-fixed.
+while trying to use one of the binaries, i got this error:
+```
+./results/syncthing-gtk/bin/syncthing-gtk
+Traceback (most recent call last):
+  File "/nix/store/fgqzbqacdxi5jy1dy84adffvjn65br3x-syncthing-gtk-0.9.4/bin/..syncthing-gtk-wrapped-wrapped", line 38, in <module>
+    from syncthing_gtk.app import App
+  File "/nix/store/fgqzbqacdxi5jy1dy84adffvjn65br3x-syncthing-gtk-0.9.4/lib/python2.7/site-packages/syncthing_gtk/app.py", line 9, in <module>
+    from gi.repository import Gtk, Gio, Gdk, GLib, GdkPixbuf
+  File "/nix/store/kikf0730sv6d1wyzhmq6f1ihv3nfrh7c-python2.7-pygobject-3.32.1/lib/python2.7/site-packages/gi/importer.py", line 140, in load_module
+    raise ImportError(e)
+ImportError: Typelib file for namespace 'Pango', version '1.0' not found
+```
