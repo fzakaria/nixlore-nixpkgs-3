@@ -1,23 +1,25 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squid, squid4: bump/add patch fixing CVE-2019-13345
-Date: Sun, 14 Jul 2019 22:45:00 +0000
-Message-ID: <64744.rc303264725@nixpkgs.nixlore.dev>
-In-Reply-To: <64744.rc303263072@nixpkgs.nixlore.dev>
-References: <64744@nixpkgs.nixlore.dev> <64744.rc303263072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
+Date: Sun, 14 Jul 2019 22:47:43 +0000
+Message-ID: <64729.rc303264822@nixpkgs.nixlore.dev>
+In-Reply-To: <64729.rc303263497@nixpkgs.nixlore.dev>
+References: <64729@nixpkgs.nixlore.dev> <64729.rc303263497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64744#discussion_r303264725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729#discussion_r303264822
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
-> @@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
->      sha256 = "1n4f55g56b11qz4fazrnvgzx5wp6b6637c4qkbd1lrjwwqibchgx";
+> diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
+> @@ -8,6 +8,20 @@ stdenv.mkDerivation rec {
+>      sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
 >    };
 >  
 > +  patches = [
 > +    (fetchpatch {
+> +      name = "cve-2019-7165.patch";
+> +      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-7165.patch?inline=false";
 
-Yeah I'm kind of on the fence with this one - but the general policy these days seems to be only add the patch to nixpkgs if it's unavoidable. This is made less painful because once packages make it into nixpkgs the nix cache grabs a copy of all their http fetches. I can't remember the last time my machine had to fetch a patch from a third party url except when I'm reviewing unmerged work.
+I'd normally use `source.debian.org` but it doesn't seem to have been updated with the new package yet. Concerns about whitespace/git headers shouldn't be a problem because of `fetchpatch`'s normalization process, no?
