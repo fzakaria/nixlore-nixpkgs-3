@@ -1,81 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] pythonPackages.pytest-openfiles: init at 0.3.2
-Date: Sun, 14 Jul 2019 22:37:06 +0000
-Message-ID: <64751.patch.6b3283597fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] pythonPackages.pytest-arraydiff: init at 0.3
+Date: Sun, 14 Jul 2019 22:37:07 +0000
+Message-ID: <64751.patch.31cbb16a4ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/6b3283597fd3eff6bd097b6312b5abe18a439da9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/31cbb16a4ab435fe5907cafe66dde141b865fd45
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-openfiles/default.nix              | 42 +++++++++++++++++++
+ .../pytest-arraydiff/default.nix              | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-openfiles/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-arraydiff/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-openfiles/default.nix b/pkgs/development/python-modules/pytest-openfiles/default.nix
+diff --git a/pkgs/development/python-modules/pytest-arraydiff/default.nix b/pkgs/development/python-modules/pytest-arraydiff/default.nix
 new file mode 100644
-index 000000000000..dbce114d7bf8
+index 000000000000..4a59e22d1365
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-openfiles/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/pytest-arraydiff/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, numpy
++, six
 +, pytest
-+, psutil
++, astropy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-openfiles";
-+  version = "0.3.2";
++  pname = "pytest-arraydiff";
++  version = "0.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e51c91889eb9e4c75f47735efc57a1435f3f1182463600ba7bce7f2556a46884";
++    sha256 = "de2d62f53ecc107ed754d70d562adfa7573677a263216a7f19aa332f20dc6c15";
 +  };
 +
 +  propagatedBuildInputs = [
++    numpy
++    six
 +    pytest
-+    psutil
 +  ];
 +
 +  checkInputs = [
 +    pytest
++    astropy
 +  ];
-+
-+  postConfigure = ''
-+    # remove on next release
-+    substituteInPlace setup.cfg \
-+      --replace "[pytest]" "[tool:pytest]"
-+  '';
 +
 +  checkPhase = ''
 +    pytest
 +  '';
 +
 +  meta = with lib; {
-+    description = "Pytest plugin for detecting inadvertent open file handles";
-+    homepage = https://astropy.org;
++    description = "Pytest plugin to help with comparing array output from tests";
++    homepage = https://github.com/astrofrog/pytest-arraydiff;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd4664f93a0b..979a7078091f 100644
+index 979a7078091f..5fe037de0bec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1793,6 +1793,8 @@ in {
+@@ -1753,6 +1753,8 @@ in {
  
-   pytest-mock = callPackage ../development/python-modules/pytest-mock { };
+   pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
  
-+  pytest-openfiles = callPackage ../development/python-modules/pytest-openfiles { };
++  pytest-arraydiff = callPackage ../development/python-modules/pytest-arraydiff { };
 +
-   pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
+   pytest-benchmark = callPackage ../development/python-modules/pytest-benchmark { };
  
-   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
+   pytestcache = callPackage ../development/python-modules/pytestcache { };
