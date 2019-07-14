@@ -1,29 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
-Date: Sun, 14 Jul 2019 22:28:25 +0000
-Message-ID: <64729.rc303264207@nixpkgs.nixlore.dev>
-In-Reply-To: <64729.rc303263497@nixpkgs.nixlore.dev>
-References: <64729@nixpkgs.nixlore.dev> <64729.rc303263497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.coc-nvim: 0.0.72 -> 0.0.73 (and change override)
+Date: Sun, 14 Jul 2019 22:31:00 +0000
+Message-ID: <64749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729#discussion_r303264207
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64749
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
-> @@ -8,6 +8,20 @@ stdenv.mkDerivation rec {
->      sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "cve-2019-7165.patch";
-> +      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-7165.patch?inline=false";
+###### Motivation for this change
 
-What are your concerns? Salsa might disappear like alioth did?
+`coc.nvim` requires a `build/index.js` file that's only available in the release version. As such, auto-updating isn't possible with the current script since master doesn't contain this file.
 
-There are a few alternatives to fetching from salsa. `source.debian.org` exists that will probably never(?) go away. We can also extract patches from their source packages. We support fetching debian repo files via `mirror://debian/…` and then will fallback to another mirror that should always have any released debian package.
+The previous fix for this added the `index.js` file in for a given release, but this caused issues since when vimPlugins was auto-updated, the override wasn't always updated, resulting in the `index.js` file being out of sync with the rest of the plugin.
 
-In any case moving from salsa to something that does produce the same static content every time would be preferred (e.g. whitespace changes on gitlab upgrades, git version lines, …)
+This override solves that problem by completely overriding the plugin with a release version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64749
+base-commit: 6fe71e632c6a641cee53320c58119e0ae70146d5
