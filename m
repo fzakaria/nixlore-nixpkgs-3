@@ -1,37 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeromq: 4.3.1 -> 4.3.2, fixing CVE-2019-13132
-Date: Sun, 14 Jul 2019 16:39:42 +0000
-Message-ID: <64734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeromq: 4.3.1 -> 4.3.2
+Date: Sun, 14 Jul 2019 16:39:43 +0000
+Message-ID: <64734.patch.d1dc4a0f5222@nixpkgs.nixlore.dev>
+In-Reply-To: <64734@nixpkgs.nixlore.dev>
+References: <64734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64734/commits/d1dc4a0f5222ea5f519c9df02faf185fc851ef28
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-13132
-https://github.com/zeromq/libzmq/issues/3558
-
-The set of reverse dependencies is ... large, hence this is pointed at `staging`. I have _not_ attempted a `nox-review`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/zeromq/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64734
-base-commit: 4a39debcc114f767d4d44f9376c9a105de183c76
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index 9fc0c4ac2306..1d56742ba1c4 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zeromq-${version}";
+-  version = "4.3.1";
++  version = "4.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "zeromq";
+     repo = "libzmq";
+     rev = "v${version}";
+-    sha256 = "0z7ka82ihlsncqmf8jj4lnjyr418dzxfs0psx5mccqb09yx9shgm";
++    sha256 = "1q37z05i76ili31j6jlw8988iy6vxadlmd306f99phxfdpqa6bn9";
+   };
+ 
+   nativeBuildInputs = [ cmake asciidoc ];
