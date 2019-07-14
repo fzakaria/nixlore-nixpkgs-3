@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gweled: init at unstable-2018-02-15
-Date: Sun, 14 Jul 2019 12:57:33 +0000
-Message-ID: <60518.c511200582@nixpkgs.nixlore.dev>
-In-Reply-To: <60518@nixpkgs.nixlore.dev>
-References: <60518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python: 2018.12.1 -> 2019.4.11987
+Date: Sun, 14 Jul 2019 15:38:21 +0000
+Message-ID: <60428.closed.1563118701@nixpkgs.nixlore.dev>
+In-Reply-To: <60428@nixpkgs.nixlore.dev>
+References: <60428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60518#issuecomment-511200582
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60428
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/30
+Closed without merging.
