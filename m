@@ -1,42 +1,36 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] syncthing: fix syncthing-init NixOS test
-Date: Sun, 14 Jul 2019 12:51:17 +0000
-Message-ID: <64730.patch.f3547f679c73@nixpkgs.nixlore.dev>
-In-Reply-To: <64730@nixpkgs.nixlore.dev>
-References: <64730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosbox: 0.74-2 -> 0.74-3, fixing CVE-2019-7165, CVE-2019-12594
+Date: Sun, 14 Jul 2019 12:51:39 +0000
+Message-ID: <64731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64730/commits/f3547f679c737a66c58c28ddf91c71a9015f0e8a
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64731
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes the path to the syncthing config.xml
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-7165
+https://nvd.nist.gov/vuln/detail/CVE-2019-12594
 
-It used to be at `/var/lib/syncthing`, but now is at
-`/var/lib/syncthing/.config/syncthing`.
+See also #64729
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/tests/syncthing-init.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/syncthing-init.nix b/nixos/tests/syncthing-init.nix
-index 811a466ff941..0de76b688bdc 100644
---- a/nixos/tests/syncthing-init.nix
-+++ b/nixos/tests/syncthing-init.nix
-@@ -22,9 +22,13 @@ in {
-   };
- 
-   testScript = ''
-+    my $config;
-+
-     $machine->waitForUnit("syncthing-init.service");
--    $machine->succeed("cat /var/lib/syncthing/config.xml") =~ /${testId}/ or die;
--    $machine->succeed("cat /var/lib/syncthing/config.xml") =~ /testFolder/ or die;
-+    $config = $machine->succeed("cat /var/lib/syncthing/.config/syncthing/config.xml");
-+   
-+    $config =~ /${testId}/ or die;
-+    $config =~ /testFolder/ or die;
-   '';
- })
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64731
+base-commit: a62fa2f17fbfe0395fb9b67cee0a8451ef46211a
