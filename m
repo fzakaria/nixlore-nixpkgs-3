@@ -1,36 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosbox: 0.74-2 -> 0.74-3, fixing CVE-2019-7165, CVE-2019-12594
-Date: Sun, 14 Jul 2019 12:51:39 +0000
-Message-ID: <64731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosbox: 0.74-2 -> 0.74-3
+Date: Sun, 14 Jul 2019 12:51:40 +0000
+Message-ID: <64731.patch.428e2153139c@nixpkgs.nixlore.dev>
+In-Reply-To: <64731@nixpkgs.nixlore.dev>
+References: <64731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64731/commits/428e2153139c5dbb6e82ffff949b4e44b57b3ff6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-7165
-https://nvd.nist.gov/vuln/detail/CVE-2019-12594
-
-See also #64729
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixes CVE-2019-7165, CVE-2019-12594
 ---
+ pkgs/misc/emulators/dosbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64731
-base-commit: a62fa2f17fbfe0395fb9b67cee0a8451ef46211a
+diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
+index fb63554871a2..e72504916085 100644
+--- a/pkgs/misc/emulators/dosbox/default.nix
++++ b/pkgs/misc/emulators/dosbox/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, lib, fetchurl, makeDesktopItem, SDL, SDL_net, SDL_sound, libGLU_combined, libpng, graphicsmagick }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dosbox-0.74-2";
++  name = "dosbox-0.74-3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/dosbox/${name}.tar.gz";
+-    sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
++    sha256 = "02i648i50dwicv1vaql15rccv4g8h5blf5g6inv67lrfxpbkvlf0";
+   };
+ 
+   hardeningDisable = [ "format" ];
