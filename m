@@ -1,47 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Sun, 14 Jul 2019 16:40:54 +0000
-Message-ID: <64705.c511217438@nixpkgs.nixlore.dev>
-In-Reply-To: <64705@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
+Date: Sun, 14 Jul 2019 16:41:08 +0000
+Message-ID: <64716.c511217457@nixpkgs.nixlore.dev>
+In-Reply-To: <64716@nixpkgs.nixlore.dev>
+References: <64716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-511217438
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#issuecomment-511217457
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse No problem :blush:. If you run strings on ~/.local/share/Steam/appcache/appinfo.vdf, do you see proton_316_beta in there at all? If you do, I'm thinking that the magic number protontricks uses in the regex might be different on your install.
+As I mentioned in https://github.com/NixOS/nixpkgs/pull/63616, there are still issues with the python2 build. Seems to be a general problem with parallelism on python2, only manifests itself here because its such a big project and basically hopeless to build without a lot of parallelism (used 12 cores).
 
-This script should pull out the magic number, if that's the case:
-```python
-#!/usr/bin/env nix-shell
-#!nix-shell -i python '<nixpkgs>' -A protontricks
+I already added one patch to python2 (https://github.com/NixOS/nixpkgs/pull/64067), but I still saw the issue (sometimes, its transient) after that. I suspect the second part of the fix in the python ticket is also needed. That was never backported by debian, so I had to do it myself (being not very experienced with C). I've pushed those changes to the branch of the other PR. Its not very polished, which is why I didn't push it before.
 
-import binascii
-import os
-import re
-import struct
-import vdf
-from pathlib import Path
-
-tool_mapping_name = 'proton_316_beta'
-
-steam_path = os.path.join(Path.home(), '.local/share/Steam/')
-appinfo_path = os.path.join(steam_path, 'appcache/appinfo.vdf')
-
-with open(appinfo_path, 'rb') as f:
-    vdf_data = f.read().hex()
-    appid_regex = '({0})(.{{16}})(.{{8}})'.format(bytes(tool_mapping_name, 'utf-8').hex())
-
-    magic = None
-    for match in re.finditer(appid_regex, vdf_data):
-        magic = match.group(2)
-        app_id = struct.unpack('<I', binascii.unhexlify(match.group(3)))[0]
-        print('name: {}, app_id: {}, magic: {}'.format(tool_mapping_name, app_id, magic))
-
-    if magic is None:
-        print("Failed to find '{}' in appinfo".format(tool_mapping_name))
-```
-The magic number used in the regex is: 0002617070696400
+I don't have time to work on this or give extensive review right now. But I can answer questions if you have any.
