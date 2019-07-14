@@ -1,15 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 0.27.0 -> 0.28.0
-Date: Sun, 14 Jul 2019 20:05:54 +0000
-Message-ID: <64633.c511231291@nixpkgs.nixlore.dev>
-In-Reply-To: <64633@nixpkgs.nixlore.dev>
-References: <64633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add modprobe.d config options for stage 1 (initrd)
+Date: Sun, 14 Jul 2019 20:06:24 +0000
+Message-ID: <64737.c511231325@nixpkgs.nixlore.dev>
+In-Reply-To: <64737@nixpkgs.nixlore.dev>
+References: <64737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64633#issuecomment-511231291
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64737#issuecomment-511231325
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any darwin user can help me to fix the build failure. I don't have access to a darwin machine.
+Just a note: there is a similar PR open that you may be interested in #54891.
