@@ -1,42 +1,124 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] pythonPackages.datashape: refactor fix broken package
-Date: Sun, 14 Jul 2019 22:36:55 +0000
-Message-ID: <64751.patch.bdf796a9b6db@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] pythonPackages.datashader: init at 0.7.0
+Date: Sun, 14 Jul 2019 22:36:56 +0000
+Message-ID: <64751.patch.7347c4cf79d5@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/bdf796a9b6dbf9b3fc8628ef67be05b1b396494d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/7347c4cf79d568fe0be2e40716cf85877576050b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datashape/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/datashader/default.nix     | 85 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datashader/default.nix
 
-diff --git a/pkgs/development/python-modules/datashape/default.nix b/pkgs/development/python-modules/datashape/default.nix
-index 63191aa224e3..bb2e65125b7d 100644
---- a/pkgs/development/python-modules/datashape/default.nix
-+++ b/pkgs/development/python-modules/datashape/default.nix
-@@ -34,7 +34,8 @@ in buildPythonPackage rec {
-   # Disable several tests
-   # https://github.com/blaze/datashape/issues/232
-   checkPhase = ''
--    py.test -k "not test_validate and not test_nested_iteratables and not test_validate_dicts and not test_tuples_can_be_records_too" datashape/tests
-+    pytest --ignore datashape/tests/test_str.py \
-+           --ignore datashape/tests/test_user.py
-   '';
- 
-   meta = {
-@@ -42,7 +43,5 @@ in buildPythonPackage rec {
-     description = "A data description language";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ fridh ];
--    # Package is no longer maintained upstream, and more and more tests are failing.
--    broken = true;
-   };
--}
-\ No newline at end of file
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+new file mode 100644
+index 000000000000..8ce3012513c4
+--- /dev/null
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -0,0 +1,85 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, dask
++, distributed
++, bokeh
++, toolz
++, datashape
++, numba
++, numpy
++, pandas
++, pillow
++, xarray
++, colorcet
++, param
++, pyct
++, pyyaml
++, requests
++, scikitimage
++, scipy
++, pytest
++, pytest-benchmark
++, flake8
++, nbsmoke
++, fastparquet
++, testpath
++, nbconvert
++}:
++
++buildPythonPackage rec {
++  pname = "datashader";
++  version = "0.7.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "5baf218713dc1ad4791f7bcf606ef8f618273945e788c59f9573aebd7cb851f8";
++  };
++
++  propagatedBuildInputs = [
++    dask
++    distributed
++    bokeh
++    toolz
++    datashape
++    numba
++    numpy
++    pandas
++    pillow
++    xarray
++    colorcet
++    param
++    pyct
++    pyyaml
++    requests
++    scikitimage
++    scipy
++    testpath
++  ];
++
++  checkInputs = [
++    pytest
++    pytest-benchmark
++    flake8
++    nbsmoke
++    fastparquet
++    pandas
++    nbconvert
++  ];
++
++  postConfigure = ''
++    substituteInPlace setup.py \
++      --replace "'testpath<0.4'" "'testpath'"
++  '';
++
++  checkPhase = ''
++    pytest datashader
++  '';
++
++  meta = with lib; {
++    description = "Data visualization toolchain based on aggregating into a grid";
++    homepage = https://datashader.org;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b8e85d775f5d..d770cc9a9b9d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -348,6 +348,8 @@ in {
+ 
+   datasette = callPackage ../development/python-modules/datasette { };
+ 
++  datashader = callPackage ../development/python-modules/datashader { };
++
+   dbf = callPackage ../development/python-modules/dbf { };
+ 
+   dbfread = callPackage ../development/python-modules/dbfread { };
