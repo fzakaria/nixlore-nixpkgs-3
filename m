@@ -1,91 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] pythonPackages.yt: init at 3.5.1
-Date: Sun, 14 Jul 2019 22:37:02 +0000
-Message-ID: <64751.patch.6e3d99da8503@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] pythonPackages.pydy: init at 0.5.0
+Date: Sun, 14 Jul 2019 22:37:03 +0000
+Message-ID: <64751.patch.d0a87e0a703a@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/6e3d99da8503136daf82b2ff48b013fbd610a63f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/d0a87e0a703a8649c188bc6262bc38f398248279
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/yt/default.nix | 52 +++++++++++++++++++
+ .../python-modules/pydy/default.nix           | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/yt/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydy/default.nix
 
-diff --git a/pkgs/development/python-modules/yt/default.nix b/pkgs/development/python-modules/yt/default.nix
+diff --git a/pkgs/development/python-modules/pydy/default.nix b/pkgs/development/python-modules/pydy/default.nix
 new file mode 100644
-index 000000000000..845fba749d69
+index 000000000000..8bdb2affc532
 --- /dev/null
-+++ b/pkgs/development/python-modules/yt/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/pydy/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, matplotlib
-+, setuptools
-+, sympy
-+, numpy
-+, ipython
-+, hdf5
 +, nose
 +, cython
-+, python
++, numpy
++, scipy
++, sympy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "yt";
-+  version = "3.5.1";
++  pname = "pydy";
++  version = "0.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "c8ef8eceb934dc189d63dc336109fad3002140a9a32b19f38d1812d5d5a30d71";
++    sha256 = "1b487a62b55a8c8664009b09bf789254b2c942cd704a380bedb1057418c94fa2";
 +  };
 +
-+  buildInputs = [
++  checkInputs = [
++    nose
 +    cython
 +  ];
 +
 +  propagatedBuildInputs = [
-+    matplotlib
-+    setuptools
-+    sympy
 +    numpy
-+    ipython
-+    hdf5
-+  ];
-+
-+  checkInputs = [
-+    nose
++    scipy
++    sympy
 +  ];
 +
 +  checkPhase = ''
-+    cd $out/${python.sitePackages}
-+    HOME=$(mktemp -d) nosetests yt
++    nosetests
 +  '';
 +
 +  meta = with lib; {
-+    description = "An analysis and visualization toolkit for volumetric data";
-+    homepage = https://github.com/yt-project/yt;
++    description = "Python tool kit for multi-body dynamics";
++    homepage = http://pydy.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a3eb70b108f..5d3cac92ff79 100644
+index 5d3cac92ff79..8d7555e831e5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1030,6 +1030,8 @@ in {
+@@ -708,6 +708,8 @@ in {
  
-   yarg = callPackage ../development/python-modules/yarg { };
+   pydocumentdb = callPackage ../development/python-modules/pydocumentdb { };
  
-+  yt = callPackage ../development/python-modules/yt { };
++  pydy = callPackage ../development/python-modules/pydy { };
 +
-   # packages defined here
+   pyexiv2 = disabledIf isPy3k (toPythonModule (callPackage ../development/python-modules/pyexiv2 {}));
  
-   aafigure = callPackage ../development/python-modules/aafigure { };
+   py3exiv2 = callPackage ../development/python-modules/py3exiv2 { };
