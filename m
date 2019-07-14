@@ -1,31 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Sun, 14 Jul 2019 12:37:41 +0000
-Message-ID: <64705.c511199155@nixpkgs.nixlore.dev>
-In-Reply-To: <64705@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
+Date: Sun, 14 Jul 2019 12:51:12 +0000
+Message-ID: <64729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-511199155
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MetaDark I built & installed `protontricks` on my stable NixOS system, ran the program, selected a game, and got the following error:
-```
-~> protontricks --gui
-Traceback (most recent call last):
-  File "/nix/store/6slrbp5hb8ijd5gv7fb6k80jmp8g3176-protontricks-1.2.2/bin/.protontricks-wrapped", line 11, in <module>
-    sys.exit(main())
-  File "/nix/store/6slrbp5hb8ijd5gv7fb6k80jmp8g3176-protontricks-1.2.2/lib/python3.7/site-packages/protontricks/cli.py", line 178, in main
-    steam_path=steam_path, steam_apps=steam_apps, appid=steam_app.appid
-  File "/nix/store/6slrbp5hb8ijd5gv7fb6k80jmp8g3176-protontricks-1.2.2/lib/python3.7/site-packages/protontricks/steam.py", line 356, in find_proton_app
-    steam_path=steam_path, steam_apps=steam_apps, appid=appid)
-  File "/nix/store/6slrbp5hb8ijd5gv7fb6k80jmp8g3176-protontricks-1.2.2/lib/python3.7/site-packages/protontricks/steam.py", line 317, in find_steam_proton_app
-    proton_appid = re.search(appid_regex, appinfo).group(2)
-AttributeError: 'NoneType' object has no attribute 'group'
-```
-I have never used `protontricks` before so I'm not sure where things went wrong. On the plus side when I launched `protontricks` it showed me my steam library which is using proton.
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-7165
+https://nvd.nist.gov/vuln/detail/CVE-2019-12594
 
-Any thoughts?
+https://sourceforge.net/p/dosbox/bugs/508/
+
+Raw patches aren't easily extractable from sourceforge's repos, so am using debian's package SCM.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64729
+base-commit: a6598a6c8656557ccd9ac85396dc56e5af8e1135
