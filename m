@@ -1,34 +1,42 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyspark: call wrapped python script correctly
-Date: Sun, 14 Jul 2019 20:34:02 +0000
-Message-ID: <64740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyspark: call wrapped python script correctly
+Date: Sun, 14 Jul 2019 20:34:03 +0000
+Message-ID: <64740.patch.e4942731b45c@nixpkgs.nixlore.dev>
+In-Reply-To: <64740@nixpkgs.nixlore.dev>
+References: <64740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64740/commits/e4942731b45cb0e7d7ba331e61025d88bcedbb07
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See #64358. `pyspark` tries to figure out `SPARK_HOME` by calling a Python script, but it has already been wrapped. This change invokes the wrapped script correctly, as well as sets a correct search path for the `pyspark` package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See #64358
 ---
+ pkgs/development/python-modules/pyspark/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64740
-base-commit: 979710b4a0e5f0060e9ded6c819c6d0f1a09fe5f
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+index 45c84d167539..5549c48f38a0 100644
+--- a/pkgs/development/python-modules/pyspark/default.nix
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -17,6 +17,18 @@ buildPythonPackage rec {
+     substituteInPlace setup.py --replace py4j==0.10.7 'py4j>=0.10.7,<0.11'
+   '';
+ 
++  postFixup = ''
++    # find_python_home.py has been wrapped as a shell script
++    substituteInPlace $out/bin/find-spark-home \
++        --replace 'export SPARK_HOME=$($PYSPARK_DRIVER_PYTHON "$FIND_SPARK_HOME_PYTHON_SCRIPT")' \
++                  'export SPARK_HOME=$("$FIND_SPARK_HOME_PYTHON_SCRIPT")'
++
++    # patch PYTHONPATH in pyspark so that it properly looks at SPARK_HOME
++    substituteInPlace $out/bin/pyspark \
++        --replace 'export PYTHONPATH="''${SPARK_HOME}/python/:$PYTHONPATH"' \
++                  'export PYTHONPATH="''${SPARK_HOME}/..:''${SPARK_HOME}/python/:$PYTHONPATH"'
++  '';
++
+   propagatedBuildInputs = [ py4j ];
+ 
+   # Tests assume running spark...
