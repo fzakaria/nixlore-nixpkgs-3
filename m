@@ -1,79 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] pythonPackages.aioftp: init at 0.13.0
-Date: Sun, 14 Jul 2019 22:37:11 +0000
-Message-ID: <64751.patch.c6c466a23289@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] pythonPackages.parfive: init at 1.0.0
+Date: Sun, 14 Jul 2019 22:37:12 +0000
+Message-ID: <64751.patch.11f1b15c124d@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/c6c466a23289551d9f41065e7926e1579f0749c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/11f1b15c124d106ae9519664a6f3c4fe96ee74bc
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioftp/default.nix         | 40 +++++++++++++++++++
+ .../python-modules/parfive/default.nix        | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioftp/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parfive/default.nix
 
-diff --git a/pkgs/development/python-modules/aioftp/default.nix b/pkgs/development/python-modules/aioftp/default.nix
+diff --git a/pkgs/development/python-modules/parfive/default.nix b/pkgs/development/python-modules/parfive/default.nix
 new file mode 100644
-index 000000000000..1d2b32a73b9e
+index 000000000000..26a3a613be44
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioftp/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/parfive/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, isPy27
++, tqdm
++, aiohttp
 +, pytest
++, setuptools_scm
++, pytest-localserver
++, pytest-socket
 +, pytest-asyncio
-+, pytestcov
-+, trustme
-+, async-timeout
++, aioftp
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioftp";
-+  version = "0.13.0";
-+  disabled = isPy27;
++  pname = "parfive";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "5711c03433b510c101e9337069033133cca19b508b5162b414bed24320de6c18";
++    sha256 = "15dc8466922c8fb1f814d3f7c3f3656191ac17b38fd7cc3350b9bf726e144ebb";
 +  };
++
++  buildInputs = [
++    setuptools_scm
++  ];
++
++  propagatedBuildInputs = [
++    tqdm
++    aiohttp
++    aioftp
++  ];
 +
 +  checkInputs = [
 +    pytest
++    pytest-localserver
++    pytest-socket
 +    pytest-asyncio
-+    pytestcov
-+    trustme
-+    async-timeout
 +  ];
 +
 +  checkPhase = ''
-+    pytest
++    # these two tests require network connection
++    pytest parfive -k "not test_ftp and not test_ftp_http"
 +  '';
 +
 +  meta = with lib; {
-+    description = "Ftp client/server for asyncio";
-+    homepage = https://github.com/aio-libs/aioftp;
-+    license = licenses.asl20;
++    description = "A HTTP and FTP parallel file downloader";
++    homepage = https://parfive.readthedocs.io/;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 180503fcb06b..d1d4a0f8b16f 100644
+index d1d4a0f8b16f..b8018750936e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1064,6 +1064,8 @@ in {
+@@ -3781,6 +3781,8 @@ in {
  
-   aioh2 = callPackage ../development/python-modules/aioh2 { };
+   paramz = callPackage ../development/python-modules/paramz { };
  
-+  aioftp = callPackage ../development/python-modules/aioftp { };
++  parfive = callPackage ../development/python-modules/parfive { };
 +
-   aiohttp = callPackage ../development/python-modules/aiohttp { };
+   parsel = callPackage ../development/python-modules/parsel { };
  
-   aiohttp-cors = callPackage ../development/python-modules/aiohttp-cors { };
+   parso = callPackage ../development/python-modules/parso { };
