@@ -1,49 +1,48 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
-Date: Sun, 14 Jul 2019 12:51:13 +0000
-Message-ID: <64729.patch.9f66b1baa269@nixpkgs.nixlore.dev>
-In-Reply-To: <64729@nixpkgs.nixlore.dev>
-References: <64729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] syncthing: 1.1.4 -> 1.2.0
+Date: Sun, 14 Jul 2019 12:51:14 +0000
+Message-ID: <64730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729/commits/9f66b1baa269d681228f101c8a4c6781fa9c05ea
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64730
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/dosbox/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
-index 878e98fa1665..61a6b4317c79 100644
---- a/pkgs/misc/emulators/dosbox/default.nix
-+++ b/pkgs/misc/emulators/dosbox/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, makeDesktopItem, SDL, SDL_net, SDL_sound, libGLU_combined, libpng }:
-+{ stdenv, lib, fetchurl, makeDesktopItem, SDL, SDL_net, SDL_sound, libGLU_combined, libpng, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   name = "dosbox-0.74-2";
-@@ -8,6 +8,20 @@ stdenv.mkDerivation rec {
-     sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "cve-2019-7165.patch";
-+      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-7165.patch?inline=false";
-+      sha256 = "12c2wq6l62x9iggg1hvs82xbdm5g5hirixvbzjpnjmkm8c4h4k38";
-+    })
-+    (fetchpatch {
-+      name = "cve-2019-12594.patch";
-+      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-12594.patch?inline=false";
-+      excludes = ["configure.in"];
-+      sha256 = "1zrv2vnb86gdq9z4irqflzf7lz3r6rc6m46k1hdb8ldl1c88w8jj";
-+    })
-+  ];
-+
-   hardeningDisable = [ "format" ];
- 
-   buildInputs = [ SDL SDL_net SDL_sound libGLU_combined libpng ];
+The motivation for this change is to upgrade syntching from 1.1.4 to 1.2.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions (Xubuntu)
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+   - [x] `syncthing-init` - failed; also fails with syncthing-1.1.4
+   - [X] `syncthing-relay` - passed
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+   - [x] `syncthing-gtk`
+   - [X] `qsyncthingtray`
+   - [x] `syncthing-tray`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after): before = 59608632, after = 61636056
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+##### Release notes
+
+- This release does not interoperate with Syncthing 0.14.45 or older.
+- This release adds QUIC with NAT traversal as a new transport protocol. TCP is usually more performant and remains the preferred way of connection when possible.
+- **This release adds automatic crash reporting. See https://docs.syncthing.net/users/crashrep.html for details.**
+- This release makes large / variable block size the only available mode of operation; small / fixed blocks are deprecated. See https://docs.syncthing.net/advanced/folder-uselargeblocks.html for details.
+- This release reverts the version naming change in #4586 (v1.1.4). Versions are now named with the time of their archiving, and the file modification time is unchanged when archiving. An exception to this is the "Trashcan" versioner which does not modify the name - instead it does set the file modification time the time of archiving.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64730
+base-commit: f8de2286751a713eeaca9530c7f604300809bea5
