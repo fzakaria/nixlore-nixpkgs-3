@@ -1,119 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/29] pythonPackages.sunpy: init at 1.0.2
-Date: Sun, 14 Jul 2019 22:37:17 +0000
-Message-ID: <64751.patch.bbb91d523bbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/29] pythonPackages.modeled: init at 0.1.8
+Date: Sun, 14 Jul 2019 22:37:18 +0000
+Message-ID: <64751.patch.a3304d8a612c@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/bbb91d523bbdafc3cfb0df472cbed8a8e7e9cab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/a3304d8a612c72a666790661990f4d4e5bbf59fa
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sunpy/default.nix          | 80 +++++++++++++++++++
+ .../python-modules/modeled/default.nix        | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/sunpy/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/modeled/default.nix
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
+diff --git a/pkgs/development/python-modules/modeled/default.nix b/pkgs/development/python-modules/modeled/default.nix
 new file mode 100644
-index 000000000000..252eafec465f
+index 000000000000..298c69194f20
 --- /dev/null
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/modeled/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, numpy
-+, scipy
-+, matplotlib
-+, pandas
-+, astropy
-+, parfive
-+, pythonOlder
-+, sqlalchemy
-+, scikitimage
-+, glymur
-+, beautifulsoup4
-+, drms
-+, python-dateutil
-+, zeep
-+, tqdm
-+, asdf
-+, astropy-helpers
-+, hypothesis
-+, pytest-astropy
-+, pytestcov
-+, pytest-mock
++, fetchPypi
++, zetup
++, six
++, moretools
++, pathpy
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sunpy";
-+  version = "1.0.2";
-+  disabled = pythonOlder "3.6";
++  pname = "modeled";
++  version = "0.1.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "sunpy";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0dmfzxxsjjax9wf2ljyl4z07pxbshrj828zi5qnsa9rgk4148q9x";
++  src = fetchPypi {
++    extension = "zip";
++    inherit pname version;
++    sha256 = "64934c68cfcdb75ed4a1ccadcfd5d2a46bf1b8e8e81dde89ef0f042c401e94f1";
 +  };
 +
++  buildInputs = [
++    zetup
++  ];
++
 +  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    matplotlib
-+    pandas
-+    astropy
-+    astropy-helpers
-+    parfive
-+    sqlalchemy
-+    scikitimage
-+    glymur
-+    beautifulsoup4
-+    drms
-+    python-dateutil
-+    zeep
-+    tqdm
-+    asdf
++    six
++    moretools
++    pathpy
 +  ];
 +
 +  checkInputs = [
-+    hypothesis
-+    pytest-astropy
-+    pytestcov
-+    pytest-mock
++    pytest
 +  ];
 +
-+  preBuild = ''
-+    export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
-+    export HOME=$(mktemp -d)
-+  '';
-+
 +  checkPhase = ''
-+    pytest sunpy -k "not test_rotation"
++    pytest test
 +  '';
 +
 +  meta = with lib; {
-+    description = "SunPy: Python for Solar Physics";
-+    homepage = https://sunpy.org;
-+    license = licenses.bsd2;
++    description = "Universal data modeling for Python";
++    homepage = https://bitbucket.org/userzimmermann/python-modeled;
++    license = licenses.lgpl3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f2ec1cdc305..ffe2224f5287 100644
+index ffe2224f5287..1feb6755616d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2471,6 +2471,8 @@ in {
+@@ -3472,6 +3472,8 @@ in {
  
-   subliminal = callPackage ../development/python-modules/subliminal {};
+   mockito = callPackage ../development/python-modules/mockito { };
  
-+  sunpy = callPackage ../development/python-modules/sunpy { };
++  modeled = callPackage ../development/python-modules/modeled { };
 +
-   hyperlink = callPackage ../development/python-modules/hyperlink {};
+   moderngl = callPackage ../development/python-modules/moderngl { };
  
-   zope_copy = callPackage ../development/python-modules/zope_copy {};
+   modestmaps = callPackage ../development/python-modules/modestmaps { };
