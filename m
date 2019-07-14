@@ -1,76 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] pythonPackages.pytest-remotedata: init at 0.3.1
-Date: Sun, 14 Jul 2019 22:37:05 +0000
-Message-ID: <64751.patch.b8e59a2b9e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] pythonPackages.pytest-openfiles: init at 0.3.2
+Date: Sun, 14 Jul 2019 22:37:06 +0000
+Message-ID: <64751.patch.6b3283597fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/b8e59a2b9e15501c5f2ece8163c4ff78e86a878f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/6b3283597fd3eff6bd097b6312b5abe18a439da9
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-remotedata/default.nix             | 37 +++++++++++++++++++
+ .../pytest-openfiles/default.nix              | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-remotedata/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-openfiles/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-remotedata/default.nix b/pkgs/development/python-modules/pytest-remotedata/default.nix
+diff --git a/pkgs/development/python-modules/pytest-openfiles/default.nix b/pkgs/development/python-modules/pytest-openfiles/default.nix
 new file mode 100644
-index 000000000000..2bf3a7f6cac4
+index 000000000000..dbce114d7bf8
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-remotedata/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pytest-openfiles/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, six
 +, pytest
++, psutil
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-remotedata";
-+  version = "0.3.1";
++  pname = "pytest-openfiles";
++  version = "0.3.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "15b75a38431da96a4da5e48b20a18e4dcc40d191abc199b17cb969f818530481";
++    sha256 = "e51c91889eb9e4c75f47735efc57a1435f3f1182463600ba7bce7f2556a46884";
 +  };
 +
 +  propagatedBuildInputs = [
-+    six
 +    pytest
++    psutil
 +  ];
 +
 +  checkInputs = [
 +    pytest
 +  ];
 +
++  postConfigure = ''
++    # remove on next release
++    substituteInPlace setup.cfg \
++      --replace "[pytest]" "[tool:pytest]"
++  '';
++
 +  checkPhase = ''
-+    # these tests require a network connection
-+    pytest --ignore tests/test_strict_check.py
++    pytest
 +  '';
 +
 +  meta = with lib; {
-+    description = "Pytest plugin for controlling remote data access";
++    description = "Pytest plugin for detecting inadvertent open file handles";
 +    homepage = https://astropy.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f11f711e918..fd4664f93a0b 100644
+index fd4664f93a0b..979a7078091f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1779,6 +1779,8 @@ in {
+@@ -1793,6 +1793,8 @@ in {
  
-   pytest-relaxed = callPackage ../development/python-modules/pytest-relaxed { };
+   pytest-mock = callPackage ../development/python-modules/pytest-mock { };
  
-+  pytest-remotedata = callPackage ../development/python-modules/pytest-remotedata { };
++  pytest-openfiles = callPackage ../development/python-modules/pytest-openfiles { };
 +
-   pytest-sanic = callPackage ../development/python-modules/pytest-sanic { };
+   pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
  
-   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
+   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
