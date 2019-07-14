@@ -1,20 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Sun, 14 Jul 2019 17:41:19 +0000
-Message-ID: <64705.c511221770@nixpkgs.nixlore.dev>
-In-Reply-To: <64705@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtutilities: init at 5.13.0
+Date: Sun, 14 Jul 2019 17:42:18 +0000
+Message-ID: <64570.rc303254263@nixpkgs.nixlore.dev>
+In-Reply-To: <64570.rc303213306@nixpkgs.nixlore.dev>
+References: <64570@nixpkgs.nixlore.dev> <64570.rc303213306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-511221770
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64570#discussion_r303254263
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MetaDark
-```
-$ strings ~/.local/share/Steam/appcache/appinfo.vdf | grep proton_316_beta
-proton_316_beta
-```
-And the results of script: `name: proton_316_beta, app_id: 926113646, magic: 00080070726f746f`
+> diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Martchus";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "03drxwpr3xdh4hm8pkd5mhjs0mzhz6634ldyq78pml39ciqm51nl";
+> +  };
+> +
+> +  buildInputs = [ qt5.qtbase cpp-utilities ];
+
+You need to add `qtbase` and `qttools` to the formal function arguments at the top
