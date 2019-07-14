@@ -1,80 +1,77 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] pythonPackages.pydy: init at 0.5.0
-Date: Sun, 14 Jul 2019 22:37:03 +0000
-Message-ID: <64751.patch.d0a87e0a703a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] pythonPackages.pytest-doctestplus: init at 0.3.0
+Date: Sun, 14 Jul 2019 22:37:04 +0000
+Message-ID: <64751.patch.7c8d078bc15e@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/d0a87e0a703a8649c188bc6262bc38f398248279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/7c8d078bc15e97e0cb2e3684ba903847d376804d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydy/default.nix           | 41 +++++++++++++++++++
+ .../pytest-doctestplus/default.nix            | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydy/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-doctestplus/default.nix
 
-diff --git a/pkgs/development/python-modules/pydy/default.nix b/pkgs/development/python-modules/pydy/default.nix
+diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
 new file mode 100644
-index 000000000000..8bdb2affc532
+index 000000000000..a132fdd26f85
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydy/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, cython
++, six
++, pytest
 +, numpy
-+, scipy
-+, sympy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pydy";
-+  version = "0.5.0";
++  pname = "pytest-doctestplus";
++  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1b487a62b55a8c8664009b09bf789254b2c942cd704a380bedb1057418c94fa2";
++    sha256 = "4e641bc720661c08ec3afe44a7951660cdff5e187259c433aa66e9ec2d5ccea1";
 +  };
 +
-+  checkInputs = [
-+    nose
-+    cython
++  propagatedBuildInputs = [
++    six
++    numpy
++    pytest
 +  ];
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    sympy
++  checkInputs = [
++    pytest
 +  ];
 +
 +  checkPhase = ''
-+    nosetests
++    pytest
 +  '';
 +
 +  meta = with lib; {
-+    description = "Python tool kit for multi-body dynamics";
-+    homepage = http://pydy.org;
++    description = "Pytest plugin with advanced doctest features";
++    homepage = https://astropy.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d3cac92ff79..8d7555e831e5 100644
+index 8d7555e831e5..4f11f711e918 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -708,6 +708,8 @@ in {
+@@ -1767,6 +1767,8 @@ in {
  
-   pydocumentdb = callPackage ../development/python-modules/pydocumentdb { };
+   pytest-django = callPackage ../development/python-modules/pytest-django { };
  
-+  pydy = callPackage ../development/python-modules/pydy { };
++  pytest-doctestplus = callPackage ../development/python-modules/pytest-doctestplus { };
 +
-   pyexiv2 = disabledIf isPy3k (toPythonModule (callPackage ../development/python-modules/pyexiv2 {}));
+   pytest-faulthandler = callPackage ../development/python-modules/pytest-faulthandler { };
  
-   py3exiv2 = callPackage ../development/python-modules/py3exiv2 { };
+   pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
