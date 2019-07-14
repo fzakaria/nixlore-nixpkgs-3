@@ -1,94 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] pythonPackages.stumpy: init at 1.0
-Date: Sun, 14 Jul 2019 22:36:59 +0000
-Message-ID: <64751.patch.95cc3a5e6fe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] pythonPackages.clifford: init at 1.0.4
+Date: Sun, 14 Jul 2019 22:37:00 +0000
+Message-ID: <64751.patch.219589f0f108@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/95cc3a5e6fe42eda79c531fa18d4705d0f06004f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/219589f0f1080a1441b59eee1b4a604f78ee8209
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stumpy/default.nix         | 55 +++++++++++++++++++
+ .../python-modules/clifford/default.nix       | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/stumpy/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clifford/default.nix
 
-diff --git a/pkgs/development/python-modules/stumpy/default.nix b/pkgs/development/python-modules/stumpy/default.nix
+diff --git a/pkgs/development/python-modules/clifford/default.nix b/pkgs/development/python-modules/clifford/default.nix
 new file mode 100644
-index 000000000000..967e365dde0c
+index 000000000000..ca95ebbf1f3b
 --- /dev/null
-+++ b/pkgs/development/python-modules/stumpy/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/clifford/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +, numpy
 +, scipy
 +, numba
-+, pandas
-+, dask
-+, distributed
-+, coverage
-+, flake8
-+, black
-+, pytest
-+, codecov
++, future
++, h5py
++, nose
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "stumpy";
-+  version = "1.0";
++  pname = "clifford";
++  version = "1.0.4";
++  disabled = isPy27;
 +
-+  src = fetchFromGitHub {
-+    owner = "TDAmeritrade";
-+    repo = "stumpy";
-+    rev = "115e477c1eec9291ab7c1fd8da30d67a70854f8e"; # no git version tag
-+    sha256 = "0s2s3y855jjwdb7p55zx8lknplz58ghpw547yzmqisacr968b67w";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "7fc5aa76b4f73c697c0ebd2f86c5233e7ca0a5109b80147f4e711bc3de4b3f2c";
 +  };
 +
 +  propagatedBuildInputs = [
 +    numpy
 +    scipy
 +    numba
++    future
++    h5py
 +  ];
 +
 +  checkInputs = [
-+    pandas
-+    dask
-+    distributed
-+    coverage
-+    flake8
-+    black
-+    pytest
-+    codecov
++    nose
 +  ];
 +
++  preConfigure = ''
++    substituteInPlace setup.py \
++      --replace "'numba==0.43'" "'numba'"
++  '';
++
 +  checkPhase = ''
-+    pytest
++    nosetests
 +  '';
 +
 +  meta = with lib; {
-+    description = "A powerful and scalable library that can be used for a variety of time series data mining tasks";
-+    homepage = https://github.com/TDAmeritrade/stumpy;
++    description = "Numerical Geometric Algebra Module";
++    homepage = https://clifford.readthedocs.io;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 270ca66d60e0..91ed49e34543 100644
+index 91ed49e34543..2c82ab2588da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -975,6 +975,8 @@ in {
+@@ -330,6 +330,8 @@ in {
  
-   statistics = callPackage ../development/python-modules/statistics { };
+   cliff = callPackage ../development/python-modules/cliff { };
  
-+  stumpy = callPackage ../development/python-modules/stumpy { };
++  clifford = callPackage ../development/python-modules/clifford { };
 +
-   sumo = callPackage ../development/python-modules/sumo { };
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-   supervise_api = callPackage ../development/python-modules/supervise_api { };
+   cozy = callPackage ../development/python-modules/cozy { };
