@@ -1,79 +1,69 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] pythonPackages.pytest-socket: init at 0.3.3
-Date: Sun, 14 Jul 2019 22:37:09 +0000
-Message-ID: <64751.patch.c80eeceaed9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] pythonPackages.trustme: refactor add idna as dependency needed downstream
+Date: Sun, 14 Jul 2019 22:37:10 +0000
+Message-ID: <64751.patch.17328e9db9a3@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/c80eeceaed9d485aefdb6c9ed880c81a5c042d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/17328e9db9a3bcc57919c80062b68b5279f63a4e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-socket/default.nix  | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-socket/default.nix
+ .../python-modules/trustme/default.nix        | 29 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-socket/default.nix b/pkgs/development/python-modules/pytest-socket/default.nix
-new file mode 100644
-index 000000000000..a28970a8ec45
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-socket/default.nix
-@@ -0,0 +1,40 @@
+diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+index 6daa99aca6a6..e2ba008d3a0b 100644
+--- a/pkgs/development/python-modules/trustme/default.nix
++++ b/pkgs/development/python-modules/trustme/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k, cryptography, futures, pytest, pyopenssl, service-identity }:
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
++, isPy3k
++, cryptography
++, futures
 +, pytest
++, pyopenssl
++, service-identity
++, idna
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-socket";
-+  version = "0.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "miketheman";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1jbzkyp4xki81h01yl4vg3nrg9b6shsk1ryrmkaslffyhrqnj8zh";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pytest
-+  ];
-+
+ 
+ buildPythonPackage rec {
+   pname = "trustme";
+@@ -9,18 +19,25 @@ buildPythonPackage rec {
+     sha256 = "103f8n0c60593r0z8hh1zvk1bagxwnhrv3203xpiiddwqxalr04b";
+   };
+ 
+-  checkInputs = [ pytest pyopenssl service-identity ];
+-  checkPhase = ''
+-    py.test
+-  '';
 +  checkInputs = [
 +    pytest
++    pyopenssl
++    service-identity
 +  ];
 +
+   propagatedBuildInputs = [
+     cryptography
++    idna
+   ] ++ lib.optionals (!isPy3k) [
+     futures
+   ];
+ 
 +  checkPhase = ''
 +    pytest
 +  '';
 +
-+  # unsurprisingly pytest-socket require network for majority of tests
-+  # to pass...
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Pytest Plugin to disable socket calls during tests";
-+    homepage = https://github.com/miketheman/pytest-socket;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f025f9a6c060..180503fcb06b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1823,6 +1823,8 @@ in {
- 
-   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
- 
-+  pytest-socket = callPackage ../development/python-modules/pytest-socket { };
-+
-   pytestcov = callPackage ../development/python-modules/pytest-cov { };
- 
-   pytest-expect = callPackage ../development/python-modules/pytest-expect { };
+   meta = {
+-    description = "#1 quality TLS certs while you wait, for the discerning tester";
++    description = "High quality TLS certs while you wait, for the discerning tester";
+     homepage = https://github.com/python-trio/trustme;
+     license = with lib.licenses; [ mit asl20 ];
+     maintainers = with lib.maintainers; [ catern ];
