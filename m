@@ -1,19 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
-Date: Sun, 14 Jul 2019 16:56:31 +0000
-Message-ID: <64716.rc303252533@nixpkgs.nixlore.dev>
-In-Reply-To: <64716.rc303239251@nixpkgs.nixlore.dev>
-References: <64716@nixpkgs.nixlore.dev> <64716.rc303239251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalyr: init at git-20190628
+Date: Sun, 14 Jul 2019 16:59:17 +0000
+Message-ID: <64721.rc303252756@nixpkgs.nixlore.dev>
+In-Reply-To: <64721.patch.a8d5f7a26e49@nixpkgs.nixlore.dev>
+References: <64721@nixpkgs.nixlore.dev> <64721.patch.a8d5f7a26e49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#discussion_r303252533
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64721#discussion_r303252756
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, bazel, cacert, enableNixHacks ? true }:
+> diff --git a/pkgs/development/python-modules/scalyr/default.nix b/pkgs/development/python-modules/scalyr/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  dontBuild = true;
+> +  
+> +  buildInputs = [ python ];
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out/bin/"
+> +    cp scalyr $out/bin/
 
-I didn't actually eliminate them, instead I force-enabled them by default for all Nix Bazel builds :D They are needed in the builder to ensure `NIX_*` environment variables always get passed.
+think you can use install here
