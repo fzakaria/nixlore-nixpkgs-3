@@ -1,71 +1,41 @@
-From: "Christian Wills" <cwills.dev@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add modprobe config options for stage 1 (initrd)
-Date: Sun, 14 Jul 2019 17:53:35 +0000
-Message-ID: <64737.patch.95aaab683ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <64737@nixpkgs.nixlore.dev>
-References: <64737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
+Date: Sun, 14 Jul 2019 17:54:06 +0000
+Message-ID: <64705.c511222707@nixpkgs.nixlore.dev>
+In-Reply-To: <64705@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64737/commits/95aaab683ed5c047b548100081bcdf7f334e7c83
-X-GitHub-Login: ChrisWills
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-511222707
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stage-1.nix | 35 +++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+@aanderse If you still want to try it out, you can use this patch in the nix expression:
+```patch
+From 0bf70a56b6a8597a6e30e9dbf7ef061f4bc17936 Mon Sep 17 00:00:00 2001
+From: MetaDark <kira.bruneau@gmail.com>
+Date: Sun, 14 Jul 2019 13:52:48 -0400
+Subject: [PATCH] custom magic number
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 788e3f4a2ab1..330014908a02 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -311,6 +311,15 @@ let
-             '';
-           symlink = "/etc/modprobe.d/ubuntu.conf";
-         }
-+
-+        { object = pkgs.writeText "nixos.conf"
-+	  ''
-+            ${flip concatMapStrings config.boot.initrd.blacklistedKernelModules (name: '' blacklist ${name} '')}
-+            ${config.boot.initrd.extraModprobeConfig}
-+          '';
-+          symlink = "/etc/modprobe.d/nixos.conf";
-+        }
-+
-         { object = pkgs.kmod-debian-aliases;
-           symlink = "/etc/modprobe.d/debian.conf";
-         }
-@@ -389,6 +398,32 @@ in
-       '';
-     };
- 
-+    boot.initrd.blacklistedKernelModules = mkOption {
-+      type = types.listOf types.str;
-+      default = [];
-+      example = [ "cirrusfb" "i2c_piix4" ];
-+      description = ''
-+        List of names of kernel modules that should not be loaded
-+        automatically by the hardware probing code in stage 1.
-+      '';
-+    };
-+
-+    boot.initrd.extraModprobeConfig = mkOption {
-+      default = "";
-+      example =
-+        ''
-+          options parport_pc io=0x378 irq=7 dma=1
-+        '';
-+      description = ''
-+        Any additional configuration to be appended to the generated
-+        <filename>modprobe.conf</filename> in stage 1.  This is
-+        typically used to specify module options.  See
-+        <citerefentry><refentrytitle>modprobe.conf</refentrytitle>
-+        <manvolnum>5</manvolnum></citerefentry> for details.
-+      '';
-+      type = types.lines;
-+    };
-+
-     boot.initrd.checkJournalingFS = mkOption {
-       default = true;
-       type = types.bool;
+---
+ src/protontricks/steam.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/protontricks/steam.py b/src/protontricks/steam.py
+index d70c416..eabcb96 100644
+--- a/src/protontricks/steam.py
++++ b/src/protontricks/steam.py
+@@ -310,7 +310,7 @@ def find_steam_proton_app(steam_path, steam_apps, appid=None):
+     # ```
+     # proton_316_beta..appid.
+     # ```
+-    appid_regex = "({name_ascii}0002617070696400)([a-z0-9]{{8}})".format(
++    appid_regex = "({name_ascii}00080070726f746f)([a-z0-9]{{8}})".format(
+         name_ascii=str(binascii.hexlify(bytes(name, "utf-8")), "utf-8")
+     )
+     # The second group contains the App ID as a 32-bit integer in little-endian
+-- 
+2.22.0
+```
