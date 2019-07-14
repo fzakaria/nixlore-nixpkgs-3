@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] proj: 5.2.0 -> 6.1.1
-Date: Sun, 14 Jul 2019 08:21:58 +0000
-Message-ID: <64551.rc303233005@nixpkgs.nixlore.dev>
-In-Reply-To: <64551.rc303231990@nixpkgs.nixlore.dev>
-References: <64551@nixpkgs.nixlore.dev> <64551.rc303231990@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2019 08:24:10 +0000
+Message-ID: <64551.rc303233081@nixpkgs.nixlore.dev>
+In-Reply-To: <64551.rc303231831@nixpkgs.nixlore.dev>
+References: <64551@nixpkgs.nixlore.dev> <64551.rc303231831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551#discussion_r303233005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64551#discussion_r303233081
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,5 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -10553,6 +10553,8 @@ in
 >  
 >    gdal_1_11 = callPackage ../development/libraries/gdal/gdal-1_11.nix { };
+>  
+> +  gdal_2_4_0 = callPackage ../development/libraries/gdal/2.4.0.nix { };
 
-Fair, I'm still at the point with nix where it's just interesting to poke around and see how it works. Learn a lot about linux internals, and different ways to do builds as well.
+should I worry about doing a patch release? Honestly i just don't want to rebuild everything that relies on gdal, lol
