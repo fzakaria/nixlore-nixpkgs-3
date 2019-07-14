@@ -1,49 +1,47 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] pythonPackages.pytest-doctestplus: init at 0.3.0
-Date: Sun, 14 Jul 2019 22:37:04 +0000
-Message-ID: <64751.patch.7c8d078bc15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] pythonPackages.pytest-remotedata: init at 0.3.1
+Date: Sun, 14 Jul 2019 22:37:05 +0000
+Message-ID: <64751.patch.b8e59a2b9e15@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/7c8d078bc15e97e0cb2e3684ba903847d376804d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/b8e59a2b9e15501c5f2ece8163c4ff78e86a878f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-doctestplus/default.nix            | 38 +++++++++++++++++++
+ .../pytest-remotedata/default.nix             | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-doctestplus/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-remotedata/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+diff --git a/pkgs/development/python-modules/pytest-remotedata/default.nix b/pkgs/development/python-modules/pytest-remotedata/default.nix
 new file mode 100644
-index 000000000000..a132fdd26f85
+index 000000000000..2bf3a7f6cac4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/pytest-remotedata/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, six
 +, pytest
-+, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-doctestplus";
-+  version = "0.3.0";
++  pname = "pytest-remotedata";
++  version = "0.3.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4e641bc720661c08ec3afe44a7951660cdff5e187259c433aa66e9ec2d5ccea1";
++    sha256 = "15b75a38431da96a4da5e48b20a18e4dcc40d191abc199b17cb969f818530481";
 +  };
 +
 +  propagatedBuildInputs = [
 +    six
-+    numpy
 +    pytest
 +  ];
 +
@@ -52,26 +50,27 @@ index 000000000000..a132fdd26f85
 +  ];
 +
 +  checkPhase = ''
-+    pytest
++    # these tests require a network connection
++    pytest --ignore tests/test_strict_check.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "Pytest plugin with advanced doctest features";
++    description = "Pytest plugin for controlling remote data access";
 +    homepage = https://astropy.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d7555e831e5..4f11f711e918 100644
+index 4f11f711e918..fd4664f93a0b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1767,6 +1767,8 @@ in {
+@@ -1779,6 +1779,8 @@ in {
  
-   pytest-django = callPackage ../development/python-modules/pytest-django { };
+   pytest-relaxed = callPackage ../development/python-modules/pytest-relaxed { };
  
-+  pytest-doctestplus = callPackage ../development/python-modules/pytest-doctestplus { };
++  pytest-remotedata = callPackage ../development/python-modules/pytest-remotedata { };
 +
-   pytest-faulthandler = callPackage ../development/python-modules/pytest-faulthandler { };
+   pytest-sanic = callPackage ../development/python-modules/pytest-sanic { };
  
-   pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
+   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
