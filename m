@@ -1,37 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.03] redis: 5.0.3 -> 5.0.5, fixing CVE-2019-10192 & CVE-2019-10193
-Date: Sun, 14 Jul 2019 11:15:09 +0000
-Message-ID: <64724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 5.0.3 -> 5.0.5
+Date: Sun, 14 Jul 2019 11:15:10 +0000
+Message-ID: <64724.patch.7e36e7f652b5@nixpkgs.nixlore.dev>
+In-Reply-To: <64724@nixpkgs.nixlore.dev>
+References: <64724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64724/commits/7e36e7f652b5243550df94531a8febcf3218a712
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-10192
-https://nvd.nist.gov/vuln/detail/CVE-2019-10193
-
-_Builds_ fine on macos 10.13, but the reverse dependencies seem very unhappy on my machine with or without this bump, so unable to sensibly check them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixing CVE-2019-10192 and CVE-2019-10193
 ---
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64724
-base-commit: cf16778cd6870d349581eb30e350ff2f95a55e06
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index d6cade72a87e..0ce948c715e0 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.0.3";
++  version = "5.0.5";
+   name = "redis-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "00iyv4ybcgm5xxcm85lg1p99q7xijm05cpadlxa65chpz3fv9472";
++    sha256 = "0xd3ak527cnkz2cn422l2ag9nsa6mhv7y2y49zwqy7fjk6bh0f91";
+   };
+ 
+   buildInputs = [ lua ];
