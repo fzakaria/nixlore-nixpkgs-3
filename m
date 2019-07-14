@@ -1,44 +1,47 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] firefox: 67.0.4 -> 68.0, firefox-esr: 60.7.2esr -> 68.0esr, rust-cbindgen: 0.8.3 -> 0.8.7 (v2)
-Date: Sun, 14 Jul 2019 21:06:10 +0000
-Message-ID: <64742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rust-cbindgen: 0.8.3 -> 0.8.7
+Date: Sun, 14 Jul 2019 21:06:11 +0000
+Message-ID: <64742.patch.8f2d6a5709aa@nixpkgs.nixlore.dev>
+In-Reply-To: <64742@nixpkgs.nixlore.dev>
+References: <64742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64742/commits/8f2d6a5709aa89f91dbac5b8a81e1b2457becd06
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Newer revision of #64733 since I am not allowed to update the source branch.
-
-- Critical security fixes
-- Other improvements
-- ESR is now based on version 68.
-
-https://www.mozilla.org/en-US/firefox/68.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2019-21/
-
-Compiling all the versions now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cbindgen/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64742
-base-commit: 161927b1b1b106ae2ea9a48cb9ac298529eee97f
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index bce1e273cc41..ca4b6825a38f 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,19 +2,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "rust-cbindgen-${version}";
+-  version = "0.8.3";
++  version = "0.8.7";
+ 
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "08zlnk1k1nddjciccfdcplxqngsnz6ml3zxm57mijabzybry8zz1";
++    sha256 = "040rivayr0dgmrhlly5827c850xbr0j5ngiy6rvwyba5j9iv2x0y";
+   };
+ 
+   cargoSha256 = "1nig4891p7ii4z4f4j4d4pxx39f501g7yrsygqbpkr1nrgjip547";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
++  # https://github.com/eqrion/cbindgen/issues/338
++  RUSTC_BOOTSTRAP = 1;
++
+   meta = with stdenv.lib; {
+     description = "A project for generating C bindings from Rust code";
+     homepage = https://github.com/eqrion/cbindgen;
