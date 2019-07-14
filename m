@@ -1,69 +1,71 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/29] pythonPackages.colorcet: init at 0.10
-Date: Sun, 14 Jul 2019 22:36:58 +0000
-Message-ID: <64751.patch.93379880c298@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/29] pythonPackages.stumpy: init at 1.0
+Date: Sun, 14 Jul 2019 22:36:59 +0000
+Message-ID: <64751.patch.95cc3a5e6fe4@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/93379880c2986caad00023b916117eb464767610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/95cc3a5e6fe42eda79c531fa18d4705d0f06004f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colorcet/default.nix       |  4 ++
- .../python-modules/pytest-mpl/default.nix     | 37 +++++++++++++++++++
+ .../python-modules/stumpy/default.nix         | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-mpl/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stumpy/default.nix
 
-diff --git a/pkgs/development/python-modules/colorcet/default.nix b/pkgs/development/python-modules/colorcet/default.nix
-index 83095a6a5626..6a7328aaf73c 100644
---- a/pkgs/development/python-modules/colorcet/default.nix
-+++ b/pkgs/development/python-modules/colorcet/default.nix
-@@ -31,6 +31,10 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
-+    export HOME=$(mktemp -d)
-+    mkdir -p $HOME/.config/matplotlib
-+    echo "backend: ps" > $HOME/.config/matplotlib/matplotlibrc
-+
-     pytest colorcet
-   '';
- 
-diff --git a/pkgs/development/python-modules/pytest-mpl/default.nix b/pkgs/development/python-modules/pytest-mpl/default.nix
+diff --git a/pkgs/development/python-modules/stumpy/default.nix b/pkgs/development/python-modules/stumpy/default.nix
 new file mode 100644
-index 000000000000..c3bd4c59f049
+index 000000000000..967e365dde0c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-mpl/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/stumpy/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, numpy
++, scipy
++, numba
++, pandas
++, dask
++, distributed
++, coverage
++, flake8
++, black
 +, pytest
-+, matplotlib
-+, nose
++, codecov
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-mpl";
-+  version = "0.10";
++  pname = "stumpy";
++  version = "1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "7006e63bf1ca9c50bea3d189c0f862751a16ce40bb373197b218f57af5b837c0";
++  src = fetchFromGitHub {
++    owner = "TDAmeritrade";
++    repo = "stumpy";
++    rev = "115e477c1eec9291ab7c1fd8da30d67a70854f8e"; # no git version tag
++    sha256 = "0s2s3y855jjwdb7p55zx8lknplz58ghpw547yzmqisacr968b67w";
 +  };
 +
 +  propagatedBuildInputs = [
-+    matplotlib
-+    nose
++    numpy
++    scipy
++    numba
 +  ];
 +
 +  checkInputs = [
++    pandas
++    dask
++    distributed
++    coverage
++    flake8
++    black
 +    pytest
++    codecov
 +  ];
 +
 +  checkPhase = ''
@@ -71,22 +73,22 @@ index 000000000000..c3bd4c59f049
 +  '';
 +
 +  meta = with lib; {
-+    description = "pytest plugin to help with testing figures output from Matplotlib";
-+    homepage = https://github.com/matplotlib/pytest-mpl;
++    description = "A powerful and scalable library that can be used for a variety of time series data mining tasks";
++    homepage = https://github.com/TDAmeritrade/stumpy;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07699ad4881e..270ca66d60e0 100644
+index 270ca66d60e0..91ed49e34543 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1775,6 +1775,8 @@ in {
+@@ -975,6 +975,8 @@ in {
  
-   pytest-isort = callPackage ../development/python-modules/pytest-isort { };
+   statistics = callPackage ../development/python-modules/statistics { };
  
-+  pytest-mpl = callPackage ../development/python-modules/pytest-mpl { };
++  stumpy = callPackage ../development/python-modules/stumpy { };
 +
-   pytest-mock = callPackage ../development/python-modules/pytest-mock { };
+   sumo = callPackage ../development/python-modules/sumo { };
  
-   pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
+   supervise_api = callPackage ../development/python-modules/supervise_api { };
