@@ -1,39 +1,49 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
-Date: Sun, 14 Jul 2019 12:51:12 +0000
-Message-ID: <64729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
+Date: Sun, 14 Jul 2019 12:51:13 +0000
+Message-ID: <64729.patch.9f66b1baa269@nixpkgs.nixlore.dev>
+In-Reply-To: <64729@nixpkgs.nixlore.dev>
+References: <64729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729/commits/9f66b1baa269d681228f101c8a4c6781fa9c05ea
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-7165
-https://nvd.nist.gov/vuln/detail/CVE-2019-12594
-
-https://sourceforge.net/p/dosbox/bugs/508/
-
-Raw patches aren't easily extractable from sourceforge's repos, so am using debian's package SCM.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/dosbox/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64729
-base-commit: a6598a6c8656557ccd9ac85396dc56e5af8e1135
+diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
+index 878e98fa1665..61a6b4317c79 100644
+--- a/pkgs/misc/emulators/dosbox/default.nix
++++ b/pkgs/misc/emulators/dosbox/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, makeDesktopItem, SDL, SDL_net, SDL_sound, libGLU_combined, libpng }:
++{ stdenv, lib, fetchurl, makeDesktopItem, SDL, SDL_net, SDL_sound, libGLU_combined, libpng, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   name = "dosbox-0.74-2";
+@@ -8,6 +8,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "cve-2019-7165.patch";
++      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-7165.patch?inline=false";
++      sha256 = "12c2wq6l62x9iggg1hvs82xbdm5g5hirixvbzjpnjmkm8c4h4k38";
++    })
++    (fetchpatch {
++      name = "cve-2019-12594.patch";
++      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-12594.patch?inline=false";
++      excludes = ["configure.in"];
++      sha256 = "1zrv2vnb86gdq9z4irqflzf7lz3r6rc6m46k1hdb8ldl1c88w8jj";
++    })
++  ];
++
+   hardeningDisable = [ "format" ];
+ 
+   buildInputs = [ SDL SDL_net SDL_sound libGLU_combined libpng ];
