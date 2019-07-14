@@ -1,20 +1,32 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify + PulseAudio : No Sound
-Date: Sun, 14 Jul 2019 00:07:37 +0000
-Message-ID: <64686.c511162455@nixpkgs.nixlore.dev>
-In-Reply-To: <64686@nixpkgs.nixlore.dev>
-References: <64686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt-box-editor: init at unstable-2019-07-12
+Date: Sun, 14 Jul 2019 00:22:43 +0000
+Message-ID: <64677.rc303223118@nixpkgs.nixlore.dev>
+In-Reply-To: <64677.patch.ffaa9c8c3f5e@nixpkgs.nixlore.dev>
+References: <64677@nixpkgs.nixlore.dev> <64677.patch.ffaa9c8c3f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64686#issuecomment-511162455
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64677#discussion_r303223118
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BadDecisionsAlex it's really strange that the PulseAudio ALSA plugin is not working for you. Are you on a Z390 chipset or other recent hardware? Give this a try:
-`boot.kernelPackages = pkgs.linuxPackages_latest;`
+> diff --git a/pkgs/applications/misc/qt-box-editor/default.nix b/pkgs/applications/misc/qt-box-editor/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ qtbase qtsvg leptonica tesseract ];
+> +
+> +  nativeBuildInputs = [ qmake ];
+> +
+> +  preConfigure = ''
+> +    printf "INSTALLS += target\ntarget.path = $out/bin" >>  qt-box-editor.pro
 
-I had multiple audio and graphical problems before doing that.
+Can you submit this as a patch upstream?
 
-That said, I assume we should fix as before.
+In the patch `target.path` should be
+```
+target.path = $$PREFIX/bin
+```
