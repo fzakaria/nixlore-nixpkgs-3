@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumsi: Init at unstable-2018-12-12
-Date: Sat, 13 Jul 2019 10:52:26 +0000
-Message-ID: <55532.r261536950@nixpkgs.nixlore.dev>
-In-Reply-To: <55532@nixpkgs.nixlore.dev>
-References: <55532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2018.12.1 -> 2019.6.22090
+Date: Sun, 14 Jul 2019 09:22:01 +0000
+Message-ID: <55149.merged.1563096121@nixpkgs.nixlore.dev>
+In-Reply-To: <55149@nixpkgs.nixlore.dev>
+References: <55149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55532#pullrequestreview-261536950
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55149
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@dasJ If there is no alternative software that covers the functionality then you're correct there should be no issue packaging this. I see there are forks too. Great.
-
-As for the requested changes... this PR was filed some time ago so I know you know what to do :smile:
+Merged into master as 696767a9c9dc4b6b5066a3172c89138c0bb6e40d.
