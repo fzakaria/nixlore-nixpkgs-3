@@ -1,78 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] pythonPackages.pytest-arraydiff: init at 0.3
-Date: Sun, 14 Jul 2019 22:37:07 +0000
-Message-ID: <64751.patch.31cbb16a4ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] pythonPackages.pytest-astropy: init at 0.5.0
+Date: Sun, 14 Jul 2019 22:37:08 +0000
+Message-ID: <64751.patch.9c96c1de1d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/31cbb16a4ab435fe5907cafe66dde141b865fd45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/9c96c1de1d6f11fae5a521be3cfec0f8bcf97e7b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-arraydiff/default.nix              | 40 +++++++++++++++++++
+ .../python-modules/pytest-astropy/default.nix | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-arraydiff/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-astropy/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-arraydiff/default.nix b/pkgs/development/python-modules/pytest-arraydiff/default.nix
+diff --git a/pkgs/development/python-modules/pytest-astropy/default.nix b/pkgs/development/python-modules/pytest-astropy/default.nix
 new file mode 100644
-index 000000000000..4a59e22d1365
+index 000000000000..272b1fa56b90
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-arraydiff/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/pytest-astropy/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, numpy
-+, six
 +, pytest
-+, astropy
++, pytest-doctestplus
++, pytest-remotedata
++, pytest-openfiles
++, pytest-arraydiff
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-arraydiff";
-+  version = "0.3";
++  pname = "pytest-astropy";
++  version = "0.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "de2d62f53ecc107ed754d70d562adfa7573677a263216a7f19aa332f20dc6c15";
++    sha256 = "6f28fb81dcdfa745f423b8f6d0303d97357d775b4128bcc2b3668f1602fd5a0b";
 +  };
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    six
 +    pytest
++    pytest-doctestplus
++    pytest-remotedata
++    pytest-openfiles
++    pytest-arraydiff
 +  ];
 +
-+  checkInputs = [
-+    pytest
-+    astropy
-+  ];
-+
-+  checkPhase = ''
-+    pytest
-+  '';
++  # pytest-astropy is a meta package and has no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Pytest plugin to help with comparing array output from tests";
-+    homepage = https://github.com/astrofrog/pytest-arraydiff;
++    description = "Meta-package containing dependencies for testing";
++    homepage = https://astropy.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 979a7078091f..5fe037de0bec 100644
+index 5fe037de0bec..f025f9a6c060 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1753,6 +1753,8 @@ in {
+@@ -1755,6 +1755,8 @@ in {
  
-   pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
+   pytest-arraydiff = callPackage ../development/python-modules/pytest-arraydiff { };
  
-+  pytest-arraydiff = callPackage ../development/python-modules/pytest-arraydiff { };
++  pytest-astropy = callPackage ../development/python-modules/pytest-astropy { };
 +
    pytest-benchmark = callPackage ../development/python-modules/pytest-benchmark { };
  
