@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: fix documentation
-Date: Sat, 13 Jul 2019 16:17:15 +0000
-Message-ID: <63639.merged.1563034635@nixpkgs.nixlore.dev>
-In-Reply-To: <63639@nixpkgs.nixlore.dev>
-References: <63639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazzy: 0.9.6 -> 0.10.0
+Date: Sun, 14 Jul 2019 04:41:53 +0000
+Message-ID: <63678.c511172827@nixpkgs.nixlore.dev>
+In-Reply-To: <63678@nixpkgs.nixlore.dev>
+References: <63678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63639
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63678#issuecomment-511172827
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f38f0341c8be49a775447f856d000cd845b5165.
+@GrahamcOfBorg build jazzy
