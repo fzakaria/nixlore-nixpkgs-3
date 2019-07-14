@@ -1,55 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtutilities: init at 5.13.0
-Date: Sun, 14 Jul 2019 15:16:51 +0000
-Message-ID: <64570.rc303248867@nixpkgs.nixlore.dev>
-In-Reply-To: <64570.rc303213306@nixpkgs.nixlore.dev>
-References: <64570@nixpkgs.nixlore.dev> <64570.rc303213306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: init at 6.2.1
+Date: Sun, 14 Jul 2019 16:26:10 +0000
+Message-ID: <64617.c511216435@nixpkgs.nixlore.dev>
+In-Reply-To: <64617@nixpkgs.nixlore.dev>
+References: <64617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64570#discussion_r303248867
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64617#issuecomment-511216435
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Martchus";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "03drxwpr3xdh4hm8pkd5mhjs0mzhz6634ldyq78pml39ciqm51nl";
-> +  };
-> +
-> +  buildInputs = [ qt5.qtbase cpp-utilities ];
+> Hi @spacekookie. This expression looks good, could you give some pointers on how I should test its function?
 
-But I get the `error: undefined variable 'qtbase' at ..`. What about the imports?
+It's functionality is pretty centered around kakoune. What this
+requires is a config file, that can be found in the project repo [1],
+and something to hook into it from your kakoune [2].
 
-EDIT: using the following changes (not committed):
+[1]: https://github.com/ul/kak-lsp/blob/master/kak-lsp.toml
+[2]: https://github.com/ul/kak-lsp#usage
 
-```patch
-diff --git i/pkgs/development/libraries/qtutilities/default.nix w/pkgs/development/libraries/qtutilities/default.nix
-index 63cae0f03b8..ab2f0c543c8 100644
---- i/pkgs/development/libraries/qtutilities/default.nix
-+++ w/pkgs/development/libraries/qtutilities/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, qt5, cpp-utilities, cmake, pkgconfig }:
-+{ stdenv, fetchFromGitHub, cpp-utilities, cmake, pkgconfig }:
- 
- stdenv.mkDerivation rec {
-   pname = "qtutilities";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "03drxwpr3xdh4hm8pkd5mhjs0mzhz6634ldyq78pml39ciqm51nl";
-   };
- 
--  buildInputs = [ qt5.qtbase cpp-utilities ];
--  nativeBuildInputs = [ cmake qt5.qttools ];
-+  buildInputs = [ qtbase cpp-utilities ];
-+  nativeBuildInputs = [ cmake qttools ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/Martchus/qtutilities";
-```
-
-BTW thanks for the thorough guidance, I'm sorry I'm not super responsive, I work at the weekends..
+In the future, it might be interesting to build a module around
+configuring the LSP or hooking it into the kakoune plugin system in
+nixpkgs (that I haven't played around with yet). But just having the
+software itself packaged is gonna be helpful to a bunch of people who
+want to use it already.
