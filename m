@@ -1,56 +1,44 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] hplip: add meta.downloadPage
-Date: Sun, 14 Jul 2019 08:03:44 +0000
-Message-ID: <64722.patch.1323930b7b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] hplip: 3.19.1 -> 3.19.6
+Date: Sun, 14 Jul 2019 08:03:45 +0000
+Message-ID: <64722.patch.15aacfb45077@nixpkgs.nixlore.dev>
 In-Reply-To: <64722@nixpkgs.nixlore.dev>
 References: <64722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64722/commits/1323930b7b263568ace78caf346189272fffb08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64722/commits/15aacfb45077d572fd3999ab00a6fe630af2cae7
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes:
+https://developers.hp.com/hp-linux-imaging-and-printing/release_notes
 ---
- pkgs/misc/drivers/hplip/3.16.11.nix | 1 +
- pkgs/misc/drivers/hplip/3.18.5.nix  | 1 +
- pkgs/misc/drivers/hplip/default.nix | 1 +
- 3 files changed, 3 insertions(+)
+ pkgs/misc/drivers/hplip/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/drivers/hplip/3.16.11.nix b/pkgs/misc/drivers/hplip/3.16.11.nix
-index 8f5004693eac..5e275a1f2b3d 100644
---- a/pkgs/misc/drivers/hplip/3.16.11.nix
-+++ b/pkgs/misc/drivers/hplip/3.16.11.nix
-@@ -184,6 +184,7 @@ pythonPackages.buildPythonApplication {
-   meta = with stdenv.lib; {
-     description = "Print, scan and fax HP drivers for Linux";
-     homepage = http://hplipopensource.com/;
-+    downloadPage = https://sourceforge.net/projects/hplip/files/hplip/;
-     license = if withPlugin
-       then licenses.unfree
-       else with licenses; [ mit bsd2 gpl2Plus ];
-diff --git a/pkgs/misc/drivers/hplip/3.18.5.nix b/pkgs/misc/drivers/hplip/3.18.5.nix
-index 2be65e40c45f..9c9694edbd43 100644
---- a/pkgs/misc/drivers/hplip/3.18.5.nix
-+++ b/pkgs/misc/drivers/hplip/3.18.5.nix
-@@ -216,6 +216,7 @@ pythonPackages.buildPythonApplication {
-   meta = with stdenv.lib; {
-     description = "Print, scan and fax HP drivers for Linux";
-     homepage = https://developers.hp.com/hp-linux-imaging-and-printing;
-+    downloadPage = https://sourceforge.net/projects/hplip/files/hplip/;
-     license = if withPlugin
-       then licenses.unfree
-       else with licenses; [ mit bsd2 gpl2Plus ];
 diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index ea9554288091..2e2b4548e155 100644
+index 2e2b4548e155..1726e8ea421d 100644
 --- a/pkgs/misc/drivers/hplip/default.nix
 +++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -216,6 +216,7 @@ pythonPackages.buildPythonApplication {
-   meta = with stdenv.lib; {
-     description = "Print, scan and fax HP drivers for Linux";
-     homepage = https://developers.hp.com/hp-linux-imaging-and-printing;
-+    downloadPage = https://sourceforge.net/projects/hplip/files/hplip/;
-     license = if withPlugin
-       then licenses.unfree
-       else with licenses; [ mit bsd2 gpl2Plus ];
+@@ -12,16 +12,16 @@
+ let
+ 
+   name = "hplip-${version}";
+-  version = "3.19.1";
++  version = "3.19.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${name}.tar.gz";
+-    sha256 = "1kl1q4753xx1w76dhp92wgrhn5k1yx1ib35pyi0vi3mw0njbhrzm";
++    sha256 = "0vfnc6pg7wzs68qn5mlk3cyl969d8n55bydgydq2wzfikvpfvnpw";
+   };
+ 
+   plugin = fetchurl {
+     url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${name}-plugin.run";
+-    sha256 = "1fwjypy1ycyi7rr1vk1yxhbdhx51n7fxhvjb36mzw8qz71dif2i3";
++    sha256 = "1b5gys04kh41gg7r7rzlpdbc2f4jirl2ik22cd935mm85k7abfwq";
+   };
+ 
+   hplipState = substituteAll {
