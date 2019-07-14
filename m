@@ -1,62 +1,29 @@
-From: "Katharina Fey" <kookie@spacekookie.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaml-cpp: init at 0.6.2
-Date: Sun, 14 Jul 2019 22:13:40 +0000
-Message-ID: <64747.patch.06761f446129@nixpkgs.nixlore.dev>
-In-Reply-To: <64747@nixpkgs.nixlore.dev>
-References: <64747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
+Date: Sun, 14 Jul 2019 22:28:25 +0000
+Message-ID: <64729.rc303264207@nixpkgs.nixlore.dev>
+In-Reply-To: <64729.rc303263497@nixpkgs.nixlore.dev>
+References: <64729@nixpkgs.nixlore.dev> <64729.rc303263497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64747/commits/06761f4461298c142913e538ac06a248e637c010
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729#discussion_r303264207
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/yaml-cpp/default.nix            | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/yaml-cpp/default.nix
+> diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
+> @@ -8,6 +8,20 @@ stdenv.mkDerivation rec {
+>      sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "cve-2019-7165.patch";
+> +      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-7165.patch?inline=false";
 
-diff --git a/pkgs/development/libraries/yaml-cpp/default.nix b/pkgs/development/libraries/yaml-cpp/default.nix
-new file mode 100644
-index 000000000000..23928341b349
---- /dev/null
-+++ b/pkgs/development/libraries/yaml-cpp/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "yaml-cpp";
-+  version = "0.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "jbeder";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    sha256 = "16lclpa487yghf9019wymj419wkyx4795wv9q7539hhimajw9kpb";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "A YAML parser and emitter in C++ ";
-+    homepage = "https://github.com/jbeder/yaml-cpp";
-+    maintainers = with maintainers; [ spacekookie ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b56dbe6c156..9e50893cf3ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13838,6 +13838,8 @@ in
- 
-   yajl = callPackage ../development/libraries/yajl { };
- 
-+  yaml-cpp = callPackage ../development/libraries/yaml-cpp { };
-+
-   yder = callPackage ../development/libraries/yder { };
- 
-   yojimbo = callPackage ../development/libraries/yojimbo { };
+What are your concerns? Salsa might disappear like alioth did?
+
+There are a few alternatives to fetching from salsa. `source.debian.org` exists that will probably never(?) go away. We can also extract patches from their source packages. We support fetching debian repo files via `mirror://debian/…` and then will fallback to another mirror that should always have any released debian package.
+
+In any case moving from salsa to something that does produce the same static content every time would be preferred (e.g. whitespace changes on gitlab upgrades, git version lines, …)
