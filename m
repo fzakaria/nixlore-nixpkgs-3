@@ -1,47 +1,40 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rust-cbindgen: 0.8.3 -> 0.8.7
-Date: Sun, 14 Jul 2019 14:01:13 +0000
-Message-ID: <64733.patch.8f2d6a5709aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nss: 3.44 -> 3.44.1
+Date: Sun, 14 Jul 2019 14:01:14 +0000
+Message-ID: <64733.patch.48b2dfeca9e5@nixpkgs.nixlore.dev>
 In-Reply-To: <64733@nixpkgs.nixlore.dev>
 References: <64733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64733/commits/8f2d6a5709aa89f91dbac5b8a81e1b2457becd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64733/commits/48b2dfeca9e548cc8b5c3798483abfe578cfd98b
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cbindgen/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index bce1e273cc41..ca4b6825a38f 100644
---- a/pkgs/development/tools/rust/cbindgen/default.nix
-+++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -2,19 +2,22 @@
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index f3fc4caf3154..b410686865f2 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -5,7 +5,7 @@ let
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.44";
++  version = "3.44.1";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
- rustPlatform.buildRustPackage rec {
-   name = "rust-cbindgen-${version}";
--  version = "0.8.3";
-+  version = "0.8.7";
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "eqrion";
-     repo = "cbindgen";
-     rev = "v${version}";
--    sha256 = "08zlnk1k1nddjciccfdcplxqngsnz6ml3zxm57mijabzybry8zz1";
-+    sha256 = "040rivayr0dgmrhlly5827c850xbr0j5ngiy6rvwyba5j9iv2x0y";
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${name}.tar.gz";
+-    sha256 = "1zvabgxlyvz3fnv4w89y4a5qkscjmm88naf929dgvvgfnrchwqm5";
++    sha256 = "1y0jvva4s3j7cjz22kqw2lsml0an1295bgpc2raf7kc9r60cpr7w";
    };
  
-   cargoSha256 = "1nig4891p7ii4z4f4j4d4pxx39f501g7yrsygqbpkr1nrgjip547";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
-+  # https://github.com/eqrion/cbindgen/issues/338
-+  RUSTC_BOOTSTRAP = 1;
-+
-   meta = with stdenv.lib; {
-     description = "A project for generating C bindings from Rust code";
-     homepage = https://github.com/eqrion/cbindgen;
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
