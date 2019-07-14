@@ -1,21 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: init at 6.2.1
-Date: Sun, 14 Jul 2019 00:52:50 +0000
-Message-ID: <64617.c511164325@nixpkgs.nixlore.dev>
-In-Reply-To: <64617@nixpkgs.nixlore.dev>
-References: <64617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] youtube-dl: 2019.07.12 -> 2019.07.16
+Date: Sun, 14 Jul 2019 01:44:41 +0000
+Message-ID: <64718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64617#issuecomment-511164325
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64718
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To get this building on darwin you just have to add
+###### Motivation for this change
+Update `youtube-dl` to the latest release.
+https://github.com/ytdl-org/youtube-dl/releases/tag/2019.07.16
+**NOTE**: Updates to `youtube-dl` should be backported, thanks!
+###### Things done
 
-```
-  buildInputs = lib.optional stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-obviously having added `darwin` and `stdenv` to your args...
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64718
+base-commit: 27b7e11e7fdbab32ac4ca867901b673d86a85a1a
