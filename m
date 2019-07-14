@@ -1,22 +1,27 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.starfish: init at 0.1.3
-Date: Sun, 14 Jul 2019 18:07:54 +0000
-Message-ID: <64692.c511223611@nixpkgs.nixlore.dev>
-In-Reply-To: <64692@nixpkgs.nixlore.dev>
-References: <64692@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2019 18:09:58 +0000
+Message-ID: <64692.rc303255116@nixpkgs.nixlore.dev>
+In-Reply-To: <64692.rc303254788@nixpkgs.nixlore.dev>
+References: <64692@nixpkgs.nixlore.dev> <64692.rc303254788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64692#issuecomment-511223611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64692#discussion_r303255116
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```shell
-    # specifically needed for darwin
-    export HOME=$(mktemp -d)
-    mkdir -p $HOME/.matplotlib
-    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
-```
+> diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    pytest trackpy --ignore trackpy/tests/test_motion.py \
+> +                   --ignore trackpy/tests/test_feature_saving.py \
+> +                   --ignore trackpy/tests/test_feature.py \
+> +                   --ignore trackpy/tests/test_legacy_linking.py
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "particle-tracking toolkit";
 
-@worldofpeace this is needed for the darwin compatibility. Should I do an `if stdenv.isdarwin then ... else ...` instead of putting it together?
+Fixed.
