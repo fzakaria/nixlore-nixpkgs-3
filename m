@@ -1,28 +1,40 @@
-From: "craigem" <craigem@users.noreply.github.com>
+From: "Craige McWhirter" <craige@mcwhirter.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Completed missing meta fields
-Date: Sun, 14 Jul 2019 11:26:40 +0000
-Message-ID: <64725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Completed missing meta fields
+Date: Sun, 14 Jul 2019 11:26:41 +0000
+Message-ID: <64725.patch.b678ecea0558@nixpkgs.nixlore.dev>
+In-Reply-To: <64725@nixpkgs.nixlore.dev>
+References: <64725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64725/commits/b678ecea05586d2aba7215a16ddc4ffc73d8c60f
 X-GitHub-Login: craigem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-More complete package meta data.
-
-This change just adds missing fields such as long and short descriptions, licence and project home page.
-
-###### Things done
-
-- [ X ] Ensured that relevant documentation is up to date
-- [ X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gcr/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64725
-base-commit: 696767a9c9dc4b6b5066a3172c89138c0bb6e40d
+diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
+index 693fda99759c..218a44215c68 100644
+--- a/pkgs/development/libraries/gcr/default.nix
++++ b/pkgs/development/libraries/gcr/default.nix
+@@ -45,5 +45,17 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
+     maintainers = gnome3.maintainers;
++    description = "GNOME crypto services (daemon and tools)";
++    homepage    = https://gitlab.gnome.org/GNOME/gcr;
++    license     = licenses.gpl2;
++
++    longDescription = ''
++      GCR is a library for displaying certificates, and crypto UI, accessing
++      key stores. It also provides the viewer for crypto files on the GNOME
++      desktop.
++
++      GCK is a library for accessing PKCS#11 modules like smart cards, in a
++      (G)object oriented way.
++    '';
+   };
+ }
