@@ -1,15 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: 8.10+beta1 -> 8.10+beta2
-Date: Sun, 14 Jul 2019 14:58:51 +0000
-Message-ID: <64727.merged.1563116331@nixpkgs.nixlore.dev>
-In-Reply-To: <64727@nixpkgs.nixlore.dev>
-References: <64727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
+Date: Sun, 14 Jul 2019 15:07:29 +0000
+Message-ID: <64705.c511210441@nixpkgs.nixlore.dev>
+In-Reply-To: <64705@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64727
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-511210441
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bc04b576ac75058c6def3003e9ef376aec425bc.
+@MetaDark Thanks for looking into this. I should note that I have a second 'steam library' setup so all my games are installed into `/opt/steamapps`. I tried moving a game into the standard library location but had the same results.
+
+Output of your script:
+```
+{'0': {}}
+{'0': {'Priority': '75', 'config': '', 'name': 'proton_316_beta'},
+ '2147483649': {'Priority': '250', 'config': '', 'name': 'proton_316_beta'},
+ '2147483650': {'Priority': '250', 'config': '', 'name': 'proton_316_beta'},
+ '2147483652': {'Priority': '250', 'config': '', 'name': 'proton_316_beta'},
+ '405310': {'Priority': '250', 'config': '', 'name': ''}}
+```
