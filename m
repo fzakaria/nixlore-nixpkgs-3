@@ -1,34 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] squid, squid4: bump/add patch fixing CVE-2019-13345
-Date: Sun, 14 Jul 2019 21:51:29 +0000
-Message-ID: <64744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] squid4: 4.7 -> 4.8
+Date: Sun, 14 Jul 2019 21:51:30 +0000
+Message-ID: <64744.patch.8872a08cde2a@nixpkgs.nixlore.dev>
+In-Reply-To: <64744@nixpkgs.nixlore.dev>
+References: <64744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64744/commits/8872a08cde2aafa6913113f6b2dacc023a88a6e3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-13345
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixing CVE-2019-13345
 ---
+ pkgs/servers/squid/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64744
-base-commit: 161927b1b1b106ae2ea9a48cb9ac298529eee97f
+diff --git a/pkgs/servers/squid/4.nix b/pkgs/servers/squid/4.nix
+index f4abc1f3208e..69a46533ba5d 100644
+--- a/pkgs/servers/squid/4.nix
++++ b/pkgs/servers/squid/4.nix
+@@ -2,11 +2,11 @@
+ , expat, libxml2, openssl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "squid-4.7";
++  name = "squid-4.8";
+ 
+   src = fetchurl {
+     url = "http://www.squid-cache.org/Versions/v4/${name}.tar.xz";
+-    sha256 = "0kimbvp2mzask9k58va4s829vv3m54fzxrj7ryqshw5bfxgzd752";
++    sha256 = "0432m0ix046rkja7r7qpydgsm2kf1w393xym15nx6h9kv4jb7kbq";
+   };
+ 
+   buildInputs = [
