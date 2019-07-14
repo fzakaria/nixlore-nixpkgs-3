@@ -1,25 +1,15 @@
 From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ili2c: init at 5.0.0
-Date: Sun, 14 Jul 2019 15:41:22 +0000
-Message-ID: <56893.rc303249836@nixpkgs.nixlore.dev>
-In-Reply-To: <56893.rc303222522@nixpkgs.nixlore.dev>
-References: <56893@nixpkgs.nixlore.dev> <56893.rc303222522@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2019 15:56:15 +0000
+Message-ID: <56893.c511214248@nixpkgs.nixlore.dev>
+In-Reply-To: <56893@nixpkgs.nixlore.dev>
+References: <56893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#discussion_r303249836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#issuecomment-511214248
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ili2c/default.nix b/pkgs/tools/misc/ili2c/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub, jdk, ant, makeWrapper, jre }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "ili2c-${version}";
-> +  version = "4.7.11";
-> +
-> +  buildInputs = [ ant jdk makeWrapper ];
-
-I've now put all the dependees (except for JRE) into `nativeBuildInputs`: https://github.com/NixOS/nixpkgs/compare/b6388f7be50dbb30e56b18acb727fcabd0379fb5..2aaa8876ff68e454ff60fc9a2b6d2174df6bb17a#diff-efa52252ac746605798baf0ce1e25f13R7
+(The [force push](https://github.com/NixOS/nixpkgs/compare/2aaa8876ff68e454ff60fc9a2b6d2174df6bb17a..e744ea36c228bfba184df3977849885a811eb819) from  2aaa887 to e744ea3 is just a re-base on `master`, so you can ignore that.)
