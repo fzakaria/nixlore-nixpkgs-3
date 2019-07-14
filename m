@@ -1,76 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/29] pythonPackages.pytest-astropy: init at 0.5.0
-Date: Sun, 14 Jul 2019 22:37:08 +0000
-Message-ID: <64751.patch.9c96c1de1d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/29] pythonPackages.pytest-socket: init at 0.3.3
+Date: Sun, 14 Jul 2019 22:37:09 +0000
+Message-ID: <64751.patch.c80eeceaed9d@nixpkgs.nixlore.dev>
 In-Reply-To: <64751@nixpkgs.nixlore.dev>
 References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/9c96c1de1d6f11fae5a521be3cfec0f8bcf97e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751/commits/c80eeceaed9d485aefdb6c9ed880c81a5c042d84
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-astropy/default.nix | 37 +++++++++++++++++++
+ .../python-modules/pytest-socket/default.nix  | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-astropy/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-socket/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-astropy/default.nix b/pkgs/development/python-modules/pytest-astropy/default.nix
+diff --git a/pkgs/development/python-modules/pytest-socket/default.nix b/pkgs/development/python-modules/pytest-socket/default.nix
 new file mode 100644
-index 000000000000..272b1fa56b90
+index 000000000000..a28970a8ec45
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-astropy/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pytest-socket/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pytest
-+, pytest-doctestplus
-+, pytest-remotedata
-+, pytest-openfiles
-+, pytest-arraydiff
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-astropy";
-+  version = "0.5.0";
++  pname = "pytest-socket";
++  version = "0.3.3";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "6f28fb81dcdfa745f423b8f6d0303d97357d775b4128bcc2b3668f1602fd5a0b";
++  src = fetchFromGitHub {
++    owner = "miketheman";
++    repo = pname;
++    rev = version;
++    sha256 = "1jbzkyp4xki81h01yl4vg3nrg9b6shsk1ryrmkaslffyhrqnj8zh";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pytest
-+    pytest-doctestplus
-+    pytest-remotedata
-+    pytest-openfiles
-+    pytest-arraydiff
 +  ];
 +
-+  # pytest-astropy is a meta package and has no tests
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  # unsurprisingly pytest-socket require network for majority of tests
++  # to pass...
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Meta-package containing dependencies for testing";
-+    homepage = https://astropy.org;
-+    license = licenses.bsd3;
++    description = "Pytest Plugin to disable socket calls during tests";
++    homepage = https://github.com/miketheman/pytest-socket;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fe037de0bec..f025f9a6c060 100644
+index f025f9a6c060..180503fcb06b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1755,6 +1755,8 @@ in {
+@@ -1823,6 +1823,8 @@ in {
  
-   pytest-arraydiff = callPackage ../development/python-modules/pytest-arraydiff { };
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
  
-+  pytest-astropy = callPackage ../development/python-modules/pytest-astropy { };
++  pytest-socket = callPackage ../development/python-modules/pytest-socket { };
 +
-   pytest-benchmark = callPackage ../development/python-modules/pytest-benchmark { };
+   pytestcov = callPackage ../development/python-modules/pytest-cov { };
  
-   pytestcache = callPackage ../development/python-modules/pytestcache { };
+   pytest-expect = callPackage ../development/python-modules/pytest-expect { };
