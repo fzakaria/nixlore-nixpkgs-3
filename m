@@ -1,19 +1,19 @@
-From: "ChrisWills" <ChrisWills@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add modprobe.d config options for stage 1 (initrd)
-Date: Sun, 14 Jul 2019 20:31:47 +0000
-Message-ID: <64737.c511233121@nixpkgs.nixlore.dev>
-In-Reply-To: <64737@nixpkgs.nixlore.dev>
-References: <64737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lib: introduce `forEach` = flip map
+Date: Sun, 14 Jul 2019 20:31:55 +0000
+Message-ID: <64723.c511233135@nixpkgs.nixlore.dev>
+In-Reply-To: <64723@nixpkgs.nixlore.dev>
+References: <64723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64737#issuecomment-511233121
-X-GitHub-Login: ChrisWills
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64723#issuecomment-511233135
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, looks like there is some history here! 
+@volth I agree with your sarcasm! But OTOH I'd want `flip map` instead of `map` here:
 
-This pull request and #54891 are similar in that they avoid blindly pulling a bunch of firmware into the initrd. The primary difference between the two is that in mine we completely decouple /etc/modprobe.d/nixos.conf in stage 1 vs stage 2, whereas in #54891 the firmware is just filtered out of /etc/modprobe.d/nixos.conf in stage 2 and placed in stage 1.
+https://github.com/NixOS/nixpkgs/blob/f3282c8/nixos/modules/services/web-servers/nginx/default.nix#L656
 
-There are pros and cons to either approach but I prefer fine grained control even though it comes with a little more complexity. Other distros like Fedora for example have complicated tools to manage initrds (see: dracut) so it feels like complex but fine grained control over the initrd is inevitably going to be required.
+We can try to amend documentation, to teach people about `flip map` idiom from start. But we still have lots of non-functional people around, who are not used to *reading* `flip`-ed code.
