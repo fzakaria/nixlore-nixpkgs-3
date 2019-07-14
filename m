@@ -1,19 +1,37 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: init at 6.2.1
-Date: Sun, 14 Jul 2019 16:37:40 +0000
-Message-ID: <64617.rc303251947@nixpkgs.nixlore.dev>
-In-Reply-To: <64617.rc303251847@nixpkgs.nixlore.dev>
-References: <64617@nixpkgs.nixlore.dev> <64617.rc303251847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeromq: 4.3.1 -> 4.3.2, fixing CVE-2019-13132
+Date: Sun, 14 Jul 2019 16:39:42 +0000
+Message-ID: <64734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64617#discussion_r303251947
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64734
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kak-lsp/default.nix b/pkgs/tools/misc/kak-lsp/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, fetchFromGitHub, rustPlatform }:
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-13132
+https://github.com/zeromq/libzmq/issues/3558
 
-Ah, thanks! Completely missed that :sweat_smile:
+The set of reverse dependencies is ... large, hence this is pointed at `staging`. I have _not_ attempted a `nox-review`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64734
+base-commit: 4a39debcc114f767d4d44f9376c9a105de183c76
