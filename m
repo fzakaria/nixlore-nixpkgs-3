@@ -1,15 +1,15 @@
-From: "dR3b" <dR3b@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh-add doesn't work anymore
-Date: Tue, 09 Jul 2019 13:45:50 +0000
-Message-ID: <50455.c509648760@nixpkgs.nixlore.dev>
-In-Reply-To: <50455@nixpkgs.nixlore.dev>
-References: <50455@nixpkgs.nixlore.dev>
+Subject: Re: Request to package localstack
+Date: Mon, 15 Jul 2019 04:20:58 +0000
+Message-ID: <50445.c511270012@nixpkgs.nixlore.dev>
+In-Reply-To: <50445@nixpkgs.nixlore.dev>
+References: <50445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-509648760
-X-GitHub-Login: dR3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50445#issuecomment-511270012
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works after a reboot! I don't understand this.
+i started a pr for this will try to get more to it so it can be merged
