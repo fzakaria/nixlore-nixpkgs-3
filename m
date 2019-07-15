@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipvsadm: 1.29 -> 1.30
-Date: Mon, 15 Jul 2019 21:43:44 +0000
-Message-ID: <64824.r262091355@nixpkgs.nixlore.dev>
-In-Reply-To: <64824@nixpkgs.nixlore.dev>
-References: <64824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jgmenu: 3.0 -> 3.1
+Date: Mon, 15 Jul 2019 21:44:17 +0000
+Message-ID: <64816.r262091594@nixpkgs.nixlore.dev>
+In-Reply-To: <64816@nixpkgs.nixlore.dev>
+References: <64816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64824#pullrequestreview-262091355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64816#pullrequestreview-262091594
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
