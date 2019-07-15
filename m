@@ -1,29 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commonsLang: 3.6 -> 3.8.1
-Date: Mon, 15 Jul 2019 07:00:17 +0000
-Message-ID: <64769.r261652628@nixpkgs.nixlore.dev>
-In-Reply-To: <64769@nixpkgs.nixlore.dev>
-References: <64769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: 0.8.0 -> 0.9.0
+Date: Mon, 15 Jul 2019 07:01:41 +0000
+Message-ID: <64773.rc303304613@nixpkgs.nixlore.dev>
+In-Reply-To: <64773.rc303301950@nixpkgs.nixlore.dev>
+References: <64773@nixpkgs.nixlore.dev> <64773.rc303301950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64769#pullrequestreview-261652628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64773#discussion_r303304613
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
+> @@ -52,6 +52,6 @@ buildRustPackage rec {
+>      '';
+>      homepage = https://the.exa.website;
+>      license = licenses.mit;
+> -    maintainers = [ maintainers.ehegnes ];
+> +    maintainers = [ maintainers.ehegnes maintainers.lilyball ];
 
-`$ nix-review pr 64769` passes on NixOS
-diff LGTM
-idk how to test jar files *shrug* :)
-
-according to ripgrep, no java packages are using this directly, but rather pinned versions of it for stuff like junit. Can't break anything if nothing is using it :)
-
-```
-[23:58:57] jon@jon-desktop /home/jon/projects/nixpkgs (master)
-$ rg commonsLang | grep -v commonsLang_ | grep -v commonsLang3_3
-pkgs/top-level/all-packages.nix:  commonsLang = callPackage ../development/libraries/java/commons/lang { };
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think at work, it's because no one wants to use git on the command line, but also not have a bunch of micro-commits. So like all good compromises, we selected something that kinda crap :)
