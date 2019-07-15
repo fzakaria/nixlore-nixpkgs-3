@@ -1,15 +1,27 @@
-From: "ChrisWills" <ChrisWills@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add modprobe.d config options for stage 1 (initrd)
-Date: Mon, 15 Jul 2019 14:33:01 +0000
-Message-ID: <64737.c511427670@nixpkgs.nixlore.dev>
-In-Reply-To: <64737@nixpkgs.nixlore.dev>
-References: <64737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spago: init at 0.8.5.0
+Date: Mon, 15 Jul 2019 14:33:16 +0000
+Message-ID: <64704.rc303467786@nixpkgs.nixlore.dev>
+In-Reply-To: <64704.rc303214412@nixpkgs.nixlore.dev>
+References: <64704@nixpkgs.nixlore.dev> <64704.rc303214412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64737#issuecomment-511427670
-X-GitHub-Login: ChrisWills
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64704#discussion_r303467786
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point. I'll put something together that merges the two ideas into a single feature and submit a new pull request referencing these two.
+> diff --git a/pkgs/development/web/spago/default.nix b/pkgs/development/web/spago/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      sha256 = "0a6s4xpzdvbyh16ffcn0qsc3f9q15chg0qfaxhrgc8a7qg84ym5n";
+> +    }
+> +    else pkgs.fetchurl {
+> +      url = "https://github.com/spacchetti/spago/releases/download/0.8.5.0/linux.tar.gz";
+> +      sha256 = "0r66pmjfwv89c1h71s95nkq9hgbk7b8h9sk05bfmhsx2gprnd3bq";
+> +    };
+> +
+> +  buildInputs = [ pkgs.gmp pkgs.zlib pkgs.ncurses5 pkgs.stdenv.cc.cc.lib ];
+
+I've done this now.
