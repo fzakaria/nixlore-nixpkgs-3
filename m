@@ -1,27 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Many packages from SciPy sprints important to numpy, scipy, numba, matplotlib
-Date: Mon, 15 Jul 2019 17:51:47 +0000
-Message-ID: <64751.rc303559029@nixpkgs.nixlore.dev>
-In-Reply-To: <64751.rc303542451@nixpkgs.nixlore.dev>
-References: <64751@nixpkgs.nixlore.dev> <64751.rc303542451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.coc-nvim: 0.0.72 -> 0.0.73 (and change override)
+Date: Mon, 15 Jul 2019 17:57:12 +0000
+Message-ID: <64749.rc303561429@nixpkgs.nixlore.dev>
+In-Reply-To: <64749.rc303351702@nixpkgs.nixlore.dev>
+References: <64749@nixpkgs.nixlore.dev> <64749.rc303351702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751#discussion_r303559029
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64749#discussion_r303561429
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -119,20 +119,22 @@ self: super: {
 > [...]
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
-> +  ];
-> +
-> +  checkPhase = ''
-> +    python -m drms.tests
+> -
+> -  });
+> +  # coc.nvim requires a build/index.js file that's only available in the release version. As such,
+> +  # auto-updating isn't possible with the current script since master doesn't contain this file.
+> +  # The previous fix for this added the index.js file in for a given release, but this caused
+> +  # issues since when vimPlugins was auto-updated, the override wasn't always updated, resulting in
+> +  # the index.js file being out of sync with the rest of the plugin. This override solves that
+> +  # problem by completely overriding the plugin with a release version.
 
-Fixed. and stoping to add package haha. It's too easy with python-package-init
+Changed.
