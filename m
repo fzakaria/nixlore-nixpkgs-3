@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
-Date: Mon, 15 Jul 2019 06:24:34 +0000
-Message-ID: <64729.c511286267@nixpkgs.nixlore.dev>
-In-Reply-To: <64729@nixpkgs.nixlore.dev>
-References: <64729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyspark: call wrapped python script correctly
+Date: Mon, 15 Jul 2019 06:38:41 +0000
+Message-ID: <64740.rc303300061@nixpkgs.nixlore.dev>
+In-Reply-To: <64740.patch.e4942731b45c@nixpkgs.nixlore.dev>
+References: <64740@nixpkgs.nixlore.dev> <64740.patch.e4942731b45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729#issuecomment-511286267
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64740#discussion_r303300061
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I look [at the announcement](https://www.dosbox.com/), is there any reason not to do a 0.74-2 -> 0.74-3 bump in 19.03 as well? (instead of picking patches)
+> diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+> @@ -17,6 +17,14 @@ buildPythonPackage rec {
+> [...]
+>    '';
+> 
+> +  postFixup = ''
+> +    # Original python script is wrapped, also make sure that python search path
+> +    # includes SPARK_HOME
+> +    substituteInPlace $out/bin/find-spark-home \
+> +        --replace 'export SPARK_HOME=$($PYSPARK_DRIVER_PYTHON "$FIND_SPARK_HOME_PYTHON_SCRIPT")' \
+> +                  'export SPARK_HOME=$("$FIND_SPARK_HOME_PYTHON_SCRIPT")''\n  export PYTHONPATH="$(dirname $SPARK_HOME):$PYTHONPATH"'
+
+Please avoid exporting `PYTHONPATH`.
