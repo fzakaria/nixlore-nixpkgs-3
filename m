@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs: 2019-07-13
-Date: Mon, 15 Jul 2019 18:53:46 +0000
-Message-ID: <64732.merged.1563216826@nixpkgs.nixlore.dev>
-In-Reply-To: <64732@nixpkgs.nixlore.dev>
-References: <64732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: install samba package
+Date: Mon, 15 Jul 2019 18:54:02 +0000
+Message-ID: <64683.c511525764@nixpkgs.nixlore.dev>
+In-Reply-To: <64683@nixpkgs.nixlore.dev>
+References: <64683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64732
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64683#issuecomment-511525764
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0453ef9ce9f14e6f54a1a19ef3101d64d2f4240.
+An administrator might, but a user not.
