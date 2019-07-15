@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 0.27.0 -> 0.28.0
-Date: Mon, 15 Jul 2019 15:52:11 +0000
-Message-ID: <64633.c511459596@nixpkgs.nixlore.dev>
-In-Reply-To: <64633@nixpkgs.nixlore.dev>
-References: <64633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: 67.0.4 -> 68.0, firefox-esr: 60.7.2esr -> 68.0esr, rust-cbindgen: 0.8.3 -> 0.8.7 (v2)
+Date: Mon, 15 Jul 2019 15:55:59 +0000
+Message-ID: <64742.c511461058@nixpkgs.nixlore.dev>
+In-Reply-To: <64742@nixpkgs.nixlore.dev>
+References: <64742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64633#issuecomment-511459596
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64742#issuecomment-511461058
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uri-canva can you try on your mac to build `bazel.tests`. Bazel builds fine, but the protobuf are broken again with this update, well according to ofborg anyway.
+I started working on a backport to 19.03 (https://github.com/andir/nixpkgs/commits/19.03/firefox-68.0). Still running all the builds to see if I didn't break things in the process.
