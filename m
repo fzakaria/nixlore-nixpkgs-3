@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: 67.0.4 -> 68.0, firefox-esr: 60.7.2esr -> 68.0esr, rust-cbindgen: 0.8.3 -> 0.8.7 (v2)
-Date: Mon, 15 Jul 2019 21:36:56 +0000
-Message-ID: <64742.c511579740@nixpkgs.nixlore.dev>
-In-Reply-To: <64742@nixpkgs.nixlore.dev>
-References: <64742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.32.2 -> 0.32.9
+Date: Mon, 15 Jul 2019 21:41:32 +0000
+Message-ID: <64836.r262090448@nixpkgs.nixlore.dev>
+In-Reply-To: <64836@nixpkgs.nixlore.dev>
+References: <64836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64742#issuecomment-511579740
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64836#pullrequestreview-262090448
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the [yaml problem](https://github.com/NixOS/nixpkgs/pull/64293#issuecomment-511543899) should be easy now; I hope the couple thousand of unrestartable abortions will disappear... and that might be [all from the larger regressions](https://github.com/NixOS/nixpkgs/pull/64293#issuecomment-511543899), at a quick glance.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
