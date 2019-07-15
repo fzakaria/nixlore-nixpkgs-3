@@ -1,32 +1,37 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos netboot: explicitly specify initrd
-Date: Mon, 15 Jul 2019 16:39:38 +0000
-Message-ID: <64815.patch.e4837acf21f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos-test-driver: support netRomFile
+Date: Mon, 15 Jul 2019 16:39:39 +0000
+Message-ID: <64815.patch.81d35a9d7ea9@nixpkgs.nixlore.dev>
 In-Reply-To: <64815@nixpkgs.nixlore.dev>
 References: <64815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64815/commits/e4837acf21f891f7f28196adcb94345dd8fec677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64815/commits/81d35a9d7ea9dab5949af5e8e2d2fcb6315b1b12
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for iPXE on UEFI, see http://forum.ipxe.org/archive/index.php/thread-7589.html
+Needed for UEFI PXE netboot testing.
 ---
- nixos/modules/installer/netboot/netboot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/lib/test-driver/Machine.pm | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-index cdfba5ab9e31..f9b8d95c684d 100644
---- a/nixos/modules/installer/netboot/netboot.nix
-+++ b/nixos/modules/installer/netboot/netboot.nix
-@@ -84,7 +84,7 @@ with lib;
+diff --git a/nixos/lib/test-driver/Machine.pm b/nixos/lib/test-driver/Machine.pm
+index 006da889671e..5e4c14e749fd 100644
+--- a/nixos/lib/test-driver/Machine.pm
++++ b/nixos/lib/test-driver/Machine.pm
+@@ -31,9 +31,12 @@ sub new {
  
-     system.build.netbootIpxeScript = pkgs.writeTextDir "netboot.ipxe" ''
-       #!ipxe
--      kernel ${pkgs.stdenv.hostPlatform.platform.kernelTarget} init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}
-+      kernel ${pkgs.stdenv.hostPlatform.platform.kernelTarget} init=${config.system.build.toplevel}/init initrd=initrd ${toString config.boot.kernelParams}
-       initrd initrd
-       boot
-     '';
+     if (!$startCommand) {
+         # !!! merge with qemu-vm.nix.
++        my $netArgs = "";
++        $netArgs .= ",romfile=$args->{netRomFile}"
++            if defined $args->{netRomFile};
+         $startCommand =
+             "qemu-kvm -m 384 " .
+-            "-net nic,model=virtio \$QEMU_OPTS ";
++            "-device virtio-net-pci,netdev=net0${netArgs} \$QEMU_OPTS ";
+ 
+         if (defined $args->{hda}) {
+             if ($args->{hdaInterface} eq "scsi") {
