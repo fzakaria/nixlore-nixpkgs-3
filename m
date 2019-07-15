@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beam-packages: default erlangR20 -> erlangR22
-Date: Mon, 15 Jul 2019 18:58:37 +0000
-Message-ID: <64801.c511527334@nixpkgs.nixlore.dev>
-In-Reply-To: <64801@nixpkgs.nixlore.dev>
-References: <64801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monoid: 2016-07-21 -> 0.61
+Date: Mon, 15 Jul 2019 19:01:20 +0000
+Message-ID: <64556.c511528322@nixpkgs.nixlore.dev>
+In-Reply-To: <64556@nixpkgs.nixlore.dev>
+References: <64556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64801#issuecomment-511527334
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64556#issuecomment-511528322
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-couchdb got fixed in https://github.com/apache/couchdb/commit/9d143bae29782e8983723ed91a66bcfd9db137d7
+Comparison between version 0.61 (from Aug 11, 2015) and revision currently in nixpkgs (from Jul 21, 2016): https://github.com/larsenwork/monoid/compare/0.61...e9d77ec18c337dc78ceae787a673328615f0b120
+
+Some fixes will me missed with this PR.
