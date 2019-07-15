@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Elm: fix "Map.! when compiling with --debug"
-Date: Mon, 15 Jul 2019 14:12:25 +0000
-Message-ID: <61680.closed.1563199945@nixpkgs.nixlore.dev>
-In-Reply-To: <61680@nixpkgs.nixlore.dev>
-References: <61680@nixpkgs.nixlore.dev>
+Subject: Re: grub efi fails on latest nixos-unstable
+Date: Mon, 15 Jul 2019 18:18:36 +0000
+Message-ID: <61718.c511513352@nixpkgs.nixlore.dev>
+In-Reply-To: <61718@nixpkgs.nixlore.dev>
+References: <61718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61680
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-511513352
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tried grub 2.04 locally and it didn't work too.
+
+I'm leaving this issue open, but since there is now a solution for out of space problem for systemd-boot https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-504687391 I've switched to that
