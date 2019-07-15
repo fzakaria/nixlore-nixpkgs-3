@@ -1,57 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccache.links: make it a function of unwrappedCC
-Date: Mon, 15 Jul 2019 12:16:02 +0000
-Message-ID: <64795.patch.2d87efa406dd@nixpkgs.nixlore.dev>
-In-Reply-To: <64795@nixpkgs.nixlore.dev>
-References: <64795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] youtube-dl: 2019.07.12 -> 2019.07.16
+Date: Mon, 15 Jul 2019 12:22:38 +0000
+Message-ID: <64718.c511379992@nixpkgs.nixlore.dev>
+In-Reply-To: <64718@nixpkgs.nixlore.dev>
+References: <64718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64795/commits/2d87efa406ddc8a06e72331c6253262afdb643a2
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64718#issuecomment-511379992
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That way we can use a ccacheStdenv with e.g. a different CC:
+Review per https://nixos.org/nixpkgs/manual/#sec-reviewing-contributions and top comment in https://raw.githubusercontent.com/NixOS/nixpkgs/master/.github/PULL_REQUEST_TEMPLATE.md .
 
-stdenv = overrideCC gcc8Stdenv (ccacheWrapper.override { unwrappedCC
-= gcc8Stdenv.cc.cc; });
----
- pkgs/development/tools/misc/ccache/default.nix | 6 ++----
- pkgs/top-level/all-packages.nix                | 4 ++--
- 2 files changed, 4 insertions(+), 6 deletions(-)
+##### Reviewed points
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index c5cb277c256f..ae7ecad7ea1c 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -27,12 +27,10 @@ let ccache = stdenv.mkDerivation rec {
- 
-   doCheck = !stdenv.isDarwin;
- 
--  passthru = let
--      unwrappedCC = stdenv.cc.cc;
--    in {
-+  passthru = {
-     # A derivation that provides gcc and g++ commands, but that
-     # will end up calling ccache for the given cacheDir
--    links = extraConfig: stdenv.mkDerivation rec {
-+    links = {unwrappedCC, extraConfig}: stdenv.mkDerivation rec {
-       name = "ccache-links";
-       passthru = {
-         isClang = unwrappedCC.isClang or false;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b56dbe6c156..56f7d5303199 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9009,8 +9009,8 @@ in
-   #     };
-   # You can use a different directory, but whichever directory you choose
-   # should be owned by user root, group nixbld with permissions 0770.
--  ccacheWrapper = makeOverridable ({ extraConfig ? "" }:
--     wrapCC (ccache.links extraConfig)) {};
-+  ccacheWrapper = makeOverridable ({ extraConfig ? "", unwrappedCC ? stdenv.cc.cc }:
-+     wrapCC (ccache.links {inherit unwrappedCC extraConfig;})) {};
-   ccacheStdenv = lowPrio (overrideCC stdenv buildPackages.ccacheWrapper);
- 
-   cccc = callPackage ../development/tools/analysis/cccc { };
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on `x86_64-linux`
+- [x] executables tested on `x86_64-linux`
+- [ ] all depending packages build: *only `mpv`*
+
+##### Comments
+
+* Notifying maintainer @enzime (other are already listed in reviewer list).
+* Successfully tested `${youtube-dl}/bin/youtube-dl` with a YouTube video.
+* Successfully tested `${mpv}/bin/mpv` with a YouTube video.
+* Not tested many other depending packages.
+* I support the request for backporting.
