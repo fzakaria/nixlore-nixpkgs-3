@@ -1,34 +1,38 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monero: Enable Trezor support
-Date: Mon, 15 Jul 2019 09:22:05 +0000
-Message-ID: <64784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add protobuf to enable Trezor support
+Date: Mon, 15 Jul 2019 09:22:06 +0000
+Message-ID: <64784.patch.bcd1072cebb2@nixpkgs.nixlore.dev>
+In-Reply-To: <64784@nixpkgs.nixlore.dev>
+References: <64784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64784/commits/bcd1072cebb20ca287516f43172f971f28c9e99a
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added protobuf python package which is checked and used during build time in order to enable Trezor support. Without this change, monero will not compile with Trezor support and package monero-gui, which uses this package, will not work with Trezor although Trezor has already been officially integrated.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/monero/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64784
-base-commit: 6dcfdb450fbb43b994fd53bb82734fc378cf74dc
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index 9a4aa2e0a28a..f351c9fa5043 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -2,6 +2,7 @@
+ , cmake, pkgconfig, git
+ , boost, miniupnpc, openssl, unbound, cppzmq
+ , zeromq, pcsclite, readline, libsodium, hidapi
++, python3Packages
+ , CoreData, IOKit, PCSC
+ }:
+ 
+@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
+     boost miniupnpc openssl unbound
+     cppzmq zeromq pcsclite readline
+     libsodium hidapi
++    python3Packages.protobuf
+   ] ++ optionals stdenv.isDarwin [ IOKit CoreData PCSC ];
+ 
+   cmakeFlags = [
