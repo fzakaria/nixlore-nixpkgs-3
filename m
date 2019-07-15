@@ -1,25 +1,35 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] dosbox: add patches for CVE-2019-7165 & CVE-2019-12594
-Date: Sun, 14 Jul 2019 23:13:55 +0000
-Message-ID: <64729.rc303265694@nixpkgs.nixlore.dev>
-In-Reply-To: <64729.rc303263497@nixpkgs.nixlore.dev>
-References: <64729@nixpkgs.nixlore.dev> <64729.rc303263497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfcpu: 0.1.25 -> 0.2.1
+Date: Mon, 15 Jul 2019 00:09:35 +0000
+Message-ID: <64752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64729#discussion_r303265694
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64752
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
-> @@ -8,6 +8,20 @@ stdenv.mkDerivation rec {
->      sha256 = "1ksp1b5szi0vy4x55rm3j1y9wq5mlslpy8llpg87rpdyjlsk0xvh";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "cve-2019-7165.patch";
-> +      url = "https://salsa.debian.org/debian/dosbox/raw/30989a35ee478f8f4bc8e167fccbf92fc77e1519/debian/patches/cve-2019-7165.patch?inline=false";
+~I switched to buildGoPackage from buildGoModule. There's some problem with using Go modules with this version, upstream was reported: https://github.com/hhrutter/pdfcpu/issues/92 . I used [vgo2nix](https://github.com/adisbladis/vgo2nix) to generate `deps.nix`.~ Upstream fix from 0.2 -> 0.2.1 removed the need for that.
 
-@andir Oh I was mostly under the assumption that keeping patches like this in `nixpkgs` directly was considered better form than to fetch them from somewhere during build time
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64752
+base-commit: 4708662ebea8422156637c5bf50a46db34e69e4c
