@@ -1,58 +1,21 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio3: add version 3
-Date: Mon, 15 Jul 2019 05:29:41 +0000
-Message-ID: <64764.patch.39a34ec20f71@nixpkgs.nixlore.dev>
-In-Reply-To: <64764@nixpkgs.nixlore.dev>
-References: <64764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localstack: init at 0.9.6
+Date: Mon, 15 Jul 2019 05:35:50 +0000
+Message-ID: <64760.r261636134@nixpkgs.nixlore.dev>
+In-Reply-To: <64760@nixpkgs.nixlore.dev>
+References: <64760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64764/commits/39a34ec20f714a6285a7cd2c9accbc0ee4787fa2
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64760#pullrequestreview-261636134
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/bitwig-studio/bitwig-studio3.nix       | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix                  |  5 ++++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+If some of the packages have very specific version needs, I would first:
+ - see if the package is following a version scheme such as semver so that you can widen the allowable range to include what the latest is.
+ - if it's mutually exclusive (such as a different major version with breaking changes), then I would bring in the whole nix expression under that directory. 
+    - E.g you need pyyaml 3.13, then there would be a `python-modules/awscli/pyyaml_3.nix` that would include the expression to make that package.
+  - Or if the package is commonly used at a previous version such as pytest_4, then just add it to the top level with the version (E.g pytest_4)
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-new file mode 100644
-index 000000000000..45054764a10e
---- /dev/null
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-@@ -0,0 +1,16 @@
-+{ fetchurl, bitwig-studio1,
-+  pulseaudio }:
-+
-+bitwig-studio1.overrideAttrs (oldAttrs: rec {
-+  name = "bitwig-studio-${version}";
-+  version = "3.0";
-+
-+  src = fetchurl {
-+    url = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
-+    sha256 = "0p7wi1srfzalb0rl94vqppfbnxdfwqzgg5blkdwkf4sx977aihpv";
-+  };
-+
-+  runtimeDependencies = [
-+    pulseaudio
-+  ];
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b56dbe6c156..6f752268e315 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17121,7 +17121,10 @@ in
-   bitwig-studio2 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio2.nix {
-     inherit (pkgs) bitwig-studio1;
-   };
--  bitwig-studio = bitwig-studio2;
-+  bitwig-studio3 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio3.nix {
-+    inherit (pkgs) bitwig-studio1;
-+  };
-+  bitwig-studio = bitwig-studio3;
- 
-   bgpdump = callPackage ../tools/networking/bgpdump { };
- 
+pinning a lot of specific versions will make it really hard to maintain
