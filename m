@@ -1,19 +1,18 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.coc-nvim: 0.0.72 -> 0.0.73 (and change override)
-Date: Mon, 15 Jul 2019 16:58:50 +0000
-Message-ID: <64749.c511483971@nixpkgs.nixlore.dev>
-In-Reply-To: <64749@nixpkgs.nixlore.dev>
-References: <64749@nixpkgs.nixlore.dev>
+Subject: bzip2: 1.0.7
+Date: Mon, 15 Jul 2019 17:01:37 +0000
+Message-ID: <64817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64749#issuecomment-511483971
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've noticed the runtime going out of sync with the javascript causing problems so I support this.
-> Now that the script is fully described in overrides.nix, maybe we should remove it from vim-plugin-names ?.
-> @timokau
+The package has a new maintainer and upstream:
 
-I have no problem with that if it makes things easier. I don't (yet) use coc myself.
+https://people.gnome.org/~federico/blog/bzip2-107-is-released.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64817
