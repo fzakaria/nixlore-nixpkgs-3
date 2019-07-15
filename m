@@ -1,15 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "brixen" <brixen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
-Date: Mon, 15 Jul 2019 03:16:43 +0000
-Message-ID: <64550.c511263429@nixpkgs.nixlore.dev>
-In-Reply-To: <64550@nixpkgs.nixlore.dev>
-References: <64550@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Mon, 15 Jul 2019 03:39:01 +0000
+Message-ID: <64457.c511265715@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#issuecomment-511263429
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-511265715
+X-GitHub-Login: brixen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, @flokli; I should have mentioned that after opening I realized that the `gitaly` derivation isn't producing any executables. I poked at it a bit but progress is slow as I'm not particularly familiar with Go.
+@manveru left you a comment on your `add-rubinius` branch. Can we merge with those changes? If not, what else can I help with? Thanks!
