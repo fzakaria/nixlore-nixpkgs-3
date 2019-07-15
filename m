@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: 67.0.4 -> 68.0, firefox-esr: 60.7.2esr -> 68.0esr, rust-cbindgen: 0.8.3 -> 0.8.7 (v2)
-Date: Mon, 15 Jul 2019 15:55:59 +0000
-Message-ID: <64742.c511461058@nixpkgs.nixlore.dev>
-In-Reply-To: <64742@nixpkgs.nixlore.dev>
-References: <64742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: extend grafana test, nixos/grafana: use group grafana instead of nogroup
+Date: Mon, 15 Jul 2019 16:01:18 +0000
+Message-ID: <64810.rc303513545@nixpkgs.nixlore.dev>
+In-Reply-To: <64810.patch.b01b1fd62dc7@nixpkgs.nixlore.dev>
+References: <64810@nixpkgs.nixlore.dev> <64810.patch.b01b1fd62dc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64742#issuecomment-511461058
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64810#discussion_r303513545
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started working on a backport to 19.03 (https://github.com/andir/nixpkgs/commits/19.03/firefox-68.0). Still running all the builds to see if I didn't break things in the process.
+> diff --git a/nixos/tests/grafana.nix b/nixos/tests/grafana.nix
+> @@ -1,25 +1,91 @@
+> [...]
+> +    postgresql = {
+> +      services.grafana.database = {
+> +        host = "127.0.0.1:5432";
+> +        user = "grafana";
+> +        password = "snakeoilpw";
+> +      };
+> +      services.postgresql = {
+> +        enable = true;
+
+FYI `postgresql` also has `ensureUsers` and `ensureDatabases` now.
