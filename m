@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: 84 -> 86
-Date: Mon, 15 Jul 2019 08:18:53 +0000
-Message-ID: <64776.r261679815@nixpkgs.nixlore.dev>
-In-Reply-To: <64776@nixpkgs.nixlore.dev>
-References: <64776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sklearn-deap: 0.2.2 -> 0.2.3
+Date: Mon, 15 Jul 2019 08:34:31 +0000
+Message-ID: <64757.c511316482@nixpkgs.nixlore.dev>
+In-Reply-To: <64757@nixpkgs.nixlore.dev>
+References: <64757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64776#pullrequestreview-261679815
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64757#issuecomment-511316482
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-binaries seem to work
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I didn't notice that, updated. Thanks!
