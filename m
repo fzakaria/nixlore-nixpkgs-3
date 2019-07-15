@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "davidism" <davidism@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.physlock.lockOn.extraTargets does not lock after startup
-Date: Sun, 07 Jul 2019 09:03:22 +0000
-Message-ID: <33168.c508983454@nixpkgs.nixlore.dev>
-In-Reply-To: <33168@nixpkgs.nixlore.dev>
-References: <33168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werkzeug: patch reloader to find nix wrapped python scripts
+Date: Mon, 15 Jul 2019 20:40:23 +0000
+Message-ID: <33094.c511561226@nixpkgs.nixlore.dev>
+In-Reply-To: <33094@nixpkgs.nixlore.dev>
+References: <33094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33168#issuecomment-508983454
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33094#issuecomment-511561226
+X-GitHub-Login: davidism
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this?
-My workaround also stopped working: it boots me into a tty instead of X.
-When I remove the ``extraConfig``, I get an X session.
+I'm reverting this in Werkzeug due to the number of unintended side effects of this change.
