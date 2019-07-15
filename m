@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ensure coc extension plugins work out of the box
-Date: Mon, 15 Jul 2019 16:35:30 +0000
-Message-ID: <64560.c511475702@nixpkgs.nixlore.dev>
-In-Reply-To: <64560@nixpkgs.nixlore.dev>
-References: <64560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: extend grafana test, nixos/grafana: use group grafana instead of nogroup
+Date: Mon, 15 Jul 2019 16:36:19 +0000
+Message-ID: <64810.rc303528312@nixpkgs.nixlore.dev>
+In-Reply-To: <64810.rc303513545@nixpkgs.nixlore.dev>
+References: <64810@nixpkgs.nixlore.dev> <64810.rc303513545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64560#issuecomment-511475702
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64810#discussion_r303528312
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're using the native vim packages mechanism, [this](https://github.com/neovim/neovim/issues/9390) may be the reason.
+> diff --git a/nixos/tests/grafana.nix b/nixos/tests/grafana.nix
+> @@ -1,25 +1,91 @@
+> [...]
+> +    postgresql = {
+> +      services.grafana.database = {
+> +        host = "127.0.0.1:5432";
+> +        user = "grafana";
+> +        password = "snakeoilpw";
+> +      };
+> +      services.postgresql = {
+> +        enable = true;
+
+updated and rebased.
