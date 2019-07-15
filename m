@@ -1,21 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
-Date: Mon, 15 Jul 2019 17:05:52 +0000
-Message-ID: <64716.c511486627@nixpkgs.nixlore.dev>
-In-Reply-To: <64716@nixpkgs.nixlore.dev>
-References: <64716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Many packages from SciPy sprints important to numpy, scipy, numba, matplotlib
+Date: Mon, 15 Jul 2019 17:11:48 +0000
+Message-ID: <64751.rc303542451@nixpkgs.nixlore.dev>
+In-Reply-To: <64751.patch.62285922481f@nixpkgs.nixlore.dev>
+References: <64751@nixpkgs.nixlore.dev> <64751.patch.62285922481f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#issuecomment-511486627
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751#discussion_r303542451
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But the bazel team has promised no further backwards incompatibilities for the next 3 releases (then they'll break backwards compatibility once more and release 1.0).
+> diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+> +  ];
+> +
+> +  checkPhase = ''
+> +    python -m drms.tests
 
-Nice news! I didn't test 0.28 though yet, wanted to do it today but sadly I won't have time for one more rebuild.
-
-> some issues with bazel 0.27, not sure if @abbradar worked around those
-
-Huh, didn't notice anything. Maybe you remember something specific? I apply patch for 0.27 from upstream and also add a flag to enable backwards compatibility with some behavior.
+${python.interpreter}
