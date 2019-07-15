@@ -1,10 +1,12 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Fix running with --use-gl=egl.
-Date: Mon, 15 Jul 2019 15:06:24 +0000
-Message-ID: <64809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Fix running with --use-gl=egl.
+Date: Mon, 15 Jul 2019 15:06:25 +0000
+Message-ID: <64809.patch.6a0a07318763@nixpkgs.nixlore.dev>
+In-Reply-To: <64809@nixpkgs.nixlore.dev>
+References: <64809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64809/commits/6a0a07318763375dd90125fdf73f690e6c49687e
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,34 @@ ES.
 With this fix, Chromium runs fine for me with --use-gl=egl and the NVidia
 driver, and the about:gpu page indicates that it is indeed using OpenGL ES and
 EGL.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/browsers/chromium/common.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64809
-base-commit: 31c38894c90429c9554eab1b416e59e3b6e054df
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index ea0e01843404..7779c981d6c4 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -13,7 +13,7 @@
+ , bison, gperf
+ , glib, gtk3, dbus-glib
+ , glibc
+-, libXScrnSaver, libXcursor, libXtst, libGLU_combined
++, libXScrnSaver, libXcursor, libXtst, libGLU_combined, libGL
+ , protobuf, speechd, libXdamage, cups
+ , ffmpeg, libxslt, libxml2, at-spi2-core
+ , jdk
+@@ -308,6 +308,13 @@ let
+       targets = extraAttrs.buildTargets or [];
+       commands = map buildCommand targets;
+     in concatStringsSep "\n" commands;
++
++    postFixup = ''
++      # Make sure that libGLESv2 is found by dlopen (if using EGL).
++      chromiumBinary="$libExecPath/$packageName"
++      origRpath="$(patchelf --print-rpath "$chromiumBinary")"
++      patchelf --set-rpath "${libGL}/lib:$origRpath" "$chromiumBinary"
++    '';
+   };
+ 
+ # Remove some extraAttrs we supplied to the base attributes already.
