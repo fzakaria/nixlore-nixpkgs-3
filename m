@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.9.1 -> 3.10.0
-Date: Mon, 15 Jul 2019 21:43:08 +0000
-Message-ID: <64839.r262091111@nixpkgs.nixlore.dev>
-In-Reply-To: <64839@nixpkgs.nixlore.dev>
-References: <64839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipvsadm: 1.29 -> 1.30
+Date: Mon, 15 Jul 2019 21:43:44 +0000
+Message-ID: <64824.r262091355@nixpkgs.nixlore.dev>
+In-Reply-To: <64824@nixpkgs.nixlore.dev>
+References: <64824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64839#pullrequestreview-262091111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64824#pullrequestreview-262091355
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
