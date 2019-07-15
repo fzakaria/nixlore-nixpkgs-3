@@ -1,18 +1,26 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using ssh fails with: No user exists for uid 17342423423
-Date: Mon, 15 Jul 2019 13:52:37 +0000
-Message-ID: <64665.c511411309@nixpkgs.nixlore.dev>
-In-Reply-To: <64665@nixpkgs.nixlore.dev>
-References: <64665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localstack: init at 0.9.6
+Date: Mon, 15 Jul 2019 13:53:38 +0000
+Message-ID: <64760.rc303446768@nixpkgs.nixlore.dev>
+In-Reply-To: <64760.patch.bfa982783c28@nixpkgs.nixlore.dev>
+References: <64760@nixpkgs.nixlore.dev> <64760.patch.bfa982783c28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64665#issuecomment-511411309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64760#discussion_r303446768
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have in my `~/.bashrc`:
-```
-export LD_PRELOAD=/lib/x86_64-linux-gnu/libnss_sss.so.2
-```
+> diff --git a/pkgs/development/python-modules/awscli/default.nix b/pkgs/development/python-modules/awscli/default.nix
+> @@ -0,0 +1,74 @@
+> +{ lib
+> +, python
+> +, groff
+> +, less
+> +}:
+> +
+> +let
+> +  py = python.override {
+
+No overrides in `python-packages.nix`.
