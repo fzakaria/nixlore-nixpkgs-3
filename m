@@ -1,31 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babeltrace: 1.5.6 -> 1.5.7
-Date: Mon, 15 Jul 2019 06:46:01 +0000
-Message-ID: <64770.r261649049@nixpkgs.nixlore.dev>
-In-Reply-To: <64770@nixpkgs.nixlore.dev>
-References: <64770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exa: 0.8.0 -> 0.9.0
+Date: Mon, 15 Jul 2019 06:46:18 +0000
+Message-ID: <64773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64770#pullrequestreview-261649049
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64773
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/ogham/exa/releases/tag/v0.9.0
 
-`$ nix-review pr 64770`
-diff LGTM
-both binaries work
+###### Things done
 
-```
-[4 built, 1 copied (1.4 MiB), 1.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/64770
-6 package are marked as broken and were skipped:
-bareos ceph ceph-dev libceph samba4Full sambaFull
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS (with sandbox)
+   - [X] macOS (without sandbox)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-2 package were build:
-babeltrace lttv
-```
+---
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+CC @ehegnes
+
+Also added myself as a maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64773
+base-commit: eadc851051479c23ffaabe6b18d7aea8dac20001
