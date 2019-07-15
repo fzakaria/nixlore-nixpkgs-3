@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hajdak" <hajdak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Many packages from SciPy sprints important to numpy, scipy, numba, matplotlib
-Date: Mon, 15 Jul 2019 07:55:33 +0000
-Message-ID: <64751.c511305926@nixpkgs.nixlore.dev>
-In-Reply-To: <64751@nixpkgs.nixlore.dev>
-References: <64751@nixpkgs.nixlore.dev>
+Subject: Add patool package
+Date: Mon, 15 Jul 2019 07:59:17 +0000
+Message-ID: <64778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751#issuecomment-511305926
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778
+X-GitHub-Login: hajdak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like what you've done in your repo. It's been on my mind to set up a Hydra instance to do the same things for numpy, scipy and pandas, but also core packages such as pip, setuptools and wheel.
+patool is a handy app to handle different types of archives using one unified command.
+Source:
+https://github.com/wummel/patool
+
+It is basically newer atool which is already in packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64778
