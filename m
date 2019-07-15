@@ -1,35 +1,31 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elixir: default 1.7.4 -> 1.9.0
-Date: Mon, 15 Jul 2019 14:13:12 +0000
-Message-ID: <64803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elixir: default 1.7.4 -> 1.9.0
+Date: Mon, 15 Jul 2019 14:13:13 +0000
+Message-ID: <64803.patch.be3a2d2b7d34@nixpkgs.nixlore.dev>
+In-Reply-To: <64803@nixpkgs.nixlore.dev>
+References: <64803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64803/commits/be3a2d2b7d34dce5351a0ef2806e206f7709b5a3
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New releases should probably update the default.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/beam-modules/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64803
-base-commit: 0ddb9e04957e372eacfd7aedd8135cd605bc7517
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index 63d046c7b47e..eb9353a4a637 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -41,7 +41,7 @@ let
+         buildMix = callPackage ./build-mix.nix {};
+ 
+         # BEAM-based languages.
+-        elixir = elixir_1_7;
++        elixir = elixir_1_9;
+ 
+         elixir_1_9 = lib.callElixir ../interpreters/elixir/1.9.nix {
+           inherit rebar erlang;
