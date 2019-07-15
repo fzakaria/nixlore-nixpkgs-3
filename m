@@ -1,22 +1,27 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ensure coc extension plugins work out of the box
-Date: Mon, 15 Jul 2019 20:00:42 +0000
-Message-ID: <64560.c511547634@nixpkgs.nixlore.dev>
-In-Reply-To: <64560@nixpkgs.nixlore.dev>
-References: <64560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyspark: call wrapped python script correctly
+Date: Mon, 15 Jul 2019 20:05:13 +0000
+Message-ID: <64740.rc303611911@nixpkgs.nixlore.dev>
+In-Reply-To: <64740.rc303300061@nixpkgs.nixlore.dev>
+References: <64740@nixpkgs.nixlore.dev> <64740.rc303300061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64560#issuecomment-511547634
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64740#discussion_r303611911
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the response @timokau. I am using the native Vim packages mechanism.
+> diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+> @@ -17,6 +17,14 @@ buildPythonPackage rec {
+> [...]
+>    '';
+> 
+> +  postFixup = ''
+> +    # Original python script is wrapped, also make sure that python search path
+> +    # includes SPARK_HOME
+> +    substituteInPlace $out/bin/find-spark-home \
+> +        --replace 'export SPARK_HOME=$($PYSPARK_DRIVER_PYTHON "$FIND_SPARK_HOME_PYTHON_SCRIPT")' \
+> +                  'export SPARK_HOME=$("$FIND_SPARK_HOME_PYTHON_SCRIPT")''\n  export PYTHONPATH="$(dirname $SPARK_HOME):$PYTHONPATH"'
 
-I quickly skimmed that issue and the comments, though I'm not sure what this means for me. Is there a workaround, or am I out of luck until the issue is resolved?
-
-(If it's not a simple answer, and the linked issue and comments contain the information I'm looking for, feel free to just say: "dude, it's all in that issue, just actually read it carefully" 😛) 
-
-Here's my current Nix Neovim config in case it's helpful:
-https://github.com/malob/nixpkgs/blob/43edd8cb7b30ae91b45547b65b81f05852828142/overlays/neovim.nix#L37-L69
+@FRidh Is it OK to modify an existing `PYTHONPATH` export in `$out/bin/pyspark` (latest commit) rather than adding a new one in `find-spark-home`? I can't think of a better way to change the search path.
