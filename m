@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 346 -> 347
-Date: Mon, 15 Jul 2019 09:57:34 +0000
-Message-ID: <64482.merged.1563184654@nixpkgs.nixlore.dev>
-In-Reply-To: <64482@nixpkgs.nixlore.dev>
-References: <64482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl2ps: init at 1.4.0
+Date: Mon, 15 Jul 2019 10:36:45 +0000
+Message-ID: <64539.c511351955@nixpkgs.nixlore.dev>
+In-Reply-To: <64539@nixpkgs.nixlore.dev>
+References: <64539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64482
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64539#issuecomment-511351955
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47a4219163c6701488e224bd9f87d6830ca3bb02.
+I am OK with being listed as co-maintainer, but please also add yourself as a maintainer.
