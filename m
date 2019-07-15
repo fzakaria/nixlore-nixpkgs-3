@@ -1,16 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ensure coc extension plugins work out of the box
-Date: Mon, 15 Jul 2019 20:18:17 +0000
-Message-ID: <64560.c511553706@nixpkgs.nixlore.dev>
-In-Reply-To: <64560@nixpkgs.nixlore.dev>
-References: <64560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monoid: 2016-07-21 -> 0.61
+Date: Mon, 15 Jul 2019 20:32:21 +0000
+Message-ID: <64556.c511558529@nixpkgs.nixlore.dev>
+In-Reply-To: <64556@nixpkgs.nixlore.dev>
+References: <64556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64560#issuecomment-511553706
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64556#issuecomment-511558529
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `configure.plug.plugins` instead of `configure.packages.myVimPackages.start`
-E.g. https://github.com/rvolosatovs/infrastructure/blob/3bfd3fa5ba0a2e281dc847d52a2563d3e7620eab/nixpkgs/neovim/default.nix#L7-L40
+oh sorry, i thought .61 was released in 2016, not 2015. Very fair point. Hmm, not sure what to do in this case then. Going to close as I think in the best case this will cause a regression since some bug fixes are a part of the current package.
