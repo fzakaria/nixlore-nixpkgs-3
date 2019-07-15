@@ -1,8 +1,8 @@
 From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwig-studio3: add version 3
-Date: Mon, 15 Jul 2019 05:26:51 +0000
-Message-ID: <64653.reopened.1563168411@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2019 05:28:44 +0000
+Message-ID: <64653.closed.1563168524@nixpkgs.nixlore.dev>
 In-Reply-To: <64653@nixpkgs.nixlore.dev>
 References: <64653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
