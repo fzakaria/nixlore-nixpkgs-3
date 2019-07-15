@@ -1,35 +1,43 @@
-From: "craigem" <craigem@users.noreply.github.com>
+From: "Craige McWhirter" <craige@mcwhirter.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iputils: Completed missing meta.longDescription
-Date: Mon, 15 Jul 2019 06:42:06 +0000
-Message-ID: <64772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iputils: Completed missing meta.longDescription
+Date: Mon, 15 Jul 2019 06:42:07 +0000
+Message-ID: <64772.patch.0c04c7da9ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <64772@nixpkgs.nixlore.dev>
+References: <64772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64772/commits/0c04c7da9ebe130f31be0e3f5e0b5347236f9546
 X-GitHub-Login: craigem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Provided a more complete and fleshed out meta.longDescription from the project's README
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/iputils/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64772
-base-commit: eadc851051479c23ffaabe6b18d7aea8dac20001
+diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
+index 57eb09e40cfc..0d27d5d97fca 100644
+--- a/pkgs/os-specific/linux/iputils/default.nix
++++ b/pkgs/os-specific/linux/iputils/default.nix
+@@ -59,5 +59,19 @@ in stdenv.mkDerivation {
+     license = with licenses; [ gpl2Plus bsd3 sunAsIsLicense ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ primeos lheckemann ];
++
++    longDescription = ''
++      A set of small useful utilities for Linux networking including:
++
++      arping
++      clockdiff
++      ninfod
++      ping
++      rarpd
++      rdisc
++      tftpd
++      tracepath
++      traceroute6
++    '';
+   };
+ }
