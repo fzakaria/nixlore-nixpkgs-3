@@ -1,15 +1,16 @@
-From: "sauyon" <sauyon@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-tool: init at 0.9.0
-Date: Mon, 15 Jul 2019 11:32:53 +0000
-Message-ID: <63655.c511366477@nixpkgs.nixlore.dev>
-In-Reply-To: <63655@nixpkgs.nixlore.dev>
-References: <63655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gtk3: 3.24.8 -> 3.24.10, meson!
+Date: Mon, 15 Jul 2019 12:47:01 +0000
+Message-ID: <63874.c511387646@nixpkgs.nixlore.dev>
+In-Reply-To: <63874@nixpkgs.nixlore.dev>
+References: <63874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63655#issuecomment-511366477
-X-GitHub-Login: sauyon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63874#issuecomment-511387646
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me on Arch, what needs to be done to get this merged?
+At the time of opening `staging` was broken and I wanted to test if it built on all platforms.
+It should probably target `staging` now.
