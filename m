@@ -1,47 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ytcc: enable tests
-Date: Mon, 15 Jul 2019 07:55:31 +0000
-Message-ID: <64777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ytcc: enable tests
+Date: Mon, 15 Jul 2019 07:55:32 +0000
+Message-ID: <64777.patch.89fa31e4abeb@nixpkgs.nixlore.dev>
+In-Reply-To: <64777@nixpkgs.nixlore.dev>
+References: <64777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64777/commits/89fa31e4abeba7e17e072af52565aa384e612af4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Was ripgrepping through nixpkgs and noticed it had tests disabled, enabled to verify it's not going to be broken by upstream dependencies.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ytcc/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-```
-$ nix path-info -Sh ./result
-/nix/store/hhjr5fk9zbwwpfzjdwzrvk2afps43sjj-ytcc-1.8.1   244.1M
-```
-```
-$ nix-review wip
-...
-[1 built, 0.0 MiB DL]
-1 package were build:
-ytcc
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64777
-base-commit: eadc851051479c23ffaabe6b18d7aea8dac20001
+diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
+index 137a9216df00..d489d84d1cc6 100644
+--- a/pkgs/tools/networking/ytcc/default.nix
++++ b/pkgs/tools/networking/ytcc/default.nix
+@@ -11,10 +11,20 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "080p145j5pg8db88kb0y3x1pfc3v4aj3w68pdihlmi68dhjdr7i7";
+   };
+ 
+-  doCheck = false; # try to access /homeless-shelter
++  nativeBuildInputs = [ gettext ];
++
+   propagatedBuildInputs = with python3Packages; [ feedparser lxml sqlalchemy youtube-dl ];
+ 
+-  nativeBuildInputs = [ gettext ];
++  checkInputs = with python3Packages; [ nose pytest ];
++
++  # Disable tests that touch network or shell out to commands
++  checkPhase = ''
++    pytest . -k 'not get_channels \
++                 and not play_video \
++                 and not download_videos \
++                 and not update_all \
++                 and not add_channel_duplicate'
++  '';
+ 
+   meta = {
+     description = "Command Line tool to keep track of your favourite YouTube channels without signing up for a Google account";
