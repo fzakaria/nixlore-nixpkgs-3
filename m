@@ -1,57 +1,37 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: Fix running with --use-gl=egl.
-Date: Mon, 15 Jul 2019 15:06:25 +0000
-Message-ID: <64809.patch.6a0a07318763@nixpkgs.nixlore.dev>
-In-Reply-To: <64809@nixpkgs.nixlore.dev>
-References: <64809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests: extend grafana test, nixos/grafana: use group grafana instead of nogroup
+Date: Mon, 15 Jul 2019 15:09:47 +0000
+Message-ID: <64810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64809/commits/6a0a07318763375dd90125fdf73f690e6c49687e
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64810
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When Chromium is using EGL, it dlopen's libGLESv2. Before this fix, this failed
-with a not-found error. Fix it by adding libGL to the RUNPATH of the binary.
+###### Motivation for this change
+#64281
 
-This problem does not have a visible impact on typical desktop system because
-Chromium uses GLX by default. It only matters when Chromium is started with
---use-gl=egl (which makes it use OpenGL ES via EGL instead of desktop OpenGL
-via GLX), and probably on certain embedded systems which only support OpenGL
-ES.
+###### Things done
+This extends the grafana test with configurations for postgresql and mariadb.
+Also the user `grafana` is now in the group `grafana`, because `nogroup` was used before.
 
-With this fix, Chromium runs fine for me with --use-gl=egl and the NVidia
-driver, and the about:gpu page indicates that it is indeed using OpenGL ES and
-EGL.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../applications/networking/browsers/chromium/common.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+/cc @aanderse
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index ea0e01843404..7779c981d6c4 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -13,7 +13,7 @@
- , bison, gperf
- , glib, gtk3, dbus-glib
- , glibc
--, libXScrnSaver, libXcursor, libXtst, libGLU_combined
-+, libXScrnSaver, libXcursor, libXtst, libGLU_combined, libGL
- , protobuf, speechd, libXdamage, cups
- , ffmpeg, libxslt, libxml2, at-spi2-core
- , jdk
-@@ -308,6 +308,13 @@ let
-       targets = extraAttrs.buildTargets or [];
-       commands = map buildCommand targets;
-     in concatStringsSep "\n" commands;
-+
-+    postFixup = ''
-+      # Make sure that libGLESv2 is found by dlopen (if using EGL).
-+      chromiumBinary="$libExecPath/$packageName"
-+      origRpath="$(patchelf --print-rpath "$chromiumBinary")"
-+      patchelf --set-rpath "${libGL}/lib:$origRpath" "$chromiumBinary"
-+    '';
-   };
- 
- # Remove some extraAttrs we supplied to the base attributes already.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64810
+base-commit: 6e03fdd3412cba6c3df7a7f3b66522c68e59f370
