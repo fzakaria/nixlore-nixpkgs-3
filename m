@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Matoking" <Matoking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: 2.2.4 -> 2.2.6
-Date: Mon, 15 Jul 2019 18:01:43 +0000
-Message-ID: <64814.r261983653@nixpkgs.nixlore.dev>
-In-Reply-To: <64814@nixpkgs.nixlore.dev>
-References: <64814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
+Date: Mon, 15 Jul 2019 18:11:39 +0000
+Message-ID: <64705.c511510836@nixpkgs.nixlore.dev>
+In-Reply-To: <64705@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64814#pullrequestreview-261983653
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-511510836
+X-GitHub-Login: Matoking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've pushed a fix to protontricks' repo in the [appinfo_parse](https://github.com/Matoking/protontricks/tree/appinfo_parse) branch. The fix should parse the appinfo.vdf file properly based on the vdf Python library developer's comment [here](https://github.com/ValvePython/vdf/issues/13#issuecomment-321700244).
 
-`nix-review` fails to build hydra, but hydra is broken on master
-diff LGTM
-guile binary seems to work
-
-according to https://lists.gnu.org/archive/html/guile-devel/2019-06/msg00059.html this fixes regressions introduced in 2.2.5
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The fix is working for me, but I'd like to hear if it's working on other environments besides my own first. If that's the case, I'll look into merging it into master soon. :)
