@@ -1,17 +1,24 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beam-packages: default erlangR20 -> erlangR22
-Date: Mon, 15 Jul 2019 14:13:34 +0000
-Message-ID: <64801.c511419689@nixpkgs.nixlore.dev>
-In-Reply-To: <64801@nixpkgs.nixlore.dev>
-References: <64801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] magnetico: init package and service
+Date: Mon, 15 Jul 2019 14:13:49 +0000
+Message-ID: <64738.rc303457176@nixpkgs.nixlore.dev>
+In-Reply-To: <64738.patch.fc4ca1aead49@nixpkgs.nixlore.dev>
+References: <64738@nixpkgs.nixlore.dev> <64738.patch.fc4ca1aead49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64801#issuecomment-511419689
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64738#discussion_r303457176
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am all for this.
+> diff --git a/pkgs/applications/networking/p2p/magnetico/default.nix b/pkgs/applications/networking/p2p/magnetico/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, fetchFromGitHub, buildGoModule, go-bindata }:
+> +
+> +buildGoModule rec {
+> +  name = "magnetico-${version}";
 
-We should probably come up with some way to update the major version of Erlang sooner. I cannot seem to find a link at the moment, but I think the last time someone suggested updating Erlang it was somewhat shot down because we were unsure of the total changes it would have to the entire ecosystem.
+```suggestion
+  pname = "magnetico";
+```
