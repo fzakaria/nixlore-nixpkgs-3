@@ -1,15 +1,23 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.coc-nvim: 0.0.72 -> 0.0.73 (and change override)
-Date: Mon, 15 Jul 2019 18:00:22 +0000
-Message-ID: <64749.c511506917@nixpkgs.nixlore.dev>
-In-Reply-To: <64749@nixpkgs.nixlore.dev>
-References: <64749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: 2.2.4 -> 2.2.6
+Date: Mon, 15 Jul 2019 18:01:43 +0000
+Message-ID: <64814.r261983653@nixpkgs.nixlore.dev>
+In-Reply-To: <64814@nixpkgs.nixlore.dev>
+References: <64814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64749#issuecomment-511506917
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64814#pullrequestreview-261983653
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I've edited the comment at @teto's request, removed `coc.nvim` from the vim-plugin-names file, and updated the Vim plugins.
+Approved.
+
+`nix-review` fails to build hydra, but hydra is broken on master
+diff LGTM
+guile binary seems to work
+
+according to https://lists.gnu.org/archive/html/guile-devel/2019-06/msg00059.html this fixes regressions introduced in 2.2.5
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
