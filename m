@@ -1,36 +1,38 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q: init at 1.7.1
-Date: Mon, 15 Jul 2019 13:51:03 +0000
-Message-ID: <64785.c511410700@nixpkgs.nixlore.dev>
-In-Reply-To: <64785@nixpkgs.nixlore.dev>
-References: <64785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] beam-packages: default erlangR20 -> erlangR22
+Date: Mon, 15 Jul 2019 13:52:02 +0000
+Message-ID: <64801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64785#issuecomment-511410700
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64801
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested a few examples on NixOS, and they worked:
+###### Motivation for this change
 
-```
-[emmanuel@nixpkgs/]$ ps -ef | ./result/bin/q -H "SELECT UID,COUNT(*) cnt FROM - GROUP BY UID ORDER BY cnt DESC LIMIT 3"
-root 142
-emmanuel 38
-dnscryp+ 1
-[emmanuel@nixpkgs/]$ find /tmp -ls | ./result/bin/q "SELECT c5,c6,sum(c7)/1024.0/1024 AS total FROM - GROUP BY c5,c6 ORDER BY total desc"
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-systemd-timesyncd.service-OwVzMS’: Permission denied
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-rngd.service-gUete3’: Permission denied
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-accounts-daemon.service-uHyRVq’: Permission denied
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-systemd-logind.service-LsvPZC’: Permission denied
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-dnscrypt-proxy.service-vhY35O’: Permission denied
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-cups.service-gnZDg1’: Permission denied
-find: ‘/tmp/systemd-private-3c2a8e4e6ebe4b49b4d9ddcdc8ad2b1e-rtkit-daemon.service-4PoYap’: Permission denied
-root root 0.00122547149658
-emmanuel users 2.47955322266e-05
-[emmanuel@nixpkgs/]$ ps -ef | ./result/bin/q -H "SELECT UID,COUNT(*) cnt FROM - GROUP BY UID ORDER BY cnt DESC LIMIT 3"
-root 140
-emmanuel 38
-dnscryp+ 1
-```
+Last time: https://github.com/NixOS/nixpkgs/pull/44640
+This has worked for us since february, it's time to upstream it. R22 was released in the meantime.
+
+cc: @LnL7 @ankhers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64801
+base-commit: f62c79c758f9a53a15cd3b37f9e33020fdabb8e0
