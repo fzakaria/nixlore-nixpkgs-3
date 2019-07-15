@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
-Date: Mon, 15 Jul 2019 22:13:00 +0000
-Message-ID: <64716.c511589811@nixpkgs.nixlore.dev>
-In-Reply-To: <64716@nixpkgs.nixlore.dev>
-References: <64716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.32.2 -> 0.32.9
+Date: Mon, 15 Jul 2019 22:15:49 +0000
+Message-ID: <64836.merged.1563228949@nixpkgs.nixlore.dev>
+In-Reply-To: <64836@nixpkgs.nixlore.dev>
+References: <64836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#issuecomment-511589811
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64836
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau I feel quite stupid right now - I completely forgot to test this with `python2`.
-
-Stay tuned...
+Merged into master as b908565be5550a4476149257a2c73feaf8c09bf2.
