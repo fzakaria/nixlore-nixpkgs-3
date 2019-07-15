@@ -1,22 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyaml: 0.2.1 -> 0.2.2
-Date: Mon, 15 Jul 2019 19:49:28 +0000
-Message-ID: <64293.c511543899@nixpkgs.nixlore.dev>
-In-Reply-To: <64293@nixpkgs.nixlore.dev>
-References: <64293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nscd: DynamicUser and other cleanups
+Date: Mon, 15 Jul 2019 20:16:27 +0000
+Message-ID: <64268.c511553000@nixpkgs.nixlore.dev>
+In-Reply-To: <64268@nixpkgs.nixlore.dev>
+References: <64268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64293#issuecomment-511543899
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64268#issuecomment-511553000
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would have the disadvantage of having to use autotools during the build.
+@abbradar, thanks for reviewing!
 
-In any case, it seems we have to make a libyaml rebuild (not too bad, ~3k together).  I suggest to just use the "new" tarball:
-```diff
--    sha256 = "1karpcfgacgppa82wm2drcfn2kb6q2wqfykf5nrhy20sci2i2a3q";
-+    sha256 = "4a9100ab61047fd9bd395bcef3ce5403365cafd55c1e0d0299cde14958e47be9";
-```
-as the tarball seems OK to me and pyyaml tests also pass with it.  What do you think?
+FWIW: tests.systemd failed on aarch64-linux for the bot in the same way that it does on my machine for x86_64-linux. For me, it fails with or without these patches. But it doesn't fail for the bot on x86_64-linux. I don't understand why the `must fail: dumpe2fs /dev/vdb | grep -q "^Last mount time: *n/a"` step instead unexpectedly succeeds sometimes, but I don't think it has anything to do with this PR, so I'm ignoring it.
