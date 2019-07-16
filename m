@@ -1,15 +1,15 @@
-From: "JorisE" <JorisE@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: impossible to install add-ons
-Date: Mon, 15 Jul 2019 20:33:42 +0000
-Message-ID: <54009.c511558972@nixpkgs.nixlore.dev>
-In-Reply-To: <54009@nixpkgs.nixlore.dev>
-References: <54009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix python stub paths
+Date: Tue, 16 Jul 2019 12:08:05 +0000
+Message-ID: <53988.c511788507@nixpkgs.nixlore.dev>
+In-Reply-To: <53988@nixpkgs.nixlore.dev>
+References: <53988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54009#issuecomment-511558972
-X-GitHub-Login: JorisE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53988#issuecomment-511788507
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog I can't reproduce this on my machine (NixOS). Is this still a bug?
+@NinjaTrappeur I encountered problems with this patch and Python 2 as part of https://github.com/NixOS/nixpkgs/pull/64716 and partially reverted the fix (we now use PATH for finding Python to run). Strangely this didn't break anything, tests run fine and packages build. Can you check out https://github.com/NixOS/nixpkgs/pull/64716/commits/9ed16da4f151fe5086348524c5a7d83e73930aed? What do I miss?
