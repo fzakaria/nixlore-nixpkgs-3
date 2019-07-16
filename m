@@ -1,58 +1,50 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/75] glfw: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:24 +0000
-Message-ID: <64892.patch.c585330a2117@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/75] libui: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:25 +0000
+Message-ID: <64892.patch.ecf667b34acb@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/c585330a2117f8a77d0ebfd2bf8011ef8a6144d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/ecf667b34acb3dfc84cc8424d330213743785a96
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glfw/3.x.nix | 11 +++--------
- pkgs/top-level/all-packages.nix         |  1 -
- 2 files changed, 3 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/libui/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix              | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index 668fe436e915..339ce1e5b129 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, cmake, libGL, libXrandr, libXinerama, libXcursor, libX11
--, cf-private, Cocoa, Kernel, fixDarwinDylibNames
-+, Cocoa, Kernel, fixDarwinDylibNames
- }:
+diff --git a/pkgs/development/libraries/libui/default.nix b/pkgs/development/libraries/libui/default.nix
+index dcc406accbd7..446d30c609ee 100644
+--- a/pkgs/development/libraries/libui/default.nix
++++ b/pkgs/development/libraries/libui/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, cmake, pkgconfig, gtk3, cf-private, Cocoa }:
++{ stdenv, fetchgit, cmake, pkgconfig, gtk3, Cocoa }:
  
- stdenv.mkDerivation rec {
-@@ -19,13 +19,8 @@ stdenv.mkDerivation rec {
+ let
+   shortName = "libui";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = stdenv.lib.optional stdenv.isLinux gtk3
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa cf-private /* For NSDefaultRunLoopMode */ ];
++    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
  
--  buildInputs = [
--    libX11 libXrandr libXinerama libXcursor
--  ] ++ lib.optionals stdenv.isDarwin [
--    Cocoa Kernel fixDarwinDylibNames
--    # Needed for NSDefaultRunLoopMode symbols.
--    cf-private
--  ];
-+  buildInputs = [ libX11 libXrandr libXinerama libXcursor ]
-+    ++ lib.optionals stdenv.isDarwin [ Cocoa Kernel fixDarwinDylibNames ];
- 
-   cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
- 
+   preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+     sed -i 's/set(CMAKE_OSX_DEPLOYMENT_TARGET "10.8")//' ./CMakeLists.txt
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 298eb3f38432..7172ef4be8c4 100644
+index 7172ef4be8c4..81b7754fb036 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10581,7 +10581,6 @@ in
-   glfw = glfw3;
-   glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
-   glfw3 = callPackage ../development/libraries/glfw/3.x.nix {
+@@ -12056,7 +12056,6 @@ in
+   libuecc = callPackage ../development/libraries/libuecc { };
+ 
+   libui = callPackage ../development/libraries/libui {
 -    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa Kernel;
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
    };
  
