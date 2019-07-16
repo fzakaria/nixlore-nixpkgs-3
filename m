@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 0.8.0 -> 0.8.4
-Date: Tue, 16 Jul 2019 10:45:25 +0000
-Message-ID: <64292.c511765170@nixpkgs.nixlore.dev>
-In-Reply-To: <64292@nixpkgs.nixlore.dev>
-References: <64292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix bad patch and fix run-time dependency on gcc
+Date: Tue, 16 Jul 2019 16:17:29 +0000
+Message-ID: <64395.r262532463@nixpkgs.nixlore.dev>
+In-Reply-To: <64395@nixpkgs.nixlore.dev>
+References: <64395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64292#issuecomment-511765170
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64395#pullrequestreview-262532463
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package regressed on darwin (against master), most likely due to this update:  https://hydra.nixos.org/job/nixpkgs/staging-next/libxkbcommon.x86_64-darwin
+Changes requested.
 
-_One package wouldn't usually be a problem by itself, but this one has quite some reverse dependencies._
+What happened to the isScript check? I don't think it's a good idea to leave it out, given that this wasn't caught by the testsuite last time.
