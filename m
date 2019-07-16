@@ -1,27 +1,34 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
-Date: Tue, 16 Jul 2019 13:11:24 +0000
-Message-ID: <64716.rc303899518@nixpkgs.nixlore.dev>
-In-Reply-To: <64716.rc303888980@nixpkgs.nixlore.dev>
-References: <64716@nixpkgs.nixlore.dev> <64716.rc303888980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sickgear: 0.18.14 -> 0.20.0
+Date: Tue, 16 Jul 2019 13:11:37 +0000
+Message-ID: <64905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#discussion_r303899518
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64905
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/nix-hacks.patch b/pkgs/development/tools/build-managers/bazel/nix-hacks.patch
-> @@ -1,31 +1,3 @@
-> [...]
-> --        } else {
-> --          // So that we are in a consistent state if something happens while fetching the repository
-> --          markerPath.delete();
-> --          return null;
-> --        }
-> -       } catch (IOException e) {
-> -         throw new RepositoryFunctionException(e, Transience.TRANSIENT);
-> -       }
+###### Motivation for this change
+Simple version bump. Also added myself to the maintainer's list.
 
-I expect deleting the markers to not work, but patching them correctly should. Sounds good to me if you've tested it and it doesn't cause bazel to download the dependencies again after the initial fetch.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64905
+base-commit: 00ef72610c82dd0ea69f2bc3f70445483acca0d0
