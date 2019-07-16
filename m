@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guardian-agent: init at 0.7.2-beta
-Date: Tue, 16 Jul 2019 19:53:53 +0000
-Message-ID: <63898.merged.1563306833@nixpkgs.nixlore.dev>
-In-Reply-To: <63898@nixpkgs.nixlore.dev>
-References: <63898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: init at 0.1.16
+Date: Tue, 16 Jul 2019 21:19:32 +0000
+Message-ID: <63738.c511991900@nixpkgs.nixlore.dev>
+In-Reply-To: <63738@nixpkgs.nixlore.dev>
+References: <63738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63898
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63738#issuecomment-511991900
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac9423702130a85fdfe629768e4b628d0aae8172.
+This may be fixed on the next update, with vlib being moved into /usr/lib.
