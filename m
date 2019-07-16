@@ -1,83 +1,57 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/75] xquartz: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:33 +0000
-Message-ID: <64892.patch.40d34bb19f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/75] xorg-xorgserver: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:34 +0000
+Message-ID: <64892.patch.35b7c60c0c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/40d34bb19f58bba2c3615d7e7b971d6b5ba4126d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/35b7c60c0c6f57bb073840a7529be7c272acf005
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/quartz-wm/default.nix | 4 +---
- pkgs/servers/x11/xquartz/default.nix   | 7 +------
- pkgs/top-level/all-packages.nix        | 5 +----
- 3 files changed, 3 insertions(+), 13 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 8 ++------
+ pkgs/top-level/all-packages.nix     | 1 -
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/x11/quartz-wm/default.nix b/pkgs/servers/x11/quartz-wm/default.nix
-index 52cb1e750a64..92350595dd85 100644
---- a/pkgs/servers/x11/quartz-wm/default.nix
-+++ b/pkgs/servers/x11/quartz-wm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, xorg, pixman, pkgconfig, AppKit, Foundation, Xplugin, cf-private }:
-+{ stdenv, fetchurl, xorg, pixman, pkgconfig, AppKit, Foundation, Xplugin }:
- 
- let version = "1.3.1";
- in stdenv.mkDerivation {
-@@ -20,8 +20,6 @@ in stdenv.mkDerivation {
-     pixman
-     pkgconfig
-     AppKit Xplugin Foundation
--    # Needed for CFNotificationCenterAddObserver symbols.
--    cf-private
-   ];
-   meta = with stdenv.lib; {
-     license = licenses.apsl20;
-diff --git a/pkgs/servers/x11/xquartz/default.nix b/pkgs/servers/x11/xquartz/default.nix
-index 22f6ce456732..f18a50fe7e92 100644
---- a/pkgs/servers/x11/xquartz/default.nix
-+++ b/pkgs/servers/x11/xquartz/default.nix
-@@ -1,7 +1,6 @@
- { stdenv, buildEnv, makeFontsConf, gnused, writeScript, xorg, bashInteractive, xterm, makeWrapper, ruby
- , quartz-wm, fontconfig, xlsfonts, xfontsel
- , ttf_bitstream_vera, freefont_ttf, liberation_ttf
--, cf-private
- , shell ? "${bashInteractive}/bin/bash"
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7b6299105b1d..1da5c31c25f6 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -5,7 +5,7 @@
+   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
+   mesa, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
+   mcpp, epoxy, openssl, pkgconfig, llvm_6,
+-  cf-private, ApplicationServices, Carbon, Cocoa, Xplugin
++  ApplicationServices, Carbon, Cocoa, Xplugin
  }:
  
-@@ -98,11 +97,7 @@ let
- in stdenv.mkDerivation {
-   name = "xquartz-${stdenv.lib.getVersion xorg.xorgserver}";
- 
--  buildInputs = [
--    ruby makeWrapper
--    # Needed for NSDefaultRunLoopMode symbols.
--    cf-private
--  ];
-+  nativeBuildInputs = [ ruby makeWrapper ];
- 
-   unpackPhase = "sourceRoot=.";
- 
+ let
+@@ -469,11 +469,7 @@ self: super:
+               sha256 = "1j1i3n5xy1wawhk95kxqdc54h34kg7xp4nnramba2q8xqfr5k117";
+             };
+             nativeBuildInputs = [ pkgconfig ];
+-            buildInputs = [ xorgproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms xcbutilrenderutil libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libXt ]
+-              ++ stdenv.lib.optionals stdenv.isDarwin [
+-                # Needed for NSDefaultRunLoopMode symbols.
+-                cf-private
+-              ];
++            buildInputs = [ xorgproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms xcbutilrenderutil libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libXt ];
+             postPatch = stdenv.lib.optionalString stdenv.isLinux "sed '1i#include <malloc.h>' -i include/os.h";
+             meta.platforms = stdenv.lib.platforms.unix;
+         } else throw "unsupported xorg abiCompat ${abiCompat} for ${attrs_passed.name}";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e566cfcc36c..5d658a37b8ce 100644
+index 5d658a37b8ce..365f1e240859 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14896,13 +14896,10 @@ in
- 
-   xqilla = callPackage ../development/tools/xqilla { };
- 
--  xquartz = callPackage ../servers/x11/xquartz {
+@@ -14909,7 +14909,6 @@ in
+   # have created a cycle.
+   xorg = recurseIntoAttrs ((lib.callPackageWith __splicedPackages ../servers/x11/xorg {
+   }).overrideScope' (lib.callPackageWith __splicedPackages ../servers/x11/xorg/overrides.nix {
 -    inherit (darwin) cf-private;
--  };
-+  xquartz = callPackage ../servers/x11/xquartz { };
- 
-   quartz-wm = callPackage ../servers/x11/quartz-wm {
-     stdenv = clangStdenv;
--    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) AppKit Foundation;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Carbon Cocoa;
      inherit (darwin.apple_sdk.libs) Xplugin;
-   };
+     inherit (buildPackages.darwin) bootstrap_cmds;
