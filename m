@@ -1,27 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
-Date: Tue, 16 Jul 2019 20:48:23 +0000
-Message-ID: <64931.rc304112617@nixpkgs.nixlore.dev>
-In-Reply-To: <64931.patch.4665e883b26b@nixpkgs.nixlore.dev>
-References: <64931@nixpkgs.nixlore.dev> <64931.patch.4665e883b26b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgweather: 3.32.1 -> 3.32.2
+Date: Tue, 16 Jul 2019 20:48:56 +0000
+Message-ID: <64828.c511980206@nixpkgs.nixlore.dev>
+In-Reply-To: <64828@nixpkgs.nixlore.dev>
+References: <64828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r304112617
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64828#issuecomment-511980206
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-> @@ -1,103 +1,130 @@
-> [...]
-> -    platforms = [ "x86_64-linux" ];
-> +    downloadPage = https://wire.com/download/;
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ toonn worldofpeace ];
-> +    platforms = [ "x86_64-darwin" "x86_64-linux" ];
->    };
-> -}
-> +} // (if stdenv.isDarwin then darwin else linux))
-
-This is very fishy.
+News: https://gitlab.gnome.org/GNOME/libgweather/blob/3.32.2/NEWS
