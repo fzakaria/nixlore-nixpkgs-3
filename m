@@ -1,15 +1,23 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.rider: debugger won't start for dotnet project
-Date: Tue, 16 Jul 2019 13:12:21 +0000
-Message-ID: <55435.c511809555@nixpkgs.nixlore.dev>
-In-Reply-To: <55435@nixpkgs.nixlore.dev>
-References: <55435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumsi: Init at unstable-2018-12-12
+Date: Tue, 16 Jul 2019 14:18:29 +0000
+Message-ID: <55532.rc303935359@nixpkgs.nixlore.dev>
+In-Reply-To: <55532.rc303201079@nixpkgs.nixlore.dev>
+References: <55532@nixpkgs.nixlore.dev> <55532.rc303201079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55435#issuecomment-511809555
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55532#discussion_r303935359
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can package this workaround for now with rider, until we have a properly packaged msbuild. What do you think?
+> diff --git a/pkgs/development/libraries/mumlib/default.nix b/pkgs/development/libraries/mumlib/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig
+> +, boost, openssl, log4cpp, libopus, protobuf }:
+> +with lib; stdenv.mkDerivation rec {
+> +  name = "mumlib-${version}";
+> +  version = "git-2019-02-10";
+
+Rebased again and fixed
