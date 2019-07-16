@@ -1,52 +1,57 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/75] synergy: fix darwin build
-Date: Tue, 16 Jul 2019 10:41:38 +0000
-Message-ID: <64892.patch.29e68d765bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/75] aminal: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:39 +0000
+Message-ID: <64892.patch.1fc3bbcb0675@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/29e68d765bf5d281a301c9295694618545d1f828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/1fc3bbcb0675cea93d9aeccb63b6ed2cc2239f8a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/synergy/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix            | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/aminal/default.nix | 8 +-------
+ pkgs/top-level/all-packages.nix           | 1 -
+ 2 files changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-index 25855c2a6130..5f12bdb4dfcd 100644
---- a/pkgs/applications/misc/synergy/default.nix
-+++ b/pkgs/applications/misc/synergy/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, fetchurl, cmake, xlibsWrapper
--, ApplicationServices, Carbon, Cocoa, CoreServices, ScreenSaver, cf-private
-+, ApplicationServices, Carbon, Cocoa, CoreServices, ScreenSaver
- , libX11, libXi, libXtst, libXrandr, xinput, curl, openssl, unzip }:
+diff --git a/pkgs/applications/misc/aminal/default.nix b/pkgs/applications/misc/aminal/default.nix
+index 1c769e58705a..8cb014bb0214 100644
+--- a/pkgs/applications/misc/aminal/default.nix
++++ b/pkgs/applications/misc/aminal/default.nix
+@@ -2,7 +2,6 @@
+ , Carbon
+ , Cocoa
+ , Kernel
+-, cf-private
+ , fetchFromGitHub
+ , lib
+ , mesa_glu
+@@ -25,12 +24,7 @@ buildGoPackage rec {
+       xorg.libXinerama
+       xorg.libXrandr
+       xorg.libXxf86vm
+-    ] ++ lib.optionals stdenv.isDarwin [
+-      Carbon
+-      Cocoa
+-      Kernel
+-      cf-private  /* Needed for NSDefaultRunLoopMode */
+-    ];
++    ] ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa Kernel ];
  
- stdenv.mkDerivation rec {
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     cmake curl openssl
-   ] ++ lib.optionals stdenv.isDarwin [
--    ApplicationServices Carbon Cocoa CoreServices ScreenSaver cf-private
-+    ApplicationServices Carbon Cocoa CoreServices ScreenSaver
-   ] ++ lib.optionals stdenv.isLinux [ xlibsWrapper libX11 libXi libXtst libXrandr xinput ];
- 
-   installPhase = ''
+   src = fetchFromGitHub {
+     owner = "liamg";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1008b2e9f132..bb3373a247f1 100644
+index bb3373a247f1..513ec3e3dd5c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20333,7 +20333,7 @@ in
-   syncthing-tray = callPackage ../applications/misc/syncthing-tray { };
+@@ -20407,7 +20407,6 @@ in
  
-   synergy = callPackage ../applications/misc/synergy {
+   aminal = callPackage ../applications/misc/aminal {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa Kernel;
 -    inherit (darwin) cf-private;
-+    stdenv = if stdenv.cc.isClang then llvmPackages_5.stdenv else stdenv;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices Carbon Cocoa CoreServices ScreenSaver;
    };
  
+   termite-unwrapped = callPackage ../applications/misc/termite { };
