@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ili2c: init at 5.0.0
-Date: Tue, 16 Jul 2019 00:52:20 +0000
-Message-ID: <56893.rc303691707@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2019 00:56:16 +0000
+Message-ID: <56893.rc303692310@nixpkgs.nixlore.dev>
 In-Reply-To: <56893.rc303222522@nixpkgs.nixlore.dev>
 References: <56893@nixpkgs.nixlore.dev> <56893.rc303222522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#discussion_r303691707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#discussion_r303692310
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ ant jdk makeWrapper ];
 
-@das-g Everything you said is correct. I also assume there was a mistake in the manual. There aren't many `java` based projects packaged for NixOS which actually build from source, so I assume mistakes were made and copy/pasted around.
+I'm also under the impression you should have a `propagatedBuildInputs = [ jre ];`
