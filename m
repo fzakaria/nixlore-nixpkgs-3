@@ -1,22 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libosinfo: CVE-2019-13313
-Date: Tue, 16 Jul 2019 20:17:18 +0000
-Message-ID: <64911.rc304099645@nixpkgs.nixlore.dev>
-In-Reply-To: <64911.rc304091918@nixpkgs.nixlore.dev>
-References: <64911@nixpkgs.nixlore.dev> <64911.rc304091918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsampler: 0.5.5 -> 0.5.6
+Date: Tue, 16 Jul 2019 20:19:14 +0000
+Message-ID: <64926.c511969750@nixpkgs.nixlore.dev>
+In-Reply-To: <64926@nixpkgs.nixlore.dev>
+References: <64926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64911#discussion_r304099645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64926#issuecomment-511969750
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-> @@ -21,6 +21,16 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      ./osinfo-db-data-dir.patch
-> +    (fetchpatch {
-
-I guess we can link there then.
+Mergers see https://github.com/NixOS/nixpkgs/pull/64921#issuecomment-511965331
