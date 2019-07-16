@@ -1,15 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fdietze" <fdietze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockbook: init at 0.3.1
-Date: Tue, 16 Jul 2019 18:14:35 +0000
-Message-ID: <64399.merged.1563300875@nixpkgs.nixlore.dev>
-In-Reply-To: <64399@nixpkgs.nixlore.dev>
-References: <64399@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set default cpu frequency governor
+Date: Tue, 16 Jul 2019 18:33:10 +0000
+Message-ID: <64368.c511934270@nixpkgs.nixlore.dev>
+In-Reply-To: <64368@nixpkgs.nixlore.dev>
+References: <64368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64399
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-511934270
+X-GitHub-Login: fdietze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75777d63468fc5374efa10c860608cf54a537067.
+```
+❯ nixos-option powerManagement.cpuFreqGovernor
+Value:
+null
+
+Default:
+null
+
+Example:
+"ondemand"
+
+Description:
+
+"Configure the governor used to regulate the frequence of the\navailable CPUs. By default, the kernel configures the\nperformance governor, although this may be overwritten in your\nhardware-configuration.nix file.\n\nOften used values: \"ondemand\", \"powersave\", \"performance\"\n"
+
+Declared by:
+  "/home/felix/.nix-defexpr/channels/nixpkgs/nixos/modules/tasks/cpu-freq.nix"
+
+Defined by:
+  "/nix/var/nix/profiles/per-user/root/channels/nixos-hardware/common/pc/laptop"
+```
