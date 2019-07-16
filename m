@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to package localstack
-Date: Mon, 15 Jul 2019 04:20:58 +0000
-Message-ID: <50445.c511270012@nixpkgs.nixlore.dev>
-In-Reply-To: <50445@nixpkgs.nixlore.dev>
-References: <50445@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.writeTextDir doesn't allow slashes
+Date: Tue, 16 Jul 2019 18:11:51 +0000
+Message-ID: <50347.closed.1563300711@nixpkgs.nixlore.dev>
+In-Reply-To: <50347@nixpkgs.nixlore.dev>
+References: <50347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50445#issuecomment-511270012
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50347
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i started a pr for this will try to get more to it so it can be merged
+Closed.
