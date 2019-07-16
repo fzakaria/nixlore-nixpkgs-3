@@ -1,33 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-crypt: include man pages in output
-Date: Tue, 16 Jul 2019 19:22:42 +0000
-Message-ID: <64936.rc304079541@nixpkgs.nixlore.dev>
-In-Reply-To: <64936.patch.1e9373cb594c@nixpkgs.nixlore.dev>
-References: <64936@nixpkgs.nixlore.dev> <64936.patch.1e9373cb594c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport: 3.1.8 -> 4.0.2
+Date: Tue, 16 Jul 2019 19:26:00 +0000
+Message-ID: <64941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936#discussion_r304079541
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64941
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-> @@ -12,16 +12,25 @@ stdenv.mkDerivation rec {
->      inherit name;
->    };
->  
-> +  nativeBuildInputs = [ libxslt ];
+###### Motivation for this change
 
-I think we're missing docbook deps
-* https://github.com/AGWA/git-crypt/blob/master/man/git-crypt.xml#L1
+###### Things done
 
-Build fails like
-```
-xsltproc --param man.output.in.separate.dir 1 --stringparam man.output.base.dir man/ --param man.output.subdirs.enabled 1 --param man.authors.section.enabled 1 http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl man/git-crypt.xml
-error : Resource temporarily unavailable
-warning: failed to load external entity "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl"
-cannot parse http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For me with sandboxing
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64941
+base-commit: f612ab79002c546d668c4f4ee3d5321fc814b838
