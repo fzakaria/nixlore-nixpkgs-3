@@ -1,39 +1,60 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: put Java software's build-time dependencies into nativeBuildInputs instead of into buildInputs
-Date: Tue, 16 Jul 2019 08:47:34 +0000
-Message-ID: <64879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: put Java software's build-time dependencies into nativeBuildInputs
+Date: Tue, 16 Jul 2019 08:47:35 +0000
+Message-ID: <64879.patch.0020fedadfb6@nixpkgs.nixlore.dev>
+In-Reply-To: <64879@nixpkgs.nixlore.dev>
+References: <64879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64879/commits/0020fedadfb672c47f9aa2cba21e557515fd9883
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Put Java software's build-time dependencies into `nativeBuildInputs` instead of into `buildInputs` in the examples of the NixPkgs manual.
-
-###### Motivation for this change
-
-`jdk`, `ant`, `gcj` and `makeWrapper` aren't needed at run-time by most Java software, even when they're being used for building the software.
-
-See conversation at https://github.com/NixOS/nixpkgs/pull/56893#discussion_r303222522
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+instead of into buildInputs
 ---
+ doc/languages-frameworks/java.xml | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64879
-base-commit: 0ddb9e04957e372eacfd7aedd8135cd605bc7517
+diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
+index 287f63e685c4..68a1a097984d 100644
+--- a/doc/languages-frameworks/java.xml
++++ b/doc/languages-frameworks/java.xml
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+   name = "...";
+   src = fetchurl { ... };
+ 
+-  buildInputs = [ jdk ant ];
++  nativeBuildInputs = [ jdk ant ];
+ 
+   buildPhase = "ant";
+ }
+@@ -30,7 +30,8 @@ stdenv.mkDerivation {
+   <filename>foo.jar</filename> in its <filename>share/java</filename>
+   directory, and another package declares the attribute
+ <programlisting>
+-buildInputs = [ jdk libfoo ];
++buildInputs = [ libfoo ];
++nativeBuildInputs = [ jdk ];
+ </programlisting>
+   then <envar>CLASSPATH</envar> will be set to
+   <filename>/nix/store/...-libfoo/share/java/foo.jar</filename>.
+@@ -46,7 +47,7 @@ buildInputs = [ jdk libfoo ];
+   script to run it using the OpenJRE. You can use
+   <literal>makeWrapper</literal> for this:
+ <programlisting>
+-buildInputs = [ makeWrapper ];
++nativeBuildInputs = [ makeWrapper ];
+ 
+ installPhase =
+   ''
+@@ -76,7 +77,7 @@ installPhase =
+   It is possible to use a different Java compiler than <command>javac</command>
+   from the OpenJDK. For instance, to use the GNU Java Compiler:
+ <programlisting>
+-buildInputs = [ gcj ant ];
++nativeBuildInputs = [ gcj ant ];
+ </programlisting>
+   Here, Ant will automatically use <command>gij</command> (the GNU Java
+   Runtime) instead of the OpenJRE.
