@@ -1,27 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
-Date: Tue, 16 Jul 2019 19:59:35 +0000
-Message-ID: <64931.rc304093141@nixpkgs.nixlore.dev>
-In-Reply-To: <64931.patch.4665e883b26b@nixpkgs.nixlore.dev>
-References: <64931@nixpkgs.nixlore.dev> <64931.patch.4665e883b26b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.mwparserfromhell: init at 0.5.4
+Date: Tue, 16 Jul 2019 20:00:16 +0000
+Message-ID: <64942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r304093141
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64942
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-> @@ -1,103 +1,130 @@
-> [...]
-> +    buildInputs = [ cpio ];
->  
-> -    # Patch wire-desktop
-> -    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> -      --set-rpath "${rpath}:$out/opt/Wire" \
-> -      "$out/opt/Wire/wire-desktop"
-> +    unpackPhase = ''
-> +      /usr/bin/xar -xf $src
+###### Motivation for this change
+A Python parser for MediaWiki wikicode. `mwparserfromhell` is listed as a pip dependency for the existing `textacy` package.
 
-Why is this an absolute path?
+###### Things done
+- Created new package for `mwparserfromhell`
+- Added self as maintainer
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64942
+base-commit: ac9423702130a85fdfe629768e4b628d0aae8172
