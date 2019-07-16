@@ -1,54 +1,42 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/75] jack2: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:44 +0000
-Message-ID: <64892.patch.df23db89563d@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/75] darwin.trash: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:45 +0000
+Message-ID: <64892.patch.4e7695fc6985@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/df23db89563da90e59b56ab1a4b99787c4147d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/4e7695fc69856ddea7b945dbd35698452e89ffea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/jackaudio/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/trash/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index fb7c26a6d7ae..f246c41d9659 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -3,7 +3,7 @@
- , bash, libsamplerate, libsndfile, readline, eigen, celt
- , wafHook
- # Darwin Dependencies
--, aften, AudioUnit, CoreAudio, cf-private, libobjc, Accelerate
-+, aften, AudioUnit, CoreAudio, libobjc, Accelerate
+diff --git a/pkgs/os-specific/darwin/trash/default.nix b/pkgs/os-specific/darwin/trash/default.nix
+index 4044ee4d0ddc..fcbcfe00a3e7 100644
+--- a/pkgs/os-specific/darwin/trash/default.nix
++++ b/pkgs/os-specific/darwin/trash/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, perl, cf-private, AppKit, Cocoa, ScriptingBridge }:
++{ stdenv, fetchFromGitHub, perl, AppKit, Cocoa, ScriptingBridge }:
  
- # Optional Dependencies
- , dbus ? null, libffado ? null, alsaLib ? null
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libsamplerate libsndfile readline eigen celt
-     optDbus optPythonDBus optLibffado optAlsaLib optLibopus
-   ] ++ optionals stdenv.isDarwin [
--    aften AudioUnit CoreAudio Accelerate cf-private libobjc
-+    aften AudioUnit CoreAudio Accelerate libobjc
-   ];
- 
-   prePatch = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44b78298f6b0..4c07fa2bc1b4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23353,7 +23353,7 @@ in
-   jack2 = callPackage ../misc/jackaudio {
-     libopus = libopus.override { withCustomModes = true; };
-     inherit (darwin.apple_sdk.frameworks) AudioUnit CoreAudio Accelerate;
--    inherit (darwin) cf-private libobjc;
-+    inherit (darwin) libobjc;
+ stdenv.mkDerivation rec {
+   version = "0.9.2";
+@@ -11,12 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1d3rc03vgz32faj7qi18iiggxvxlqrj9lsk5jkpa9r1mcs5d89my";
    };
-   libjack2 = jack2.override { prefix = "lib"; };
-   jack2Full = jack2; # TODO: move to aliases.nix
+ 
+-  buildInputs = [
+-    perl
+-    Cocoa AppKit ScriptingBridge
+-    # Neded for OBJC_CLASS_$_NSMutableArray symbols.
+-    cf-private
+-  ];
++  buildInputs = [ perl Cocoa AppKit ScriptingBridge ];
+ 
+   patches = [ ./trash.diff ];
+ 
