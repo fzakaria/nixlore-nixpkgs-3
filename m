@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
-Date: Sun, 14 Jul 2019 10:48:25 +0000
-Message-ID: <58121.c511192235@nixpkgs.nixlore.dev>
-In-Reply-To: <58121@nixpkgs.nixlore.dev>
-References: <58121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] composer2nix and phpPackages.language-server: init at 5.4.6
+Date: Tue, 16 Jul 2019 02:24:57 +0000
+Message-ID: <58208.c511638741@nixpkgs.nixlore.dev>
+In-Reply-To: <58208@nixpkgs.nixlore.dev>
+References: <58208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#issuecomment-511192235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58208#issuecomment-511638741
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping (triage)
+@etu As someone interested in `composer2nix` I'd love to see this completed. Are you just looking for some feedback from @svanderburg?
