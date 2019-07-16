@@ -1,57 +1,121 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/75] xorg-xorgserver: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:34 +0000
-Message-ID: <64892.patch.35b7c60c0c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/75] emacs: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:35 +0000
+Message-ID: <64892.patch.f2d2381838cb@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/35b7c60c0c6f57bb073840a7529be7c272acf005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/f2d2381838cb2d45653da0278eb36809b2c35cf0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 8 ++------
- pkgs/top-level/all-packages.nix     | 1 -
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/applications/editors/emacs/25.nix      | 8 ++------
+ pkgs/applications/editors/emacs/default.nix | 8 ++------
+ pkgs/applications/editors/emacs/macport.nix | 4 +---
+ pkgs/top-level/all-packages.nix             | 3 ---
+ 4 files changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 7b6299105b1d..1da5c31c25f6 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -5,7 +5,7 @@
-   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
-   mesa, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
-   mcpp, epoxy, openssl, pkgconfig, llvm_6,
--  cf-private, ApplicationServices, Carbon, Cocoa, Xplugin
-+  ApplicationServices, Carbon, Cocoa, Xplugin
+diff --git a/pkgs/applications/editors/emacs/25.nix b/pkgs/applications/editors/emacs/25.nix
+index 852faeb7918b..76009370473b 100644
+--- a/pkgs/applications/editors/emacs/25.nix
++++ b/pkgs/applications/editors/emacs/25.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, ncurses, xlibsWrapper, libXaw, libXpm, Xaw3d
+ , pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
+ , libtiff, librsvg, gconf, libxml2, imagemagick, gnutls, libselinux
+-, alsaLib, cairo, acl, gpm, cf-private, AppKit, GSS, ImageIO
++, alsaLib, cairo, acl, gpm, AppKit, GSS, ImageIO
+ , withX ? !stdenv.isDarwin
+ , withGTK2 ? false, gtk2 ? null
+ , withGTK3 ? true, gtk3 ? null, gsettings-desktop-schemas ? null
+@@ -62,11 +62,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (withX && withGTK3) [ gtk3 gsettings-desktop-schemas ]
+     ++ lib.optional (stdenv.isDarwin && withX) cairo
+     ++ lib.optionals (withX && withXwidgets) [ webkitgtk24x-gtk3 glib-networking ]
+-    ++ lib.optionals stdenv.isDarwin [
+-      AppKit GSS ImageIO
+-      # Needed for CFNotificationCenterAddObserver symbols.
+-      cf-private
+-    ];
++    ++ lib.optionals stdenv.isDarwin [ AppKit GSS ImageIO ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index c2756eab961a..2de76675c128 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, ncurses, xlibsWrapper, libXaw, libXpm
+ , Xaw3d, libXcursor,  pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
+ , libtiff, librsvg, gconf, libxml2, imagemagick, gnutls, libselinux
+-, alsaLib, cairo, acl, gpm, cf-private, AppKit, GSS, ImageIO, m17n_lib, libotf
++, alsaLib, cairo, acl, gpm, AppKit, GSS, ImageIO, m17n_lib, libotf
+ , systemd ? null
+ , withX ? !stdenv.isDarwin
+ , withNS ? stdenv.isDarwin
+@@ -67,11 +67,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (withX && withGTK3) [ gtk3-x11 gsettings-desktop-schemas ]
+     ++ lib.optional (stdenv.isDarwin && withX) cairo
+     ++ lib.optionals (withX && withXwidgets) [ webkitgtk ]
+-    ++ lib.optionals withNS [
+-      AppKit GSS ImageIO
+-      # Needed for CFNotificationCenterAddObserver symbols.
+-      cf-private
+-    ];
++    ++ lib.optionals withNS [ AppKit GSS ImageIO ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+index 7c21c1cae5e3..d51391595f47 100644
+--- a/pkgs/applications/editors/emacs/macport.nix
++++ b/pkgs/applications/editors/emacs/macport.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, ncurses, pkgconfig, texinfo, libxml2, gnutls, gettext, autoconf, automake
+-, cf-private, AppKit, Carbon, Cocoa, IOKit, OSAKit, Quartz, QuartzCore, WebKit
++, AppKit, Carbon, Cocoa, IOKit, OSAKit, Quartz, QuartzCore, WebKit
+ , ImageCaptureCore, GSS, ImageIO # These may be optional
  }:
  
- let
-@@ -469,11 +469,7 @@ self: super:
-               sha256 = "1j1i3n5xy1wawhk95kxqdc54h34kg7xp4nnramba2q8xqfr5k117";
-             };
-             nativeBuildInputs = [ pkgconfig ];
--            buildInputs = [ xorgproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms xcbutilrenderutil libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libXt ]
--              ++ stdenv.lib.optionals stdenv.isDarwin [
--                # Needed for NSDefaultRunLoopMode symbols.
--                cf-private
--              ];
-+            buildInputs = [ xorgproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms xcbutilrenderutil libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libXt ];
-             postPatch = stdenv.lib.optionalString stdenv.isLinux "sed '1i#include <malloc.h>' -i include/os.h";
-             meta.platforms = stdenv.lib.platforms.unix;
-         } else throw "unsupported xorg abiCompat ${abiCompat} for ${attrs_passed.name}";
+@@ -33,8 +33,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ncurses libxml2 gnutls texinfo gettext
+     AppKit Carbon Cocoa IOKit OSAKit Quartz QuartzCore WebKit
+     ImageCaptureCore GSS ImageIO   # may be optional
+-    # Needed for CFNotificationCenterAddObserver symbols.
+-    cf-private
+   ];
+ 
+   postUnpack = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d658a37b8ce..365f1e240859 100644
+index 365f1e240859..afe8f6c6119b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14909,7 +14909,6 @@ in
-   # have created a cycle.
-   xorg = recurseIntoAttrs ((lib.callPackageWith __splicedPackages ../servers/x11/xorg {
-   }).overrideScope' (lib.callPackageWith __splicedPackages ../servers/x11/xorg/overrides.nix {
+@@ -17495,7 +17495,6 @@ in
+     imagemagick = null;
+     acl = null;
+     gpm = null;
 -    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices Carbon Cocoa;
-     inherit (darwin.apple_sdk.libs) Xplugin;
-     inherit (buildPackages.darwin) bootstrap_cmds;
+     inherit (darwin.apple_sdk.frameworks) AppKit GSS ImageIO;
+   };
+ 
+@@ -17514,7 +17513,6 @@ in
+     imagemagick = null;
+     acl = null;
+     gpm = null;
+-    inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks) AppKit GSS ImageIO;
+   };
+ 
+@@ -17525,7 +17523,6 @@ in
+   }));
+ 
+   emacsMacport = callPackage ../applications/editors/emacs/macport.nix {
+-    inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks)
+       AppKit Carbon Cocoa IOKit OSAKit Quartz QuartzCore WebKit
+       ImageCaptureCore GSS ImageIO;
