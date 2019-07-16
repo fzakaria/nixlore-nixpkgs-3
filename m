@@ -1,37 +1,56 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.thinc: 7.0.6 -> 7.0.8
-Date: Tue, 16 Jul 2019 07:34:41 +0000
-Message-ID: <64873.patch.53134751899a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.spacy: 2.1.4 -> 2.1.6
+Date: Tue, 16 Jul 2019 07:34:42 +0000
+Message-ID: <64873.patch.0271fc250b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <64873@nixpkgs.nixlore.dev>
 References: <64873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64873/commits/53134751899a0754af142ae1af288473168a80e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64873/commits/0271fc250b8f648b70ce47b4de7a4edb3b9b9784
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change: avoid allocating a negative shape for ngrams
----
- pkgs/development/python-modules/thinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Includes various improvements, including:
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index ebca1346dfb3..ac8ab3fd8648 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -28,11 +28,11 @@
+- Improvements for various languages.
+- Evaluation metrics per entity type.
+- Pretraining improvements.
+
+Changelogs:
+
+https://github.com/explosion/spaCy/releases/tag/v2.1.5
+https://github.com/explosion/spaCy/releases/tag/v2.1.6
+
+Also add myself as a maintainer.
+---
+ pkgs/development/python-modules/spacy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 178be8bd86ac..2a8e5a264cf1 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -25,11 +25,11 @@
  
  buildPythonPackage rec {
-   pname = "thinc";
--  version = "7.0.6";
-+  version = "7.0.8";
+   pname = "spacy";
+-  version = "2.1.4";
++  version = "2.1.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "12d0766z7ksqpqrvldi46mx0z4zsbgncda4fpvxra1d6vbchf8ba";
-+    sha256 = "191admjvhqsbxpqn73q42i0i8kvlblj0k6p0z9p7n3pcxzl75nsw";
+-    sha256 = "03m4c59aaqpqr2x5yhv7y37z0vxhmmkfi6dv4cbp9nxsq9wv100d";
++    sha256 = "1s0a0vir9lg5q8n832kkadbajb4i4zl20zmdg3g20qlp4mcbn25p";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+   prePatch = ''
+@@ -72,6 +72,6 @@ buildPythonPackage rec {
+     description = "Industrial-strength Natural Language Processing (NLP) with Python and Cython";
+     homepage = https://github.com/explosion/spaCy;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ sdll ];
++    maintainers = with maintainers; [ danieldk sdll ];
+     };
+ }
