@@ -1,15 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] youtube-dl: 2019.07.12 -> 2019.07.16
-Date: Tue, 16 Jul 2019 17:42:18 +0000
-Message-ID: <64718.merged.1563298938@nixpkgs.nixlore.dev>
-In-Reply-To: <64718@nixpkgs.nixlore.dev>
-References: <64718@nixpkgs.nixlore.dev>
+Subject: Hydra can't evaluate nixos:trunk-combined
+Date: Tue, 16 Jul 2019 17:43:32 +0000
+Message-ID: <64929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64718
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64929
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 617a3a64026338cc47fa47a5abf416a8d7314866.
+> hydra-eval-jobs returned signal 134:
+
+which means out-of-memory killer, most likely (I think).  The ratio of successes has been rather bad several days ago already, but now we seem to be completely stuck (many attempts without any success).
+
+Among other issues, it blocks security updates from getting to the nixos-unstable channel.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/64929
