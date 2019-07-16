@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-cli-core: 2.0.66 -> 2.0.68
-Date: Tue, 16 Jul 2019 05:50:37 +0000
-Message-ID: <64865.r262198243@nixpkgs.nixlore.dev>
-In-Reply-To: <64865@nixpkgs.nixlore.dev>
-References: <64865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: 5.25.3 -> 5.26.0
+Date: Tue, 16 Jul 2019 06:01:02 +0000
+Message-ID: <64844.merged.1563256862@nixpkgs.nixlore.dev>
+In-Reply-To: <64844@nixpkgs.nixlore.dev>
+References: <64844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64865#pullrequestreview-262198243
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64844
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Hey, finally get pinged as a maintainer, my first :)!
-
-`nix-review` passes on NixOS
-diff LGTM
-python2 vs python3 namespacing looks good
-leaf package
-
-I had hopes and dreams of adding azure-cli support to nix and eventually azure support back to nixops. But holy crap is staying on top of the [breaking changes of azure-cli a pain](https://docs.microsoft.com/en-us/cli/azure/release-notes-azure-cli?view=azure-cli-latest). The `azure-sdk` does a lot better as it's pretty good about adhering to SemVer, but the breadth is also huge with 80 "small" namespace packages :(
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as ec76e1241b475063c6df68471b1e9756b264ab41.
