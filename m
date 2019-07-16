@@ -1,54 +1,55 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/75] atomicparsley: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:13 +0000
-Message-ID: <64892.patch.f401da6af8e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/75] contacts: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:14 +0000
+Message-ID: <64892.patch.6172dd89c865@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/f401da6af8e8896e685c62e57932cf807a123e72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/6172dd89c86535a713829b73ae5b98fbf6d41d96
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/atomicparsley/default.nix | 8 ++------
- pkgs/top-level/all-packages.nix            | 1 -
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/contacts/default.nix | 9 ++-------
+ pkgs/top-level/all-packages.nix      | 1 -
+ 2 files changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/video/atomicparsley/default.nix b/pkgs/tools/video/atomicparsley/default.nix
-index f0ad4297c003..711a3c00a122 100644
---- a/pkgs/tools/video/atomicparsley/default.nix
-+++ b/pkgs/tools/video/atomicparsley/default.nix
+diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
+index b262626b1363..a7d230d8e898 100644
+--- a/pkgs/tools/misc/contacts/default.nix
++++ b/pkgs/tools/misc/contacts/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchhg, autoreconfHook, zlib, cf-private, Cocoa }:
-+{ stdenv, fetchhg, autoreconfHook, zlib, Cocoa }:
+-{ stdenv, fetchurl, xcbuildHook, cf-private, Foundation, AddressBook }:
++{ stdenv, fetchurl, xcbuildHook, Foundation, AddressBook }:
  
  stdenv.mkDerivation rec {
-   name = "atomicparsley-${version}";
-@@ -12,11 +12,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook ];
+   version = "1.1a-3";
+@@ -10,12 +10,7 @@ stdenv.mkDerivation rec {
+   };
  
-   buildInputs = [ zlib ]
--    ++ stdenv.lib.optionals stdenv.isDarwin [
--      Cocoa
--      # Needed for OBJC_CLASS_$_NSDictionary symbols.
--      cf-private
--    ];
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
+   nativeBuildInputs = [ xcbuildHook ];
+-
+-  buildInputs = [
+-    Foundation AddressBook
+-    # Needed for OBJC_CLASS_$_NSArray symbols.
+-    cf-private
+-  ];
++  buildInputs = [ Foundation AddressBook ];
  
-   configureFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     # AC_FUNC_MALLOC is broken on cross builds.
+   installPhase = ''
+     mkdir -p $out/bin
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 256e33e676cc..c992f13a4b33 100644
+index c992f13a4b33..bcd1fc0a6b6d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -610,7 +610,6 @@ in
-   };
+@@ -1329,7 +1329,6 @@ in
+   codec2 = callPackage ../development/libraries/codec2 { };
  
-   atomicparsley = callPackage ../tools/video/atomicparsley {
+   contacts = callPackage ../tools/misc/contacts {
 -    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
+     inherit (darwin.apple_sdk.frameworks) Foundation AddressBook;
+     xcbuildHook = xcbuild6Hook;
    };
- 
