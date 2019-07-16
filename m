@@ -1,17 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 0.27.0 -> 0.28.0
-Date: Tue, 16 Jul 2019 12:32:45 +0000
-Message-ID: <64633.c511796239@nixpkgs.nixlore.dev>
-In-Reply-To: <64633@nixpkgs.nixlore.dev>
-References: <64633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-mix: re-add --no-deps-check flag
+Date: Tue, 16 Jul 2019 12:35:04 +0000
+Message-ID: <64884.c511797008@nixpkgs.nixlore.dev>
+In-Reply-To: <64884@nixpkgs.nixlore.dev>
+References: <64884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64633#issuecomment-511796239
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64884#issuecomment-511797008
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ofborg darwin environment is a bit strange, it's not the same as a regular macOS nix installation, either with or without sandboxing enabled, or the hydra environment. I've hit issues with it before but I could never reproduce them, eventually I think we merged ignoring the ofborg results, and it worked fine on hydra.
-
-@groodt do you remember something more about that?
+@matthewbauer @yurrriq @Ryantm Are you OK with this change? This reverts most of #25655.
