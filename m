@@ -1,13 +1,13 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
-Date: Tue, 16 Jul 2019 13:10:47 +0000
-Message-ID: <64716.rc303899203@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2019 13:11:24 +0000
+Message-ID: <64716.rc303899518@nixpkgs.nixlore.dev>
 In-Reply-To: <64716.rc303888980@nixpkgs.nixlore.dev>
 References: <64716@nixpkgs.nixlore.dev> <64716.rc303888980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#discussion_r303899203
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#discussion_r303899518
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -         throw new RepositoryFunctionException(e, Transience.TRANSIENT);
 > -       }
 
-> 2. Build an actual derivation which uses fetched dependencies (skipping checksums needed here because they depend on the build directory).
-
-This might also be a hint, maybe Bazel changed their checksum algorithm since then to not depend on something? Maybe inodes?
+I expect deleting the markers to not work, but patching them correctly should. Sounds good to me if you've tested it and it doesn't cause bazel to download the dependencies again after the initial fetch.
