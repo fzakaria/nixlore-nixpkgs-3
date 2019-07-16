@@ -1,15 +1,15 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Fri, 05 Jul 2019 15:17:27 +0000
-Message-ID: <22789.c508791210@nixpkgs.nixlore.dev>
-In-Reply-To: <22789@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev>
+Subject: Re: Postgresql extraPlugins require /bin dir to exist in extension directory
+Date: Tue, 16 Jul 2019 09:17:42 +0000
+Message-ID: <22653.closed.1563268662@nixpkgs.nixlore.dev>
+In-Reply-To: <22653@nixpkgs.nixlore.dev>
+References: <22653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-508791210
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22653
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut Good question. I've been trying to get this one in literally for years now.
+Closed.
