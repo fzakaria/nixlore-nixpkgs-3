@@ -1,89 +1,51 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/75] vim: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:40 +0000
-Message-ID: <64892.patch.b0e201f34998@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/75] zola: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:41 +0000
+Message-ID: <64892.patch.bbf5f7e3dad2@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/b0e201f349985d0357a89c7998352459266f80dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/bbf5f7e3dad2123c678bfdae70b3512f8133d3ad
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/configurable.nix | 4 ++--
- pkgs/applications/editors/vim/default.nix      | 8 ++------
- pkgs/top-level/all-packages.nix                | 3 +--
- 3 files changed, 5 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/zola/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix         | 1 -
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-index 5255b04fe5f4..4d37b77f61bf 100644
---- a/pkgs/applications/editors/vim/configurable.nix
-+++ b/pkgs/applications/editors/vim/configurable.nix
-@@ -10,7 +10,7 @@
- , runtimeShell
+diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
+index 48f5b216ea1b..7418640e072b 100644
+--- a/pkgs/applications/misc/zola/default.nix
++++ b/pkgs/applications/misc/zola/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, cmake, pkgconfig, openssl, CoreServices, cf-private }:
++{ stdenv, fetchFromGitHub, rustPlatform, cmake, pkgconfig, openssl, CoreServices }:
  
- # apple frameworks
--, CoreServices, CoreData, Cocoa, Foundation, libobjc, cf-private
-+, CoreServices, CoreData, Cocoa, Foundation, libobjc
+ rustPlatform.buildRustPackage rec {
+   pname = "zola";
+@@ -14,7 +14,8 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "1brmlg6nqyls1v62z0fg0km150q9m7h71wy67lidcnw76icmqr24";
  
- , features          ? "huge" # One of tiny, small, normal, big or huge
- , wrapPythonDrv     ? false
-@@ -132,7 +132,7 @@ in stdenv.mkDerivation rec {
-     libXmu glib libICE ]
-     ++ stdenv.lib.optional (guiSupport == "gtk2") gtk2-x11
-     ++ stdenv.lib.optional (guiSupport == "gtk3") gtk3-x11
--    ++ stdenv.lib.optionals darwinSupport [ CoreServices CoreData Cocoa Foundation libobjc cf-private ]
-+    ++ stdenv.lib.optionals darwinSupport [ CoreServices CoreData Cocoa Foundation libobjc ]
-     ++ stdenv.lib.optional luaSupport lua
-     ++ stdenv.lib.optional pythonSupport python
-     ++ stdenv.lib.optional tclSupport tcl
-diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
-index 2f34a6ddeb6b..26cd61d182bd 100644
---- a/pkgs/applications/editors/vim/default.nix
-+++ b/pkgs/applications/editors/vim/default.nix
-@@ -6,7 +6,7 @@
-     sha256 = "18ifhv5q9prd175q3vxbqf6qyvkk6bc7d2lhqdk0q78i68kv9y0c";
-   }
- # apple frameworks
--, cf-private, Carbon, Cocoa
-+, Carbon, Cocoa
- }:
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices cf-private ];
++  buildInputs = [ openssl ]
++    ++ stdenv.lib.optional stdenv.isDarwin CoreServices;
  
- let
-@@ -19,11 +19,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gettext pkgconfig ];
-   buildInputs = [ ncurses ]
--    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
--      Carbon Cocoa
--      # Needed for OBJC_CLASS_$_NSArray symbols.
--      cf-private
--    ];
-+    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [ Carbon Cocoa ];
- 
-   configureFlags = [
-     "--enable-multibyte"
+   postInstall = ''
+     install -D -m 444 completions/zola.bash \
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 513ec3e3dd5c..3d2fee37f849 100644
+index 3d2fee37f849..125c89971aa2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20603,7 +20603,6 @@ in
-   };
+@@ -21270,7 +21270,6 @@ in
  
-   vim = callPackage ../applications/editors/vim {
+   zola = callPackage ../applications/misc/zola {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
 -    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
    };
  
-@@ -20615,7 +20614,7 @@ in
- 
-   vim_configurable = vimUtils.makeCustomizable (callPackage ../applications/editors/vim/configurable.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Cocoa Foundation CoreData;
--    inherit (darwin) libobjc cf-private;
-+    inherit (darwin) libobjc;
-     gtk2 = if stdenv.isDarwin then gtk2-x11 else gtk2;
-     gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
-   });
+   zoom-us = libsForQt59.callPackage ../applications/networking/instant-messengers/zoom-us { };
