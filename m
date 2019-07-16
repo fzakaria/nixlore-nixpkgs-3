@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
-Date: Tue, 16 Jul 2019 17:32:47 +0000
-Message-ID: <64922.c511912659@nixpkgs.nixlore.dev>
-In-Reply-To: <64922@nixpkgs.nixlore.dev>
-References: <64922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: 67.0.4 -> 68.0, firefox-esr: 60.7.2esr -> 68.0esr, rust-cbindgen: 0.8.3 -> 0.8.7 (v2)
+Date: Tue, 16 Jul 2019 17:32:56 +0000
+Message-ID: <64742.r262573372@nixpkgs.nixlore.dev>
+In-Reply-To: <64742@nixpkgs.nixlore.dev>
+References: <64742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-511912659
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64742#pullrequestreview-262573372
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason to NOT set the state version? If the Filesystem would be really stateless the problem should not be there. I initially added that check since I did not want to keep those lines in all activation scripts until the sun erupts. Seeing that a few people are running without a stateVersion set is surprising.
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
