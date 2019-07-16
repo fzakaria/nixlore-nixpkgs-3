@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocserv: 0.12.3 -> 0.12.4
-Date: Tue, 16 Jul 2019 17:44:11 +0000
-Message-ID: <64857.r262579399@nixpkgs.nixlore.dev>
-In-Reply-To: <64857@nixpkgs.nixlore.dev>
-References: <64857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlatype: 1.6-beta -> 1.6.1
+Date: Tue, 16 Jul 2019 17:44:22 +0000
+Message-ID: <64856.r262579497@nixpkgs.nixlore.dev>
+In-Reply-To: <64856@nixpkgs.nixlore.dev>
+References: <64856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64857#pullrequestreview-262579399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64856#pullrequestreview-262579497
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
