@@ -1,36 +1,32 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.mwparserfromhell: init at 0.5.4
-Date: Tue, 16 Jul 2019 20:00:16 +0000
-Message-ID: <64942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add melling
+Date: Tue, 16 Jul 2019 20:00:17 +0000
+Message-ID: <64942.patch.fcf8be9240d9@nixpkgs.nixlore.dev>
+In-Reply-To: <64942@nixpkgs.nixlore.dev>
+References: <64942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64942/commits/fcf8be9240d984e1edf1c535bc3e9eadfe3153ba
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A Python parser for MediaWiki wikicode. `mwparserfromhell` is listed as a pip dependency for the existing `textacy` package.
-
-###### Things done
-- Created new package for `mwparserfromhell`
-- Added self as maintainer
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64942
-base-commit: ac9423702130a85fdfe629768e4b628d0aae8172
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5d686a109a48..dcbcaf5572d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5817,4 +5817,9 @@
+     github = "turboMaCk";
+     name = "Marek Fajkus";
+   };
++  melling = {
++    email = "mattmelling@fastmail.com";
++    github = "mattmelling";
++    name = "Matt Melling";
++  };
+ }
