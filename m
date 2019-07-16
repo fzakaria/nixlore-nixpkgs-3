@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
-Date: Tue, 16 Jul 2019 00:18:11 +0000
-Message-ID: <64550.c511615880@nixpkgs.nixlore.dev>
-In-Reply-To: <64550@nixpkgs.nixlore.dev>
-References: <64550@nixpkgs.nixlore.dev>
+Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
+Date: Tue, 16 Jul 2019 00:57:32 +0000
+Message-ID: <64281.c511622684@nixpkgs.nixlore.dev>
+In-Reply-To: <64281@nixpkgs.nixlore.dev>
+References: <64281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#issuecomment-511615880
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-511622684
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gitlab
+@dR3b as mentioned the problem only applies to specific `postgresql` versions, so using `grafana` with `mysql` should be fine.
