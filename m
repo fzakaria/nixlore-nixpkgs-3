@@ -1,15 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2: backport fix for pyc race condition, part 2
-Date: Tue, 16 Jul 2019 21:12:00 +0000
-Message-ID: <64900.c511989205@nixpkgs.nixlore.dev>
-In-Reply-To: <64900@nixpkgs.nixlore.dev>
-References: <64900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
+Date: Tue, 16 Jul 2019 21:15:09 +0000
+Message-ID: <64931.rc304122650@nixpkgs.nixlore.dev>
+In-Reply-To: <64931.rc304112617@nixpkgs.nixlore.dev>
+References: <64931@nixpkgs.nixlore.dev> <64931.rc304112617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64900#issuecomment-511989205
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r304122650
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hehe, actually the bug that I described is present in Python [right now](https://github.com/python/cpython/blob/cd6e83b/Lib/importlib/_bootstrap_external.py#L131) but in a very light form - because `id()` is used the chance of this actually happening is pretty slim. Because `rename()` works differently on POSIX and Windows simply moving `rename` into `with` block wouldn't work for Windows here I think, so it's not that simple to fix. I'll report it but don't think it's nearly serious enough to fix it by ourselves given `id()` is 64-bit address of an object so the chances of a clash actually happening in such conditions are pretty slim.
+> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+> @@ -1,103 +1,130 @@
+> [...]
+> -    platforms = [ "x86_64-linux" ];
+> +    downloadPage = https://wire.com/download/;
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ toonn worldofpeace ];
+> +    platforms = [ "x86_64-darwin" "x86_64-linux" ];
+>    };
+> -}
+> +} // (if stdenv.isDarwin then darwin else linux))
+
+I refactored this. Should I submit an issue for the electron package? That's where I got the construction.
