@@ -1,58 +1,53 @@
 From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/75] libyaml: 0.2.1 -> 0.2.2
-Date: Tue, 16 Jul 2019 10:41:56 +0000
-Message-ID: <64892.patch.3f19225e6f87@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/75] libxkbcommon: 0.8.0 -> 0.8.4
+Date: Tue, 16 Jul 2019 10:41:57 +0000
+Message-ID: <64892.patch.971c341ccbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/3f19225e6f872585c051df9de85be1ae2248382f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/971c341ccbe45d8fe69442d79f515d0cd266cb3e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libyaml/default.nix | 25 +++----------------
- 1 file changed, 4 insertions(+), 21 deletions(-)
+ .../libraries/libxkbcommon/default.nix            | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
-index c1f34bd33980..7529d69dddee 100644
---- a/pkgs/development/libraries/libyaml/default.nix
-+++ b/pkgs/development/libraries/libyaml/default.nix
-@@ -1,31 +1,14 @@
--{ stdenv, fetchurl, fetchpatch }:
-+{ stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index 3e0a2872c005..074de9b061b8 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, fetchpatch, meson, ninja, pkgconfig, yacc, xkeyboard_config, libxcb, libX11, doxygen }:
  
--let
--
--  version = "0.2.1";
--
--  # https://github.com/yaml/pyyaml/issues/214
--  p1 = fetchpatch {
--         url = https://github.com/yaml/libyaml/commit/8ee83c0da22fe9aa7dea667be8f899a7e32ffb83.patch;
--         sha256 = "00jh39zww6s4gyhxfmlxwb6lz90nl3p51k5h1qm6z3ymik5vljmz";
--       };
--  p2 = fetchpatch {
--         url = https://github.com/yaml/libyaml/commit/56f4b17221868593d6903ee58d6d679b690cf4df.patch;
--         sha256 = "0najcay1y4kgfpsidj7dnyafnwjbav5jyawhyv215zl9gg3386n0";
--       };
--
--in
--
--stdenv.mkDerivation {
--  name = "libyaml-${version}";
-+stdenv.mkDerivation rec {
-+  pname = "libyaml";
-+  version = "0.2.2";
+ stdenv.mkDerivation rec {
+-  name = "libxkbcommon-0.8.0";
++  pname = "libxkbcommon";
++  version = "0.8.4";
  
    src = fetchurl {
-     url = "https://pyyaml.org/download/libyaml/yaml-${version}.tar.gz";
-     sha256 = "1karpcfgacgppa82wm2drcfn2kb6q2wqfykf5nrhy20sci2i2a3q";
+-    url = "https://xkbcommon.org/download/${name}.tar.xz";
+-    sha256 = "0vgy84vfbig5bqznr137h5arjidnfwrxrdli0pxyn2jfn1fjcag8";
++    url = "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
++    sha256 = "12vc91ydhphd5sddz15560r41l7k0i7mq6nma8kkbzdp6bwwzpb0";
    };
  
--  patches = [ p1 p2 ];  # remove when the next release comes out
+   outputs = [ "out" "dev" "doc" ];
+@@ -13,14 +14,6 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ meson ninja pkgconfig yacc doxygen ];
+   buildInputs = [ xkeyboard_config libxcb ];
+ 
+-  patches = [
+-    # darwin compatibility
+-    (fetchpatch {
+-      url = https://github.com/xkbcommon/libxkbcommon/commit/edb1c662394578a54b7bbed231d918925e5d8150.patch;
+-      sha256 = "0ydjlir32r3xfsbqhnsx1bz6ags2m908yhf9i09i1s7sgcimbcx5";
+-    })
+-  ];
 -
-   meta = with stdenv.lib; {
-     homepage = https://pyyaml.org/;
-     description = "A YAML 1.1 parser and emitter written in C";
+   mesonFlags = [
+     "-Denable-wayland=false"
+     "-Dxkb-config-root=${xkeyboard_config}/etc/X11/xkb"
