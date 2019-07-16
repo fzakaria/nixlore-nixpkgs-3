@@ -1,50 +1,53 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/75] noti: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:15 +0000
-Message-ID: <64892.patch.11bd54cda325@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/75] dolphin-emu: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:16 +0000
+Message-ID: <64892.patch.956c197ee613@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/11bd54cda3258771f02f8c4263cc47d79b47f1f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/956c197ee613d0f6b4bff68d3e45765b5f0f01e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/noti/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix  | 1 -
+ pkgs/misc/emulators/dolphin-emu/master.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 1 -
  2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
-index 43165b4f54bb..23646abe7875 100644
---- a/pkgs/tools/misc/noti/default.nix
-+++ b/pkgs/tools/misc/noti/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, cf-private, Cocoa }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, Cocoa }:
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+index d44560b4ddf4..6f32e91044c7 100644
+--- a/pkgs/misc/emulators/dolphin-emu/master.nix
++++ b/pkgs/misc/emulators/dolphin-emu/master.nix
+@@ -5,7 +5,7 @@
+ , soundtouch, sfml, vulkan-loader ? null, libpulseaudio ? null
  
- buildGoPackage rec {
-   name = "noti-${version}";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     sha256 = "1chsqfqk0pnhx5k2nr4c16cpb8m6zv69l1jvv4v4903zgfzcm823";
-   };
+ # - Inputs used for Darwin
+-, CoreBluetooth, cf-private, ForceFeedback, IOKit, OpenGL, libpng, hidapi }:
++, CoreBluetooth, ForceFeedback, IOKit, OpenGL, libpng, hidapi }:
  
--  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Cocoa cf-private /* For OBJC_CLASS_$_NSDate */ ];
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
-   # TODO: Remove this when we update apple_sdk
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isDarwin [ "-fno-objc-arc" ];
+ let
+   desktopItem = makeDesktopItem {
+@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
+   ] ++ stdenv.lib.optionals stdenv.isLinux [
+     bluez udev libevdev alsaLib vulkan-loader
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [
+-    CoreBluetooth cf-private OpenGL ForceFeedback IOKit
++    CoreBluetooth OpenGL ForceFeedback IOKit
+   ];
  
+   cmakeFlags = [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcd1fc0a6b6d..af4df503d7ea 100644
+index af4df503d7ea..c5eb41b6a05a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1739,7 +1739,6 @@ in
-   noteshrink = callPackage ../tools/misc/noteshrink { };
- 
-   noti = callPackage ../tools/misc/noti {
+@@ -2552,7 +2552,6 @@ in
+   dolphinEmu = callPackage ../misc/emulators/dolphin-emu { };
+   dolphinEmuMaster = callPackage ../misc/emulators/dolphin-emu/master.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreBluetooth ForceFeedback IOKit OpenGL;
 -    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
    };
  
+   doomseeker = qt5.callPackage ../applications/misc/doomseeker { };
