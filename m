@@ -1,12 +1,12 @@
 From: "Danylo Hlynskyi" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] Postgresql -> PostgreSQL
-Date: Tue, 16 Jul 2019 12:09:07 +0000
-Message-ID: <64899.patch.d468dc47f62d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] Update nixos/modules/services/databases/postgresql.xml
+Date: Tue, 16 Jul 2019 12:09:08 +0000
+Message-ID: <64899.patch.72f945b8450f@nixpkgs.nixlore.dev>
 In-Reply-To: <64899@nixpkgs.nixlore.dev>
 References: <64899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64899/commits/d468dc47f62dea51036d53aff0550c6cd1477fb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64899/commits/72f945b8450fbd2ba1b16e911576e470d4cb2575
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-Authored-By: Mario Rodas <marsam@users.noreply.github.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-index 49e8b412faf2..274312d45674 100644
+index 274312d45674..1f260befc13f 100644
 --- a/nixos/modules/services/databases/postgresql.xml
 +++ b/nixos/modules/services/databases/postgresql.xml
-@@ -109,7 +109,7 @@ postgresql_11.pkgs.pg_partman        postgresql_11.pkgs.pgroonga
+@@ -122,7 +122,7 @@ self: super: {
  </programlisting>
    </para>
    <para>
--   You can build custom Postgresql-with-plugins (to be used outside of NixOS) using
-+   You can build custom PostgreSQL-with-plugins (to be used outside of NixOS) using
-    function <literal>.withPackages</literal>. For example, creating a custom
-    PostgreSQL package in an overlay can look like:
+-    Here's a receipt on how to override a particular plugin through overlay:
++    Here's a recipe on how to override a particular plugin through an overlay:
  <programlisting>
+ self: super: {
+   postgresql_11 = super.postgresql_11.override { this = self.postgresql_11; } // {
