@@ -1,17 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix bad patch and fix run-time dependency on gcc
-Date: Tue, 16 Jul 2019 09:36:45 +0000
-Message-ID: <64395.r262296685@nixpkgs.nixlore.dev>
-In-Reply-To: <64395@nixpkgs.nixlore.dev>
-References: <64395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: 0.8.0 -> 0.8.4
+Date: Tue, 16 Jul 2019 10:45:25 +0000
+Message-ID: <64292.c511765170@nixpkgs.nixlore.dev>
+In-Reply-To: <64292@nixpkgs.nixlore.dev>
+References: <64292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64395#pullrequestreview-262296685
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64292#issuecomment-511765170
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This package regressed on darwin (against master), most likely due to this update:  https://hydra.nixos.org/job/nixpkgs/staging-next/libxkbcommon.x86_64-darwin
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+_One package wouldn't usually be a problem by itself, but this one has quite some reverse dependencies._
