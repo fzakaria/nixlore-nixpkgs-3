@@ -1,88 +1,66 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.jsonschema: 2.6.0 -> 3.0.1
-Date: Tue, 16 Jul 2019 21:42:58 +0000
-Message-ID: <64952.patch.bf5407923048@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.glob2: init at 0.7
+Date: Tue, 16 Jul 2019 21:42:59 +0000
+Message-ID: <64952.patch.b923a708677b@nixpkgs.nixlore.dev>
 In-Reply-To: <64952@nixpkgs.nixlore.dev>
 References: <64952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952/commits/bf540792304835d573db27b4cc43e326ed5ffd46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952/commits/b923a708677b8485f7e046d7a6b10fb134796760
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+needed for poetry python 2.7 support
 ---
- .../python-modules/jsonschema/default.nix     | 48 +++++++++++++------
- 1 file changed, 34 insertions(+), 14 deletions(-)
+ .../python-modules/glob2/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glob2/default.nix
 
-diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-index db6be9f99182..dfff4ac42656 100644
---- a/pkgs/development/python-modules/jsonschema/default.nix
-+++ b/pkgs/development/python-modules/jsonschema/default.nix
-@@ -1,31 +1,51 @@
--{ stdenv, buildPythonPackage, fetchPypi, python
--, nose, mock, vcversioner, functools32 }:
+diff --git a/pkgs/development/python-modules/glob2/default.nix b/pkgs/development/python-modules/glob2/default.nix
+new file mode 100644
+index 000000000000..bce69bffff2f
+--- /dev/null
++++ b/pkgs/development/python-modules/glob2/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, attrs
-+, pyrsistent
-+, setuptools
-+, six
-+, functools32
-+, setuptools_scm
-+, perf
-+, twisted
 +, python
 +}:
- 
- buildPythonPackage rec {
-   pname = "jsonschema";
--  version = "2.6.0";
-+  version = "3.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "00kf3zmpp9ya4sydffpifn0j0mzm342a2vzh82p6r0vh10cg7xbg";
-+    sha256 = "03g20i1xfg4qdlk4475pl4pp7y0h37g1fbgs5qhy678q9xb822hc";
-   };
- 
--  checkInputs = [ nose mock vcversioner ];
--  propagatedBuildInputs = [ functools32 ];
-+  nativeBuildInputs = [
-+    setuptools_scm
-+  ];
- 
--  postPatch = ''
--    substituteInPlace jsonschema/tests/test_jsonschema_test_suite.py \
--      --replace "python" "${python.pythonForBuild.interpreter}"
--  '';
-+  propagatedBuildInputs = [
-+    attrs
-+    pyrsistent
-+    setuptools
-+    six
-+    functools32
-+  ];
 +
-+  checkInputs = [
-+    twisted
-+    perf
-+  ];
- 
-   checkPhase = ''
--    nosetests
-+    ${python.interpreter} setup.py test --test-suite=jsonschema.tests
-   '';
- 
--  meta = with stdenv.lib; {
--    homepage = https://github.com/Julian/jsonschema;
++buildPythonPackage rec {
++  pname = "glob2";
++  version = "0.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "135bj8gm6vn45vv0phrvhyir36kfm17y7kmasxinv8lagk8dphw5";
++  };
++
++  checkPhase = ''
++    ${python.interpreter} test.py
++  '';
++
 +  meta = with lib; {
-     description = "An implementation of JSON Schema validation for Python";
-+    homepage = https://github.com/Julian/jsonschema;
-     license = licenses.mit;
--    maintainers = with maintainers; [ domenkozar ];
-+    maintainers = with maintainers; [ costrouc domenkozar ];
-   };
- }
++    description = "Version of the glob module that can capture patterns and supports recursive wildcards";
++    homepage = https://github.com/miracle2k/python-glob2/;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9e21d359736..cd2848b14605 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -452,6 +452,8 @@ in {
+ 
+   globus-sdk = callPackage ../development/python-modules/globus-sdk { };
+ 
++  glob2 = callPackage ../development/python-modules/glob2 { };
++
+   glom = callPackage ../development/python-modules/glom { };
+ 
+   goocalendar = callPackage ../development/python-modules/goocalendar { };
