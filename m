@@ -1,27 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapQtAppsHook: wrap binaries in libexec
-Date: Tue, 16 Jul 2019 21:24:11 +0000
-Message-ID: <64720.c511993410@nixpkgs.nixlore.dev>
-In-Reply-To: <64720@nixpkgs.nixlore.dev>
-References: <64720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Fix 8 python packages in python-unstable
+Date: Tue, 16 Jul 2019 21:42:56 +0000
+Message-ID: <64952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64720#issuecomment-511993410
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. This resolved the activitymanagerd failure I noted in [#54525 (comment)](https://github.com/NixOS/nixpkgs/pull/54525#issuecomment-511164934)
-> 
-> However, the plasma 5 test is still failing. A different failure. Does not appear to be a regression caused by this change. Log:
-> 
->     * https://gist.github.com/coreyoconnor/410e5291aebce30c611f68abcf448870
-> 
-> 
-> Not clear to me what failed this time.
+###### Motivation for this change
 
-Can you run the test interactively and debug from there?
-```
-nix-build nixos/tests/plasma5.nix -A driver 
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64952
+base-commit: e87daaa520e086aafc489ed047f54712a1281a00
