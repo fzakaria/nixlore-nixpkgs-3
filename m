@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
-Date: Tue, 16 Jul 2019 19:12:32 +0000
-Message-ID: <64922.c511947745@nixpkgs.nixlore.dev>
-In-Reply-To: <64922@nixpkgs.nixlore.dev>
-References: <64922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Many packages from SciPy sprints important to numpy, scipy, numba, matplotlib
+Date: Tue, 16 Jul 2019 19:14:54 +0000
+Message-ID: <64751.c511948563@nixpkgs.nixlore.dev>
+In-Reply-To: <64751@nixpkgs.nixlore.dev>
+References: <64751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-511947745
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64751#issuecomment-511948563
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe state version should be mandatory. I might still have set it to 19.09, since I never considered some timesyncd symlink "state" (and generally expect state version issues to result in missing data, not failing units).
+@FRidh this package is ready for review and merge. I know that it causes a significant number of rebuilds. Happy to rebase to staging if needed. I have testing that all packages build.
