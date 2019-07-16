@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] zabbix: adding zabbix proxy support
-Date: Tue, 16 Jul 2019 15:48:17 +0000
-Message-ID: <63130.closed.1563292097@nixpkgs.nixlore.dev>
-In-Reply-To: <63130@nixpkgs.nixlore.dev>
-References: <63130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrome-export: init at 2.0.2
+Date: Tue, 16 Jul 2019 17:16:27 +0000
+Message-ID: <63371.merged.1563297387@nixpkgs.nixlore.dev>
+In-Reply-To: <63371@nixpkgs.nixlore.dev>
+References: <63371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63130
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63371
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 40789093a6c9c115240de51b7123a9382cfb817c.
