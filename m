@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2: backport fix for pyc race condition, part 2
-Date: Tue, 16 Jul 2019 19:46:05 +0000
-Message-ID: <64900.c511958859@nixpkgs.nixlore.dev>
-In-Reply-To: <64900@nixpkgs.nixlore.dev>
-References: <64900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: init at 3.4.0
+Date: Tue, 16 Jul 2019 19:49:17 +0000
+Message-ID: <64907.c511959884@nixpkgs.nixlore.dev>
+In-Reply-To: <64907@nixpkgs.nixlore.dev>
+References: <64907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64900#issuecomment-511958859
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64907#issuecomment-511959884
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRIdh Thinking more about it, could be problematic because Tensorflow will then link to its custom Python 2 library and then we'll have a conflicting Python library loaded into our usual interpreter.
-
-EDIT: Fixable via patchelf though.
+@macalinao @ryantm @thorstenweber83 @acyuta108 Any opposition to merging this given the mentioned issue? At a very quick glance it looks pretty much the same as previous PR with updates.
