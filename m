@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-crypt: include man pages in output
-Date: Tue, 16 Jul 2019 19:40:41 +0000
-Message-ID: <64936.rc304086232@nixpkgs.nixlore.dev>
-In-Reply-To: <64936.patch.1e9373cb594c@nixpkgs.nixlore.dev>
-References: <64936@nixpkgs.nixlore.dev> <64936.patch.1e9373cb594c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
+Date: Tue, 16 Jul 2019 19:41:25 +0000
+Message-ID: <64931.c511957374@nixpkgs.nixlore.dev>
+In-Reply-To: <64931@nixpkgs.nixlore.dev>
+References: <64931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936#discussion_r304086232
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#issuecomment-511957374
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-> @@ -12,16 +14,26 @@ stdenv.mkDerivation rec {
-> [...]
-> -    wrapProgram $out/bin/* --prefix PATH : $out/bin:${git}/bin:${gnupg}/bin
-> +  makeFlags = [
-> +    "ENABLE_MAN=yes"
-> +    "DOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
-> +  ];
-> +
-> +  installFlags = [
-> +    "PREFIX=${placeholder ''out''}"
+> @toonn The client source code is only governed by GPLv3. The terms you quote apply to the usage of Wire servers, not the client server.
 
-I think it might have been my mistake to make this an `installFlags`? (should be `makeFlags`)
+Although I agree that these terms only seem to be when the Wire servers are used (and not when your own server is used), they *do* read on the client code and are, I think, a "further restriction" according to the license.
