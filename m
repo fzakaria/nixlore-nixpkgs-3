@@ -1,15 +1,22 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel versions 4.4 and 4.10 don't build on nixos-unstable Aarch64
-Date: Tue, 16 Jul 2019 15:51:09 +0000
-Message-ID: <64916.c511875554@nixpkgs.nixlore.dev>
-In-Reply-To: <64916@nixpkgs.nixlore.dev>
-References: <64916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: Enable Trezor support
+Date: Tue, 16 Jul 2019 15:52:28 +0000
+Message-ID: <64784.r262517592@nixpkgs.nixlore.dev>
+In-Reply-To: <64784@nixpkgs.nixlore.dev>
+References: <64784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64916#issuecomment-511875554
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64784#pullrequestreview-262517592
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @matthewbauer.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries, tested with trezor, received my altz
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
