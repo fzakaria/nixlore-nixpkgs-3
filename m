@@ -1,32 +1,44 @@
-From: "Danylo Hlynskyi" <abcz2.uprola@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update nixos/modules/services/databases/postgresql.xml
-Date: Tue, 16 Jul 2019 12:09:09 +0000
-Message-ID: <64899.patch.205e802fd2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <64899@nixpkgs.nixlore.dev>
-References: <64899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2: backport fix for pyc race condition, part 2
+Date: Tue, 16 Jul 2019 12:11:21 +0000
+Message-ID: <64900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64899/commits/205e802fd2f9bcd5e3f08de8b3a8caef921787cb
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64900
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Mario Rodas <marsam@users.noreply.github.com>
----
- nixos/modules/services/databases/postgresql.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-index 1f260befc13f..02db47568d33 100644
---- a/nixos/modules/services/databases/postgresql.xml
-+++ b/nixos/modules/services/databases/postgresql.xml
-@@ -80,7 +80,7 @@ Type "help" for help.
-   <para>
-    Plugins collection for each PostgreSQL version can be accessed with
-    <literal>.pkgs</literal>. For example, for
--   <literal>pkgs.postgresql_11</literal> package it's plugin collection is
-+   <literal>pkgs.postgresql_11</literal> package, its plugin collection is
-    accessed by <literal>pkgs.postgresql_11.pkgs</literal>:
- <screen>
- <prompt>$ </prompt>nix repl '&lt;nixpkgs&gt;'
+Turns out fixing this only in importlib is not sufficient and we
+need to backport CPython part of the fix too.
+
+This patch is based on https://hg.python.org/cpython/rev/c16063765d3a
+but because the code around is different there are some changes (C-strings
+instead of Python objects etc.)
+
+With this patch Tensorflow builds successfully on many-core machine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I'd appreciate review of the patch given that I basically rewrote it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64900
+base-commit: 7da15d9b36ea115d5cd25a2c837867fffac3c192
