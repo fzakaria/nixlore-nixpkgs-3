@@ -1,27 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-crypt: include man pages in output
-Date: Tue, 16 Jul 2019 22:34:58 +0000
-Message-ID: <64936.rc304154400@nixpkgs.nixlore.dev>
-In-Reply-To: <64936.rc304086232@nixpkgs.nixlore.dev>
-References: <64936@nixpkgs.nixlore.dev> <64936.rc304086232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrapQtAppsHook: wrap binaries in libexec
+Date: Tue, 16 Jul 2019 22:44:45 +0000
+Message-ID: <64720.c512030011@nixpkgs.nixlore.dev>
+In-Reply-To: <64720@nixpkgs.nixlore.dev>
+References: <64720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936#discussion_r304154400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64720#issuecomment-512030011
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-> @@ -12,16 +14,26 @@ stdenv.mkDerivation rec {
-> [...]
-> -    wrapProgram $out/bin/* --prefix PATH : $out/bin:${git}/bin:${gnupg}/bin
-> +  makeFlags = [
-> +    "ENABLE_MAN=yes"
-> +    "DOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
-> +  ];
-> +
-> +  installFlags = [
-> +    "PREFIX=${placeholder ''out''}"
+Running the test interactively everything works for me
+![Screenshot from 2019-07-16 18 44 16](https://user-images.githubusercontent.com/28888242/61334964-bf519180-a7f9-11e9-86f7-2a81f585e322.png)
 
-Generally this is an unneeded specificity.
+
+~What the issue here is that the wrappers fuzzed the `argv0` so the test needs to be adapted~
+~* https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/plasma5.nix#L53~
+
+~I'll include a commit for that here.~
