@@ -1,54 +1,55 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/75] keybase: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:17 +0000
-Message-ID: <64892.patch.41d1294eab95@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/75] pinentry-mac: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:18 +0000
+Message-ID: <64892.patch.e7765ba8e5ca@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/41d1294eab95d5e0406ea6bfd9c033b8d564de8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/e7765ba8e5ca5731ea8c5d6bb44b5d7d0214f7f1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 8 ++------
- pkgs/top-level/all-packages.nix         | 1 -
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/tools/security/pinentry/mac.nix | 9 ++-------
+ pkgs/top-level/all-packages.nix      | 1 -
+ 2 files changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 02a322a18021..dc95ae706b2a 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index 8168aa94b3d2..1fbb52985fb1 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, buildGoPackage, fetchurl, cf-private
-+{ stdenv, lib, buildGoPackage, fetchurl
- , AVFoundation, AudioToolbox, ImageIO, CoreMedia
- , Foundation, CoreGraphics, MediaToolbox
- }:
-@@ -17,11 +17,7 @@ buildGoPackage rec {
-     sha256 = "14c0876mxz3xa2k4d665kf8j6k3hc6qybkj0gr4pr9c9gs70cgjh";
+-{ stdenv, fetchFromGitHub, xcbuildHook, libiconv, Cocoa, ncurses, cf-private }:
++{ stdenv, fetchFromGitHub, xcbuildHook, libiconv, ncurses, Cocoa }:
+ 
+ stdenv.mkDerivation rec {
+   name = "pinentry-mac-0.9.4";
+@@ -11,12 +11,7 @@ stdenv.mkDerivation rec {
    };
  
--  buildInputs = lib.optionals stdenv.isDarwin [
--    AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox
--    # Needed for OBJC_CLASS_$_NSData symbols.
+   nativeBuildInputs = [ xcbuildHook ];
+-
+-  buildInputs = [
+-    libiconv Cocoa ncurses
+-    # Needed for OBJC_CLASS_$_NSArray symbols.
 -    cf-private
 -  ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox ];
-   buildFlags = [ "-tags production" ];
++  buildInputs = [ libiconv ncurses Cocoa ];
  
-   meta = with stdenv.lib; {
+   installPhase = ''
+     mkdir -p $out/Applications
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5eb41b6a05a..d2aaf869efee 100644
+index d2aaf869efee..431a0bebf53c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3970,7 +3970,6 @@ in
-   kexpand = callPackage ../development/tools/kexpand { };
+@@ -5283,7 +5283,6 @@ in
+   };
  
-   keybase = callPackage ../tools/security/keybase {
+   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix {
 -    inherit (darwin) cf-private;
-     # Reasoning for the inherited apple_sdk.frameworks:
-     # 1. specific compiler errors about: AVFoundation, AudioToolbox, MediaToolbox
-     # 2. the rest are added from here: https://github.com/keybase/client/blob/68bb8c893c5214040d86ea36f2f86fbb7fac8d39/go/chat/attachments/preview_darwin.go#L7
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+     xcbuildHook = xcbuild6Hook;
+   };
