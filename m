@@ -1,35 +1,57 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-crypt: include man pages in output
-Date: Tue, 16 Jul 2019 18:46:17 +0000
-Message-ID: <64936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-crypt: include man pages in output
+Date: Tue, 16 Jul 2019 18:46:18 +0000
+Message-ID: <64936.patch.de99f286112b@nixpkgs.nixlore.dev>
+In-Reply-To: <64936@nixpkgs.nixlore.dev>
+References: <64936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936/commits/de99f286112b2d4f2ba37827e27515b0a0099448
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Seems like they belong.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- ~[ ] Tested execution of all binary files (usually in `./result/bin/`)~
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (265632824 -> 265637088)
-- ~[ ] Ensured that relevant documentation is up to date~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../git-and-tools/git-crypt/default.nix         | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64936
-base-commit: 3910b12543b776e6ddd97ce210b31077c67e80e7
+diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+index 6a39f1fe3d1f..ec6e8d8d918c 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+@@ -1,4 +1,6 @@
+-{ fetchFromGitHub, git, gnupg, makeWrapper, openssl, stdenv }:
++{ fetchFromGitHub, git, gnupg, makeWrapper, openssl, stdenv
++, libxslt, docbook_xsl
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "git-crypt-${version}";
+@@ -12,6 +14,8 @@ stdenv.mkDerivation rec {
+     inherit name;
+   };
+ 
++  nativeBuildInputs = [ libxslt ];
++
+   buildInputs = [ openssl makeWrapper ];
+ 
+   patchPhase = ''
+@@ -19,9 +23,14 @@ stdenv.mkDerivation rec {
+       --replace '(escape_shell_arg(our_exe_path()))' '= "git-crypt"'
+   '';
+ 
+-  installPhase = ''
+-    make install PREFIX=$out
+-    wrapProgram $out/bin/* --prefix PATH : $out/bin:${git}/bin:${gnupg}/bin
++  makeFlags = [
++    "PREFIX=${placeholder ''out''}"
++    "ENABLE_MAN=yes"
++    "DOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
++  ];
++
++  postFixup = ''
++    wrapProgram $out/bin/git-crypt --prefix PATH : $out/bin:${git}/bin:${gnupg}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
