@@ -1,47 +1,44 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/75] librime: 1.5.0 -> 1.5.3
-Date: Tue, 16 Jul 2019 10:41:04 +0000
-Message-ID: <64892.patch.8f45108517ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/75] cc-wrapper: use -iframework instead of -F
+Date: Tue, 16 Jul 2019 10:41:05 +0000
+Message-ID: <64892.patch.f496357585d6@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/8f45108517ca8f41dbec5c0b47bde8796b949aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/f496357585d6110d97cb55ad699a09ca003ed82b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This avoids dumping -Wall warnings when they appear in framework
+headers. As a result, we are closer to how regular headers are
+included (via -isystem).
 
-diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
-index 71362fd7ef7b..e1d0a51a6685 100644
---- a/pkgs/development/libraries/librime/default.nix
-+++ b/pkgs/development/libraries/librime/default.nix
-@@ -3,13 +3,13 @@
+Also remove ccIncludeFlag lookup, this was unused & not very useful.
+---
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index 28060de74118..211b50632914 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -70,12 +70,12 @@ ccWrapper_addCVars () {
+     local role_post role_pre
+     getHostRoleEnvHook
  
- stdenv.mkDerivation rec {
-   pname = "librime";
--  version = "1.5.0";
-+  version = "1.5.3";
+-    if [[ -d "$1/include" ]]; then
+-        export NIX_${role_pre}CFLAGS_COMPILE+=" ${ccIncludeFlag:--isystem} $1/include"
++    if [ -d "$1/include" ]; then
++        export NIX_${role_pre}CFLAGS_COMPILE+=" -isystem $1/include"
+     fi
  
-   src = fetchFromGitHub {
-     owner = "rime";
-     repo = "librime";
-     rev = "${version}";
--    sha256 = "10wvh1l4317yzcys4rzlkw42i6cj5p8g62r1xzyjw32ky2d0ndxl";
-+    sha256 = "0xskhdhk7dgpc71r39pfzxi5vrlzy90aqj1gzv8nnapq91p2awhv";
-   };
+-    if [[ -d "$1/Library/Frameworks" ]]; then
+-        export NIX_${role_pre}CFLAGS_COMPILE+=" -F$1/Library/Frameworks"
++    if [ -d "$1/Library/Frameworks" ]; then
++        export NIX_${role_pre}CFLAGS_COMPILE+=" -iframework $1/Library/Frameworks"
+     fi
+ }
  
-   nativeBuildInputs = [ cmake ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage    = https://rime.im/;
-+    homepage    = "https://rime.im/";
-     description = "Rime Input Method Engine, the core library";
-     license     = licenses.bsd3;
-     maintainers = with maintainers; [ sifmelcara ];
