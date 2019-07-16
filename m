@@ -1,12 +1,12 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Build Tensorflow and libtensorflow from source
-Date: Tue, 16 Jul 2019 12:57:39 +0000
-Message-ID: <64716.rc303892353@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2019 12:57:52 +0000
+Message-ID: <64716.rc303892452@nixpkgs.nixlore.dev>
 In-Reply-To: <64716.rc303890341@nixpkgs.nixlore.dev>
 References: <64716@nixpkgs.nixlore.dev> <64716.rc303890341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#discussion_r303892353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64716#discussion_r303892452
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > --    return SearchPath(PYTHON_BINARY)
 > -+    return "NIX_STORE_PYTHON_PATH"
 
-The shebang line substitution is for the builder script itself which finds an appropriate Python binary; it's reasonable to pin this one as part of a usual build. On the other hand `NIX_STORE_PYTHON_PATH` was used to pin the Python binary and this is problematic for Python 2 builds.
+See also: https://github.com/NixOS/nixpkgs/pull/64903
