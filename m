@@ -1,22 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapQtAppsHook: wrap binaries in libexec
-Date: Tue, 16 Jul 2019 22:44:45 +0000
-Message-ID: <64720.c512030011@nixpkgs.nixlore.dev>
-In-Reply-To: <64720@nixpkgs.nixlore.dev>
-References: <64720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.capstone: 3.0.4 -> 3.0.5
+Date: Tue, 16 Jul 2019 22:57:22 +0000
+Message-ID: <64930.c512033431@nixpkgs.nixlore.dev>
+In-Reply-To: <64930@nixpkgs.nixlore.dev>
+References: <64930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64720#issuecomment-512030011
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64930#issuecomment-512033431
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the test interactively everything works for me
-![Screenshot from 2019-07-16 18 44 16](https://user-images.githubusercontent.com/28888242/61334964-bf519180-a7f9-11e9-86f7-2a81f585e322.png)
+This seems to be an issue in `ropper`'s chain of dependencies.
+Indeed, `ropper` relies on `filebytes`, that [has been updated](https://github.com/sashs/filebytes/commit/e5e1959c482ad3dc273d8fab4e728d28161a7803) to remove its dependency to `pathlib`...
 
-
-~What the issue here is that the wrappers fuzzed the `argv0` so the test needs to be adapted~
-~* https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/plasma5.nix#L53~
-
-~I'll include a commit for that here.~
+Working on a patch to bump its nixpkgs version to `0.9.21` .
