@@ -1,35 +1,32 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/75] watchexec: remove cf-private
-Date: Tue, 16 Jul 2019 10:41:47 +0000
-Message-ID: <64892.patch.ea4f282128bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/75] glib: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:48 +0000
+Message-ID: <64892.patch.b74a025f7ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/ea4f282128bbf6d6dbd874c4d52efbf7cc643429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/b74a025f7ff274920da2a89fe13dd2a090b1bd60
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/watchexec/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-index b0471e56c078..d15bfb3887a2 100644
---- a/pkgs/tools/misc/watchexec/default.nix
-+++ b/pkgs/tools/misc/watchexec/default.nix
-@@ -13,11 +13,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1sqwplvpg0n9j0h9j94m7a6ylgqi4y4wyx489y09z9gm7aqgrsjc";
- 
--  buildInputs = stdenv.lib.optionals stdenv.isDarwin [
--    CoreServices
--    # This is needed to avoid an undefined symbol error "_CFURLResourceIsReachable"
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 4b577d36857a..1de54becb5bd 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -81,9 +81,6 @@ stdenv.mkDerivation rec {
+     utillinuxMinimal # for libmount
+   ] ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+     AppKit Carbon Cocoa CoreFoundation CoreServices Foundation
+-    # Needed for CFURLCreateFromFSRef, etc. which have deen deprecated
+-    # since 10.9 and are not part of swift-corelibs CoreFoundation.
 -    darwin.cf-private
--  ];
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+   ]);
  
-   meta = with stdenv.lib; {
-     description = "Executes commands in response to file modifications";
+   nativeBuildInputs = [
