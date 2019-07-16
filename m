@@ -1,67 +1,83 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/75] wxmac: fix build
-Date: Tue, 16 Jul 2019 10:41:32 +0000
-Message-ID: <64892.patch.c558a74a1bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/75] xquartz: remove cf-private
+Date: Tue, 16 Jul 2019 10:41:33 +0000
+Message-ID: <64892.patch.40d34bb19f58@nixpkgs.nixlore.dev>
 In-Reply-To: <64892@nixpkgs.nixlore.dev>
 References: <64892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/c558a74a1bde7eda118b2841b67ea19f5239092d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64892/commits/40d34bb19f58bba2c3615d7e7b971d6b5ba4126d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxwidgets/3.0/mac.nix | 11 ++---------
- pkgs/top-level/all-packages.nix                  |  1 -
- 2 files changed, 2 insertions(+), 10 deletions(-)
+ pkgs/servers/x11/quartz-wm/default.nix | 4 +---
+ pkgs/servers/x11/xquartz/default.nix   | 7 +------
+ pkgs/top-level/all-packages.nix        | 5 +----
+ 3 files changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.0/mac.nix b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-index 7a32aba24ff8..cbe8bd8ac5ee 100644
---- a/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchzip, expat, libiconv, libjpeg, libpng, libtiff, zlib
- # darwin only attributes
--, cf-private, derez, rez, setfile
-+, derez, rez, setfile
- , AGL, Cocoa, Kernel
+diff --git a/pkgs/servers/x11/quartz-wm/default.nix b/pkgs/servers/x11/quartz-wm/default.nix
+index 52cb1e750a64..92350595dd85 100644
+--- a/pkgs/servers/x11/quartz-wm/default.nix
++++ b/pkgs/servers/x11/quartz-wm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, xorg, pixman, pkgconfig, AppKit, Foundation, Xplugin, cf-private }:
++{ stdenv, fetchurl, xorg, pixman, pkgconfig, AppKit, Foundation, Xplugin }:
+ 
+ let version = "1.3.1";
+ in stdenv.mkDerivation {
+@@ -20,8 +20,6 @@ in stdenv.mkDerivation {
+     pixman
+     pkgconfig
+     AppKit Xplugin Foundation
+-    # Needed for CFNotificationCenterAddObserver symbols.
+-    cf-private
+   ];
+   meta = with stdenv.lib; {
+     license = licenses.apsl20;
+diff --git a/pkgs/servers/x11/xquartz/default.nix b/pkgs/servers/x11/xquartz/default.nix
+index 22f6ce456732..f18a50fe7e92 100644
+--- a/pkgs/servers/x11/xquartz/default.nix
++++ b/pkgs/servers/x11/xquartz/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv, buildEnv, makeFontsConf, gnused, writeScript, xorg, bashInteractive, xterm, makeWrapper, ruby
+ , quartz-wm, fontconfig, xlsfonts, xfontsel
+ , ttf_bitstream_vera, freefont_ttf, liberation_ttf
+-, cf-private
+ , shell ? "${bashInteractive}/bin/bash"
  }:
  
-@@ -16,15 +16,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     expat libiconv libjpeg libpng libtiff zlib
-     derez rez setfile
--    Cocoa Kernel
--
--    # Needed for CFURLGetFSRef, etc. which have deen deprecated
--    # since 10.9 and are not part of swift-corelibs CoreFoundation.
--    cf-private
-+    AGL Cocoa Kernel
-   ];
+@@ -98,11 +97,7 @@ let
+ in stdenv.mkDerivation {
+   name = "xquartz-${stdenv.lib.getVersion xorg.xorgserver}";
  
--  propagatedBuildInputs = [ AGL ];
--
-   postPatch = ''
-     substituteInPlace configure --replace "-framework System" -lSystem
-   '';
-@@ -71,6 +65,5 @@ stdenv.mkDerivation rec {
-     homepage = https://www.wxwidgets.org/;
-     description = "a C++ library that lets developers create applications for Windows, macOS, Linux and other platforms with a single code base";
-     longDescription = "wxWidgets gives you a single, easy-to-use API for writing GUI applications on multiple platforms that still utilize the native platform's controls and utilities. Link with the appropriate library for your platform and compiler, and your application will adopt the look and feel appropriate to that platform. On top of great GUI functionality, wxWidgets gives you: online help, network programming, streams, clipboard and drag and drop, multithreading, image loading and saving in a variety of popular formats, database support, HTML viewing and printing, and much more.";
--    broken = true;
-   };
- }
+-  buildInputs = [
+-    ruby makeWrapper
+-    # Needed for NSDefaultRunLoopMode symbols.
+-    cf-private
+-  ];
++  nativeBuildInputs = [ ruby makeWrapper ];
+ 
+   unpackPhase = "sourceRoot=.";
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a73bf2e454ce..9e566cfcc36c 100644
+index 9e566cfcc36c..5d658a37b8ce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13721,7 +13721,6 @@ in
-   wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix {
-     inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel;
-     inherit (darwin.stubs) setfile rez derez;
--    inherit (darwin) cf-private;
-   };
+@@ -14896,13 +14896,10 @@ in
  
-   wxSVG = callPackage ../development/libraries/wxSVG {
+   xqilla = callPackage ../development/tools/xqilla { };
+ 
+-  xquartz = callPackage ../servers/x11/xquartz {
+-    inherit (darwin) cf-private;
+-  };
++  xquartz = callPackage ../servers/x11/xquartz { };
+ 
+   quartz-wm = callPackage ../servers/x11/quartz-wm {
+     stdenv = clangStdenv;
+-    inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks) AppKit Foundation;
+     inherit (darwin.apple_sdk.libs) Xplugin;
+   };
