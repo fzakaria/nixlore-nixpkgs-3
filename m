@@ -1,16 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "fdietze" <fdietze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.0.0 -> 1.1.0
-Date: Wed, 17 Jul 2019 12:50:56 +0000
-Message-ID: <64381.c512240295@nixpkgs.nixlore.dev>
-In-Reply-To: <64381@nixpkgs.nixlore.dev>
-References: <64381@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set default cpu frequency governor
+Date: Wed, 17 Jul 2019 14:06:07 +0000
+Message-ID: <64368.c512269691@nixpkgs.nixlore.dev>
+In-Reply-To: <64368@nixpkgs.nixlore.dev>
+References: <64368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64381#issuecomment-512240295
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-512269691
+X-GitHub-Login: fdietze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we can merge this as multiple people have confirmed that _It works!™_.
-The problem with @GrahamcOfBorg seems to be an "Who tests the testers?" issue.
+Does `powerManagement.enable = true` enable tlp somehow? I didn't enable it explicitly in my config.
