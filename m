@@ -1,17 +1,17 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
-Date: Wed, 17 Jul 2019 14:23:18 +0000
-Message-ID: <64931.c512277409@nixpkgs.nixlore.dev>
-In-Reply-To: <64931@nixpkgs.nixlore.dev>
-References: <64931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Fix 8 python packages in python-unstable
+Date: Wed, 17 Jul 2019 14:25:26 +0000
+Message-ID: <64952.c512278368@nixpkgs.nixlore.dev>
+In-Reply-To: <64952@nixpkgs.nixlore.dev>
+References: <64952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#issuecomment-512277409
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952#issuecomment-512278368
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the feedback @silverhook! I guess we could make it more clear that the README is just an extract of the Terms of Use.
+@costrouc When you supply the fixes for the requested changes it would help reviewers if you did easily fixup'able commits so the changes can easily be seen on github. That way I don't have to start over with the review, even if we're certain we got everything.
 
-Yes, this would, I think, suffice (as I already commented). It basically comes down to "if you mess with our operations, we will terminate your account" and that's perfectly fine. For the rest: what @silverhook said :-)
+Otherwise LGTM, be sure to paste your nix-review report in a gist.
