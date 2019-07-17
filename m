@@ -1,15 +1,23 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nco: 4.5.5 -> 4.8.1
-Date: Wed, 17 Jul 2019 08:37:22 +0000
-Message-ID: <64981.c512159640@nixpkgs.nixlore.dev>
-In-Reply-To: <64981@nixpkgs.nixlore.dev>
-References: <64981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole: include manpage
+Date: Wed, 17 Jul 2019 08:50:24 +0000
+Message-ID: <64978.rc304288018@nixpkgs.nixlore.dev>
+In-Reply-To: <64978.patch.d81941dcfdca@nixpkgs.nixlore.dev>
+References: <64978@nixpkgs.nixlore.dev> <64978.patch.d81941dcfdca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64981#issuecomment-512159640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64978#discussion_r304288018
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nco
+> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+> @@ -37,6 +37,10 @@ buildPythonPackage rec {
+>      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
+>    '';
+>  
+> +  postInstall = ''
+> +    install -Dm644 docs/wormhole.1 $out/share/man/man1/wormhole.1
+
+Should we do symlink this to ``magic-wormhole`` to match the package name and the binary name?
