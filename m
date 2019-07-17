@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: drop absolute Python path
-Date: Wed, 17 Jul 2019 03:17:28 +0000
-Message-ID: <64903.merged.1563333448@nixpkgs.nixlore.dev>
-In-Reply-To: <64903@nixpkgs.nixlore.dev>
-References: <64903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdaudio: 0.99.12 -> 0.99.12p2
+Date: Wed, 17 Jul 2019 03:19:07 +0000
+Message-ID: <64827.merged.1563333547@nixpkgs.nixlore.dev>
+In-Reply-To: <64827@nixpkgs.nixlore.dev>
+References: <64827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64903
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64827
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4813515ca34e7f2aef73280646c94c4c1b0eb86.
+Merged into master as e74496248143c6a31424ab5623c1b542d6f9711f.
