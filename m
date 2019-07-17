@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing LibLUV dependency for most recent neovim versions
-Date: Wed, 17 Jul 2019 11:11:26 +0000
-Message-ID: <64400.c512209876@nixpkgs.nixlore.dev>
-In-Reply-To: <64400@nixpkgs.nixlore.dev>
-References: <64400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 3.450 -> 3.47
+Date: Wed, 17 Jul 2019 12:03:43 +0000
+Message-ID: <64474.rc304364404@nixpkgs.nixlore.dev>
+In-Reply-To: <64474.rc303653035@nixpkgs.nixlore.dev>
+References: <64474@nixpkgs.nixlore.dev> <64474.rc303653035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-512209876
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64474#discussion_r304364404
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there was a new release https://github.com/luvit/luv/commit/b9b096d143b38dc3eae5aea8db9aa7982c85bbb8 , might be worth trying again.
+> diff --git a/pkgs/development/libraries/cfitsio/default.nix b/pkgs/development/libraries/cfitsio/default.nix
+> @@ -2,22 +2,25 @@
+> [...]
+>  # Optional dependencies
+>  , bzip2 ? null }:
+> -
+> -stdenv.mkDerivation rec {
+> +let
+> +  trimmedVersion = "3.47";
+> +in stdenv.mkDerivation rec {
+>    name = "cfitsio-${version}";
+
+Ok, I've updated the PR to reflect this. Thanks!
