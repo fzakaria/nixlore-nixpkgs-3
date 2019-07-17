@@ -1,46 +1,47 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/62] rustc: Add setup hook to set $CARGO_HOME
-Date: Wed, 17 Jul 2019 08:58:54 +0000
-Message-ID: <64982.patch.33723434a888@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/62] iproute: 5.1.0 -> 5.2.0
+Date: Wed, 17 Jul 2019 08:58:55 +0000
+Message-ID: <64982.patch.05ad8cf2095a@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/33723434a888b7b9ce5a9b35dba2e77baf254109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/05ad8cf2095aa77d7def4f18abf3a9630835c9d0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works around 'failed to open:
-/homeless-shelter/.cargo/.package-cache' with Rust 1.36 even when
-we're using 'cargo --frozen'.
----
- pkgs/development/compilers/rust/rustc.nix     | 2 ++
- pkgs/development/compilers/rust/setup-hook.sh | 4 ++++
- 2 files changed, 6 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/setup-hook.sh
+"Not a lot of big new features in this release. Just the usual array of
+small fixes across the board." [0]
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 056f17c43d72..66da4d33251a 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -206,6 +206,8 @@ in stdenv.mkDerivation rec {
-   # https://github.com/rust-lang/rust/issues/30181
-   # enableParallelBuilding = false;
+File changes:
+None
+
+nix path-info -S:
+5.1.0 46637048
+5.2.0 46627312
+
+[0]: https://www.spinics.net/lists/netdev/msg584562.html
+---
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 1e53112d360d..527edc5ea741 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
  
-+  setupHooks = ./setup-hook.sh;
-+
-   requiredSystemFeatures = [ "big-parallel" ];
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.1.0";
++  version = "5.2.0";
  
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/compilers/rust/setup-hook.sh b/pkgs/development/compilers/rust/setup-hook.sh
-new file mode 100644
-index 000000000000..7078ec7060b9
---- /dev/null
-+++ b/pkgs/development/compilers/rust/setup-hook.sh
-@@ -0,0 +1,4 @@
-+# Fix 'failed to open: /homeless-shelter/.cargo/.package-cache' in rust 1.36.
-+if [[ -z $IN_NIX_SHELL && -z $CARGO_HOME ]]; then
-+    export CARGO_HOME=$TMPDIR
-+fi
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1kvvrz5mlpjxqcm7vl6i8w6l1cb2amp6p5xyq006pgzafc49hnnw";
++    sha256 = "1a2dywa2kam24951byv9pl32mb9z6klh7d4vp8fwfgrm4vn5vfd5";
+   };
+ 
+   preConfigure = ''
