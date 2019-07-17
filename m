@@ -1,69 +1,57 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] pythonPackages.timezonefinder: init at 4.1.0
-Date: Wed, 17 Jul 2019 01:39:39 +0000
-Message-ID: <64962.patch.e31dff1d926c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] pythonPackages.geopy: enable the packge on Python3
+Date: Wed, 17 Jul 2019 01:39:40 +0000
+Message-ID: <64962.patch.6f40b1c93eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <64962@nixpkgs.nixlore.dev>
 References: <64962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962/commits/e31dff1d926ca0a9d8594533fec73462aafafba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962/commits/6f40b1c93eb2fba0133085bbab9ecdc9f72d2be7
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/timezonefinder/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/timezonefinder/default.nix
+ pkgs/development/python-modules/geopy/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
-new file mode 100644
-index 000000000000..611bd7cc494f
---- /dev/null
-+++ b/pkgs/development/python-modules/timezonefinder/default.nix
-@@ -0,0 +1,30 @@
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+, importlib-resources
-+, numba
-+, numpy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "timezonefinder";
-+  version = "4.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "18wn6k9is4kh5ijglmvb7g0xxpjxf8qdr4kddbzw1ra30f55as85";
-+  };
-+
-+  propagatedBuildInputs = [
-+    importlib-resources
-+    numpy
-+  ];
-+
-+  checkInputs = [ numba ];
-+
-+  meta = with lib; {
-+    description = "fast python package for finding the timezone of any point on earth (coordinates) offline";
-+    homepage = "https://github.com/MrMinimal64/timezonefinder";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ef46fbfe29a..d73294992990 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4891,6 +4891,8 @@ in {
+diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
+index 9dbfeb7472c0..fa75ab9de75e 100644
+--- a/pkgs/development/python-modules/geopy/default.nix
++++ b/pkgs/development/python-modules/geopy/default.nix
+@@ -1,30 +1,28 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, geographiclib
+ , isPy27
+ , mock
+-, tox
+ , pylint
++, pythonOlder
++, tox
+ }:
  
-   texttable = callPackage ../development/python-modules/texttable { };
+ buildPythonPackage rec {
+   pname = "geopy";
+   version = "1.20.0";
+-  disabled = !isPy27;
  
-+  timezonefinder = callPackage ../development/python-modules/timezonefinder { };
-+
-   tiros = callPackage ../development/python-modules/tiros { };
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "9419bc90ee6231590c4ae7acf1cf126cefbd0736942da7a6a1436946e80830e2";
+   };
  
-   tifffile = callPackage ../development/python-modules/tifffile { };
+-  doCheck = false;  # too much
+-
+-  buildInputs = [ mock tox pylint ];
++  propagatedBuildInputs = [ geographiclib ];
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/geopy/geopy";
+     description = "Python Geocoding Toolbox";
+     license = licenses.mit;
+   };
+-
+ }
