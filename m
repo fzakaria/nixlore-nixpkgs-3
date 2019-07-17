@@ -1,32 +1,30 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python.pkgs.terminado: disable tests
-Date: Wed, 17 Jul 2019 18:39:13 +0000
-Message-ID: <64997.patch.4bac896da805@nixpkgs.nixlore.dev>
-In-Reply-To: <64997@nixpkgs.nixlore.dev>
-References: <64997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.monkeyhex: init at 1.7.1
+Date: Wed, 17 Jul 2019 18:39:21 +0000
+Message-ID: <64998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64997/commits/4bac896da8057c6fdb7aa0928a8e2eb04ffa9b74
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64998
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/terminado/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+##### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
-index bebe8c3d1f8e..dbcc5935e5e2 100644
---- a/pkgs/development/python-modules/terminado/default.nix
-+++ b/pkgs/development/python-modules/terminado/default.nix
-@@ -16,6 +16,9 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ ptyprocess tornado ];
- 
-+  # test_max_terminals fails
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Terminals served by Tornado websockets";
-     homepage = https://github.com/jupyter/terminado;
+Make the [monkeyhex](https://pypi.org/project/monkeyhex/) package available on NixOS.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64998
+base-commit: fcb5d7ebf8c3877a78dc9b1633bae25a9a8fb86d
