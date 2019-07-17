@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2: backport fix for pyc race condition, part 2
-Date: Wed, 17 Jul 2019 08:24:45 +0000
-Message-ID: <64900.c512155122@nixpkgs.nixlore.dev>
-In-Reply-To: <64900@nixpkgs.nixlore.dev>
-References: <64900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeromq: 4.3.1 -> 4.3.2, fixing CVE-2019-13132
+Date: Wed, 17 Jul 2019 08:25:36 +0000
+Message-ID: <64734.merged.1563351936@nixpkgs.nixlore.dev>
+In-Reply-To: <64734@nixpkgs.nixlore.dev>
+References: <64734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64900#issuecomment-512155122
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64734
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked out `tkinter` - nice hack! I wonder if something similar could be done for things like Java (headless + GUI libraries as modules of some kind)...
+Merged into staging as c9965679489f7a8bf1bac0d4a8983d7372186832.
