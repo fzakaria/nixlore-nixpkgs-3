@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Wed, 17 Jul 2019 21:47:58 +0000
-Message-ID: <64705.c512581531@nixpkgs.nixlore.dev>
-In-Reply-To: <64705@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.aws-sam-translator: 1.11.0 -> 1.12.0 fix python-unstable
+Date: Wed, 17 Jul 2019 21:52:40 +0000
+Message-ID: <65003.c512582867@nixpkgs.nixlore.dev>
+In-Reply-To: <65003@nixpkgs.nixlore.dev>
+References: <65003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-512581531
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65003#issuecomment-512582867
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MetaDark and @Matoking I can't express how much I appreciate your help on this. Your latest revision solves the problem entirely and allows me to successfully run the command `protontricks 214510 d3dx9_41` :smile: 
-
-My son and I are about to finish our most recent LEGO game so this fix couldn't have come at a better time!
+You may want to merge master into this... you have like 117 broken builds on python-unstable, but I fixed at least 30 or so of them on master.
