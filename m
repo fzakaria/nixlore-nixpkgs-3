@@ -1,45 +1,32 @@
-From: "Matoking" <Matoking@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Wed, 17 Jul 2019 15:44:19 +0000
-Message-ID: <64705.c512337472@nixpkgs.nixlore.dev>
-In-Reply-To: <64705@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasilibc: 20190413 -> 20190712
+Date: Wed, 17 Jul 2019 15:44:33 +0000
+Message-ID: <64988.c512337563@nixpkgs.nixlore.dev>
+In-Reply-To: <64988@nixpkgs.nixlore.dev>
+References: <64988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-512337472
-X-GitHub-Login: Matoking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64988#issuecomment-512337563
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse 
-
-Hi, I received your appinfo.vdf and made another commit to the branch at Matoking/protontricks@1f25ec0.
-
-Third time's hopefully the charm, but if that still doesn't work, could you check your Steam configuration file at `~/.steam/root/config/config.vdf`, find the section named `CompatToolMapping` or `ToolMapping` and check what `name` entries you can find under it. For example, I have these entries in my own file:
+Looks okay! Can you verify that a C program built, runs on wasmtime? I need to add an official test, but you can do something like this:
+```shell
+$ > test.c <<EOF
+#include <stdio.h>
+int main() {
+  printf("Fibonacci\n");
+  unsigned long a, b = 1;
+  for (int i = 1; i < 50; i++) {
+    unsigned long c = a + b;
+    printf("%i: %lu\n", i, c);
+    a = b; b = c;
+  }
+  return 0;
+}
+EOF
+$ nix-shell -I nixpkgs=./. -p pkgsCross.wasi32.stdenv.cc wasmtime --run "wasm32-unknown-wasi-cc test.c && wasmtime a.out"
 ```
-"0"
-{
-    "name"		"proton_42"
-    "config"		""
-    "Priority"		"75"
-}
-"2147483652"
-{
-    "name"		"proton_316_beta"
-    "config"		""
-    "Priority"		"250"
-}
-"2147483653"
-{
-    "name"		"proton_316_beta"
-    "config"		""
-    "Priority"		"250"
-}
-"258180"
-{
-    "name"		"proton_37"
-    "config"		""
-    "Priority"		"250"
-}
-```
+Mostly want to make sure we don't need to update wasmtime as well.
