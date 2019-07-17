@@ -1,23 +1,45 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Matoking" <Matoking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager with L2TP and IPSec VPN is tricky to configure under sway, and sometimes doesn't work
-Date: Wed, 17 Jul 2019 15:43:00 +0000
-Message-ID: <64965.c512336910@nixpkgs.nixlore.dev>
-In-Reply-To: <64965@nixpkgs.nixlore.dev>
-References: <64965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
+Date: Wed, 17 Jul 2019 15:44:19 +0000
+Message-ID: <64705.c512337472@nixpkgs.nixlore.dev>
+In-Reply-To: <64705@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64965#issuecomment-512336910
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-512337472
+X-GitHub-Login: Matoking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what does create it eventually, but it appears the plugin expects the file to exist so we should just do exactly that.
+@aanderse 
 
-```
-environment.etc."ipsec.secrets".text = ''
-  include ipsec.d/ipsec.nm-l2tp.secrets
-'';
-```
+Hi, I received your appinfo.vdf and made another commit to the branch at Matoking/protontricks@1f25ec0.
 
-It doesn't help that it expects it to be mutable, so maybe we can handle this within the NM module to add more secrets. Though it would probably duplicate what the strongswan module does.
+Third time's hopefully the charm, but if that still doesn't work, could you check your Steam configuration file at `~/.steam/root/config/config.vdf`, find the section named `CompatToolMapping` or `ToolMapping` and check what `name` entries you can find under it. For example, I have these entries in my own file:
+```
+"0"
+{
+    "name"		"proton_42"
+    "config"		""
+    "Priority"		"75"
+}
+"2147483652"
+{
+    "name"		"proton_316_beta"
+    "config"		""
+    "Priority"		"250"
+}
+"2147483653"
+{
+    "name"		"proton_316_beta"
+    "config"		""
+    "Priority"		"250"
+}
+"258180"
+{
+    "name"		"proton_37"
+    "config"		""
+    "Priority"		"250"
+}
+```
