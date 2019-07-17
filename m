@@ -1,27 +1,25 @@
 From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-crypt: include man pages in output
-Date: Wed, 17 Jul 2019 01:59:52 +0000
-Message-ID: <64936.rc304192458@nixpkgs.nixlore.dev>
-In-Reply-To: <64936.rc304086232@nixpkgs.nixlore.dev>
-References: <64936@nixpkgs.nixlore.dev> <64936.rc304086232@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2019 02:00:29 +0000
+Message-ID: <64936.rc304192600@nixpkgs.nixlore.dev>
+In-Reply-To: <64936.rc304184651@nixpkgs.nixlore.dev>
+References: <64936@nixpkgs.nixlore.dev> <64936.rc304184651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936#discussion_r304192458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64936#discussion_r304192600
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-> @@ -12,16 +14,26 @@ stdenv.mkDerivation rec {
-> [...]
-> -    wrapProgram $out/bin/* --prefix PATH : $out/bin:${git}/bin:${gnupg}/bin
-> +  makeFlags = [
-> +    "ENABLE_MAN=yes"
-> +    "DOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
-> +  ];
-> +
-> +  installFlags = [
-> +    "PREFIX=${placeholder ''out''}"
+> @@ -1,4 +1,6 @@
+> -{ fetchFromGitHub, git, gnupg, makeWrapper, openssl, stdenv }:
+> +{ fetchFromGitHub, git, gnupg, makeWrapper, openssl, stdenv
+> +, libxslt, docbook_xsl
+> +}:
+>  
+>  stdenv.mkDerivation rec {
+>    name = "git-crypt-${version}";
 
-Okay! 😄
+Sure thing!
