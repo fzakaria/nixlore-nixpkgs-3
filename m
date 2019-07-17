@@ -1,23 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: include manpage
-Date: Wed, 17 Jul 2019 08:50:24 +0000
-Message-ID: <64978.rc304288018@nixpkgs.nixlore.dev>
-In-Reply-To: <64978.patch.d81941dcfdca@nixpkgs.nixlore.dev>
-References: <64978@nixpkgs.nixlore.dev> <64978.patch.d81941dcfdca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush: 1.9 -> 2.1
+Date: Wed, 17 Jul 2019 08:53:00 +0000
+Message-ID: <64947.r262886993@nixpkgs.nixlore.dev>
+In-Reply-To: <64947@nixpkgs.nixlore.dev>
+References: <64947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64978#discussion_r304288018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64947#pullrequestreview-262886993
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-> @@ -37,6 +37,10 @@ buildPythonPackage rec {
->      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
->    '';
->  
-> +  postInstall = ''
-> +    install -Dm644 docs/wormhole.1 $out/share/man/man1/wormhole.1
+Approved.
 
-Should we do symlink this to ``magic-wormhole`` to match the package name and the binary name?
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
