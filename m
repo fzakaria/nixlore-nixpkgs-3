@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pinning nixpkgs in configuration.nix?
-Date: Tue, 16 Jul 2019 11:35:50 +0000
-Message-ID: <62832.c511779228@nixpkgs.nixlore.dev>
-In-Reply-To: <62832@nixpkgs.nixlore.dev>
-References: <62832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resolvconf service: init
+Date: Wed, 17 Jul 2019 08:07:12 +0000
+Message-ID: <62955.merged.1563350832@nixpkgs.nixlore.dev>
+In-Reply-To: <62955@nixpkgs.nixlore.dev>
+References: <62955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-511779228
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62955
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mumble, mumble, *cough*, https://github.com/NixOS/rfcs/pull/49
+Merged into master as 294751a4fc38b7af013d2d1e92f20ed332576850.
