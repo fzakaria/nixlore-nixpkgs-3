@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] palemoon: 27.9.4 -> 28.6.0.1, refactor
-Date: Wed, 17 Jul 2019 05:59:31 +0000
-Message-ID: <64499.c512114547@nixpkgs.nixlore.dev>
-In-Reply-To: <64499@nixpkgs.nixlore.dev>
-References: <64499@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set default cpu frequency governor
+Date: Wed, 17 Jul 2019 07:34:40 +0000
+Message-ID: <64368.c512139418@nixpkgs.nixlore.dev>
+In-Reply-To: <64368@nixpkgs.nixlore.dev>
+References: <64368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64499#issuecomment-512114547
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-512139418
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @kalbasit, because he reviewed the old PR that's superseded by this
+Aah, so it turns out that nixos-hardware disables the setting if tlp is enabled:
+
+https://github.com/NixOS/nixos-hardware/blob/54268d11ae4e7a35e6085c5561a8d585379e5c73/common/pc/laptop/default.nix#L6-L10
+
+So either disabling tlp or configuring tlp itself to set the governor you want should fix the problem.
