@@ -1,39 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/62] libdrm: 2.4.98 -> 2.4.99
-Date: Wed, 17 Jul 2019 08:58:58 +0000
-Message-ID: <64982.patch.220c628fc306@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/62] libinput: 1.13.2 -> 1.13.4
+Date: Wed, 17 Jul 2019 08:58:59 +0000
+Message-ID: <64982.patch.9d329c22ac28@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/220c628fc3069b0fbcda5b4a4d29bf98df41e434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/9d329c22ac2883448d7e0097e52eaccb9552ab92
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2019-July/003001.html
----
- pkgs/development/libraries/libdrm/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+https://lists.freedesktop.org/archives/wayland-devel/2019-June/040650.html
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 4ed3ad356a9f..bdc191fe8a38 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, pkgconfig, meson, ninja, libpthreadstubs, libpciaccess, valgrind-light }:
- 
+https://lists.freedesktop.org/archives/wayland-devel/2019-June/040675.html
+---
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 651c43297082..0c759835183b 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -27,11 +27,11 @@ in
+ with stdenv.lib;
  stdenv.mkDerivation rec {
--  name = "libdrm-2.4.98";
-+  pname = "libdrm";
-+  version = "2.4.99";
+   name = "libinput-${version}";
+-  version = "1.13.2";
++  version = "1.13.4";
  
    src = fetchurl {
--    url = "https://dri.freedesktop.org/libdrm/${name}.tar.bz2";
--    sha256 = "150qdzsm2nx6dfacc75rx53anzsc6m31nhxidf5xxax3mk6fvq4b";
-+    url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.bz2";
-+    sha256 = "0pnsw4bmajzdbz8pk4wswdmw93shhympf2q9alhbnpfjgsf57gsd";
+     url = "https://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "0vbapc90m49n0z8w8w4v0qf1iiwaixw9h79jfmps9pj8hdls17qx";
++    sha256 = "07a0w7rak7rvnh6g4j0akwjxwinxfszc1xi9mrx12fv82k3mgsyk";
    };
  
-   outputs = [ "out" "dev" "bin" ];
+   outputs = [ "bin" "out" "dev" ];
