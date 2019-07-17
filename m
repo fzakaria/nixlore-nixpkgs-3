@@ -1,38 +1,84 @@
-From: "Demin Dmitriy" <demindf@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/62] git: remove runtime dependency on gcc
-Date: Wed, 17 Jul 2019 08:59:27 +0000
-Message-ID: <64982.patch.ea688c051d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/62] pythonPackages.jpylyzer: init at 1.18.0
+Date: Wed, 17 Jul 2019 08:59:28 +0000
+Message-ID: <64982.patch.5c85b24edce6@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/ea688c051d4c5daf14007440dea4664d759adcda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/5c85b24edce67464f8f8bc6cd881fad732e65fbc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces gitMinimal closure size from 329.6M to 174.8M.
-
-Fixes the issue https://github.com/NixOS/nixpkgs/issues/64350.
-
-In git 2.22.0 git-stash is no longer a shell script and now it is just a symlink to git.
-`postInstall` assumed that it was a shell script, tried to patch it and
-ended up corrupting the file and made `strip` refuse stripping it.
+include as application too
 ---
- .../version-management/git-and-tools/git/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/jpylyzer/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jpylyzer/default.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 3acfd4bc4001..67125458c72f 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -164,7 +164,7 @@ stdenv.mkDerivation {
-       EOS
-       )"
-       perl -0777 -i -pe "$SCRIPT" \
--        $out/libexec/git-core/git-{sh-setup,filter-branch,merge-octopus,mergetool,quiltimport,request-pull,stash,submodule,subtree,web--browse}
-+        $out/libexec/git-core/git-{sh-setup,filter-branch,merge-octopus,mergetool,quiltimport,request-pull,submodule,subtree,web--browse}
+diff --git a/pkgs/development/python-modules/jpylyzer/default.nix b/pkgs/development/python-modules/jpylyzer/default.nix
+new file mode 100644
+index 000000000000..0d6398a768a1
+--- /dev/null
++++ b/pkgs/development/python-modules/jpylyzer/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchFromGitHub
++, buildPythonPackage
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "jpylyzer";
++  version = "1.18.0";
++
++  src = fetchFromGitHub {
++    owner = "openpreserve";
++    repo = pname;
++    rev = version;
++    sha256 = "0vhrq15l6jd5fm6vj7mczjzjpl2ph1dk8jp89dw4vlccky8660ll";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  # there don't appear to be any in-tree tests as such, but the builder's automatic
++  # runner seems to be upset by the project layout
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "JP2 (JPEG 2000 Part 1) image validator and properties extractor";
++    homepage = "https://jpylyzer.openpreservation.org/";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c4f43d70900..8efb148aa632 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3944,6 +3944,8 @@ in
  
+   jpegrescan = callPackage ../applications/graphics/jpegrescan { };
  
-       # Also put git-http-backend into $PATH, so that we can use smart
++  jpylyzer = with pythonPackages; toPythonApplication jpylyzer;
++
+   jq = callPackage ../development/tools/jq { };
+ 
+   jo = callPackage ../development/tools/jo { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 43d76a7fa4ef..109dd8f5b83b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2363,6 +2363,8 @@ in {
+ 
+   JPype1 = callPackage ../development/python-modules/JPype1 {};
+ 
++  jpylyzer = callPackage ../development/python-modules/jpylyzer {};
++
+   josepy = callPackage ../development/python-modules/josepy {};
+ 
+   jsbeautifier = callPackage ../development/python-modules/jsbeautifier {};
