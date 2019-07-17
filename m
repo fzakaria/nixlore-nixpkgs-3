@@ -1,41 +1,43 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/62] docbook5: 5.0 -> 5.0.1
-Date: Wed, 17 Jul 2019 08:59:44 +0000
-Message-ID: <64982.patch.5e9f1bb343fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/62] gtk3: don't multiout demos
+Date: Wed, 17 Jul 2019 08:59:45 +0000
+Message-ID: <64982.patch.8438e3e67f05@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/5e9f1bb343fd7ec4bf3e5541c87dca9d0ba1d82a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/8438e3e67f05f2600e2def07f5cc58ae214b6267
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Main reason: the previous source would not unpack with patched unzip:
-https://github.com/NixOS/nixpkgs/commit/0238946872c1
 ---
- pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/gtk+/3.x.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix b/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix
-index 4986101584e1..17303e682b92 100644
---- a/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix
-+++ b/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix
-@@ -1,11 +1,12 @@
- { lib, stdenv, fetchurl, unzip }:
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 8c3df083087c..d814bb58fbc8 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -154,17 +154,13 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
--stdenv.mkDerivation {
--  name = "docbook5-5.0";
-+stdenv.mkDerivation rec {
-+  pname = "docbook5";
-+  version = "5.0.1";
+-  # Make all demo related things in dev
+-  postFixup =  ''
+-    moveToOutput share/icons/hicolor "$dev"
+-    moveToOutput share/applications "$dev"
+-    moveToOutput share/gsettings-schemas "$dev"
+-
++  # Wrap demos
++  postFixup =  optionalString (!stdenv.isDarwin) ''
+     demos=(gtk3-demo gtk3-demo-application gtk3-icon-browser gtk3-widget-factory)
  
-   src = fetchurl {
--    url = http://www.docbook.org/xml/5.0/docbook-5.0.zip;
--    sha256 = "13i04dkd709f0p5f2413sf2y9321pfi4y85ynf8wih6ryphnbk9x";
-+    url = "http://www.docbook.org/xml/${version}/docbook-${version}.zip";
-+    sha256 = "1iz3hq1lqgnshvlz4j9gvh4jy1ml74qf90vqf2ikbq0h4i2xzybs";
-   };
+     for program in ''${demos[@]}; do
+       wrapProgram $dev/bin/$program \
+-        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$dev/share/gsettings-schemas/${pname}-${version}"
++        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
+     done
+   '';
  
-   nativeBuildInputs = [ unzip ];
