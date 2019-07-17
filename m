@@ -1,34 +1,34 @@
 From: "Marek Mahut" <marek.mahut@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/62] unzip: CVE-2019-13232
-Date: Wed, 17 Jul 2019 08:59:18 +0000
-Message-ID: <64982.patch.0238946872c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/62] libxslt: CVE-2019-13117
+Date: Wed, 17 Jul 2019 08:59:19 +0000
+Message-ID: <64982.patch.3aefa7610667@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/0238946872c1c63709790f6285bf9cc5585a6704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/3aefa761066766c10d9f1981d5d6d65d6fd825ae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/unzip/default.nix | 5 +++++
+ pkgs/development/libraries/libxslt/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-index cdf189e82df5..749f481d8903 100644
---- a/pkgs/tools/archivers/unzip/default.nix
-+++ b/pkgs/tools/archivers/unzip/default.nix
-@@ -26,6 +26,11 @@ stdenv.mkDerivation {
-     ./CVE-2016-9844.patch
-     ./CVE-2018-18384.patch
-     ./dont-hardcode-cc.patch
-+    (fetchurl {
-+      url = "https://github.com/madler/unzip/commit/47b3ceae397d21bf822bc2ac73052a4b1daf8e1c.patch";
-+      name = "CVE-2019-13232.patch";
-+      sha256 = "0iy2wcjyvzwrjk02iszwcpg85fkjxs1bvb9isvdiywszav4yjs32";
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 41633d91f3bd..4b7d0a385fd1 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/libxslt/commit/e03553605b45c88f0b4b2980adfbbb8f6fca2fd6.patch";
+       sha256 = "0pkpb4837km15zgg6h57bncp66d5lwrlvkr73h0lanywq7zrwhj8";
+     })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libxslt/commit/c5eb6cf3aba0af048596106ed839b4ae17ecbcb1.patch";
++      name = "CVE-2019-13117.patch";
++      sha256 = "0ynfq8y5h623cypj1426iiz7796n3mqbjqa24ndvh2am6rl5lw15";
 +    })
-   ] ++ stdenv.lib.optional enableNLS
-     (fetchurl {
-       url = "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/app-arch/unzip/files/unzip-6.0-natspec.patch?revision=1.1";
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" "doc" ] ++ stdenv.lib.optional pythonSupport "py";
