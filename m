@@ -1,36 +1,69 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ibis-framework: init at 1.2.0
-Date: Wed, 17 Jul 2019 18:37:28 +0000
-Message-ID: <64996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ibis: init at 1.6.0
+Date: Wed, 17 Jul 2019 18:37:29 +0000
+Message-ID: <64996.patch.ac43d7afd904@nixpkgs.nixlore.dev>
+In-Reply-To: <64996@nixpkgs.nixlore.dev>
+References: <64996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64996/commits/ac43d7afd904a079d546d88e32dd9cfe84bccdea
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Adding ibis-framework for a project currently working on
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ibis/default.nix           | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ibis/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64996
-base-commit: e740b88c00489273023bd2227ede0056aff42d93
+diff --git a/pkgs/development/python-modules/ibis/default.nix b/pkgs/development/python-modules/ibis/default.nix
+new file mode 100644
+index 000000000000..6b405366c7eb
+--- /dev/null
++++ b/pkgs/development/python-modules/ibis/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, isPy27
++}:
++
++buildPythonPackage rec {
++  pname = "ibis";
++  version = "1.6.0";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "dmulholl";
++    repo = pname;
++    rev = version;
++    sha256 = "0xqhk397gzanvj2znwcgy4n5l1lc9r310smxkhjbm1xwvawpixx0";
++  };
++
++  checkPhase = ''
++    ${python.interpreter} test_ibis.py
++  '';
++
++  meta = with lib; {
++    description = "A lightweight template engine";
++    homepage = https://github.com/dmulholland/ibis;
++    license = licenses.publicDomain;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 43d76a7fa4ef..1ab32a66ba61 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5913,6 +5913,8 @@ in {
+ 
+   IBMQuantumExperience = callPackage ../development/python-modules/ibmquantumexperience { };
+ 
++  ibis = callPackage ../development/python-modules/ibis { };
++
+   qiskit = callPackage ../development/python-modules/qiskit { };
+ 
+   qasm2image = callPackage ../development/python-modules/qasm2image { };
