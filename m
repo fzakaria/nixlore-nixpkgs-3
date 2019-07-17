@@ -1,15 +1,21 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm: 2.11.0 -> 2.13.0
-Date: Wed, 17 Jul 2019 05:35:45 +0000
-Message-ID: <56837.c512109290@nixpkgs.nixlore.dev>
-In-Reply-To: <56837@nixpkgs.nixlore.dev>
-References: <56837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ili2c: init at 5.0.0
+Date: Wed, 17 Jul 2019 10:01:19 +0000
+Message-ID: <56893.c512189117@nixpkgs.nixlore.dev>
+In-Reply-To: <56893@nixpkgs.nixlore.dev>
+References: <56893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56837#issuecomment-512109290
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#issuecomment-512189117
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should stick with the source build and figure out the dep issue if possible. I managed to get it to work before and I'm sure I could again, although I won't have time to look at it until friday most likely.
+> @das-g Can you please fix the `darwin` issue if you have the ability to, or update `platforms` accordingly?
+
+(I didn't update `platforms` in the previous changes to this PR, because I speculated it _might_ work by now, be it due to changes to NixPkgs, due to the change to ili2c 5.0.0 or changes to the automated build infrastructure that might have happened since the build attempt before that.)
+
+Changed to linux-only with https://github.com/NixOS/nixpkgs/compare/e744ea36c228bfba184df3977849885a811eb819..c8c751aca277ae4c2f3de5efd32493d8095a819e
+
+I'd _like_ to have it work for all platforms and think that should be possible for a pure-Java application like this seems to be. However I don't have any device with macOS so I cannot examine the build locally, and I have no idea what goes wrong there. (It seems to look for the JAR in a different directory than where it built it, **but why**?)
