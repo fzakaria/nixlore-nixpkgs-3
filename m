@@ -1,34 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-absorb: 0.4.0 -> 0.5.0
-Date: Wed, 17 Jul 2019 05:17:11 +0000
-Message-ID: <64973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-absorb: 0.4.0 -> 0.5.0
+Date: Wed, 17 Jul 2019 05:17:12 +0000
+Message-ID: <64973.patch.620ee144d90d@nixpkgs.nixlore.dev>
+In-Reply-To: <64973@nixpkgs.nixlore.dev>
+References: <64973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64973/commits/620ee144d90daa6bf97df9699c239bf1d5a5efbc
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changes https://github.com/tummychow/git-absorb/compare/0.4.0...0.5.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git-absorb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64973
-base-commit: 773f5ed058902268926e1810557838ffac0b36e6
+diff --git a/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix b/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix
+index 509fc73a3f35..169315d1e2ef 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-absorb";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "tummychow";
+     repo   = pname;
+     rev    = "refs/tags/${version}";
+-    sha256 = "1clmd1b90vppbzng1kq0vzfh7964m3fk64q6h1vfcd1cfqj63r5v";
++    sha256 = "0lggv3knh6iglkh8x2zqvqcs3dlwfsdiclg7pmdrycny72la4k2j";
+   };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+-  cargoSha256 = "0q40qcki49dw23n3brgdz5plvigmsf61jm0kfy48j89mijih8zy7";
++  cargoSha256 = "1khplyglavsidh13nnq9y5rxd5w89ail08wgzn29a5m03zir1yfd";
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/tummychow/git-absorb";
