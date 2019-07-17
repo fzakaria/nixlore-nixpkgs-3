@@ -1,43 +1,38 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Marek Mahut" <marek.mahut@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/62] gtk3: wrap demos, cleanup output
-Date: Wed, 17 Jul 2019 08:59:35 +0000
-Message-ID: <64982.patch.ff1be88e38a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/62] openjpeg: CVE-2019-12973
+Date: Wed, 17 Jul 2019 08:59:36 +0000
+Message-ID: <64982.patch.0596ac9667b1@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/ff1be88e38a933b5d5a4c040c1095257e4cf957c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/0596ac9667b19a9dabd42d5a8e8fe3d6265b2099
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk+/3.x.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/libraries/openjpeg/2.x.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 7db4037e476c..60c04bf8a59d 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -152,6 +152,20 @@ stdenv.mkDerivation rec {
-     done
-   '';
+diff --git a/pkgs/development/libraries/openjpeg/2.x.nix b/pkgs/development/libraries/openjpeg/2.x.nix
+index e865e2e8549d..24f3752ef435 100644
+--- a/pkgs/development/libraries/openjpeg/2.x.nix
++++ b/pkgs/development/libraries/openjpeg/2.x.nix
+@@ -13,5 +13,15 @@ callPackage ./generic.nix (args // rec {
  
-+  # Make all demo related things in dev
-+  postFixup =  ''
-+    moveToOutput share/icons/hicolor "$dev"
-+    moveToOutput share/applications "$dev"
-+    moveToOutput share/gsettings-schemas "$dev"
-+
-+    demos=(gtk3-demo gtk3-demo-application gtk3-icon-browser gtk3-widget-factory)
-+
-+    for program in ''${demos[@]}; do
-+      wrapProgram $dev/bin/$program \
-+        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$dev/share/gsettings-schemas/${pname}-${version}"
-+    done
-+  '';
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = "gtk+";
+   patches = [
+     ./fix-cmake-config-includedir.patch
++    (fetchpatch {
++      url = "https://github.com/uclouvain/openjpeg/commit/21399f6b7d318fcdf4406d5e88723c4922202aa3.patch";
++      name = "CVE-2019-12973-1.patch";
++      sha256 = "161yvnfbzy2016qqapm0ywfgglgs1v8ljnk6fj8d2bwdh1cxxz8f";
++    })
++    (fetchpatch {
++      url = "https://github.com/uclouvain/openjpeg/commit/3aef207f90e937d4931daf6d411e092f76d82e66.patch";
++      name = "CVE-2019-12973-2.patch";
++      sha256 = "1jkkfw13l7nx4hxdhc7z17f4vfgqcaf09zpl235kypbxx1ygc7vq";
++    })
+   ];
+ })
