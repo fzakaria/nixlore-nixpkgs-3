@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager with L2TP and IPSec VPN is tricky to configure under sway, and sometimes doesn't work
-Date: Wed, 17 Jul 2019 02:24:24 +0000
-Message-ID: <64965.c512074794@nixpkgs.nixlore.dev>
-In-Reply-To: <64965@nixpkgs.nixlore.dev>
-References: <64965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.yapf: 0.27.0 -> 0.28.0
+Date: Wed, 17 Jul 2019 03:03:13 +0000
+Message-ID: <64925.merged.1563332593@nixpkgs.nixlore.dev>
+In-Reply-To: <64925@nixpkgs.nixlore.dev>
+References: <64925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64965#issuecomment-512074794
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64925
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I think the strongswan module creates that file and the actual L2TP plugin appends that line to this file.
-
-###### figured that out in https://github.com/NixOS/nixpkgs/pull/64835#issuecomment-511603831
+Merged into master as 3d64312fe2aea20b4ab4175bbcb3dad6b91e0bbb.
