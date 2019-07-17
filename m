@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: init at 1.2.0
-Date: Wed, 17 Jul 2019 21:17:59 +0000
-Message-ID: <64996.r263322223@nixpkgs.nixlore.dev>
-In-Reply-To: <64996@nixpkgs.nixlore.dev>
-References: <64996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: switch from debug build type to plain.
+Date: Wed, 17 Jul 2019 21:18:06 +0000
+Message-ID: <65004.c512572562@nixpkgs.nixlore.dev>
+In-Reply-To: <65004@nixpkgs.nixlore.dev>
+References: <65004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64996#pullrequestreview-263322223
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65004#issuecomment-512572562
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-Diff LGTM
-leaf packages
-
-nice :)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I noticed this when systemd-networkd crashes because of assertions, which are normally disabled in release builds.
