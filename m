@@ -1,34 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/62] Revert "strip setup hook: Strip using --strip-unneeded instead of --strip-debug."
-Date: Wed, 17 Jul 2019 08:59:47 +0000
-Message-ID: <64982.patch.835f6b67bf65@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/62] haskellPackages.zip-archive: disable tests
+Date: Wed, 17 Jul 2019 08:59:48 +0000
+Message-ID: <64982.patch.16dec3974696@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/835f6b67bf65545db0259b6261aaae5a890be51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/16dec3974696dd2a83865f017402ac9fdfb8cf8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the bootstrapping of Darwin.
-
-This reverts commit 3e867d16cde4ecf81d04d41acb99ea464f5c4663.
+(cherry picked from commit d6059ae25c6a8e4f4191b568e74087640e07b93f)
 ---
- pkgs/build-support/setup-hooks/strip.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
-index a36caa268101..fc4c7bfbaf95 100644
---- a/pkgs/build-support/setup-hooks/strip.sh
-+++ b/pkgs/build-support/setup-hooks/strip.sh
-@@ -25,7 +25,7 @@ _doStrip() {
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c975b1e2a2ca..5cddf2f36723 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -386,6 +386,7 @@ self: super: {
+   xsd = dontCheck super.xsd;
+   snap-core = dontCheck super.snap-core;
+   sourcemap = dontCheck super.sourcemap;
++  zip-archive = dontCheck super.zip-archive;  # https://github.com/jgm/zip-archive/issues/57
  
-         stripDebugList=${stripDebugList:-lib lib32 lib64 libexec bin sbin}
-         if [ -n "$stripDebugList" ]; then
--            stripDirs "$stripCmd" "$stripDebugList" "${stripDebugFlags:---strip-unneeded}"
-+            stripDirs "$stripCmd" "$stripDebugList" "${stripDebugFlags:--S}"
-         fi
- 
-         stripAllList=${stripAllList:-}
+   # These test suites run for ages, even on a fast machine. This is nuts.
+   Random123 = dontCheck super.Random123;
