@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add dunst service
-Date: Wed, 17 Jul 2019 01:56:55 +0000
-Message-ID: <58209.c512069647@nixpkgs.nixlore.dev>
-In-Reply-To: <58209@nixpkgs.nixlore.dev>
-References: <58209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox configurable
+Date: Wed, 17 Jul 2019 05:47:20 +0000
+Message-ID: <58195.c512111879@nixpkgs.nixlore.dev>
+In-Reply-To: <58195@nixpkgs.nixlore.dev>
+References: <58195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#issuecomment-512069647
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195#issuecomment-512111879
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh Well it looks like you have satisfied every request in the review of this PR so far... so let us know when you make up your mind because from skimming the comments in this PR I think a merge is in order :smile:
+The feature is very desirable. The firefox patch looks small, is there no way to get some feedback from them ? no firendly insider :) ?
