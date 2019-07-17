@@ -1,27 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.rotate-backups: init at 6.0
-Date: Wed, 17 Jul 2019 17:55:56 +0000
-Message-ID: <64989.rc304565550@nixpkgs.nixlore.dev>
-In-Reply-To: <64989.rc304546295@nixpkgs.nixlore.dev>
-References: <64989@nixpkgs.nixlore.dev> <64989.rc304546295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Fix 8 python packages in python-unstable
+Date: Wed, 17 Jul 2019 18:00:36 +0000
+Message-ID: <64952.c512503767@nixpkgs.nixlore.dev>
+In-Reply-To: <64952@nixpkgs.nixlore.dev>
+References: <64952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989#discussion_r304565550
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952#issuecomment-512503767
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2311,6 +2311,22 @@ in {
-> [...]
-> +
-> +  update-dotdee = callPackage ../development/python-modules/update-dotdee { };
-> +
-> +  executor = callPackage ../development/python-modules/executor { };
-> +
-> +  coloredlogs = callPackage ../development/python-modules/coloredlogs { };
-> +
-> +  rotate-backups = callPackage ../tools/backup/rotate-backups { };
+@costrouc Some of the failures could have been caused by https://github.com/NixOS/nixpkgs/pull/64952/commits/bf540792304835d573db27b4cc43e326ed5ffd46.
 
-i agree in general as well, that's why i said attempted :) usually i search for "  r" which will give me the first entry which begin with r as a package definition, then just go from there.
+But we should be able to use https://hydra.nixos.org/jobset/nixpkgs/python-unstable to figure this out.
+I think we're good for merge.
