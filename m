@@ -1,25 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Fix 8 python packages in python-unstable
-Date: Wed, 17 Jul 2019 07:49:41 +0000
-Message-ID: <64952.rc304263118@nixpkgs.nixlore.dev>
-In-Reply-To: <64952.rc304187952@nixpkgs.nixlore.dev>
-References: <64952@nixpkgs.nixlore.dev> <64952.rc304187952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.6 -> 0.9.8
+Date: Wed, 17 Jul 2019 07:50:22 +0000
+Message-ID: <64715.c512144175@nixpkgs.nixlore.dev>
+In-Reply-To: <64715@nixpkgs.nixlore.dev>
+References: <64715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952#discussion_r304263118
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64715#issuecomment-512144175
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-> @@ -10,10 +17,19 @@ buildPythonPackage rec {
->    };
->  
->    propagatedBuildInputs = lib.optional (!isPy3k) mock;
-> -  nativeBuildInputs = [ setuptools_scm pytest ];
-> +
-> +  buildInputs = [
-> +   setuptools_scm
-
-Should be
+Tested with `nix-review`, everything looks good :+1:
