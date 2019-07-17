@@ -1,19 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codespell: init at 1.15.0
-Date: Wed, 17 Jul 2019 18:32:48 +0000
-Message-ID: <63673.c512515499@nixpkgs.nixlore.dev>
-In-Reply-To: <63673@nixpkgs.nixlore.dev>
-References: <63673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rust: fix building in debug mode
+Date: Wed, 17 Jul 2019 21:21:07 +0000
+Message-ID: <63666.c512573452@nixpkgs.nixlore.dev>
+In-Reply-To: <63666@nixpkgs.nixlore.dev>
+References: <63666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63673#issuecomment-512515499
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63666#issuecomment-512573452
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fetchPypi is preferred for Python projects over fetchFromGitHub (or other repo fetchers) because it usually contains the same code but possibly less other unnecessary files for running the program (e.g. documentation), right?
+Oh, was looking for feedback on whether `CARGO_TARGET_DIR` was a better idea.
 
-IIRC (not sure about this) its generally preferred for python libraries but for a different reason. I think its because FRidth's automated update tooling only works with `fetchPypi` for some reason.
-
-Otherwise I'd personally prefer to fetch straight from version control, precisely *because* it contains more files (documentation, tests).
+To itemize the concerns I'd like feedback on more specifically before proceeding:
+- [ ] `CARGO_TARGET_DIR` is currently unset (and thus roughly defaults to `$sourceRoot/target`). Is setting it acceptable? This seems less likely to break existing derivations than moving `$releaseDir`.
+- [ ] Re: Documenting/using `$releaseDir` as the way to find build outputs rather than hardcoding `target/release` - any sense in bikeshedding this into a less vague name while we're at it? There's nothing cargo/rusty about it and the build may not even be release mode!
+- [ ] symlink `$releaseDir` to `$sourceRoot/target/release` to preserve compatibility with existing derivations seems like a good idea y/n?
+- [ ] Should `CARGO_TARGET_DIR` and `$releaseDir` be relative to cwd (presumed to be `$sourceRoot`) or an absolute path? I'm not too familiar with stdenv conventions regarding this.
