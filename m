@@ -1,36 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.03] libu2f-host: 1.1.7 -> 1.1.8, fixing CVE-2019-9578
-Date: Wed, 17 Jul 2019 20:31:11 +0000
-Message-ID: <64999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libu2f-host: 1.1.7 -> 1.1.8
+Date: Wed, 17 Jul 2019 20:31:12 +0000
+Message-ID: <64999.patch.2a317ced2719@nixpkgs.nixlore.dev>
+In-Reply-To: <64999@nixpkgs.nixlore.dev>
+References: <64999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64999/commits/2a317ced27190949c67feae0760e7ae52c965ab3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-9578
-
-`nox-review` fails on macos 10.13, but only with pre-existing errors.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixing CVE-2019-9578
 ---
+ pkgs/development/libraries/libu2f-host/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64999
-base-commit: 594dfac037a520657afe89ab4b00cb6dbfc1333e
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index 8430c462ca6e..1131830ea4c1 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, json_c, hidapi }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libu2f-host-1.1.7";
++  name = "libu2f-host-1.1.8";
+ 
+   src = fetchurl {
+     url = "https://developers.yubico.com/libu2f-host/Releases/${name}.tar.xz";
+-    sha256 = "1zyws91b1fsbfwn3f23ry9a9zr0i1a1hqmhk3v1qnlvp56gjayli";
++    sha256 = "17fs0rjbs1apvvagal2bppc689wn5k9874axad2dhprbrwrgwz6l";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
