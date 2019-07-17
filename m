@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update issue templates
-Date: Wed, 17 Jul 2019 10:13:35 +0000
-Message-ID: <64983.c512193102@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2019 10:15:27 +0000
+Message-ID: <64983.c512193696@nixpkgs.nixlore.dev>
 In-Reply-To: <64983@nixpkgs.nixlore.dev>
 References: <64983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64983#issuecomment-512193102
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64983#issuecomment-512193696
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the motivation for these is because its not something ofborg can handle (unless we add some more advanced NLP to it).
+:boom: this is a nice opportunity to add an attrset path selector to the issue template. This would allow ofborg to map an issue to a maintainer for us.
