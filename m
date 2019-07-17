@@ -1,17 +1,17 @@
-From: "scubed2" <scubed2@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nxengine-evo: init at 2.6.4
-Date: Wed, 17 Jul 2019 04:42:35 +0000
-Message-ID: <64408.c512099562@nixpkgs.nixlore.dev>
-In-Reply-To: <64408@nixpkgs.nixlore.dev>
-References: <64408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] palemoon: 27.9.4 -> 28.6.0.1, refactor
+Date: Wed, 17 Jul 2019 05:54:17 +0000
+Message-ID: <64499.c512113409@nixpkgs.nixlore.dev>
+In-Reply-To: <64499@nixpkgs.nixlore.dev>
+References: <64499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64408#issuecomment-512099562
-X-GitHub-Login: scubed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64499#issuecomment-512113409
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed it to use fetchpatch from the github commits of the upstream changes.  So, hopefully it should be good now.
+I can't figure out what might be causing the unsmooth 60Hz YouTube video playback, perhaps it's just my computer being too weak.
 
-For my own curiosity, how different is it to have the patch locally vs. using fetchpatch?
+That being said, this PR should be done. I've been using it for the past few days and it works fine.
