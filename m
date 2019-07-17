@@ -1,32 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: include manpage
-Date: Wed, 17 Jul 2019 14:43:36 +0000
-Message-ID: <64978.rc304444317@nixpkgs.nixlore.dev>
-In-Reply-To: <64978.rc304288018@nixpkgs.nixlore.dev>
-References: <64978@nixpkgs.nixlore.dev> <64978.rc304288018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] FUNDING: introduce open collective page
+Date: Wed, 17 Jul 2019 14:48:48 +0000
+Message-ID: <64986.rc304447367@nixpkgs.nixlore.dev>
+In-Reply-To: <64986.rc304372651@nixpkgs.nixlore.dev>
+References: <64986@nixpkgs.nixlore.dev> <64986.rc304372651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64978#discussion_r304444317
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64986#discussion_r304447367
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-> @@ -37,6 +37,10 @@ buildPythonPackage rec {
->      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
->    '';
+> diff --git a/.github/FUNDING.yml b/.github/FUNDING.yml
+> @@ -1,3 +1,3 @@
+>  # These are supported funding model platforms
 >  
-> +  postInstall = ''
-> +    install -Dm644 docs/wormhole.1 $out/share/man/man1/wormhole.1
+> -custom: https://nixos.org/nixos/foundation.html
 
-I think the executable is
-```
-❯ tree result/bin
-result/bin
-└── wormhole
+> Is there any reason we should keep the foundation link too?
 
-0 directories, 1 file
-```
+are SEPA donations still supported? i would prefer it since it has no fees
 
-so it's fine.
+If so, it makes sense to keep the link
