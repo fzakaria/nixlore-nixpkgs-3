@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 5.1 -> 5.2
-Date: Wed, 17 Jul 2019 04:40:07 +0000
-Message-ID: <64958.merged.1563338407@nixpkgs.nixlore.dev>
-In-Reply-To: <64958@nixpkgs.nixlore.dev>
-References: <64958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lib: introduce `forEach` = flip map
+Date: Wed, 17 Jul 2019 05:04:44 +0000
+Message-ID: <64723.c512103285@nixpkgs.nixlore.dev>
+In-Reply-To: <64723@nixpkgs.nixlore.dev>
+References: <64723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64958
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64723#issuecomment-512103285
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 773f5ed058902268926e1810557838ffac0b36e6.
+@Infinisil I'd reserve `for` as a keyword for https://github.com/NixOS/nix/issues/2543
