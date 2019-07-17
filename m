@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.monkeyhex: init at 1.7.1
-Date: Wed, 17 Jul 2019 21:11:23 +0000
-Message-ID: <64998.r263319195@nixpkgs.nixlore.dev>
-In-Reply-To: <64998@nixpkgs.nixlore.dev>
-References: <64998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: add zmq package
+Date: Wed, 17 Jul 2019 21:12:42 +0000
+Message-ID: <64612.merged.1563397962@nixpkgs.nixlore.dev>
+In-Reply-To: <64612@nixpkgs.nixlore.dev>
+References: <64612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64998#pullrequestreview-263319195
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64612
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 6399cdbe9ceb0bdd770ae85b378bcfc9ef3e38cf.
