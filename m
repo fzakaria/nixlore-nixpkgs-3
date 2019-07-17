@@ -1,116 +1,81 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/62] python2: backport fix for pyc race condition, part 2
-Date: Wed, 17 Jul 2019 08:59:21 +0000
-Message-ID: <64982.patch.da295a120673@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/62] perlPackages.buildPerlModule: allow pre/post hooks
+Date: Wed, 17 Jul 2019 08:59:22 +0000
+Message-ID: <64982.patch.97ea621a560b@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/da295a1206735edd4c24fbe8dc34e8280d78b505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/97ea621a560b779307cc3121992089707a984236
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out fixing this only in importlib is not sufficient and we
-need to backport CPython part of the fix too.
-
-This patch is based on https://hg.python.org/cpython/rev/c16063765d3a
-but because the code around is different there are some changes (C-strings
-instead of Python objects etc.)
-
-With this patch Tensorflow builds successfully on many-core machine.
+buildPerlModule did not allow to specify hooks like preCheck or postInstall
+it also did not allow to override buildPhase or installPhase
 ---
- .../python/cpython/2.7/atomic_pyc.patch       | 77 ++++++++++++++++++-
- 1 file changed, 76 insertions(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 36 +++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/atomic_pyc.patch b/pkgs/development/interpreters/python/cpython/2.7/atomic_pyc.patch
-index 56c75cbdeeaf..06d3718d4993 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/atomic_pyc.patch
-+++ b/pkgs/development/interpreters/python/cpython/2.7/atomic_pyc.patch
-@@ -1,5 +1,5 @@
- diff --git a/Lib/py_compile.py b/Lib/py_compile.py
--index 978da73..3559eb9 100644
-+index 978da73d74..3559eb95ca 100644
- --- a/Lib/py_compile.py
- +++ b/Lib/py_compile.py
- @@ -120,16 +120,27 @@ def compile(file, cfile=None, dfile=None, doraise=False):
-@@ -39,3 +39,78 @@ index 978da73..3559eb9 100644
-  
-  def main(args=None):
-      """Compile several source files.
-+diff --git a/Python/import.c b/Python/import.c
-+index 1e31d79279..f78a1efcf0 100644
-+--- a/Python/import.c
-++++ b/Python/import.c
-+@@ -951,6 +951,8 @@ static void
-+ write_compiled_module(PyCodeObject *co, char *cpathname, struct stat *srcstat, time_t mtime)
-+ {
-+     FILE *fp;
-++    size_t cpathname_len;
-++    char *cpathname_tmp;
-+ #ifdef MS_WINDOWS   /* since Windows uses different permissions  */
-+     mode_t mode = srcstat->st_mode & ~S_IEXEC;
-+     /* Issue #6074: We ensure user write access, so we can delete it later
-+@@ -963,11 +965,28 @@ write_compiled_module(PyCodeObject *co, char *cpathname, struct stat *srcstat, t
-+     mode_t mode = srcstat->st_mode & ~S_IXUSR & ~S_IXGRP & ~S_IXOTH;
-+ #endif
-+ 
-++#ifdef MS_WINDOWS
-+     fp = open_exclusive(cpathname, mode);
-++#else
-++    /* Under POSIX, we first write to a tmp file and then take advantage
-++       of atomic renaming. */
-++    cpathname_len = strlen(cpathname);
-++    cpathname_tmp = PyMem_MALLOC(cpathname_len + 5);
-++    if (cpathname_tmp == NULL) {
-++        PyErr_Clear();
-++        return;
-++    }
-++    memcpy(cpathname_tmp, cpathname, cpathname_len);
-++    memcpy(cpathname_tmp + cpathname_len, ".tmp", 5);
-++    fp = open_exclusive(cpathname_tmp, mode);
-++#endif
-+     if (fp == NULL) {
-+         if (Py_VerboseFlag)
-+             PySys_WriteStderr(
-+                 "# can't create %s\n", cpathname);
-++#ifndef MS_WINDOWS
-++        PyMem_FREE(cpathname_tmp);
-++#endif
-+         return;
-+     }
-+     PyMarshal_WriteLongToFile(pyc_magic, fp, Py_MARSHAL_VERSION);
-+@@ -979,7 +998,12 @@ write_compiled_module(PyCodeObject *co, char *cpathname, struct stat *srcstat, t
-+             PySys_WriteStderr("# can't write %s\n", cpathname);
-+         /* Don't keep partial file */
-+         fclose(fp);
-++#ifdef MS_WINDOWS
-+         (void) unlink(cpathname);
-++#else
-++        (void) unlink(cpathname_tmp);
-++        PyMem_FREE(cpathname_tmp);
-++#endif
-+         return;
-+     }
-+     /* Now write the true mtime (as a 32-bit field) */
-+@@ -989,6 +1013,19 @@ write_compiled_module(PyCodeObject *co, char *cpathname, struct stat *srcstat, t
-+         PyMarshal_WriteLongToFile((long)mtime, fp, Py_MARSHAL_VERSION);
-+         fflush(fp);
-+     }
-++    /* Under POSIX, do an atomic rename */
-++#ifndef MS_WINDOWS
-++    if (rename(cpathname_tmp, cpathname)) {
-++        if (Py_VerboseFlag)
-++            PySys_WriteStderr("# can't write %s\n", cpathname);
-++        /* Don't keep tmp file */
-++        fclose(fp);
-++        (void) unlink(cpathname_tmp);
-++        PyMem_FREE(cpathname_tmp);
-++        return;
-++    }
-++    PyMem_FREE(cpathname_tmp);
-++#endif
-+     fclose(fp);
-+     if (Py_VerboseFlag)
-+         PySys_WriteStderr("# wrote %s\n", cpathname);
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f78cacd08bec..dd75f4e5b207 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -41,13 +41,29 @@ let
+   };
+ 
+   # Helper functions for packages that use Module::Build to build.
+-  buildPerlModule = { buildInputs ? [], ... } @ args:
+-    buildPerlPackage (args // {
+-      buildInputs = buildInputs ++ [ ModuleBuild ];
+-      preConfigure = "touch Makefile.PL";
+-      buildPhase = "perl Build.PL --prefix=$out; ./Build build";
+-      installPhase = "./Build install";
+-      checkPhase = "./Build test";
++  buildPerlModule = args:
++    buildPerlPackage ({
++      buildPhase = ''
++        runHook preBuild
++        perl Build.PL --prefix=$out; ./Build build
++        runHook postBuild
++      '';
++      installPhase = ''
++        runHook preInstall
++        ./Build install
++        runHook postInstall
++      '';
++      checkPhase = ''
++        runHook preCheck
++        ./Build test
++        runHook postCheck
++      '';
++    } // args // {
++      preConfigure = ''
++        touch Makefile.PL
++        ${args.preConfigure or ""}
++      '';
++      buildInputs = (args.buildInputs or []) ++ [ ModuleBuild ];
+     });
+ 
+   /* Construct a perl search path (such as $PERL5LIB)
+@@ -432,10 +448,6 @@ let
+     buildInputs = [ pkgs.curl FileWhich IOAll ModuleBuildTiny PathClass TestException TestNoWarnings TestOutput TestSpec TestTempDirTiny ];
+     propagatedBuildInputs = [ CPANPerlReleases CaptureTiny DevelPatchPerl locallib ];
+ 
+-    preConfigure = ''
+-      patchShebangs .
+-    '';
+-
+     doCheck = false;
+ 
+     meta = {
+@@ -6119,7 +6131,7 @@ let
+       sha256 = "c065fcd3e2f22ae769937bcc971b91f80294d5009fac140bfba83bf7d35305e3";
+     };
+     configurePhase = ''
+-      preConfigure || true
++      runHook preConfigure
+       perl Build.PL PREFIX="$out" prefix="$out"
+     '';
+     propagatedBuildInputs = [ IPCSystemSimple ];
