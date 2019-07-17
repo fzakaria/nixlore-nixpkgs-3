@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-l2tp: 1.2.10 -> 1.2.12
-Date: Wed, 17 Jul 2019 13:56:31 +0000
-Message-ID: <64835.closed.1563371791@nixpkgs.nixlore.dev>
-In-Reply-To: <64835@nixpkgs.nixlore.dev>
-References: <64835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Also allow imagemagick dependency when using withNS
+Date: Wed, 17 Jul 2019 14:07:01 +0000
+Message-ID: <64901.merged.1563372421@nixpkgs.nixlore.dev>
+In-Reply-To: <64901@nixpkgs.nixlore.dev>
+References: <64901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64835
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64901
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2255f292063ccbe184ff8f9b35ce475c04d5ae69.
