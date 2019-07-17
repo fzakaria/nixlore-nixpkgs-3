@@ -1,36 +1,45 @@
-From: "angus-g" <angus-g@users.noreply.github.com>
+From: "Angus Gibson" <angus@agibson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nco: 4.5.5 -> 4.8.1
-Date: Wed, 17 Jul 2019 08:12:41 +0000
-Message-ID: <64981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nco: 4.5.5 -> 4.8.1
+Date: Wed, 17 Jul 2019 08:12:42 +0000
+Message-ID: <64981.patch.c033dfd5b7b5@nixpkgs.nixlore.dev>
+In-Reply-To: <64981@nixpkgs.nixlore.dev>
+References: <64981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64981/commits/c033dfd5b7b59546e5eac0c518d524f87558eafd
 X-GitHub-Login: angus-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update version, inclusion of flex (not that we have a choice) means that ncwa and ncap tools now build
-
-cc @bzizou
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/nco/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64981
-base-commit: 2cd892423587d3843b0f6e8dd90ceba92e56becc
+diff --git a/pkgs/development/libraries/nco/default.nix b/pkgs/development/libraries/nco/default.nix
+index f801e25d91fb..55e9f44eae31 100644
+--- a/pkgs/development/libraries/nco/default.nix
++++ b/pkgs/development/libraries/nco/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchurl, netcdf, netcdfcxx4, gsl, udunits, antlr, which, curl }:
++{ stdenv, fetchurl, netcdf, netcdfcxx4, gsl, udunits, antlr, which, curl, flex }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.5.5";
++  version = "4.8.1";
+   name = "nco-${version}";
+ 
+-  buildInputs = [ netcdf netcdfcxx4 gsl udunits antlr which curl ];
++  buildInputs = [ netcdf netcdfcxx4 gsl udunits antlr which curl flex ];
+ 
+   src = fetchurl {
+     url = "https://github.com/nco/nco/archive/${version}.tar.gz";
+-    sha256 = "bc6f5b976fdfbdec51f2ebefa158fa54672442c2fd5f042ba884f9f32c2ad666";
++    sha256 = "0s1ww78p4cb2d9qkr4zs439x4xk3ndq6lv8ps677jrn28vnkzbnx";
+   };
+ 
+-  meta = { 
++  meta = {
+     description = "NetCDF Operator toolkit";
+     longDescription = "The NCO (netCDF Operator) toolkit manipulates and analyzes data stored in netCDF-accessible formats, including DAP, HDF4, and HDF5";
+     homepage = http://nco.sourceforge.net/;
