@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.subgit: 3.3.6 -> 3.3.7
-Date: Wed, 17 Jul 2019 06:08:11 +0000
-Message-ID: <64963.merged.1563343691@nixpkgs.nixlore.dev>
-In-Reply-To: <64963@nixpkgs.nixlore.dev>
-References: <64963@nixpkgs.nixlore.dev>
+Subject: Re: Hydra can't evaluate nixos:trunk-combined
+Date: Wed, 17 Jul 2019 06:10:49 +0000
+Message-ID: <64929.c512117205@nixpkgs.nixlore.dev>
+In-Reply-To: <64929@nixpkgs.nixlore.dev>
+References: <64929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64963
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64929#issuecomment-512117205
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e1151d0fe6aeb92c49d860703fbf9acf10a4d8.
+I hope that will really last us for years.
+
+I'm not sure what's the time plan, but in the meantime... remove aarch64 from this jobset?  (trunk jobset will still us provide with binaries and regression visibility for the larger parts)
