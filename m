@@ -1,19 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] FUNDING: introduce open collective page
-Date: Wed, 17 Jul 2019 12:23:14 +0000
-Message-ID: <64986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update FUNDING.yml
+Date: Wed, 17 Jul 2019 12:23:15 +0000
+Message-ID: <64986.patch.8a2b829b1521@nixpkgs.nixlore.dev>
+In-Reply-To: <64986@nixpkgs.nixlore.dev>
+References: <64986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64986/commits/8a2b829b152121e8d439e7fbe2b959b9597fad3c
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now have open collective page, which should bring more transparency into the foundation and provide easier means to donate.
-
-- [x] https://github.com/NixOS/nixos-homepage/pull/289
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/64986
-base-commit: 3cb2b233c5e53f6938351c40a65749027d994dd7
+ .github/FUNDING.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/FUNDING.yml b/.github/FUNDING.yml
+index bbaabf93c7a9..15792e7132ea 100644
+--- a/.github/FUNDING.yml
++++ b/.github/FUNDING.yml
+@@ -1,3 +1,3 @@
+ # These are supported funding model platforms
+ 
+-custom: https://nixos.org/nixos/foundation.html
++open_collective: nixos
