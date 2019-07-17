@@ -1,17 +1,19 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] asciidoctor: include the asciidoctor-epub3 gem
-Date: Wed, 17 Jul 2019 09:36:32 +0000
-Message-ID: <64298.c512180540@nixpkgs.nixlore.dev>
-In-Reply-To: <64298@nixpkgs.nixlore.dev>
-References: <64298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notable: 1.4.0 -> 1.7.3
+Date: Wed, 17 Jul 2019 09:45:15 +0000
+Message-ID: <64479.c512183475@nixpkgs.nixlore.dev>
+In-Reply-To: <64479@nixpkgs.nixlore.dev>
+References: <64479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64298#issuecomment-512180540
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64479#issuecomment-512183475
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I'd assumed that Java would be an unproblematic package! I also didn't know the default configuration depended on this (why? the manual?).
+Getting this error while testing the binary.
 
-I think disabling epubcheck would be fine. Alternatively, we could override it to disable epubcheck at the use site which is problematic, e.g. where the manual uses it if that's the problem.
+```
+/nix/store/1rdxmqd6pq5vnqxwvy8zv94qj5c039ak-notable-1.6.0-extracted/notable: error while loading shared libraries: libatspi.so.0: cannot open shared object file: No such file or directory
+```
