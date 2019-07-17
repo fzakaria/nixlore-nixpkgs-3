@@ -1,65 +1,75 @@
 From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pythonPackages.verboselogs: init at 1.7
-Date: Wed, 17 Jul 2019 15:32:05 +0000
-Message-ID: <64989.patch.8238ddfbf820@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pythonPackages.update-dotdee: init at 5.0
+Date: Wed, 17 Jul 2019 15:32:06 +0000
+Message-ID: <64989.patch.b0b81b0c1821@nixpkgs.nixlore.dev>
 In-Reply-To: <64989@nixpkgs.nixlore.dev>
 References: <64989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989/commits/8238ddfbf820323e63d7cc67273207c23a518eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989/commits/b0b81b0c1821276a89f44d80cb6f00091fbece8f
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/verboselogs/default.nix    | 26 +++++++++++++++++++
+ .../python-modules/update-dotdee/default.nix  | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/verboselogs/default.nix
+ 3 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/update-dotdee/default.nix
 
-diff --git a/pkgs/development/python-modules/verboselogs/default.nix b/pkgs/development/python-modules/verboselogs/default.nix
+diff --git a/pkgs/development/python-modules/update-dotdee/default.nix b/pkgs/development/python-modules/update-dotdee/default.nix
 new file mode 100644
-index 000000000000..f4c78858913b
+index 000000000000..b537ca8c264a
 --- /dev/null
-+++ b/pkgs/development/python-modules/verboselogs/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pytest, mock }:
++++ b/pkgs/development/python-modules/update-dotdee/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchFromGitHub, executor, naturalsort }:
 +
 +buildPythonPackage rec {
-+  pname = "verboselogs";
-+  version = "1.7";
++  pname = "update-dotdee";
++  version = "5.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "xolox";
-+    repo = "python-verboselogs";
++    repo = "python-update-dotdee";
 +    rev = version;
-+    sha256 = "10jzm8pkl49as4y2zyiidmfqqj5zmqg3p73jvx4lfxi0gmp1vhl5";
++    sha256 = "1h3m593nwzx6vwa24k0wizb7la49yhqxwn73ipclxgxxi4dfdj01";
 +  };
 +
-+  # do not run pylint plugin test, as astroid is a old unsupported version
-+  checkPhase = ''
-+    PATH=$PATH:$out/bin pytest . -k "not test_pylint_plugin"
-+  '';
-+  checkInputs = [ pytest mock ];
++  propagatedBuildInputs = [ executor naturalsort ];
 +
 +  meta = with lib; {
-+    description = "Verbose logging for Python's logging module";
-+    homepage = https://github.com/xolox/python-verboselogs;
++    description = "Generic modularized configuration file manager";
++    homepage = https://github.com/xolox/python-update-dotdee;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ eyjhb ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74b7e0afb2b8..9f00c228063b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5090,6 +5090,8 @@ in
+ 
+   oppai-ng = callPackage ../tools/misc/oppai-ng { };
+ 
++  update-dotdee = with python3Packages; toPythonApplication update-dotdee;
++
+   update-resolv-conf = callPackage ../tools/networking/openvpn/update-resolv-conf.nix { };
+ 
+   opae = callPackage ../development/libraries/opae { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43d76a7fa4ef..b162718aafd2 100644
+index b162718aafd2..84e3047568d0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4819,6 +4819,8 @@ in {
+@@ -4807,6 +4807,8 @@ in {
  
-   user-agents = callPackage ../development/python-modules/user-agents { };
+   update-copyright = callPackage ../development/python-modules/update-copyright {};
  
-+  verboselogs = callPackage ../development/python-modules/verboselogs { };
++  update-dotdee = callPackage ../development/python-modules/update-dotdee { };
 +
-   vega_datasets = callPackage ../development/python-modules/vega_datasets { };
+   uritemplate = callPackage ../development/python-modules/uritemplate { };
  
-   virtkey = callPackage ../development/python-modules/virtkey {
+   uproot = callPackage ../development/python-modules/uproot {};
