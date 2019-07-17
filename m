@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] FUNDING: introduce open collective page
-Date: Wed, 17 Jul 2019 12:26:10 +0000
-Message-ID: <64986.rc304372651@nixpkgs.nixlore.dev>
-In-Reply-To: <64986.patch.8a2b829b1521@nixpkgs.nixlore.dev>
-References: <64986@nixpkgs.nixlore.dev> <64986.patch.8a2b829b1521@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2019 12:26:48 +0000
+Message-ID: <64986.rc304372869@nixpkgs.nixlore.dev>
+In-Reply-To: <64986.rc304372651@nixpkgs.nixlore.dev>
+References: <64986@nixpkgs.nixlore.dev> <64986.rc304372651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64986#discussion_r304372651
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64986#discussion_r304372869
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -custom: https://nixos.org/nixos/foundation.html
 
-Is there any reason we should keep the foundation link too?
+I don't think so, because that will redirect users back to OC. They can always end up on foundation link from OC if they want to know the legal details.
