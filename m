@@ -1,183 +1,150 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/62] gtk3: cleanup expression
-Date: Wed, 17 Jul 2019 08:59:32 +0000
-Message-ID: <64982.patch.a7edafd0d372@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/62] gtk3: 3.24.8 -> 3.24.10, meson!
+Date: Wed, 17 Jul 2019 08:59:33 +0000
+Message-ID: <64982.patch.638c39e65bce@nixpkgs.nixlore.dev>
 In-Reply-To: <64982@nixpkgs.nixlore.dev>
 References: <64982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/a7edafd0d372ea3f9ae7cadfcd098adac8ab1a4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982/commits/638c39e65bce5adcea7b7bebf3586c7ee371563f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We now build gtk3 with the meson build system.
+Notably, at least for the expression, all the platforms
+logic for we had for configureFlags should be unneeded
+with meson.
 ---
- pkgs/development/libraries/gtk+/3.x.nix | 112 +++++++++++++++++-------
- 1 file changed, 81 insertions(+), 31 deletions(-)
+ pkgs/development/libraries/gtk+/3.x.nix       | 57 +++++++++++--------
+ .../libraries/gtk+/gtk3-setup-hook.sh         | 10 ++++
+ 2 files changed, 43 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/libraries/gtk+/gtk3-setup-hook.sh
 
 diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 378f3904d5d1..52d792b966b4 100644
+index 52d792b966b4..d2e6a6bb15e4 100644
 --- a/pkgs/development/libraries/gtk+/3.x.nix
 +++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -1,33 +1,57 @@
--{ stdenv, fetchurl, fetchpatch, pkgconfig, gettext, perl, makeWrapper, shared-mime-info, isocodes
--, expat, glib, cairo, pango, gdk_pixbuf, atk, at-spi2-atk, gobject-introspection, fribidi
--, xorg, epoxy, json-glib, libxkbcommon, gmp, gnome3, autoreconfHook, gsettings-desktop-schemas
-+{ stdenv
-+, fetchurl
-+, fetchpatch
-+, pkgconfig
-+, gettext
-+, perl
-+, makeWrapper
-+, shared-mime-info
-+, isocodes
-+, expat
-+, glib
-+, cairo
-+, pango
-+, gdk_pixbuf
-+, atk
-+, at-spi2-atk
-+, gobject-introspection
-+, fribidi
-+, xorg
-+, epoxy
-+, json-glib
-+, libxkbcommon
-+, gmp
-+, gnome3
-+, autoreconfHook
-+, gsettings-desktop-schemas
+@@ -3,7 +3,9 @@
+ , fetchpatch
+ , pkgconfig
+ , gettext
+-, perl
++, meson
++, ninja
++, python3
+ , makeWrapper
+ , shared-mime-info
+ , isocodes
+@@ -22,7 +24,7 @@
+ , libxkbcommon
+ , gmp
+ , gnome3
+-, autoreconfHook
++, hicolor-icon-theme
+ , gsettings-desktop-schemas
  , x11Support ? stdenv.isLinux
--, waylandSupport ? stdenv.isLinux, mesa, wayland, wayland-protocols
-+, waylandSupport ? stdenv.isLinux
-+, mesa
-+, wayland
-+, wayland-protocols
- , xineramaSupport ? stdenv.isLinux
--, cupsSupport ? stdenv.isLinux, cups ? null
--, AppKit, Cocoa
-+, cupsSupport ? stdenv.isLinux
-+, cups ? null
-+, AppKit
-+, Cocoa
- }:
+ , waylandSupport ? stdenv.isLinux
+@@ -42,14 +44,16 @@ with stdenv.lib;
  
- assert cupsSupport -> cups != null;
- 
- with stdenv.lib;
- 
--let
--  version = "3.24.8";
--in
  stdenv.mkDerivation rec {
--  name = "gtk+3-${version}";
-+  pname = "gtk+3";
-+  version = "3.24.8";
-+
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev";
+   pname = "gtk+3";
+-  version = "3.24.8";
++  version = "3.24.10";
  
+   outputs = [ "out" "dev" ];
+   outputBin = "dev";
+ 
++  setupHook = ./gtk3-setup-hook.sh;
++
    src = fetchurl {
      url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
-     sha256 = "16f71bbkhwhndcsrpyhjia3b77cb5ksf5c45lyfgws4pkgg64sb6";
+-    sha256 = "16f71bbkhwhndcsrpyhjia3b77cb5ksf5c45lyfgws4pkgg64sb6";
++    sha256 = "00qvq1r96ikdalv7xzgng1kad9i0rcahqk01gwhxl3xrw83z3a1m";
    };
  
--  outputs = [ "out" "dev" ];
--  outputBin = "dev";
--
--  nativeBuildInputs = [ pkgconfig gettext gobject-introspection perl makeWrapper autoreconfHook ];
--
    patches = [
-     ./3.0-immodules.cache.patch
-     (fetchpatch {
-@@ -42,23 +66,53 @@ stdenv.mkDerivation rec {
+@@ -66,13 +70,36 @@ stdenv.mkDerivation rec {
      ./3.0-darwin-x11.patch
    ];
  
--  buildInputs = [ libxkbcommon epoxy json-glib isocodes ]
--    ++ optional stdenv.isDarwin AppKit;
--  propagatedBuildInputs = with xorg; with stdenv.lib;
--    [ expat glib cairo pango gdk_pixbuf atk at-spi2-atk gsettings-desktop-schemas fribidi
--      libXrandr libXrender libXcomposite libXi libXcursor libSM libICE ]
--    ++ optional stdenv.isDarwin Cocoa  # explicitly propagated, always needed
--    ++ optionals waylandSupport [ mesa wayland wayland-protocols ]
--    ++ optional xineramaSupport libXinerama
--    ++ optional cupsSupport cups;
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    gettext
-+    gobject-introspection
-+    makeWrapper
-+    perl
-+    pkgconfig
++  mesonFlags = [
++    "-Dtests=false"
 +  ];
 +
-+  buildInputs = [
-+    libxkbcommon
-+    epoxy
-+    json-glib
-+    isocodes
-+  ]
-+  ++ optional stdenv.isDarwin AppKit
-+  ;
++  postPatch = ''
++    files=(
++      build-aux/meson/post-install.py
++      demos/gtk-demo/geninclude.py
++      gdk/broadway/gen-c-array.py
++      gdk/gen-gdk-gresources-xml.py
++      gtk/cursor/dnd-copy.png
++      gtk/gen-gtk-gresources-xml.py
++      gtk/gen-rc.py
++      gtk/gentypefuncs.py
++    )
 +
-+  propagatedBuildInputs = with xorg; [
-+    at-spi2-atk
-+    atk
-+    cairo
-+    expat
-+    fribidi
-+    gdk_pixbuf
-+    glib
-+    gsettings-desktop-schemas
-+    libICE
-+    libSM
-+    libXcomposite
-+    libXcursor
-+    libXi
-+    libXrandr
-+    libXrender
-+    pango
-+  ]
-+  ++ optional stdenv.isDarwin Cocoa  # explicitly propagated, always needed
-+  ++ optionals waylandSupport [ mesa wayland wayland-protocols ]
-+  ++ optional xineramaSupport libXinerama
-+  ++ optional cupsSupport cups
-+  ;
++    chmod +x ''${files[@]}
++    patchShebangs ''${files[@]}
++  '';
++
+   nativeBuildInputs = [
+-    autoreconfHook
+     gettext
+     gobject-introspection
++    hicolor-icon-theme # setup-hook
+     makeWrapper
+-    perl
++    meson
++    ninja
+     pkgconfig
++    python3
++    setupHook
+   ];
+ 
+   buildInputs = [
+@@ -109,27 +136,9 @@ stdenv.mkDerivation rec {
+   ;
    #TODO: colord?
  
-   ## (2019-06-12) Demos seem to install fine now. Keeping this around in case it fails again.
-   ## (2014-03-27) demos fail to install, no idea where's the problem
-   #preConfigure = "sed '/^SRC_SUBDIRS /s/demos//' -i Makefile.in";
+-  ## (2019-06-12) Demos seem to install fine now. Keeping this around in case it fails again.
+-  ## (2014-03-27) demos fail to install, no idea where's the problem
+-  #preConfigure = "sed '/^SRC_SUBDIRS /s/demos//' -i Makefile.in";
+-
+-  configureFlags = optional stdenv.isDarwin [
+-    "--disable-debug"
+-    "--disable-dependency-tracking"
+-    "--disable-glibtest"
+-  ] ++ optional (stdenv.isDarwin && !x11Support)
+-    "--enable-quartz-backend"
+-    ++ optional x11Support [
+-    "--enable-x11-backend"
+-  ] ++ optional waylandSupport [
+-    "--enable-wayland-backend"
+-  ];
+-
+   doCheck = false; # needs X11
  
--  enableParallelBuilding = true;
--
-   configureFlags = optional stdenv.isDarwin [
-     "--disable-debug"
-     "--disable-dependency-tracking"
-@@ -94,9 +148,8 @@ stdenv.mkDerivation rec {
-     };
-   };
- 
--  meta = with stdenv.lib; {
-+  meta = {
-     description = "A multi-platform toolkit for creating graphical user interfaces";
--
-     longDescription = ''
-       GTK+ is a highly usable, feature rich toolkit for creating
-       graphical user interfaces which boasts cross platform
-@@ -107,11 +160,8 @@ stdenv.mkDerivation rec {
-       proprietary software with GTK+ without any license fees or
-       royalties.
-     '';
--
-     homepage = https://www.gtk.org/;
--
-     license = licenses.lgpl2Plus;
--
-     maintainers = with maintainers; [ raskin vcunat lethalman ];
-     platforms = platforms.all;
-   };
+   postInstall = optionalString (!stdenv.isDarwin) ''
+-    substituteInPlace "$out/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-cups.la" \
+-      --replace '-L${gmp.dev}/lib' '-L${gmp.out}/lib'
+     # The updater is needed for nixos env and it's tiny.
+     moveToOutput bin/gtk-update-icon-cache "$out"
+     # Launcher
+diff --git a/pkgs/development/libraries/gtk+/gtk3-setup-hook.sh b/pkgs/development/libraries/gtk+/gtk3-setup-hook.sh
+new file mode 100644
+index 000000000000..bddeb2d25d50
+--- /dev/null
++++ b/pkgs/development/libraries/gtk+/gtk3-setup-hook.sh
+@@ -0,0 +1,10 @@
++fixupOutputHooks+=(_gtk3CleanComments)
++
++# Clean comments that link to generator of the file
++_gtk3CleanComments() {
++    local f="$prefix/lib/gtk-3.0/3.0.0/immodules.cache"
++    if [ -f "$f" ]; then
++        sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
++    fi
++}
++
