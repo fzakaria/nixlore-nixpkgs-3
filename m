@@ -1,27 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Fix 8 python packages in python-unstable
-Date: Wed, 17 Jul 2019 01:25:05 +0000
-Message-ID: <64952.rc304186971@nixpkgs.nixlore.dev>
-In-Reply-To: <64952.rc304185324@nixpkgs.nixlore.dev>
-References: <64952@nixpkgs.nixlore.dev> <64952.rc304185324@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2019 01:25:29 +0000
+Message-ID: <64952.rc304187034@nixpkgs.nixlore.dev>
+In-Reply-To: <64952.patch.b923a708677b@nixpkgs.nixlore.dev>
+References: <64952@nixpkgs.nixlore.dev> <64952.patch.b923a708677b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952#discussion_r304186971
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64952#discussion_r304187034
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-> @@ -1,31 +1,51 @@
+> diff --git a/pkgs/development/python-modules/glob2/default.nix b/pkgs/development/python-modules/glob2/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> -  meta = with stdenv.lib; {
-> -    homepage = https://github.com/Julian/jsonschema;
-> +  meta = with lib; {
->      description = "An implementation of JSON Schema validation for Python";
-> +    homepage = https://github.com/Julian/jsonschema;
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ domenkozar ];
-> +    maintainers = [ maintainers.costrouc ];
+> +
+> +buildPythonPackage rec {
+> +  pname = "glob2";
+> +  version = "0.7";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "85c3dbd07c8aa26d63d7aacee34fa86e9a91a3873bc30bf62ec46e531f92ab8c";
 
-Whoops that was not intentional. I have a tool that auto generates the derivations and I forgot to add him back in. I will add him back
+Should be base32
