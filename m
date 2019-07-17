@@ -1,39 +1,52 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lutris: Make steam optional
-Date: Wed, 17 Jul 2019 18:32:58 +0000
-Message-ID: <64995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutris: Make steam optional
+Date: Wed, 17 Jul 2019 18:32:59 +0000
+Message-ID: <64995.patch.50f73e612786@nixpkgs.nixlore.dev>
+In-Reply-To: <64995@nixpkgs.nixlore.dev>
+References: <64995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64995/commits/50f73e61278601d71f6e6ca4042b5c9e1dbb1a46
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to play MTG Arena, but not with unfree shit on my devices.
-
-Thus this is an ongoing effort to make lutris free of any unfree stuff, bit by bit.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/applications/misc/lutris/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Help welcome!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/64995
-base-commit: 5724dc27d16bbbd1e82a5a488524f4dde9c1d1aa
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index 5a74bd931c0b..23168a07d086 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -1,5 +1,7 @@
+ { stdenv, pkgs, buildFHSUserEnv, makeDesktopItem, fetchFromGitHub
+-, wrapGAppsHook, python3Packages }:
++, wrapGAppsHook, python3Packages
++, steam ? pkgs.steam
++}:
+ 
+ let
+   qt5Deps = with pkgs; with qt5; [ qtbase qtmultimedia ];
+@@ -93,9 +95,6 @@ let
+     # Snes9x
+     epoxy minizip
+ 
+-    # Steam
+-    steam
+-
+     # Vice
+     bison flex
+ 
+@@ -107,7 +106,8 @@ let
+ 
+     # ZDOOM
+     soundfont-fluid bzip2 game-music-emu
+-  ] ++ qt5Deps
++  ] ++ (if isNull steam then [] else [steam])
++    ++ qt5Deps
+     ++ gnome3Deps
+     ++ python3Deps
+     ++ xorgDeps
