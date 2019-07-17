@@ -1,87 +1,66 @@
 From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] pythonPackages.coloredlogs: init at 10.0
-Date: Wed, 17 Jul 2019 15:32:11 +0000
-Message-ID: <64989.patch.1de0c3275a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] pythonPackages.capturer: init at 2.4
+Date: Wed, 17 Jul 2019 15:32:12 +0000
+Message-ID: <64989.patch.3d91e7fde081@nixpkgs.nixlore.dev>
 In-Reply-To: <64989@nixpkgs.nixlore.dev>
 References: <64989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989/commits/1de0c3275a960f3e85bc796749d471e98ceef837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989/commits/3d91e7fde081da2a6902e0d959baeb0345136945
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coloredlogs/default.nix    | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
+ .../python-modules/capturer/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/coloredlogs/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/capturer/default.nix
 
-diff --git a/pkgs/development/python-modules/coloredlogs/default.nix b/pkgs/development/python-modules/coloredlogs/default.nix
+diff --git a/pkgs/development/python-modules/capturer/default.nix b/pkgs/development/python-modules/capturer/default.nix
 new file mode 100644
-index 000000000000..48eb4520b169
+index 000000000000..86062d28a856
 --- /dev/null
-+++ b/pkgs/development/python-modules/coloredlogs/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, stdenv, isPy3k, fetchpatch, humanfriendly, verboselogs, capturer, pytest, mock, utillinux }:
++++ b/pkgs/development/python-modules/capturer/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchFromGitHub, humanfriendly, pytest, pytestcov }:
 +
 +buildPythonPackage rec {
-+  pname = "coloredlogs";
-+  version = "10.0";
++  pname = "capturer";
++  version = "2.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "xolox";
-+    repo = "python-coloredlogs";
++    repo = "python-capturer";
 +    rev = version;
-+    sha256 = "0rdvp4dfvzhx7z7s2jdl3fv7x1hazgpy5gc7bcf05bnbv2iia54a";
++    sha256 = "07zy264xd0g7pz9sxjqcpwmrck334xcbb7wfss26lmvgdr5nhcb9";
 +  };
 +
-+  # patch by risicle
-+  patches = lib.optional (stdenv.isDarwin && isPy3k) (fetchpatch {
-+    name = "darwin-py3-capture-fix.patch";
-+    url = "https://github.com/xolox/python-coloredlogs/pull/74.patch";
-+    sha256 = "0pk7k94iz0gdripw623vzdl4hd83vwhsfzshl8pbvh1n6swi0xx9";
-+  });
++  propagatedBuildInputs = [ humanfriendly ];
 +
 +  checkPhase = ''
-+    PATH=$PATH:$out/bin pytest . -k "not test_plain_text_output_format"
++    PATH=$PATH:$out/bin pytest .
 +  '';
-+  checkInputs = [ pytest mock utillinux ];
-+
-+  propagatedBuildInputs = [ humanfriendly verboselogs capturer ];
++  checkInputs = [ pytest ];
 +
 +  meta = with lib; {
-+    description = "Colored stream handler for Python's logging module";
-+    homepage = https://github.com/xolox/python-coloredlogs;
++    description = "Easily capture stdout/stderr of the current process and subprocesses";
++    homepage = https://github.com/xolox/python-capturer;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ eyjhb ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd0d80d2e82d..6df502d33369 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1302,6 +1302,8 @@ in
- 
-   clprover = callPackage ../applications/science/logic/clprover/clprover.nix { };
- 
-+  coloredlogs = with python3Packages; toPythonApplication coloredlogs;
-+
-   colord-kde = libsForQt5.callPackage ../tools/misc/colord-kde {};
- 
-   colpack = callPackage ../applications/science/math/colpack { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4fc2c85465da..67df72cc091b 100644
+index 67df72cc091b..9a3aa7a9a0ba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1489,6 +1489,8 @@ in {
+@@ -1465,6 +1465,8 @@ in {
  
-   colorcet = callPackage ../development/python-modules/colorcet { };
+   capstone = callPackage ../development/python-modules/capstone { };
  
-+  coloredlogs = callPackage ../development/python-modules/coloredlogs { };
++  capturer = callPackage ../development/python-modules/capturer { };
 +
-   colorclass = callPackage ../development/python-modules/colorclass {};
+   cement = callPackage ../development/python-modules/cement {};
  
-   colorlog = callPackage ../development/python-modules/colorlog { };
+   cgen = callPackage ../development/python-modules/cgen { };
