@@ -1,15 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
-Date: Thu, 18 Jul 2019 19:32:57 +0000
-Message-ID: <64993.c512955928@nixpkgs.nixlore.dev>
-In-Reply-To: <64993@nixpkgs.nixlore.dev>
-References: <64993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 19:34:00 +0000
+Message-ID: <65035.rc305081514@nixpkgs.nixlore.dev>
+In-Reply-To: <65035.rc305071974@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev> <65035.rc305071974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993#issuecomment-512955928
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305081514
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why this was moved to `python-packages.nix` that's for python modules and this is an application.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4044,6 +4046,10 @@ in {
+>  
+>    pyspread = callPackage ../development/python-modules/pyspread { };
+>  
+> +  pysparse = callPackage ../development/python-modules/pysparse {
+> +    blas = pkgs.openblas;
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/tensorflow/default.nix
+is a good example as it conditionally enables CudaSupport. And does an "intelligent" look-up of what instruction sets are available for a given architecture.
+
+I'm not sure if you're trying to set a framework to use, or choose between many.
