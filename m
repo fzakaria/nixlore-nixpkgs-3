@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
-Date: Thu, 18 Jul 2019 03:11:46 +0000
-Message-ID: <64565.rc304719159@nixpkgs.nixlore.dev>
-In-Reply-To: <64565.rc304711904@nixpkgs.nixlore.dev>
-References: <64565@nixpkgs.nixlore.dev> <64565.rc304711904@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2019 03:12:03 +0000
+Message-ID: <64565.rc304719195@nixpkgs.nixlore.dev>
+In-Reply-To: <64565.rc304711950@nixpkgs.nixlore.dev>
+References: <64565@nixpkgs.nixlore.dev> <64565.rc304711950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r304719159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r304719195
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  name = "kjv";
 > +  version = "20190311";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "LukeSmithxyz";
 
-there should be a link to that section on the contributing doc....
+it contains another book in the bible
