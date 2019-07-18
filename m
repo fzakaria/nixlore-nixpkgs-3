@@ -1,42 +1,24 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routinator: 0.4.0 -> 0.5.0
-Date: Thu, 18 Jul 2019 16:57:24 +0000
-Message-ID: <65033.patch.ac8dc5d13c29@nixpkgs.nixlore.dev>
-In-Reply-To: <65033@nixpkgs.nixlore.dev>
-References: <65033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
+Date: Thu, 18 Jul 2019 17:00:51 +0000
+Message-ID: <64993.rc305022086@nixpkgs.nixlore.dev>
+In-Reply-To: <64993.rc304579087@nixpkgs.nixlore.dev>
+References: <64993@nixpkgs.nixlore.dev> <64993.rc304579087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65033/commits/ac8dc5d13c2981408b32632a526f42611bfd0c97
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993#discussion_r305022086
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/routinator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/video2midi/default.nix b/pkgs/development/python-modules/video2midi/default.nix
+> @@ -1,24 +1,24 @@
+> -{ stdenv, fetchFromGitHub, python2Packages, opencv3 }:
+> +{ stdenv, fetchFromGitHub, pythonPackages, opencv3 }:
+>  
+>  let
+> -  opencv3_ = python2Packages.toPythonModule (opencv3.override {
+> +  opencv3_ = pythonPackages.toPythonModule (opencv3.override {
 
-diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
-index 76e469fe6e01..903f38617fcb 100644
---- a/pkgs/servers/routinator/default.nix
-+++ b/pkgs/servers/routinator/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "routinator";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0ldnak1jszfkwya0aci7ns3293y45jp7iirilnqypklsmmm108r4";
-+    sha256 = "075dp092pgwnky96smv5v6sx9vj7hd5bif8rb1q4x6077ci5jixw";
-   };
- 
--  cargoSha256 = "0yx5sanblalh5q06cn0mrf5bc5518y1awmvyi5yhh55cz6bg6h1m";
-+  cargoSha256 = "0qxp3pjmrr53n59c2wcdnbqgk259zcj9gd11wpqf7kj3wlzrnwvy";
- 
-   meta = with stdenv.lib; {
-     description = "An RPKI Validator written in Rust";
+@jonringer Ok. But since it now supports both python 2 and 3, I don't want to show "2" here to avoid misunderstandings
