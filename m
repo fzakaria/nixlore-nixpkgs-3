@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/cups fixes
-Date: Thu, 18 Jul 2019 22:02:03 +0000
-Message-ID: <65040.c513005735@nixpkgs.nixlore.dev>
-In-Reply-To: <65040@nixpkgs.nixlore.dev>
-References: <65040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] beam-packages: default erlangR20 -> erlangR22
+Date: Thu, 18 Jul 2019 22:03:08 +0000
+Message-ID: <64801.merged.1563487388@nixpkgs.nixlore.dev>
+In-Reply-To: <64801@nixpkgs.nixlore.dev>
+References: <64801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65040#issuecomment-513005735
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64801
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> GNOME Control Center uses `CUPS_DATADIR`
-> 
-> * https://gitlab.gnome.org/GNOME/gnome-control-center/blob/master/panels/printers/pp-options-dialog.c#L888
-
-Oops! That is what print-manager uses as well, I had it mispelled here
+Merged into master as 8c4152dac3b7f04434b334d8266741a5d72f6b64.
