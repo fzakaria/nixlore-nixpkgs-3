@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beam-packages: default erlangR20 -> erlangR22
-Date: Thu, 18 Jul 2019 21:45:00 +0000
-Message-ID: <64801.c513000515@nixpkgs.nixlore.dev>
-In-Reply-To: <64801@nixpkgs.nixlore.dev>
-References: <64801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: fix build on darwin
+Date: Thu, 18 Jul 2019 21:45:40 +0000
+Message-ID: <65010.c513000722@nixpkgs.nixlore.dev>
+In-Reply-To: <65010@nixpkgs.nixlore.dev>
+References: <65010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64801#issuecomment-513000515
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65010#issuecomment-513000722
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not super familiar with the erlang ecosystem, but for most languages we don't upgrade the default version immediately. Following n-1 might be a good rule of thumb, but I'm not aware of any particular reason not to go a bit faster.
+> Typically I'd think merge would be blocked until a patch is **submitted** upstream.
+
+I can't see why such a hard rule should exist.  Here I see very little risk in going ahead of upstream, and submitting would give no "validation" by itself (though I'd expect feedback soon after that).
