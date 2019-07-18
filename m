@@ -1,15 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
-Date: Thu, 18 Jul 2019 22:04:23 +0000
-Message-ID: <64705.c513006399@nixpkgs.nixlore.dev>
-In-Reply-To: <64705@nixpkgs.nixlore.dev>
-References: <64705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 22:06:39 +0000
+Message-ID: <65035.r263932026@nixpkgs.nixlore.dev>
+In-Reply-To: <65035@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-513006399
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#pullrequestreview-263932026
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just pushed the changes! Thank you @aanderse for testing and reviewing the package and thank you @Matoking for pushing a new fix so quickly :smile:
+Approved.
+
+Looks good apart from darwin issues
+
+Reviewed-by: alexarice <alexarice@users.noreply.github.com>
