@@ -1,27 +1,27 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.zarr: init at 2.3.2
-Date: Thu, 18 Jul 2019 19:30:48 +0000
-Message-ID: <65027.rc305080401@nixpkgs.nixlore.dev>
-In-Reply-To: <65027.rc305079017@nixpkgs.nixlore.dev>
-References: <65027@nixpkgs.nixlore.dev> <65027.rc305079017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
+Date: Thu, 18 Jul 2019 19:31:39 +0000
+Message-ID: <65026.rc305080713@nixpkgs.nixlore.dev>
+In-Reply-To: <65026.rc305075160@nixpkgs.nixlore.dev>
+References: <65026@nixpkgs.nixlore.dev> <65026.rc305075160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027#discussion_r305080401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#discussion_r305080713
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+> @@ -0,0 +1,528 @@
 > [...]
-> +    fasteners
-> +    numcodecs
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
-> +  ];
-> +
+> +  # snowflake-sqlalchemy (>=1.1.0) ; extra == 'snowflake'
+> +  # paramiko (>=2.1.1) ; extra == 'ssh'
+> +  # pysftp (>=0.2.9) ; extra == 'ssh'
+> +  # sshtunnel (<0.2,>=0.1.4) ; extra == 'ssh'
+> +  # statsd (<4.0,>=3.0.1) ; extra == 'statsd'
+> +  # vertica-python (>=0.5.1) ; extra == 'vertica'
+> +  # hdfs[avro,dataframe,kerberos] (>=2.0.4) ; extra == 'webhdfs'
+> +  # pywinrm (==0.2.2) ; extra == 'winrm'
 
-Yeah I'm close to getting this PR to fully work. The issue is that zarr didn't properly remove the azure tests and its thowing errors there. Trying to find a nice workaround
+Yeup I'm not going to package any of the extras currently the commits are just the output from `nixpkgs-pytools`
