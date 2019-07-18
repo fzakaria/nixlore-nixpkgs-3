@@ -1,15 +1,20 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 20:27:18 +0000
-Message-ID: <65035.c512974314@nixpkgs.nixlore.dev>
-In-Reply-To: <65035@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP python37Packages.textacy: fixing broken package
+Date: Thu, 18 Jul 2019 20:30:49 +0000
+Message-ID: <65022.r263890870@nixpkgs.nixlore.dev>
+In-Reply-To: <65022@nixpkgs.nixlore.dev>
+References: <65022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-512974314
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65022#pullrequestreview-263890870
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's not usual to merge master into your branch either
+This package is in an invalid state.
+
+I tried enabling tests, and found that it was broken by scikit-learn
+
+issue submitted upstream here:
+https://github.com/chartbeat-labs/textacy/issues/260
