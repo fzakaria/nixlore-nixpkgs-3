@@ -1,19 +1,25 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorch-1.1.0
-Date: Thu, 18 Jul 2019 02:08:15 +0000
-Message-ID: <63073.c512635740@nixpkgs.nixlore.dev>
-In-Reply-To: <63073@nixpkgs.nixlore.dev>
-References: <63073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS config option to disable networking entirely
+Date: Thu, 18 Jul 2019 07:54:24 +0000
+Message-ID: <63541.c512707299@nixpkgs.nixlore.dev>
+In-Reply-To: <63541@nixpkgs.nixlore.dev>
+References: <63541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63073#issuecomment-512635740
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63541#issuecomment-512707299
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ran into a little infrastructure hitch, so I'm a little delayed. PR's ETA will be tomorrow.
+@jameysharp I think if you patch all services that somehow require networking you'd be playing whack-a-mole and it's easy to make a mistake and disable a module which can actually be useful without networking for some obscure use case.
 
-@tbenst: I did not see your magma PR, very cool! As someone who has run into issues with magma, I would ask that you turn `magma/default.nix` into a `magma/generic.nix` and export the last two or three magma version, but perhaps this 2.5 derivation will work out of the box.
+Instead I'd:
+1) Make a best effort in disabling the networking itself (so networkd and network scripts _should_ behave according to `services.networking.enable`). Other modules that manage interfaces should probably be disabled too, like VPN modules. This approach limits the scope and makes it easier to reason about whether the module should make notice of `networking.enable`.
+2) Add assertions to limit truly impossible configurations (your check of units that require `networking.target` and friends was good; unfortunately that doesn't cover cases of `systemd.packages` and upstream units).
 
-RE: FBGEMM -- I actually tried to build this directly from https://github.com/pytorch/FBGEMM with the commit you referenced in https://gist.github.com/tbenst/15495f97ffe2a71dc18c49e247af8f51 This way there is no `setup.py` intermediary. I may have also tried the asmjit `fetchFromGitHub` bit from that gist. Unfortunately, I decided it was more than a day's worth of work figuring out how nix interacts with cmake, so I opted to punt. Specifically, I was unable to get `export ASMJIT_SRC_DIR=${amsjit}/src` to be understood by cmake.
+Other networking services like `resolved` could just be left alone - even if someone enables them they just run idle. This corresponds to other cases like `services.xserver.enable` and various modules that de-facto need X11 but are harmless without it (even desktop environments!).
+
+Finally, one shouldn't use `mkForce` in a module; this function exists precisely to enable people who know what are they doing to build even the craziest of configurations.
+
+EDIT: Also, services like `resolvconf` which cannot usually be disabled should also disable themselves if networking is disabled, but this is an edge case.
