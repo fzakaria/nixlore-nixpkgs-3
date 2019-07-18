@@ -1,23 +1,22 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bzip2: 1.0.7
-Date: Thu, 18 Jul 2019 12:53:29 +0000
-Message-ID: <64817.c512802220@nixpkgs.nixlore.dev>
-In-Reply-To: <64817@nixpkgs.nixlore.dev>
-References: <64817@nixpkgs.nixlore.dev>
+Subject: Re: Hydra can't evaluate nixos:trunk-combined
+Date: Thu, 18 Jul 2019 12:54:50 +0000
+Message-ID: <64929.c512802661@nixpkgs.nixlore.dev>
+In-Reply-To: <64929@nixpkgs.nixlore.dev>
+References: <64929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817#issuecomment-512802220
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64929#issuecomment-512802661
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @vcunat @copumpkin 
+The server took a while to get provisioned, but we now have access to it.
 
-What's up with the "libtoolized" SUSE patch? AFAICT all it does it produce a useless `.la` file. Both the `.so` and the `.a` build without it; I rebuilt it with the stock 1.0.8 tarball and and shared-object Makefile and it seems to be fine.
+We asked for it to be provisioned very nearby to the current hydra server, to:
 
-Hardly any packages even depend on `bzip2.out` anyway; `sublime3` mentions it in a weird `postFixup`, but that `postFixup` seems to break things rather than fix them, so I can't really test anything.
+1) make transferring the state faster
+2) reduce latency from hydra to the postgres database
 
-The other one is `bitwig-studio1` which explicitly references `${bzip2.out}/lib/libbz2.so.1.0.6` for some insane reason (edit: I guess the `ln` is the wrong way round). It's dynamically loaded though, and I don't care enough to try and find what feature uses it.
-
-Perl also mentions `bzip2.out`. Not sure what to make of that.
+We suspect this special request made it take a longer than usual amount of time.
