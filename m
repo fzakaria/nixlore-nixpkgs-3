@@ -1,65 +1,67 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pythonPackages.glob2: init at 0.7
-Date: Thu, 18 Jul 2019 12:42:50 +0000
-Message-ID: <65023.patch.582670f722fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.readme: refactor fix broken build
+Date: Thu, 18 Jul 2019 12:42:51 +0000
+Message-ID: <65023.patch.3565b76916da@nixpkgs.nixlore.dev>
 In-Reply-To: <65023@nixpkgs.nixlore.dev>
 References: <65023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023/commits/582670f722fd57ba95fc581853491df8df7e675c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023/commits/3565b76916da0517520c5edaca478c54d47bb2fd
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/glob2/default.nix          | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/glob2/default.nix
+ .../python-modules/readme/default.nix         | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glob2/default.nix b/pkgs/development/python-modules/glob2/default.nix
-new file mode 100644
-index 000000000000..bce69bffff2f
---- /dev/null
-+++ b/pkgs/development/python-modules/glob2/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+}:
+diff --git a/pkgs/development/python-modules/readme/default.nix b/pkgs/development/python-modules/readme/default.nix
+index 90522c34196a..057283babe7b 100644
+--- a/pkgs/development/python-modules/readme/default.nix
++++ b/pkgs/development/python-modules/readme/default.nix
+@@ -2,11 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytest
+-, six
+-, docutils
+-, pygments
+-, bleach
+-, html5lib
++, readme_renderer
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,20 +14,27 @@ buildPythonPackage rec {
+     sha256 = "32fbe1538a437da160fa4e4477270bfdcd8876e2e364d0d12898302644496231";
+   };
+ 
+-  buildInputs = [ pytest ];
+-  propagatedBuildInputs = [ six docutils pygments bleach html5lib ];
++  checkInputs = [
++    pytest
++  ];
 +
-+buildPythonPackage rec {
-+  pname = "glob2";
-+  version = "0.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "135bj8gm6vn45vv0phrvhyir36kfm17y7kmasxinv8lagk8dphw5";
-+  };
-+
-+  checkPhase = ''
-+    ${python.interpreter} test.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "Version of the glob module that can capture patterns and supports recursive wildcards";
-+    homepage = https://github.com/miracle2k/python-glob2/;
-+    license = licenses.bsd3;
++  propagatedBuildInputs = [
++    readme_renderer
++  ];
+ 
+   checkPhase = ''
+-    py.test
++    pytest
+   '';
+ 
+-  # Tests fail, possibly broken.
++  # tests are not included with pypi release
++  # package is not readme_renderer
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "Readme is a library for rendering readme descriptions for Warehouse";
+     homepage = "https://github.com/pypa/readme";
+     license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43d76a7fa4ef..63d84cf59ff9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -584,6 +584,8 @@ in {
+   };
  
-   glymur = callPackage ../development/python-modules/glymur { };
- 
-+  glob2 = callPackage ../development/python-modules/glob2 { };
-+
-   glom = callPackage ../development/python-modules/glom { };
- 
-   goocalendar = callPackage ../development/python-modules/goocalendar { };
+ }
