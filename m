@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.coc-nvim: 0.0.72 -> 0.0.73 (and change override)
-Date: Thu, 18 Jul 2019 15:04:50 +0000
-Message-ID: <64749.merged.1563462290@nixpkgs.nixlore.dev>
-In-Reply-To: <64749@nixpkgs.nixlore.dev>
-References: <64749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.16.1.1291 -> 1.16.2.1321
+Date: Thu, 18 Jul 2019 15:05:00 +0000
+Message-ID: <65028.c512855447@nixpkgs.nixlore.dev>
+In-Reply-To: <65028@nixpkgs.nixlore.dev>
+References: <65028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64749
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65028#issuecomment-512855447
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f0c75796cd08fd80cce5f46be29a256831f607.
+deployed and running :)
+
+cc @bachp
