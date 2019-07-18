@@ -1,96 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] pythonPackages.prance: init at 0.15.0
-Date: Thu, 18 Jul 2019 13:23:05 +0000
-Message-ID: <65026.patch.6590c5647490@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] pythonPackages.apispec: init at 2.0.2
+Date: Thu, 18 Jul 2019 13:23:06 +0000
+Message-ID: <65026.patch.060d05e817fe@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/6590c564749021405cf48f9bff62e6511d8f113d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/060d05e817fec5856130192ddc94e44c4e73a3d1
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/prance/default.nix         | 57 +++++++++++++++++++
+ .../python-modules/apispec/default.nix        | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/prance/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apispec/default.nix
 
-diff --git a/pkgs/development/python-modules/prance/default.nix b/pkgs/development/python-modules/prance/default.nix
+diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
 new file mode 100644
-index 000000000000..38133172ecf7
+index 000000000000..6d4277a87d5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/prance/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/apispec/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, chardet
 +, pyyaml
-+, requests
-+, six
-+, semver
++, prance
++, marshmallow
 +, pytest
-+, pytestcov
-+, pytestrunner
-+, sphinx
++, mock
 +, openapi-spec-validator
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "prance";
-+  version = "0.15.0";
++  pname = "apispec";
++  version = "2.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "793f96dc8bba73bf4342f57b3570f5e0a94c30e60f0c802a2aaa302759dd8610";
++    sha256 = "11d1aaf620a80f67ded7688fcaf14fa4fd975d566876b5db69b067ffbfe4d1d9";
 +  };
 +
-+  buildInputs = [
-+    pytestrunner
-+  ];
-+
-+  propagatedBuildInputs = [
-+    chardet
-+    pyyaml
-+    requests
-+    six
-+    semver
-+  ];
-+
 +  checkInputs = [
-+    pytest
-+    pytestcov
++    pyyaml
++    prance
 +    openapi-spec-validator
++    marshmallow
++    pytest
++    mock
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "tests_require = dev_require," "tests_require = None,"
++  checkPhase = ''
++    pytest
 +  '';
 +
-+  # many tests require network connection
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "Resolving Swagger/OpenAPI 2.0 and 3.0.0 Parser";
-+    homepage = https://github.com/jfinkhaeuser/prance;
++    description = "A pluggable API specification generator. Currently supports the OpenAPI Specification (f.k.a. the Swagger specification";
++    homepage = https://github.com/marshmallow-code/apispec;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 270d3cd4410f..dbd05cc3ac04 100644
+index dbd05cc3ac04..d617781ae0cc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4249,6 +4249,8 @@ in {
+@@ -1359,6 +1359,8 @@ in {
  
-   ppft = callPackage ../development/python-modules/ppft { };
+   apipkg = callPackage ../development/python-modules/apipkg {};
  
-+  prance = callPackage ../development/python-modules/prance { };
++  apispec = callPackage ../development/python-modules/apispec {};
 +
-   praw = callPackage ../development/python-modules/praw { };
+   appdirs = callPackage ../development/python-modules/appdirs { };
  
-   prawcore = callPackage ../development/python-modules/prawcore { };
+   appleseed = disabledIf isPy3k
