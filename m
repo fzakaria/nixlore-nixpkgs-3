@@ -1,17 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 20:21:54 +0000
-Message-ID: <65035.r263886549@nixpkgs.nixlore.dev>
-In-Reply-To: <65035@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.zarr: init at 2.3.2
+Date: Thu, 18 Jul 2019 20:22:31 +0000
+Message-ID: <65027.rc305098909@nixpkgs.nixlore.dev>
+In-Reply-To: <65027.rc305079017@nixpkgs.nixlore.dev>
+References: <65027@nixpkgs.nixlore.dev> <65027.rc305079017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#pullrequestreview-263886549
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027#discussion_r305098909
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    fasteners
+> +    numcodecs
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+> +  ];
+> +
 
-Reviewed-by: costrouc <costrouc@users.noreply.github.com>
+really? mine didn't... weird
