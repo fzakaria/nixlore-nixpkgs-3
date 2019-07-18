@@ -1,27 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw-tes3mp: 0.7.0-alpha -> 2019-06-09
-Date: Thu, 18 Jul 2019 16:44:11 +0000
-Message-ID: <64587.rc305015479@nixpkgs.nixlore.dev>
-In-Reply-To: <64587.rc304859301@nixpkgs.nixlore.dev>
-References: <64587@nixpkgs.nixlore.dev> <64587.rc304859301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: build iris
+Date: Thu, 18 Jul 2019 16:45:08 +0000
+Message-ID: <65017.c512896254@nixpkgs.nixlore.dev>
+In-Reply-To: <65017@nixpkgs.nixlore.dev>
+References: <65017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64587#discussion_r305015479
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65017#issuecomment-512896254
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
-> @@ -1,102 +1,72 @@
-> [...]
-> -  CrabNet = fetchFromGitHub {
-> +  compatHash = "292536439eeda58becdb7e441fe2e61ebb74529e";
-> +  rakNet = fetchFromGitHub {
->      owner = "TES3MP";
->      repo = "CrabNet";
-> -    rev = "ab1306050fe0f5b0f9c4f56893a79e56a9459567";
-> -    sha256 = "03q76pjv9mdi7w832b23q1mj4r2wb0hsnh4kpvwai607g04l0pp0";
-> +    rev = "4eeeaad2f6c11aeb82070df35169694b4fb7b04b";
+It's not. I've confirmed myself and it's clear from reading the meson.build
+that it's not.
 
-@abbradar Actually its fixed in script in counter to revisions of other components https://github.com/GrimKriegor/TES3MP-deploy/blob/d2a4a5d3acb64b16d9b8ca85906780aeea8d311b/tes3mp-deploy.sh#L589
+On Thu, Jul 18, 2019, 17:44 Matthew Bauer <notifications@github.com> wrote:
+
+> *@matthewbauer* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/libraries/mesa/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/65017#discussion_r304989190>:
+>
+> > @@ -5,7 +5,7 @@
+>  , libelf, libvdpau, python3Packages
+>  , libglvnd
+>  , enableRadv ? true
+> -, galliumDrivers ? ["auto"]
+> +, galliumDrivers ? ["auto" "iris" ]
+>
+> "iris" should just be built on linux
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/65017?email_source=notifications&email_token=AACP25BLCYVO74D25RHRBJTQACFW7A5CNFSM4IEYG2E2YY3PNVWWK3TUL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPKTDN5WW2ZLOORPWSZGOB64HM5I#pullrequestreview-263747189>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AACP25BR6UBPP4YCXENXWELQACFW7ANCNFSM4IEYG2EQ>
+> .
+>
