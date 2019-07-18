@@ -1,38 +1,29 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.rotate-backups: init at 6.0
-Date: Thu, 18 Jul 2019 17:29:12 +0000
-Message-ID: <64989.c512912136@nixpkgs.nixlore.dev>
-In-Reply-To: <64989@nixpkgs.nixlore.dev>
-References: <64989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Python fix 9 broken packages
+Date: Thu, 18 Jul 2019 17:32:03 +0000
+Message-ID: <65023.c512913188@nixpkgs.nixlore.dev>
+In-Reply-To: <65023@nixpkgs.nixlore.dev>
+References: <65023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989#issuecomment-512912136
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023#issuecomment-512913188
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not taking that into account, will be squashed later. Didn't want to do it
-now if there was any mistakes
+it looks like your jsonschema bump to the next major version is what broke most things.
 
-On Thu, 18 Jul 2019, 19.24 Jon, <notifications@github.com> wrote:
+The most proper (but pain-in-the-***) fix I can think of, would be to pin pythonPackages.jsonschema_2 and go to each package that still requires it and amend them.
 
-> for adhering to the CONTRIBUTING.md
-> <https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md>, I
-> think people expect that 1 commit relates to all changes for a given
-> package. Although the little "auto commit changes" feature is nice in
-> github, it does make the commit history polluted with a bunch of small
-> commits.
->
-> I think it's prefered to do all the changes i suggested to their related
-> commit, or at the very least, squash all the tiny commits into one that
-> makes . I'm sure someone else will have a stronger opinion on the matter.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/64989?email_source=notifications&email_token=AGGAWSVV3KJTOEH6QHPC3QLQACRNPA5CNFSM4IERWH52YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD2JGILY#issuecomment-512910383>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AGGAWSXU6FLF7Y42PUDEF33QACRNPANCNFSM4IERWH5Q>
-> .
->
+```
+Collecting jsonschema~=2.6 (from cfn-lint==0.19.1)
+  ERROR: Could not find a version that satisfies the requirement jsonschema~=2.6 (from cfn-lint==0.19.1) (from versions: none)
+ERROR: No matching distribution found for jsonschema~=2.6 (from cfn-lint==0.19.1)
+builder for '/nix/store/aav481gj38kdy5qj5rzm2qrjx7gsvlsk-python3.7-cfn-lint-0.19.1.drv' failed with exit code 1
+cannot build derivation '/nix/store/v1rdmnwwf1q04jggbp1r53nrb182y13h-python3.7-moto-1.3.8.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w7vfwa40gj71apdvniavxs0gah1927ia-python3.7-buildbot-2.3.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/w7vfwa40gj71apdvniavxs0gah1927ia-python3.7-buildbot-2.3.1.drv' failed
+```
+
+@FRidh will probably have better opinions on how to go about this.
