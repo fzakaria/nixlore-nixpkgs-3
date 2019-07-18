@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixos] ttrss service does not start
-Date: Thu, 18 Jul 2019 16:22:30 +0000
-Message-ID: <64312.c512887530@nixpkgs.nixlore.dev>
-In-Reply-To: <64312@nixpkgs.nixlore.dev>
-References: <64312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocl-icd: 2.2.10 -> 2.2.12 and move to GitHub
+Date: Thu, 18 Jul 2019 16:31:00 +0000
+Message-ID: <64201.c512890680@nixpkgs.nixlore.dev>
+In-Reply-To: <64201@nixpkgs.nixlore.dev>
+References: <64201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64312#issuecomment-512887530
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64201#issuecomment-512890680
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This](https://stackoverflow.com/a/50033347) should probably work for you. So something along the lines of `sudo -u tt_rss pgsql "CONNECTION" -f ttrss_schema_pgsql.sql` I'm guessing.
+> @ambrop72 @worldofpeace @FRidh might as well merge this together with #64945
+
+Not sure what you mean, they do separate things and mine affects other packages, I wouldn't combine it. Since there will be merge conflicts the one merged second should just be fixed up.
