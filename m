@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 19:07:23 +0000
-Message-ID: <65035.rc305071974@nixpkgs.nixlore.dev>
-In-Reply-To: <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev> <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2019 19:09:34 +0000
+Message-ID: <65035.rc305072766@nixpkgs.nixlore.dev>
+In-Reply-To: <65035.rc305071974@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev> <65035.rc305071974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305071974
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305072766
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  pysparse = callPackage ../development/python-modules/pysparse {
 > +    blas = pkgs.openblas;
 
-not familiar with this package, but i would at the very least keep the aliasing consistent
-```suggestion
-    openblas = pkgs.openblas;
-```
+I mentioned this in a previous comment. What if we would like to use mkl in the future? blas is more consistent. (also atlas and blas are options as well)
