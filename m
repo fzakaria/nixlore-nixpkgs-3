@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: 3.450 -> 3.47
-Date: Thu, 18 Jul 2019 22:28:37 +0000
-Message-ID: <64474.merged.1563488917@nixpkgs.nixlore.dev>
-In-Reply-To: <64474@nixpkgs.nixlore.dev>
-References: <64474@nixpkgs.nixlore.dev>
+Subject: Re: Font Request: Victor Mono
+Date: Thu, 18 Jul 2019 22:47:15 +0000
+Message-ID: <64465.closed.1563490035@nixpkgs.nixlore.dev>
+In-Reply-To: <64465@nixpkgs.nixlore.dev>
+References: <64465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64474
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64465
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bda7eb77e5d6fd0b9199f9c82e4fa93e10901bf.
+Closed.
