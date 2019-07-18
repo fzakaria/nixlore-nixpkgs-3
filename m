@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fira-code: 1.206 -> 1.207
-Date: Thu, 18 Jul 2019 21:37:57 +0000
-Message-ID: <65037.c512998236@nixpkgs.nixlore.dev>
-In-Reply-To: <65037@nixpkgs.nixlore.dev>
-References: <65037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: fix build on darwin
+Date: Thu, 18 Jul 2019 21:38:35 +0000
+Message-ID: <65010.merged.1563485915@nixpkgs.nixlore.dev>
+In-Reply-To: <65010@nixpkgs.nixlore.dev>
+References: <65010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65037#issuecomment-512998236
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65010
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master in d7ef88bc38dfa5ec7d7d640d4e1cf406590554ba.
+Merged into master as 95fadbc06d33977fc402b5df99ea274bace5dc1b.
