@@ -1,25 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "duhirsch" <duhirsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS config option to disable networking entirely
-Date: Thu, 18 Jul 2019 08:32:51 +0000
-Message-ID: <63541.rc304796541@nixpkgs.nixlore.dev>
-In-Reply-To: <63541.patch.66a9d2023902@nixpkgs.nixlore.dev>
-References: <63541@nixpkgs.nixlore.dev> <63541.patch.66a9d2023902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system/boot/initrd-openvpn: New openvpn options for initrd
+Date: Thu, 18 Jul 2019 15:23:05 +0000
+Message-ID: <63165.c512863468@nixpkgs.nixlore.dev>
+In-Reply-To: <63165@nixpkgs.nixlore.dev>
+References: <63165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63541#discussion_r304796541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63165#issuecomment-512863468
+X-GitHub-Login: duhirsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -8,6 +8,12 @@ let
->  
->    cfg = config.networking;
->  
-> +  upstreamNetworkUnits = [
-> +    "network.target"
-> +    "network-pre.target"
-> +    "network-online.target"
+I support this.
 
-Would the absent of these targets not break many services? Since there are just text files do we really gain a lot by leaving them out?
+I think the usecase is not too niche.
+Imagine the following usecase:
+You want to run a homeserver with encrypted disks
+Your ISP does not give you a public IP
+Your homeserver reboots/looses power
+You are currently not at home
+
+Now you need a possibility to connect to the homeserver and unlock the disks.
+Assuming you have another server which has a public IP address you can connect to it via VPN and use it as a jump server to enter the password
