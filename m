@@ -1,32 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager with L2TP and IPSec VPN is tricky to configure under sway, and sometimes doesn't work
-Date: Thu, 18 Jul 2019 04:05:15 +0000
-Message-ID: <64965.c512656471@nixpkgs.nixlore.dev>
-In-Reply-To: <64965@nixpkgs.nixlore.dev>
-References: <64965@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator no longer sets LD_PRELOAD. How can it now be disabled for specific commands?
+Date: Thu, 18 Jul 2019 06:40:08 +0000
+Message-ID: <65000.c512686052@nixpkgs.nixlore.dev>
+In-Reply-To: <65000@nixpkgs.nixlore.dev>
+References: <65000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64965#issuecomment-512656471
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65000#issuecomment-512686052
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I just remembered about this module vpn.nix I have:
-```
-  services.strongswan = {
-    enable = true;
-    secrets = [
-      "ipsec.d/ipsec.nm-l2tp.secrets"
-    ];
-  };
-```
-maybe instead we should have the networkmanager do
-```
-environment.etc."ipsec.secrets".text = ''
-  include ipsec.d/ipsec.nm-l2tp.secrets
-'';
-```
-when it detects the l2tp plugin but I am not sure how to do that. Maybe we would need to introduce a new option in networkmanager to add the nm-l2tp plugin and create the file.
+Setting `LD_PRELOAD` to the libc allocator should still work, does it not?
 
-I tend to connect physically to the private network and only as a last resort rely to nm-l2tp since it tends to not work regularly and I am not sure if it's blocked by the network or some l2tp breakage.
+I guess this comes down to whether we want the allocator to apply as broadly & robustly as possible or make it easy to override ad-hoc ... If users want hardened allocators but also want easy ad-hoc overrides I guess we can revert ld-so.preload to regain that ability, but I hadn't really envisioned this as a feature suitable for interactive systems.
+
+As it stands, it seems to me it's going to be difficult to provide both good ux for interactive systems and good coverage, at least from our end, given the number of bugs in apps & the allocators themselves (unclear to me which is at fault in the cases mentioned above). Ideally, these bugs would be reported  & hopefully fixed.
