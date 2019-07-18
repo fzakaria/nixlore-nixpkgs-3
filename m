@@ -1,22 +1,18 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add/Update python packages
-Date: Thu, 18 Jul 2019 18:33:17 +0000
-Message-ID: <64962.c512935115@nixpkgs.nixlore.dev>
-In-Reply-To: <64962@nixpkgs.nixlore.dev>
-References: <64962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make mpv mpris plugin install script not as $out
+Date: Thu, 18 Jul 2019 18:50:06 +0000
+Message-ID: <64976.c512941391@nixpkgs.nixlore.dev>
+In-Reply-To: <64976@nixpkgs.nixlore.dev>
+References: <64976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#issuecomment-512935115
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64976#issuecomment-512941391
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `-DCMAKE_CXX_COMPILER=clang++` I think this is your issue, it's using a compiler that will use the c++ stdlib which is why you can't find `<stdio.h>` because in libstdc++ this is `<cstdio.h>`
->
+Hi @doronbehar I've had a hunch that something in that manner already existed.
 
-I believe that's the default compiler on Darwin, which can be overridden of course. However, it also says that `CMAKE_CXX_COMPILER` was not used by this project, so :man_shrugging:
-
-> I feel asleep yesterday and wasn't able to get around to doing my own testing. :(
-
-No worries, thank you for helping me out with this one.
+As for documenting your findings at https://nixos.wiki/wiki/MPV thank you.
+The official place for that to be documented would be the [Package Notes](https://nixos.org/nixpkgs/manual/#chap-package-notes) section of the nixpkgs manual. But it's no less appropriate to have that in the wiki.
