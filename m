@@ -1,15 +1,19 @@
-From: "Shou" <Shou@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Wed, 17 Jul 2019 21:32:40 +0000
-Message-ID: <57033.c512577051@nixpkgs.nixlore.dev>
-In-Reply-To: <57033@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ili2c: init at 5.0.0
+Date: Thu, 18 Jul 2019 02:59:05 +0000
+Message-ID: <56893.r263408676@nixpkgs.nixlore.dev>
+In-Reply-To: <56893@nixpkgs.nixlore.dev>
+References: <56893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#issuecomment-512577051
-X-GitHub-Login: Shou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#pullrequestreview-263408676
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse @bobvanderlinden have done that now
+Approved.
+
+Thanks @das-g!
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
