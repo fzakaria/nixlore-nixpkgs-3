@@ -1,27 +1,17 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 19:06:40 +0000
-Message-ID: <65035.rc305071729@nixpkgs.nixlore.dev>
-In-Reply-To: <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev> <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_5: fix crash when using file chooser dialog
+Date: Thu, 18 Jul 2019 19:06:58 +0000
+Message-ID: <65036.c512947146@nixpkgs.nixlore.dev>
+In-Reply-To: <65036@nixpkgs.nixlore.dev>
+References: <65036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305071729
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65036#issuecomment-512947146
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fipy/default.nix b/pkgs/development/python-modules/fipy/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    ${python.interpreter} setup.py test --modules
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = https://www.ctcms.nist.gov/fipy/;
-> +    description = "A Finite Volume PDE Solver Using Python";
-> +    license = licenses.free;
-> +    maintainers = with maintainers; [ costrouc ];
+Hi @svalaskevicius, this looks perfect.
 
-@wd15 please add yourself as a maintainer as well. You will also need to edit `maintainers/maintainer-list.nix` in the PR as well.
+How can I test it? I don't see anything using `electron_5` in nixpkgs.
