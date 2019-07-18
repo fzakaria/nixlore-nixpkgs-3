@@ -1,206 +1,65 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Thu, 18 Jul 2019 13:22:53 +0000
-Message-ID: <65026.patch.d469308b21ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] pythonPackages.json-merge-patch: init at 0.2
+Date: Thu, 18 Jul 2019 13:22:54 +0000
+Message-ID: <65026.patch.2d8b1d8f31bd@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/d469308b21efd5c2807a77ea5a748820df4a0f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/2d8b1d8f31bd44536744f8115188307a5fe292af
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apache-airflow/default.nix | 167 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 169 insertions(+)
- create mode 100644 pkgs/development/python-modules/apache-airflow/default.nix
+ .../json-merge-patch/default.nix              | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/json-merge-patch/default.nix
 
-diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+diff --git a/pkgs/development/python-modules/json-merge-patch/default.nix b/pkgs/development/python-modules/json-merge-patch/default.nix
 new file mode 100644
-index 000000000000..a0f2673b1fcc
+index 000000000000..dbcddf73bd22
 --- /dev/null
-+++ b/pkgs/development/python-modules/apache-airflow/default.nix
-@@ -0,0 +1,167 @@
++++ b/pkgs/development/python-modules/json-merge-patch/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, alembic
-+, configparser
-+, croniter
-+, dill
-+, flask
-+, flask-appbuilder
-+, flask-admin
-+, flask-caching
-+, flask_login
-+, flask-swagger
-+, flask_wtf
-+, funcsigs
-+, future
-+, GitPython
-+, gunicorn
-+, iso8601
-+, json-merge-patch
-+, jinja2
-+, lxml
-+, markdown
-+, pandas
-+, pendulum
-+, psutil
-+, pygments
-+, python-daemon
-+, python-dateutil
-+, requests
-+, setproctitle
-+, sqlalchemy
-+, tabulate
-+, tenacity
-+, text-unidecode
-+, thrift
-+, tzlocal
-+, unicodecsv
-+, werkzeug
-+, zope_deprecation
-+, enum34
-+, typing
-+, nose
-+, isPy27
 +}:
 +
-+let # import error "from pendulum import Pendulum" due to 2.x
-+    pendulum1 = pendulum.overrideAttrs (super: rec {
-+      name = "pendulum-1.5.1";
-+
-+      src = fetchPypi {
-+        pname = super.pname;
-+        version = "1.5.1";
-+        sha256 = "738878168eb26e5446da5d1f7b3312ae993a542061be8882099c00ef4866b1a2";
-+      };
-+
-+     propagatedBuildInputs = super.propagatedBuildInputs ++ [ tzlocal ];
-+    });
-+
-+   # 2.x has fstrings
-+   flask-appbuilder1 = flask-appbuilder.overrideAttrs (super: rec {
-+     name = "flask-appbuilder-1.13.0";
-+
-+     src = fetchPypi {
-+       pname = "Flask-AppBuilder";
-+       version = "1.13.0";
-+       sha256 = "1bjcnklpycw62a02kilkdc48vk67sykvlp8l1bvqszkjxvvfhgvg";
-+     };
-+
-+     buildPhase = ''
-+      substituteInPlace setup.py \
-+        --replace "prison==0.1.0" "prison"
-+     '' + super.buildPhase;
-+   });
-+in
 +buildPythonPackage rec {
-+  pname = "apache-airflow";
-+  version = "1.10.3";
-+
++  pname = "json-merge-patch";
++  version = "0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "73840fa3d2f3a523010ce685aa15714d01a4cf42bd6bd77716c4321f82bab140";
++    sha256 = "09898b6d427c08754e2a97c709cf2dfd7e28bd10c5683a538914975eab778d39";
 +  };
 +
-+  propagatedBuildInputs = [
-+    alembic
-+    configparser
-+    croniter
-+    dill
-+    flask
-+    flask-appbuilder1
-+    flask-admin
-+    flask-caching
-+    flask_login
-+    flask-swagger
-+    flask_wtf
-+    funcsigs
-+    future
-+    GitPython
-+    gunicorn
-+    iso8601
-+    json-merge-patch
-+    jinja2
-+    lxml
-+    markdown
-+    pandas
-+    pendulum1
-+    psutil
-+    pygments
-+    python-daemon
-+    python-dateutil
-+    requests
-+    setproctitle
-+    sqlalchemy
-+    tabulate
-+    tenacity
-+    text-unidecode
-+    thrift
-+    tzlocal
-+    unicodecsv
-+    werkzeug
-+    zope_deprecation
-+  ] ++ lib.optionals isPy27 [ enum34 typing ];
-+
-+  checkInputs = [
-+    nose
-+  ];
-+
 +  postPatch = ''
-+   substituteInPlace setup.py \
-+     --replace "flask-caching>=1.3.3, <1.4.0" "flask-caching" \
-+     --replace "flask-appbuilder==1.12.3" "flask-appbuilder" \
-+     --replace "pendulum==1.4.4" "pendulum" \
-+     --replace "configparser>=3.5.0, <3.6.0" "configparser" \
-+     --replace "jinja2>=2.7.3, <=2.10.0" "jinja2" \
-+     --replace "funcsigs==1.0.0" "funcsigs" \
-+     --replace "flask-swagger==0.2.13" "flask-swagger" \
-+     --replace "python-daemon>=2.1.1, <2.2" "python-daemon" \
-+     --replace "alembic>=0.9, <1.0" "alembic" \
-+     --replace "markdown>=2.5.2, <3.0" "markdown" \
-+     --replace "future>=0.16.0, <0.17" "future" \
-+     --replace "tenacity==4.12.0" "tenacity" \
-+     --replace "werkzeug>=0.14.1, <0.15.0" "werkzeug"
++    substituteInPlace json_merge_patch/tests.py \
++      --replace "import lib as merge" "import json_merge_patch.lib as merge"
 +  '';
-+
-+  checkPhase = ''
-+   export HOME=$(mktemp -d)
-+   export AIRFLOW_HOME=$HOME
-+   export AIRFLOW__CORE__UNIT_TEST_MODE=True
-+   export AIRFLOW_DB="$HOME/airflow.db"
-+
-+   $out/bin/airflow initdb
-+   $out/bin/airflow resetdb
-+   nosetests --cover-package=airflow
-+  '';
-+
-+  # tests are extremely complex to run
-+  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Programmatically author, schedule and monitor data pipelines";
-+    homepage = http://airflow.apache.org/;
-+    license = licenses.asl20;
++    description = "JSON Merge Patch library";
++    homepage = https://github.com/open-contracting/json-merge-patch;
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a5e4705f600..ff41a9751979 100644
+index ff41a9751979..2ed68ce52292 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1353,6 +1353,8 @@ in {
+@@ -1880,6 +1880,8 @@ in {
  
-   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {};
+   eth-utils = callPackage ../development/python-modules/eth-utils { };
  
-+  apache-airflow = callPackage ../development/python-modules/apache-airflow { };
++  json-merge-patch = callPackage ../development/python-modules/json-merge-patch { };
 +
-   apipkg = callPackage ../development/python-modules/apipkg {};
+   jsonrpc-async = callPackage ../development/python-modules/jsonrpc-async { };
  
-   appdirs = callPackage ../development/python-modules/appdirs { };
+   jsonrpc-base = callPackage ../development/python-modules/jsonrpc-base { };
