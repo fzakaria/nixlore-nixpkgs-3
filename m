@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: remove wx conditional
-Date: Thu, 18 Jul 2019 22:04:05 +0000
-Message-ID: <65038.merged.1563487445@nixpkgs.nixlore.dev>
-In-Reply-To: <65038@nixpkgs.nixlore.dev>
-References: <65038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protontricks: init at 1.2.3
+Date: Thu, 18 Jul 2019 22:04:23 +0000
+Message-ID: <64705.c513006399@nixpkgs.nixlore.dev>
+In-Reply-To: <64705@nixpkgs.nixlore.dev>
+References: <64705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65038
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64705#issuecomment-513006399
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b3ad82f80c3e8de52b0fe05a081c31a63d46f0.
+Just pushed the changes! Thank you @aanderse for testing and reviewing the package and thank you @Matoking for pushing a new fix so quickly :smile:
