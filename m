@@ -1,15 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libargon2: 20171227 -> 20190702
-Date: Thu, 18 Jul 2019 02:20:15 +0000
-Message-ID: <64775.closed.1563416415@nixpkgs.nixlore.dev>
-In-Reply-To: <64775@nixpkgs.nixlore.dev>
-References: <64775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
+Date: Thu, 18 Jul 2019 02:24:08 +0000
+Message-ID: <64565.rc304711831@nixpkgs.nixlore.dev>
+In-Reply-To: <64565.patch.9e3253bb72f5@nixpkgs.nixlore.dev>
+References: <64565@nixpkgs.nixlore.dev> <64565.patch.9e3253bb72f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64775
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r304711831
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "kjv";
+
+```suggestion
+  pname = "kjv";
+```
