@@ -1,34 +1,38 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciidoctor: disable epubcheck by default
-Date: Thu, 18 Jul 2019 09:54:33 +0000
-Message-ID: <65018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciidoctor: disable epubcheck by default
+Date: Thu, 18 Jul 2019 09:54:34 +0000
+Message-ID: <65018.patch.660fe6cdfbf4@nixpkgs.nixlore.dev>
+In-Reply-To: <65018@nixpkgs.nixlore.dev>
+References: <65018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65018/commits/660fe6cdfbf44adf150d30d97fe9d9f59899ea7d
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`epubcheck` pulls in Java, which can be problematic on some platforms. See https://github.com/NixOS/nixpkgs/pull/64298 for discussion.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`epubcheck` pulls in Java, which can be problematic on some platforms,
+and some fairly core software uses asciidoctor to build docs.
 ---
+ pkgs/top-level/all-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65018
-base-commit: 48d98b02f6a1e15b2280fc3099c0feedccd84399
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70cce050b2fa..54b34c4b6e06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1944,7 +1944,12 @@ in
+     enableExtraPlugins = true;
+   });
+ 
+-  asciidoctor = callPackage ../tools/typesetting/asciidoctor { kindlegen = null; };
++  asciidoctor = callPackage ../tools/typesetting/asciidoctor { 
++    # kindlegen is unfree, don't enable by default
++    kindlegen = null; 
++    # epubcheck pulls in Java, which is problematic on some platforms
++    epubcheck = null;
++  };
+ 
+   asunder = callPackage ../applications/audio/asunder { };
+ 
