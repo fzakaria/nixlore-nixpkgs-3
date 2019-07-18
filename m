@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victor-mono: improvements from previous PR
-Date: Thu, 18 Jul 2019 00:21:34 +0000
-Message-ID: <65008.r263378286@nixpkgs.nixlore.dev>
-In-Reply-To: <65008@nixpkgs.nixlore.dev>
-References: <65008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Support SMTP without pw in the store
+Date: Thu, 18 Jul 2019 00:46:34 +0000
+Message-ID: <64741.c512620970@nixpkgs.nixlore.dev>
+In-Reply-To: <64741@nixpkgs.nixlore.dev>
+References: <64741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65008#pullrequestreview-263378286
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64741#issuecomment-512620970
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@dtzWill I think we're totally getting the "best of both worlds" here :v: 
-(hoping someone gets this reference, probably not)
+@GrahamcOfBorg build nixosTests.gitea
