@@ -1,21 +1,26 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jtobin" <jtobin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel: derivation includes a config file that is ignored and produces warning
-Date: Thu, 18 Jul 2019 08:47:05 +0000
-Message-ID: <65011.c512725147@nixpkgs.nixlore.dev>
-In-Reply-To: <65011@nixpkgs.nixlore.dev>
-References: <65011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
+Date: Thu, 18 Jul 2019 08:48:23 +0000
+Message-ID: <64565.rc304803648@nixpkgs.nixlore.dev>
+In-Reply-To: <64565.rc304711950@nixpkgs.nixlore.dev>
+References: <64565@nixpkgs.nixlore.dev> <64565.rc304711950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65011#issuecomment-512725147
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r304803648
+X-GitHub-Login: jtobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I got it, it's due to the `--no*_rc` options.
-```
-/nix/store/9lig7jvdsy6l97dj7p8w3761hylqfrpx-bazel-0.28.0/bin/bazel --nosystem_rc --nohome_rc --noworkspace_rc version
-WARNING: The following rc files are no longer being read, please transfer their contents or import their path into one of the standard rc files:
-/Users/uri/github/bazelbuild/bazel/.bazelrc
-/nix/store/9lig7jvdsy6l97dj7p8w3761hylqfrpx-bazel-0.28.0/etc/bazelrc
-```
+> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "kjv";
+> +  version = "20190311";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "LukeSmithxyz";
+
+It seems fine and simpler to me to package the fork, and I'd prefer to stick with that.  Just let me know if you don't consider that to be acceptable.
