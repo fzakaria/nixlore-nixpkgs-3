@@ -1,26 +1,15 @@
-From: "jtobin" <jtobin@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
-Date: Thu, 18 Jul 2019 08:48:23 +0000
-Message-ID: <64565.rc304803648@nixpkgs.nixlore.dev>
-In-Reply-To: <64565.rc304711950@nixpkgs.nixlore.dev>
-References: <64565@nixpkgs.nixlore.dev> <64565.rc304711950@nixpkgs.nixlore.dev>
+Subject: Re: bazel: derivation includes a config file that is ignored and produces warning
+Date: Thu, 18 Jul 2019 08:49:01 +0000
+Message-ID: <65011.c512725840@nixpkgs.nixlore.dev>
+In-Reply-To: <65011@nixpkgs.nixlore.dev>
+References: <65011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565#discussion_r304803648
-X-GitHub-Login: jtobin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65011#issuecomment-512725840
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "kjv";
-> +  version = "20190311";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "LukeSmithxyz";
-
-It seems fine and simpler to me to package the fork, and I'd prefer to stick with that.  Just let me know if you don't consider that to be acceptable.
+The strange thing is that the warning message implies that the files won't be read, but it seems like they're still being read, but they might not be read in the near future.
