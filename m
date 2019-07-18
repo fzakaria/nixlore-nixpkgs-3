@@ -1,23 +1,45 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_5: fix crash when using file chooser dialog
-Date: Thu, 18 Jul 2019 19:24:01 +0000
-Message-ID: <65036.c512952923@nixpkgs.nixlore.dev>
-In-Reply-To: <65036@nixpkgs.nixlore.dev>
-References: <65036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 19:24:46 +0000
+Message-ID: <65035.rc305078270@nixpkgs.nixlore.dev>
+In-Reply-To: <65035.rc305071974@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev> <65035.rc305071974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65036#issuecomment-512952923
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305078270
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I've installed it locally using
-` nix-env -I mypkgs=/home/sarunas/src/nixpkgs/ -i -f '<mypkgs>' 'electron-5.0.0'   `
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4044,6 +4046,10 @@ in {
+>  
+>    pyspread = callPackage ../development/python-modules/pyspread { };
+>  
+> +  pysparse = callPackage ../development/python-modules/pysparse {
+> +    blas = pkgs.openblas;
 
-and then tested using a cloned version of https://github.com/jgraph/drawio-desktop
-(two runs of npm install after cloning - root of the repo and the submodule - maybe just running in submodule would be enough?)
+you can have additional flags such as:
 
-running then is `electron drawio/src/main/webapp/   `
+```
+, pkgs
+, withBlas ?  false
+, withMKL ? false
+....
+```
 
-conveniently it has an open file dialog on the main screen to load a diagram
+and then later on:
+```
+buildInputs = [
+...
+] ++ lib.optional withBlas pkgs.openblas
+++ lib.optional withMKL pkgs.mkl;
+```
+
+but, you can set them to be true when calling the package
+```
+fipy = callPackage .... { withMKL = true; }
+```
+
+really just depends on how to you want to structure injecting those options.
