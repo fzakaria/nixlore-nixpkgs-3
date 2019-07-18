@@ -1,32 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/cups fixes
-Date: Thu, 18 Jul 2019 22:22:15 +0000
-Message-ID: <65040.rc305138271@nixpkgs.nixlore.dev>
-In-Reply-To: <65040.patch.e9b7085ff8dc@nixpkgs.nixlore.dev>
-References: <65040@nixpkgs.nixlore.dev> <65040.patch.e9b7085ff8dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip2: 1.0.6 -> 1.0.8
+Date: Thu, 18 Jul 2019 22:29:15 +0000
+Message-ID: <65029.rc305140060@nixpkgs.nixlore.dev>
+In-Reply-To: <65029.patch.43d82e9a2b91@nixpkgs.nixlore.dev>
+References: <65029@nixpkgs.nixlore.dev> <65029.patch.43d82e9a2b91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65040#discussion_r305138271
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65029#discussion_r305140060
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-> @@ -296,11 +296,16 @@ in
+> diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+> @@ -1,38 +1,28 @@
 > [...]
-> +    environment.sessionVariables.CUPS_DATADIR = "${bindir}/share/cups";
-> +
->      systemd.packages = [ cups.out ];
->  
->      systemd.sockets.cups = mkIf cfg.startWhenNeeded {
->        wantedBy = [ "sockets.target" ];
-> -      listenStreams = map (x: replaceStrings ["localhost"] ["127.0.0.1"] (removePrefix "*:" x)) cfg.listenAddresses;
-> +      listenStreams = [ "/var/run/cups/cups.sock" ]
+> -  configureFlags =
+> -    stdenv.lib.optionals linkStatic [ "--enable-static" "--disable-shared" ];
+> +  postInstall = ''
+> +    moveToOutput bin $bin
+> +    ln -s libbz2.so.1.0 libbz2.so.1
+> +    ln -s libbz2.so.1   libbz2.so
+> +    mv libbz2.so* $out/lib
+> +    rm $out/lib/libbz2.a
 
-Don't we want this to be `/run/cups/cups.sock`
-* https://github.com/NixOS/nixpkgs/commit/0cf1944c36de87a3fb231adec090bea595092f94
+I'm assuming some people would like to statically link to libz2.a.
 
-also noticing that there's
-https://github.com/NixOS/nixpkgs/blob/f3282c8d1e0ce6ba5d9f6aeddcfad51d879c7a4a/pkgs/misc/cups/default.nix#L44
-in the package
+A solution i like is what zlib does https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/zlib/default.nix which is conditionally create another output "static" contains the .a under "lib/libz.a"
