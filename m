@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add/Update python packages
-Date: Thu, 18 Jul 2019 19:48:37 +0000
-Message-ID: <64962.c512961021@nixpkgs.nixlore.dev>
-In-Reply-To: <64962@nixpkgs.nixlore.dev>
-References: <64962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.16.1.1291 -> 1.16.2.1321
+Date: Thu, 18 Jul 2019 19:59:16 +0000
+Message-ID: <65028.c512964924@nixpkgs.nixlore.dev>
+In-Reply-To: <65028@nixpkgs.nixlore.dev>
+References: <65028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#issuecomment-512961021
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65028#issuecomment-512964924
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see what's going on here, the build uses clang for linting. But our cc-wrappers only wrap the compilers so other binaries like `clang-tidy` won't automatically find nix dependencies, including libc++.
+thanks @fpletz
