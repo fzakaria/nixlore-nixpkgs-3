@@ -1,15 +1,28 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 17:58:09 +0000
-Message-ID: <65035.c512922717@nixpkgs.nixlore.dev>
-In-Reply-To: <65035@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: build iris
+Date: Thu, 18 Jul 2019 18:16:17 +0000
+Message-ID: <65017.c512928521@nixpkgs.nixlore.dev>
+In-Reply-To: <65017@nixpkgs.nixlore.dev>
+References: <65017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-512922717
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65017#issuecomment-512928521
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@costrouc: here is the new PR to replace #64643. Let me know what else I need to do.
+@colemickens Was iris built before https://github.com/NixOS/nixpkgs/pull/63912? If so, we definitely should make sure it stays the same. Otherwise, though, I would prefer to defer to what mesa includes by default. The alternative is that you can build these drivers yourself and add them to opengl extraPackages:
+
+```
+{ pkgs, ... }:
+let
+  iris = (pkgs.mesa.override {
+    galliumDrivers = ["iris"];
+    driDrivers = [];
+    vulkanDrivers = [];
+  });
+in {
+  hardware.opengl.extraPackages = [ iris ];
+}
+```
