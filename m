@@ -1,23 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nxengine-evo: init at 2.6.4
-Date: Thu, 18 Jul 2019 02:51:28 +0000
-Message-ID: <64408.r263339074@nixpkgs.nixlore.dev>
-In-Reply-To: <64408@nixpkgs.nixlore.dev>
-References: <64408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openrazer: init at 2.6.0
+Date: Thu, 18 Jul 2019 04:11:38 +0000
+Message-ID: <64552.c512657528@nixpkgs.nixlore.dev>
+In-Reply-To: <64552@nixpkgs.nixlore.dev>
+References: <64552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64408#pullrequestreview-263339074
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552#issuecomment-512657528
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Pretty much all the aforementioned changes have been made, thanks!
 
-We don't like to maintain patches in `nixpkgs` if they exist elsewhere and can be pulled down. Duplication of code, among other things.
+The one blocker I have right now is the kernel module, and how to access the src submodule if part of this is being moved to `python-modules` (per @FRidh)
 
-I ran the game and had a few errors like this:
-```
-error << pxt->load: file '/nix/store/gds3sl3alkqwzzd9wk47xywldvy224lb-nxengine-evo-2.6.4/share/nxengine/data/pxt/fx08.pxt' not found. >>
-```
-The game seemed booted up, so I'm not sure if that is a problem or not.
+That, and I'm still sort of new to modules and not sure how to deal with `kernelPackages`.
+e.g. `error: attribute 'openrazer' missing`
+
+context: `boot.extraModulePackages = [ config.boot.kernelPackages.openrazer ];`
+
+Though I'm assuming this is related to the split between `python-modules` and `os-specific/linux`.
