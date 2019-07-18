@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.zarr: init at 2.3.2
-Date: Thu, 18 Jul 2019 20:32:19 +0000
-Message-ID: <65027.rc305102394@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2019 20:34:11 +0000
+Message-ID: <65027.rc305103138@nixpkgs.nixlore.dev>
 In-Reply-To: <65027.rc305079017@nixpkgs.nixlore.dev>
 References: <65027@nixpkgs.nixlore.dev> <65027.rc305079017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027#discussion_r305102394
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027#discussion_r305103138
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-NixOS
+Hmm same here
