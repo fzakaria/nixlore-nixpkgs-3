@@ -1,27 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
-Date: Thu, 18 Jul 2019 19:37:54 +0000
-Message-ID: <64993.rc305083028@nixpkgs.nixlore.dev>
-In-Reply-To: <64993.rc305082649@nixpkgs.nixlore.dev>
-References: <64993@nixpkgs.nixlore.dev> <64993.rc305082649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_5: fix crash when using file chooser dialog
+Date: Thu, 18 Jul 2019 19:40:36 +0000
+Message-ID: <65036.r263867494@nixpkgs.nixlore.dev>
+In-Reply-To: <65036@nixpkgs.nixlore.dev>
+References: <65036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993#discussion_r305083028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65036#pullrequestreview-263867494
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/video2midi/default.nix b/pkgs/development/python-modules/video2midi/default.nix
-> @@ -1,24 +1,24 @@
-> [...]
-> -    pythonPackages = python2Packages;
-> +    pythonPackages = pythonPackages;
->      enableFfmpeg = true;
->    });
->  in stdenv.mkDerivation rec {
->    pname = "video2midi";
-> -  version = "0.3.7";
-> +  version = "0.3.9.1";
+Approved.
 
-ref `9.14.2.2.1.1. buildPythonPackage parameters` nixpkgs manual
+Filechooser launches for me after clearing the `XDG_DATA_DIRS` of the shell environment and doing https://github.com/NixOS/nixpkgs/pull/65036#issuecomment-512952923
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
