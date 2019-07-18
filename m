@@ -1,15 +1,16 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel: derivation includes a config file that is ignored and produces warning
-Date: Thu, 18 Jul 2019 08:49:01 +0000
-Message-ID: <65011.c512725840@nixpkgs.nixlore.dev>
-In-Reply-To: <65011@nixpkgs.nixlore.dev>
-References: <65011@nixpkgs.nixlore.dev>
+Subject: Re: Cachix breaks `nix-env -qaP` (missing override attribute)
+Date: Thu, 18 Jul 2019 08:50:28 +0000
+Message-ID: <65007.c512726281@nixpkgs.nixlore.dev>
+In-Reply-To: <65007@nixpkgs.nixlore.dev>
+References: <65007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65011#issuecomment-512725840
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65007#issuecomment-512726281
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The strange thing is that the warning message implies that the files won't be read, but it seems like they're still being read, but they might not be read in the near future.
+@BadDecisionsAlex Do you happen to have an overlay extending Haskel Packages?
+https://github.com/NixOS/nixpkgs/pull/57545#issuecomment-473534108
