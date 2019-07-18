@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/cups fixes
-Date: Thu, 18 Jul 2019 21:55:54 +0000
-Message-ID: <65040.c513004001@nixpkgs.nixlore.dev>
-In-Reply-To: <65040@nixpkgs.nixlore.dev>
-References: <65040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 21:58:50 +0000
+Message-ID: <65035.c513004783@nixpkgs.nixlore.dev>
+In-Reply-To: <65035@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65040#issuecomment-513004001
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-513004783
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME Control Center uses `CUPS_DATADIR`
-* https://gitlab.gnome.org/GNOME/gnome-control-center/blob/master/panels/printers/pp-options-dialog.c#L888
+@alexarice: commits should be clean now
