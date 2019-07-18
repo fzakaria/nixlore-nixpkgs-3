@@ -1,32 +1,133 @@
-From: "cw" <789@webuhu.at>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_9: 1.9.0 -> 1.9.1
-Date: Thu, 18 Jul 2019 13:12:48 +0000
-Message-ID: <65025.patch.6b6a9ac50053@nixpkgs.nixlore.dev>
-In-Reply-To: <65025@nixpkgs.nixlore.dev>
-References: <65025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Python fix 9 broken packages
+Date: Thu, 18 Jul 2019 13:20:25 +0000
+Message-ID: <65023.c512812672@nixpkgs.nixlore.dev>
+In-Reply-To: <65023@nixpkgs.nixlore.dev>
+References: <65023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65025/commits/6b6a9ac5005303edaff9c587b64c3742204067e9
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023#issuecomment-512812672
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Results
 
-diff --git a/pkgs/development/interpreters/elixir/1.9.nix b/pkgs/development/interpreters/elixir/1.9.nix
-index 622f2343c6e1..41601eeaa118 100644
---- a/pkgs/development/interpreters/elixir/1.9.nix
-+++ b/pkgs/development/interpreters/elixir/1.9.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- 
- mkDerivation rec {
--  version = "1.9.0";
--  sha256 = "0yfqh07wjgm10v6acn5pw8l8jndjly5kpzgw4harlj81wcaymlsw";
-+  version = "1.9.1";
-+  sha256 = "106s2a3dykc5iwfrd5icqd737yfzaz1dw4x5v1j5z2fvf46h96dx";
-   minimumOTPVersion = "20";
- }
+Result of `nix-review pr 65023` [1](https://github.com/Mic92/nix-review)
+
+  61 package failed to build:
+- aws-sam-cli (docker_compose)
+  - aws_shell (docker_compose)
+  - awscli (docker_compose)
+  - buildbot (docker_compose)
+  - csvs-to-sqlite (docker_compose)
+  - elasticsearch-curator (docker_compose)
+  - fedpkg (docker_compose)
+  - flexget (docker_compose)
+  - iceshelf (docker_compose)
+  - nbstripout (docker_compose)
+  - nixops_1_6_1 (docker_compose)
+  - poretools (docker_compose)
+  - pyCA (docker_compose)
+  - pyload (docker_compose)
+  - python27Packages.altair (docker_compose)
+  - python27Packages.atomman (docker_compose)
+  - python27Packages.awkward (docker_compose)
+  - python27Packages.bkcharts (docker_compose)
+  - python27Packages.blaze (docker_compose)
+  - python27Packages.blivet (docker_compose)
+  - python27Packages.bokeh (docker_compose)
+  - python27Packages.bugwarrior (docker_compose)
+  - python27Packages.celery (docker_compose)
+  - python27Packages.cfn-lint (docker_compose)
+  - python27Packages.csvs-to-sqlite (docker_compose)
+  - python27Packages.cufflinks (docker_compose)
+  - python27Packages.dask (docker_compose)
+  - python27Packages.dask-glm (docker_compose)
+  - python27Packages.dask-image (docker_compose)
+  - python27Packages.dask-jobqueue (docker_compose)
+  - python27Packages.dask-ml (docker_compose)
+  - python27Packages.dask-mpi (docker_compose)
+  - python27Packages.distributed (docker_compose)
+  - python27Packages.djmail (docker_compose)
+  - python27Packages.dm-sonnet (docker_compose)
+  - python27Packages.drms (docker_compose)
+  - python27Packages.fastparquet (docker_compose)
+  - python27Packages.geopandas (docker_compose)
+  - python27Packages.glymur (docker_compose)
+  - python27Packages.google_cloud_bigquery (docker_compose)
+  - python27Packages.google_cloud_monitoring (docker_compose)
+  - python27Packages.graph_nets (docker_compose)
+  - python27Packages.histbook (docker_compose)
+  - python27Packages.holoviews (docker_compose)
+  - python27Packages.hvplot (docker_compose)
+  - python27Packages.image-match (docker_compose)
+  - python27Packages.imbalanced-learn (docker_compose)
+  - python27Packages.koji (docker_compose)
+  - python27Packages.mapsplotlib (docker_compose)
+  - python27Packages.moto (docker_compose)
+  - python27Packages.nixpart0 (docker_compose)
+  - python27Packages.odo (docker_compose)
+  - python27Packages.osc (docker_compose)
+  - python27Packages.pandas (docker_compose)
+  - python27Packages.panel (docker_compose)
+  - python27Packages.paperspace (docker_compose)
+  - python27Packages.partd (docker_compose)
+  - python27Packages.pims (docker_compose)
+  - python27Packages.pvlib (docker_compose)
+  - python27Packages.pyarrow (docker_compose)
+  - python27Packages.pycurl (docker_compose)
+
+  51 package were build:
+- aws-google-auth (docker_compose)
+  - awslogs (docker_compose)
+  - caffeine-ng (docker_compose)
+  - credstash (docker_compose)
+  - devpi-server (docker_compose)
+  - docker-compose (docker_compose)
+  - luigi (docker_compose)
+  - matrix-synapse (docker_compose)
+  - nixops (docker_compose)
+  - nixopsUnstable (docker_compose)
+  - or-tools (docker_compose)
+  - poetry (docker_compose)
+  - python27Packages.ansible-kernel (docker_compose)
+  - python27Packages.argon2_cffi (docker_compose)
+  - python27Packages.astunparse (docker_compose)
+  - python27Packages.aws-adfs (docker_compose)
+  - python27Packages.aws-sam-translator (docker_compose)
+  - python27Packages.baselines (docker_compose)
+  - python27Packages.boto3 (docker_compose)
+  - python27Packages.cartopy (docker_compose)
+  - python27Packages.chalice (docker_compose)
+  - python27Packages.colorcet (docker_compose)
+  - python27Packages.credstash (docker_compose)
+  - python27Packages.cupy (docker_compose)
+  - python27Packages.edward (docker_compose)
+  - python27Packages.fiona (docker_compose)
+  - python27Packages.flask-restplus (docker_compose)
+  - python27Packages.flowlogs_reader (docker_compose)
+  - python27Packages.fs-s3fs (docker_compose)
+  - python27Packages.gast (docker_compose)
+  - python27Packages.gensim (docker_compose)
+  - python27Packages.glob2 (docker_compose)
+  - python27Packages.ipywidgets (docker_compose)
+  - python27Packages.jsonschema (docker_compose)
+  - python27Packages.jupyter (docker_compose)
+  - python27Packages.jupytext (docker_compose)
+  - python27Packages.kmapper (docker_compose)
+  - python27Packages.modeled (docker_compose)
+  - python27Packages.moretools (docker_compose)
+  - python27Packages.nbconvert (docker_compose)
+  - python27Packages.nbformat (docker_compose)
+  - python27Packages.nbmerge (docker_compose)
+  - python27Packages.nbsmoke (docker_compose)
+  - python27Packages.nbsphinx (docker_compose)
+  - python27Packages.nbval (docker_compose)
+  - python27Packages.notebook (docker_compose)
+  - python27Packages.ortools (docker_compose)
+  - python27Packages.passlib (docker_compose)
+  - python27Packages.plotly (docker_compose)
+  - python27Packages.poetry (docker_compose)
+  - python37Packages.ortools (docker_compose)
