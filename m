@@ -1,27 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Thu, 18 Jul 2019 19:31:49 +0000
-Message-ID: <65026.rc305080769@nixpkgs.nixlore.dev>
-In-Reply-To: <65026.rc305075160@nixpkgs.nixlore.dev>
-References: <65026@nixpkgs.nixlore.dev> <65026.rc305075160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
+Date: Thu, 18 Jul 2019 19:32:57 +0000
+Message-ID: <64993.c512955928@nixpkgs.nixlore.dev>
+In-Reply-To: <64993@nixpkgs.nixlore.dev>
+References: <64993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#discussion_r305080769
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993#issuecomment-512955928
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-> @@ -0,0 +1,528 @@
-> [...]
-> +  # snowflake-sqlalchemy (>=1.1.0) ; extra == 'snowflake'
-> +  # paramiko (>=2.1.1) ; extra == 'ssh'
-> +  # pysftp (>=0.2.9) ; extra == 'ssh'
-> +  # sshtunnel (<0.2,>=0.1.4) ; extra == 'ssh'
-> +  # statsd (<4.0,>=3.0.1) ; extra == 'statsd'
-> +  # vertica-python (>=0.5.1) ; extra == 'vertica'
-> +  # hdfs[avro,dataframe,kerberos] (>=2.0.4) ; extra == 'webhdfs'
-> +  # pywinrm (==0.2.2) ; extra == 'winrm'
-
-I will clean up these commits
+I don't understand why this was moved to `python-packages.nix` that's for python modules and this is an application.
