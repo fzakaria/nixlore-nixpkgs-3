@@ -1,35 +1,84 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.zarr: init at 2.3.2
-Date: Thu, 18 Jul 2019 14:07:16 +0000
-Message-ID: <65027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.numcodecs: init at 0.6.3
+Date: Thu, 18 Jul 2019 14:07:17 +0000
+Message-ID: <65027.patch.e1f3e222bbba@nixpkgs.nixlore.dev>
+In-Reply-To: <65027@nixpkgs.nixlore.dev>
+References: <65027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027/commits/e1f3e222bbbad48fdfb7569091ef56a89b7b8e3d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Awesome Scipy talk on zarr.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/numcodecs/default.nix      | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/numcodecs/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65027
-base-commit: 5f4288d49df7b0846e6f10a12997b6234df235b4
+diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+new file mode 100644
+index 000000000000..775cfeded8b4
+--- /dev/null
++++ b/pkgs/development/python-modules/numcodecs/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools_scm
++, cython
++, numpy
++, msgpack
++, pytest
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "numcodecs";
++  version = "0.6.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "086qwlyi01rpgyyyy8bmhh9i7hpksyz33ldci3wdwmhiblyl362y";
++  };
++
++  nativeBuildInputs = [
++    setuptools_scm
++    cython
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    msgpack
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest $out/${python.sitePackages}/numcodecs -k "not test_backwards_compatibility"
++  '';
++
++  meta = with lib;{
++    homepage = https://github.com/alimanfoo/numcodecs;
++    license = licenses.mit;
++    description = "Buffer compression and transformation codecs for use in data storage and communication applications";
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 43d76a7fa4ef..9f358649d6bf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3804,6 +3804,8 @@ in {
+ 
+   numba = callPackage ../development/python-modules/numba { };
+ 
++  numcodecs = callPackage ../development/python-modules/numcodecs { };
++
+   numexpr = callPackage ../development/python-modules/numexpr { };
+ 
+   Nuitka = callPackage ../development/python-modules/nuitka { };
