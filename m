@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: Make steam optional
-Date: Thu, 18 Jul 2019 10:19:14 +0000
-Message-ID: <64995.closed.1563445154@nixpkgs.nixlore.dev>
-In-Reply-To: <64995@nixpkgs.nixlore.dev>
-References: <64995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
+Date: Thu, 18 Jul 2019 10:23:45 +0000
+Message-ID: <64607.c512758334@nixpkgs.nixlore.dev>
+In-Reply-To: <64607@nixpkgs.nixlore.dev>
+References: <64607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64995
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#issuecomment-512758334
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@worldofpeace It appears that GIMP has not supported the `ufraw` plugin for some time. Should we remove all mention of `ufraw.gimpPlugin`?
