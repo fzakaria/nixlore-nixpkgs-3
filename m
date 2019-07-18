@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 190405.003.2019.04.01.19 -> 1
-Date: Thu, 18 Jul 2019 19:03:32 +0000
-Message-ID: <65021.c512945988@nixpkgs.nixlore.dev>
-In-Reply-To: <65021@nixpkgs.nixlore.dev>
-References: <65021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 19:06:40 +0000
+Message-ID: <65035.rc305071729@nixpkgs.nixlore.dev>
+In-Reply-To: <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev> <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65021#issuecomment-512945988
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305071729
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wherever the bug was, I wanted to make sure this library was having _an effect_, because this is exactly the sort of thing which would easily be able to fail silently and could be doing bugger all for years without anyone noticing. And that could be for any reason from mis-compilation to the wrapper shell script being installed stupidly.
+> diff --git a/pkgs/development/python-modules/fipy/default.nix b/pkgs/development/python-modules/fipy/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    ${python.interpreter} setup.py test --modules
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = https://www.ctcms.nist.gov/fipy/;
+> +    description = "A Finite Volume PDE Solver Using Python";
+> +    license = licenses.free;
+> +    maintainers = with maintainers; [ costrouc ];
 
-I'm not quite in a position to test this right this second, so I can't say much more about the failure right now...
+@wd15 please add yourself as a maintainer as well. You will also need to edit `maintainers/maintainer-list.nix` in the PR as well.
